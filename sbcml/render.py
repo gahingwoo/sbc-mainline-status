@@ -120,7 +120,9 @@ T = {
         "vs_armbian": "Mainline and Armbian", "mainline_col": "Mainline {tag}",
         "vs_note": "Each feature judged the same way on mainline's device tree and on the device tree each Armbian branch ships for this board ({dtb}), with that kernel's own drivers. A marked cell differs from mainline. Edge and current are compared with mainline at the release their kernel is based on (current 6.18 with v6.18), so a mark there is Armbian's patches, not a later mainline change; on a vendor kernel it is often only that its tree is written another way, and where it has no node that mainline has the cell says not comparable.",
         "vs_only_diff": "Only show rows that differ from mainline", "vs_differs": "Differs from mainline",
-        "vs_vendor_note": "approximate: a different device tree", "vs_against": "against mainline {tag}", "vs_no_tree": "Armbian {branches}: its kernel package has no device tree for this board, so there is nothing to compare.", "vs_na": "not comparable", "vs_na_title": "The vendor tree has no node where mainline has one: it is written another way, so this says nothing either way", "why_link": "Why: go to the reason",
+        "vs_vendor_note": "approximate: a different device tree", "vs_against": "against mainline {tag}", "badge": "Badge",
+        "badge_note": "For the board's README or wiki: it shows what mainline describes for this board and updates with each release.",
+        "badge_alt": "{model} in mainline Linux", "vs_no_tree": "Armbian {branches}: its kernel package has no device tree for this board, so there is nothing to compare.", "vs_na": "not comparable", "vs_na_title": "The vendor tree has no node where mainline has one: it is written another way, so this says nothing either way", "why_link": "Why: go to the reason",
         "vs_partial": "Why Partial or not comparable", "vs_partial_note": "For each Armbian cell marked Partial, the node the feature needs that this branch's device tree leaves out or disables, or that no driver in its kernel claims. On edge and current, mainline-based kernels, that is a real gap in the tree. On a vendor kernel it only says the mainline description does not fit: vendor trees are written another way, so the hardware may well work there. Not comparable: mainline has the feature's node and the vendor tree has nothing at that place; the reason names the node and where mainline has it, so it can be looked for.",
         "view_source": "Show", "src_mainline": "Mainline {tag}", "src_branch": "Armbian {branch}",
         "armbian_view_note": "What Armbian's {branch} kernel package ships for each board: its own device tree, judged by the same rules, with the drivers that package builds. Boards Armbian does not build on {branch} are left out.",
@@ -283,7 +285,9 @@ T = {
         "vs_armbian": "主线与 Armbian", "mainline_col": "主线 {tag}",
         "vs_note": "每个功能用同样的方法分别判定：主线的设备树，以及 Armbian 每个分支为这块板子打包的设备树（{dtb}），驱动按那个内核实际编译的算。标记的格子和主线不同。edge 和 current 是和它们内核所基于的主线版本比的（current 6.18 对照 v6.18），所以那里的标记是 Armbian 的补丁，不是主线后来的改动；vendor 内核上往往只是设备树写法不同，主线有、vendor 设备树里没有的节点，格子里写“无法对比”。",
         "vs_only_diff": "只显示和主线不一样的行", "vs_differs": "和主线不同",
-        "vs_vendor_note": "近似：设备树是另一套", "vs_against": "对照主线 {tag}", "vs_no_tree": "Armbian {branches}：内核包里没有这块板子的设备树，所以没有可对比的。", "vs_na": "无法对比", "vs_na_title": "主线有这个节点，vendor 设备树里没有：它的写法不同，所以说明不了有没有这个功能", "why_link": "原因：跳到下面的说明",
+        "vs_vendor_note": "近似：设备树是另一套", "vs_against": "对照主线 {tag}", "badge": "徽章",
+        "badge_note": "可以贴到板子的 README 或 wiki 里：显示主线对这块板子描述了多少功能，随每个版本自动更新。",
+        "badge_alt": "{model} 的主线 Linux 支持", "vs_no_tree": "Armbian {branches}：内核包里没有这块板子的设备树，所以没有可对比的。", "vs_na": "无法对比", "vs_na_title": "主线有这个节点，vendor 设备树里没有：它的写法不同，所以说明不了有没有这个功能", "why_link": "原因：跳到下面的说明",
         "vs_partial": "为什么是部分或无法对比", "vs_partial_note": "Armbian 每个标为部分的格子：这个功能需要的节点，在这个分支的设备树里没有或没启用，或者它的内核里没有驱动匹配。edge 和 current 是基于主线的内核，这是设备树里真实的缺口；vendor 内核只说明主线的描述方式对不上，vendor 设备树的写法不同，硬件在那边很可能是能用的。无法对比：主线有这个功能的节点，vendor 设备树在对应位置什么也没有；原因里写出缺的节点和它在主线里的路径，可以自己去找。",
         "view_source": "查看", "src_mainline": "主线 {tag}", "src_branch": "Armbian {branch}",
         "armbian_view_note": "Armbian {branch} 内核包给每块板子带的东西：它自己的设备树，用同样的规则判断，驱动看这个包实际编进去的。Armbian 没有 {branch} 内核的板子不列出。",
@@ -445,6 +449,25 @@ FINDER_NEEDS = [
 
 # Allwinner's names do not sort by age: newest first by year of release.
 AW_YEAR = {"a523": 2023, "h616": 2020, "a100": 2020, "h6": 2017, "h5": 2016, "a64": 2015}
+
+
+def _text_w(text: str) -> int:
+    """Width of text in 11px Verdana, near enough for a badge (shields.io's
+    widths, rounded): narrow letters, wide ones, the rest."""
+    narrow, wide = set("fijlrtI.,:;!|()[]/ 1"), set("mwMW@%")
+    return int(sum(4 if c in narrow else 10 if c in wide else 7 for c in text)) + 10
+
+
+def badge_svg(label: str, value: str, title: str) -> str:
+    """A flat badge, two halves: grey label, brand-blue value."""
+    lw, vw = _text_w(label), _text_w(value)
+    w = lw + vw
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="20" role="img" aria-label="{e(title)}">'
+            f'<title>{e(title)}</title>'
+            f'<clipPath id="r"><rect width="{w}" height="20" rx="3" fill="#fff"/></clipPath><g clip-path="url(#r)">'
+            f'<rect width="{lw}" height="20" fill="#555"/><rect x="{lw}" width="{vw}" height="20" fill="#0066cc"/></g>'
+            f'<g fill="#fff" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11">'
+            f'<text x="{lw / 2:.1f}" y="14">{e(label)}</text><text x="{lw + vw / 2:.1f}" y="14">{e(value)}</text></g></svg>')
 
 
 def soc_order(soc: str) -> tuple:
@@ -1299,9 +1322,18 @@ class Site:
                 rail_items.append(("vs-why", t["vs_partial"]))
         if periph:
             rail_items.append(("peripherals", t["peripherals"]))
+        # a badge for the board's README, linking back here
+        page_url = SITE_URL + self.page_path("en", f"board/{b['id']}/")
+        badge_url = f"{SITE_URL}badge/{b['id']}.svg"
+        md = f"[![{t['badge_alt'].format(model=b['model'] or b['id'])}]({badge_url})]({page_url})"
+        badge = (f'<p class="card-note">{e(t["badge_note"])}</p>'
+                 f'<p><img src="{e(self.up(lang, rel))}badge/{e(b["id"])}.svg" alt="{e(t["badge_alt"].format(model=b["model"] or b["id"]))}"></p>'
+                 f'<pre class="badge-code"><code>{e(md)}</code></pre>')
         if notes:
             body += self.card("notes", t["notes"], f'<p class="card-note">{e(t["partial_notes"].format(tag=self.tag))}</p>{self.kv_targets(notes)}')
             rail_items.append(("notes", t["notes"]))
+        body += self.card("badge", t["badge"], badge)
+        rail_items.append(("badge", t["badge"]))
         feats = b["features"]
         desc = t["meta_board"].format(model=title, soc=b["soc"].upper(), tag=self.tag, since=self.since(lang, b["first_tag"], b.get("first_tag_exact")),
                                       n=sum(1 for v in feats.values() if v["level"] == "described"), total=len(feats))
@@ -1629,9 +1661,24 @@ class Site:
             for b in self.d["boards"]:
                 self.board(lang, b)
             n += 4 + len(self.socs()) + len(self.d["boards"]) + len(self.vendors())
+        self.badges()
         self.sitemap()
         (self.out / ".nojekyll").write_text("")
         return n
+
+    def badge_counts(self, b: dict) -> tuple[int, int]:
+        levels = [f["level"] for f in b["features"].values()]
+        return sum(1 for l in levels if l == "described"), sum(1 for l in levels if l != "absent")
+
+    def badges(self) -> None:
+        """badge/<board>.svg for every board: what mainline describes, at the
+        latest release, for a README to show and link back to the board."""
+        out = self.out / "badge"
+        out.mkdir(exist_ok=True)
+        for b in self.d["boards"]:
+            n, total = self.badge_counts(b)
+            (out / f"{b['id']}.svg").write_text(badge_svg(f"mainline {self.tag}", f"{n}/{total} described",
+                                                          f"{b['model'] or b['id']}: {n} of {total} features described in mainline {self.tag}"))
 
     def sitemap(self) -> None:
         """sitemap.xml lists every page with its other-language twin; robots.txt points to it."""

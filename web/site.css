@@ -696,3 +696,6 @@ th[aria-sort="descending"] .sort-desc { display: inline-block; }
     padding-inline: var(--pf-t--global--spacer--xs); margin-inline: calc(-1 * var(--pf-t--global--spacer--xs));
   }
 }
+.badge-code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--pf-t--global--font--size--body--sm);
+  padding: var(--pf-t--global--spacer--sm) var(--pf-t--global--spacer--md); border-radius: var(--pf-t--global--border--radius--small);
+  background: var(--pf-t--global--background--color--secondary--default); }
