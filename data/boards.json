@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-01T04:07:17+00:00",
+ "generated": "2026-12-01T04:11:19+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -10185,7 +10185,73 @@
      "since": "v6.4"
     }
    ],
-   "armbian": []
+   "armbian": [
+    {
+     "id": "nanopi-r2c",
+     "name": "NanoPi R2C",
+     "vendor": "friendlyelec",
+     "support": "community",
+     "maintainers": [],
+     "page": "https://armbian.com/boards/nanopi-r2c",
+     "image": "https://cache.armbian.com/images/272/nanopi-r2c.png",
+     "branches": {
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3328-nanopi-r2-rev06.dtb",
+       "features": {
+        "hdmi": "disabled",
+        "hdmi_audio": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "usb3": "described",
+        "usb2": "described",
+        "emmc": "disabled",
+        "sd": "described",
+        "sdio_wifi": "disabled",
+        "usbc_pd": "absent",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "disabled"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3328-nanopi-r2-rev06.dtb",
+       "features": {
+        "hdmi": "disabled",
+        "hdmi_audio": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "usb3": "described",
+        "usb2": "described",
+        "emmc": "disabled",
+        "sd": "described",
+        "sdio_wifi": "disabled",
+        "usbc_pd": "absent",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "disabled"
+       }
+      }
+     },
+     "link": {
+      "tier": "u",
+      "boot_fdt_file": "rockchip/rk3328-nanopi-r2-rev06.dtb"
+     }
+    }
+   ]
   },
   {
    "id": "rk3328-nanopi-r2c-plus",
@@ -10670,7 +10736,73 @@
      "since": "v6.1"
     }
    ],
-   "armbian": []
+   "armbian": [
+    {
+     "id": "nanopi-r2s",
+     "name": "NanoPi R2S",
+     "vendor": "friendlyelec",
+     "support": "community",
+     "maintainers": [],
+     "page": "https://armbian.com/boards/nanopi-r2s",
+     "image": "https://cache.armbian.com/images/272/nanopi-r2s.png",
+     "branches": {
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3328-nanopi-r2-rev00.dtb",
+       "features": {
+        "hdmi": "disabled",
+        "hdmi_audio": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "usb3": "described",
+        "usb2": "described",
+        "emmc": "disabled",
+        "sd": "described",
+        "sdio_wifi": "disabled",
+        "usbc_pd": "absent",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "disabled"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3328-nanopi-r2-rev00.dtb",
+       "features": {
+        "hdmi": "disabled",
+        "hdmi_audio": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "usb3": "described",
+        "usb2": "described",
+        "emmc": "disabled",
+        "sd": "described",
+        "sdio_wifi": "disabled",
+        "usbc_pd": "absent",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "disabled"
+       }
+      }
+     },
+     "link": {
+      "tier": "u",
+      "boot_fdt_file": "rockchip/rk3328-nanopi-r2-rev00.dtb"
+     }
+    }
+   ]
   },
   {
    "id": "rk3328-nanopi-r2s-plus",
@@ -10905,7 +11037,73 @@
      "since": "v6.12"
     }
    ],
-   "armbian": []
+   "armbian": [
+    {
+     "id": "nanopi-r2s-plus",
+     "name": "NanoPi R2S+",
+     "vendor": "friendlyelec",
+     "support": "community",
+     "maintainers": [],
+     "page": "https://armbian.com/boards/nanopi-r2s-plus",
+     "image": "https://cache.armbian.com/images/272/nanopi-r2s-plus.png",
+     "branches": {
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3328-nanopi-r2s-plus-rev00.dtb",
+       "features": {
+        "hdmi": "disabled",
+        "hdmi_audio": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "usb3": "described",
+        "usb2": "described",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "disabled",
+        "usbc_pd": "absent",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "disabled"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3328-nanopi-r2s-plus-rev00.dtb",
+       "features": {
+        "hdmi": "disabled",
+        "hdmi_audio": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "usb3": "described",
+        "usb2": "described",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "disabled",
+        "usbc_pd": "absent",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "disabled"
+       }
+      }
+     },
+     "link": {
+      "tier": "u",
+      "boot_fdt_file": "rockchip/rk3328-nanopi-r2s-plus-rev00.dtb"
+     }
+    }
+   ]
   },
   {
    "id": "rk3328-orangepi-r1-plus",
@@ -12300,7 +12498,7 @@
       }
      },
      "link": {
-      "tier": "override",
+      "tier": "u",
       "boot_fdt_file": null
      }
     }
@@ -12579,7 +12777,7 @@
       }
      },
      "link": {
-      "tier": "override",
+      "tier": "u",
       "boot_fdt_file": null
      }
     }
@@ -18377,81 +18575,7 @@
      "since": "v6.1"
     }
    ],
-   "armbian": [
-    {
-     "id": "khadas-edge",
-     "name": "Edge",
-     "vendor": "khadas",
-     "support": "community",
-     "maintainers": [],
-     "page": "https://armbian.com/boards/khadas-edge",
-     "image": "https://cache.armbian.com/images/272/khadas-edge.png",
-     "branches": {
-      "current": {
-       "package": "linux-image-current-rockchip64",
-       "kernel": "6.18.65",
-       "armbian_version": "26.11.4",
-       "kernel_major_minor": "6.18",
-       "mainline_tag": "v6.18",
-       "vendor_kernel": false,
-       "dtb": "rk3399-khadas-edge.dtb",
-       "features": {
-        "hdmi": "described",
-        "hdmi_audio": "described",
-        "dp": "disabled",
-        "edp": "disabled",
-        "dsi": "disabled",
-        "gpu": "described",
-        "vdec": "described",
-        "ethernet": "disabled",
-        "pcie": "disabled",
-        "usb3": "described",
-        "usb2": "described",
-        "usbc_pd": "absent",
-        "emmc": "described",
-        "sd": "described",
-        "sdio_wifi": "described",
-        "rtc": "described",
-        "thermal": "described",
-        "adc": "described"
-       }
-      },
-      "edge": {
-       "package": "linux-image-edge-rockchip64",
-       "kernel": "7.3.6",
-       "armbian_version": "26.11.4",
-       "kernel_major_minor": "7.3",
-       "mainline_tag": "v7.3",
-       "vendor_kernel": false,
-       "dtb": "rk3399-khadas-edge.dtb",
-       "features": {
-        "hdmi": "described",
-        "hdmi_audio": "described",
-        "dp": "disabled",
-        "edp": "disabled",
-        "dsi": "disabled",
-        "gpu": "described",
-        "vdec": "described",
-        "ethernet": "disabled",
-        "pcie": "disabled",
-        "usb3": "described",
-        "usb2": "described",
-        "usbc_pd": "absent",
-        "emmc": "described",
-        "sd": "described",
-        "sdio_wifi": "described",
-        "rtc": "described",
-        "thermal": "described",
-        "adc": "described"
-       }
-      }
-     },
-     "link": {
-      "tier": "override",
-      "boot_fdt_file": null
-     }
-    }
-   ]
+   "armbian": []
   },
   {
    "id": "rk3399-khadas-edge-captain",
@@ -19075,7 +19199,81 @@
      "since": "v6.1"
     }
    ],
-   "armbian": []
+   "armbian": [
+    {
+     "id": "khadas-edge",
+     "name": "Edge",
+     "vendor": "khadas",
+     "support": "community",
+     "maintainers": [],
+     "page": "https://armbian.com/boards/khadas-edge",
+     "image": "https://cache.armbian.com/images/272/khadas-edge.png",
+     "branches": {
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3399-khadas-edge-v.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "pcie": "described",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3399-khadas-edge-v.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "pcie": "described",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described"
+       }
+      }
+     },
+     "link": {
+      "tier": "u",
+      "boot_fdt_file": null
+     }
+    }
+   ]
   },
   {
    "id": "rk3399-kobol-helios64",
@@ -19508,7 +19706,7 @@
       }
      },
      "link": {
-      "tier": "override",
+      "tier": "2",
       "boot_fdt_file": null
      }
     }
@@ -20647,7 +20845,7 @@
       }
      },
      "link": {
-      "tier": "override",
+      "tier": "u",
       "boot_fdt_file": null
      }
     }
@@ -21315,7 +21513,7 @@
       }
      },
      "link": {
-      "tier": "override",
+      "tier": "u",
       "boot_fdt_file": null
      }
     }
@@ -21721,7 +21919,7 @@
       }
      },
      "link": {
-      "tier": "override",
+      "tier": "u",
       "boot_fdt_file": null
      }
     }
@@ -22426,7 +22624,81 @@
      "since": "v6.1"
     }
    ],
-   "armbian": []
+   "armbian": [
+    {
+     "id": "orangepi-rk3399",
+     "name": "Orange Pi RK3399",
+     "vendor": "xunlong",
+     "support": "community",
+     "maintainers": [],
+     "page": "https://armbian.com/boards/orangepi-rk3399",
+     "image": "https://cache.armbian.com/images/272/orangepi-rk3399.png",
+     "branches": {
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3399-orangepi.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "pcie": "described",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3399-orangepi.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "pcie": "described",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described"
+       }
+      }
+     },
+     "link": {
+      "tier": "u",
+      "boot_fdt_file": null
+     }
+    }
+   ]
   },
   {
    "id": "rk3399-pinebook-pro",
@@ -25206,7 +25478,7 @@
       }
      },
      "link": {
-      "tier": "override",
+      "tier": "u",
       "boot_fdt_file": null
      }
     }
@@ -28226,7 +28498,7 @@
       }
      },
      "link": {
-      "tier": "override",
+      "tier": "u",
       "boot_fdt_file": null
      }
     }
@@ -30082,6 +30354,32 @@
         "sdio_wifi": "described",
         "rtc": "described",
         "adc": "described"
+       },
+       "problems": {
+        "pcie": [
+         {
+          "kind": "missing",
+          "node": "pcie",
+          "path": "/soc/pcie@fe000000"
+         },
+         {
+          "kind": "missing",
+          "node": "combphy",
+          "path": "/soc/phy@ffdc0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/soc/usb@fe500000"
+         },
+         {
+          "kind": "missing",
+          "node": "combphy",
+          "path": "/soc/phy@ffdc0000"
+         }
+        ]
        }
       }
      },
@@ -30280,6 +30578,32 @@
         "sdio_wifi": "disabled",
         "rtc": "absent",
         "adc": "described"
+       },
+       "problems": {
+        "pcie": [
+         {
+          "kind": "missing",
+          "node": "pcie",
+          "path": "/soc/pcie@fe000000"
+         },
+         {
+          "kind": "missing",
+          "node": "combphy",
+          "path": "/soc/phy@ffdc0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/soc/usb@fe500000"
+         },
+         {
+          "kind": "missing",
+          "node": "combphy",
+          "path": "/soc/phy@ffdc0000"
+         }
+        ]
        }
       }
      },
@@ -30709,6 +31033,32 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "adc": "described"
+       },
+       "problems": {
+        "pcie": [
+         {
+          "kind": "missing",
+          "node": "pcie",
+          "path": "/soc/pcie@fe000000"
+         },
+         {
+          "kind": "missing",
+          "node": "combphy",
+          "path": "/soc/phy@ffdc0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/soc/usb@fe500000"
+         },
+         {
+          "kind": "missing",
+          "node": "combphy",
+          "path": "/soc/phy@ffdc0000"
+         }
+        ]
        }
       }
      },
@@ -30929,6 +31279,32 @@
         "sdio_wifi": "disabled",
         "rtc": "absent",
         "adc": "described"
+       },
+       "problems": {
+        "pcie": [
+         {
+          "kind": "missing",
+          "node": "pcie",
+          "path": "/soc/pcie@fe000000"
+         },
+         {
+          "kind": "missing",
+          "node": "combphy",
+          "path": "/soc/phy@ffdc0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/soc/usb@fe500000"
+         },
+         {
+          "kind": "missing",
+          "node": "combphy",
+          "path": "/soc/phy@ffdc0000"
+         }
+        ]
        }
       },
       "current": {
@@ -31186,6 +31562,32 @@
         "sdio_wifi": "disabled",
         "rtc": "absent",
         "adc": "described"
+       },
+       "problems": {
+        "pcie": [
+         {
+          "kind": "missing",
+          "node": "pcie",
+          "path": "/soc/pcie@fe000000"
+         },
+         {
+          "kind": "missing",
+          "node": "combphy",
+          "path": "/soc/phy@ffdc0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/soc/usb@fe500000"
+         },
+         {
+          "kind": "missing",
+          "node": "combphy",
+          "path": "/soc/phy@ffdc0000"
+         }
+        ]
        }
       },
       "current": {
@@ -35496,6 +35898,17 @@
           "kind": "nodriver",
           "node": "vpu",
           "compatible": "rockchip,rk3568-vpu"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fcc00000"
+         },
+         {
+          "kind": "missing",
+          "node": "combphy0"
          }
         ]
        }
@@ -43973,6 +44386,17 @@
           "kind": "nodriver",
           "node": "vpu",
           "compatible": "rockchip,rk3568-vpu"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fcc00000"
+         },
+         {
+          "kind": "missing",
+          "node": "combphy0"
          }
         ]
        }
@@ -54786,6 +55210,13 @@
           "node": "vpu",
           "compatible": "rockchip,rk3568-vpu"
          }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fcc00000"
+         }
         ]
        }
       }
@@ -55674,6 +56105,13 @@
           "kind": "nodriver",
           "node": "vpu",
           "compatible": "rockchip,rk3568-vpu"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fcc00000"
          }
         ]
        }
@@ -56839,6 +57277,25 @@
           "kind": "missing",
           "node": "mipidcphy"
          }
+        ],
+        "vdec": [
+         {
+          "kind": "missing",
+          "node": "vdec",
+          "path": "/soc/video-codec@27b00000"
+         },
+         {
+          "kind": "missing",
+          "node": "vdec_mmu",
+          "path": "/soc/iommu@27b00800"
+         }
+        ],
+        "ufs": [
+         {
+          "kind": "missing",
+          "node": "ufshc",
+          "path": "/soc/ufshc@2a2d0000"
+         }
         ]
        }
       }
@@ -57691,6 +58148,33 @@
         "thermal": "described",
         "adc": "described",
         "rng": "described"
+       },
+       "problems": {
+        "vdec": [
+         {
+          "kind": "missing",
+          "node": "vdec",
+          "path": "/soc/video-codec@27b00000"
+         },
+         {
+          "kind": "missing",
+          "node": "vdec_mmu",
+          "path": "/soc/iommu@27b00800"
+         }
+        ],
+        "usbc_pd": [
+         {
+          "kind": "nomatch",
+          "node": "/soc/i2c@27300000/usb-typec@22"
+         }
+        ],
+        "ufs": [
+         {
+          "kind": "missing",
+          "node": "ufshc",
+          "path": "/soc/ufshc@2a2d0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -58222,6 +58706,27 @@
         "thermal": "described",
         "adc": "described",
         "rng": "described"
+       },
+       "problems": {
+        "vdec": [
+         {
+          "kind": "missing",
+          "node": "vdec",
+          "path": "/soc/video-codec@27b00000"
+         },
+         {
+          "kind": "missing",
+          "node": "vdec_mmu",
+          "path": "/soc/iommu@27b00800"
+         }
+        ],
+        "ufs": [
+         {
+          "kind": "missing",
+          "node": "ufshc",
+          "path": "/soc/ufshc@2a2d0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -58341,6 +58846,27 @@
         "thermal": "described",
         "adc": "described",
         "rng": "described"
+       },
+       "problems": {
+        "vdec": [
+         {
+          "kind": "missing",
+          "node": "vdec",
+          "path": "/soc/video-codec@27b00000"
+         },
+         {
+          "kind": "missing",
+          "node": "vdec_mmu",
+          "path": "/soc/iommu@27b00800"
+         }
+        ],
+        "ufs": [
+         {
+          "kind": "missing",
+          "node": "ufshc",
+          "path": "/soc/ufshc@2a2d0000"
+         }
+        ]
        }
       }
      },
@@ -60034,6 +60560,33 @@
         "thermal": "described",
         "adc": "described",
         "rng": "described"
+       },
+       "problems": {
+        "vdec": [
+         {
+          "kind": "missing",
+          "node": "vdec",
+          "path": "/soc/video-codec@27b00000"
+         },
+         {
+          "kind": "missing",
+          "node": "vdec_mmu",
+          "path": "/soc/iommu@27b00800"
+         }
+        ],
+        "usbc_pd": [
+         {
+          "kind": "nomatch",
+          "node": "/soc/i2c@2ac50000/typec@22"
+         }
+        ],
+        "ufs": [
+         {
+          "kind": "missing",
+          "node": "ufshc",
+          "path": "/soc/ufshc@2a2d0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -60898,6 +61451,22 @@
         "thermal": "described",
         "adc": "described",
         "rng": "described"
+       },
+       "problems": {
+        "dp": [
+         {
+          "kind": "missing",
+          "node": "dp",
+          "path": "/soc/dp@27e40000"
+         }
+        ],
+        "edp": [
+         {
+          "kind": "missing",
+          "node": "edp",
+          "path": "/soc/edp@27dc0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -60966,6 +61535,27 @@
         "thermal": "described",
         "adc": "described",
         "rng": "described"
+       },
+       "problems": {
+        "vdec": [
+         {
+          "kind": "missing",
+          "node": "vdec",
+          "path": "/soc/video-codec@27b00000"
+         },
+         {
+          "kind": "missing",
+          "node": "vdec_mmu",
+          "path": "/soc/iommu@27b00800"
+         }
+        ],
+        "ufs": [
+         {
+          "kind": "missing",
+          "node": "ufshc",
+          "path": "/soc/ufshc@2a2d0000"
+         }
+        ]
        }
       }
      },
@@ -61380,6 +61970,27 @@
         "thermal": "described",
         "adc": "described",
         "rng": "described"
+       },
+       "problems": {
+        "vdec": [
+         {
+          "kind": "missing",
+          "node": "vdec",
+          "path": "/soc/video-codec@27b00000"
+         },
+         {
+          "kind": "missing",
+          "node": "vdec_mmu",
+          "path": "/soc/iommu@27b00800"
+         }
+        ],
+        "ufs": [
+         {
+          "kind": "missing",
+          "node": "ufshc",
+          "path": "/soc/ufshc@2a2d0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -62322,6 +62933,27 @@
         "thermal": "described",
         "adc": "described",
         "rng": "described"
+       },
+       "problems": {
+        "vdec": [
+         {
+          "kind": "missing",
+          "node": "vdec",
+          "path": "/soc/video-codec@27b00000"
+         },
+         {
+          "kind": "missing",
+          "node": "vdec_mmu",
+          "path": "/soc/iommu@27b00800"
+         }
+        ],
+        "ufs": [
+         {
+          "kind": "missing",
+          "node": "ufshc",
+          "path": "/soc/ufshc@2a2d0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -62934,6 +63566,34 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ]
        }
       },
       "current": {
@@ -62971,6 +63631,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -63555,6 +64229,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -63629,6 +64317,41 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "hdmi_rx": [
+         {
+          "kind": "missing",
+          "node": "hdmi_receiver",
+          "path": "/hdmi_receiver@fdee0000"
+         }
+        ],
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ]
        }
       }
      },
@@ -63683,6 +64406,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -63757,6 +64494,41 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "hdmi_rx": [
+         {
+          "kind": "missing",
+          "node": "hdmi_receiver",
+          "path": "/hdmi_receiver@fdee0000"
+         }
+        ],
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ]
        }
       }
      },
@@ -64267,6 +65039,41 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "hdmi_rx": [
+         {
+          "kind": "missing",
+          "node": "hdmi_receiver",
+          "path": "/hdmi_receiver@fdee0000"
+         }
+        ],
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ]
        }
       }
      },
@@ -65408,6 +66215,41 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "hdmi_rx": [
+         {
+          "kind": "missing",
+          "node": "hdmi_receiver",
+          "path": "/hdmi_receiver@fdee0000"
+         }
+        ],
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ]
        }
       }
      },
@@ -68072,6 +68914,47 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "hdmi_rx": [
+         {
+          "kind": "missing",
+          "node": "hdmi_receiver",
+          "path": "/hdmi_receiver@fdee0000"
+         }
+        ],
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ],
+        "usbc_pd": [
+         {
+          "kind": "nomatch",
+          "node": "/i2c@fec80000/usb-typec@22"
+         }
+        ]
        }
       }
      },
@@ -68606,6 +69489,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -68680,6 +69577,41 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "hdmi_rx": [
+         {
+          "kind": "missing",
+          "node": "hdmi_receiver",
+          "path": "/hdmi_receiver@fdee0000"
+         }
+        ],
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ]
        }
       }
      },
@@ -70730,6 +71662,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -70804,6 +71750,47 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "hdmi_rx": [
+         {
+          "kind": "missing",
+          "node": "hdmi_receiver",
+          "path": "/hdmi_receiver@fdee0000"
+         }
+        ],
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ],
+        "usbc_pd": [
+         {
+          "kind": "nomatch",
+          "node": "/i2c@fec80000/usb-typec@22"
+         }
+        ]
        }
       }
      },
@@ -71345,6 +72332,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -71419,6 +72420,47 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "hdmi_rx": [
+         {
+          "kind": "missing",
+          "node": "hdmi_receiver",
+          "path": "/hdmi_receiver@fdee0000"
+         }
+        ],
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ],
+        "usbc_pd": [
+         {
+          "kind": "nomatch",
+          "node": "/i2c@fec80000/usb-typec@22"
+         }
+        ]
        }
       }
      },
@@ -72494,6 +73536,41 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "hdmi_rx": [
+         {
+          "kind": "missing",
+          "node": "hdmi_receiver",
+          "path": "/hdmi_receiver@fdee0000"
+         }
+        ],
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ]
        }
       },
       "current": {
@@ -72531,6 +73608,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -73111,6 +74202,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -73185,6 +74290,47 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "hdmi_rx": [
+         {
+          "kind": "missing",
+          "node": "hdmi_receiver",
+          "path": "/hdmi_receiver@fdee0000"
+         }
+        ],
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ],
+        "usbc_pd": [
+         {
+          "kind": "nomatch",
+          "node": "/i2c@fec80000/usb-typec@22"
+         }
+        ]
        }
       }
      },
@@ -73710,6 +74856,41 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "hdmi_rx": [
+         {
+          "kind": "missing",
+          "node": "hdmi_receiver",
+          "path": "/hdmi_receiver@fdee0000"
+         }
+        ],
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ]
        }
       },
       "current": {
@@ -73747,6 +74928,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -75295,6 +76490,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -75369,6 +76578,47 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "hdmi_rx": [
+         {
+          "kind": "missing",
+          "node": "hdmi_receiver",
+          "path": "/hdmi_receiver@fdee0000"
+         }
+        ],
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ],
+        "usbc_pd": [
+         {
+          "kind": "nomatch",
+          "node": "/i2c@feca0000/usb-typec@22"
+         }
+        ]
        }
       }
      },
@@ -75977,6 +77227,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -76051,6 +77315,41 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "hdmi_rx": [
+         {
+          "kind": "missing",
+          "node": "hdmi_receiver",
+          "path": "/hdmi_receiver@fdee0000"
+         }
+        ],
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ]
        }
       }
      },
@@ -76566,6 +77865,41 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "hdmi_rx": [
+         {
+          "kind": "missing",
+          "node": "hdmi_receiver",
+          "path": "/hdmi_receiver@fdee0000"
+         }
+        ],
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ]
        }
       },
       "current": {
@@ -76603,6 +77937,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -77154,6 +78502,41 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "hdmi_rx": [
+         {
+          "kind": "missing",
+          "node": "hdmi_receiver",
+          "path": "/hdmi_receiver@fdee0000"
+         }
+        ],
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ]
        }
       },
       "current": {
@@ -77191,6 +78574,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -78889,6 +80286,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "disabled"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -78963,6 +80374,41 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "hdmi_rx": [
+         {
+          "kind": "missing",
+          "node": "hdmi_receiver",
+          "path": "/hdmi_receiver@fdee0000"
+         }
+        ],
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ]
        }
       }
      },
@@ -80394,6 +81840,47 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "hdmi_rx": [
+         {
+          "kind": "missing",
+          "node": "hdmi_receiver",
+          "path": "/hdmi_receiver@fdee0000"
+         }
+        ],
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ],
+        "usbc_pd": [
+         {
+          "kind": "nomatch",
+          "node": "/i2c@fec80000/usb-typec@22"
+         }
+        ]
        }
       },
       "current": {
@@ -80431,6 +81918,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -82573,6 +84074,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -83231,6 +84746,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -83305,6 +84834,34 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ]
        }
       }
      },
@@ -83801,6 +85358,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -84374,6 +85945,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -84454,6 +86039,32 @@
          {
           "kind": "disabled",
           "node": "hdptxphy0"
+         }
+        ],
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
          }
         ]
        }
@@ -84992,6 +86603,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -85072,6 +86697,32 @@
          {
           "kind": "disabled",
           "node": "hdptxphy0"
+         }
+        ],
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
          }
         ]
        }
@@ -85608,6 +87259,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -86205,6 +87870,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -86279,6 +87958,40 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ],
+        "usbc_pd": [
+         {
+          "kind": "nomatch",
+          "node": "/i2c@fec80000/usb-typec@22"
+         }
+        ]
        }
       }
      },
@@ -86793,6 +88506,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -86867,6 +88594,34 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ]
        }
       }
      },
@@ -87447,6 +89202,40 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ],
+        "usbc_pd": [
+         {
+          "kind": "nomatch",
+          "node": "/i2c@fec80000/usb-typec@22"
+         }
+        ]
        }
       }
      },
@@ -88404,6 +90193,40 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ],
+        "usbc_pd": [
+         {
+          "kind": "nomatch",
+          "node": "/i2c@fec80000/usb-typec@22"
+         }
+        ]
        }
       },
       "edge": {
@@ -88493,6 +90316,40 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ],
+        "usbc_pd": [
+         {
+          "kind": "nomatch",
+          "node": "/i2c@fec80000/usb-typec@22"
+         }
+        ]
        }
       }
      },
@@ -89015,6 +90872,34 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ]
        }
       },
       "current": {
@@ -89052,6 +90937,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       }
      },
@@ -89668,6 +91567,20 @@
         "rtc": "absent",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -89742,6 +91655,34 @@
         "rtc": "absent",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ]
        }
       }
      },
@@ -90292,6 +92233,40 @@
         "rtc": "absent",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ],
+        "rtc": [
+         {
+          "kind": "nomatch",
+          "node": "/i2c@fead0000/rtc@51"
+         }
+        ]
        }
       },
       "current": {
@@ -90329,6 +92304,20 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ]
        }
       },
       "edge": {
@@ -91845,99 +93834,6 @@
    }
   },
   {
-   "id": "nanopi-r2c",
-   "name": "NanoPi R2C",
-   "vendor": "friendlyelec",
-   "support": "community",
-   "maintainers": [],
-   "page": "https://armbian.com/boards/nanopi-r2c",
-   "image": "https://cache.armbian.com/images/272/nanopi-r2c.png",
-   "branches": {
-    "current": {
-     "package": "linux-image-current-rockchip64",
-     "kernel": "6.18.65",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "6.18",
-     "mainline_tag": "v6.18",
-     "vendor_kernel": false
-    },
-    "edge": {
-     "package": "linux-image-edge-rockchip64",
-     "kernel": "7.3.6",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "7.3",
-     "mainline_tag": "v7.3",
-     "vendor_kernel": false
-    }
-   },
-   "link": {
-    "tier": "none",
-    "boot_fdt_file": "rockchip/rk3328-nanopi-r2-rev06.dtb"
-   }
-  },
-  {
-   "id": "nanopi-r2s",
-   "name": "NanoPi R2S",
-   "vendor": "friendlyelec",
-   "support": "community",
-   "maintainers": [],
-   "page": "https://armbian.com/boards/nanopi-r2s",
-   "image": "https://cache.armbian.com/images/272/nanopi-r2s.png",
-   "branches": {
-    "current": {
-     "package": "linux-image-current-rockchip64",
-     "kernel": "6.18.65",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "6.18",
-     "mainline_tag": "v6.18",
-     "vendor_kernel": false
-    },
-    "edge": {
-     "package": "linux-image-edge-rockchip64",
-     "kernel": "7.3.6",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "7.3",
-     "mainline_tag": "v7.3",
-     "vendor_kernel": false
-    }
-   },
-   "link": {
-    "tier": "none",
-    "boot_fdt_file": "rockchip/rk3328-nanopi-r2-rev00.dtb"
-   }
-  },
-  {
-   "id": "nanopi-r2s-plus",
-   "name": "NanoPi R2S+",
-   "vendor": "friendlyelec",
-   "support": "community",
-   "maintainers": [],
-   "page": "https://armbian.com/boards/nanopi-r2s-plus",
-   "image": "https://cache.armbian.com/images/272/nanopi-r2s-plus.png",
-   "branches": {
-    "current": {
-     "package": "linux-image-current-rockchip64",
-     "kernel": "6.18.65",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "6.18",
-     "mainline_tag": "v6.18",
-     "vendor_kernel": false
-    },
-    "edge": {
-     "package": "linux-image-edge-rockchip64",
-     "kernel": "7.3.6",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "7.3",
-     "mainline_tag": "v7.3",
-     "vendor_kernel": false
-    }
-   },
-   "link": {
-    "tier": "none",
-    "boot_fdt_file": "rockchip/rk3328-nanopi-r2s-plus-rev00.dtb"
-   }
-  },
-  {
    "id": "nanopi-r3s-lts",
    "name": "NanoPi R3S LTS",
    "vendor": "friendlyelec",
@@ -92171,37 +94067,6 @@
    }
   },
   {
-   "id": "orangepi-rk3399",
-   "name": "Orange Pi RK3399",
-   "vendor": "xunlong",
-   "support": "community",
-   "maintainers": [],
-   "page": "https://armbian.com/boards/orangepi-rk3399",
-   "image": "https://cache.armbian.com/images/272/orangepi-rk3399.png",
-   "branches": {
-    "current": {
-     "package": "linux-image-current-rockchip64",
-     "kernel": "6.18.65",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "6.18",
-     "mainline_tag": "v6.18",
-     "vendor_kernel": false
-    },
-    "edge": {
-     "package": "linux-image-edge-rockchip64",
-     "kernel": "7.3.6",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "7.3",
-     "mainline_tag": "v7.3",
-     "vendor_kernel": false
-    }
-   },
-   "link": {
-    "tier": "none",
-    "boot_fdt_file": null
-   }
-  },
-  {
    "id": "orangepi3b",
    "name": "Orange Pi 3B",
    "vendor": "xunlong",
@@ -92236,7 +94101,7 @@
     }
    },
    "link": {
-    "tier": "override",
+    "tier": "none",
     "boot_fdt_file": null
    }
   },
@@ -92269,7 +94134,7 @@
     }
    },
    "link": {
-    "tier": "override",
+    "tier": "none",
     "boot_fdt_file": null
    }
   },
