@@ -763,13 +763,33 @@
     background(true);
     if (chosen) chosen.focus();
   });
+  // The other language's page has the same sections: go to the one being
+  // read, and as far into it, with the same query (the compare page's boards)
+  function go(href) {
+    var main = document.querySelector('.pf-v6-c-page__main');
+    var top = main && main.scrollHeight > main.clientHeight + 1 ? main.getBoundingClientRect().top : 0;
+    var here = null;
+    Array.prototype.forEach.call(document.querySelectorAll('section.section[id]'), function (sec) {
+      if (sec.getBoundingClientRect().top - top <= 80) here = sec;
+    });
+    var url = href.split('#')[0] + location.search;
+    if (here) {
+      try {
+        sessionStorage.setItem('lang-pos', JSON.stringify({ to: new URL(url, location.href).pathname, id: here.id,
+          off: top - here.getBoundingClientRect().top }));
+      } catch (e) {
+        url += '#' + here.id;  // no storage: the anchor alone still lands on the section
+      }
+    }
+    window.location.href = url;
+  }
   items.forEach(function (b) {
     b.addEventListener('click', function () { pick(b); });
-    b.addEventListener('dblclick', function () { window.location.href = b.getAttribute('data-href'); });
+    b.addEventListener('dblclick', function () { go(b.getAttribute('data-href')); });
   });
   document.getElementById('lang-select').addEventListener('click', function () {
     if (!chosen || chosen.hasAttribute('data-current')) { close(); return; }
-    window.location.href = chosen.getAttribute('data-href');
+    go(chosen.getAttribute('data-href'));
   });
   dlg.addEventListener('click', function (e) {
     if (e.target === dlg || e.target.classList.contains('pf-v6-l-bullseye')) close();
@@ -1004,4 +1024,22 @@
   slots.forEach(function (s) { s.addEventListener('change', draw); });
   only.addEventListener('change', function () { table.classList.toggle('only-diff', only.checked); });
   fetch(root.dataset.src).then(function (r) { return r.json(); }).then(function (d) { data = d; draw(); });
+})();
+
+/* ---- after a language switch: back to the same place in the section --------- */
+(function () {
+  var pos = null;
+  try { pos = JSON.parse(sessionStorage.getItem('lang-pos') || 'null'); sessionStorage.removeItem('lang-pos'); } catch (e) { return; }
+  if (!pos) return;
+  var strip = function (p) { return p.replace(/index\.html$/, ''); };
+  if (strip(pos.to) !== strip(location.pathname)) return;
+  var sec = document.getElementById(pos.id);
+  if (!sec) return;
+  // the page's main area scrolls on wide screens, the window on narrow ones
+  window.requestAnimationFrame(function () {
+    var main = document.querySelector('.pf-v6-c-page__main');
+    var box = main && main.scrollHeight > main.clientHeight + 1 ? main : document.scrollingElement;
+    var top = box === main ? main.getBoundingClientRect().top : 0;
+    box.scrollTop += sec.getBoundingClientRect().top - top + pos.off;
+  });
 })();
