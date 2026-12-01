@@ -1056,15 +1056,17 @@ class Site:
                 if v.get("features")]
         vs = ""
         if cols:
-            def vcell(lvl, differs, why=None, na=False):
+            def vcell(lvl, differs, why=None, na=False, gap=False):
                 if lvl is None or lvl == "absent":
                     # a vendor tree that lacks the node mainline has is written
-                    # another way, not known to lack the feature
-                    if na:
-                        text = e(t["vs_na"])
+                    # another way, not known to lack the feature; a mainline-
+                    # based tree that lacks it really has no node (gap)
+                    if na or gap:
+                        text = e(t["vs_na"] if na else t["no_node"])
                         if why:  # links to which node it lacks, as Partial links to its reason
                             text = f'<a class="why-link" href="#{e(why)}" title="{e(t["why_link"])}">{text}</a>'
-                        return f'<td class="pf-v6-c-table__td level-na" title="{e(t["vs_na_title"])}">{text}</td>'
+                        title = f' title="{e(t["vs_na_title"])}"' if na else ""
+                        return f'<td class="pf-v6-c-table__td level-na{" differs" if gap else ""}"{title}>{text}</td>'
                     return '<td class="pf-v6-c-table__td"></td>'
                 icon = f'<span class="status-icon">{LEVEL_ICON[lvl]}</span>' if lvl in LEVEL_ICON else ""
                 mark = f' title="{e(t["vs_differs"])}"' if differs else ""
@@ -1082,7 +1084,8 @@ class Site:
                     any_diff |= d
                     na = bool(v.get("vendor_kernel")) and (lv or "absent") == "absent" and ml != "absent"
                     has_why = f["id"] in v.get("problems", {})
-                    cells += vcell(lv, d and not na, f'why-{br}-{f["id"]}' if has_why else None, na)
+                    gap = not na and has_why and (lv or "absent") == "absent"
+                    cells += vcell(lv, d and not na, f'why-{br}-{f["id"]}' if has_why else None, na, gap)
                 ml_cell = vcell(ml, False, "why-mainline-" + f["id"])
                 vrows.append(f'<tr class="pf-v6-c-table__tr"{" data-differs" if any_diff else ""}><th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="row">{e(fname(f, lang))}</th>'
                              f'{ml_cell}{cells}</tr>')
