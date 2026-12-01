@@ -569,6 +569,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
                      for soc, fm in feature_maps.items()},
         "socs": {soc: fm.get("title", soc.upper()) for soc, fm in feature_maps.items()},
         "soc_support": {soc: soc_support(fm, tags, data, judged[soc]) for soc, fm in feature_maps.items()},
+        "lts": lts_branches(cache),
         "soc_spec": {k: v for k, v in _soc_spec(cache).items() if k != "boards"},
         "dtsi_users": _dtsi_users(cache, boards),
         "releases": releases(boards, tags),
@@ -619,6 +620,32 @@ def _dtsi_users(cache: Path, boards: list) -> dict:
         for f in _files(b["includes"]) - {b["includes"][0]} if b.get("includes") else ():
             out.setdefault(f, []).append(b["id"])
     return {f: sorted(v) for f, v in sorted(out.items())}
+
+
+RELEASES = "https://www.kernel.org/releases.json"
+
+
+def lts_branches(cache: Path) -> list[dict]:
+    """The longterm kernels kernel.org still maintains, from its releases.json;
+    the last list read (cache/kernel-releases.json) if it does not answer."""
+    import urllib.request
+    path = cache / "kernel-releases.json"
+    try:
+        req = urllib.request.Request(RELEASES, headers={"User-Agent": "sbc-mainline/1.0"})
+        with urlopen(req, timeout=30) as r:
+            rel = json.load(r)["releases"]
+        out = [{"branch": ".".join(x["version"].split(".")[:2]), "version": x["version"], "date": x["released"].get("isodate")}
+               for x in rel if x["moniker"] == "longterm" and not x["iseol"]]
+        if not out:
+            raise ValueError("no longterm kernels listed")
+        path.write_text(json.dumps(out, indent=1) + "\n")
+        return out
+    except Exception as ex:  # noqa: BLE001 - the last list stands meanwhile
+        warn(f"kernel.org releases not read ({type(ex).__name__}: {ex}); keeping the last list")
+        try:
+            return json.loads(path.read_text())
+        except (OSError, ValueError):
+            return []
 
 
 def _soc_spec(cache: Path) -> dict:

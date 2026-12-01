@@ -65,6 +65,12 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "Vendor", "filter_armbian": "Armbian support", "filter_search": "Search",
         "filter_cover": "Mainline covers Armbian", "cover_opts": {"covers": "Covers", "missing": "Missing features", "unknown": "Cannot say"},
         "cov_term": "Mainline covers Armbian",
+        "life": "Lifecycle",
+        "life_note": "The longterm kernels kernel.org still maintains, and whether each carries this board. Each is judged by the device tree of its own release (6.12 LTS by v6.12): stable updates take fixes, not new board support.",
+        "life_lts": "{branch} LTS", "life_no": "Not carried: the board arrived in {since}.",
+        "life_same": "Carried (now {version}); the same features described as in {tag}.",
+        "life_less": "Carried (now {version}); compared with {tag} it lacks: {items}.",
+        "life_armbian": "Armbian support", "life_no_armbian": "Not built by Armbian",
         "use": "Data and badges", "use_sub": "Using these results somewhere else: a badge for a README, a feed per board, the data files.",
         "use_badge": "Badges",
         "use_badge_body": "Each board has a badge at {url}. It says whether mainline describes every feature Armbian describes for the board (covers Armbian), or how many it still lacks; where Armbian has no vendor kernel to compare with, the release the board arrived in. It updates with each release. Each board page has its own Markdown to copy.",
@@ -297,6 +303,12 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "厂商", "filter_armbian": "Armbian 支持", "filter_search": "搜索",
         "filter_cover": "主线覆盖 Armbian", "cover_opts": {"covers": "已覆盖", "missing": "还差功能", "unknown": "无法判断"},
         "cov_term": "主线覆盖 Armbian",
+        "life": "生命周期",
+        "life_note": "kernel.org 还在维护的长期支持（LTS）内核，以及每个是否包含这块板子。每个都按它自己那个正式版的设备树判定（6.12 LTS 按 v6.12）：stable 更新只收修复，不加新的板子支持。",
+        "life_lts": "{branch} LTS", "life_no": "不包含：这块板子 {since} 才进入主线。",
+        "life_same": "包含（目前 {version}）；已描述的功能和 {tag} 相同。",
+        "life_less": "包含（目前 {version}）；和 {tag} 比少：{items}。",
+        "life_armbian": "Armbian 支持等级", "life_no_armbian": "Armbian 不构建",
         "use": "数据和徽章", "use_sub": "在别处用这些结果：README 里的徽章、每块板子的订阅、数据文件。",
         "use_badge": "徽章",
         "use_badge_body": "每块板子都有一个徽章，地址是 {url}。它显示主线是否描述了 Armbian 为这块板描述的全部功能（covers Armbian），或者还差几项；Armbian 没有 vendor 内核可以对照时，显示板子从哪个版本进入主线。随每个版本自动更新。每块板子的页面上都有它自己的 Markdown 代码可以复制。",
@@ -1406,6 +1418,7 @@ class Site:
         body = self.head(title, t["board_sub"].format(soc=b["soc"].upper(), since=self.since(lang, b["first_tag"], b.get("first_tag_exact"))), action=compare + search + feed) + self.card("summary", t["summary"], summary) \
             + self.card("profile", t["prof"], self.profile(lang, b)) \
             + (self.card("io", t["io"], self.interfaces(lang, b)) if b.get("io") else "") \
+            + self.card("life", t["life"], self.lifecycle(lang, b)) \
             + self.card("armbian", t["armbian"], armbian) + self.card("features", t["features"], matrix)
         # Mainline and Armbian, side by side
         arm = max(b["armbian"], key=lambda a: sum(1 for v in a["branches"].values() if v.get("features")), default=None)
@@ -1534,7 +1547,7 @@ class Site:
                   f'<tbody class="pf-v6-c-table__tbody">{"".join(prow)}</tbody></table>') if prow else ""
         if periph:
             body += self.card("peripherals", t["peripherals"], periph, str(len(prow)))
-        rail_items = [("summary", t["summary"]), ("profile", t["prof"])] + ([("io", t["io"])] if b.get("io") else []) + [("armbian", t["armbian"]), ("features", t["features"])]
+        rail_items = [("summary", t["summary"]), ("profile", t["prof"])] + ([("io", t["io"])] if b.get("io") else []) + [("life", t["life"]), ("armbian", t["armbian"]), ("features", t["features"])]
         if vs:
             rail_items.append(("vs-armbian", t["vs_armbian"]))
             if 'id="vs-why"' in body:
@@ -1777,6 +1790,39 @@ class Site:
         cards = [("badges", t["use_badge"], badge), ("feeds", t["use_feed"], feed), ("files", t["use_files"], data), ("report", t["use_report"], report)]
         body = self.head(t["use"], "", t["use_sub"]) + "".join(self.card(i, n, c) for i, n, c in cards)
         self.write(lang, rel, self.shell(lang, rel, t["use"], body, rail=self.rail(lang, [(i, n) for i, n, _ in cards]), description=t["use_sub"]))
+
+    def level_at(self, feat: dict, tag: str) -> str:
+        """A feature's level for a board at a release, from its changes."""
+        tags = self.d["sources"]["kernel_tags"]
+        if tag not in tags:
+            return feat["level"]
+        lvl = "absent"
+        for t_, l_ in feat.get("changes", []):
+            if tags.index(t_) <= tags.index(tag):
+                lvl = l_
+        return lvl
+
+    def lifecycle(self, lang: str, b: dict) -> str:
+        """Which maintained LTS kernels carry the board, and Armbian's support level."""
+        t, tags = T[lang], self.d["sources"]["kernel_tags"]
+        lts = self.d.get("lts") or []
+        names = {f["id"]: fname(f, lang) for f in self.d["features"][b["soc_family"]]}
+        rows = []
+        for x in sorted(lts, key=lambda x: [int(p) for p in x["branch"].split(".")], reverse=True):
+            tag = "v" + x["branch"]
+            if tag not in tags:
+                continue  # older than the scan: not judged
+            if b["first_tag"] in tags and tags.index(b["first_tag"]) > tags.index(tag):
+                v = t["life_no"].format(since=b["first_tag"])
+            else:
+                less = [names.get(fid, fid) for fid, st in b["features"].items()
+                        if st["level"] == "described" and self.level_at(st, tag) != "described"]
+                v = (t["life_less"].format(version=x["version"], tag=self.tag, items=t["list_sep"].join(less)) if less
+                     else t["life_same"].format(version=x["version"], tag=self.tag))
+            rows.append((t["life_lts"].format(branch=x["branch"]), e(v)))
+        rows.append((t["life_armbian"], e(t["list_sep"].join(f'{a["name"] or a["id"]}: {support(a["support"], lang)}' for a in b["armbian"]))
+                     if b["armbian"] else e(t["life_no_armbian"])))
+        return f'<p class="card-note">{e(t["life_note"])}</p>' + self.kv(rows)
 
     def board_spec(self, b: dict) -> dict:
         return ((self.d.get("soc_spec") or {}).get("socs", {}).get(b["soc_family"]) or {}).get(b["soc"]) or {}
