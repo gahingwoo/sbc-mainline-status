@@ -27,11 +27,32 @@ def load_features(path: Path) -> dict:
 
 
 def load_cache(cache: Path) -> tuple[list[str], dict[str, dict]]:
-    data = {}
+    """Every scanned tag. A file made by other scan code is used, since
+    dropping the tag would shift every "since" by a release, but it is a
+    warning: scan re-extracts it on the next run that can fetch the tag."""
+    from .fingerprint import scan_code
+    from .log import warn
+    data, stale = {}, []
     for f in cache.glob("v*.json.gz"):
         d = json.loads(gzip.decompress(f.read_bytes()))
         data[d["tag"]] = d
+        if d.get("code") != scan_code():
+            stale.append(d["tag"])
+    if stale:
+        warn(f"cache for {', '.join(sorted(stale, key=tag_key))} was made by other scan code; "
+             "results use it until a rescan of those tags succeeds")
     tags = sorted(data, key=tag_key)
+    # A board whose dts fails to compile in a release (a dtc or header problem
+    # on our side, or upstream) is not a board that was removed: it keeps the
+    # previous release's tree for that release, and that is a warning.
+    carried = []
+    for prev, tag in zip(tags, tags[1:]):
+        for dts in data[tag].get("errors", {}):
+            if dts not in data[tag]["boards"] and dts in data[prev]["boards"]:
+                data[tag]["boards"][dts] = {**data[prev]["boards"][dts], "carried_from": data[prev]["boards"][dts].get("carried_from", prev)}
+                carried.append(f"{dts} in {tag}")
+    if carried:
+        warn("failed to compile, previous release's tree used: " + "; ".join(carried))
     return tags, data
 
 
@@ -115,11 +136,15 @@ def _judge_board_node(spec: dict, board: dict, drivers: dict) -> dict:
     c_re = re.compile(spec["compatible_re"]) if "compatible_re" in spec else None
     n_re = re.compile(spec["name_re"]) if "name_re" in spec else None
     best = {"level": "absent", "problems": []}
+    # match: all (default) needs every pattern given; any, one of them. RTC
+    # uses any: a node named rtc@, or a PMIC or RTC chip that is one under
+    # another name (rk809's RTC lives in pmic@20, vendor trees say hym8563@51).
+    want_all = spec.get("match", "all") != "any"
     for path, node in board["nodes"].items():
         name = path.rsplit("/", 1)[-1]
-        if c_re and not any(c_re.search(c) for c in node["compatible"]):
-            continue
-        if n_re and not n_re.search(name):
+        hits = [r.search(name) is not None for r in [n_re] if r] + \
+               [any(r.search(c) for c in node["compatible"]) for r in [c_re] if r]
+        if not hits or not (all(hits) if want_all else any(hits)):
             continue
         if node["status"] != "okay":
             cand = {"level": "disabled", "problems": [_problem("disabled", path)]}

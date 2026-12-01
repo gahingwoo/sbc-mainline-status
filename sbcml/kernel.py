@@ -27,6 +27,9 @@ SPARSE = [
     "/arch/arm/boot/dts/**/rockchip-radxa-dalang-carrier.dtsi",
     "/drivers/**/*.c",
     "/sound/**/*.c",
+    # some match tables live in headers (onboard_usb_dev.h: the USB hubs)
+    "/drivers/**/*.h",
+    "/sound/**/*.h",
     "/drivers/**/Makefile",  # driver file -> Kconfig symbol (sbcml/kbuild.py)
     "/sound/**/Makefile",
 ]

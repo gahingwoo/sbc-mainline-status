@@ -77,7 +77,7 @@ class Image(unittest.TestCase):
 
     def test_plain_gzip_and_zboot(self):
         from sbcml.armbian_kernels import _image, in_image
-        raw = b"ARMd" + self.table("rockchip,rk3588-pcie", "rockchip,rk3588-dw-hdmi") + b"code"
+        raw = b"\0" * 56 + b"ARM\x64" + self.table("rockchip,rk3588-pcie", "rockchip,rk3588-dw-hdmi") + b"code"
         zboot = b"MZ\0\0zimg" + (64).to_bytes(4, "little")
         payload = gzip.compress(raw)
         zboot += len(payload).to_bytes(4, "little")
@@ -92,3 +92,7 @@ class Image(unittest.TestCase):
     def test_no_image(self):
         from sbcml.armbian_kernels import _image
         self.assertIsNone(_image(_deb_data(deb({"./lib/modules/x/modules.alias": b""}))))
+
+    def test_not_an_image(self):
+        from sbcml.armbian_kernels import _image
+        self.assertIsNone(_image(_deb_data(deb({"./boot/vmlinuz-x": b"\x28\xb5\x2f\xfd" + b"zstd data" * 20}))))

@@ -118,3 +118,34 @@ class OtherLabels(unittest.TestCase):
         self.assertEqual(judge_feature(feat, board, drivers, {"combphy2": "/phy@fe840000"})["level"], "described")
         # a path this tree does not have stays missing
         self.assertEqual(judge_feature(feat, board, drivers, {"combphy2": "/phy@fe999999"})["level"], "partial")
+
+
+class RtcAny(unittest.TestCase):
+    def test_pmic_rtc_counts(self):
+        from sbcml.judge import judge_feature
+        feat = {"id": "rtc", "board_node": {"name_re": "^rtc@", "compatible_re": "^(rockchip,rk809|haoyu,hym8563)$", "match": "any"}}
+        drivers = {"rockchip,rk809": ["rk8xx-i2c.c"]}
+        pmic = {"labels": {}, "nodes": {"/i2c@fdd40000/pmic@20": {"compatible": ["rockchip,rk809"], "status": "okay"}}}
+        self.assertEqual(judge_feature(feat, pmic, drivers)["level"], "described")
+        other = {"labels": {}, "nodes": {"/i2c@fdd40000/pmic@20": {"compatible": ["rockchip,rk806"], "status": "okay"}}}
+        self.assertEqual(judge_feature(feat, other, drivers)["level"], "absent")
+        # the default still needs every pattern
+        both = dict(feat, board_node={k: v for k, v in feat["board_node"].items() if k != "match"})
+        self.assertEqual(judge_feature(both, pmic, drivers)["level"], "absent")
+
+
+class CompileFailure(unittest.TestCase):
+    def test_board_kept_from_previous_release(self):
+        import gzip, json, tempfile
+        from pathlib import Path
+        from sbcml.fingerprint import scan_code
+        from sbcml.judge import load_cache
+        tree = {"model": "X", "root_compatible": ["v,x", "rockchip,rk3588"], "labels": {}, "nodes": {}}
+        with tempfile.TemporaryDirectory() as td:
+            for tag, boards, errors in [("v7.2", {"rockchip/x.dts": tree}, {}),
+                                        ("v7.3", {}, {"rockchip/x.dts": "dtc: syntax error"})]:
+                Path(td, f"{tag}.json.gz").write_bytes(gzip.compress(json.dumps(
+                    {"tag": tag, "code": scan_code(), "boards": boards, "errors": errors, "drivers": {}}).encode()))
+            tags, data = load_cache(Path(td))
+        self.assertEqual(tags, ["v7.2", "v7.3"])
+        self.assertEqual(data["v7.3"]["boards"]["rockchip/x.dts"]["carried_from"], "v7.2")

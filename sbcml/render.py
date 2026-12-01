@@ -114,9 +114,9 @@ T = {
         "f_back": "Back", "f_next": "Next", "f_restart": "Start over", "f_share": "The address of this page keeps your answers, so you can share it.",
         "f_steps": "Steps",
         "vs_armbian": "Mainline and Armbian", "mainline_col": "Mainline {tag}",
-        "vs_note": "Each feature judged the same way on mainline's device tree and on the device tree each Armbian branch ships for this board ({dtb}), with that kernel's own drivers. A marked cell differs from mainline: Armbian's patches, or the vendor kernel, change it.",
+        "vs_note": "Each feature judged the same way on mainline's device tree and on the device tree each Armbian branch ships for this board ({dtb}), with that kernel's own drivers. A marked cell differs from mainline. On edge and current that is Armbian's patches; on a vendor kernel it is often only that its tree is written another way, and where it has no node that mainline has the cell says not comparable.",
         "vs_only_diff": "Only show rows that differ from mainline", "vs_differs": "Differs from mainline",
-        "vs_vendor_note": "approximate: a different device tree", "why_link": "Why: go to the reason",
+        "vs_vendor_note": "approximate: a different device tree", "vs_na": "not comparable", "vs_na_title": "The vendor tree has no node where mainline has one: it is written another way, so this says nothing either way", "why_link": "Why: go to the reason",
         "vs_partial": "Why these are Partial", "vs_partial_note": "For each Armbian cell marked Partial, the node the feature needs that this branch's device tree leaves out or disables, or that no driver in its kernel claims. On edge and current, mainline-based kernels, that is a real gap in the tree. On a vendor kernel it only says the mainline description does not fit: vendor trees are written another way, so the hardware may well work there.",
         "view_source": "Show", "src_mainline": "Mainline {tag}", "src_branch": "Armbian {branch}",
         "armbian_view_note": "What Armbian's {branch} kernel package ships for each board: its own device tree, judged by the same rules, with the drivers that package builds. Boards Armbian does not build on {branch} are left out.",
@@ -130,7 +130,7 @@ T = {
         "peripherals": "Peripherals",
         "peripherals_note": "Chips on this board's buses as its device tree describes them in {tag}, and whether a mainline driver claims each one. A module the kernel finds by USB or PCIe enumeration, and so not written into the device tree, is not listed.",
         "col_chip": "Chip", "col_node": "Node", "col_enabled": "Enabled", "col_driver_status": "Driver",
-        "yes": "Yes", "no": "No", "drv_since": "Since {tag}", "drv_id": "Matched by chip ID", "drv_none": "No driver in mainline",
+        "yes": "Yes", "no": "No", "drv_since": "Since {tag}", "drv_id": "Matched by chip ID", "drv_none": "No driver in mainline", "drv_bus": "Bound by its bus ID (USB, PCI, SDIO)",
         "soc_support_note": "For each feature: the first release whose SoC device tree has its node, the first release in which a driver claims that node (counted from when the node exists), and how many boards describe it in {tag}.",
         "col_soc_dt": "In SoC device tree", "col_driver": "Driver matches", "col_boards_desc": "Boards describing it",
         "col_first_board": "First board", "not_yet": "Not yet", "board_level": "Board level",
@@ -242,9 +242,9 @@ T = {
         "f_back": "上一步", "f_next": "下一步", "f_restart": "重新开始", "f_share": "这个页面的网址会记下你的选择，可以直接分享。",
         "f_steps": "步骤",
         "vs_armbian": "主线与 Armbian", "mainline_col": "主线 {tag}",
-        "vs_note": "每个功能用同样的方法分别判定：主线的设备树，以及 Armbian 每个分支为这块板子打包的设备树（{dtb}），驱动按那个内核实际编译的算。标记的格子和主线不同，来自 Armbian 的补丁或厂商内核。",
+        "vs_note": "每个功能用同样的方法分别判定：主线的设备树，以及 Armbian 每个分支为这块板子打包的设备树（{dtb}），驱动按那个内核实际编译的算。标记的格子和主线不同。edge 和 current 上是 Armbian 的补丁造成的；vendor 内核上往往只是设备树写法不同，主线有、vendor 设备树里没有的节点，格子里写“无法对比”。",
         "vs_only_diff": "只显示和主线不一样的行", "vs_differs": "和主线不同",
-        "vs_vendor_note": "近似：设备树是另一套", "why_link": "原因：跳到下面的说明",
+        "vs_vendor_note": "近似：设备树是另一套", "vs_na": "无法对比", "vs_na_title": "主线有这个节点，vendor 设备树里没有：它的写法不同，所以说明不了有没有这个功能", "why_link": "原因：跳到下面的说明",
         "vs_partial": "为什么是部分", "vs_partial_note": "Armbian 每个标为部分的格子：这个功能需要的节点，在这个分支的设备树里没有或没启用，或者它的内核里没有驱动匹配。edge 和 current 是基于主线的内核，这是设备树里真实的缺口；vendor 内核只说明主线的描述方式对不上，vendor 设备树的写法不同，硬件在那边很可能是能用的。",
         "view_source": "查看", "src_mainline": "主线 {tag}", "src_branch": "Armbian {branch}",
         "armbian_view_note": "Armbian {branch} 内核包给每块板子带的东西：它自己的设备树，用同样的规则判断，驱动看这个包实际编进去的。Armbian 没有 {branch} 内核的板子不列出。",
@@ -258,7 +258,7 @@ T = {
         "peripherals": "外设",
         "peripherals_note": "{tag} 里这块板子的设备树描述的总线上的芯片，以及主线里有没有驱动匹配。内核靠 USB 或 PCIe 枚举找到、没有写进设备树的模块不会列在这里。",
         "col_chip": "芯片", "col_node": "节点", "col_enabled": "已启用", "col_driver_status": "驱动",
-        "yes": "是", "no": "否", "drv_since": "{tag} 起", "drv_id": "按芯片 ID 匹配", "drv_none": "主线里没有驱动",
+        "yes": "是", "no": "否", "drv_since": "{tag} 起", "drv_id": "按芯片 ID 匹配", "drv_none": "主线里没有驱动", "drv_bus": "靠总线 ID 匹配（USB、PCI、SDIO）",
         "soc_support_note": "每个功能：SoC 设备树从哪个版本开始有它的节点，驱动从哪个版本开始匹配这个节点（从节点出现时算起），以及 {tag} 里有多少块板子描述了它。",
         "col_soc_dt": "进入 SoC 设备树", "col_driver": "驱动匹配", "col_boards_desc": "描述了它的板子",
         "col_first_board": "最早的板子", "not_yet": "还没有", "board_level": "板级",
@@ -748,6 +748,16 @@ class Site:
                 f'<div class="pf-v6-c-card__body">{body}</div></div></section>')
 
     @staticmethod
+    def kv_targets(rows: list[tuple[str, str, str]]) -> str:
+        """rows of (id, term text, description text): a description list whose
+        groups are link targets; the one reached is highlighted (site.css)."""
+        g = "".join(f'<div class="pf-v6-c-description-list__group" id="{e(i)}"><dt class="pf-v6-c-description-list__term">'
+                    f'<span class="pf-v6-c-description-list__text">{e(k)}</span></dt>'
+                    f'<dd class="pf-v6-c-description-list__description"><div class="pf-v6-c-description-list__text">{e(v)}</div></dd></div>'
+                    for i, k, v in rows)
+        return f'<dl class="pf-v6-c-description-list pf-m-horizontal kv why-list">{g}</dl>'
+
+    @staticmethod
     def kv(rows: list[tuple[str, str]]) -> str:
         """rows of (term text, description HTML — already escaped)."""
         g = "".join(f'<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term">'
@@ -874,12 +884,12 @@ class Site:
 
         method = f'<a href="{e(self.href(lang, rel, "about/"))}">{e(t["about"])}</a>'
         about = "".join(f"<p>{e(p).replace('{method}', method).replace('{tag}', e(self.tag))}</p>" for p in t["about_page_body"])
-        action = f'<a class="pf-v6-c-button pf-m-secondary" href="data/boards.json"><span class="pf-v6-c-button__text">{e(t["json_button"])}</span></a>'
+        action = f'<a class="pf-v6-c-button pf-m-secondary" href="{e(self.up(lang, rel))}data/boards.json"><span class="pf-v6-c-button__text">{e(t["json_button"])}</span></a>'
         body = (self.head(t["boards"], t["home_sub"].format(n=len(boards), tag=self.tag, date=self.date(lang)), action=action)
-                + self.card("about-page", t["about_page"], about)
+                + self.card("intro", t["about_page"], about)
                 + self.card("boards", t["boards"], toolbar + table, str(len(boards)))
                 + self.card("armbian-only", t["armbian_only"], only, str(len(d["armbian_only"]))))
-        rail = self.rail(lang, [("about-page", t["about_page"]), ("boards", t["boards"]), ("armbian-only", t["armbian_only"])])
+        rail = self.rail(lang, [("intro", t["about_page"]), ("boards", t["boards"]), ("armbian-only", t["armbian_only"])])
         self.write(lang, rel, self.shell(lang, rel, t["site"], body, rail=rail))
 
     def legend(self, lang: str, release: bool = True) -> str:
@@ -924,8 +934,8 @@ class Site:
                 f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_from"])}">{e(st["since"] or "")}</td>'
                 f'<td class="pf-v6-c-table__td history" data-label="{e(t["col_history"])}">{e(history)}</td></tr>')
             if lvl == "partial":
-                notes.append(f'<li class="why" id="why-mainline-{e(f["id"])}"><strong>{e(fname(f, lang))}</strong>{"：" if lang == "zh" else ": "}'
-                             f'{e(t["list_sep"].join(describe(p, lang) for p in st["problems"]))}</li>')
+                notes.append((f'why-mainline-{f["id"]}', fname(f, lang),
+                              t["list_sep"].join(describe(p, lang) for p in st["problems"])))
         th = (f'<th class="pf-v6-c-table__th" scope="col">{e(t["col_feature"])}</th>'
               f'<th class="pf-v6-c-table__th pf-m-fit-content nowrap-md" scope="col">{e(self.tag)}</th>'
               f'<th class="pf-v6-c-table__th pf-m-fit-content nowrap-md" scope="col">{e(t["col_from"])}</th>'
@@ -985,8 +995,12 @@ class Site:
                 if v.get("features")]
         vs = ""
         if cols:
-            def vcell(lvl, differs, why=None):
+            def vcell(lvl, differs, why=None, na=False):
                 if lvl is None or lvl == "absent":
+                    # a vendor tree that lacks the node mainline has is written
+                    # another way, not known to lack the feature
+                    if na:
+                        return f'<td class="pf-v6-c-table__td level-na" title="{e(t["vs_na_title"])}">{e(t["vs_na"])}</td>'
                     return '<td class="pf-v6-c-table__td"></td>'
                 icon = f'<span class="status-icon">{LEVEL_ICON[lvl]}</span>' if lvl in LEVEL_ICON else ""
                 mark = f' title="{e(t["vs_differs"])}"' if differs else ""
@@ -1002,7 +1016,8 @@ class Site:
                     lv = v["features"].get(f["id"])
                     d = (lv or "absent") != ml
                     any_diff |= d
-                    cells += vcell(lv, d, f'why-{br}-{f["id"]}')
+                    na = bool(v.get("vendor_kernel")) and (lv or "absent") == "absent" and ml != "absent"
+                    cells += vcell(lv, d and not na, f'why-{br}-{f["id"]}', na)
                 ml_cell = vcell(ml, False, "why-mainline-" + f["id"])
                 vrows.append(f'<tr class="pf-v6-c-table__tr"{" data-differs" if any_diff else ""}><th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="row">{e(fname(f, lang))}</th>'
                              f'{ml_cell}{cells}</tr>')
@@ -1022,17 +1037,15 @@ class Site:
                   f'<table class="pf-v6-c-table pf-m-compact matrix vs-table" id="vs-table" aria-label="{e(t["vs_armbian"])}">'
                   f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr"><th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="col">{e(t["col_feature"])}</th>{vhead}</tr></thead>'
                   f'<tbody class="pf-v6-c-table__tbody">{"".join(vrows)}</tbody></table></div></div>')
-            # the reason under each Armbian Partial, as the Notes card gives mainline's
-            colon = "：" if lang == "zh" else ": "
-            # vendor kernels get the wording that says their tree is written
-            # another way (judge.PROBLEM_TEXT_VENDOR)
-            why = [f'<li class="why" id="why-{e(br)}-{e(f["id"])}"><strong>Armbian {e(br)} · {e(fname(f, lang))}</strong>{colon}'
-                   f'{e(t["list_sep"].join(describe(p, lang, vendor=bool(v.get("vendor_kernel"))) for p in v["problems"][f["id"]]))}</li>'
+            # the reason behind each Armbian Partial, in a card of its own as
+            # Notes is for mainline; vendor kernels get the wording that says
+            # their tree is written another way (judge.PROBLEM_TEXT_VENDOR)
+            why = [(f'why-{br}-{f["id"]}', f'Armbian {br} · {fname(f, lang)}',
+                    t["list_sep"].join(describe(p, lang, vendor=bool(v.get("vendor_kernel"))) for p in v["problems"][f["id"]]))
                    for br, v in cols for f in feats if f["id"] in v.get("problems", {})]
-            if why:
-                vs += (f'<h3 class="vs-why-title">{e(t["vs_partial"])}</h3>'
-                       f'<p class="card-note">{e(t["vs_partial_note"])}</p><ul class="vs-why">{"".join(why)}</ul>')
             body += self.card("vs-armbian", t["vs_armbian"], vs)
+            if why:
+                body += self.card("vs-why", t["vs_partial"], f'<p class="card-note">{e(t["vs_partial_note"])}</p>{self.kv_targets(why)}')
 
         prow = []
         for p in b.get("peripherals", []):
@@ -1040,6 +1053,8 @@ class Site:
                 drv = f'<span class="status-icon ok">{LEVEL_ICON["described"]}</span>{e(t["drv_since"].format(tag=p["driver_since"]))}'
             elif p["match"] == "id":
                 drv = f'<span class="status-icon ok">{LEVEL_ICON["described"]}</span>{e(t["drv_id"])}'
+            elif p["match"] == "bus":
+                drv = f'<span class="status-icon ok">{LEVEL_ICON["described"]}</span>{e(t["drv_bus"])}'
             else:
                 drv = f'<span class="status-icon warn">{LEVEL_ICON["partial"]}</span>{e(t["drv_none"])}'
             prow.append(f'<tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" data-label="{e(t["col_chip"])}"><code>{e(p["compatible"])}</code></td>'
@@ -1056,10 +1071,12 @@ class Site:
         rail_items = [("summary", t["summary"]), ("armbian", t["armbian"]), ("features", t["features"])]
         if vs:
             rail_items.append(("vs-armbian", t["vs_armbian"]))
+            if 'id="vs-why"' in body:
+                rail_items.append(("vs-why", t["vs_partial"]))
         if periph:
             rail_items.append(("peripherals", t["peripherals"]))
         if notes:
-            body += self.card("notes", t["notes"], f'<p class="card-note">{e(t["partial_notes"].format(tag=self.tag))}</p><ul>{"".join(notes)}</ul>')
+            body += self.card("notes", t["notes"], f'<p class="card-note">{e(t["partial_notes"].format(tag=self.tag))}</p>{self.kv_targets(notes)}')
             rail_items.append(("notes", t["notes"]))
         feats = b["features"]
         desc = t["meta_board"].format(model=title, soc=b["soc"].upper(), tag=self.tag, since=b["first_tag"],
@@ -1210,8 +1227,8 @@ class Site:
     </div>
     <footer class="pf-v6-c-wizard__footer">
       <div class="pf-v6-c-action-list"><div class="pf-v6-c-action-list__group">
-        <div class="pf-v6-c-action-list__item"><button class="pf-v6-c-button pf-m-primary" type="button" id="finder-next"><span class="pf-v6-c-button__text">{e(t['f_next'])}</span></button></div>
         <div class="pf-v6-c-action-list__item"><button class="pf-v6-c-button pf-m-secondary" type="button" id="finder-back" disabled><span class="pf-v6-c-button__text">{e(t['f_back'])}</span></button></div>
+        <div class="pf-v6-c-action-list__item"><button class="pf-v6-c-button pf-m-primary" type="button" id="finder-next"><span class="pf-v6-c-button__text">{e(t['f_next'])}</span></button></div>
         <div class="pf-v6-c-action-list__item"><button class="pf-v6-c-button pf-m-link" type="button" id="finder-restart"><span class="pf-v6-c-button__text">{e(t['f_restart'])}</span></button></div>
       </div></div>
     </footer>

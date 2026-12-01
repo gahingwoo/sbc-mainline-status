@@ -116,9 +116,17 @@ def _image(tar: tarfile.TarFile) -> bytes | None:
         off, size = int.from_bytes(blob[8:12], "little"), int.from_bytes(blob[12:16], "little")
         blob = blob[off:off + size]
     if blob[:2] == b"\x1f\x8b":
-        return gzip.decompress(blob)
-    if blob[:6] == b"\xfd7zXZ\x00":
-        return lzma.decompress(blob)
+        blob = gzip.decompress(blob)
+    elif blob[:6] == b"\xfd7zXZ\x00":
+        blob = lzma.decompress(blob)
+    # An arm64 Image carries "ARM\x64" at byte 56. Anything else (zstd, a
+    # format not handled here) would silently match nothing: say so, and the
+    # other two checks carry on alone.
+    if blob[56:60] != b"ARM\x64":
+        from .log import warn
+        warn(f"{m.name}: not an arm64 Image after decompressing (starts {blob[:4].hex()}); "
+             "built-in drivers are not read from it")
+        return None
     return blob
 
 

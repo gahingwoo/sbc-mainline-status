@@ -63,6 +63,8 @@ features:
   name_zh: RTC
   board_node:
     name_re: ^rtc@
+    compatible_re: '^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$'
+    match: any
 - id: adc
   name: ADC
   name_zh: ADC

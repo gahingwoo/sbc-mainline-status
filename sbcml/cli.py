@@ -16,6 +16,8 @@ import argparse
 import sys
 from pathlib import Path
 
+from .log import warn
+
 ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / "work"
 CACHE = ROOT / "cache"
@@ -34,8 +36,7 @@ def cmd_scan(a: argparse.Namespace) -> int:
             try:
                 scan_tag(WORK / "linux", tag, vendor, socs, CACHE, force=a.force)
             except Exception as ex:  # noqa: BLE001 - a tag that cannot be fetched today is tried again tomorrow
-                print(f"warning: {tag} not scanned ({type(ex).__name__}: {ex}); it stays uncached and is retried next run",
-                      file=sys.stderr)
+                warn(f"{tag} not scanned ({type(ex).__name__}: {ex}); it is retried next run")
     return 0
 
 
@@ -85,7 +86,7 @@ def cmd_build(a: argparse.Namespace) -> int:
         try:
             fetch_apt_index(apt, a.dist)
         except Exception as ex:  # noqa: BLE001 - build keeps the previous kernel versions
-            print(f"warning: could not fetch the Armbian apt index ({ex})", file=sys.stderr)
+            warn(f"could not fetch the Armbian apt index ({ex}); kernel versions are kept from the last run")
     socs = [s for _, ss in SCOPES for s in ss]
     data = build_boards(ROOT, CACHE, Path(a.armbian) if a.armbian else WORK / "armbian-build", apt, socs,
                         force_armbian=a.force_armbian)

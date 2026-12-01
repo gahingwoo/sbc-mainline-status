@@ -19,6 +19,7 @@ from .net import urlopen
 import yaml
 
 from .armbian import armbian_commit, board_inventory, family_branch, kernel_versions
+from .log import warn
 from .judge import LEVELS, judge_soc, load_cache, since
 from .match import match_boards
 
@@ -97,6 +98,10 @@ def _primaries(feat: dict) -> list[list[str]] | None:
 # Type-C controller, Wi-Fi/Bluetooth written into the DT, Ethernet PHY).
 _BUS_RE = re.compile(r"^(i2c|spi|mmc|pcie|serial|usb)@|^mdio(@|$)")
 # Ethernet PHYs bind by the ID read from the chip, not by compatible.
+# Chips the kernel binds by the ID their bus reports, not by a DT match
+# table: USB and PCI devices named by vendor/product ID, and SDIO functions
+# (on an mmc bus: Wi-Fi modules such as brcm,bcm4329-fmac).
+_ENUM_RE = re.compile(r"^(usb|pci)[0-9a-f]{3,4},[0-9a-f]{3,4}")
 _PHY_ID_RE = re.compile(r"^ethernet-phy-(id[0-9a-f]{4}\.[0-9a-f]{4}|ieee802\.3-c2[22])$")
 
 
@@ -113,6 +118,8 @@ def peripherals(dts: str, present: list[str], data: dict) -> list[dict]:
             continue
         compat = node["compatible"]
         by_id = any(_PHY_ID_RE.match(c) for c in compat)
+        bus = parent.rsplit("/", 1)[-1].split("@")[0]
+        by_bus = bus == "mmc" or any(_ENUM_RE.match(c) for c in compat)
         first = driver_since = None
         for t in present:
             n = data[t]["boards"][dts]["nodes"].get(path)
@@ -123,7 +130,7 @@ def peripherals(dts: str, present: list[str], data: dict) -> list[dict]:
                 driver_since = t
         out.append({"path": path, "name": path.rsplit("/", 1)[-1], "compatible": compat[0],
                     "bus": parent.rsplit("/", 1)[-1].split("@")[0], "enabled": node["status"] == "okay",
-                    "match": "id" if by_id else ("driver" if driver_since else "none"),
+                    "match": "driver" if driver_since else ("id" if by_id else ("bus" if by_bus else "none")),
                     "driver_since": driver_since, "since": first})
     return out
 
@@ -194,6 +201,9 @@ def soc_support(fm: dict, tags: list[str], data: dict, judged: dict) -> dict:
         rec["first_board"] = min(firsts, key=tags.index) if firsts else None
         out[feat["id"]] = rec
     return out
+
+
+TRUSTED_TIERS = {"1", "1s", "1p", "override"}
 
 
 def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str], data: dict,
@@ -313,8 +323,15 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
         for board, link in links.items():
             rec = _armbian_record(board, inv[board], armbian, kv, tags)
             rec["link"] = {"tier": link["tier"], "boot_fdt_file": link["boot_fdt_file"]}
-            if link.get("dts"):
+            # Only links that name the file (tiers 1, 1s, 1p) or were confirmed
+            # (overrides.yaml). A fuzzy name match (tier 2) once put RK3399 and
+            # RK3566 boards on Orange Pi 5 trees; it stays a suggestion.
+            if link.get("dts") and link["tier"] in TRUSTED_TIERS:
                 armbian_by_dts.setdefault(link["dts"], []).append(rec)
+            elif link.get("dts"):
+                rec["link"]["suggested"] = link["dts"]
+                armbian_only.append(rec)
+                warnings.append(f"{board}: only a fuzzy match ({link['dts']}); confirm it in overrides.yaml")
             else:
                 armbian_only.append(rec)
     elif prev:
@@ -322,7 +339,8 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
             if b.get("armbian"):
                 armbian_by_dts[b["dts"].removeprefix("arch/arm64/boot/dts/")] = b["armbian"]
         armbian_only = prev.get("armbian_only", [])
-        armbian_source = prev.get("sources", {}).get("armbian_build", "") + " (kept from the last successful read)"
+        kept = " (kept from the last successful read)"
+        armbian_source = prev.get("sources", {}).get("armbian_build", "").removesuffix(kept) + kept
     if not kv and prev:  # keep the last known kernel per Armbian board and branch
         old = {(a["id"], br): v for b in prev.get("boards", []) for a in b.get("armbian", []) for br, v in a["branches"].items()}
         old.update({(a["id"], br): v for a in prev.get("armbian_only", []) for br, v in a["branches"].items()})
@@ -335,7 +353,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
     warnings += armbian_dt_features(root, cache, apt_index, tags, data, armbian_by_dts, feature_maps, judged,
                                     force=force_armbian)
     for w in warnings:
-        print(f"warning: {w}", file=sys.stderr)
+        warn(w)
 
     boards = []
     for soc, res in judged.items():
