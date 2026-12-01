@@ -118,7 +118,7 @@ T = {
         "vs_armbian": "Mainline and Armbian", "mainline_col": "Mainline {tag}",
         "vs_note": "Each feature judged the same way on mainline's device tree and on the device tree each Armbian branch ships for this board ({dtb}), with that kernel's own drivers. A marked cell differs from mainline. Edge and current are compared with mainline at the release their kernel is based on (current 6.18 with v6.18), so a mark there is Armbian's patches, not a later mainline change; on a vendor kernel it is often only that its tree is written another way, and where it has no node that mainline has the cell says not comparable.",
         "vs_only_diff": "Only show rows that differ from mainline", "vs_differs": "Differs from mainline",
-        "vs_vendor_note": "approximate: a different device tree", "vs_against": "against mainline {tag}", "vs_na": "not comparable", "vs_na_title": "The vendor tree has no node where mainline has one: it is written another way, so this says nothing either way", "why_link": "Why: go to the reason",
+        "vs_vendor_note": "approximate: a different device tree", "vs_against": "against mainline {tag}", "vs_no_tree": "Armbian {branches}: its kernel package has no device tree for this board, so there is nothing to compare.", "vs_na": "not comparable", "vs_na_title": "The vendor tree has no node where mainline has one: it is written another way, so this says nothing either way", "why_link": "Why: go to the reason",
         "vs_partial": "Why Partial or not comparable", "vs_partial_note": "For each Armbian cell marked Partial, the node the feature needs that this branch's device tree leaves out or disables, or that no driver in its kernel claims. On edge and current, mainline-based kernels, that is a real gap in the tree. On a vendor kernel it only says the mainline description does not fit: vendor trees are written another way, so the hardware may well work there. Not comparable: mainline has the feature's node and the vendor tree has nothing at that place; the reason names the node and where mainline has it, so it can be looked for.",
         "view_source": "Show", "src_mainline": "Mainline {tag}", "src_branch": "Armbian {branch}",
         "armbian_view_note": "What Armbian's {branch} kernel package ships for each board: its own device tree, judged by the same rules, with the drivers that package builds. Boards Armbian does not build on {branch} are left out.",
@@ -279,7 +279,7 @@ T = {
         "vs_armbian": "主线与 Armbian", "mainline_col": "主线 {tag}",
         "vs_note": "每个功能用同样的方法分别判定：主线的设备树，以及 Armbian 每个分支为这块板子打包的设备树（{dtb}），驱动按那个内核实际编译的算。标记的格子和主线不同。edge 和 current 是和它们内核所基于的主线版本比的（current 6.18 对照 v6.18），所以那里的标记是 Armbian 的补丁，不是主线后来的改动；vendor 内核上往往只是设备树写法不同，主线有、vendor 设备树里没有的节点，格子里写“无法对比”。",
         "vs_only_diff": "只显示和主线不一样的行", "vs_differs": "和主线不同",
-        "vs_vendor_note": "近似：设备树是另一套", "vs_against": "对照主线 {tag}", "vs_na": "无法对比", "vs_na_title": "主线有这个节点，vendor 设备树里没有：它的写法不同，所以说明不了有没有这个功能", "why_link": "原因：跳到下面的说明",
+        "vs_vendor_note": "近似：设备树是另一套", "vs_against": "对照主线 {tag}", "vs_no_tree": "Armbian {branches}：内核包里没有这块板子的设备树，所以没有可对比的。", "vs_na": "无法对比", "vs_na_title": "主线有这个节点，vendor 设备树里没有：它的写法不同，所以说明不了有没有这个功能", "why_link": "原因：跳到下面的说明",
         "vs_partial": "为什么是部分或无法对比", "vs_partial_note": "Armbian 每个标为部分的格子：这个功能需要的节点，在这个分支的设备树里没有或没启用，或者它的内核里没有驱动匹配。edge 和 current 是基于主线的内核，这是设备树里真实的缺口；vendor 内核只说明主线的描述方式对不上，vendor 设备树的写法不同，硬件在那边很可能是能用的。无法对比：主线有这个功能的节点，vendor 设备树在对应位置什么也没有；原因里写出缺的节点和它在主线里的路径，可以自己去找。",
         "view_source": "查看", "src_mainline": "主线 {tag}", "src_branch": "Armbian {branch}",
         "armbian_view_note": "Armbian {branch} 内核包给每块板子带的东西：它自己的设备树，用同样的规则判断，驱动看这个包实际编进去的。Armbian 没有 {branch} 内核的板子不列出。",
@@ -505,9 +505,15 @@ class Site:
                 return next((c.split(",")[0] for c in reversed(b["compatible"]) if "," in c), "other")
         return "other"
 
+    def socs(self) -> list[str]:
+        """SoCs with at least one board: one with none (the generic map when
+        every board has its own SoC's) gets no page and no link."""
+        have = {b["soc_family"] for b in self.d["boards"]}
+        return [s for s in self.d["features"] if s in have]
+
     def vendors(self) -> dict[str, list[str]]:
         out: dict[str, list[str]] = {}
-        for soc in self.d["features"]:
+        for soc in self.socs():
             out.setdefault(self.soc_vendor(soc), []).append(soc)
         return {v: sorted(socs, key=soc_order) for v, socs in sorted(out.items())}
 
@@ -673,7 +679,7 @@ class Site:
         for vendor, socs in self.vendors().items():
             out.append({"t": VENDOR_NAMES.get(vendor, vendor.title()), "u": url(f"vendor/{vendor}/"),
                         "p": t["search_page"], "x": " ".join(socs)})
-        for soc in d["features"]:
+        for soc in self.socs():
             n = sum(1 for b in d["boards"] if b["soc_family"] == soc)
             out.append({"t": self.soc_name(soc), "u": url(f"soc/{soc}/"), "p": t["search_soc"], "x": f"{soc} {n}"})
         for r in d.get("releases", []):
@@ -1137,8 +1143,18 @@ class Site:
             + self.card("armbian", t["armbian"], armbian) + self.card("features", t["features"], matrix)
         # Mainline and Armbian, side by side
         arm = max(b["armbian"], key=lambda a: sum(1 for v in a["branches"].values() if v.get("features")), default=None)
-        cols = [(br, v) for br, v in sorted((arm or {}).get("branches", {}).items(), key=lambda kv: branch_key(kv[0]))
-                if v.get("features")]
+        # every Armbian board on this tree gets its columns, the one judged on
+        # most branches first; another board's branch is shown only when it
+        # ships a different tree (BPI-M7's own dtb on the Sige7 page)
+        cols, shown = [], set()
+        for rec in sorted(b["armbian"], key=lambda a: a is not arm):
+            for br, v in sorted(rec.get("branches", {}).items(), key=lambda kv: branch_key(kv[0])):
+                if not v.get("features") or (br, v.get("dtb")) in shown:
+                    continue
+                shown.add((br, v.get("dtb")))
+                extra = rec is not arm
+                cols.append((f"{br}-{rec['id']}" if extra else br,
+                             {**v, "_label": f"Armbian {br}" + (f" · {rec.get('name') or rec['id']}" if extra else "")}))
         vs = ""
         if cols:
             def vcell(lvl, differs, why=None, na=False, gap=False):
@@ -1202,7 +1218,7 @@ class Site:
                 # pf-m-wrap lets them wrap instead of being cut short
                 hints = [t["kernel"].format(v=v.get("kernel") or "")] + ([t["vs_vendor_note"]] if v.get("vendor_kernel") else
                                                                           [t["vs_against"].format(tag=v["mainline_tag"])] if v.get("mainline_tag") else [])
-                return (f'<th class="pf-v6-c-table__th pf-m-wrap" scope="col">Armbian {e(br)}'
+                return (f'<th class="pf-v6-c-table__th pf-m-wrap" scope="col">{e(v["_label"])}'
                         + "".join(f'<span class="hint">{e(h)}</span>' for h in hints) + '</th>')
             vhead = (f'<th class="pf-v6-c-table__th pf-m-wrap" scope="col">{e(t["mainline_col"].format(tag=self.tag))}</th>'
                      + "".join(branch_head(br, v) for br, v in cols))
@@ -1217,9 +1233,15 @@ class Site:
             # the reason behind each Armbian Partial, in a card of its own as
             # Notes is for mainline; vendor kernels get the wording that says
             # their tree is written another way (judge.PROBLEM_TEXT_VENDOR)
-            why = [(f'why-{br}-{f["id"]}', f'Armbian {br} · {fname(f, lang)}',
+            why = [(f'why-{br}-{f["id"]}', f'{v["_label"]} · {fname(f, lang)}',
                     t["list_sep"].join(describe(p, lang, vendor=bool(v.get("vendor_kernel"))) for p in v["problems"][f["id"]]))
                    for br, v in cols for f in feats if f["id"] in v.get("problems", {})]
+            # a branch Armbian builds that ships no tree for this board is said,
+            # not silently left out
+            nodt = sorted({br for rec in b["armbian"] for br, v in rec.get("branches", {}).items()
+                           if v.get("package") and not v.get("features")} - {br for br, _ in cols}, key=branch_key)
+            if nodt:
+                vs += f'<p class="card-note">{e(t["vs_no_tree"].format(branches=t["list_sep"].join(nodt)))}</p>'
             body += self.card("vs-armbian", t["vs_armbian"], vs)
             if why:
                 body += self.card("vs-why", t["vs_partial"], f'<p class="card-note">{e(t["vs_partial_note"])}</p>{self.kv_targets(why)}')
@@ -1571,7 +1593,7 @@ class Site:
         for lang in LANGS:
             self.home(lang)
             self.about(lang)
-            for soc in self.d["features"]:
+            for soc in self.socs():
                 self.soc(lang, soc)
             for vendor, socs in self.vendors().items():
                 self.vendor(lang, vendor, socs)
@@ -1579,7 +1601,7 @@ class Site:
             self.finder(lang)
             for b in self.d["boards"]:
                 self.board(lang, b)
-            n += 4 + len(self.d["features"]) + len(self.d["boards"]) + len(self.vendors())
+            n += 4 + len(self.socs()) + len(self.d["boards"]) + len(self.vendors())
         self.sitemap()
         (self.out / ".nojekyll").write_text("")
         return n
