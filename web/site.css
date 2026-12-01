@@ -135,6 +135,13 @@ code { font-family: var(--pf-t--global--font--family--mono); font-size: 0.875em;
 .page-rail { margin-block-end: var(--pf-t--global--spacer--md); }
 .page-rail .pf-v6-c-jump-links__label { font-family: var(--pf-t--global--font--family--heading); color: var(--pf-t--global--text--color--subtle); }
 .page-rail .pf-v6-c-jump-links__toggle .pf-v6-c-button { padding-inline-start: 0; }
+/* From gahingwoo.com: each jump link is a Button, and a Button centres its
+   label and never wraps it; in a 15rem rail labels sit flush left and wrap. */
+.page-rail .pf-v6-c-jump-links__link .pf-v6-c-button {
+  --pf-v6-c-button--JustifyContent: flex-start;
+  text-align: start;
+  white-space: normal;
+}
 @media (max-width: 74.99rem) {
   .page-rail .pf-v6-c-jump-links:not(.pf-m-expanded) .pf-v6-c-jump-links__list { display: none; }
 }
@@ -246,7 +253,7 @@ tr[hidden], .pf-v6-c-empty-state[hidden] { display: none; }
    PatternFly's external-link icon, drawn through a mask so it takes the
    link's own colour in either theme. It also serves as the warning that the
    accessibility guidance asks for wherever a link opens a new tab. */
-a[href^="http"]:not(.pf-v6-c-button):not(.pf-v6-c-menu__item)::after,
+a[href^="http"]:not(.pf-v6-c-button):not(.pf-v6-c-menu__item):not(.pf-v6-c-nav__link)::after,
 .pf-v6-c-nav__link[href^="http"] .pf-v6-c-nav__link-text::after {
   content: "";
   display: inline-block;

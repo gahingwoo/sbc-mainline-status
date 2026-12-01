@@ -827,8 +827,11 @@ class Site:
     @staticmethod
     def rail(lang: str, items: list[tuple[str, str]]) -> str:
         t = T[lang]
-        li = "".join(f'<li class="pf-v6-c-jump-links__item"><a class="pf-v6-c-jump-links__link" href="#{e(i)}">'
-                     f'<span class="pf-v6-c-jump-links__link-text">{e(label)}</span></a></li>' for i, label in items)
+        # PatternFly 6's jump link is a link button inside the link span, as
+        # gahingwoo.com writes it; the button gives each item its height
+        li = "".join(f'<li class="pf-v6-c-jump-links__item"><span class="pf-v6-c-jump-links__link"><a class="pf-v6-c-button pf-m-link" href="#{e(i)}">'
+                     f'<span class="pf-v6-c-button__text"><span class="pf-v6-c-jump-links__link-text">{e(label)}</span></span></a></span></li>'
+                     for i, label in items)
         return f"""          <div class="page-rail">
             <nav class="pf-v6-c-jump-links pf-m-vertical pf-m-expandable pf-m-non-expandable-on-xl" id="jump-nav" aria-labelledby="jump-label" data-scrollable=".pf-v6-c-page__main">
               <div class="pf-v6-c-jump-links__main">
