@@ -82,9 +82,18 @@ def cmd_build(a: argparse.Namespace) -> int:
     socs = [s for _, ss in SCOPES for s in ss]
     data = build_boards(ROOT, CACHE, Path(a.armbian) if a.armbian else WORK / "armbian-build", apt, socs)
     out = ROOT / "data/boards.json"
-    write_boards(out, data)
+    prev = write_boards(out, data)
+    if prev is None:
+        print("boards.json unchanged")
+    elif prev:  # not the first build: log what moved
+        from .changes import append, diff, is_empty
+
+        entry = diff(prev, data)
+        if not is_empty(entry):
+            append(ROOT / "data/changelog.json", entry, data["generated"][:10])
+            print(f"changelog: {sum(len(entry.get(k, [])) for k in ('boards_added', 'boards_removed', 'features', 'armbian_kernels'))} changes")
     n_arm = sum(1 for b in data["boards"] if b["armbian"])
-    print(f"wrote {out}: {len(data['boards'])} mainline boards ({n_arm} with Armbian), "
+    print(f"{out.name}: {len(data['boards'])} mainline boards ({n_arm} with Armbian), "
           f"{len(data['armbian_only'])} Armbian-only, latest {data['sources']['latest_tag']}")
     return 0
 

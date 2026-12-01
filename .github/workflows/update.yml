@@ -1,0 +1,105 @@
+# Daily: scan any new kernel release, re-read Armbian, rebuild boards.json,
+# commit what changed, and publish the site to GitHub Pages.
+#
+# A step that fails (Armbian changed its board file format, a feature map
+# label was renamed upstream, a test broke) stops the run before anything
+# is committed or published: the site keeps the last good data and the
+# failed run is the alarm. Released kernel tags never change, so each is
+# scanned once; a run with no new tag only re-reads Armbian.
+name: Update
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "sbcml/**"
+      - "features/**"
+      - "web/**"
+      - "overrides.yaml"
+      - "requirements.txt"
+      - ".github/workflows/update.yml"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      publish: ${{ steps.data.outputs.changed == 'true' || github.event_name != 'schedule' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q device-tree-compiler
+          pip install -q -r requirements.txt
+
+      - name: Tests
+        run: python -m unittest discover -s tests -t .
+
+      - name: armbian/build
+        run: |
+          git clone -q --depth=1 --filter=blob:none --sparse https://github.com/armbian/build work/armbian-build
+          git -C work/armbian-build sparse-checkout set config lib/tools
+
+      - name: Scan new kernel releases
+        run: python -m sbcml scan --since v6.1
+
+      - name: Check feature maps
+        run: python -m sbcml lint
+
+      - name: Build boards.json
+        run: python -m sbcml build --refresh
+
+      - name: Commit data
+        id: data
+        run: |
+          git add cache data
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git -c user.name="github-actions[bot]" \
+                -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+                commit -q -m "Update data $(date -u +%F)"
+            git push -q
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Render site
+        run: python -m sbcml render --report-url "${{ github.server_url }}/${{ github.repository }}/issues/new"
+
+      - uses: actions/configure-pages@v5
+        if: steps.data.outputs.changed == 'true' || github.event_name != 'schedule'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.data.outputs.changed == 'true' || github.event_name != 'schedule'
+        with:
+          path: site
+
+  deploy:
+    needs: update
+    if: needs.update.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -45,3 +45,23 @@ Needs `git`, `cc` (gcc or clang, for `-E`), and `dtc`.
 | M1 done | 2 weekends after M0 |
 | M2: stars 4 weeks after launch | 128 |
 | M2: unrelated people asking for this | ≥ 2 |
+
+## Updates (CI)
+
+`.github/workflows/update.yml` runs daily, by hand, and on pushes that change
+code, feature maps or styles:
+
+1. tests; a shallow sparse clone of armbian/build (`config/`, `lib/tools/`);
+2. `scan`: only release tags not yet in `cache/` are fetched and scanned
+   (about a minute and 150 MB each); cached tags are skipped;
+3. `lint`: fails on a dtsi label renamed upstream and not yet aliased;
+4. `build --refresh`: re-reads Armbian and its apt index. `boards.json` is
+   left untouched when only its timestamp would change; otherwise the
+   differences are appended to `data/changelog.json`;
+5. changes to `cache/` and `data/` are committed back to `main`;
+6. `render`, then publish `site/` to GitHub Pages (on a scheduled run, only
+   when the data changed).
+
+Any failing step stops the run before the commit and the publish, so the
+site keeps the last good data and the failed run is the alarm. Pages must be
+set to deploy from GitHub Actions (Settings → Pages → Source).

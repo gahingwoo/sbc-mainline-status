@@ -136,6 +136,17 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
     }
 
 
-def write_boards(out: Path, data: dict) -> None:
+def _content(d: dict) -> dict:
+    return {k: v for k, v in d.items() if k != "generated"}
+
+
+def write_boards(out: Path, data: dict) -> dict | None:
+    """Write boards.json unless only the timestamp would change, so a daily run
+    with nothing new leaves the file (and git) alone.  Returns the previous
+    data when the content changed, None when it did not."""
+    old = json.loads(out.read_text()) if out.exists() else None
+    if old is not None and _content(old) == _content(data):
+        return None
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=False) + "\n")
+    return old or {}
