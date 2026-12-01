@@ -253,7 +253,7 @@ tr[hidden], .pf-v6-c-empty-state[hidden] { display: none; }
    PatternFly's external-link icon, drawn through a mask so it takes the
    link's own colour in either theme. It also serves as the warning that the
    accessibility guidance asks for wherever a link opens a new tab. */
-a[href^="http"]:not(.pf-v6-c-button):not(.pf-v6-c-menu__item):not(.pf-v6-c-nav__link)::after,
+a[href^="http"]:not(.pf-v6-c-button):not(.pf-v6-c-menu__item):not(.pf-v6-c-nav__link):not(.no-ext)::after,
 .pf-v6-c-nav__link[href^="http"] .pf-v6-c-nav__link-text::after {
   content: "";
   display: inline-block;
@@ -699,3 +699,6 @@ th[aria-sort="descending"] .sort-desc { display: inline-block; }
 .badge-code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--pf-t--global--font--size--body--sm);
   padding: var(--pf-t--global--spacer--sm) var(--pf-t--global--spacer--md); border-radius: var(--pf-t--global--border--radius--small);
   background: var(--pf-t--global--background--color--secondary--default); }
+.report-actions { display: flex; flex-wrap: wrap; gap: var(--pf-t--global--spacer--sm); }
+.feature-table .row-report a { font-size: var(--pf-t--global--font--size--body--sm); color: var(--pf-t--global--text--color--subtle); }
+.feature-table .row-report a:hover { color: var(--pf-t--global--text--color--link--default); }

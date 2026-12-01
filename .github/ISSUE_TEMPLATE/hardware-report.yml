@@ -1,0 +1,79 @@
+name: The board behaves differently from the page
+description: You ran the board and a feature works when the page says it is not described, or fails when the page says it is.
+title: "[hardware] <board>: <feature>"
+labels: ["hardware"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        "Described" only means the device tree and a driver are in place, so a feature that fails on real hardware does not by itself mean the page is wrong. Reports like this still help, and they need logs so they can be reproduced. Results change only after the maintainer reproduces the problem or confirms it from source.
+
+        Before pasting, remove anything private from the logs: MAC addresses, serial numbers, IP addresses, host names, user names.
+  - type: input
+    id: board
+    attributes:
+      label: Board page
+      placeholder: https://sbc-mainline.gahingwoo.com/board/rk3576-armsom-cm5-io/
+    validations:
+      required: true
+  - type: dropdown
+    id: kernel-source
+    attributes:
+      label: Where the running kernel comes from
+      options:
+        - Mainline, built myself
+        - Armbian current
+        - Armbian edge
+        - Armbian vendor
+        - OpenWrt
+        - Other distribution
+    validations:
+      required: true
+  - type: input
+    id: feature
+    attributes:
+      label: Feature
+      placeholder: PCIe
+    validations:
+      required: true
+  - type: textarea
+    id: expected-actual
+    attributes:
+      label: What the page says, and what happens on the board
+    validations:
+      required: true
+  - type: textarea
+    id: uname
+    attributes:
+      label: Output of uname -a
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: compatible
+    attributes:
+      label: "Output of: tr '\\0' '\\n' < /proc/device-tree/compatible"
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: dmesg
+    attributes:
+      label: Kernel log
+      description: Full output of dmesg after boot, or at least every line about the device in question.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Other output that shows the problem (optional)
+      description: For example lspci, lsusb, ls /dev/dri, or the command that fails and its error.
+      render: shell
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed MAC addresses, serial numbers, IP addresses and other private details from the logs.
+          required: true

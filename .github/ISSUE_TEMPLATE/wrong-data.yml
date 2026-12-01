@@ -1,0 +1,45 @@
+name: Result does not match the kernel source
+description: The site says one thing, the kernel or Armbian source at that release says another.
+title: "[data] <board>: <feature> at <release>"
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every result on this site is generated from public source. Results change only when the source shows they are wrong, never because of a report alone. A link to the exact source line is what lets anyone check the claim.
+  - type: input
+    id: board
+    attributes:
+      label: Board page
+      description: The URL of the board page on this site.
+      placeholder: https://sbc-mainline.gahingwoo.com/board/rk3576-rock-4d/
+    validations:
+      required: true
+  - type: input
+    id: feature
+    attributes:
+      label: Feature
+      placeholder: HDMI output
+    validations:
+      required: true
+  - type: input
+    id: release
+    attributes:
+      label: Release or branch
+      description: A mainline tag, or an Armbian or OpenWrt branch.
+      placeholder: v7.3, or Armbian edge 7.3.6
+    validations:
+      required: true
+  - type: textarea
+    id: site-says
+    attributes:
+      label: What the site says
+    validations:
+      required: true
+  - type: textarea
+    id: source-says
+    attributes:
+      label: What the source says
+      description: Link to the exact file and line at that tag (git.kernel.org or elixir.bootlin.com), such as the dts node or the driver's match table.
+    validations:
+      required: true
