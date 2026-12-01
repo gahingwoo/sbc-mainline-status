@@ -238,7 +238,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-01T07:55:43+00:00",
+ "generated": "2026-12-01T08:50:49+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -5976,6 +5976,3697 @@
     "first_board": null
    }
   }
+ },
+ "soc_spec": {
+  "code": "6d7621bb61f9",
+  "socs": {
+   "a1": {
+    "a1": {
+     "board": "amlogic/meson-a1-ad401.dts",
+     "boards": 2,
+     "cache": [
+      {
+       "core": "Cortex-A35",
+       "count": 2,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A35",
+       "count": 2,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache0",
+       "size": 524288
+      }
+     ],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/soc/bus@fe000000/adc@2c00"
+       ]
+      },
+      "mmc": {
+       "count": 1,
+       "nodes": [
+        "/soc/bus@fe000000/mmc@10000"
+       ]
+      },
+      "usb3": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@fe004400/usb@ff400000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@fe004400/usb@ff500000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A35",
+       "count": 2,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": []
+    }
+   },
+   "a100": {
+    "a100": {
+     "board": "allwinner/sun50i-a100-allwinner-perf1.dts",
+     "boards": 3,
+     "cache": [],
+     "count": {
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/soc/ethernet@5020000"
+       ]
+      },
+      "mmc": {
+       "count": 2,
+       "nodes": [
+        "/soc/mmc@4020000",
+        "/soc/mmc@4022000"
+       ]
+      },
+      "usb2": {
+       "count": 2,
+       "nodes": [
+        "/soc/usb@5101000",
+        "/soc/usb@5200000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@5100000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": 1464,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": []
+    }
+   },
+   "a4": {
+    "a4": {
+     "board": "amlogic/amlogic-a4-a113l2-ba400.dts",
+     "boards": 1,
+     "cache": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache0",
+       "size": 524288
+      }
+     ],
+     "count": {},
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": []
+    }
+   },
+   "a5": {
+    "a5": {
+     "board": "amlogic/amlogic-a5-a113x2-av400.dts",
+     "boards": 1,
+     "cache": [],
+     "count": {},
+     "cpu": [
+      {
+       "core": "Cortex-A55",
+       "count": 4,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": []
+    }
+   },
+   "a523": {
+    "a527": {
+     "board": "allwinner/sun55i-a527-cubie-a5e.dts",
+     "boards": 1,
+     "cache": [],
+     "count": {
+      "ethernet": {
+       "count": 2,
+       "nodes": [
+        "/soc/ethernet@4500000",
+        "/soc/ethernet@4510000"
+       ]
+      },
+      "mmc": {
+       "count": 1,
+       "nodes": [
+        "/soc/mmc@4020000"
+       ]
+      },
+      "usb2": {
+       "count": 2,
+       "nodes": [
+        "/soc/usb@4101000",
+        "/soc/usb@4200000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@4100000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A55",
+       "count": 8,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-G57",
+      "node": "/soc/gpu@1800000"
+     },
+     "npu": {
+      "cores": 1,
+      "node": "/soc/npu@7122000"
+     },
+     "pcie": []
+    },
+    "h728": {
+     "board": "allwinner/sun55i-h728-x96qpro+.dts",
+     "boards": 1,
+     "cache": [],
+     "count": {
+      "mmc": {
+       "count": 2,
+       "nodes": [
+        "/soc/mmc@4020000",
+        "/soc/mmc@4022000"
+       ]
+      },
+      "usb2": {
+       "count": 2,
+       "nodes": [
+        "/soc/usb@4101000",
+        "/soc/usb@4200000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@4100000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A55",
+       "count": 8,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-G57",
+      "node": "/soc/gpu@1800000"
+     },
+     "npu": {
+      "cores": 1,
+      "node": "/soc/npu@7122000"
+     },
+     "pcie": []
+    },
+    "t527": {
+     "board": "allwinner/sun55i-t527-avaota-a1.dts",
+     "boards": 2,
+     "cache": [],
+     "count": {
+      "ethernet": {
+       "count": 2,
+       "nodes": [
+        "/soc/ethernet@4500000",
+        "/soc/ethernet@4510000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/soc/mmc@4020000",
+        "/soc/mmc@4021000",
+        "/soc/mmc@4022000"
+       ]
+      },
+      "usb2": {
+       "count": 2,
+       "nodes": [
+        "/soc/usb@4101000",
+        "/soc/usb@4200000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@4100000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A55",
+       "count": 8,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-G57",
+      "node": "/soc/gpu@1800000"
+     },
+     "npu": {
+      "cores": 1,
+      "node": "/soc/npu@7122000"
+     },
+     "pcie": []
+    }
+   },
+   "a64": {
+    "a64": {
+     "board": "allwinner/sun50i-a64-amarula-relic.dts",
+     "boards": 12,
+     "cache": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache",
+       "size": 524288
+      }
+     ],
+     "count": {
+      "camera": {
+       "count": 1,
+       "nodes": [
+        "/soc/csi@1cb0000"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/soc/ethernet@1c30000"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/soc/hdmi@1ee0000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/soc/mmc@1c0f000",
+        "/soc/mmc@1c10000",
+        "/soc/mmc@1c11000"
+       ]
+      },
+      "usb2": {
+       "count": 2,
+       "nodes": [
+        "/soc/usb@1c1a000",
+        "/soc/usb@1c1b000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@1c19000"
+       ]
+      },
+      "vdec": {
+       "count": 1,
+       "nodes": [
+        "/soc/video-codec@1c0e000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": 1152,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-400",
+      "node": "/soc/gpu@1c40000"
+     },
+     "npu": null,
+     "pcie": []
+    }
+   },
+   "a9": {
+    "a9": {
+     "board": "amlogic/amlogic-a9-a311y3-by401.dts",
+     "boards": 1,
+     "cache": [],
+     "count": {},
+     "cpu": [
+      {
+       "core": "Cortex-A55",
+       "count": 6,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      },
+      {
+       "core": "Cortex-A78",
+       "count": 2,
+       "max_mhz": null,
+       "node": "/cpus/cpu@600"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": []
+    }
+   },
+   "axg": {
+    "a113d": {
+     "board": "amlogic/meson-axg-jethome-jethub-j100.dts",
+     "boards": 4,
+     "cache": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache0",
+       "size": 524288
+      }
+     ],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/soc/bus@ff800000/adc@9000"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/soc/ethernet@ff3f0000"
+       ]
+      },
+      "mmc": {
+       "count": 2,
+       "nodes": [
+        "/soc/bus@ffe00000/mmc@5000",
+        "/soc/bus@ffe00000/mmc@7000"
+       ]
+      },
+      "usb3": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@ffe09080/usb@ff500000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@ffe09080/usb@ff400000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": [
+      {
+       "gen": null,
+       "lanes": 1,
+       "node": "/soc/pcie@f9800000"
+      },
+      {
+       "gen": null,
+       "lanes": 1,
+       "node": "/soc/pcie@fa000000"
+      }
+     ]
+    }
+   },
+   "c3": {
+    "c3": {
+     "board": "amlogic/amlogic-c3-c302x-aw409.dts",
+     "boards": 2,
+     "cache": [
+      {
+       "core": "Cortex-A35",
+       "count": 2,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A35",
+       "count": 2,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache0",
+       "size": 512000
+      }
+     ],
+     "count": {
+      "camera": {
+       "count": 2,
+       "nodes": [
+        "/soc/csi2@ff018000",
+        "/soc/isp@ff000000"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/soc/ethernet@fdc00000"
+       ]
+      },
+      "mmc": {
+       "count": 1,
+       "nodes": [
+        "/soc/bus@fe000000/mmc@8a000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A35",
+       "count": 2,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": []
+    }
+   },
+   "g12a": {
+    "g12a": {
+     "board": "amlogic/meson-g12a-fbx8am.dts",
+     "boards": 5,
+     "cache": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache0",
+       "size": 524288
+      }
+     ],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/soc/bus@ff800000/adc@9000"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/soc/ethernet@ff3f0000"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/soc/bus@ff600000/hdmi-tx@0"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/soc/mmc@ffe03000",
+        "/soc/mmc@ffe05000",
+        "/soc/mmc@ffe07000"
+       ]
+      },
+      "usb3": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@ffe09000/usb@ff500000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@ffe09000/usb@ff400000"
+       ]
+      },
+      "vdec": {
+       "count": 1,
+       "nodes": [
+        "/soc/video-decoder@ff620000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": 1800,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali (Bifrost)",
+      "node": "/soc/gpu@ffe40000"
+     },
+     "npu": null,
+     "pcie": []
+    }
+   },
+   "g12b": {
+    "a311d": {
+     "board": "amlogic/meson-g12b-a311d-bananapi-m2s.dts",
+     "boards": 5,
+     "cache": [
+      {
+       "core": "Cortex-A53",
+       "count": 2,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A73",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@100",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 2,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A73",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@100",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache-cluster1",
+       "size": 1048576
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache-cluster0",
+       "size": 262144
+      }
+     ],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/soc/bus@ff800000/adc@9000"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/soc/ethernet@ff3f0000"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/soc/bus@ff600000/hdmi-tx@0"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/soc/mmc@ffe03000",
+        "/soc/mmc@ffe05000",
+        "/soc/mmc@ffe07000"
+       ]
+      },
+      "usb3": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@ffe09000/usb@ff500000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@ffe09000/usb@ff400000"
+       ]
+      },
+      "vdec": {
+       "count": 1,
+       "nodes": [
+        "/soc/video-decoder@ff620000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A73",
+       "count": 4,
+       "max_mhz": 2208,
+       "node": "/cpus/cpu@100"
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 2,
+       "max_mhz": 1800,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali (Bifrost)",
+      "node": "/soc/gpu@ffe40000"
+     },
+     "npu": {
+      "cores": 1,
+      "node": "/npu@ff100000"
+     },
+     "pcie": [
+      {
+       "gen": null,
+       "lanes": 1,
+       "node": "/soc/pcie@fc000000"
+      }
+     ]
+    },
+    "s922x": {
+     "board": "amlogic/meson-g12b-dreambox-one.dts",
+     "boards": 12,
+     "cache": [
+      {
+       "core": "Cortex-A53",
+       "count": 2,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A73",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@100",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 2,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A73",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@100",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache-cluster1",
+       "size": 1048576
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache-cluster0",
+       "size": 262144
+      }
+     ],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/soc/bus@ff800000/adc@9000"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/soc/ethernet@ff3f0000"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/soc/bus@ff600000/hdmi-tx@0"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/soc/mmc@ffe03000",
+        "/soc/mmc@ffe05000",
+        "/soc/mmc@ffe07000"
+       ]
+      },
+      "usb3": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@ffe09000/usb@ff500000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@ffe09000/usb@ff400000"
+       ]
+      },
+      "vdec": {
+       "count": 1,
+       "nodes": [
+        "/soc/video-decoder@ff620000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 2,
+       "max_mhz": 1992,
+       "node": "/cpus/cpu@0"
+      },
+      {
+       "core": "Cortex-A73",
+       "count": 4,
+       "max_mhz": 1908,
+       "node": "/cpus/cpu@100"
+      }
+     ],
+     "gpu": {
+      "model": "Mali (Bifrost)",
+      "node": "/soc/gpu@ffe40000"
+     },
+     "npu": null,
+     "pcie": [
+      {
+       "gen": null,
+       "lanes": 1,
+       "node": "/soc/pcie@fc000000"
+      }
+     ]
+    }
+   },
+   "gxbb": {
+    "gxbb": {
+     "board": "amlogic/meson-gxbb-kii-pro.dts",
+     "boards": 11,
+     "cache": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache0",
+       "size": 524288
+      }
+     ],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/soc/bus@c1100000/adc@8680"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/soc/ethernet@c9410000"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/soc/hdmi-tx@c883a000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/soc/apb@d0000000/mmc@70000",
+        "/soc/apb@d0000000/mmc@72000",
+        "/soc/apb@d0000000/mmc@74000"
+       ]
+      },
+      "usb_otg": {
+       "count": 2,
+       "nodes": [
+        "/soc/usb@c9000000",
+        "/soc/usb@c9100000"
+       ]
+      },
+      "vdec": {
+       "count": 1,
+       "nodes": [
+        "/soc/video-codec@c8820000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-450",
+      "node": "/soc/apb@d0000000/gpu@c0000"
+     },
+     "npu": null,
+     "pcie": []
+    }
+   },
+   "gxl": {
+    "s805x": {
+     "board": "amlogic/meson-gxl-s805x-libretech-ac.dts",
+     "boards": 2,
+     "cache": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache0",
+       "size": 524288
+      }
+     ],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/soc/bus@c1100000/adc@8680"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/soc/ethernet@c9410000"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/soc/hdmi-tx@c883a000"
+       ]
+      },
+      "mmc": {
+       "count": 2,
+       "nodes": [
+        "/soc/apb@d0000000/mmc@70000",
+        "/soc/apb@d0000000/mmc@74000"
+       ]
+      },
+      "usb3": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@d0078080/usb@c9000000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@d0078080/usb@c9100000"
+       ]
+      },
+      "vdec": {
+       "count": 1,
+       "nodes": [
+        "/soc/video-codec@c8820000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-450",
+      "node": "/soc/apb@d0000000/gpu@c0000"
+     },
+     "npu": null,
+     "pcie": []
+    },
+    "s805y": {
+     "board": "amlogic/meson-gxl-s805y-xiaomi-aquaman.dts",
+     "boards": 1,
+     "cache": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache0",
+       "size": 524288
+      }
+     ],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/soc/bus@c1100000/adc@8680"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/soc/hdmi-tx@c883a000"
+       ]
+      },
+      "mmc": {
+       "count": 2,
+       "nodes": [
+        "/soc/apb@d0000000/mmc@72000",
+        "/soc/apb@d0000000/mmc@74000"
+       ]
+      },
+      "usb3": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@d0078080/usb@c9000000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@d0078080/usb@c9100000"
+       ]
+      },
+      "vdec": {
+       "count": 1,
+       "nodes": [
+        "/soc/video-codec@c8820000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-450",
+      "node": "/soc/apb@d0000000/gpu@c0000"
+     },
+     "npu": null,
+     "pcie": []
+    },
+    "s905d": {
+     "board": "amlogic/meson-gxl-s905d-libretech-pc.dts",
+     "boards": 7,
+     "cache": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache0",
+       "size": 524288
+      }
+     ],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/soc/bus@c1100000/adc@8680"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/soc/ethernet@c9410000"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/soc/hdmi-tx@c883a000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/soc/apb@d0000000/mmc@70000",
+        "/soc/apb@d0000000/mmc@72000",
+        "/soc/apb@d0000000/mmc@74000"
+       ]
+      },
+      "usb3": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@d0078080/usb@c9000000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@d0078080/usb@c9100000"
+       ]
+      },
+      "vdec": {
+       "count": 1,
+       "nodes": [
+        "/soc/video-codec@c8820000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-450",
+      "node": "/soc/apb@d0000000/gpu@c0000"
+     },
+     "npu": null,
+     "pcie": []
+    },
+    "s905w": {
+     "board": "amlogic/meson-gxl-s905w-jethome-jethub-j80.dts",
+     "boards": 3,
+     "cache": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache0",
+       "size": 524288
+      }
+     ],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/soc/bus@c1100000/adc@8680"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/soc/ethernet@c9410000"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/soc/hdmi-tx@c883a000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/soc/apb@d0000000/mmc@70000",
+        "/soc/apb@d0000000/mmc@72000",
+        "/soc/apb@d0000000/mmc@74000"
+       ]
+      },
+      "usb3": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@d0078080/usb@c9000000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@d0078080/usb@c9100000"
+       ]
+      },
+      "vdec": {
+       "count": 1,
+       "nodes": [
+        "/soc/video-codec@c8820000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-450",
+      "node": null
+     },
+     "npu": null,
+     "pcie": []
+    },
+    "s905x": {
+     "board": "amlogic/meson-gxl-s905x-hwacom-amazetv.dts",
+     "boards": 7,
+     "cache": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache0",
+       "size": 524288
+      }
+     ],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/soc/bus@c1100000/adc@8680"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/soc/ethernet@c9410000"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/soc/hdmi-tx@c883a000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/soc/apb@d0000000/mmc@70000",
+        "/soc/apb@d0000000/mmc@72000",
+        "/soc/apb@d0000000/mmc@74000"
+       ]
+      },
+      "usb3": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@d0078080/usb@c9000000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@d0078080/usb@c9100000"
+       ]
+      },
+      "vdec": {
+       "count": 1,
+       "nodes": [
+        "/soc/video-codec@c8820000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-450",
+      "node": "/soc/apb@d0000000/gpu@c0000"
+     },
+     "npu": null,
+     "pcie": []
+    }
+   },
+   "gxlx": {
+    "s905l": {
+     "board": "amlogic/meson-gxlx-s905l-p271.dts",
+     "boards": 1,
+     "cache": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache0",
+       "size": 524288
+      }
+     ],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/soc/bus@c1100000/adc@8680"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/soc/ethernet@c9410000"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/soc/hdmi-tx@c883a000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/soc/apb@d0000000/mmc@70000",
+        "/soc/apb@d0000000/mmc@72000",
+        "/soc/apb@d0000000/mmc@74000"
+       ]
+      },
+      "usb3": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@d0078080/usb@c9000000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@d0078080/usb@c9100000"
+       ]
+      },
+      "vdec": {
+       "count": 1,
+       "nodes": [
+        "/soc/video-codec@c8820000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-450",
+      "node": "/soc/apb@d0000000/gpu@c0000"
+     },
+     "npu": null,
+     "pcie": []
+    }
+   },
+   "gxm": {
+    "s912": {
+     "board": "amlogic/meson-gxm-gt1-ultimate.dts",
+     "boards": 13,
+     "cache": [
+      {
+       "core": "Cortex-A53",
+       "count": 8,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 8,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache0",
+       "size": 524288
+      }
+     ],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/soc/bus@c1100000/adc@8680"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/soc/ethernet@c9410000"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/soc/hdmi-tx@c883a000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/soc/apb@d0000000/mmc@70000",
+        "/soc/apb@d0000000/mmc@72000",
+        "/soc/apb@d0000000/mmc@74000"
+       ]
+      },
+      "usb3": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@d0078080/usb@c9000000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@d0078080/usb@c9100000"
+       ]
+      },
+      "vdec": {
+       "count": 1,
+       "nodes": [
+        "/soc/video-codec@c8820000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 8,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-T820",
+      "node": "/soc/apb@d0000000/gpu@c0000"
+     },
+     "npu": null,
+     "pcie": []
+    }
+   },
+   "h5": {
+    "h5": {
+     "board": "allwinner/sun50i-h5-bananapi-m2-plus-v1.2.dts",
+     "boards": 13,
+     "cache": [],
+     "count": {
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/soc/ethernet@1c30000"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/soc/hdmi@1ee0000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/soc/mmc@1c0f000",
+        "/soc/mmc@1c10000",
+        "/soc/mmc@1c11000"
+       ]
+      },
+      "usb2": {
+       "count": 4,
+       "nodes": [
+        "/soc/usb@1c1a000",
+        "/soc/usb@1c1b000",
+        "/soc/usb@1c1c000",
+        "/soc/usb@1c1d000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@1c19000"
+       ]
+      },
+      "vdec": {
+       "count": 1,
+       "nodes": [
+        "/soc/video-codec@1c0e000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": 1152,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-450",
+      "node": "/soc/gpu@1e80000"
+     },
+     "npu": null,
+     "pcie": []
+    }
+   },
+   "h6": {
+    "h6": {
+     "board": "allwinner/sun50i-h6-beelink-gs1.dts",
+     "boards": 9,
+     "cache": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache",
+       "size": 524288
+      }
+     ],
+     "count": {
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/soc/ethernet@5020000"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/soc/hdmi@6000000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/soc/mmc@4020000",
+        "/soc/mmc@4021000",
+        "/soc/mmc@4022000"
+       ]
+      },
+      "usb2": {
+       "count": 2,
+       "nodes": [
+        "/soc/usb@5101000",
+        "/soc/usb@5311000"
+       ]
+      },
+      "usb3": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@5200000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@5100000"
+       ]
+      },
+      "vdec": {
+       "count": 2,
+       "nodes": [
+        "/soc/video-codec-g2@1c00000",
+        "/soc/video-codec@1c0e000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": 1800,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-T720",
+      "node": "/soc/gpu@1800000"
+     },
+     "npu": null,
+     "pcie": []
+    }
+   },
+   "h616": {
+    "h616": {
+     "board": "allwinner/sun50i-h313-tanix-tx1.dts",
+     "boards": 6,
+     "cache": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache",
+       "size": 262144
+      }
+     ],
+     "count": {
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/soc/ethernet@5020000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/soc/mmc@4020000",
+        "/soc/mmc@4021000",
+        "/soc/mmc@4022000"
+       ]
+      },
+      "usb2": {
+       "count": 4,
+       "nodes": [
+        "/soc/usb@5101000",
+        "/soc/usb@5200000",
+        "/soc/usb@5310000",
+        "/soc/usb@5311000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@5100000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": 1512,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-G31",
+      "node": "/soc/gpu@1800000"
+     },
+     "npu": null,
+     "pcie": []
+    },
+    "h618": {
+     "board": "allwinner/sun50i-h618-longanpi-3h.dts",
+     "boards": 5,
+     "cache": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache",
+       "size": 262144
+      }
+     ],
+     "count": {
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/soc/ethernet@5020000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/soc/mmc@4020000",
+        "/soc/mmc@4021000",
+        "/soc/mmc@4022000"
+       ]
+      },
+      "usb2": {
+       "count": 4,
+       "nodes": [
+        "/soc/usb@5101000",
+        "/soc/usb@5200000",
+        "/soc/usb@5310000",
+        "/soc/usb@5311000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@5100000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": 1512,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-G31",
+      "node": "/soc/gpu@1800000"
+     },
+     "npu": null,
+     "pcie": []
+    }
+   },
+   "px30": {
+    "px30": {
+     "board": "rockchip/px30-cobra-ltk050h3146w-a2.dts",
+     "boards": 12,
+     "cache": [],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/saradc@ff288000"
+       ]
+      },
+      "camera": {
+       "count": 1,
+       "nodes": [
+        "/isp@ff4a0000"
+       ]
+      },
+      "dsi": {
+       "count": 1,
+       "nodes": [
+        "/dsi@ff450000"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/ethernet@ff360000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/mmc@ff370000",
+        "/mmc@ff380000",
+        "/mmc@ff390000"
+       ]
+      },
+      "usb2": {
+       "count": 1,
+       "nodes": [
+        "/usb@ff340000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/usb@ff300000"
+       ]
+      },
+      "vdec": {
+       "count": 1,
+       "nodes": [
+        "/video-codec@ff442000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A35",
+       "count": 4,
+       "max_mhz": 1296,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-G31",
+      "node": "/gpu@ff400000"
+     },
+     "npu": null,
+     "pcie": []
+    },
+    "rk3326": {
+     "board": "rockchip/rk3326-anbernic-rg351m.dts",
+     "boards": 5,
+     "cache": [],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/saradc@ff288000"
+       ]
+      },
+      "dsi": {
+       "count": 1,
+       "nodes": [
+        "/dsi@ff450000"
+       ]
+      },
+      "mmc": {
+       "count": 2,
+       "nodes": [
+        "/mmc@ff370000",
+        "/mmc@ff380000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/usb@ff300000"
+       ]
+      },
+      "vdec": {
+       "count": 1,
+       "nodes": [
+        "/video-codec@ff442000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A35",
+       "count": 4,
+       "max_mhz": 1296,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-G31",
+      "node": "/gpu@ff400000"
+     },
+     "npu": null,
+     "pcie": []
+    }
+   },
+   "rk3308": {
+    "rk3308": {
+     "board": "rockchip/rk3308-bpi-p2-pro.dts",
+     "boards": 6,
+     "cache": [],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/saradc@ff1e0000"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/ethernet@ff4e0000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/mmc@ff480000",
+        "/mmc@ff490000",
+        "/mmc@ff4a0000"
+       ]
+      },
+      "usb2": {
+       "count": 1,
+       "nodes": [
+        "/usb@ff440000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/usb@ff400000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A35",
+       "count": 4,
+       "max_mhz": 1008,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": []
+    }
+   },
+   "rk3328": {
+    "rk3318": {
+     "board": "rockchip/rk3318-a95x-z2.dts",
+     "boards": 1,
+     "cache": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache",
+       "size": 262144
+      }
+     ],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/adc@ff280000"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/ethernet@ff550000"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/hdmi@ff3c0000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/mmc@ff500000",
+        "/mmc@ff510000",
+        "/mmc@ff520000"
+       ]
+      },
+      "usb2": {
+       "count": 1,
+       "nodes": [
+        "/usb@ff5c0000"
+       ]
+      },
+      "usb3": {
+       "count": 1,
+       "nodes": [
+        "/usb@ff600000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/usb@ff580000"
+       ]
+      },
+      "vdec": {
+       "count": 2,
+       "nodes": [
+        "/video-codec@ff350000",
+        "/video-codec@ff360000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": 1296,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-450",
+      "node": "/gpu@ff300000"
+     },
+     "npu": null,
+     "pcie": []
+    },
+    "rk3328": {
+     "board": "rockchip/rk3328-a1.dts",
+     "boards": 12,
+     "cache": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache",
+       "size": 262144
+      }
+     ],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/adc@ff280000"
+       ]
+      },
+      "ethernet": {
+       "count": 2,
+       "nodes": [
+        "/ethernet@ff540000",
+        "/ethernet@ff550000"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/hdmi@ff3c0000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/mmc@ff500000",
+        "/mmc@ff510000",
+        "/mmc@ff520000"
+       ]
+      },
+      "usb2": {
+       "count": 1,
+       "nodes": [
+        "/usb@ff5c0000"
+       ]
+      },
+      "usb3": {
+       "count": 1,
+       "nodes": [
+        "/usb@ff600000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/usb@ff580000"
+       ]
+      },
+      "vdec": {
+       "count": 2,
+       "nodes": [
+        "/video-codec@ff350000",
+        "/video-codec@ff360000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": 1296,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-450",
+      "node": "/gpu@ff300000"
+     },
+     "npu": null,
+     "pcie": []
+    }
+   },
+   "rk3368": {
+    "rk3368": {
+     "board": "rockchip/rk3368-evb-act8846.dts",
+     "boards": 7,
+     "cache": [],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/saradc@ff100000"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/ethernet@ff290000"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/hdmi@ff980000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/mmc@ff0c0000",
+        "/mmc@ff0d0000",
+        "/mmc@ff0f0000"
+       ]
+      },
+      "usb2": {
+       "count": 1,
+       "nodes": [
+        "/usb@ff500000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/usb@ff580000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 8,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": []
+    }
+   },
+   "rk3399": {
+    "rk3399": {
+     "board": "rockchip/rk3399-eaidk-610.dts",
+     "boards": 35,
+     "cache": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A72",
+       "count": 2,
+       "level": "L1d",
+       "node": "/cpus/cpu@100",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A72",
+       "count": 2,
+       "level": "L1i",
+       "node": "/cpus/cpu@100",
+       "size": 49152
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache-cluster1",
+       "size": 1048576
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache-cluster0",
+       "size": 524288
+      }
+     ],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/saradc@ff100000"
+       ]
+      },
+      "dp": {
+       "count": 1,
+       "nodes": [
+        "/dp@ff970000"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/ethernet@fe300000"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/hdmi@ff940000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/mmc@fe310000",
+        "/mmc@fe320000",
+        "/mmc@fe330000"
+       ]
+      },
+      "usb2": {
+       "count": 2,
+       "nodes": [
+        "/usb@fe380000",
+        "/usb@fe3c0000"
+       ]
+      },
+      "usb3": {
+       "count": 2,
+       "nodes": [
+        "/usb@fe800000",
+        "/usb@fe900000"
+       ]
+      },
+      "vdec": {
+       "count": 2,
+       "nodes": [
+        "/video-codec@ff650000",
+        "/video-codec@ff660000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A72",
+       "count": 2,
+       "max_mhz": 1800,
+       "node": "/cpus/cpu@100"
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": 1416,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-T860",
+      "node": "/gpu@ff9a0000"
+     },
+     "npu": null,
+     "pcie": [
+      {
+       "gen": 1,
+       "lanes": null,
+       "node": "/pcie@f8000000"
+      }
+     ]
+    },
+    "rk3399pro": {
+     "board": "rockchip/rk3399pro-rock-pi-n10.dts",
+     "boards": 1,
+     "cache": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A72",
+       "count": 2,
+       "level": "L1d",
+       "node": "/cpus/cpu@100",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A72",
+       "count": 2,
+       "level": "L1i",
+       "node": "/cpus/cpu@100",
+       "size": 49152
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache-cluster1",
+       "size": 1048576
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache-cluster0",
+       "size": 524288
+      }
+     ],
+     "count": {
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/ethernet@fe300000"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/hdmi@ff940000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/mmc@fe310000",
+        "/mmc@fe320000",
+        "/mmc@fe330000"
+       ]
+      },
+      "usb2": {
+       "count": 2,
+       "nodes": [
+        "/usb@fe380000",
+        "/usb@fe3c0000"
+       ]
+      },
+      "usb3": {
+       "count": 1,
+       "nodes": [
+        "/usb@fe800000"
+       ]
+      },
+      "vdec": {
+       "count": 2,
+       "nodes": [
+        "/video-codec@ff650000",
+        "/video-codec@ff660000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A72",
+       "count": 2,
+       "max_mhz": 1800,
+       "node": "/cpus/cpu@100"
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": 1416,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-T860",
+      "node": "/gpu@ff9a0000"
+     },
+     "npu": null,
+     "pcie": [
+      {
+       "gen": 1,
+       "lanes": 4,
+       "node": "/pcie@f8000000"
+      }
+     ]
+    }
+   },
+   "rk3528": {
+    "rk3528": {
+     "board": "rockchip/rk3528-armsom-sige1.dts",
+     "boards": 6,
+     "cache": [],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/soc/adc@ffae0000"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/soc/ethernet@ffbe0000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/soc/mmc@ffbf0000",
+        "/soc/mmc@ffc10000",
+        "/soc/mmc@ffc30000"
+       ]
+      },
+      "usb2": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@ff100000"
+       ]
+      },
+      "usb3": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@fe500000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": 2016,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-450",
+      "node": "/soc/gpu@ff700000"
+     },
+     "npu": null,
+     "pcie": [
+      {
+       "gen": 2,
+       "lanes": 1,
+       "node": "/soc/pcie@fe000000"
+      }
+     ]
+    }
+   },
+   "rk3562": {
+    "rk3562": {
+     "board": "rockchip/rk3562-evb2-v10.dts",
+     "boards": 1,
+     "cache": [],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/soc/adc@ff730000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/soc/mmc@ff870000",
+        "/soc/mmc@ff880000",
+        "/soc/mmc@ff890000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": 2016,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-G52",
+      "node": "/soc/gpu@ff320000"
+     },
+     "npu": null,
+     "pcie": [
+      {
+       "gen": 2,
+       "lanes": 1,
+       "node": "/soc/pcie@fe000000"
+      }
+     ]
+    }
+   },
+   "rk356x": {
+    "rk3566": {
+     "board": "rockchip/rk3566-bigtreetech-cb2-manta.dts",
+     "boards": 23,
+     "cache": [
+      {
+       "core": "Cortex-A55",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A55",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/l3-cache",
+       "size": 524288
+      }
+     ],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/saradc@fe720000"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/ethernet@fe010000"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/hdmi@fe0a0000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/mmc@fe2b0000",
+        "/mmc@fe2c0000",
+        "/mmc@fe310000"
+       ]
+      },
+      "sata": {
+       "count": 1,
+       "nodes": [
+        "/sata@fc800000"
+       ]
+      },
+      "usb2": {
+       "count": 2,
+       "nodes": [
+        "/usb@fd800000",
+        "/usb@fd880000"
+       ]
+      },
+      "usb3": {
+       "count": 2,
+       "nodes": [
+        "/usb@fcc00000",
+        "/usb@fd000000"
+       ]
+      },
+      "vdec": {
+       "count": 1,
+       "nodes": [
+        "/video-codec@fdea0400"
+       ]
+      },
+      "venc": {
+       "count": 1,
+       "nodes": [
+        "/video-codec@fdee0000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A55",
+       "count": 4,
+       "max_mhz": 1800,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-G52",
+      "node": "/gpu@fde60000"
+     },
+     "npu": null,
+     "pcie": [
+      {
+       "gen": 2,
+       "lanes": 1,
+       "node": "/pcie@fe260000"
+      }
+     ]
+    },
+    "rk3568": {
+     "board": "rockchip/rk3568-9tripod-x3568-v4.dts",
+     "boards": 24,
+     "cache": [
+      {
+       "core": "Cortex-A55",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A55",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/l3-cache",
+       "size": 524288
+      }
+     ],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/saradc@fe720000"
+       ]
+      },
+      "dsi": {
+       "count": 1,
+       "nodes": [
+        "/dsi@fe060000"
+       ]
+      },
+      "ethernet": {
+       "count": 2,
+       "nodes": [
+        "/ethernet@fe010000",
+        "/ethernet@fe2a0000"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/hdmi@fe0a0000"
+       ]
+      },
+      "mmc": {
+       "count": 4,
+       "nodes": [
+        "/mmc@fe000000",
+        "/mmc@fe2b0000",
+        "/mmc@fe2c0000",
+        "/mmc@fe310000"
+       ]
+      },
+      "sata": {
+       "count": 3,
+       "nodes": [
+        "/sata@fc000000",
+        "/sata@fc400000",
+        "/sata@fc800000"
+       ]
+      },
+      "usb2": {
+       "count": 2,
+       "nodes": [
+        "/usb@fd800000",
+        "/usb@fd880000"
+       ]
+      },
+      "usb3": {
+       "count": 2,
+       "nodes": [
+        "/usb@fcc00000",
+        "/usb@fd000000"
+       ]
+      },
+      "vdec": {
+       "count": 1,
+       "nodes": [
+        "/video-codec@fdea0400"
+       ]
+      },
+      "venc": {
+       "count": 1,
+       "nodes": [
+        "/video-codec@fdee0000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A55",
+       "count": 4,
+       "max_mhz": 1992,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-G52",
+      "node": "/gpu@fde60000"
+     },
+     "npu": null,
+     "pcie": [
+      {
+       "gen": 2,
+       "lanes": 1,
+       "node": "/pcie@fe260000"
+      },
+      {
+       "gen": 3,
+       "lanes": 1,
+       "node": "/pcie@fe270000"
+      },
+      {
+       "gen": 3,
+       "lanes": 2,
+       "node": "/pcie@fe280000"
+      }
+     ]
+    }
+   },
+   "rk3576": {
+    "rk3576": {
+     "board": "rockchip/rk3576-100ask-dshanpi-a1.dts",
+     "boards": 12,
+     "cache": [],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/soc/adc@2ae00000"
+       ]
+      },
+      "dp": {
+       "count": 1,
+       "nodes": [
+        "/soc/dp@27e40000"
+       ]
+      },
+      "ethernet": {
+       "count": 2,
+       "nodes": [
+        "/soc/ethernet@2a220000",
+        "/soc/ethernet@2a230000"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/soc/hdmi@27da0000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/soc/mmc@2a310000",
+        "/soc/mmc@2a320000",
+        "/soc/mmc@2a330000"
+       ]
+      },
+      "sata": {
+       "count": 1,
+       "nodes": [
+        "/soc/sata@2a240000"
+       ]
+      },
+      "ufs": {
+       "count": 1,
+       "nodes": [
+        "/soc/ufshc@2a2d0000"
+       ]
+      },
+      "usb3": {
+       "count": 2,
+       "nodes": [
+        "/soc/usb@23000000",
+        "/soc/usb@23400000"
+       ]
+      },
+      "vdec": {
+       "count": 1,
+       "nodes": [
+        "/soc/video-codec@27b00000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A72",
+       "count": 4,
+       "max_mhz": 2208,
+       "node": "/cpus/cpu@100"
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": 2016,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-G52",
+      "node": "/soc/gpu@27800000"
+     },
+     "npu": null,
+     "pcie": [
+      {
+       "gen": 2,
+       "lanes": 1,
+       "node": "/soc/pcie@22000000"
+      },
+      {
+       "gen": 2,
+       "lanes": 1,
+       "node": "/soc/pcie@22400000"
+      }
+     ]
+    }
+   },
+   "rk3588": {
+    "rk3588": {
+     "board": "rockchip/rk3588-armsom-sige7.dts",
+     "boards": 30,
+     "cache": [
+      {
+       "core": "Cortex-A76",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@400",
+       "size": 65536
+      },
+      {
+       "core": "Cortex-A55",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A76",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@400",
+       "size": 65536
+      },
+      {
+       "core": "Cortex-A55",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 4,
+       "level": "L2",
+       "node": "/cpus/l2-cache-b0",
+       "size": 524288
+      },
+      {
+       "core": null,
+       "count": 4,
+       "level": "L2",
+       "node": "/cpus/l2-cache-l0",
+       "size": 131072
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L3",
+       "node": "/l3-cache",
+       "size": 3145728
+      }
+     ],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/adc@fec10000"
+       ]
+      },
+      "dp": {
+       "count": 3,
+       "nodes": [
+        "/dp@fde50000",
+        "/dp@fde60000",
+        "/edp@fded0000"
+       ]
+      },
+      "ethernet": {
+       "count": 2,
+       "nodes": [
+        "/ethernet@fe1b0000",
+        "/ethernet@fe1c0000"
+       ]
+      },
+      "hdmi": {
+       "count": 2,
+       "nodes": [
+        "/hdmi@fde80000",
+        "/hdmi@fdea0000"
+       ]
+      },
+      "hdmi_rx": {
+       "count": 1,
+       "nodes": [
+        "/hdmi_receiver@fdee0000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/mmc@fe2c0000",
+        "/mmc@fe2d0000",
+        "/mmc@fe2e0000"
+       ]
+      },
+      "sata": {
+       "count": 3,
+       "nodes": [
+        "/sata@fe210000",
+        "/sata@fe220000",
+        "/sata@fe230000"
+       ]
+      },
+      "usb2": {
+       "count": 2,
+       "nodes": [
+        "/usb@fc800000",
+        "/usb@fc880000"
+       ]
+      },
+      "usb3": {
+       "count": 3,
+       "nodes": [
+        "/usb@fc000000",
+        "/usb@fc400000",
+        "/usb@fcd00000"
+       ]
+      },
+      "vdec": {
+       "count": 4,
+       "nodes": [
+        "/video-codec@fdb50000",
+        "/video-codec@fdc38000",
+        "/video-codec@fdc40000",
+        "/video-codec@fdc70000"
+       ]
+      },
+      "venc": {
+       "count": 4,
+       "nodes": [
+        "/video-codec@fdba0000",
+        "/video-codec@fdba4000",
+        "/video-codec@fdba8000",
+        "/video-codec@fdbac000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A76",
+       "count": 4,
+       "max_mhz": 2400,
+       "node": "/cpus/cpu@400"
+      },
+      {
+       "core": "Cortex-A55",
+       "count": 4,
+       "max_mhz": 1800,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-G610",
+      "node": "/gpu@fb000000"
+     },
+     "npu": {
+      "cores": 3,
+      "node": "/npu@fdab0000"
+     },
+     "pcie": [
+      {
+       "gen": 3,
+       "lanes": 4,
+       "node": "/pcie@fe150000"
+      },
+      {
+       "gen": 3,
+       "lanes": 2,
+       "node": "/pcie@fe160000"
+      },
+      {
+       "gen": 2,
+       "lanes": 1,
+       "node": "/pcie@fe170000"
+      },
+      {
+       "gen": 2,
+       "lanes": 1,
+       "node": "/pcie@fe180000"
+      },
+      {
+       "gen": 2,
+       "lanes": 1,
+       "node": "/pcie@fe190000"
+      }
+     ]
+    },
+    "rk3588s": {
+     "board": "rockchip/rk3582-radxa-e52c.dts",
+     "boards": 17,
+     "cache": [
+      {
+       "core": "Cortex-A76",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@400",
+       "size": 65536
+      },
+      {
+       "core": "Cortex-A55",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A76",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@400",
+       "size": 65536
+      },
+      {
+       "core": "Cortex-A55",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 4,
+       "level": "L2",
+       "node": "/cpus/l2-cache-b0",
+       "size": 524288
+      },
+      {
+       "core": null,
+       "count": 4,
+       "level": "L2",
+       "node": "/cpus/l2-cache-l0",
+       "size": 131072
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L3",
+       "node": "/l3-cache",
+       "size": 3145728
+      }
+     ],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/adc@fec10000"
+       ]
+      },
+      "dp": {
+       "count": 2,
+       "nodes": [
+        "/dp@fde50000",
+        "/edp@fdec0000"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/ethernet@fe1c0000"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/hdmi@fde80000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/mmc@fe2c0000",
+        "/mmc@fe2d0000",
+        "/mmc@fe2e0000"
+       ]
+      },
+      "usb2": {
+       "count": 2,
+       "nodes": [
+        "/usb@fc800000",
+        "/usb@fc880000"
+       ]
+      },
+      "usb3": {
+       "count": 2,
+       "nodes": [
+        "/usb@fc000000",
+        "/usb@fcd00000"
+       ]
+      },
+      "vdec": {
+       "count": 4,
+       "nodes": [
+        "/video-codec@fdb50000",
+        "/video-codec@fdc38000",
+        "/video-codec@fdc40000",
+        "/video-codec@fdc70000"
+       ]
+      },
+      "venc": {
+       "count": 4,
+       "nodes": [
+        "/video-codec@fdba0000",
+        "/video-codec@fdba4000",
+        "/video-codec@fdba8000",
+        "/video-codec@fdbac000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A76",
+       "count": 4,
+       "max_mhz": 2400,
+       "node": "/cpus/cpu@400"
+      },
+      {
+       "core": "Cortex-A55",
+       "count": 4,
+       "max_mhz": 1800,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali-G610",
+      "node": "/gpu@fb000000"
+     },
+     "npu": {
+      "cores": 3,
+      "node": "/npu@fdab0000"
+     },
+     "pcie": [
+      {
+       "gen": 2,
+       "lanes": 1,
+       "node": "/pcie@fe180000"
+      },
+      {
+       "gen": 2,
+       "lanes": 1,
+       "node": "/pcie@fe190000"
+      }
+     ]
+    }
+   },
+   "s4": {
+    "s805x2": {
+     "board": "amlogic/meson-s4-s805x2-aq222.dts",
+     "boards": 1,
+     "cache": [],
+     "count": {
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/soc/ethernet@fdc00000"
+       ]
+      },
+      "mmc": {
+       "count": 1,
+       "nodes": [
+        "/soc/mmc@fe08a000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A35",
+       "count": 4,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": []
+    },
+    "s905y4": {
+     "board": "amlogic/meson-s4-s905y4-khadas-vim1s.dts",
+     "boards": 1,
+     "cache": [],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/adc@fe026000"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/soc/ethernet@fdc00000"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/soc/mmc@fe088000",
+        "/soc/mmc@fe08a000",
+        "/soc/mmc@fe08c000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A35",
+       "count": 4,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": []
+    }
+   },
+   "s6": {
+    "s6": {
+     "board": "amlogic/amlogic-s6-s905x5-bl209.dts",
+     "boards": 1,
+     "cache": [],
+     "count": {},
+     "cpu": [
+      {
+       "core": "Cortex-A510",
+       "count": 4,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": []
+    }
+   },
+   "s7": {
+    "s7": {
+     "board": "amlogic/amlogic-s7-s805x3-bp201.dts",
+     "boards": 1,
+     "cache": [
+      {
+       "core": "Cortex-A55",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A55",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache0",
+       "size": 262144
+      }
+     ],
+     "count": {},
+     "cpu": [
+      {
+       "core": "Cortex-A55",
+       "count": 4,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": []
+    }
+   },
+   "s7d": {
+    "s7d": {
+     "board": "amlogic/amlogic-s7d-s905x5m-bm202.dts",
+     "boards": 1,
+     "cache": [],
+     "count": {},
+     "cpu": [
+      {
+       "core": "Cortex-A55",
+       "count": 4,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": []
+    }
+   },
+   "sm1": {
+    "sm1": {
+     "board": "amlogic/meson-sm1-a95xf3-air-gbit.dts",
+     "boards": 12,
+     "cache": [
+      {
+       "core": "Cortex-A55",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A55",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache0",
+       "size": 262144
+      }
+     ],
+     "count": {
+      "adc": {
+       "count": 1,
+       "nodes": [
+        "/soc/bus@ff800000/adc@9000"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/soc/ethernet@ff3f0000"
+       ]
+      },
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/soc/bus@ff600000/hdmi-tx@0"
+       ]
+      },
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/soc/mmc@ffe03000",
+        "/soc/mmc@ffe05000",
+        "/soc/mmc@ffe07000"
+       ]
+      },
+      "usb3": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@ffe09000/usb@ff500000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@ffe09000/usb@ff400000"
+       ]
+      },
+      "vdec": {
+       "count": 1,
+       "nodes": [
+        "/soc/video-decoder@ff620000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A55",
+       "count": 4,
+       "max_mhz": 1908,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": {
+      "model": "Mali (Bifrost)",
+      "node": "/soc/gpu@ffe40000"
+     },
+     "npu": null,
+     "pcie": [
+      {
+       "gen": null,
+       "lanes": 1,
+       "node": "/soc/pcie@fc000000"
+      }
+     ]
+    }
+   },
+   "t7": {
+    "a311d2": {
+     "board": "amlogic/amlogic-t7-a311d2-an400.dts",
+     "boards": 2,
+     "cache": [
+      {
+       "core": "Cortex-A73",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 65536
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@100",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A73",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 65536
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@100",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache-cluster1",
+       "size": 1048576
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache-cluster0",
+       "size": 262144
+      }
+     ],
+     "count": {
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/soc/bus@fe000000/mmc@88000",
+        "/soc/bus@fe000000/mmc@8a000",
+        "/soc/bus@fe000000/mmc@8c000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A73",
+       "count": 4,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": null,
+       "node": "/cpus/cpu@100"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": []
+    }
+   }
+  },
+  "tag": "v7.3"
  },
  "releases": [
   {
@@ -16298,7 +19989,7 @@
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 6382,
+     "PASS": 6385,
      "FAIL": 189,
      "INCONCLUSIVE": 566
     }
@@ -59547,9 +63238,9 @@
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 24749,
+     "PASS": 24817,
      "FAIL": 5,
-     "INCONCLUSIVE": 2033
+     "INCONCLUSIVE": 2037
     }
    }
   },
@@ -90111,7 +93802,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1653,
+     "PASS": 1654,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -104406,7 +108097,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
     "boot": {
-     "PASS": 1873,
+     "PASS": 1874,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
