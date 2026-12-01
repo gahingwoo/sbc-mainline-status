@@ -594,3 +594,10 @@ th[aria-sort="descending"] .sort-desc { display: inline-block; }
 .vs-why-title { margin-block: var(--pf-t--global--spacer--lg) var(--pf-t--global--spacer--xs); font-size: var(--pf-t--global--font--size--heading--h4, 1.125rem); font-weight: 400; font-family: var(--pf-t--global--font--family--heading); }
 .vs-why { margin: 0; padding-inline-start: var(--pf-t--global--spacer--lg); }
 .vs-why li + li { margin-block-start: var(--pf-t--global--spacer--xs); }
+/* A Partial cell links to its reason; the reason lights up when reached. */
+.vs-table .why-link { color: inherit; text-decoration: underline dotted; text-underline-offset: 0.2em; }
+.vs-table .why-link:hover { text-decoration-style: solid; }
+li.why { scroll-margin-block: 6rem; border-radius: var(--pf-t--global--border--radius--small); padding-inline: var(--pf-t--global--spacer--xs); margin-inline-start: calc(-1 * var(--pf-t--global--spacer--xs)); }
+li.why:target { background: var(--pf-t--global--background--color--secondary--default, rgba(0,0,0,.05)); box-shadow: inset var(--pf-t--global--border--width--extra-strong) 0 0 var(--pf-t--global--border--color--brand--default); animation: why-glow 1.6s ease-out; }
+@keyframes why-glow { from { background: var(--pf-t--global--color--brand--subtle, rgba(0,102,204,.18)); } }
+@media (prefers-reduced-motion: reduce) { li.why:target { animation: none; } }

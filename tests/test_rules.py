@@ -102,3 +102,19 @@ class Describe(unittest.TestCase):
         self.assertEqual(describe({"kind": "missing", "node": "combphy2"}, "zh"), "combphy2: 节点不存在")
         self.assertEqual(describe({"kind": "nodriver", "node": "vpu", "compatible": "rockchip,rk3568-vpu"}, "en"),
                          "vpu: no driver claims rockchip,rk3568-vpu")
+
+
+class OtherLabels(unittest.TestCase):
+    """Armbian's and vendor trees label nodes otherwise: found by mainline's path."""
+
+    def test_found_at_mainline_path(self):
+        from sbcml.judge import judge_feature
+        board = {"labels": {"sata2": "/sata@fc800000", "combphy2_psq": "/phy@fe840000"},
+                 "nodes": {"/sata@fc800000": {"compatible": ["rockchip,rk3568-dwc-ahci"], "status": "okay"},
+                           "/phy@fe840000": {"compatible": ["rockchip,rk3568-naneng-combphy"], "status": "okay"}}}
+        drivers = {"rockchip,rk3568-dwc-ahci": ["x.c"], "rockchip,rk3568-naneng-combphy": ["y.c"]}
+        feat = {"id": "sata", "requires": ["sata2", "combphy2"]}
+        self.assertEqual(judge_feature(feat, board, drivers)["level"], "partial")
+        self.assertEqual(judge_feature(feat, board, drivers, {"combphy2": "/phy@fe840000"})["level"], "described")
+        # a path this tree does not have stays missing
+        self.assertEqual(judge_feature(feat, board, drivers, {"combphy2": "/phy@fe999999"})["level"], "partial")

@@ -259,7 +259,9 @@ def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str
                     continue
                 board = pk["boards"][name]
                 v["dtb"] = name + ".dtb"
-                results = {f["id"]: judge_feature(f, board, pk["drivers"]) for f in feature_maps[soc]["features"]}
+                # mainline's node paths find nodes this tree labels otherwise
+                paths = data[tags[-1]]["boards"].get(dts, {}).get("labels", {})
+                results = {f["id"]: judge_feature(f, board, pk["drivers"], paths) for f in feature_maps[soc]["features"]}
                 v["features"] = {fid: r["level"] for fid, r in results.items()}
                 # why each Partial is partial, as mainline's features carry it
                 problems = {fid: r["problems"] for fid, r in results.items() if r["level"] == "partial" and r["problems"]}

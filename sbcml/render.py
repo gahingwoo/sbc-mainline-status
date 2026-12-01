@@ -116,8 +116,8 @@ T = {
         "vs_armbian": "Mainline and Armbian", "mainline_col": "Mainline {tag}",
         "vs_note": "Each feature judged the same way on mainline's device tree and on the device tree each Armbian branch ships for this board ({dtb}), with that kernel's own drivers. A marked cell differs from mainline: Armbian's patches, or the vendor kernel, change it.",
         "vs_only_diff": "Only show rows that differ from mainline", "vs_differs": "Differs from mainline",
-        "vs_vendor_note": "approximate: a different device tree",
-        "vs_partial": "Why these are Partial", "vs_partial_note": "For each Armbian cell marked Partial: the node the feature needs that this branch's device tree leaves out or disables, or that no driver in its kernel claims.",
+        "vs_vendor_note": "approximate: a different device tree", "why_link": "Why: go to the reason",
+        "vs_partial": "Why these are Partial", "vs_partial_note": "For each Armbian cell marked Partial, the node the feature needs that this branch's device tree leaves out or disables, or that no driver in its kernel claims. On edge and current, mainline-based kernels, that is a real gap in the tree. On a vendor kernel it only says the mainline description does not fit: vendor trees are written another way, so the hardware may well work there.",
         "view_source": "Show", "src_mainline": "Mainline {tag}", "src_branch": "Armbian {branch}",
         "armbian_view_note": "What Armbian's {branch} kernel package ships for each board: its own device tree, judged by the same rules, with the drivers that package builds. Boards Armbian does not build on {branch} are left out.",
         "armbian_view_none": "No board with this SoC has an Armbian {branch} kernel to check.", "col_kernel": "Kernel",
@@ -244,8 +244,8 @@ T = {
         "vs_armbian": "主线与 Armbian", "mainline_col": "主线 {tag}",
         "vs_note": "每个功能用同样的方法分别判定：主线的设备树，以及 Armbian 每个分支为这块板子打包的设备树（{dtb}），驱动按那个内核实际编译的算。标记的格子和主线不同，来自 Armbian 的补丁或厂商内核。",
         "vs_only_diff": "只显示和主线不一样的行", "vs_differs": "和主线不同",
-        "vs_vendor_note": "近似：设备树是另一套",
-        "vs_partial": "为什么是部分", "vs_partial_note": "Armbian 每个标为部分的格子：这个功能需要的节点，在这个分支的设备树里没有或没启用，或者它的内核里没有驱动匹配。",
+        "vs_vendor_note": "近似：设备树是另一套", "why_link": "原因：跳到下面的说明",
+        "vs_partial": "为什么是部分", "vs_partial_note": "Armbian 每个标为部分的格子：这个功能需要的节点，在这个分支的设备树里没有或没启用，或者它的内核里没有驱动匹配。edge 和 current 是基于主线的内核，这是设备树里真实的缺口；vendor 内核只说明主线的描述方式对不上，vendor 设备树的写法不同，硬件在那边很可能是能用的。",
         "view_source": "查看", "src_mainline": "主线 {tag}", "src_branch": "Armbian {branch}",
         "armbian_view_note": "Armbian {branch} 内核包给每块板子带的东西：它自己的设备树，用同样的规则判断，驱动看这个包实际编进去的。Armbian 没有 {branch} 内核的板子不列出。",
         "armbian_view_none": "这个 SoC 的板子都没有可以检查的 Armbian {branch} 内核。", "col_kernel": "内核",
@@ -924,7 +924,8 @@ class Site:
                 f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_from"])}">{e(st["since"] or "")}</td>'
                 f'<td class="pf-v6-c-table__td history" data-label="{e(t["col_history"])}">{e(history)}</td></tr>')
             if lvl == "partial":
-                notes.append(f"<li><strong>{e(fname(f, lang))}</strong>: {e('; '.join(describe(p, lang) for p in st['problems']))}</li>")
+                notes.append(f'<li class="why" id="why-mainline-{e(f["id"])}"><strong>{e(fname(f, lang))}</strong>{"：" if lang == "zh" else ": "}'
+                             f'{e(t["list_sep"].join(describe(p, lang) for p in st["problems"]))}</li>')
         th = (f'<th class="pf-v6-c-table__th" scope="col">{e(t["col_feature"])}</th>'
               f'<th class="pf-v6-c-table__th pf-m-fit-content nowrap-md" scope="col">{e(self.tag)}</th>'
               f'<th class="pf-v6-c-table__th pf-m-fit-content nowrap-md" scope="col">{e(t["col_from"])}</th>'
@@ -980,16 +981,19 @@ class Site:
             + self.card("armbian", t["armbian"], armbian) + self.card("features", t["features"], matrix)
         # Mainline and Armbian, side by side
         arm = max(b["armbian"], key=lambda a: sum(1 for v in a["branches"].values() if v.get("features")), default=None)
-        cols = [(br, v) for br, v in sorted((arm or {}).get("branches", {}).items(), key=lambda kv: (["edge", "current", "vendor", "legacy"] + [kv[0]]).index(kv[0]))
+        cols = [(br, v) for br, v in sorted((arm or {}).get("branches", {}).items(), key=lambda kv: branch_key(kv[0]))
                 if v.get("features")]
         vs = ""
         if cols:
-            def vcell(lvl, differs):
+            def vcell(lvl, differs, why=None):
                 if lvl is None or lvl == "absent":
                     return '<td class="pf-v6-c-table__td"></td>'
                 icon = f'<span class="status-icon">{LEVEL_ICON[lvl]}</span>' if lvl in LEVEL_ICON else ""
                 mark = f' title="{e(t["vs_differs"])}"' if differs else ""
-                return f'<td class="pf-v6-c-table__td level-{e(lvl)}{" differs" if differs else ""}"{mark}>{icon}{e(t["levels"][lvl])}</td>'
+                text = e(t["levels"][lvl])
+                if lvl == "partial" and why:  # a click goes to the reason, which lights up
+                    text = f'<a class="why-link" href="#{e(why)}" title="{e(t["why_link"])}">{text}</a>'
+                return f'<td class="pf-v6-c-table__td level-{e(lvl)}{" differs" if differs else ""}"{mark}>{icon}{text}</td>'
             vrows = []
             for f in feats:
                 ml = b["features"][f["id"]]["level"]
@@ -998,9 +1002,10 @@ class Site:
                     lv = v["features"].get(f["id"])
                     d = (lv or "absent") != ml
                     any_diff |= d
-                    cells += vcell(lv, d)
+                    cells += vcell(lv, d, f'why-{br}-{f["id"]}')
+                ml_cell = vcell(ml, False, "why-mainline-" + f["id"])
                 vrows.append(f'<tr class="pf-v6-c-table__tr"{" data-differs" if any_diff else ""}><th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="row">{e(fname(f, lang))}</th>'
-                             f'{vcell(ml, False)}{cells}</tr>')
+                             f'{ml_cell}{cells}</tr>')
             def branch_head(br: str, v: dict) -> str:
                 # one line each: the kernel, then for vendor kernels the note;
                 # pf-m-wrap lets them wrap instead of being cut short
@@ -1019,8 +1024,10 @@ class Site:
                   f'<tbody class="pf-v6-c-table__tbody">{"".join(vrows)}</tbody></table></div></div>')
             # the reason under each Armbian Partial, as the Notes card gives mainline's
             colon = "：" if lang == "zh" else ": "
-            why = [f'<li><strong>Armbian {e(br)} · {e(fname(f, lang))}</strong>{colon}'
-                   f'{e(t["list_sep"].join(describe(p, lang) for p in v["problems"][f["id"]]))}</li>'
+            # vendor kernels get the wording that says their tree is written
+            # another way (judge.PROBLEM_TEXT_VENDOR)
+            why = [f'<li class="why" id="why-{e(br)}-{e(f["id"])}"><strong>Armbian {e(br)} · {e(fname(f, lang))}</strong>{colon}'
+                   f'{e(t["list_sep"].join(describe(p, lang, vendor=bool(v.get("vendor_kernel"))) for p in v["problems"][f["id"]]))}</li>'
                    for br, v in cols for f in feats if f["id"] in v.get("problems", {})]
             if why:
                 vs += (f'<h3 class="vs-why-title">{e(t["vs_partial"])}</h3>'

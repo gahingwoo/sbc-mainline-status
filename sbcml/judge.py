@@ -53,16 +53,38 @@ PROBLEM_TEXT = {
 }
 
 
-def describe(problem: dict, lang: str = "zh") -> str:
-    return PROBLEM_TEXT[lang][problem["kind"]].format(**{"compatible": "", **problem})
+# A vendor kernel's tree is not written the mainline way: a node it lacks,
+# leaves disabled or gives no driver is often done by another node or driver
+# there (video decode through Rockchip's MPP, say). Its Partial says the
+# mainline description does not fit, not that the hardware does not work.
+PROBLEM_TEXT_VENDOR = {
+    "en": {"missing": "{node}: the vendor tree has no such node; the vendor kernel may describe this hardware another way",
+           "disabled": "{node}: not enabled in the vendor tree; the vendor kernel may use another node for this",
+           "nodriver": "{node}: no driver in the vendor kernel claims {compatible}; the vendor kernel may drive this hardware through another node"},
+    "zh": {"missing": "{node}: vendor 设备树里没有这个节点，vendor 内核可能用别的方式描述这个硬件",
+           "disabled": "{node}: vendor 设备树里没启用这个节点，vendor 内核可能用另一个节点做这件事",
+           "nodriver": "{node}: vendor 内核里没有驱动匹配 {compatible}，vendor 内核可能通过另一个节点驱动这个硬件"},
+}
 
 
-def _node_state(label: str, board: dict, drivers: dict) -> tuple[str, dict | None]:
-    """Return (state, problem) for one labelled node: ok / disabled / nodriver / missing."""
+def describe(problem: dict, lang: str = "zh", vendor: bool = False) -> str:
+    text = (PROBLEM_TEXT_VENDOR if vendor else PROBLEM_TEXT)[lang][problem["kind"]]
+    return text.format(**{"compatible": "", **problem})
+
+
+def _node_state(label: str, board: dict, drivers: dict, paths: dict | None = None) -> tuple[str, dict | None]:
+    """Return (state, problem) for one labelled node: ok / disabled / nodriver / missing.
+
+    paths: label -> node path in the mainline tree of the same board. Another
+    tree (Armbian's, a vendor kernel's) often labels the same node otherwise,
+    e.g. combphy2_psq for mainline's combphy2 at /phy@fe840000; when the label
+    is not there the node is looked up at mainline's path."""
     # "new|old" lists aliases for a label renamed between releases.
     names = label.split("|")
     label = names[0]
     path = next((board["labels"][n] for n in names if n in board["labels"]), None)
+    if (not path or path not in board["nodes"]) and paths:
+        path = next((paths[n] for n in names if paths.get(n) in board["nodes"]), path)
     if not path or path not in board["nodes"]:
         return "missing", _problem("missing", label)
     node = board["nodes"][path]
@@ -73,12 +95,12 @@ def _node_state(label: str, board: dict, drivers: dict) -> tuple[str, dict | Non
     return "ok", None
 
 
-def _judge_set(labels: list[str], board: dict, drivers: dict) -> dict:
+def _judge_set(labels: list[str], board: dict, drivers: dict, paths: dict | None = None) -> dict:
     """The first label is the feature's own node; the rest (VOP, PHYs, ...) are
     often shared with other features, so their being enabled says nothing
     about this one.  The primary node decides absent/disabled; only once it is
     enabled do the others decide described vs partial."""
-    states = [_node_state(l, board, drivers) for l in labels]
+    states = [_node_state(l, board, drivers, paths) for l in labels]
     primary = states[0][0]
     problems = [p for _, p in states if p]
     if primary == "missing":
@@ -110,11 +132,11 @@ def _judge_board_node(spec: dict, board: dict, drivers: dict) -> dict:
     return best
 
 
-def judge_feature(feat: dict, board: dict, drivers: dict) -> dict:
+def judge_feature(feat: dict, board: dict, drivers: dict, paths: dict | None = None) -> dict:
     if "requires" in feat:
-        return _judge_set(feat["requires"], board, drivers)
+        return _judge_set(feat["requires"], board, drivers, paths)
     if "any_of" in feat:
-        results = [_judge_set(s, board, drivers) for s in feat["any_of"]]
+        results = [_judge_set(s, board, drivers, paths) for s in feat["any_of"]]
         return min(results, key=lambda r: LEVELS.index(r["level"]))
     if "board_node" in feat:
         return _judge_board_node(feat["board_node"], board, drivers)
