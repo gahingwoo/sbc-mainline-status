@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-01T04:33:39+00:00",
+ "generated": "2026-12-01T05:19:26+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -28,7 +28,7 @@
    "v7.3"
   ],
   "latest_tag": "v7.3",
-  "armbian_build": "0830ee8 2026-12-01",
+  "armbian_build": "0b2350d 2026-12-01",
   "armbian_apt": "apt.armbian.com apt-noble-Packages.gz"
  },
  "levels": {
@@ -202,8 +202,8 @@
    },
    {
     "id": "sdio_wifi",
-    "name": "SDIO (Wi-Fi)",
-    "name_zh": "SDIO (Wi-Fi 接口)",
+    "name": "SDIO",
+    "name_zh": "SDIO",
     "flags": [
      "needs_firmware"
     ],
@@ -279,8 +279,8 @@
    },
    {
     "id": "sdio_wifi",
-    "name": "SDIO (Wi-Fi)",
-    "name_zh": "SDIO (Wi-Fi 接口)",
+    "name": "SDIO",
+    "name_zh": "SDIO",
     "flags": [
      "needs_firmware"
     ],
@@ -365,8 +365,8 @@
    },
    {
     "id": "sdio_wifi",
-    "name": "SDIO (Wi-Fi)",
-    "name_zh": "SDIO (Wi-Fi 接口)",
+    "name": "SDIO",
+    "name_zh": "SDIO",
     "flags": [
      "needs_firmware"
     ],
@@ -442,8 +442,8 @@
    },
    {
     "id": "sdio_wifi",
-    "name": "SDIO (Wi-Fi)",
-    "name_zh": "SDIO (Wi-Fi 接口)",
+    "name": "SDIO",
+    "name_zh": "SDIO",
     "flags": [
      "needs_firmware"
     ],
@@ -561,8 +561,8 @@
    },
    {
     "id": "sdio_wifi",
-    "name": "SDIO (Wi-Fi)",
-    "name_zh": "SDIO (Wi-Fi 接口)",
+    "name": "SDIO",
+    "name_zh": "SDIO",
     "flags": [
      "needs_firmware"
     ],
@@ -632,8 +632,8 @@
    },
    {
     "id": "sdio_wifi",
-    "name": "SDIO (Wi-Fi)",
-    "name_zh": "SDIO (Wi-Fi 接口)",
+    "name": "SDIO",
+    "name_zh": "SDIO",
     "flags": [
      "needs_firmware"
     ],
@@ -688,8 +688,8 @@
    },
    {
     "id": "sdio_wifi",
-    "name": "SDIO (Wi-Fi)",
-    "name_zh": "SDIO (Wi-Fi 接口)",
+    "name": "SDIO",
+    "name_zh": "SDIO",
     "flags": [
      "needs_firmware"
     ],
@@ -822,8 +822,8 @@
    },
    {
     "id": "sdio_wifi",
-    "name": "SDIO (Wi-Fi)",
-    "name_zh": "SDIO (Wi-Fi 接口)",
+    "name": "SDIO",
+    "name_zh": "SDIO",
     "flags": [
      "needs_firmware"
     ],
@@ -977,8 +977,8 @@
    },
    {
     "id": "sdio_wifi",
-    "name": "SDIO (Wi-Fi)",
-    "name_zh": "SDIO (Wi-Fi 接口)",
+    "name": "SDIO",
+    "name_zh": "SDIO",
     "flags": [
      "needs_firmware"
     ],
@@ -1159,8 +1159,8 @@
    },
    {
     "id": "sdio_wifi",
-    "name": "SDIO (Wi-Fi)",
-    "name_zh": "SDIO (Wi-Fi 接口)",
+    "name": "SDIO",
+    "name_zh": "SDIO",
     "flags": [
      "needs_firmware"
     ],
@@ -4054,79 +4054,12 @@
   {
    "tag": "v6.1",
    "boards_added": [
-    "px30-engicam-px30-core-ctouch2",
-    "px30-engicam-px30-core-ctouch2-of10",
-    "px30-engicam-px30-core-edimm2.2",
-    "px30-evb",
-    "rk3308-evb",
-    "rk3308-roc-cc",
-    "rk3308-rock-pi-s",
-    "rk3318-a95x-z2",
-    "rk3326-odroid-go2",
-    "rk3328-a1",
-    "rk3328-evb",
-    "rk3328-nanopi-r2s",
-    "rk3328-roc-cc",
-    "rk3328-roc-pc",
-    "rk3328-rock-pi-e",
-    "rk3328-rock64",
-    "rk3368-evb-act8846",
-    "rk3368-geekbox",
-    "rk3368-lion-haikou",
-    "rk3368-orion-r68-meta",
-    "rk3368-px5-evb",
-    "rk3368-r88",
     "rk3399-eaidk-610",
-    "rk3399-evb",
-    "rk3399-ficus",
-    "rk3399-firefly",
-    "rk3399-gru-bob",
-    "rk3399-gru-kevin",
-    "rk3399-gru-scarlet-dumo",
-    "rk3399-gru-scarlet-inx",
-    "rk3399-gru-scarlet-kd",
-    "rk3399-hugsun-x99",
-    "rk3399-khadas-edge",
-    "rk3399-khadas-edge-captain",
-    "rk3399-khadas-edge-v",
-    "rk3399-kobol-helios64",
-    "rk3399-leez-p710",
-    "rk3399-nanopc-t4",
-    "rk3399-nanopi-m4",
-    "rk3399-nanopi-m4b",
-    "rk3399-nanopi-neo4",
-    "rk3399-nanopi-r4s",
     "rk3399-nanopi-r4s-enterprise",
-    "rk3399-orangepi",
-    "rk3399-pinebook-pro",
     "rk3399-pinephone-pro",
-    "rk3399-puma-haikou",
-    "rk3399-roc-pc",
-    "rk3399-roc-pc-mezzanine",
-    "rk3399-roc-pc-plus",
     "rk3399-rock-4c-plus",
-    "rk3399-rock-pi-4a",
-    "rk3399-rock-pi-4a-plus",
-    "rk3399-rock-pi-4b",
-    "rk3399-rock-pi-4b-plus",
-    "rk3399-rock-pi-4c",
-    "rk3399-rock960",
-    "rk3399-rockpro64",
-    "rk3399-rockpro64-v2",
-    "rk3399-sapphire",
-    "rk3399-sapphire-excavator",
-    "rk3399pro-rock-pi-n10",
     "rk3566-anbernic-rg353p",
-    "rk3566-anbernic-rg503",
-    "rk3566-pinenote-v1.1",
-    "rk3566-pinenote-v1.2",
-    "rk3566-quartz64-a",
-    "rk3566-quartz64-b",
-    "rk3566-roc-pc",
-    "rk3566-soquartz-cm4",
-    "rk3568-bpi-r2-pro",
-    "rk3568-evb1-v10",
-    "rk3568-rock-3a"
+    "rk3566-anbernic-rg503"
    ],
    "described": [],
    "no_longer_described": []
@@ -4147,6 +4080,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/px30-cobra-ltk050h3146w.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/px30-cobra-ltk050h3146w.dts?h=v7.3",
    "first_tag": "v6.16",
+   "first_tag_exact": true,
    "features": {
     "dsi": {
      "level": "described",
@@ -4366,6 +4300,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/px30-cobra-ltk050h3146w-a2.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/px30-cobra-ltk050h3146w-a2.dts?h=v7.3",
    "first_tag": "v6.16",
+   "first_tag_exact": true,
    "features": {
     "dsi": {
      "level": "described",
@@ -4585,6 +4520,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/px30-cobra-ltk050h3148w.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/px30-cobra-ltk050h3148w.dts?h=v7.3",
    "first_tag": "v6.16",
+   "first_tag_exact": true,
    "features": {
     "dsi": {
      "level": "described",
@@ -4804,6 +4740,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/px30-cobra-ltk500hd1829.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/px30-cobra-ltk500hd1829.dts?h=v7.3",
    "first_tag": "v6.16",
+   "first_tag_exact": true,
    "features": {
     "dsi": {
      "level": "described",
@@ -5017,7 +4954,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/px30-engicam-px30-core-ctouch2.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/px30-engicam-px30-core-ctouch2.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.11",
+   "first_tag_exact": true,
    "features": {
     "dsi": {
      "level": "disabled",
@@ -5239,7 +5177,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/px30-engicam-px30-core-ctouch2-of10.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/px30-engicam-px30-core-ctouch2-of10.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.11",
+   "first_tag_exact": true,
    "features": {
     "dsi": {
      "level": "disabled",
@@ -5453,7 +5392,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/px30-engicam-px30-core-edimm2.2.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/px30-engicam-px30-core-edimm2.2.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.11",
+   "first_tag_exact": true,
    "features": {
     "dsi": {
      "level": "disabled",
@@ -5666,7 +5606,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/px30-evb.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/px30-evb.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v4.20",
+   "first_tag_exact": true,
    "features": {
     "dsi": {
      "level": "described",
@@ -5896,6 +5837,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/px30-firefly-jd4-core-mb.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/px30-firefly-jd4-core-mb.dts?h=v7.3",
    "first_tag": "v6.12",
+   "first_tag_exact": true,
    "features": {
     "dsi": {
      "level": "disabled",
@@ -6098,6 +6040,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/px30-pp1516-ltk050h3146w-a2.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/px30-pp1516-ltk050h3146w-a2.dts?h=v7.3",
    "first_tag": "v6.16",
+   "first_tag_exact": true,
    "features": {
     "dsi": {
      "level": "described",
@@ -6342,6 +6285,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/px30-pp1516-ltk050h3148w.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/px30-pp1516-ltk050h3148w.dts?h=v7.3",
    "first_tag": "v6.16",
+   "first_tag_exact": true,
    "features": {
     "dsi": {
      "level": "described",
@@ -6585,6 +6529,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/px30-ringneck-haikou.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/px30-ringneck-haikou.dts?h=v7.3",
    "first_tag": "v6.2",
+   "first_tag_exact": true,
    "features": {
     "dsi": {
      "level": "disabled",
@@ -6841,6 +6786,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3326-anbernic-rg351m.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3326-anbernic-rg351m.dts?h=v7.3",
    "first_tag": "v6.2",
+   "first_tag_exact": true,
    "features": {
     "dsi": {
      "level": "described",
@@ -7054,6 +7000,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3326-anbernic-rg351v.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3326-anbernic-rg351v.dts?h=v7.3",
    "first_tag": "v6.8",
+   "first_tag_exact": true,
    "features": {
     "dsi": {
      "level": "described",
@@ -7267,6 +7214,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3326-gameforce-chi.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3326-gameforce-chi.dts?h=v7.3",
    "first_tag": "v6.10",
+   "first_tag_exact": true,
    "features": {
     "dsi": {
      "level": "described",
@@ -7484,7 +7432,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3326-odroid-go2.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3326-odroid-go2.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.8",
+   "first_tag_exact": true,
    "features": {
     "dsi": {
      "level": "described",
@@ -7698,6 +7647,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3326-odroid-go2-v11.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3326-odroid-go2-v11.dts?h=v7.3",
    "first_tag": "v6.2",
+   "first_tag_exact": true,
    "features": {
     "dsi": {
      "level": "described",
@@ -7916,6 +7866,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3326-odroid-go3.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3326-odroid-go3.dts?h=v7.3",
    "first_tag": "v6.2",
+   "first_tag_exact": true,
    "features": {
     "dsi": {
      "level": "described",
@@ -8129,6 +8080,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3308-bpi-p2-pro.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3308-bpi-p2-pro.dts?h=v7.3",
    "first_tag": "v6.13",
+   "first_tag_exact": true,
    "features": {
     "audio_codec": {
      "level": "described",
@@ -8292,7 +8244,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3308-evb.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3308-evb.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.5",
+   "first_tag_exact": true,
    "features": {
     "audio_codec": {
      "level": "disabled",
@@ -8472,7 +8425,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3308-roc-cc.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3308-roc-cc.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.5",
+   "first_tag_exact": true,
    "features": {
     "audio_codec": {
      "level": "disabled",
@@ -8658,7 +8612,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3308-rock-pi-s.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3308-rock-pi-s.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v6.0",
+   "first_tag_exact": true,
    "features": {
     "audio_codec": {
      "level": "disabled",
@@ -8882,6 +8837,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3308-rock-s0.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3308-rock-s0.dts?h=v7.3",
    "first_tag": "v6.11",
+   "first_tag_exact": true,
    "features": {
     "audio_codec": {
      "level": "disabled",
@@ -9111,6 +9067,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3308-sakurapi-rk3308b.dts?h=v7.3",
    "first_tag": "v6.17",
+   "first_tag_exact": true,
    "features": {
     "audio_codec": {
      "level": "disabled",
@@ -9334,7 +9291,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3318-a95x-z2.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3318-a95x-z2.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.10",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -9517,7 +9475,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3328-a1.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3328-a1.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.5",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -9724,7 +9683,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3328-evb.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3328-evb.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v4.12",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -9950,6 +9910,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2c.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2c.dts?h=v7.3",
    "first_tag": "v6.4",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -10247,7 +10208,7 @@
       }
      },
      "link": {
-      "tier": "u",
+      "tier": "c",
       "boot_fdt_file": "rockchip/rk3328-nanopi-r2-rev06.dtb"
      }
     }
@@ -10266,6 +10227,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2c-plus.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2c-plus.dts?h=v7.3",
    "first_tag": "v6.5",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -10510,7 +10472,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.10",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -10798,7 +10761,7 @@
       }
      },
      "link": {
-      "tier": "u",
+      "tier": "c",
       "boot_fdt_file": "rockchip/rk3328-nanopi-r2-rev00.dtb"
      }
     }
@@ -10817,6 +10780,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s-plus.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3328-nanopi-r2s-plus.dts?h=v7.3",
    "first_tag": "v6.12",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -11099,7 +11063,7 @@
       }
      },
      "link": {
-      "tier": "u",
+      "tier": "c",
       "boot_fdt_file": "rockchip/rk3328-nanopi-r2s-plus-rev00.dtb"
      }
     }
@@ -11118,6 +11082,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3328-orangepi-r1-plus.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3328-orangepi-r1-plus.dts?h=v7.3",
    "first_tag": "v6.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -11434,6 +11399,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3328-orangepi-r1-plus-lts.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3328-orangepi-r1-plus-lts.dts?h=v7.3",
    "first_tag": "v6.4",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -11759,7 +11725,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3328-roc-cc.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3328-roc-cc.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v4.17",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -11962,7 +11929,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3328-roc-pc.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3328-roc-pc.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.16",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -12228,7 +12196,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3328-rock-pi-e.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3328-rock-pi-e.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.12",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -12516,7 +12485,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3328-rock64.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3328-rock64.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v4.14",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -12795,7 +12765,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3368-evb-act8846.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3368-evb-act8846.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v4.5",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -13010,7 +12981,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3368-geekbox.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3368-geekbox.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v4.7",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -13206,6 +13178,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3368-lba3368.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3368-lba3368.dts?h=v7.3",
    "first_tag": "v6.11",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -13445,7 +13418,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3368-lion-haikou.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3368-lion-haikou.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v4.17",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -13677,7 +13651,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3368-orion-r68-meta.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3368-orion-r68-meta.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v4.9",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -13878,7 +13853,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3368-px5-evb.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3368-px5-evb.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v4.10",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -14093,7 +14069,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3368-r88.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3368-r88.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v4.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -14289,6 +14266,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-eaidk-610.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-eaidk-610.dts?h=v7.3",
    "first_tag": "v6.1",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -14624,7 +14602,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-evb.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-evb.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v4.7",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -14963,6 +14942,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-evb-ind.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-evb-ind.dts?h=v7.3",
    "first_tag": "v6.16",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -15268,7 +15248,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-ficus.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-ficus.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v4.19",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -15575,7 +15556,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-firefly.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v4.13",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -15987,7 +15969,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-gru-bob.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-gru-bob.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v4.19",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -16359,7 +16342,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-gru-kevin.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-gru-kevin.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v4.12",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -16748,7 +16732,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-dumo.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-dumo.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.16",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -17045,7 +17030,7 @@
      "compatible": "qcom,ath10k",
      "bus": "pcie",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.1"
     },
@@ -17173,7 +17158,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-inx.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-inx.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.0",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -17566,7 +17552,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-kd.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-gru-scarlet-kd.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.0",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -17932,7 +17919,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-hugsun-x99.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-hugsun-x99.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -18263,7 +18251,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-khadas-edge.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-khadas-edge.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -18589,7 +18578,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-khadas-edge-captain.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-khadas-edge-captain.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -18901,7 +18891,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-khadas-edge-v.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-khadas-edge-v.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -19287,7 +19278,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-kobol-helios64.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-kobol-helios64.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.11",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -19706,7 +19698,7 @@
       }
      },
      "link": {
-      "tier": "2",
+      "tier": "c",
       "boot_fdt_file": null
      }
     }
@@ -19724,7 +19716,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-leez-p710.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-leez-p710.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.4",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -20111,7 +20104,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-nanopc-t4.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-nanopc-t4.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.1",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -20487,7 +20481,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-nanopi-m4.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-nanopi-m4.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.1",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -20863,7 +20858,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-nanopi-m4b.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-nanopi-m4b.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.12",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -21155,7 +21151,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-nanopi-neo4.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-nanopi-neo4.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.2",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -21531,7 +21528,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-nanopi-r4s.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-nanopi-r4s.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.13",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -21938,6 +21936,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-nanopi-r4s-enterprise.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-nanopi-r4s-enterprise.dts?h=v7.3",
    "first_tag": "v6.1",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -22263,7 +22262,81 @@
      "since": "v6.1"
     }
    ],
-   "armbian": []
+   "armbian": [
+    {
+     "id": "nanopi-r4se",
+     "name": "NanoPi R4SE",
+     "vendor": "friendlyelec",
+     "support": "community",
+     "maintainers": [],
+     "page": "https://armbian.com/boards/nanopi-r4se",
+     "image": "https://cache.armbian.com/images/272/nanopi-r4se.png",
+     "branches": {
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3399-nanopi-r4s-enterprise.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "pcie": "described",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "disabled",
+        "sd": "described",
+        "sdio_wifi": "disabled",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3399-nanopi-r4s-enterprise.dtb",
+       "features": {
+        "hdmi": "disabled",
+        "hdmi_audio": "disabled",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "pcie": "described",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "disabled",
+        "sd": "described",
+        "sdio_wifi": "disabled",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described"
+       }
+      }
+     },
+     "link": {
+      "tier": "c",
+      "boot_fdt_file": null
+     }
+    }
+   ]
   },
   {
    "id": "rk3399-orangepi",
@@ -22277,7 +22350,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-orangepi.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-orangepi.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.2",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -22712,7 +22786,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-pinebook-pro.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-pinebook-pro.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.7",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -23139,6 +23214,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-pinephone-pro.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-pinephone-pro.dts?h=v7.3",
    "first_tag": "v6.1",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -23571,7 +23647,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-puma-haikou.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-puma-haikou.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v4.14",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -23946,7 +24023,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-roc-pc.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-roc-pc.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v4.20",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -24282,7 +24360,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-roc-pc-mezzanine.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-roc-pc-mezzanine.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.5",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -24678,7 +24757,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-roc-pc-plus.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-roc-pc-plus.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.16",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -25098,6 +25178,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-rock-4c-plus.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-rock-4c-plus.dts?h=v7.3",
    "first_tag": "v6.1",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -25497,6 +25578,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-rock-4se.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-rock-4se.dts?h=v7.3",
    "first_tag": "v6.6",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -25893,7 +25975,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4a.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4a.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.10",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -26285,7 +26368,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4a-plus.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4a-plus.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.16",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -26593,7 +26677,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4b.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4b.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.10",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -27000,7 +27085,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4b-plus.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4b-plus.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.16",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -27399,7 +27485,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4c.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4c.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.10",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -27805,7 +27892,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-rock960.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-rock960.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v4.20",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -28118,7 +28206,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-rockpro64.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-rockpro64.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v4.20",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -28517,7 +28606,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-rockpro64-v2.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-rockpro64-v2.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.6",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -28839,7 +28929,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-sapphire.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-sapphire.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v4.17",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -29135,7 +29226,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-sapphire-excavator.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-sapphire-excavator.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v4.14",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -29433,6 +29525,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3399-vicharak-vaaman.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399-vicharak-vaaman.dts?h=v7.3",
    "first_tag": "v7.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -29781,7 +29874,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3399pro-rock-pi-n10.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3399pro-rock-pi-n10.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.6",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -30143,6 +30237,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3528-armsom-sige1.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3528-armsom-sige1.dts?h=v7.3",
    "first_tag": "v6.18",
+   "first_tag_exact": true,
    "features": {
     "gpu": {
      "level": "described",
@@ -30403,6 +30498,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3528-hinlink-h28k.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3528-hinlink-h28k.dts?h=v7.3",
    "first_tag": "v7.3",
+   "first_tag_exact": true,
    "features": {
     "gpu": {
      "level": "described",
@@ -30627,6 +30723,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3528-nanopi-zero2.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3528-nanopi-zero2.dts?h=v7.3",
    "first_tag": "v6.18",
+   "first_tag_exact": true,
    "features": {
     "gpu": {
      "level": "described",
@@ -30802,7 +30899,112 @@
      "since": "v6.18"
     }
    ],
-   "armbian": []
+   "armbian": [
+    {
+     "id": "nanopi-zero2",
+     "name": "NanoPi Zero2",
+     "vendor": "friendlyelec",
+     "support": "community",
+     "maintainers": [],
+     "page": "https://armbian.com/boards/nanopi-zero2",
+     "image": "https://cache.armbian.com/images/272/nanopi-zero2.png",
+     "branches": {
+      "vendor": {
+       "package": "linux-image-vendor-rk35xx",
+       "kernel": "6.1.172",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.1",
+       "mainline_tag": null,
+       "vendor_kernel": true,
+       "dtb": "rk3528-nanopi-rev01.dtb",
+       "features": {
+        "gpu": "described",
+        "ethernet": "described",
+        "pcie": "absent",
+        "usb3": "absent",
+        "usb2": "described",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "disabled",
+        "rtc": "described",
+        "adc": "described"
+       },
+       "problems": {
+        "pcie": [
+         {
+          "kind": "missing",
+          "node": "pcie",
+          "path": "/soc/pcie@fe000000"
+         },
+         {
+          "kind": "missing",
+          "node": "combphy",
+          "path": "/soc/phy@ffdc0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/soc/usb@fe500000"
+         },
+         {
+          "kind": "missing",
+          "node": "combphy",
+          "path": "/soc/phy@ffdc0000"
+         }
+        ]
+       }
+      },
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3528-nanopi-zero2.dtb",
+       "features": {
+        "gpu": "described",
+        "ethernet": "described",
+        "pcie": "described",
+        "usb3": "described",
+        "usb2": "described",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "disabled",
+        "rtc": "described",
+        "adc": "described"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3528-nanopi-zero2.dtb",
+       "features": {
+        "gpu": "described",
+        "ethernet": "described",
+        "pcie": "described",
+        "usb3": "described",
+        "usb2": "described",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "disabled",
+        "rtc": "described",
+        "adc": "described"
+       }
+      }
+     },
+     "link": {
+      "tier": "c",
+      "boot_fdt_file": "rockchip/rk3528-nanopi-rev01.dtb"
+     }
+    }
+   ]
   },
   {
    "id": "rk3528-radxa-e20c",
@@ -30817,6 +31019,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3528-radxa-e20c.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3528-radxa-e20c.dts?h=v7.3",
    "first_tag": "v6.13",
+   "first_tag_exact": true,
    "features": {
     "gpu": {
      "level": "described",
@@ -31082,6 +31285,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3528-rock-2a.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3528-rock-2a.dts?h=v7.3",
    "first_tag": "v6.18",
+   "first_tag_exact": true,
    "features": {
     "gpu": {
      "level": "described",
@@ -31370,6 +31574,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3528-rock-2f.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3528-rock-2f.dts?h=v7.3",
    "first_tag": "v6.18",
+   "first_tag_exact": true,
    "features": {
     "gpu": {
      "level": "described",
@@ -31661,6 +31866,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3562-evb2-v10.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3562-evb2-v10.dts?h=v7.3",
    "first_tag": "v6.16",
+   "first_tag_exact": true,
    "features": {
     "gpu": {
      "level": "disabled",
@@ -31804,6 +32010,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-anbernic-rg-arc-d.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-anbernic-rg-arc-d.dts?h=v7.3",
    "first_tag": "v6.9",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -32152,6 +32359,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-anbernic-rg-arc-s.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-anbernic-rg-arc-s.dts?h=v7.3",
    "first_tag": "v6.9",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -32495,6 +32703,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-anbernic-rg353p.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-anbernic-rg353p.dts?h=v7.3",
    "first_tag": "v6.1",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -32857,6 +33066,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-anbernic-rg353ps.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-anbernic-rg353ps.dts?h=v7.3",
    "first_tag": "v6.5",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -33210,6 +33420,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-anbernic-rg353v.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-anbernic-rg353v.dts?h=v7.3",
    "first_tag": "v6.2",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -33572,6 +33783,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-anbernic-rg353vs.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-anbernic-rg353vs.dts?h=v7.3",
    "first_tag": "v6.2",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -33929,6 +34141,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-anbernic-rg503.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-anbernic-rg503.dts?h=v7.3",
    "first_tag": "v6.1",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -34277,6 +34490,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-bigtreetech-cb2-manta.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-bigtreetech-cb2-manta.dts?h=v7.3",
    "first_tag": "v6.14",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -34641,6 +34855,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-bigtreetech-pi2.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-bigtreetech-pi2.dts?h=v7.3",
    "first_tag": "v6.14",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -35089,6 +35304,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-box-demo.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-box-demo.dts?h=v7.3",
    "first_tag": "v6.2",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -35516,6 +35732,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-lckfb-tspi.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-lckfb-tspi.dts?h=v7.3",
    "first_tag": "v6.12",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -35905,10 +36122,6 @@
           "kind": "missing",
           "node": "usb_host0_xhci",
           "path": "/usb@fcc00000"
-         },
-         {
-          "kind": "missing",
-          "node": "combphy0"
          }
         ]
        }
@@ -36000,6 +36213,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-lubancat-1.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-lubancat-1.dts?h=v7.3",
    "first_tag": "v6.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -36338,6 +36552,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-nanopi-r3s.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-nanopi-r3s.dts?h=v7.3",
    "first_tag": "v6.13",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -36792,6 +37007,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-odroid-m1s.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-odroid-m1s.dts?h=v7.3",
    "first_tag": "v6.12",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -37208,6 +37424,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-onething-edge-cube.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-onething-edge-cube.dts?h=v7.3",
    "first_tag": "v7.1",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -37550,6 +37767,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-orangepi-3b-v1.1.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-orangepi-3b-v1.1.dts?h=v7.3",
    "first_tag": "v6.11",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -37873,7 +38091,138 @@
      "since": "v6.11"
     }
    ],
-   "armbian": []
+   "armbian": [
+    {
+     "id": "orangepi3b",
+     "name": "Orange Pi 3B",
+     "vendor": "xunlong",
+     "support": "community",
+     "maintainers": [],
+     "page": "https://armbian.com/boards/orangepi3b",
+     "image": "https://cache.armbian.com/images/272/orangepi3b.png",
+     "branches": {
+      "vendor": {
+       "package": "linux-image-vendor-rk35xx",
+       "kernel": "6.1.172",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.1",
+       "mainline_tag": null,
+       "vendor_kernel": true,
+       "dtb": "rk3566-orangepi-3b-v1.1.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "partial",
+        "venc": "described",
+        "npu": "absent",
+        "ethernet": "described",
+        "pcie3": "absent",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "absent",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "spi_flash": "described",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "described"
+       },
+       "problems": {
+        "vdec": [
+         {
+          "kind": "nodriver",
+          "node": "vpu",
+          "compatible": "rockchip,rk3568-vpu"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fcc00000"
+         }
+        ]
+       }
+      },
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3566-orangepi-3b-v1.1.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "absent",
+        "ethernet": "described",
+        "pcie3": "absent",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "spi_flash": "described",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "disabled"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3566-orangepi-3b-v1.1.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "absent",
+        "ethernet": "described",
+        "pcie3": "absent",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "spi_flash": "described",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "disabled"
+       }
+      }
+     },
+     "link": {
+      "tier": "c",
+      "boot_fdt_file": null
+     }
+    }
+   ]
   },
   {
    "id": "rk3566-orangepi-3b-v2.1",
@@ -37889,6 +38238,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-orangepi-3b-v2.1.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-orangepi-3b-v2.1.dts?h=v7.3",
    "first_tag": "v6.11",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -38232,7 +38582,138 @@
      "since": "v6.11"
     }
    ],
-   "armbian": []
+   "armbian": [
+    {
+     "id": "orangepi3b",
+     "name": "Orange Pi 3B",
+     "vendor": "xunlong",
+     "support": "community",
+     "maintainers": [],
+     "page": "https://armbian.com/boards/orangepi3b",
+     "image": "https://cache.armbian.com/images/272/orangepi3b.png",
+     "branches": {
+      "vendor": {
+       "package": "linux-image-vendor-rk35xx",
+       "kernel": "6.1.172",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.1",
+       "mainline_tag": null,
+       "vendor_kernel": true,
+       "dtb": "rk3566-orangepi-3b-v2.1.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "partial",
+        "venc": "described",
+        "npu": "absent",
+        "ethernet": "described",
+        "pcie3": "absent",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "absent",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "spi_flash": "described",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "described"
+       },
+       "problems": {
+        "vdec": [
+         {
+          "kind": "nodriver",
+          "node": "vpu",
+          "compatible": "rockchip,rk3568-vpu"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fcc00000"
+         }
+        ]
+       }
+      },
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3566-orangepi-3b-v2.1.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "absent",
+        "ethernet": "described",
+        "pcie3": "absent",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "spi_flash": "described",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "disabled"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3566-orangepi-3b-v2.1.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "absent",
+        "ethernet": "described",
+        "pcie3": "absent",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "spi_flash": "described",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "disabled"
+       }
+      }
+     },
+     "link": {
+      "tier": "c",
+      "boot_fdt_file": null
+     }
+    }
+   ]
   },
   {
    "id": "rk3566-pinenote-v1.1",
@@ -38247,7 +38728,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-pinenote-v1.1.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-pinenote-v1.1.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.18",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -38694,7 +39176,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-pinenote-v1.2.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-pinenote-v1.2.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.18",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -39142,6 +39625,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-pinetab2-v0.1.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-pinetab2-v0.1.dts?h=v7.3",
    "first_tag": "v6.9",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -39507,6 +39991,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-pinetab2-v2.0.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-pinetab2-v2.0.dts?h=v7.3",
    "first_tag": "v6.9",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -39871,6 +40356,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-powkiddy-rgb10max3.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-powkiddy-rgb10max3.dts?h=v7.3",
    "first_tag": "v6.9",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -40214,6 +40700,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-powkiddy-rgb20sx.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-powkiddy-rgb20sx.dts?h=v7.3",
    "first_tag": "v6.13",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -40553,6 +41040,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-powkiddy-rgb30.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-powkiddy-rgb30.dts?h=v7.3",
    "first_tag": "v6.7",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -40896,6 +41384,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-powkiddy-rk2023.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-powkiddy-rk2023.dts?h=v7.3",
    "first_tag": "v6.8",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -41239,6 +41728,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-powkiddy-x55.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-powkiddy-x55.dts?h=v7.3",
    "first_tag": "v6.8",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -41586,6 +42076,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-qnap-ts133.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-qnap-ts133.dts?h=v7.3",
    "first_tag": "v7.0",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -41990,7 +42481,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-quartz64-a.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-quartz64-a.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.16",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -42430,7 +42922,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-quartz64-b.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-quartz64-b.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.19",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -42862,6 +43355,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-radxa-cm3-io.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-radxa-cm3-io.dts?h=v7.3",
    "first_tag": "v6.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -43224,6 +43718,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-radxa-zero-3e.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-radxa-zero-3e.dts?h=v7.3",
    "first_tag": "v6.11",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -43570,7 +44065,140 @@
      "since": "v6.11"
     }
    ],
-   "armbian": []
+   "armbian": [
+    {
+     "id": "radxa-zero3",
+     "name": "ZERO 3",
+     "vendor": "radxa",
+     "support": "standard",
+     "maintainers": [
+      "igorpecovnik"
+     ],
+     "page": "https://armbian.com/boards/radxa-zero3",
+     "image": "https://cache.armbian.com/images/272/radxa-zero3.png",
+     "branches": {
+      "vendor": {
+       "package": "linux-image-vendor-rk35xx",
+       "kernel": "6.1.172",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.1",
+       "mainline_tag": null,
+       "vendor_kernel": true,
+       "dtb": "rk3566-radxa-zero3.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "partial",
+        "venc": "described",
+        "npu": "absent",
+        "ethernet": "described",
+        "pcie3": "absent",
+        "pcie2": "disabled",
+        "sata": "disabled",
+        "usb3": "absent",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "spi_flash": "described",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "described"
+       },
+       "problems": {
+        "vdec": [
+         {
+          "kind": "nodriver",
+          "node": "vpu",
+          "compatible": "rockchip,rk3568-vpu"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fcc00000"
+         }
+        ]
+       }
+      },
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3566-radxa-zero-3e.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "absent",
+        "ethernet": "described",
+        "pcie3": "absent",
+        "pcie2": "disabled",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "disabled",
+        "usbc_pd": "absent",
+        "emmc": "disabled",
+        "sd": "described",
+        "sdio_wifi": "disabled",
+        "spi_flash": "disabled",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "disabled"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3566-radxa-zero-3e.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "absent",
+        "ethernet": "described",
+        "pcie3": "absent",
+        "pcie2": "disabled",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "disabled",
+        "usbc_pd": "absent",
+        "emmc": "disabled",
+        "sd": "described",
+        "sdio_wifi": "disabled",
+        "spi_flash": "disabled",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "disabled"
+       }
+      }
+     },
+     "link": {
+      "tier": "c",
+      "boot_fdt_file": "rockchip/rk3566-radxa-zero3.dtb"
+     }
+    }
+   ]
   },
   {
    "id": "rk3566-radxa-zero-3w",
@@ -43585,6 +44213,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-radxa-zero-3w.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-radxa-zero-3w.dts?h=v7.3",
    "first_tag": "v6.11",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -43916,7 +44545,140 @@
      "since": "v6.11"
     }
    ],
-   "armbian": []
+   "armbian": [
+    {
+     "id": "radxa-zero3",
+     "name": "ZERO 3",
+     "vendor": "radxa",
+     "support": "standard",
+     "maintainers": [
+      "igorpecovnik"
+     ],
+     "page": "https://armbian.com/boards/radxa-zero3",
+     "image": "https://cache.armbian.com/images/272/radxa-zero3.png",
+     "branches": {
+      "vendor": {
+       "package": "linux-image-vendor-rk35xx",
+       "kernel": "6.1.172",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.1",
+       "mainline_tag": null,
+       "vendor_kernel": true,
+       "dtb": "rk3566-radxa-zero3.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "partial",
+        "venc": "described",
+        "npu": "absent",
+        "ethernet": "described",
+        "pcie3": "absent",
+        "pcie2": "disabled",
+        "sata": "disabled",
+        "usb3": "absent",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "spi_flash": "described",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "described"
+       },
+       "problems": {
+        "vdec": [
+         {
+          "kind": "nodriver",
+          "node": "vpu",
+          "compatible": "rockchip,rk3568-vpu"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fcc00000"
+         }
+        ]
+       }
+      },
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3566-radxa-zero-3w.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "absent",
+        "ethernet": "disabled",
+        "pcie3": "absent",
+        "pcie2": "disabled",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "disabled",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "spi_flash": "disabled",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "disabled"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3566-radxa-zero-3w.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "absent",
+        "ethernet": "disabled",
+        "pcie3": "absent",
+        "pcie2": "disabled",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "disabled",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "spi_flash": "disabled",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "disabled"
+       }
+      }
+     },
+     "link": {
+      "tier": "c",
+      "boot_fdt_file": "rockchip/rk3566-radxa-zero3.dtb"
+     }
+    }
+   ]
   },
   {
    "id": "rk3566-roc-pc",
@@ -43930,7 +44692,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-roc-pc.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-roc-pc.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.19",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -44393,10 +45156,6 @@
           "kind": "missing",
           "node": "usb_host0_xhci",
           "path": "/usb@fcc00000"
-         },
-         {
-          "kind": "missing",
-          "node": "combphy0"
          }
         ]
        }
@@ -44422,6 +45181,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-rock-3c.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-rock-3c.dts?h=v7.3",
    "first_tag": "v6.10",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -44853,6 +45613,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-soquartz-blade.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-soquartz-blade.dts?h=v7.3",
    "first_tag": "v6.2",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -45219,7 +45980,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-soquartz-cm4.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-soquartz-cm4.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.19",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -45613,6 +46375,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-soquartz-model-a.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-soquartz-model-a.dts?h=v7.3",
    "first_tag": "v6.2",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -45989,6 +46752,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-tinker-board-3.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-tinker-board-3.dts?h=v7.3",
    "first_tag": "v6.19",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -46402,6 +47166,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3566-tinker-board-3s.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3566-tinker-board-3s.dts?h=v7.3",
    "first_tag": "v6.19",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -46810,6 +47575,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-9tripod-x3568-v4.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-9tripod-x3568-v4.dts?h=v7.3",
    "first_tag": "v6.19",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -47249,6 +48015,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-anbernic-rg-ds.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-anbernic-rg-ds.dts?h=v7.3",
    "first_tag": "v7.0",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -47719,7 +48486,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-bpi-r2-pro.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-bpi-r2-pro.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.18",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -48136,6 +48904,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-easepi-r1.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-easepi-r1.dts?h=v7.3",
    "first_tag": "v6.19",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -48567,7 +49336,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-evb1-v10.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-evb1-v10.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.14",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -48925,6 +49695,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-fastrhino-r66s.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-fastrhino-r66s.dts?h=v7.3",
    "first_tag": "v6.5",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -49285,6 +50056,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-fastrhino-r68s.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-fastrhino-r68s.dts?h=v7.3",
    "first_tag": "v6.5",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -49660,6 +50432,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-graperain-g3568-v2.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-graperain-g3568-v2.dts?h=v7.3",
    "first_tag": "v7.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -50099,6 +50872,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-hinlink-h66k.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-hinlink-h66k.dts?h=v7.3",
    "first_tag": "v6.18",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -50491,6 +51265,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-hinlink-h68k.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-hinlink-h68k.dts?h=v7.3",
    "first_tag": "v6.18",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -50898,6 +51673,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-lincstation-e1.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-lincstation-e1.dts?h=v7.3",
    "first_tag": "v7.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -51233,6 +52009,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-lubancat-2.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-lubancat-2.dts?h=v7.3",
    "first_tag": "v6.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -51613,6 +52390,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-mecsbc.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-mecsbc.dts?h=v7.3",
    "first_tag": "v6.10",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -51989,6 +52767,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-nanopi-r5c.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-nanopi-r5c.dts?h=v7.3",
    "first_tag": "v6.4",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -52400,6 +53179,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-nanopi-r5s.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-nanopi-r5s.dts?h=v7.3",
    "first_tag": "v6.4",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -52818,6 +53598,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-odroid-m1.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-odroid-m1.dts?h=v7.3",
    "first_tag": "v6.2",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -53231,6 +54012,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-photonicat.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-photonicat.dts?h=v7.3",
    "first_tag": "v6.15",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -53551,6 +54333,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-qnap-ts233.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-qnap-ts233.dts?h=v7.3",
    "first_tag": "v6.19",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -53952,6 +54735,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-qnap-ts433.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-qnap-ts433.dts?h=v7.3",
    "first_tag": "v6.9",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -54369,6 +55153,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-radxa-cm3j-rpi-cm4.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-radxa-cm3j-rpi-cm4.dts?h=v7.3",
    "first_tag": "v7.0",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -54758,6 +55543,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-radxa-e25.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-radxa-e25.dts?h=v7.3",
    "first_tag": "v6.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -55241,6 +56027,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-roc-pc.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-roc-pc.dts?h=v7.3",
    "first_tag": "v6.6",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -55646,7 +56433,8 @@
    ],
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-rock-3a.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-rock-3a.dts?h=v7.3",
-   "first_tag": "v6.1",
+   "first_tag": "v5.19",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -56137,6 +56925,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts?h=v7.3",
    "first_tag": "v6.11",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -56496,6 +57285,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3568-wolfvision-pf5.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-wolfvision-pf5.dts?h=v7.3",
    "first_tag": "v6.10",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -56861,6 +57651,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3576-100ask-dshanpi-a1.dts?h=v7.3",
    "first_tag": "v6.19",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -57320,6 +58111,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3576-anbernic-rg-vita-pro.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3576-anbernic-rg-vita-pro.dts?h=v7.3",
    "first_tag": "v7.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -57764,6 +58556,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3576-armsom-cm5-io.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3576-armsom-cm5-io.dts?h=v7.3",
    "first_tag": "v7.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -58232,6 +59025,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3576-armsom-sige5.dts?h=v7.3",
    "first_tag": "v6.13",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -58890,6 +59684,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3576-evb1-v10.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3576-evb1-v10.dts?h=v7.3",
    "first_tag": "v6.14",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -59351,6 +60146,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3576-evb2-v10.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3576-evb2-v10.dts?h=v7.3",
    "first_tag": "v7.1",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -59730,6 +60526,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3576-khadas-edge-2l.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3576-khadas-edge-2l.dts?h=v7.3",
    "first_tag": "v7.1",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -60141,6 +60938,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3576-lckfb-tspi-3m.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3576-lckfb-tspi-3m.dts?h=v7.3",
    "first_tag": "v7.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -60645,6 +61443,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3576-luckfox-omni3576.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3576-luckfox-omni3576.dts?h=v7.3",
    "first_tag": "v6.17",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -61018,6 +61817,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3576-nanopi-m5.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3576-nanopi-m5.dts?h=v7.3",
    "first_tag": "v6.17",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -61451,22 +62251,6 @@
         "thermal": "described",
         "adc": "described",
         "rng": "described"
-       },
-       "problems": {
-        "dp": [
-         {
-          "kind": "missing",
-          "node": "dp",
-          "path": "/soc/dp@27e40000"
-         }
-        ],
-        "edp": [
-         {
-          "kind": "missing",
-          "node": "edp",
-          "path": "/soc/edp@27dc0000"
-         }
-        ]
        }
       },
       "edge": {
@@ -61579,6 +62363,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3576-nanopi-r76s.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3576-nanopi-r76s.dts?h=v7.3",
    "first_tag": "v6.19",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -62048,6 +62833,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3576-roc-pc.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3576-roc-pc.dts?h=v7.3",
    "first_tag": "v6.15",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -62482,6 +63268,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts?h=v7.3",
    "first_tag": "v6.15",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -63012,6 +63799,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3582-radxa-e52c.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3582-radxa-e52c.dts?h=v7.3",
    "first_tag": "v6.14",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -63631,20 +64419,6 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
-       },
-       "problems": {
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ]
        }
       },
       "edge": {
@@ -63705,6 +64479,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-armsom-sige7.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-armsom-sige7.dts?h=v7.3",
    "first_tag": "v6.10",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -64229,20 +65004,6 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
-       },
-       "problems": {
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ]
        }
       },
       "edge": {
@@ -64406,20 +65167,6 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
-       },
-       "problems": {
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ]
        }
       },
       "edge": {
@@ -64553,6 +65300,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-armsom-w3.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-armsom-w3.dts?h=v7.3",
    "first_tag": "v6.13",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -65098,6 +65846,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-evb.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-evb.dts?h=v7.3",
    "first_tag": "v6.8",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -65642,6 +66391,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts?h=v7.3",
    "first_tag": "v6.12",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -66274,6 +67024,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-edgeble-neu6a-io.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-edgeble-neu6a-io.dts?h=v7.3",
    "first_tag": "v6.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -66829,6 +67580,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-edgeble-neu6b-io.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-edgeble-neu6b-io.dts?h=v7.3",
    "first_tag": "v6.5",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -67363,6 +68115,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-evb1-v10.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-evb1-v10.dts?h=v7.3",
    "first_tag": "v6.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -67907,6 +68660,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-evb2-v10.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-evb2-v10.dts?h=v7.3",
    "first_tag": "v6.16",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -68368,6 +69122,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-firefly-itx-3588j.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-firefly-itx-3588j.dts?h=v7.3",
    "first_tag": "v6.14",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -68979,6 +69734,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-friendlyelec-cm3588-nas.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-friendlyelec-cm3588-nas.dts?h=v7.3",
    "first_tag": "v6.11",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -69489,20 +70245,6 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
-       },
-       "problems": {
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ]
        }
       },
       "edge": {
@@ -69635,6 +70377,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts?h=v7.3",
    "first_tag": "v6.14",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -70132,6 +70875,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-jaguar.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-jaguar.dts?h=v7.3",
    "first_tag": "v6.8",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -70659,6 +71403,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-mnt-reform2.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-mnt-reform2.dts?h=v7.3",
    "first_tag": "v6.15",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -71111,6 +71856,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-nanopc-t6.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-nanopc-t6.dts?h=v7.3",
    "first_tag": "v6.6",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -71614,6 +72360,177 @@
    ],
    "armbian": [
     {
+     "id": "friendlyelec-rk3588",
+     "name": "NanoPi R6/M6, NanoPC T6",
+     "vendor": "friendlyelec",
+     "support": "standard",
+     "maintainers": [
+      "SuperKali",
+      "efectn",
+      "rpardini"
+     ],
+     "page": "https://armbian.com/boards/friendlyelec-rk3588",
+     "image": null,
+     "branches": {
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3588-nanopc-t6.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi1": "described",
+        "hdmi_audio": "described",
+        "hdmi_rx": "described",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "camera": "absent",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "described",
+        "ethernet": "disabled",
+        "pcie3": "described",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "described",
+        "emmc": "described",
+        "sd": "described",
+        "spi_flash": "described",
+        "sdio_wifi": "disabled",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3588-nanopc-t6.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi1": "described",
+        "hdmi_audio": "described",
+        "hdmi_rx": "described",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "camera": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "described",
+        "ethernet": "disabled",
+        "pcie3": "described",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "described",
+        "emmc": "described",
+        "sd": "described",
+        "spi_flash": "described",
+        "sdio_wifi": "disabled",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described"
+       }
+      },
+      "vendor": {
+       "package": "linux-image-vendor-rk35xx",
+       "kernel": "6.1.172",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.1",
+       "mainline_tag": null,
+       "vendor_kernel": true,
+       "dtb": "rk3588-nanopc-t6.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi1": "described",
+        "hdmi_audio": "described",
+        "hdmi_rx": "absent",
+        "dp": "described",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "camera": "absent",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "absent",
+        "npu": "described",
+        "ethernet": "disabled",
+        "pcie3": "described",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "absent",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "spi_flash": "described",
+        "sdio_wifi": "disabled",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described"
+       },
+       "problems": {
+        "hdmi_rx": [
+         {
+          "kind": "missing",
+          "node": "hdmi_receiver",
+          "path": "/hdmi_receiver@fdee0000"
+         }
+        ],
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ],
+        "usbc_pd": [
+         {
+          "kind": "nomatch",
+          "node": "/i2c@fec80000/usb-typec@22"
+         }
+        ]
+       }
+      }
+     },
+     "link": {
+      "tier": "c",
+      "boot_fdt_file": null
+     }
+    },
+    {
      "id": "nanopct6",
      "name": "NanoPC T6",
      "vendor": "friendlyelec",
@@ -71662,20 +72579,6 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
-       },
-       "problems": {
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ]
        }
       },
       "edge": {
@@ -71814,6 +72717,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-nanopc-t6-lts.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-nanopc-t6-lts.dts?h=v7.3",
    "first_tag": "v6.12",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -72332,20 +73236,6 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
-       },
-       "problems": {
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ]
        }
       },
       "edge": {
@@ -72485,6 +73375,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-ok3588-c.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-ok3588-c.dts?h=v7.3",
    "first_tag": "v6.10",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -73037,6 +73928,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-max.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-max.dts?h=v7.3",
    "first_tag": "v6.14",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -73608,20 +74500,6 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
-       },
-       "problems": {
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ]
        }
       },
       "edge": {
@@ -73682,6 +74560,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts?h=v7.3",
    "first_tag": "v6.7",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -74202,20 +75081,6 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
-       },
-       "problems": {
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ]
        }
       },
       "edge": {
@@ -74354,6 +75219,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-ultra.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-ultra.dts?h=v7.3",
    "first_tag": "v6.15",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -74928,20 +75794,6 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
-       },
-       "problems": {
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ]
        }
       },
       "edge": {
@@ -75002,6 +75854,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-quartzpro64.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-quartzpro64.dts?h=v7.3",
    "first_tag": "v6.7",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -75508,6 +76361,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-roc-rt.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-roc-rt.dts?h=v7.3",
    "first_tag": "v6.18",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -75954,6 +76808,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-rock-5-itx.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-rock-5-itx.dts?h=v7.3",
    "first_tag": "v6.11",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -76490,20 +77345,6 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
-       },
-       "problems": {
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ]
        }
       },
       "edge": {
@@ -76642,6 +77483,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-rock-5b.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-rock-5b.dts?h=v7.3",
    "first_tag": "v6.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -77227,20 +78069,6 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
-       },
-       "problems": {
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ]
        }
       },
       "edge": {
@@ -77349,6 +78177,12 @@
           "node": "usb_host0_xhci",
           "path": "/usb@fc000000"
          }
+        ],
+        "usbc_pd": [
+         {
+          "kind": "nomatch",
+          "node": "/i2c@feac0000/usb-typec@22"
+         }
         ]
        }
       }
@@ -77373,6 +78207,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-rock-5b-plus.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-plus.dts?h=v7.3",
    "first_tag": "v6.16",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -77899,6 +78734,12 @@
           "node": "usb_host0_xhci",
           "path": "/usb@fc000000"
          }
+        ],
+        "usbc_pd": [
+         {
+          "kind": "nomatch",
+          "node": "/i2c@feac0000/usb-typec@22"
+         }
         ]
        }
       },
@@ -77937,20 +78778,6 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
-       },
-       "problems": {
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ]
        }
       },
       "edge": {
@@ -78011,6 +78838,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-rock-5t.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-rock-5t.dts?h=v7.3",
    "first_tag": "v6.17",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -78536,6 +79364,12 @@
           "node": "usb_host0_xhci",
           "path": "/usb@fc000000"
          }
+        ],
+        "usbc_pd": [
+         {
+          "kind": "nomatch",
+          "node": "/i2c@feac0000/usb-typec@22"
+         }
         ]
        }
       },
@@ -78574,20 +79408,6 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
-       },
-       "problems": {
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ]
        }
       },
       "edge": {
@@ -78649,6 +79469,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-tiger-haikou.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-tiger-haikou.dts?h=v7.3",
    "first_tag": "v6.9",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -79166,6 +79987,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-toybrick-x0.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-toybrick-x0.dts?h=v7.3",
    "first_tag": "v6.9",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -79714,6 +80536,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-turing-rk1.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-turing-rk1.dts?h=v7.3",
    "first_tag": "v6.7",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -80286,20 +81109,6 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "disabled"
-       },
-       "problems": {
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ]
        }
       },
       "edge": {
@@ -80432,6 +81241,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-vicharak-axon.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-vicharak-axon.dts?h=v7.3",
    "first_tag": "v7.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -80863,6 +81673,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-vicharak-vaaman2.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-vicharak-vaaman2.dts?h=v7.3",
    "first_tag": "v7.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -81376,6 +82187,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts?h=v7.3",
    "first_tag": "v7.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -81992,6 +82804,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588s-coolpi-4b.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588s-coolpi-4b.dts?h=v7.3",
    "first_tag": "v6.8",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -82468,6 +83281,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588s-evb1-v10.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588s-evb1-v10.dts?h=v7.3",
    "first_tag": "v6.13",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "disabled",
@@ -82937,6 +83751,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588s-gameforce-ace.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588s-gameforce-ace.dts?h=v7.3",
    "first_tag": "v6.12",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -83504,6 +84319,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dts?h=v7.3",
    "first_tag": "v6.5",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -84074,20 +84890,6 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
-       },
-       "problems": {
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ]
        }
       },
       "edge": {
@@ -84156,6 +84958,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588s-khadas-edge2.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588s-khadas-edge2.dts?h=v7.3",
    "first_tag": "v6.4",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -84746,20 +85549,6 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
-       },
-       "problems": {
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ]
        }
       },
       "edge": {
@@ -84885,6 +85674,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts?h=v7.3",
    "first_tag": "v7.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -85432,6 +86222,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588s-nanopi-r6c.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588s-nanopi-r6c.dts?h=v7.3",
    "first_tag": "v6.9",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -85898,6 +86689,170 @@
    ],
    "armbian": [
     {
+     "id": "friendlyelec-rk3588",
+     "name": "NanoPi R6/M6, NanoPC T6",
+     "vendor": "friendlyelec",
+     "support": "standard",
+     "maintainers": [
+      "SuperKali",
+      "efectn",
+      "rpardini"
+     ],
+     "page": "https://armbian.com/boards/friendlyelec-rk3588",
+     "image": null,
+     "branches": {
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3588s-nanopi-r6c.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi1": "absent",
+        "hdmi_audio": "described",
+        "hdmi_rx": "absent",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "camera": "absent",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "described",
+        "ethernet": "described",
+        "pcie3": "absent",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "spi_flash": "disabled",
+        "sdio_wifi": "disabled",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3588s-nanopi-r6c.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi1": "absent",
+        "hdmi_audio": "described",
+        "hdmi_rx": "absent",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "camera": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "described",
+        "ethernet": "described",
+        "pcie3": "absent",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "spi_flash": "disabled",
+        "sdio_wifi": "disabled",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described"
+       }
+      },
+      "vendor": {
+       "package": "linux-image-vendor-rk35xx",
+       "kernel": "6.1.172",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.1",
+       "mainline_tag": null,
+       "vendor_kernel": true,
+       "dtb": "rk3588s-nanopi-r6c.dtb",
+       "features": {
+        "hdmi": "partial",
+        "hdmi1": "absent",
+        "hdmi_audio": "described",
+        "hdmi_rx": "absent",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "camera": "absent",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "absent",
+        "npu": "described",
+        "ethernet": "described",
+        "pcie3": "absent",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "absent",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "spi_flash": "disabled",
+        "sdio_wifi": "disabled",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described"
+       },
+       "problems": {
+        "hdmi": [
+         {
+          "kind": "disabled",
+          "node": "hdptxphy0"
+         }
+        ],
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ]
+       }
+      }
+     },
+     "link": {
+      "tier": "c",
+      "boot_fdt_file": null
+     }
+    },
+    {
      "id": "nanopi-r6c",
      "name": "NanoPi R6C",
      "vendor": "friendlyelec",
@@ -85945,20 +86900,6 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
-       },
-       "problems": {
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ]
        }
       },
       "edge": {
@@ -86090,6 +87031,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588s-nanopi-r6s.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588s-nanopi-r6s.dts?h=v7.3",
    "first_tag": "v6.9",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -86556,6 +87498,170 @@
    ],
    "armbian": [
     {
+     "id": "friendlyelec-rk3588",
+     "name": "NanoPi R6/M6, NanoPC T6",
+     "vendor": "friendlyelec",
+     "support": "standard",
+     "maintainers": [
+      "SuperKali",
+      "efectn",
+      "rpardini"
+     ],
+     "page": "https://armbian.com/boards/friendlyelec-rk3588",
+     "image": null,
+     "branches": {
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3588s-nanopi-r6s.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi1": "absent",
+        "hdmi_audio": "described",
+        "hdmi_rx": "absent",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "camera": "absent",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "described",
+        "ethernet": "described",
+        "pcie3": "absent",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "spi_flash": "disabled",
+        "sdio_wifi": "disabled",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3588s-nanopi-r6s.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi1": "absent",
+        "hdmi_audio": "described",
+        "hdmi_rx": "absent",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "camera": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "described",
+        "ethernet": "described",
+        "pcie3": "absent",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "spi_flash": "disabled",
+        "sdio_wifi": "disabled",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described"
+       }
+      },
+      "vendor": {
+       "package": "linux-image-vendor-rk35xx",
+       "kernel": "6.1.172",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.1",
+       "mainline_tag": null,
+       "vendor_kernel": true,
+       "dtb": "rk3588s-nanopi-r6s.dtb",
+       "features": {
+        "hdmi": "partial",
+        "hdmi1": "absent",
+        "hdmi_audio": "described",
+        "hdmi_rx": "absent",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "camera": "absent",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "absent",
+        "npu": "described",
+        "ethernet": "described",
+        "pcie3": "absent",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "absent",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "spi_flash": "disabled",
+        "sdio_wifi": "disabled",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described"
+       },
+       "problems": {
+        "hdmi": [
+         {
+          "kind": "disabled",
+          "node": "hdptxphy0"
+         }
+        ],
+        "camera": [
+         {
+          "kind": "missing",
+          "node": "csi2",
+          "path": "/csi@fdd30000"
+         },
+         {
+          "kind": "missing",
+          "node": "vicap",
+          "path": "/video-capture@fdce0000"
+         }
+        ],
+        "venc": [
+         {
+          "kind": "missing",
+          "node": "vepu121_0",
+          "path": "/video-codec@fdba0000"
+         }
+        ],
+        "usb3": [
+         {
+          "kind": "missing",
+          "node": "usb_host0_xhci",
+          "path": "/usb@fc000000"
+         }
+        ]
+       }
+      }
+     },
+     "link": {
+      "tier": "c",
+      "boot_fdt_file": null
+     }
+    },
+    {
      "id": "nanopi-r6s",
      "name": "NanoPi R6S",
      "vendor": "friendlyelec",
@@ -86603,20 +87709,6 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
-       },
-       "problems": {
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ]
        }
       },
       "edge": {
@@ -86748,6 +87840,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588s-odroid-m2.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588s-odroid-m2.dts?h=v7.3",
    "first_tag": "v6.12",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -87259,20 +88352,6 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
-       },
-       "problems": {
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ]
        }
       },
       "edge": {
@@ -87333,6 +88412,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5.dts?h=v7.3",
    "first_tag": "v6.7",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -87870,20 +88950,6 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
-       },
-       "problems": {
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ]
        }
       },
       "edge": {
@@ -88015,6 +89081,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5-pro.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5-pro.dts?h=v7.3",
    "first_tag": "v7.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -88645,6 +89712,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5b.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-5b.dts?h=v7.3",
    "first_tag": "v6.13",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -89260,6 +90328,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588s-orangepi-cm5-base.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588s-orangepi-cm5-base.dts?h=v7.3",
    "first_tag": "v7.0",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -89690,7 +90759,99 @@
      "since": "v7.0"
     }
    ],
-   "armbian": []
+   "armbian": [
+    {
+     "id": "orangepi-cm5",
+     "name": "OrangePi CM5",
+     "vendor": "xunlong",
+     "support": "work in progress",
+     "maintainers": [
+      "ECO1AI"
+     ],
+     "page": "https://armbian.com/boards/orangepi-cm5",
+     "image": "https://cache.armbian.com/images/272/orangepi-cm5.png",
+     "branches": {
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3588s-orangepi-cm5.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi1": "absent",
+        "hdmi_audio": "described",
+        "hdmi_rx": "absent",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "camera": "absent",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "described",
+        "ethernet": "described",
+        "pcie3": "absent",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "spi_flash": "disabled",
+        "sdio_wifi": "disabled",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "disabled"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3588s-orangepi-cm5.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi1": "absent",
+        "hdmi_audio": "described",
+        "hdmi_rx": "absent",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "camera": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "described",
+        "ethernet": "described",
+        "pcie3": "absent",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "spi_flash": "disabled",
+        "sdio_wifi": "disabled",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "disabled"
+       }
+      }
+     },
+     "link": {
+      "tier": "c",
+      "boot_fdt_file": "rockchip/rk3588s-orangepi-cm5.dtb"
+     }
+    }
+   ]
   },
   {
    "id": "rk3588s-radxa-cm5-io",
@@ -89706,6 +90867,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588s-radxa-cm5-io.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588s-radxa-cm5-io.dts?h=v7.3",
    "first_tag": "v7.0",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -90373,6 +91535,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588s-roc-pc.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588s-roc-pc.dts?h=v7.3",
    "first_tag": "v6.17",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -90937,20 +92100,6 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
-       },
-       "problems": {
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ]
        }
       }
      },
@@ -90974,6 +92123,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588s-rock-5a.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588s-rock-5a.dts?h=v7.3",
    "first_tag": "v6.3",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -91567,20 +92717,6 @@
         "rtc": "absent",
         "thermal": "described",
         "adc": "described"
-       },
-       "problems": {
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ]
        }
       },
       "edge": {
@@ -91706,6 +92842,7 @@
    "dts": "arch/arm64/boot/dts/rockchip/rk3588s-rock-5c.dts",
    "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588s-rock-5c.dts?h=v7.3",
    "first_tag": "v6.13",
+   "first_tag_exact": true,
    "features": {
     "hdmi": {
      "level": "described",
@@ -92304,20 +93441,6 @@
         "rtc": "described",
         "thermal": "described",
         "adc": "described"
-       },
-       "problems": {
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ]
        }
       },
       "edge": {
@@ -92387,7 +93510,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588-armsom-aim7-io.dtb"
+    "boot_fdt_file": "rockchip/rk3588-armsom-aim7-io.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588-armsom-aim7-io.dtb"
+    }
    }
   },
   {
@@ -92410,7 +93537,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3576-armsom-cm5-rpi-cm4-io.dtb"
+    "boot_fdt_file": "rockchip/rk3576-armsom-cm5-rpi-cm4-io.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3576-armsom-cm5-rpi-cm4-io.dtb"
+    }
    }
   },
   {
@@ -92435,7 +93566,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588s-armsom-cm7s-io.dtb"
+    "boot_fdt_file": "rockchip/rk3588s-armsom-cm7s-io.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588s-armsom-cm7s-io.dtb"
+    }
    }
   },
   {
@@ -92460,7 +93595,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3568-armsom-sige3.dtb"
+    "boot_fdt_file": "rockchip/rk3568-armsom-sige3.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3568-armsom-sige3.dtb"
+    }
    }
   },
   {
@@ -92483,7 +93622,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588s-armsom-sige7s.dtb"
+    "boot_fdt_file": "rockchip/rk3588s-armsom-sige7s.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588s-armsom-sige7s.dtb"
+    }
    }
   },
   {
@@ -92508,7 +93651,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588-boardcon-em-v2.dtb"
+    "boot_fdt_file": "rockchip/rk3588-boardcon-em-v2.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588-boardcon-em-v2.dtb"
+    }
    }
   },
   {
@@ -92533,7 +93680,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3568-boardcon-sbc-v4.dtb"
+    "boot_fdt_file": "rockchip/rk3568-boardcon-sbc-v4.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3568-boardcon-sbc-v4.dtb"
+    }
    }
   },
   {
@@ -92564,7 +93715,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3566-bobcat-29x.dtb"
+    "boot_fdt_file": "rockchip/rk3566-bobcat-29x.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3566-bobcat-29x.dtb"
+    }
    }
   },
   {
@@ -92595,7 +93750,10 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": null
+    "boot_fdt_file": null,
+    "why": {
+     "kind": "none"
+    }
    }
   },
   {
@@ -92626,7 +93784,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588-cyber-aib.dtb"
+    "boot_fdt_file": "rockchip/rk3588-cyber-aib.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588-cyber-aib.dtb"
+    }
    }
   },
   {
@@ -92659,7 +93821,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3576-dshanpi-a1-cm5-waveshare-cm5-to-pi5-adapter.dtb"
+    "boot_fdt_file": "rockchip/rk3576-dshanpi-a1-cm5-waveshare-cm5-to-pi5-adapter.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3576-dshanpi-a1-cm5-waveshare-cm5-to-pi5-adapter.dtb"
+    }
    }
   },
   {
@@ -92698,7 +93864,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3568-dshanpi-r1.dtb"
+    "boot_fdt_file": "rockchip/rk3568-dshanpi-r1.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3568-dshanpi-r1.dtb"
+    }
    }
   },
   {
@@ -92731,7 +93901,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3328-dusun-dsom-010r.dtb"
+    "boot_fdt_file": "rockchip/rk3328-dusun-dsom-010r.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3328-dusun-dsom-010r.dtb"
+    }
    }
   },
   {
@@ -92772,7 +93946,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3568-easepi-a2.dtb"
+    "boot_fdt_file": "rockchip/rk3568-easepi-a2.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3568-easepi-a2.dtb"
+    }
    }
   },
   {
@@ -92813,7 +93991,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588-easepi-r2.dtb"
+    "boot_fdt_file": "rockchip/rk3588-easepi-r2.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588-easepi-r2.dtb"
+    }
    }
   },
   {
@@ -92854,7 +94036,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3566-eltay-rm66-bb-cm4.dtb"
+    "boot_fdt_file": "rockchip/rk3566-eltay-rm66-bb-cm4.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3566-eltay-rm66-bb-cm4.dtb"
+    }
    }
   },
   {
@@ -92885,7 +94071,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": null
+    "boot_fdt_file": null,
+    "why": {
+     "kind": "uboot_tree",
+     "tree": "rockchip/rk3399-nanopc-t4"
+    }
    }
   },
   {
@@ -92918,50 +94108,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3399-fine3399.dtb"
-   }
-  },
-  {
-   "id": "friendlyelec-rk3588",
-   "name": "NanoPi R6/M6, NanoPC T6",
-   "vendor": "friendlyelec",
-   "support": "standard",
-   "maintainers": [
-    "SuperKali",
-    "efectn",
-    "rpardini"
-   ],
-   "page": "https://armbian.com/boards/friendlyelec-rk3588",
-   "image": null,
-   "branches": {
-    "current": {
-     "package": "linux-image-current-rockchip64",
-     "kernel": "6.18.65",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "6.18",
-     "mainline_tag": "v6.18",
-     "vendor_kernel": false
-    },
-    "edge": {
-     "package": "linux-image-edge-rockchip64",
-     "kernel": "7.3.6",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "7.3",
-     "mainline_tag": "v7.3",
-     "vendor_kernel": false
-    },
-    "vendor": {
-     "package": "linux-image-vendor-rk35xx",
-     "kernel": "6.1.172",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "6.1",
-     "mainline_tag": null,
-     "vendor_kernel": true
+    "boot_fdt_file": "rockchip/rk3399-fine3399.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3399-fine3399.dtb"
     }
-   },
-   "link": {
-    "tier": "none",
-    "boot_fdt_file": null
    }
   },
   {
@@ -92986,7 +94137,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588-fxblox-rk1.dtb"
+    "boot_fdt_file": "rockchip/rk3588-fxblox-rk1.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588-fxblox-rk1.dtb"
+    }
    }
   },
   {
@@ -93009,7 +94164,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3576-h96-max-m9.dtb"
+    "boot_fdt_file": "rockchip/rk3576-h96-max-m9.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3576-h96-max-m9.dtb"
+    }
    }
   },
   {
@@ -93042,7 +94201,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3566-h96-tvbox.dtb"
+    "boot_fdt_file": "rockchip/rk3566-h96-tvbox.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3566-h96-tvbox.dtb"
+    }
    }
   },
   {
@@ -93073,7 +94236,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588-hinlink-h88k.dtb"
+    "boot_fdt_file": "rockchip/rk3588-hinlink-h88k.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588-hinlink-h88k.dtb"
+    }
    }
   },
   {
@@ -93104,7 +94271,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3568-hinlink-hnas.dtb"
+    "boot_fdt_file": "rockchip/rk3568-hinlink-hnas.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3568-hinlink-hnas.dtb"
+    }
    }
   },
   {
@@ -93129,7 +94300,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3528-hinlink-ht2.dtb"
+    "boot_fdt_file": "rockchip/rk3528-hinlink-ht2.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3528-hinlink-ht2.dtb"
+    }
    }
   },
   {
@@ -93154,7 +94329,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588-yx-imb3588.dtb"
+    "boot_fdt_file": "rockchip/rk3588-yx-imb3588.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588-yx-imb3588.dtb"
+    }
    }
   },
   {
@@ -93187,7 +94366,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3566-jp-tvbox.dtb"
+    "boot_fdt_file": "rockchip/rk3566-jp-tvbox.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3566-jp-tvbox.dtb"
+    }
    }
   },
   {
@@ -93212,7 +94395,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3562-kickpi-k3b.dtb"
+    "boot_fdt_file": "rockchip/rk3562-kickpi-k3b.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3562-kickpi-k3b.dtb"
+    }
    }
   },
   {
@@ -93253,7 +94440,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3576-lubancat-3-v2.dtb"
+    "boot_fdt_file": "rockchip/rk3576-lubancat-3-v2.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3576-lubancat-3-v2.dtb"
+    }
    }
   },
   {
@@ -93286,7 +94477,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588-lubancat-5io.dtb"
+    "boot_fdt_file": "rockchip/rk3588-lubancat-5io.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588-lubancat-5io.dtb"
+    }
    }
   },
   {
@@ -93309,7 +94504,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3566-luckfox-core3566.dtb"
+    "boot_fdt_file": "rockchip/rk3566-luckfox-core3566.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3566-luckfox-core3566.dtb"
+    }
    }
   },
   {
@@ -93342,7 +94541,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3308-luckfox-nova.dtb"
+    "boot_fdt_file": "rockchip/rk3308-luckfox-nova.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3308-luckfox-nova.dtb"
+    }
    }
   },
   {
@@ -93367,7 +94570,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3528-mangopi-m28k.dtb"
+    "boot_fdt_file": "rockchip/rk3528-mangopi-m28k.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3528-mangopi-m28k.dtb"
+    }
    }
   },
   {
@@ -93400,7 +94607,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588-blueberry-r58-4x4.dtb"
+    "boot_fdt_file": "rockchip/rk3588-blueberry-r58-4x4.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588-blueberry-r58-4x4.dtb"
+    }
    }
   },
   {
@@ -93423,7 +94634,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588-blueberry-minipc-linux.dtb"
+    "boot_fdt_file": "rockchip/rk3588-blueberry-minipc-linux.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588-blueberry-minipc-linux.dtb"
+    }
    }
   },
   {
@@ -93448,7 +94663,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588-blueberry-r58-hd3-linux.dtb"
+    "boot_fdt_file": "rockchip/rk3588-blueberry-r58-hd3-linux.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588-blueberry-r58-hd3-linux.dtb"
+    }
    }
   },
   {
@@ -93473,7 +94692,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588s-blueberry-rp01a-v10.dtb"
+    "boot_fdt_file": "rockchip/rk3588s-blueberry-rp01a-v10.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588s-blueberry-rp01a-v10.dtb"
+    }
    }
   },
   {
@@ -93496,7 +94719,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588-blueberry-edge-v10-linux.dtb"
+    "boot_fdt_file": "rockchip/rk3588-blueberry-edge-v10-linux.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588-blueberry-edge-v10-linux.dtb"
+    }
    }
   },
   {
@@ -93527,7 +94754,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588-blueberry-edge-v12-linux.dtb"
+    "boot_fdt_file": "rockchip/rk3588-blueberry-edge-v12-linux.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588-blueberry-edge-v12-linux.dtb"
+    }
    }
   },
   {
@@ -93558,7 +94789,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588-mekotronics-r58x-pro.dtb"
+    "boot_fdt_file": "rockchip/rk3588-mekotronics-r58x-pro.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588-mekotronics-r58x-pro.dtb"
+    }
    }
   },
   {
@@ -93591,7 +94826,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588-mixtile-blade3.dtb"
+    "boot_fdt_file": "rockchip/rk3588-mixtile-blade3.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588-mixtile-blade3.dtb"
+    }
    }
   },
   {
@@ -93624,7 +94863,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588-mixtile-core3588e.dtb"
+    "boot_fdt_file": "rockchip/rk3588-mixtile-core3588e.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588-mixtile-core3588e.dtb"
+    }
    }
   },
   {
@@ -93663,7 +94906,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3568-mixtile-edge2.dtb"
+    "boot_fdt_file": "rockchip/rk3568-mixtile-edge2.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3568-mixtile-edge2.dtb"
+    }
    }
   },
   {
@@ -93696,7 +94943,10 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": null
+    "boot_fdt_file": null,
+    "why": {
+     "kind": "none"
+    }
    }
   },
   {
@@ -93729,7 +94979,10 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": null
+    "boot_fdt_file": null,
+    "why": {
+     "kind": "none"
+    }
    }
   },
   {
@@ -93772,7 +95025,11 @@
    },
    "link": {
     "tier": "override",
-    "boot_fdt_file": "rockchip/rk3588s-nanopi-m6.dtb"
+    "boot_fdt_file": "rockchip/rk3588s-nanopi-m6.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588s-nanopi-m6.dtb"
+    }
    }
   },
   {
@@ -93805,7 +95062,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3528-nanopi-neo3-plus.dtb"
+    "boot_fdt_file": "rockchip/rk3528-nanopi-neo3-plus.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3528-nanopi-neo3-plus.dtb"
+    }
    }
   },
   {
@@ -93830,7 +95091,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3528-nanopi-rev03.dtb"
+    "boot_fdt_file": "rockchip/rk3528-nanopi-rev03.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3528-nanopi-rev03.dtb"
+    }
    }
   },
   {
@@ -93863,77 +95128,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3566-nanopi-r3s-lts.dtb"
-   }
-  },
-  {
-   "id": "nanopi-r4se",
-   "name": "NanoPi R4SE",
-   "vendor": "friendlyelec",
-   "support": "community",
-   "maintainers": [],
-   "page": "https://armbian.com/boards/nanopi-r4se",
-   "image": "https://cache.armbian.com/images/272/nanopi-r4se.png",
-   "branches": {
-    "current": {
-     "package": "linux-image-current-rockchip64",
-     "kernel": "6.18.65",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "6.18",
-     "mainline_tag": "v6.18",
-     "vendor_kernel": false
-    },
-    "edge": {
-     "package": "linux-image-edge-rockchip64",
-     "kernel": "7.3.6",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "7.3",
-     "mainline_tag": "v7.3",
-     "vendor_kernel": false
+    "boot_fdt_file": "rockchip/rk3566-nanopi-r3s-lts.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3566-nanopi-r3s-lts.dtb"
     }
-   },
-   "link": {
-    "tier": "none",
-    "boot_fdt_file": null
-   }
-  },
-  {
-   "id": "nanopi-zero2",
-   "name": "NanoPi Zero2",
-   "vendor": "friendlyelec",
-   "support": "community",
-   "maintainers": [],
-   "page": "https://armbian.com/boards/nanopi-zero2",
-   "image": "https://cache.armbian.com/images/272/nanopi-zero2.png",
-   "branches": {
-    "vendor": {
-     "package": "linux-image-vendor-rk35xx",
-     "kernel": "6.1.172",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "6.1",
-     "mainline_tag": null,
-     "vendor_kernel": true
-    },
-    "current": {
-     "package": "linux-image-current-rockchip64",
-     "kernel": "6.18.65",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "6.18",
-     "mainline_tag": "v6.18",
-     "vendor_kernel": false
-    },
-    "edge": {
-     "package": "linux-image-edge-rockchip64",
-     "kernel": "7.3.6",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "7.3",
-     "mainline_tag": "v7.3",
-     "vendor_kernel": false
-    }
-   },
-   "link": {
-    "tier": "none",
-    "boot_fdt_file": "rockchip/rk3528-nanopi-rev01.dtb"
    }
   },
   {
@@ -93966,7 +95165,10 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": null
+    "boot_fdt_file": null,
+    "why": {
+     "kind": "none"
+    }
    }
   },
   {
@@ -93997,7 +95199,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3328-nanopi-neo3-rev02.dtb"
+    "boot_fdt_file": "rockchip/rk3328-nanopi-neo3-rev02.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3328-nanopi-neo3-rev02.dtb"
+    }
    }
   },
   {
@@ -94030,79 +95236,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3399-emb-3531.dtb"
-   }
-  },
-  {
-   "id": "orangepi-cm5",
-   "name": "OrangePi CM5",
-   "vendor": "xunlong",
-   "support": "work in progress",
-   "maintainers": [
-    "ECO1AI"
-   ],
-   "page": "https://armbian.com/boards/orangepi-cm5",
-   "image": "https://cache.armbian.com/images/272/orangepi-cm5.png",
-   "branches": {
-    "current": {
-     "package": "linux-image-current-rockchip64",
-     "kernel": "6.18.65",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "6.18",
-     "mainline_tag": "v6.18",
-     "vendor_kernel": false
-    },
-    "edge": {
-     "package": "linux-image-edge-rockchip64",
-     "kernel": "7.3.6",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "7.3",
-     "mainline_tag": "v7.3",
-     "vendor_kernel": false
+    "boot_fdt_file": "rockchip/rk3399-emb-3531.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3399-emb-3531.dtb"
     }
-   },
-   "link": {
-    "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588s-orangepi-cm5.dtb"
-   }
-  },
-  {
-   "id": "orangepi3b",
-   "name": "Orange Pi 3B",
-   "vendor": "xunlong",
-   "support": "community",
-   "maintainers": [],
-   "page": "https://armbian.com/boards/orangepi3b",
-   "image": "https://cache.armbian.com/images/272/orangepi3b.png",
-   "branches": {
-    "vendor": {
-     "package": "linux-image-vendor-rk35xx",
-     "kernel": "6.1.172",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "6.1",
-     "mainline_tag": null,
-     "vendor_kernel": true
-    },
-    "current": {
-     "package": "linux-image-current-rockchip64",
-     "kernel": "6.18.65",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "6.18",
-     "mainline_tag": "v6.18",
-     "vendor_kernel": false
-    },
-    "edge": {
-     "package": "linux-image-edge-rockchip64",
-     "kernel": "7.3.6",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "7.3",
-     "mainline_tag": "v7.3",
-     "vendor_kernel": false
-    }
-   },
-   "link": {
-    "tier": "none",
-    "boot_fdt_file": null
    }
   },
   {
@@ -94135,7 +95273,10 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": null
+    "boot_fdt_file": null,
+    "why": {
+     "kind": "none"
+    }
    }
   },
   {
@@ -94168,7 +95309,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3399-orangepi-4-lts.dtb"
+    "boot_fdt_file": "rockchip/rk3399-orangepi-4-lts.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3399-orangepi-4-lts.dtb"
+    }
    }
   },
   {
@@ -94199,7 +95344,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3566-panther-x2.dtb"
+    "boot_fdt_file": "rockchip/rk3566-panther-x2.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3566-panther-x2.dtb"
+    }
    }
   },
   {
@@ -94224,7 +95373,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3576-photonicat2.dtb"
+    "boot_fdt_file": "rockchip/rk3576-photonicat2.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3576-photonicat2.dtb"
+    }
    }
   },
   {
@@ -94257,7 +95410,10 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": null
+    "boot_fdt_file": null,
+    "why": {
+     "kind": "none"
+    }
    }
   },
   {
@@ -94288,7 +95444,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3566-quartz64-zero.dtb"
+    "boot_fdt_file": "rockchip/rk3566-quartz64-zero.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3566-quartz64-zero.dtb"
+    }
    }
   },
   {
@@ -94313,7 +95473,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3576-radxa-cm4-io.dtb"
+    "boot_fdt_file": "rockchip/rk3576-radxa-cm4-io.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3576-radxa-cm4-io.dtb"
+    }
    }
   },
   {
@@ -94346,7 +95510,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3528-radxa-e24c-spi.dtb"
+    "boot_fdt_file": "rockchip/rk3528-radxa-e24c-spi.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3528-radxa-e24c-spi.dtb"
+    }
    }
   },
   {
@@ -94372,48 +95540,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588s-radxa-e54c.dtb"
-   }
-  },
-  {
-   "id": "radxa-zero3",
-   "name": "ZERO 3",
-   "vendor": "radxa",
-   "support": "standard",
-   "maintainers": [
-    "igorpecovnik"
-   ],
-   "page": "https://armbian.com/boards/radxa-zero3",
-   "image": "https://cache.armbian.com/images/272/radxa-zero3.png",
-   "branches": {
-    "vendor": {
-     "package": "linux-image-vendor-rk35xx",
-     "kernel": "6.1.172",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "6.1",
-     "mainline_tag": null,
-     "vendor_kernel": true
-    },
-    "current": {
-     "package": "linux-image-current-rockchip64",
-     "kernel": "6.18.65",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "6.18",
-     "mainline_tag": "v6.18",
-     "vendor_kernel": false
-    },
-    "edge": {
-     "package": "linux-image-edge-rockchip64",
-     "kernel": "7.3.6",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "7.3",
-     "mainline_tag": "v7.3",
-     "vendor_kernel": false
+    "boot_fdt_file": "rockchip/rk3588s-radxa-e54c.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588s-radxa-e54c.dtb"
     }
-   },
-   "link": {
-    "tier": "none",
-    "boot_fdt_file": "rockchip/rk3566-radxa-zero3.dtb"
    }
   },
   {
@@ -94447,7 +95578,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3576-recomputer-rk3576-devkit.dtb"
+    "boot_fdt_file": "rockchip/rk3576-recomputer-rk3576-devkit.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3576-recomputer-rk3576-devkit.dtb"
+    }
    }
   },
   {
@@ -94472,7 +95607,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3576-recomputer-industrial.dtb"
+    "boot_fdt_file": "rockchip/rk3576-recomputer-industrial.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3576-recomputer-industrial.dtb"
+    }
    }
   },
   {
@@ -94497,7 +95636,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3576-recomputer-rk3576-module-devkit.dtb"
+    "boot_fdt_file": "rockchip/rk3576-recomputer-rk3576-module-devkit.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3576-recomputer-rk3576-module-devkit.dtb"
+    }
    }
   },
   {
@@ -94532,7 +95675,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588-recomputer-rk3588-devkit.dtb"
+    "boot_fdt_file": "rockchip/rk3588-recomputer-rk3588-devkit.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588-recomputer-rk3588-devkit.dtb"
+    }
    }
   },
   {
@@ -94565,7 +95712,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": null
+    "boot_fdt_file": null,
+    "why": {
+     "kind": "uboot_tree",
+     "tree": "rockchip/rk3328-roc-cc"
+    }
    }
   },
   {
@@ -94590,7 +95741,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588s-retro-lite-cm5.dtb"
+    "boot_fdt_file": "rockchip/rk3588s-retro-lite-cm5.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588s-retro-lite-cm5.dtb"
+    }
    }
   },
   {
@@ -94623,7 +95778,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3318-box.dtb"
+    "boot_fdt_file": "rockchip/rk3318-box.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3318-box.dtb"
+    }
    }
   },
   {
@@ -94656,7 +95815,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3328-heltec.dtb"
+    "boot_fdt_file": "rockchip/rk3328-heltec.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3328-heltec.dtb"
+    }
    }
   },
   {
@@ -94679,7 +95842,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588s-radxa-cm5-rpi-cm4-io.dtb"
+    "boot_fdt_file": "rockchip/rk3588s-radxa-cm5-rpi-cm4-io.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588s-radxa-cm5-rpi-cm4-io.dtb"
+    }
    }
   },
   {
@@ -94712,7 +95879,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3399-am40.dtb"
+    "boot_fdt_file": "rockchip/rk3399-am40.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3399-am40.dtb"
+    }
    }
   },
   {
@@ -94743,7 +95914,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3399pro-tinker-edge-r.dtb"
+    "boot_fdt_file": "rockchip/rk3399pro-tinker-edge-r.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3399pro-tinker-edge-r.dtb"
+    }
    }
   },
   {
@@ -94774,7 +95949,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3399-tinker-2.dtb"
+    "boot_fdt_file": "rockchip/rk3399-tinker-2.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3399-tinker-2.dtb"
+    }
    }
   },
   {
@@ -94799,7 +95978,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3566-torder-r10d.dtb"
+    "boot_fdt_file": "rockchip/rk3566-torder-r10d.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3566-torder-r10d.dtb"
+    }
    }
   },
   {
@@ -94832,7 +96015,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3399-xc3399fr.dtb"
+    "boot_fdt_file": "rockchip/rk3399-xc3399fr.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3399-xc3399fr.dtb"
+    }
    }
   },
   {
@@ -94865,7 +96052,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3399-xiaobao-nas.dtb"
+    "boot_fdt_file": "rockchip/rk3399-xiaobao-nas.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3399-xiaobao-nas.dtb"
+    }
    }
   },
   {
@@ -94906,7 +96097,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588s-youyeetoo-r1.dtb"
+    "boot_fdt_file": "rockchip/rk3588s-youyeetoo-r1.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3588s-youyeetoo-r1.dtb"
+    }
    }
   },
   {
@@ -94947,7 +96142,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3568-yy3568.dtb"
+    "boot_fdt_file": "rockchip/rk3568-yy3568.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3568-yy3568.dtb"
+    }
    }
   },
   {
@@ -94970,7 +96169,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3328-z28pro.dtb"
+    "boot_fdt_file": "rockchip/rk3328-z28pro.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3328-z28pro.dtb"
+    }
    }
   },
   {
@@ -95003,7 +96206,11 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3568-ztl-a568.dtb"
+    "boot_fdt_file": "rockchip/rk3568-ztl-a568.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "rockchip/rk3568-ztl-a568.dtb"
+    }
    }
   }
  ]
