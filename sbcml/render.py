@@ -16,6 +16,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -32,7 +33,7 @@ T = {
         "foot_write": "Write about any of it, including to say that something here is wrong.",
         "copyright": "Copyright", "view_source": "View page source", "about_site": "About this site",
         "changelog": "changelog.json", "back_to_top": "Back to top", "close_about": "Close About this site",
-        "ab_design": "Design system", "ab_analytics": "Analytics", "ab_analytics_v": "None.",
+        "ab_design": "Design system", "ab_analytics": "Analytics", "ab_analytics_v": "None in the pages. The site is served through Cloudflare, which sees each request as any host does.",
         "ab_elsewhere": "Loaded from elsewhere", "ab_elsewhere_v": "Nothing. Fonts, styles and scripts are served from this domain.",
         "ab_device": "Kept on your device", "ab_device_v": "Your light or dark choice. Nothing else.",
         "ab_search": "Search", "ab_search_v": "Runs in your browser. What you type is not sent anywhere.",
@@ -92,7 +93,7 @@ T = {
         "foot_write": "关于这里的任何内容都欢迎来信，包括指出哪里写错了。",
         "copyright": "版权所有", "view_source": "查看页面源代码", "about_site": "关于本站",
         "changelog": "changelog.json", "back_to_top": "回到顶部", "close_about": "关闭关于本站",
-        "ab_design": "设计系统", "ab_analytics": "访问统计", "ab_analytics_v": "无。",
+        "ab_design": "设计系统", "ab_analytics": "访问统计", "ab_analytics_v": "页面里没有。本站经由 Cloudflare 提供，它和任何主机一样能看到每次请求。",
         "ab_elsewhere": "外部加载", "ab_elsewhere_v": "无。字体、样式和脚本都由本站提供。",
         "ab_device": "保存在你的设备上", "ab_device_v": "你选择的亮色或暗色，没有别的。",
         "ab_search": "搜索", "ab_search_v": "在你的浏览器里进行，输入的内容不会发送到任何地方。",
@@ -178,6 +179,19 @@ CREDIT_BADGE = ('<svg class="credit-badge" viewBox="14 0 346 110" role="img" ari
                 '<rect x="210" y="70" width="70" height="70"/><rect x="0" y="210" width="350" height="70"/></g>'
                 '<text class="credit-badge__label" x="124" y="48">Engineered by</text>'
                 '<text class="credit-badge__name" x="123" y="88">gahingwoo</text></svg>')
+
+
+MAILTO_RE = re.compile(r'(<a\b[^>]*\bhref="mailto:[^"]*"[^>]*>.*?</a>)', re.S)
+
+
+def email_off(page: str) -> str:
+    """The site is served through Cloudflare, whose Email Obfuscation rewrites
+    every mailto: link to /cdn-cgi/l/email-protection and injects a decoding
+    script: the address then reads "[email protected]" until script runs, the
+    link breaks without it, and the envelope glyph (matched on href^=mailto:)
+    is lost. Cloudflare leaves anything between these comments alone, and
+    injects nothing when a page has nothing left to rewrite."""
+    return MAILTO_RE.sub(r"<!--email_off-->\1<!--/email_off-->", page)
 
 
 def e(s) -> str:
@@ -413,7 +427,7 @@ class Site:
     def write(self, lang: str, rel: str, page: str) -> None:
         p = self.out / self.page_path(lang, rel) / "index.html"
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(page)
+        p.write_text(email_off(page))
 
     # ---- pieces ------------------------------------------------------------
     @staticmethod

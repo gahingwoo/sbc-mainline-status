@@ -1,6 +1,6 @@
 # SBC Mainline
 
-**https://blog.gahingwoo.com/sbc-mainline-status/**
+**https://sbc-mainline.gahingwoo.com/**
 
 For each single-board computer, which features the mainline Linux kernel
 describes, from which kernel release, and what Armbian ships for it. Every
