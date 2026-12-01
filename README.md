@@ -94,6 +94,10 @@ is committed or published and the site keeps its last good data.
 | `web/` | Stylesheet, script and the PatternFly CSS the pages use (`tools/patternfly/build.sh` rebuilds it) |
 | `tests/` | Unit tests |
 
+## Licence
+
+GPL-2.0. See [LICENSE](LICENSE).
+
 ## Wrong result?
 
 Open an issue on this repository with the board and the feature, or write to

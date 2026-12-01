@@ -36,7 +36,7 @@ T = {
         "ab_elsewhere": "Loaded from elsewhere", "ab_elsewhere_v": "Nothing. Fonts, styles and scripts are served from this domain.",
         "ab_device": "Kept on your device", "ab_device_v": "Your light or dark choice. Nothing else.",
         "ab_search": "Search", "ab_search_v": "Runs in your browser. What you type is not sent anywhere.",
-        "ab_made": "Made by", "ab_source": "Source",
+        "ab_made": "Made by", "ab_source": "Source", "ab_licence": "Licence",
         "ab_strapline": "Rebuilt every day by the workflow that publishes it: new kernel releases are scanned once, Armbian is read again, and the pages are regenerated from the result.",
         "nav": "Site", "skip": "Skip to content", "theme": "Toggle light and dark theme", "menu": "Site navigation",
         "home_sub": "{n} boards, mainline {tag}",
@@ -96,7 +96,7 @@ T = {
         "ab_elsewhere": "外部加载", "ab_elsewhere_v": "无。字体、样式和脚本都由本站提供。",
         "ab_device": "保存在你的设备上", "ab_device_v": "你选择的亮色或暗色，没有别的。",
         "ab_search": "搜索", "ab_search_v": "在你的浏览器里进行，输入的内容不会发送到任何地方。",
-        "ab_made": "作者", "ab_source": "源代码",
+        "ab_made": "作者", "ab_source": "源代码", "ab_licence": "许可证",
         "ab_strapline": "发布它的工作流每天重建一次：新的内核版本只扫描一次，Armbian 每次重新读取，页面根据结果重新生成。",
         "nav": "站点", "skip": "跳到正文", "theme": "切换亮色和暗色", "menu": "站点导航",
         "home_sub": "{n} 块板子，主线 {tag}",
@@ -309,6 +309,7 @@ class Site:
         rows = [(t["ab_design"], e(f"PatternFly {pf_version}")), (t["ab_analytics"], e(t["ab_analytics_v"])),
                 (t["ab_elsewhere"], e(t["ab_elsewhere_v"])), (t["ab_device"], e(t["ab_device_v"])),
                 (t["ab_search"], e(t["ab_search_v"])),
+                (t["ab_licence"], f'<a href="{e(REPO)}/blob/main/LICENSE">GPL-2.0</a>'),
                 (t["ab_made"], f'<a href="{e(OWNER["home"])}">{e(OWNER["name"])}</a>'),
                 (t["ab_source"], f'<a href="{e(REPO)}">{e(REPO.removeprefix("https://"))}</a>')]
         dl = "".join(f'<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">{e(k)}</span></dt>'
