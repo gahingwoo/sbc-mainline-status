@@ -25,6 +25,9 @@ SPARSE = [
     "/arch/arm/boot/dts/cros-ec-*.dtsi",
     "/arch/arm/boot/dts/**/cros-ec-*.dtsi",
     "/arch/arm/boot/dts/**/rockchip-radxa-dalang-carrier.dtsi",
+    # Allwinner H5 boards share their tree with H3 ones under arch/arm
+    "/arch/arm/boot/dts/sunxi-*.dtsi",
+    "/arch/arm/boot/dts/**/sunxi-*.dtsi",
     "/drivers/**/*.c",
     "/sound/**/*.c",
     # some match tables live in headers (onboard_usb_dev.h: the USB hubs)

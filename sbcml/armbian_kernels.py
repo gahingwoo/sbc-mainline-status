@@ -8,7 +8,7 @@ usually downloads nothing; when Armbian publishes a new kernel, one run pays
 for it.
 
 Per package the cache holds:
-  boards   every rockchip/*.dtb: labels and compatible nodes, as the kernel
+  boards   every dtb of the covered vendors: labels and compatible nodes, as the kernel
            cache does for mainline;
   drivers  compatibles this build supports, from, in order:
              modules.alias and modules.builtin.modinfo (the driver tables
@@ -135,11 +135,11 @@ def in_image(image: bytes, compatible: str) -> bool:
     return b"\0" + compatible.encode() + b"\0" in image
 
 
-def _boards(tar: tarfile.TarFile, vendor: str) -> dict[str, dict]:
+def _boards(tar: tarfile.TarFile, vendors: tuple[str, ...]) -> dict[str, dict]:
     out = {}
     for m in tar.getmembers():
         n = m.name
-        if m.isfile() and f"/{vendor}/" in n and n.endswith(".dtb"):
+        if m.isfile() and n.endswith(".dtb") and any(f"/{v}/" in n for v in vendors):
             try:
                 t = parse_dtb(tar.extractfile(m).read())
             except Exception:  # noqa: BLE001 - one odd dtb must not stop the rest
@@ -151,7 +151,8 @@ def _boards(tar: tarfile.TarFile, vendor: str) -> dict[str, dict]:
 
 
 def build_package_cache(cache_dir: Path, image: str, pkgs: dict, kernel_tree: Path | None,
-                        source_drivers: dict[str, list[str]], vendor: str = "rockchip", force: bool = False) -> Path | None:
+                        source_drivers: dict[str, list[str]], vendors: tuple[str, ...] = ("rockchip",),
+                        force: bool = False) -> Path | None:
     """Fetch and reduce one linux-image package (and its linux-dtb), unless cached."""
     info = pkgs.get(image)
     dtb_name = image.replace("linux-image-", "linux-dtb-", 1)
@@ -165,7 +166,7 @@ def build_package_cache(cache_dir: Path, image: str, pkgs: dict, kernel_tree: Pa
     img_tar = _deb_data(_fetch(APT_POOL + info["filename"]))
     raw, cfg = _built(img_tar)
     kimage = _image(img_tar)
-    boards = _boards(_deb_data(_fetch(APT_POOL + dtb["filename"])), vendor)
+    boards = _boards(_deb_data(_fetch(APT_POOL + dtb["filename"])), vendors)
     used = {c for b in boards.values() for n in b["nodes"].values() for c in n["compatible"]}
     drivers = {c: raw[c] for c in used if c in raw}
     if kimage:

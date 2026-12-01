@@ -79,8 +79,9 @@ T = {
         "not_in_armbian": "Not in Armbian",
         "armbian_only": "In Armbian, not paired with mainline",
         "armbian_only_note": "Armbian builds these, and no mainline device tree could be paired with them. The last column says why: most have a tree of Armbian's own that mainline does not carry; a few boot a mainline tree whose name is not plainly theirs, so they are not paired on a guess.",
-        "col_why": "Why", "why_own_tree": "Armbian's tree {tree} is not in mainline",
+        "col_why": "Why", "chassis": {"handset": "phone or handheld", "tablet": "tablet", "laptop": "laptop", "convertible": "convertible", "watch": "watch"}, "why_own_tree": "Armbian's tree {tree} is not in mainline",
         "why_uboot_tree": "boots mainline's {tree}, under another name: not paired", "why_none": "no tree named for it",
+        "why_not_sbc": "mainline's {tree} is a {chassis}, not a board: outside this site",
         "col_support": "Support", "col_branches": "Branches",
         "summary": "Summary", "features": "Features", "notes": "Notes", "armbian": "Armbian",
         "soc": "SoC", "vendor": "Vendor", "dts": "Device tree", "since": "In mainline since",
@@ -240,8 +241,9 @@ T = {
         "not_in_armbian": "Armbian 不支持",
         "armbian_only": "Armbian 支持但没有配上主线",
         "armbian_only_note": "Armbian 为这些板子构建镜像，但没有能配上的主线设备树。最后一列写原因：多数是 Armbian 用自己的设备树，主线里没有；少数启动时用的是主线的某个设备树，但名字对不上，不靠猜来配对。",
-        "col_why": "原因", "why_own_tree": "Armbian 自己的设备树 {tree} 主线里没有",
+        "col_why": "原因", "chassis": {"handset": "手机或掌机", "tablet": "平板", "laptop": "笔记本", "convertible": "二合一", "watch": "手表"}, "why_own_tree": "Armbian 自己的设备树 {tree} 主线里没有",
         "why_uboot_tree": "启动用主线的 {tree}，但名字对不上，未配对", "why_none": "没有指定设备树",
+        "why_not_sbc": "主线的 {tree} 标为{chassis}，不是开发板，不在本站范围",
         "col_support": "支持等级", "col_branches": "分支",
         "summary": "概要", "features": "功能", "notes": "备注", "armbian": "Armbian",
         "soc": "SoC", "vendor": "厂商", "dts": "设备树", "since": "进入主线",
@@ -1018,7 +1020,8 @@ class Site:
             name = a["name"] or a["id"]
             label = name if not maker or name.lower().startswith(maker.lower().split()[0]) else f"{maker} {name}"
             why = (a.get("link") or {}).get("why") or {"kind": "none"}
-            reason = t["why_" + why["kind"]].format(tree=Path(why.get("tree") or "").stem)
+            reason = t["why_" + why["kind"]].format(tree=Path(why.get("tree") or "").stem,
+                                                    chassis=t["chassis"].get(why.get("chassis") or "", why.get("chassis") or ""))
             only_rows.append(
                 f'<tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" data-label="{e(t["col_board"])}"><a href="{e(a["page"])}">{e(label)}</a></td>'
                 f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_support"])}">{e(support(a["support"], lang))}</td>'

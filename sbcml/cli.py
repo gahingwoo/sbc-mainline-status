@@ -23,7 +23,10 @@ WORK = ROOT / "work"
 CACHE = ROOT / "cache"
 
 # What is scanned: every board .dts under these vendor directories.
-SCOPES = [("rockchip", ["*"])]
+# The kernel's arch/arm64/boot/dts directories this site covers, every board
+# in each (phones, laptops and tablets are left out by their chassis-type).
+VENDORS = ["rockchip", "allwinner"]
+SCOPES = [(v, ["*"]) for v in VENDORS]
 
 
 def cmd_scan(a: argparse.Namespace) -> int:
@@ -35,7 +38,8 @@ def cmd_scan(a: argparse.Namespace) -> int:
         from .history import update
         try:
             older = [t for t in K.remote_release_tags("v4.0") if K.tag_key(t) < K.tag_key(a.since)]
-            update(CACHE / "dts-history.json", older)
+            for vendor in VENDORS:  # one listing per vendor directory
+                update(CACHE / f"dts-history-{vendor}.json", older, vendor)
         except Exception as ex:  # noqa: BLE001 - boards read "or earlier" meanwhile
             warn(f"dts history not updated ({type(ex).__name__}: {ex})")
     tags = a.tag or K.remote_release_tags(a.since)

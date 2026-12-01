@@ -46,20 +46,27 @@ def _norm(s: str) -> str:
     return re.sub(r"[^a-z0-9]", "", s.lower())
 
 
-# Armbian's arm64 Rockchip families; "rockchip" and "rockchip-rv1106" are 32-bit.
-ARM64_ROCKCHIP_FAMILIES = {"rockchip64", "rk35xx", "rockchip-rk3588"}
+# Armbian's arm64 families per kernel dts directory. A board is in scope by
+# its family, not by its BOOT_FDT_FILE path: "rockchip" (rk3288) is 32-bit,
+# and "d1" keeps its trees under allwinner/ but is RISC-V.
+ARMBIAN_FAMILIES = {
+    "rockchip": {"rockchip64", "rk35xx", "rockchip-rk3588"},
+    "allwinner": {"sun50iw1", "sun50iw2", "sun50iw6", "sun50iw9", "sun50iw9-bpi",
+                  "sun55iw3", "sun55iw3-syterkit", "sun60iw2"},
+}
+ARM64_FAMILIES = set().union(*ARMBIAN_FAMILIES.values())
 
 
 def _in_scope(info: dict, socs: list[str]) -> bool:
     v = info["BOARD_TOP_LEVEL_VARS"]
-    if "*" in socs:  # every arm64 Rockchip board
-        fdt = str(v.get("BOOT_FDT_FILE", "") or "")
-        return fdt.startswith("rockchip/") or str(v.get("BOARDFAMILY", "")) in ARM64_ROCKCHIP_FAMILIES
+    if "*" in socs:  # every arm64 board of the covered vendors
+        return str(v.get("BOARDFAMILY", "")) in ARM64_FAMILIES
     hay = (str(v.get("BOOT_FDT_FILE", "")) + " " + str(info.get("BOARD_FILE_HARDWARE_DESC") or "")).lower()
     return any(s in hay for s in socs)
 
 
-SOC_RE = re.compile(r"(rk\d{4}[a-z]?|px\d+)")
+# a SoC as the dts file names start with it: rk3588, px30, sun50i-h616
+SOC_RE = re.compile(r"(rk\d{4}[a-z]?|px\d+|sun\d+i-[a-z]\d+[a-z]?)")
 
 
 def board_soc(v: dict) -> str | None:
@@ -211,7 +218,7 @@ def match_boards(inv: dict, mainline: dict[str, list[str]], overrides: dict, soc
     by_stem = {_stem(d): d for d in mainline}
     prefixes = socs
     if "*" in socs:  # the SoC prefixes the mainline file names actually use
-        prefixes = sorted({m.group(1) for d in mainline if (m := re.match(r"(rk\d{4}[a-z]*|px\d+)-", _stem(d)))})
+        prefixes = sorted({m.group(1) for d in mainline if (m := re.match(SOC_RE.pattern + "-", _stem(d)))})
     soc_re = re.compile(r"^(%s)-" % "|".join(sorted(map(re.escape, prefixes), key=len, reverse=True)))
     by_model: dict[str, list[str]] = {}
     for d in mainline:

@@ -202,7 +202,8 @@ def soc_support(fm: dict, tags: list[str], data: dict, judged: dict) -> dict:
                 if rec["soc_dt"] and rec["driver"]:
                     break
         latest = tags[-1]
-        cells = [m[feat["id"]] for m in judged["boards"].values() if latest in m[feat["id"]]]
+        cells = [m[feat["id"]] for dts, m in judged["boards"].items()
+                 if latest in m[feat["id"]] and is_sbc(data[latest]["boards"].get(dts, {}))]
         rec["boards"] = len(cells)
         rec["described"] = sum(1 for c in cells if c[latest]["level"] == "described")
         firsts = [since(c, tags) for c in cells]
@@ -210,6 +211,19 @@ def soc_support(fm: dict, tags: list[str], data: dict, judged: dict) -> dict:
         rec["first_board"] = min(firsts, key=tags.index) if firsts else None
         out[feat["id"]] = rec
     return out
+
+
+# the SoC in a root compatible, not an EVB's own (rockchip,rk3588-evb1-v10):
+# rockchip,rk3588 -> rk3588; allwinner,sun50i-h616 -> h616
+SOC_COMPAT = re.compile(r"(?:rockchip,(rk\d{4}[a-z]*|px\d+)|allwinner,sun\d+i-([a-z]\d+[a-z]?))")
+# Not single-board computers, as the tree itself says (chassis-type); a
+# tree without one counts as a board. Chromebooks, PinePhone, Pinebook,
+# handheld consoles and the like.
+NOT_SBC = {"handset", "tablet", "laptop", "convertible", "watch"}
+
+
+def is_sbc(board: dict) -> bool:
+    return board.get("chassis") not in NOT_SBC
 
 
 TRUSTED_TIERS = {"1", "1s", "1p", "u", "c", "2", "override"}
@@ -276,7 +290,8 @@ def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str
                     try:
                         cached = kcache / f"{image}_{info['version']}.json.gz" if info else None
                         if info and (force or not is_current(cached)):
-                            build_package_cache(kcache, image, pkgs, kernel_tree(), source_drivers, force=True)
+                            from .cli import VENDORS
+                            build_package_cache(kcache, image, pkgs, kernel_tree(), source_drivers, tuple(VENDORS), force=True)
                         loaded[image] = load(kcache, image, info["version"]) if info else None
                     except Exception as ex:  # noqa: BLE001
                         # a re-fetch that fails keeps the comparison on the copy we have
@@ -381,10 +396,18 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
             # Every tier match.py makes is decided from Armbian's and U-Boot's
             # own data (see its docstring); the loose name match that once put
             # RK3399 and RK3566 boards on Orange Pi 5 trees is gone.
-            if link.get("dts") and link["tier"] in TRUSTED_TIERS:
+            trees = [d for d in (link.get("dts_all") or [link["dts"]] if link.get("dts") else [])]
+            sbc_trees = [d for d in trees if is_sbc(latest["boards"].get(d, {}))]
+            if trees and not sbc_trees and link["tier"] in TRUSTED_TIERS:
+                # paired, but mainline says it is a laptop, phone or tablet:
+                # outside this site, and the table says so
+                chassis = latest["boards"].get(trees[0], {}).get("chassis")
+                rec["link"]["why"] = {"kind": "not_sbc", "tree": trees[0], "chassis": chassis}
+                armbian_only.append(rec)
+            elif sbc_trees and link["tier"] in TRUSTED_TIERS:
                 # one Armbian file can cover several mainline trees (tier c);
                 # each page judges its own copy against its own tree
-                for d in link.get("dts_all") or [link["dts"]]:
+                for d in sbc_trees:
                     armbian_by_dts.setdefault(d, []).append(copy.deepcopy(rec))
             else:
                 # why it is on its own: never a bare "not in mainline"
@@ -417,8 +440,12 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
         warn(w)
 
     from .history import first_seen, load as load_history
-    history, history_complete = load_history(cache / "dts-history.json")
-    seen = first_seen(history)
+    seen, history_complete = {}, {}
+    for f in cache.glob("dts-history-*.json"):  # one per vendor directory
+        vendor = f.stem.removeprefix("dts-history-")
+        h, complete = load_history(f)
+        seen.update({f"{vendor}/{n}": t for n, t in first_seen(h).items()})
+        history_complete[vendor] = complete
     boards = []
     for soc, res in judged.items():
         fm = feature_maps[soc]
@@ -427,14 +454,16 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
             if dts not in latest["boards"]:
                 continue  # removed upstream; keep the site about current boards
             b = latest["boards"][dts]
+            if not is_sbc(b):
+                continue  # a phone, laptop or tablet by its own chassis-type
             # in mainline since: the first release with this file, older ones
             # from the listing of each release (history.py); without it, the
             # first scanned tag is only "this or earlier"
             first, exact = present[0], present[0] != tags[0]
-            if present[0] == tags[0] and history_complete:
-                first, exact = seen.get(Path(dts).name, tags[0]), True
+            if present[0] == tags[0] and history_complete.get(dts.split("/")[0]):
+                first, exact = seen.get(dts, tags[0]), True
             # the SoC compatible, not a Rockchip EVB's own (rockchip,rk3588-evb1-v10)
-            soc_exact = next((c.split(",", 1)[1] for c in b["root_compatible"] if re.fullmatch(r"rockchip,(rk\d{4}[a-z]*|px\d+)", c)), soc)
+            soc_exact = next((m.group(1) or m.group(2) for c in b["root_compatible"] if (m := SOC_COMPAT.fullmatch(c))), soc)
             feats = {}
             for f in fm["features"]:
                 cells = matrix[f["id"]]

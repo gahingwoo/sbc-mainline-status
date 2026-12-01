@@ -42,6 +42,7 @@ def parse_dtb(blob: bytes) -> dict:
     nodes: dict[str, dict] = {}
     labels: dict[str, str] = {}
     model: str | None = None
+    chassis: str | None = None
     stack: list[str] = []
     off = off_struct
     end = off_struct + size_struct
@@ -69,6 +70,9 @@ def parse_dtb(blob: bytes) -> dict:
                 nodes[cur]["compatible"] = _strlist(raw)
             elif pname == "model" and cur == "/":
                 model = raw.rstrip(b"\0").decode("utf-8", "replace")
+            elif pname == "chassis-type" and cur == "/":
+                # handset, laptop, tablet, embedded...: what the board is
+                chassis = raw.rstrip(b"\0").decode("utf-8", "replace")
             elif pname == "status":
                 st = raw.rstrip(b"\0").decode("ascii", "replace")
                 nodes[cur]["status"] = "okay" if st == "ok" else st
@@ -83,4 +87,4 @@ def parse_dtb(blob: bytes) -> dict:
     for meta in ("/__symbols__", "/__fixups__", "/__local_fixups__"):
         for p in [p for p in nodes if p == meta or p.startswith(meta + "/")]:
             del nodes[p]
-    return {"nodes": nodes, "labels": labels, "model": model}
+    return {"nodes": nodes, "labels": labels, "model": model, "chassis": chassis}

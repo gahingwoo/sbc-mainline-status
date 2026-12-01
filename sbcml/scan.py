@@ -55,6 +55,7 @@ def scan_tag(repo: Path, tag: str, vendor: str, socs: list[str], cache_dir: Path
         errors.pop(rel, None)
         boards[rel] = {
             "model": tree["model"],
+            "chassis": tree.get("chassis"),
             "root_compatible": tree["root_compatible"],
             "labels": tree["labels"],
             "nodes": {p: n for p, n in tree["nodes"].items() if n["compatible"]},
