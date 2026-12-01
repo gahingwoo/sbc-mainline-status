@@ -65,6 +65,14 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "Vendor", "filter_armbian": "Armbian support", "filter_search": "Search",
         "filter_cover": "Mainline covers Armbian", "cover_opts": {"covers": "Covers", "missing": "Missing features", "unknown": "Cannot say"},
         "cov_term": "Mainline covers Armbian",
+        "prof": "Profile by category",
+        "prof_note": "The same facts as the tables below, grouped. No score: each line says what mainline {tag} describes, since when, and where Armbian has more.",
+        "prof_cats": {"display": "Display", "graphics": "Graphics and AI", "video": "Video and camera", "storage": "Storage",
+                      "network": "Network", "io": "USB and PCIe", "board": "On the board", "validation": "Hardware validation"},
+        "prof_described": "Described: {items}.", "prof_partial": "Partial: {items}.", "prof_off": "Not enabled: {items}.", "prof_none": "No node: {items}.",
+        "prof_since": "{name} (since {tag}, {n} releases)", "prof_since_first": "{name} ({tag} or earlier)",
+        "prof_armbian": "Armbian has, mainline not: {items}.", "prof_arm_item": "{name} ({branches})",
+        "prof_no_kci": "No KernelCI lab runs this board.",
         "dt_files": "Device tree files",
         "dt_files_note": "The files this board's device tree is made of in mainline {tag}, as they #include each other. The number is how many boards on this site use the file; a change to it reaches all of them.",
         "dt_users": "{n} boards", "dt_shared": "Boards sharing a file", "dt_all_family": "every {soc} board here", "dt_all_family_more": "{n} boards, every {soc} board here among them",
@@ -271,6 +279,14 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "厂商", "filter_armbian": "Armbian 支持", "filter_search": "搜索",
         "filter_cover": "主线覆盖 Armbian", "cover_opts": {"covers": "已覆盖", "missing": "还差功能", "unknown": "无法判断"},
         "cov_term": "主线覆盖 Armbian",
+        "prof": "按类别概况",
+        "prof_note": "和下面几张表是同样的事实，只是按类别归在一起。不打分：每一行说明主线 {tag} 描述了什么、从哪个版本起，以及哪些是 Armbian 有而主线没有的。",
+        "prof_cats": {"display": "显示", "graphics": "图形和 AI", "video": "视频和摄像头", "storage": "存储",
+                      "network": "网络", "io": "USB 和 PCIe", "board": "板载其他", "validation": "硬件验证"},
+        "prof_described": "已描述：{items}。", "prof_partial": "部分：{items}。", "prof_off": "未启用：{items}。", "prof_none": "没有节点：{items}。",
+        "prof_since": "{name}（{tag} 起，{n} 个版本）", "prof_since_first": "{name}（{tag} 或更早）",
+        "prof_armbian": "Armbian 有、主线没有：{items}。", "prof_arm_item": "{name}（{branches}）",
+        "prof_no_kci": "KernelCI 没有实验室在跑这块板子。",
         "dt_files": "设备树文件",
         "dt_files_note": "主线 {tag} 里这块板子的设备树由下面这些文件组成，按 #include 的层次排列。数字是本站有多少块板子用了这个文件；改这个文件，这些板子都会受影响。",
         "dt_users": "{n} 块板子", "dt_shared": "共用文件的板子", "dt_all_family": "本站所有 {soc} 板子", "dt_all_family_more": "{n} 块板子，包括本站所有 {soc} 板子",
@@ -1352,6 +1368,7 @@ class Site:
                    f'<span class="pf-v6-c-button__text">{e(t["compare_this"])}</span></a>')
         self.feed_link = (f'{self.up(lang, rel)}{self.page_path(lang, "feed/")}{b["id"]}.xml', t["feed_title"].format(model=b["model"] or b["id"]))
         body = self.head(title, t["board_sub"].format(soc=b["soc"].upper(), since=self.since(lang, b["first_tag"], b.get("first_tag_exact"))), action=compare + search + feed) + self.card("summary", t["summary"], summary) \
+            + self.card("profile", t["prof"], self.profile(lang, b)) \
             + self.card("armbian", t["armbian"], armbian) + self.card("features", t["features"], matrix)
         # Mainline and Armbian, side by side
         arm = max(b["armbian"], key=lambda a: sum(1 for v in a["branches"].values() if v.get("features")), default=None)
@@ -1480,7 +1497,7 @@ class Site:
                   f'<tbody class="pf-v6-c-table__tbody">{"".join(prow)}</tbody></table>') if prow else ""
         if periph:
             body += self.card("peripherals", t["peripherals"], periph, str(len(prow)))
-        rail_items = [("summary", t["summary"]), ("armbian", t["armbian"]), ("features", t["features"])]
+        rail_items = [("summary", t["summary"]), ("profile", t["prof"]), ("armbian", t["armbian"]), ("features", t["features"])]
         if vs:
             rail_items.append(("vs-armbian", t["vs_armbian"]))
             if 'id="vs-why"' in body:
@@ -1613,6 +1630,41 @@ class Site:
         if rows:
             out += f'<h3 class="dt-shared">{e(t["dt_shared"])}</h3>' + self.kv(rows)
         return out
+
+    PROFILE = {"display": ["hdmi", "hdmi1", "hdmi_audio", "dp", "edp", "dsi", "hdmi_rx"], "graphics": ["gpu", "npu"],
+               "video": ["vdec", "venc", "camera"], "storage": ["emmc", "sd", "sd_sdio", "ufs", "sata", "spi_flash"],
+               "network": ["ethernet", "sdio_wifi"], "io": ["usb3", "usb2", "usb_otg", "usbc_pd", "pcie", "pcie2", "pcie3"],
+               "board": ["rtc", "thermal", "adc", "rng", "audio_codec"]}
+
+    def profile(self, lang: str, b: dict) -> str:
+        """Each category's facts in words, from the board's own data; no score."""
+        t, tags = T[lang], self.d["sources"]["kernel_tags"]
+        names = {f["id"]: fname(f, lang) for f in self.d["features"][b["soc_family"]]}
+        missing = {m["feature"]: m["branches"] for m in (b.get("coverage") or {}).get("missing", [])}
+        sep = t["list_sep"]
+        rows = []
+        for cat, ids in self.PROFILE.items():
+            ids = [i for i in ids if i in b["features"]]
+            if not ids:
+                continue
+            by = {"described": [], "partial": [], "disabled": [], "absent": []}
+            for i in ids:
+                st = b["features"][i]
+                if st["level"] == "described" and st.get("since"):
+                    if st["since"] == tags[0]:
+                        by["described"].append(t["prof_since_first"].format(name=names[i], tag=st["since"]))
+                    else:
+                        by["described"].append(t["prof_since"].format(name=names[i], tag=st["since"], n=len(tags) - tags.index(st["since"])))
+                else:
+                    by.setdefault(st["level"], []).append(names[i])
+            lines = [t[k].format(items=sep.join(by[lv])) for lv, k in (("described", "prof_described"), ("partial", "prof_partial"),
+                                                                     ("disabled", "prof_off"), ("absent", "prof_none")) if by.get(lv)]
+            arm = [t["prof_arm_item"].format(name=names[i], branches=sep.join(sorted(missing[i], key=branch_key))) for i in ids if i in missing]
+            if arm:
+                lines.append(t["prof_armbian"].format(items=sep.join(arm)))
+            rows.append((t["prof_cats"][cat], "<br>".join(e(l) for l in lines)))
+        rows.append((t["prof_cats"]["validation"], self.kci_line(lang, b["kernelci"]) if b.get("kernelci") else e(t["prof_no_kci"])))
+        return f'<p class="card-note">{e(t["prof_note"].format(tag=self.tag))}</p>' + self.kv(rows)
 
     def board_spec(self, b: dict) -> dict:
         return ((self.d.get("soc_spec") or {}).get("socs", {}).get(b["soc_family"]) or {}).get(b["soc"]) or {}
