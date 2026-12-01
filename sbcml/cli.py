@@ -1,0 +1,98 @@
+"""SBC Mainline command line.
+
+    python -m sbcml scan     [--since v6.13] [--tag vX.Y ...]
+    python -m sbcml judge    --soc rk3576 [--board rockchip/rk3576-rock-4d.dts]
+    python -m sbcml match
+    python -m sbcml calibrate --soc rk3576
+    python -m sbcml lint     [--soc rk3588]
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+WORK = ROOT / "work"
+CACHE = ROOT / "cache"
+
+# M0 scope.  Later milestones widen this list.
+SCOPES = [("rockchip", ["rk3576", "rk3582", "rk3588", "rk3588s"])]
+
+
+def cmd_scan(a: argparse.Namespace) -> int:
+    from . import kernel as K
+    from .scan import scan_tag
+
+    tags = a.tag or K.remote_release_tags(a.since)
+    for tag in tags:
+        for vendor, socs in SCOPES:
+            scan_tag(WORK / "linux", tag, vendor, socs, CACHE, force=a.force)
+    return 0
+
+
+def cmd_judge(a: argparse.Namespace) -> int:
+    from .judge import judge_soc, print_matrix
+
+    res = judge_soc(CACHE, ROOT / "features" / f"{a.soc}.yaml")
+    for board, matrix in res["boards"].items():
+        if a.board and board != a.board:
+            continue
+        print_matrix(board, matrix, res["features"], res["tags"], changes_only=not a.all_tags)
+    return 0
+
+
+def cmd_match(a: argparse.Namespace) -> int:
+    from .match import run_match
+
+    return run_match(ROOT, CACHE, Path(a.armbian) if a.armbian else WORK / "armbian-build")
+
+
+def cmd_calibrate(a: argparse.Namespace) -> int:
+    from .calibrate import run_calibrate
+
+    return run_calibrate(ROOT, CACHE, a.soc)
+
+
+def cmd_lint(a: argparse.Namespace) -> int:
+    from .lint import run_lint
+
+    socs = [a.soc] if a.soc else sorted(p.stem for p in (ROOT / "features").glob("*.yaml"))
+    return max(run_lint(ROOT, CACHE, s) for s in socs)
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog="sbcml")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    s = sub.add_parser("scan", help="scan kernel release tags into cache/")
+    s.add_argument("--since", default="v6.13")
+    s.add_argument("--tag", action="append")
+    s.add_argument("--force", action="store_true")
+    s.set_defaults(fn=cmd_scan)
+
+    j = sub.add_parser("judge", help="print feature x kernel-version matrix")
+    j.add_argument("--soc", default="rk3576")
+    j.add_argument("--board")
+    j.add_argument("--all-tags", action="store_true", help="show every tag, not just ones where something changed")
+    j.set_defaults(fn=cmd_judge)
+
+    m = sub.add_parser("match", help="link Armbian boards to mainline dts")
+    m.add_argument("--armbian", help="path to an armbian/build checkout")
+    m.set_defaults(fn=cmd_match)
+
+    c = sub.add_parser("calibrate", help="compare judgements with hand-tested results")
+    c.add_argument("--soc", default="rk3576")
+    c.set_defaults(fn=cmd_calibrate)
+
+    li = sub.add_parser("lint", help="find renamed or unknown labels in feature maps")
+    li.add_argument("--soc")
+    li.set_defaults(fn=cmd_lint)
+
+    a = p.parse_args(argv)
+    return a.fn(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

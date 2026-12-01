@@ -1,0 +1,58 @@
+# Hand-tested results for the M0 accuracy gate (>= 90%).
+# kernel: the mainline release tag you actually booted (vX.Y, must be scanned).
+# Per feature: works | broken | absent (board has no such hardware) | untested.
+# 'works' means you checked it, not that it showed up in dmesg.
+
+rockchip/rk3576-armsom-cm5-io.dts:
+  kernel: v7.3
+  results:
+    hdmi:        untested   # HDMI 显示
+    hdmi_audio:  untested   # HDMI 音频
+    dp:          untested   # DisplayPort (USB-C)
+    edp:         untested   # eDP
+    dsi:         untested   # MIPI DSI
+    gpu:         untested   # GPU (Mali-G52)
+    vdec:        untested   # 视频解码
+    npu:         untested   # NPU
+    ethernet:    untested   # 以太网
+    pcie:        untested   # PCIe
+    sata:        untested   # SATA
+    usb3:        untested   # USB 3
+    usb2:        untested   # USB 2
+    usbc_pd:     untested   # USB-C 供电协商
+    emmc:        untested   # eMMC
+    sd:          untested   # SD 卡
+    ufs:         untested   # UFS
+    spi_flash:   untested   # SPI Flash
+    sdio_wifi:   untested   # SDIO (Wi-Fi 接口)
+    rtc:         untested   # RTC
+    thermal:     untested   # 温度传感
+    adc:         untested   # ADC
+    rng:         untested   # 硬件随机数
+
+rockchip/rk3576-rock-4d.dts:
+  kernel: v7.3
+  results:
+    hdmi:        untested   # HDMI 显示
+    hdmi_audio:  untested   # HDMI 音频
+    dp:          untested   # DisplayPort (USB-C)
+    edp:         untested   # eDP
+    dsi:         untested   # MIPI DSI
+    gpu:         untested   # GPU (Mali-G52)
+    vdec:        untested   # 视频解码
+    npu:         untested   # NPU
+    ethernet:    untested   # 以太网
+    pcie:        untested   # PCIe
+    sata:        untested   # SATA
+    usb3:        untested   # USB 3
+    usb2:        untested   # USB 2
+    usbc_pd:     untested   # USB-C 供电协商
+    emmc:        untested   # eMMC
+    sd:          untested   # SD 卡
+    ufs:         untested   # UFS
+    spi_flash:   untested   # SPI Flash
+    sdio_wifi:   untested   # SDIO (Wi-Fi 接口)
+    rtc:         untested   # RTC
+    thermal:     untested   # 温度传感
+    adc:         untested   # ADC
+    rng:         untested   # 硬件随机数

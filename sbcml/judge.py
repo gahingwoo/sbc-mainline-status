@@ -1,0 +1,163 @@
+"""Turn cached DTB scans + a feature map into per-board feature levels.
+
+Only what the source says: "described" means the board's final DT enables
+every required node and an in-tree driver claims it.  It does not mean the
+feature works.
+"""
+
+from __future__ import annotations
+
+import gzip
+import json
+import re
+import unicodedata
+from pathlib import Path
+
+import yaml
+
+from .kernel import tag_key
+
+# Best first.  "absent" = the nodes do not exist in this tree at all.
+LEVELS = ["described", "partial", "disabled", "absent"]
+LEVEL_ZH = {"described": "已描述", "partial": "部分", "disabled": "未启用", "absent": ""}
+
+
+def load_features(path: Path) -> dict:
+    return yaml.safe_load(path.read_text())
+
+
+def load_cache(cache: Path) -> tuple[list[str], dict[str, dict]]:
+    data = {}
+    for f in cache.glob("v*.json.gz"):
+        d = json.loads(gzip.decompress(f.read_bytes()))
+        data[d["tag"]] = d
+    tags = sorted(data, key=tag_key)
+    return tags, data
+
+
+def _node_state(label: str, board: dict, drivers: dict) -> tuple[str, str | None]:
+    """Return (state, problem) for one labelled node: ok / disabled / nodriver / missing."""
+    # "new|old" lists aliases for a label renamed between releases.
+    names = label.split("|")
+    label = names[0]
+    path = next((board["labels"][n] for n in names if n in board["labels"]), None)
+    if not path or path not in board["nodes"]:
+        return "missing", f"{label}: 节点不存在"
+    node = board["nodes"][path]
+    if node["status"] != "okay":
+        return "disabled", f"{label}: 未启用"
+    if not any(c in drivers for c in node["compatible"]):
+        return "nodriver", f"{label}: 没有驱动匹配 {node['compatible'][0]}"
+    return "ok", None
+
+
+def _judge_set(labels: list[str], board: dict, drivers: dict) -> dict:
+    """The first label is the feature's own node; the rest (VOP, PHYs, ...) are
+    often shared with other features, so their being enabled says nothing
+    about this one.  The primary node decides absent/disabled; only once it is
+    enabled do the others decide described vs partial."""
+    states = [_node_state(l, board, drivers) for l in labels]
+    primary = states[0][0]
+    problems = [p for _, p in states if p]
+    if primary == "missing":
+        return {"level": "absent", "problems": problems}
+    if primary == "disabled":
+        return {"level": "disabled", "problems": problems}
+    level = "described" if all(s == "ok" for s, _ in states) else "partial"
+    return {"level": level, "problems": problems}
+
+
+def _judge_board_node(spec: dict, board: dict, drivers: dict) -> dict:
+    c_re = re.compile(spec["compatible_re"]) if "compatible_re" in spec else None
+    n_re = re.compile(spec["name_re"]) if "name_re" in spec else None
+    best = {"level": "absent", "problems": []}
+    for path, node in board["nodes"].items():
+        name = path.rsplit("/", 1)[-1]
+        if c_re and not any(c_re.search(c) for c in node["compatible"]):
+            continue
+        if n_re and not n_re.search(name):
+            continue
+        if node["status"] != "okay":
+            cand = {"level": "disabled", "problems": [f"{path}: 未启用"]}
+        elif any(c in drivers for c in node["compatible"]):
+            return {"level": "described", "problems": [], "node": path}
+        else:
+            cand = {"level": "partial", "problems": [f"{path}: 没有驱动匹配 {node['compatible'][0]}"]}
+        if LEVELS.index(cand["level"]) < LEVELS.index(best["level"]):
+            best = cand
+    return best
+
+
+def judge_feature(feat: dict, board: dict, drivers: dict) -> dict:
+    if "requires" in feat:
+        return _judge_set(feat["requires"], board, drivers)
+    if "any_of" in feat:
+        results = [_judge_set(s, board, drivers) for s in feat["any_of"]]
+        return min(results, key=lambda r: LEVELS.index(r["level"]))
+    if "board_node" in feat:
+        return _judge_board_node(feat["board_node"], board, drivers)
+    raise ValueError(f"feature {feat['id']}: needs requires, any_of or board_node")
+
+
+def judge_soc(cache: Path, features_path: Path) -> dict:
+    fm = load_features(features_path)
+    roots = fm["root_compatible"]
+    roots = [roots] if isinstance(roots, str) else roots
+    tags, data = load_cache(cache)
+    boards: dict[str, dict] = {}
+    for tag in tags:
+        d = data[tag]
+        for name, board in d["boards"].items():
+            if not any(r in board["root_compatible"] for r in roots):
+                continue
+            m = boards.setdefault(name, {})
+            for feat in fm["features"]:
+                m.setdefault(feat["id"], {})[tag] = judge_feature(feat, board, d["drivers"])
+    return {"tags": tags, "features": fm["features"], "boards": boards}
+
+
+def since(per_tag: dict, tags: list[str]) -> str | None:
+    """First tag from which the feature stays 'described' through the latest tag."""
+    first = None
+    for t in tags:
+        r = per_tag.get(t)
+        if r and r["level"] == "described":
+            first = first or t
+        else:
+            first = None
+    return first
+
+
+def print_matrix(board: str, matrix: dict, features: list[dict], tags: list[str], changes_only: bool = True) -> None:
+    present = [t for t in tags if any(t in v for v in matrix.values())]
+    if changes_only:
+        keep, prev = [], None
+        for t in present:
+            sig = tuple(matrix[f["id"]][t]["level"] for f in features)
+            if sig != prev:
+                keep.append(t)
+            prev = sig
+        if present and present[-1] not in keep:
+            keep.append(present[-1])
+        cols = keep
+    else:
+        cols = present
+    w = max(_width(f["name"]) for f in features) + 2
+    print(f"\n== {board}")
+    print(_pad("", w) + "".join(_pad(t, 8) for t in cols) + "自")
+    for f in features:
+        row = matrix[f["id"]]
+        cells = "".join(_pad((LEVEL_ZH[row[t]["level"]] or "·") if t in row else "", 8) for t in cols)
+        flags = f.get("flags", [])
+        flag = " [需固件]" if "needs_firmware" in flags else " [需用户态]" if "needs_userspace" in flags else ""
+        latest = row.get(present[-1]) if present else None
+        why = f"  ({'; '.join(latest['problems'])})" if latest and latest["level"] == "partial" else ""
+        print(_pad(f["name"], w) + cells + _pad(since(row, present) or "", 7) + flag + why)
+
+
+def _width(s: str) -> int:
+    return sum(2 if unicodedata.east_asian_width(ch) in "WF" else 1 for ch in s)
+
+
+def _pad(s: str, n: int) -> str:
+    return s + " " * max(1, n - _width(s))

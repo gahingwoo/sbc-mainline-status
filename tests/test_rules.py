@@ -1,0 +1,95 @@
+import unittest
+
+from sbcml.judge import judge_feature, since
+from sbcml.match import match_boards
+
+DRV = {"rockchip,rk3576-vop": ["x.c"], "rockchip,rk3576-dp": ["dp.c"], "rockchip,rk3576-usbdp-phy": ["p.c"]}
+
+
+def board(**status):
+    labels, nodes = {}, {}
+    compat = {"vop": "rockchip,rk3576-vop", "dp": "rockchip,rk3576-dp", "usbdp_phy": "rockchip,rk3576-usbdp-phy",
+              "edp": "rockchip,rk3576-edp"}
+    for label, st in status.items():
+        path = f"/soc/{label}@0"
+        labels[label] = path
+        nodes[path] = {"compatible": [compat[label]], "status": st}
+    return {"labels": labels, "nodes": nodes, "root_compatible": []}
+
+
+DP = {"id": "dp", "requires": ["dp", "vop", "usbdp_phy"]}
+
+
+class JudgeRules(unittest.TestCase):
+    def test_shared_nodes_enabled_but_primary_disabled_is_disabled(self):
+        # vop and usbdp_phy are on for HDMI/USB; that must not make DP "partial".
+        b = board(dp="disabled", vop="okay", usbdp_phy="okay")
+        self.assertEqual(judge_feature(DP, b, DRV)["level"], "disabled")
+
+    def test_all_on_with_drivers_is_described(self):
+        b = board(dp="okay", vop="okay", usbdp_phy="okay")
+        self.assertEqual(judge_feature(DP, b, DRV)["level"], "described")
+
+    def test_primary_on_but_phy_off_is_partial(self):
+        b = board(dp="okay", vop="okay", usbdp_phy="disabled")
+        r = judge_feature(DP, b, DRV)
+        self.assertEqual(r["level"], "partial")
+        self.assertIn("usbdp_phy: 未启用", r["problems"])
+
+    def test_no_driver_is_partial(self):
+        b = board(edp="okay", vop="okay")
+        r = judge_feature({"id": "edp", "requires": ["edp", "vop"]}, b, DRV)
+        self.assertEqual(r["level"], "partial")
+
+    def test_missing_primary_is_absent(self):
+        b = board(vop="okay")
+        self.assertEqual(judge_feature(DP, b, DRV)["level"], "absent")
+
+    def test_since_requires_staying_described(self):
+        tags = ["v1.0", "v1.1", "v1.2", "v1.3"]
+        cells = {"v1.0": {"level": "described"}, "v1.1": {"level": "partial"},
+                 "v1.2": {"level": "described"}, "v1.3": {"level": "described"}}
+        self.assertEqual(since(cells, tags), "v1.2")
+
+
+def inv(board_id, fdt, vendor="armsom", name=None):
+    return {board_id: {"BOARD": board_id, "BOARD_SUPPORT_LEVEL": "conf", "BOARD_POSSIBLE_BRANCHES": ["edge"],
+                       "BOARD_FILE_HARDWARE_DESC": "RK3576",
+                       "BOARD_TOP_LEVEL_VARS": {"BOOT_FDT_FILE": fdt, "BOARD_VENDOR": vendor,
+                                                "BOARD_NAME": name or board_id}}}
+
+
+MAINLINE = {"rockchip/rk3576-armsom-cm5-io.dts": ["armsom,cm5-io", "armsom,cm5", "rockchip,rk3576"],
+            "rockchip/rk3576-rock-4d.dts": ["radxa,rock-4d", "rockchip,rk3576"]}
+
+
+class MatchRules(unittest.TestCase):
+    def test_media_suffix(self):
+        r = match_boards(inv("radxa-rock-4d", "rockchip/rk3576-rock-4d-spi.dtb", "radxa"), MAINLINE, {}, ["rk3576"])
+        self.assertEqual((r["radxa-rock-4d"]["tier"], r["radxa-rock-4d"]["dts"]), ("1s", "rockchip/rk3576-rock-4d.dts"))
+
+    def test_named_but_missing_dtb_is_not_fuzzy_matched(self):
+        # Same SoM on another carrier: must not be linked to cm5-io.
+        r = match_boards(inv("armsom-cm5-rpi-cm4-io", "rockchip/rk3576-armsom-cm5-rpi-cm4-io.dtb"), MAINLINE, {}, ["rk3576"])
+        self.assertIsNone(r["armsom-cm5-rpi-cm4-io"]["dts"])
+
+    def test_trailing_comment_in_fdt_is_cut(self):
+        ml = {"rockchip/rk3588-nanopc-t6.dts": [], "rockchip/rk3588-nanopc-t6-lts.dts": []}
+        fdt = 'rockchip/rk3588-nanopc-t6-lts.dtb" # As opposed to "rockchip/rk3588-nanopc-t6.dtb'
+        r = match_boards(inv("nanopct6-lts", fdt), ml, {}, ["rk3588"])
+        self.assertEqual(r["nanopct6-lts"]["dts"], "rockchip/rk3588-nanopc-t6-lts.dts")
+
+    def test_other_soc_prefix_same_family(self):
+        ml = {"rockchip/rk3582-radxa-e52c.dts": ["radxa,e52c", "rockchip,rk3582"]}
+        r = match_boards(inv("radxa-e52c", "rockchip/rk3588s-radxa-e52c.dtb", "radxa"), ml, {},
+                         ["rk3582", "rk3588", "rk3588s"])
+        self.assertEqual((r["radxa-e52c"]["tier"], r["radxa-e52c"]["dts"]), ("1p", "rockchip/rk3582-radxa-e52c.dts"))
+
+    def test_override_wins(self):
+        r = match_boards(inv("armsom-cm5-rpi-cm4-io", "x.dtb"), MAINLINE,
+                         {"armsom-cm5-rpi-cm4-io": None}, ["rk3576"])
+        self.assertEqual(r["armsom-cm5-rpi-cm4-io"]["tier"], "override")
+
+
+if __name__ == "__main__":
+    unittest.main()

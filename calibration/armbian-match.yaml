@@ -1,0 +1,75 @@
+# Hand-labelled truth for the M0 coverage gate:
+#   Armbian board id -> mainline board .dts (relative to arch/arm64/boot/dts),
+#   or null when the board has no mainline dts at all.
+# Only boards with a dts count toward coverage; null boards are a check that
+# the matcher does not invent links.
+# Truth is as of the newest scanned release (v7.3), the same tree the matcher
+# uses; update it when a newer tag is scanned.
+#
+# Checked 2026-12-01 against torvalds/linux master's arch/arm64/boot/dts file
+# list (Armbian 6303f6438): every non-null dts exists; none of the null boards
+# has a dts there under any name (rk3568-photonicat.dts is the older RK3568
+# Photonicat, not Photonicat 2).
+armsom-cm5-io: rockchip/rk3576-armsom-cm5-io.dts
+armsom-cm5-rpi-cm4-io: null
+armsom-sige5: rockchip/rk3576-armsom-sige5.dts
+bananapim5pro: rockchip/rk3576-armsom-sige5.dts   # same board as Sige5; only reachable via overrides.yaml
+dshanpi-a1: rockchip/rk3576-100ask-dshanpi-a1.dts
+nanopi-m5: rockchip/rk3576-nanopi-m5.dts
+nanopi-r76s: rockchip/rk3576-nanopi-r76s.dts
+photonicat2: null
+radxa-cm4-io: null
+radxa-rock-4d: rockchip/rk3576-rock-4d.dts
+
+# --- RK3588 / RK3588S / RK3582, checked the same way on 2026-12-01 ---
+armsom-sige7: rockchip/rk3588-armsom-sige7.dts
+armsom-w3: rockchip/rk3588-armsom-w3.dts
+cm3588-nas: rockchip/rk3588-friendlyelec-cm3588-nas.dts
+coolpi-cm5: rockchip/rk3588-coolpi-cm5-evb.dts
+coolpi-genbook: rockchip/rk3588-coolpi-cm5-genbook.dts
+firefly-itx-3588j: rockchip/rk3588-firefly-itx-3588j.dts
+indiedroid-nova: rockchip/rk3588s-indiedroid-nova.dts
+khadas-edge2: rockchip/rk3588s-khadas-edge2.dts
+nanopct6: rockchip/rk3588-nanopc-t6.dts
+nanopct6-lts: rockchip/rk3588-nanopc-t6-lts.dts
+nanopi-r6c: rockchip/rk3588s-nanopi-r6c.dts
+nanopi-r6s: rockchip/rk3588s-nanopi-r6s.dts
+odroidm2: rockchip/rk3588s-odroid-m2.dts
+orangepi5: rockchip/rk3588s-orangepi-5.dts
+orangepi5-max: rockchip/rk3588-orangepi-5-max.dts
+orangepi5-plus: rockchip/rk3588-orangepi-5-plus.dts
+orangepi5-ultra: rockchip/rk3588-orangepi-5-ultra.dts
+orangepi5b: rockchip/rk3588s-orangepi-5b.dts
+orangepi5pro: rockchip/rk3588s-orangepi-5-pro.dts
+radxa-cm5-io: rockchip/rk3588s-radxa-cm5-io.dts
+radxa-e52c: rockchip/rk3582-radxa-e52c.dts      # Armbian names it rk3588s-radxa-e52c
+radxa-e54c: null              # rk3582-radxa-e54c.dts landed after v7.3
+rock-5-cmio: rockchip/rk3588s-radxa-cm5-io.dts
+rock-5-itx: rockchip/rk3588-rock-5-itx.dts
+rock-5a: rockchip/rk3588s-rock-5a.dts
+rock-5b: rockchip/rk3588-rock-5b.dts
+rock-5b-plus: rockchip/rk3588-rock-5b-plus.dts
+rock-5c: rockchip/rk3588s-rock-5c.dts
+rock-5t: rockchip/rk3588-rock-5t.dts
+station-m3: rockchip/rk3588s-roc-pc.dts           # Firefly Station M3 = ROC-RK3588S-PC
+turing-rk1: rockchip/rk3588-turing-rk1.dts
+youyeetoo-yy3588: rockchip/rk3588-youyeetoo-yy3588.dts
+armsom-aim7-io: null
+bananapim7: rockchip/rk3588-armsom-sige7.dts   # same board as Sige7; only reachable via overrides.yaml
+cyber-aib-rk3588: null
+fxblox-rk1: null
+hinlink-h88k: null
+imb3588: null
+mekotronics-r58-4x4: null
+mekotronics-r58-minipc: null
+mekotronics-r58hd: null
+mekotronics-r58s2: null
+mekotronics-r58x: null
+mekotronics-r58x-4g: null
+mekotronics-r58x-pro: null
+mixtile-blade3: null
+mixtile-core3588e: null
+retro-lite-cm5: null
+rock-5-cm-rpi-cm4-io: null
+youyeetoo-r1-v3: null
+nanopi-m6: null               # V1 is rk3588s-nanopi-m6v1.dts, first in v7.4 (see overrides.yaml)

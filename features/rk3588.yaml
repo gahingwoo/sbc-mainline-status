@@ -1,0 +1,153 @@
+# RK3588 / RK3588S / RK3582 feature map.  Same rules as rk3576.yaml:
+#   requires: first label is the feature's own node, the rest may be shared.
+#   any_of: best of several alternative instances.
+#   board_node: any enabled board-level node matching.
+#   "new|old" in a label list = aliases for a label renamed between releases
+#   (run `python -m sbcml lint` to find renames).
+#
+# Labels from rk3588-base.dtsi (RK3588S subset) and rk3588-extra.dtsi
+# (RK3588-only blocks: hdmi1, dp1, edp1, hdmi_receiver, pcie3x4, gmac0, ...).
+# On RK3588S boards the -extra labels simply don't exist, so those features
+# stay blank rather than "未启用".
+
+soc: rk3588
+root_compatible: ["rockchip,rk3588", "rockchip,rk3588s", "rockchip,rk3582"]   # RK3582 = binned RK3588S
+
+features:
+  - id: hdmi
+    name: HDMI 显示 (HDMI0)
+    requires: [hdmi0, vop, "hdptxphy0|hdptxphy_hdmi0"]   # renamed in v6.15
+
+  - id: hdmi1
+    name: HDMI 显示 (HDMI1)
+    requires: [hdmi1, vop, hdptxphy1]
+
+  - id: hdmi_audio
+    name: HDMI 音频
+    any_of:
+      - [hdmi0_sound, hdmi0]
+      - [hdmi1_sound, hdmi1]
+
+  - id: hdmi_rx
+    name: HDMI 输入
+    requires: [hdmi_receiver]
+
+  - id: dp
+    name: DisplayPort (USB-C)
+    any_of:
+      - [dp0, vop, usbdp_phy0]
+      - [dp1, vop, usbdp_phy1]
+
+  - id: edp
+    name: eDP
+    any_of:
+      - [edp0, vop, "hdptxphy0|hdptxphy_hdmi0"]
+      - [edp1, vop, hdptxphy1]
+
+  - id: dsi
+    name: MIPI DSI
+    any_of:
+      - [dsi0, vop, mipidcphy0]
+      - [dsi1, vop, mipidcphy1]
+
+  - id: camera
+    name: MIPI CSI 摄像头
+    any_of:
+      - [csi2, vicap]
+      - [csi4, vicap]
+    flags: [needs_userspace]
+
+  - id: gpu
+    name: GPU (Mali-G610)
+    requires: [gpu]
+    flags: [needs_firmware]
+
+  - id: vdec
+    name: 视频解码
+    any_of:
+      - [vdec0]
+      - [vdec1]
+      - [av1d]
+    flags: [needs_userspace]
+
+  - id: venc
+    name: 视频编码
+    requires: [vepu121_0]
+    flags: [needs_userspace]
+
+  - id: npu
+    name: NPU
+    requires: [rknn_core_0]
+    flags: [needs_userspace]
+
+  - id: ethernet
+    name: 以太网 (SoC GMAC)   # a PCIe NIC (e.g. Rock 5B RTL8125) is not this
+    any_of:
+      - [gmac0]
+      - [gmac1]
+
+  - id: pcie3
+    name: PCIe 3.0
+    any_of:
+      - [pcie3x4, pcie30phy]
+      - [pcie3x2, pcie30phy]
+
+  - id: pcie2
+    name: PCIe 2.0
+    any_of:
+      - [pcie2x1l0, combphy1_ps]
+      - [pcie2x1l1, combphy2_psu]
+      - [pcie2x1l2, combphy0_ps]
+
+  - id: sata
+    name: SATA
+    any_of:
+      - [sata0, combphy0_ps]
+      - [sata1, combphy1_ps]
+      - [sata2, combphy2_psu]
+
+  - id: usb3
+    name: USB 3
+    any_of:
+      - [usb_host0_xhci, usbdp_phy0]
+      - [usb_host1_xhci, usbdp_phy1]
+      - [usb_host2_xhci, combphy2_psu]
+
+  - id: usb2
+    name: USB 2
+    any_of:
+      - [usb_host0_ehci, u2phy2]
+      - [usb_host1_ehci, u2phy3]
+
+  - id: usbc_pd
+    name: USB-C 供电协商
+    board_node: {name_re: '^(usb-typec|typec|tcpc)@'}
+
+  - id: emmc
+    name: eMMC
+    requires: [sdhci]
+
+  - id: sd
+    name: SD 卡
+    requires: [sdmmc]
+
+  - id: spi_flash
+    name: SPI Flash
+    requires: [sfc]
+
+  - id: sdio_wifi
+    name: SDIO (Wi-Fi 接口)
+    requires: [sdio]
+    flags: [needs_firmware]
+
+  - id: rtc
+    name: RTC
+    board_node: {name_re: '^rtc@'}
+
+  - id: thermal
+    name: 温度传感
+    requires: [tsadc]
+
+  - id: adc
+    name: ADC
+    requires: [saradc]

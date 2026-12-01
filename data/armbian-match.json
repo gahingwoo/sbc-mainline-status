@@ -1,0 +1,864 @@
+{
+ "armbian_commit": "6303f6438 2026-04-13",
+ "boards": {
+  "armsom-aim7-io": {
+   "board_name": "ArmSoM AIM7 IO",
+   "boot_fdt_file": "rockchip/rk3588-armsom-aim7-io.dtb",
+   "branches": [
+    "vendor"
+   ],
+   "dts": null,
+   "maintainers": [],
+   "reason": "BOOT_FDT_FILE not in mainline",
+   "support": "csc",
+   "tier": "none"
+  },
+  "armsom-cm5-io": {
+   "board_name": "ArmSoM CM5 IO",
+   "boot_fdt_file": "rockchip/rk3576-armsom-cm5-io.dtb",
+   "branches": [
+    "vendor"
+   ],
+   "dts": "rockchip/rk3576-armsom-cm5-io.dts",
+   "maintainers": [],
+   "support": "csc",
+   "tier": "1"
+  },
+  "armsom-cm5-rpi-cm4-io": {
+   "board_name": "ArmSoM CM5 CM4 IO",
+   "boot_fdt_file": "rockchip/rk3576-armsom-cm5-rpi-cm4-io.dtb",
+   "branches": [
+    "vendor"
+   ],
+   "dts": null,
+   "maintainers": [],
+   "reason": "BOOT_FDT_FILE not in mainline",
+   "support": "csc",
+   "tier": "none"
+  },
+  "armsom-sige5": {
+   "board_name": "ArmSoM Sige5",
+   "boot_fdt_file": "rockchip/rk3576-armsom-sige5.dtb",
+   "branches": [
+    "vendor",
+    "edge"
+   ],
+   "dts": "rockchip/rk3576-armsom-sige5.dts",
+   "maintainers": [],
+   "support": "csc",
+   "tier": "1"
+  },
+  "armsom-sige7": {
+   "board_name": "ArmSoM Sige7",
+   "boot_fdt_file": "rockchip/rk3588-armsom-sige7.dtb",
+   "branches": [
+    "current",
+    "edge",
+    "vendor"
+   ],
+   "dts": "rockchip/rk3588-armsom-sige7.dts",
+   "maintainers": [],
+   "support": "csc",
+   "tier": "1"
+  },
+  "armsom-w3": {
+   "board_name": "ArmSoM W3",
+   "boot_fdt_file": "rockchip/rk3588-armsom-w3.dtb",
+   "branches": [
+    "vendor"
+   ],
+   "dts": "rockchip/rk3588-armsom-w3.dts",
+   "maintainers": [],
+   "support": "csc",
+   "tier": "1"
+  },
+  "bananapim5pro": {
+   "board_name": "Banana Pi M5 Pro",
+   "boot_fdt_file": "rockchip/rk3576-bananapi-m5-pro.dtb",
+   "branches": [
+    "edge",
+    "vendor"
+   ],
+   "dts": "rockchip/rk3576-armsom-sige5.dts",
+   "maintainers": [
+    "efectn"
+   ],
+   "support": "conf",
+   "tier": "override"
+  },
+  "bananapim7": {
+   "board_name": "Banana Pi M7",
+   "boot_fdt_file": "rockchip/rk3588-bananapi-m7.dtb",
+   "branches": [
+    "current",
+    "edge",
+    "vendor"
+   ],
+   "dts": "rockchip/rk3588-armsom-sige7.dts",
+   "maintainers": [
+    "amazingfate"
+   ],
+   "support": "conf",
+   "tier": "override"
+  },
+  "cm3588-nas": {
+   "board_name": "FriendlyElec CM3588 NAS",
+   "boot_fdt_file": "rockchip/rk3588-friendlyelec-cm3588-nas.dtb",
+   "branches": [
+    "current",
+    "edge",
+    "vendor"
+   ],
+   "dts": "rockchip/rk3588-friendlyelec-cm3588-nas.dts",
+   "maintainers": [
+    "ColorfulRhino"
+   ],
+   "support": "csc",
+   "tier": "1"
+  },
+  "coolpi-cm5": {
+   "board_name": "CoolPi CM5",
+   "boot_fdt_file": "rockchip/rk3588-coolpi-cm5-evb.dtb",
+   "branches": [
+    "edge"
+   ],
+   "dts": "rockchip/rk3588-coolpi-cm5-evb.dts",
+   "maintainers": [
+    "andyshrk"
+   ],
+   "support": "csc",
+   "tier": "1"
+  },
+  "coolpi-genbook": {
+   "board_name": "CoolPi GenBook",
+   "boot_fdt_file": "rockchip/rk3588-coolpi-cm5-genbook.dtb",
+   "branches": [
+    "edge",
+    "vendor"
+   ],
+   "dts": "rockchip/rk3588-coolpi-cm5-genbook.dts",
+   "maintainers": [
+    "andyshrk"
+   ],
+   "support": "csc",
+   "tier": "1"
+  },
+  "cyber-aib-rk3588": {
+   "board_name": "Cyber Aib RK3588",
+   "boot_fdt_file": "rockchip/rk3588-cyber-aib.dtb",
+   "branches": [
+    "vendor",
+    "edge"
+   ],
+   "dts": null,
+   "maintainers": [],
+   "reason": "BOOT_FDT_FILE not in mainline",
+   "support": "csc",
+   "tier": "none"
+  },
+  "dshanpi-a1": {
+   "board_name": "100ASK DShanPI A1",
+   "boot_fdt_file": "rockchip/rk3576-100ask-dshanpi-a1.dtb",
+   "branches": [
+    "vendor"
+   ],
+   "dts": "rockchip/rk3576-100ask-dshanpi-a1.dts",
+   "maintainers": [],
+   "support": "csc",
+   "tier": "1"
+  },
+  "firefly-itx-3588j": {
+   "board_name": "Firefly ITX-3588J",
+   "boot_fdt_file": "rockchip/rk3588-firefly-itx-3588j.dtb",
+   "branches": [
+    "vendor"
+   ],
+   "dts": "rockchip/rk3588-firefly-itx-3588j.dts",
+   "maintainers": [
+    "SeeleVolleri"
+   ],
+   "support": "csc",
+   "tier": "1"
+  },
+  "fxblox-rk1": {
+   "board_name": "FxBlox RK1",
+   "boot_fdt_file": "rockchip/rk3588-fxblox-rk1.dtb",
+   "branches": [
+    "vendor"
+   ],
+   "dts": null,
+   "maintainers": [
+    "mahdichi"
+   ],
+   "reason": "BOOT_FDT_FILE not in mainline",
+   "support": "csc",
+   "tier": "none"
+  },
+  "hinlink-h88k": {
+   "board_name": "Hinlink H88K",
+   "boot_fdt_file": "rockchip/rk3588-hinlink-h88k.dtb",
+   "branches": [
+    "vendor",
+    "edge"
+   ],
+   "dts": null,
+   "maintainers": [],
+   "reason": "BOOT_FDT_FILE not in mainline",
+   "support": "csc",
+   "tier": "none"
+  },
+  "imb3588": {
+   "board_name": "IMB3588",
+   "boot_fdt_file": "rockchip/rk3588-yx-imb3588.dtb",
+   "branches": [
+    "vendor"
+   ],
+   "dts": null,
+   "maintainers": [
+    "JackHuang021"
+   ],
+   "reason": "BOOT_FDT_FILE not in mainline",
+   "support": "conf",
+   "tier": "none"
+  },
+  "indiedroid-nova": {
+   "board_name": "Indiedroid Nova",
+   "boot_fdt_file": "rockchip/rk3588s-indiedroid-nova.dtb",
+   "branches": [
+    "current",
+    "edge",
+    "vendor"
+   ],
+   "dts": "rockchip/rk3588s-indiedroid-nova.dts",
+   "maintainers": [
+    "lanefu"
+   ],
+   "support": "csc",
+   "tier": "1"
+  },
+  "khadas-edge2": {
+   "board_name": "Khadas Edge2",
+   "boot_fdt_file": "rockchip/rk3588s-khadas-edge2.dtb",
+   "branches": [
+    "current",
+    "edge",
+    "vendor"
+   ],
+   "dts": "rockchip/rk3588s-khadas-edge2.dts",
+   "maintainers": [
+    "efectn"
+   ],
+   "support": "conf",
+   "tier": "1"
+  },
+  "mekotronics-r58-4x4": {
+   "board_name": "Mekotronics R58-4X4",
+   "boot_fdt_file": "rockchip/rk3588-blueberry-r58-4x4.dtb",
+   "branches": [
+    "edge",
+    "vendor"
+   ],
+   "dts": null,
+   "maintainers": [
+    "150balbes"
+   ],
+   "reason": "BOOT_FDT_FILE not in mainline",
+   "support": "conf",
+   "tier": "none"
+  },
+  "mekotronics-r58-minipc": {
+   "board_name": "Mekotronics R58 MiniPC",
+   "boot_fdt_file": "rockchip/rk3588-blueberry-minipc-linux.dtb",
+   "branches": [
+    "vendor"
+   ],
+   "dts": null,
+   "maintainers": [],
+   "reason": "BOOT_FDT_FILE not in mainline",
+   "support": "csc",
+   "tier": "none"
+  },
+  "mekotronics-r58hd": {
+   "board_name": "Mekotronics R58HD",
+   "boot_fdt_file": "rockchip/rk3588-blueberry-r58-hd3-linux.dtb",
+   "branches": [
+    "vendor"
+   ],
+   "dts": null,
+   "maintainers": [
+    "igorpecovnik"
+   ],
+   "reason": "BOOT_FDT_FILE not in mainline",
+   "support": "conf",
+   "tier": "none"
+  },
+  "mekotronics-r58s2": {
+   "board_name": "Mekotronics R58S2",
+   "boot_fdt_file": "rockchip/rk3588s-blueberry-rp01a-v10.dtb",
+   "branches": [
+    "vendor"
+   ],
+   "dts": null,
+   "maintainers": [
+    "HeyMeco"
+   ],
+   "reason": "BOOT_FDT_FILE not in mainline",
+   "support": "conf",
+   "tier": "none"
+  },
+  "mekotronics-r58x": {
+   "board_name": "Mekotronics R58X",
+   "boot_fdt_file": "rockchip/rk3588-blueberry-edge-v10-linux.dtb",
+   "branches": [
+    "vendor"
+   ],
+   "dts": null,
+   "maintainers": [],
+   "reason": "BOOT_FDT_FILE not in mainline",
+   "support": "csc",
+   "tier": "none"
+  },
+  "mekotronics-r58x-4g": {
+   "board_name": "Mekotronics R58X-4G",
+   "boot_fdt_file": "rockchip/rk3588-blueberry-edge-v12-linux.dtb",
+   "branches": [
+    "edge",
+    "vendor"
+   ],
+   "dts": null,
+   "maintainers": [],
+   "reason": "BOOT_FDT_FILE not in mainline",
+   "support": "csc",
+   "tier": "none"
+  },
+  "mekotronics-r58x-pro": {
+   "board_name": "Mekotronics R58X-Pro",
+   "boot_fdt_file": "rockchip/rk3588-mekotronics-r58x-pro.dtb",
+   "branches": [
+    "edge",
+    "vendor"
+   ],
+   "dts": null,
+   "maintainers": [],
+   "reason": "BOOT_FDT_FILE not in mainline",
+   "support": "csc",
+   "tier": "none"
+  },
+  "mixtile-blade3": {
+   "board_name": "Mixtile Blade 3",
+   "boot_fdt_file": "rockchip/rk3588-blade3-v101-linux.dtb",
+   "branches": [
+    "vendor"
+   ],
+   "dts": null,
+   "maintainers": [
+    "rpardini"
+   ],
+   "reason": "BOOT_FDT_FILE not in mainline",
+   "support": "csc",
+   "tier": "none"
+  },
+  "mixtile-core3588e": {
+   "board_name": "Mixtile Core3588E",
+   "boot_fdt_file": "rockchip/rk3588-mixtile-core3588e.dtb",
+   "branches": [
+    "edge",
+    "vendor"
+   ],
+   "dts": null,
+   "maintainers": [
+    "rpardini"
+   ],
+   "reason": "BOOT_FDT_FILE not in mainline",
+   "support": "csc",
+   "tier": "none"
+  },
+  "nanopct6": {
+   "board_name": "NanoPC T6",
+   "boot_fdt_file": "rockchip/rk3588-nanopc-t6.dtb",
+   "branches": [
+    "current",
+    "edge",
+    "vendor"
+   ],
+   "dts": "rockchip/rk3588-nanopc-t6.dts",
+   "maintainers": [
+    "SuperKali",
+    "Tonymac32"
+   ],
+   "support": "conf",
+   "tier": "1"
+  },
+  "nanopct6-lts": {
+   "board_name": "NanoPC T6 LTS",
+   "boot_fdt_file": "rockchip/rk3588-nanopc-t6-lts.dtb",
+   "branches": [
+    "current",
+    "edge",
+    "vendor"
+   ],
+   "dts": "rockchip/rk3588-nanopc-t6-lts.dts",
+   "maintainers": [
+    "SuperKali",
+    "Tonymac32"
+   ],
+   "support": "conf",
+   "tier": "1"
+  },
+  "nanopi-m5": {
+   "board_name": "NanoPi M5",
+   "boot_fdt_file": "rockchip/rk3576-nanopi-m5.dtb",
+   "branches": [
+    "vendor",
+    "edge"
+   ],
+   "dts": "rockchip/rk3576-nanopi-m5.dts",
+   "maintainers": [
+    "SuperKali"
+   ],
+   "support": "conf",
+   "tier": "1"
+  },
+  "nanopi-m6": {
+   "board_name": "NanoPi M6",
+   "boot_fdt_file": "rockchip/rk3588s-nanopi-m6.dtb",
+   "branches": [
+    "current",
+    "edge",
+    "vendor"
+   ],
+   "dts": null,
+   "maintainers": [
+    "efectn"
+   ],
+   "pending": "rockchip/rk3588s-nanopi-m6v1.dts",
+   "reason": "override target not in this release yet",
+   "support": "conf",
+   "tier": "override"
+  },
+  "nanopi-r6c": {
+   "board_name": "NanoPi R6C",
+   "boot_fdt_file": "rockchip/rk3588s-nanopi-r6c.dtb",
+   "branches": [
+    "current",
+    "edge",
+    "vendor"
+   ],
+   "dts": "rockchip/rk3588s-nanopi-r6c.dts",
+   "maintainers": [
+    "ColorfulRhino"
+   ],
+   "support": "csc",
+   "tier": "1"
+  },
+  "nanopi-r6s": {
+   "board_name": "NanoPi R6S",
+   "boot_fdt_file": "rockchip/rk3588s-nanopi-r6s.dtb",
+   "branches": [
+    "current",
+    "edge",
+    "vendor"
+   ],
+   "dts": "rockchip/rk3588s-nanopi-r6s.dts",
+   "maintainers": [
+    "efectn"
+   ],
+   "support": "conf",
+   "tier": "1"
+  },
+  "nanopi-r76s": {
+   "board_name": "NanoPi R76S",
+   "boot_fdt_file": "rockchip/rk3576-nanopi-r76s.dtb",
+   "branches": [
+    "vendor",
+    "edge"
+   ],
+   "dts": "rockchip/rk3576-nanopi-r76s.dts",
+   "maintainers": [
+    "SuperKali"
+   ],
+   "support": "conf",
+   "tier": "1"
+  },
+  "odroidm2": {
+   "board_name": "Odroid M2",
+   "boot_fdt_file": "rockchip/rk3588s-odroid-m2.dtb",
+   "branches": [
+    "current",
+    "edge"
+   ],
+   "dts": "rockchip/rk3588s-odroid-m2.dts",
+   "maintainers": [
+    "mlegenovic"
+   ],
+   "support": "conf",
+   "tier": "1"
+  },
+  "orangepi5": {
+   "board_name": "Orange Pi 5",
+   "boot_fdt_file": "rockchip/rk3588s-orangepi-5.dtb",
+   "branches": [
+    "current",
+    "edge",
+    "vendor"
+   ],
+   "dts": "rockchip/rk3588s-orangepi-5.dts",
+   "maintainers": [
+    "efectn"
+   ],
+   "support": "conf",
+   "tier": "1"
+  },
+  "orangepi5-max": {
+   "board_name": "Orange Pi 5 Max",
+   "boot_fdt_file": "rockchip/rk3588-orangepi-5-max.dtb",
+   "branches": [
+    "vendor",
+    "current",
+    "edge"
+   ],
+   "dts": "rockchip/rk3588-orangepi-5-max.dts",
+   "maintainers": [],
+   "support": "csc",
+   "tier": "1"
+  },
+  "orangepi5-plus": {
+   "board_name": "Orange Pi 5 Plus",
+   "boot_fdt_file": "rockchip/rk3588-orangepi-5-plus.dtb",
+   "branches": [
+    "current",
+    "edge",
+    "vendor"
+   ],
+   "dts": "rockchip/rk3588-orangepi-5-plus.dts",
+   "maintainers": [
+    "alexl83"
+   ],
+   "support": "conf",
+   "tier": "1"
+  },
+  "orangepi5-ultra": {
+   "board_name": "Orange Pi 5 Ultra",
+   "boot_fdt_file": "rockchip/rk3588-orangepi-5-ultra.dtb",
+   "branches": [
+    "vendor",
+    "current",
+    "edge"
+   ],
+   "dts": "rockchip/rk3588-orangepi-5-ultra.dts",
+   "maintainers": [],
+   "support": "csc",
+   "tier": "1"
+  },
+  "orangepi5b": {
+   "board_name": "Orange Pi 5B",
+   "boot_fdt_file": "rockchip/rk3588s-orangepi-5b.dtb",
+   "branches": [
+    "edge",
+    "vendor"
+   ],
+   "dts": "rockchip/rk3588s-orangepi-5b.dts",
+   "maintainers": [],
+   "support": "csc",
+   "tier": "1"
+  },
+  "orangepi5pro": {
+   "board_name": "Orange Pi 5 Pro",
+   "boot_fdt_file": "rockchip/rk3588s-orangepi-5-pro.dtb",
+   "branches": [
+    "current",
+    "edge",
+    "vendor"
+   ],
+   "dts": "rockchip/rk3588s-orangepi-5-pro.dts",
+   "maintainers": [],
+   "support": "csc",
+   "tier": "1"
+  },
+  "photonicat2": {
+   "board_name": "Photonicat2",
+   "boot_fdt_file": "rockchip/rk3576-photonicat2.dtb",
+   "branches": [
+    "current"
+   ],
+   "dts": null,
+   "maintainers": [],
+   "reason": "BOOT_FDT_FILE not in mainline",
+   "support": "csc",
+   "tier": "none"
+  },
+  "radxa-cm4-io": {
+   "board_name": "Radxa CM4-IO",
+   "boot_fdt_file": "rockchip/rk3576-radxa-cm4-io.dtb",
+   "branches": [
+    "vendor"
+   ],
+   "dts": null,
+   "maintainers": [
+    "JohnTheCoolingFan"
+   ],
+   "reason": "BOOT_FDT_FILE not in mainline",
+   "support": "conf",
+   "tier": "none"
+  },
+  "radxa-cm5-io": {
+   "board_name": "Radxa CM5 IO",
+   "boot_fdt_file": "rockchip/rk3588s-radxa-cm5-io.dtb",
+   "branches": [
+    "vendor"
+   ],
+   "dts": "rockchip/rk3588s-radxa-cm5-io.dts",
+   "maintainers": [
+    "JohnTheCoolingFan",
+    "amazingfate"
+   ],
+   "support": "conf",
+   "tier": "1"
+  },
+  "radxa-e52c": {
+   "board_name": "Radxa E52C",
+   "boot_fdt_file": "rockchip/rk3588s-radxa-e52c.dtb",
+   "branches": [
+    "vendor",
+    "current",
+    "edge"
+   ],
+   "dts": "rockchip/rk3582-radxa-e52c.dts",
+   "maintainers": [
+    "amazingfate",
+    "schwar3kat"
+   ],
+   "support": "conf",
+   "tier": "1p"
+  },
+  "radxa-e54c": {
+   "board_name": "Radxa E54C",
+   "boot_fdt_file": "rockchip/rk3588s-radxa-e54c.dtb",
+   "branches": [
+    "vendor"
+   ],
+   "dts": null,
+   "maintainers": [
+    "kamilsaigol",
+    "schwar3kat"
+   ],
+   "reason": "BOOT_FDT_FILE not in mainline",
+   "support": "conf",
+   "tier": "none"
+  },
+  "radxa-rock-4d": {
+   "board_name": "Radxa Rock 4D",
+   "boot_fdt_file": "rockchip/rk3576-rock-4d-spi.dtb",
+   "branches": [
+    "vendor",
+    "edge"
+   ],
+   "dts": "rockchip/rk3576-rock-4d.dts",
+   "maintainers": [
+    "HeyMeco"
+   ],
+   "support": "conf",
+   "tier": "1s"
+  },
+  "retro-lite-cm5": {
+   "board_name": "Retro Lite CM5",
+   "boot_fdt_file": "rockchip/rk3588s-retro-lite-cm5.dtb",
+   "branches": [
+    "vendor"
+   ],
+   "dts": null,
+   "maintainers": [
+    "ginkage"
+   ],
+   "reason": "BOOT_FDT_FILE not in mainline",
+   "support": "csc",
+   "tier": "none"
+  },
+  "rock-5-cm-rpi-cm4-io": {
+   "board_name": "Radxa CM5 on RPi CM4 IO",
+   "boot_fdt_file": "rockchip/rk3588s-radxa-cm5-rpi-cm4-io.dtb",
+   "branches": [
+    "vendor"
+   ],
+   "dts": null,
+   "maintainers": [],
+   "reason": "BOOT_FDT_FILE not in mainline",
+   "support": "csc",
+   "tier": "none"
+  },
+  "rock-5-cmio": {
+   "board_name": "Radxa CM5",
+   "boot_fdt_file": "rockchip/rk3588s-radxa-cm5-io.dtb",
+   "branches": [
+    "vendor"
+   ],
+   "dts": "rockchip/rk3588s-radxa-cm5-io.dts",
+   "maintainers": [],
+   "support": "csc",
+   "tier": "1"
+  },
+  "rock-5-itx": {
+   "board_name": "Rock 5 ITX",
+   "boot_fdt_file": "rockchip/rk3588-rock-5-itx.dtb",
+   "branches": [
+    "current",
+    "edge",
+    "vendor"
+   ],
+   "dts": "rockchip/rk3588-rock-5-itx.dts",
+   "maintainers": [
+    "amazingfate",
+    "prahal"
+   ],
+   "support": "conf",
+   "tier": "1"
+  },
+  "rock-5a": {
+   "board_name": "Rock 5A",
+   "boot_fdt_file": "rockchip/rk3588s-rock-5a.dtb",
+   "branches": [
+    "current",
+    "edge",
+    "vendor"
+   ],
+   "dts": "rockchip/rk3588s-rock-5a.dts",
+   "maintainers": [
+    "amazingfate"
+   ],
+   "support": "conf",
+   "tier": "1"
+  },
+  "rock-5b": {
+   "board_name": "Rock 5B",
+   "boot_fdt_file": "rockchip/rk3588-rock-5b.dtb",
+   "branches": [
+    "current",
+    "edge",
+    "vendor"
+   ],
+   "dts": "rockchip/rk3588-rock-5b.dts",
+   "maintainers": [
+    "amazingfate",
+    "linhz0hz"
+   ],
+   "support": "conf",
+   "tier": "1"
+  },
+  "rock-5b-plus": {
+   "board_name": "Rock 5B Plus",
+   "boot_fdt_file": "rockchip/rk3588-rock-5b-plus.dtb",
+   "branches": [
+    "vendor",
+    "current",
+    "edge"
+   ],
+   "dts": "rockchip/rk3588-rock-5b-plus.dts",
+   "maintainers": [
+    "HeyMeco",
+    "fridtjof"
+   ],
+   "support": "conf",
+   "tier": "1"
+  },
+  "rock-5c": {
+   "board_name": "Rock 5C",
+   "boot_fdt_file": "rockchip/rk3588s-rock-5c.dtb",
+   "branches": [
+    "vendor",
+    "current",
+    "edge"
+   ],
+   "dts": "rockchip/rk3588s-rock-5c.dts",
+   "maintainers": [
+    "schwar3kat"
+   ],
+   "support": "conf",
+   "tier": "1"
+  },
+  "rock-5t": {
+   "board_name": "Rock 5T",
+   "boot_fdt_file": "rockchip/rk3588-rock-5t.dtb",
+   "branches": [
+    "vendor",
+    "current"
+   ],
+   "dts": "rockchip/rk3588-rock-5t.dts",
+   "maintainers": [
+    "HeyMeco"
+   ],
+   "support": "conf",
+   "tier": "1"
+  },
+  "station-m3": {
+   "board_name": "Station M3",
+   "boot_fdt_file": "rockchip/rk3588s-roc-pc.dtb",
+   "branches": [
+    "vendor",
+    "current"
+   ],
+   "dts": "rockchip/rk3588s-roc-pc.dts",
+   "maintainers": [
+    "chainsx"
+   ],
+   "support": "csc",
+   "tier": "1"
+  },
+  "turing-rk1": {
+   "board_name": "Turing RK1",
+   "boot_fdt_file": "rockchip/rk3588-turing-rk1.dtb",
+   "branches": [
+    "current",
+    "edge",
+    "vendor"
+   ],
+   "dts": "rockchip/rk3588-turing-rk1.dts",
+   "maintainers": [],
+   "support": "csc",
+   "tier": "1"
+  },
+  "youyeetoo-r1-v3": {
+   "board_name": "Youyeetoo R1 v3",
+   "boot_fdt_file": "rockchip/rk3588s-youyeetoo-r1.dtb",
+   "branches": [
+    "vendor",
+    "current",
+    "edge"
+   ],
+   "dts": null,
+   "maintainers": [
+    "SuperKali"
+   ],
+   "reason": "BOOT_FDT_FILE not in mainline",
+   "support": "csc",
+   "tier": "none"
+  },
+  "youyeetoo-yy3588": {
+   "board_name": "Youyeetoo YY3588",
+   "boot_fdt_file": "rockchip/rk3588-youyeetoo-yy3588.dtb",
+   "branches": [
+    "vendor",
+    "current",
+    "edge"
+   ],
+   "dts": "rockchip/rk3588-youyeetoo-yy3588.dts",
+   "maintainers": [
+    "SuperKali"
+   ],
+   "support": "csc",
+   "tier": "1"
+  }
+ },
+ "coverage": {
+  "auto_matched_correctly": 37,
+  "boards_with_mainline_dts": 39,
+  "coverage": 0.949,
+  "missed": [
+   "bananapim5pro",
+   "bananapim7"
+  ],
+  "unlabelled": [],
+  "wrong": []
+ },
+ "kernel_tag": "v7.3",
+ "schema": 1
+}

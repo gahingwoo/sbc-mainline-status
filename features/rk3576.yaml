@@ -1,0 +1,129 @@
+# RK3576 feature map — the only hand-maintained part of SBC Mainline.
+#
+# Each feature is judged per board per kernel tag from the compiled DTB:
+#   requires: [label, ...]          all of these SoC nodes (by dtsi label);
+#                                   the FIRST label is the feature's own node,
+#                                   the rest may be shared (VOP, PHYs)
+#   any_of:   [[label, ...], ...]   best of several alternative instances
+#   board_node: {compatible_re|name_re}  any enabled board-level node matching
+#
+# A node counts when it exists, has status "okay", and at least one of its
+# compatibles is claimed by an in-tree driver (drivers/ or sound/).
+# flags are shown as hints only, never change the level.
+#
+# Labels are from arch/arm64/boot/dts/rockchip/rk3576.dtsi.  Labels marked
+# "not yet in mainline" are the names used on RK3588 and are a guess: if the
+# node lands under another label the feature stays blank until fixed here.
+
+soc: rk3576
+root_compatible: rockchip,rk3576
+
+features:
+  - id: hdmi
+    name: HDMI 显示
+    requires: [hdmi, vop, hdptxphy]
+
+  - id: hdmi_audio
+    name: HDMI 音频
+    requires: [hdmi_sound, hdmi]
+
+  - id: dp
+    name: DisplayPort (USB-C)
+    requires: [dp, vop, usbdp_phy]
+
+  - id: edp
+    name: eDP
+    requires: [edp, vop, hdptxphy]
+
+  - id: dsi
+    name: MIPI DSI
+    requires: [dsi, vop, mipidcphy]
+
+  - id: gpu
+    name: GPU (Mali-G52)
+    requires: [gpu]
+
+  - id: vdec
+    name: 视频解码
+    requires: [vdec, vdec_mmu]
+    flags: [needs_userspace]
+
+  - id: npu
+    name: NPU
+    requires: [rknn_core_0, rknn_core_1]   # not yet in mainline; label guessed from RK3588
+    flags: [needs_userspace]
+
+  - id: ethernet
+    name: 以太网 (SoC GMAC)   # a PCIe NIC (e.g. Rock 5B RTL8125) is not this
+    any_of:
+      - [gmac0]
+      - [gmac1]
+
+  - id: pcie
+    name: PCIe
+    any_of:
+      - [pcie0, combphy0_ps]
+      - [pcie1, combphy1_psu]
+
+  - id: sata
+    name: SATA
+    any_of:
+      - [sata0, combphy0_ps]
+      - [sata1, combphy1_psu]
+
+  - id: usb3
+    name: USB 3
+    any_of:
+      - [usb_drd0_dwc3, usbdp_phy]
+      - [usb_drd1_dwc3, combphy1_psu]
+
+  - id: usb2
+    name: USB 2
+    any_of:
+      - [usb_drd0_dwc3, u2phy0]
+      - [usb_drd1_dwc3, u2phy1]
+
+  - id: usbc_pd
+    name: USB-C 供电协商
+    # usb-c-connector is a binding with no driver of its own; the Type-C
+    # controller (fusb302, husb311, ...) is the node a driver binds to.
+    board_node: {name_re: '^(usb-typec|typec|tcpc)@'}
+
+  - id: emmc
+    name: eMMC
+    requires: [sdhci]
+
+  - id: sd
+    name: SD 卡
+    requires: [sdmmc]
+
+  - id: ufs
+    name: UFS
+    requires: [ufshc]
+
+  - id: spi_flash
+    name: SPI Flash
+    any_of:
+      - [sfc0]
+      - [sfc1]
+
+  - id: sdio_wifi
+    name: SDIO (Wi-Fi 接口)
+    requires: [sdio]
+    flags: [needs_firmware]
+
+  - id: rtc
+    name: RTC
+    board_node: {name_re: '^rtc@'}
+
+  - id: thermal
+    name: 温度传感
+    requires: [tsadc]
+
+  - id: adc
+    name: ADC
+    requires: [saradc]
+
+  - id: rng
+    name: 硬件随机数
+    requires: [rng]

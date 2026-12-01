@@ -1,0 +1,19 @@
+# Armbian board id -> mainline dts (relative to arch/arm64/boot/dts), or null = not in mainline.
+# Confirmed by a human once; overrides automatic matching.  A target newer than
+# the latest scanned release stays unlinked until that release is scanned.
+
+# NanoPi M6 V1.  Mainline names it m6v1 because a later M6V2 board revision
+# will get its own dts (cover letter, 20260903-nanopi-m6-v6-0 on
+# linux-rockchip).  Armbian's own rk3588s-nanopi-m6.dts (added 2025-01)
+# describes the V1 hardware (RT5616 codec, RTL8211 on gmac1) and has no V2
+# handling.  Applied by Heiko 2026-10-04, so first in v7.4.
+nanopi-m6: rockchip/rk3588s-nanopi-m6v1.dts
+
+# Banana Pi BPI-M7 is the same board as ArmSoM Sige7 (ArmSoM builds it for
+# Sinovoip).  Mainline only has the Sige7 name; Armbian points at its own
+# rk3588-bananapi-m7.dtb.  Confirmed by Woo 2026-12-01.
+bananapim7: rockchip/rk3588-armsom-sige7.dts
+
+# Banana Pi BPI-M5 Pro (RK3576) is the same board as ArmSoM Sige5.  Not the
+# Amlogic BPI-M5.  Confirmed by Woo 2026-12-01.
+bananapim5pro: rockchip/rk3576-armsom-sige5.dts
