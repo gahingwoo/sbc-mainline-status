@@ -708,3 +708,14 @@ th[aria-sort="descending"] .sort-desc { display: inline-block; }
 .filter-menu { position: absolute; inset-block-start: calc(100% + var(--pf-t--global--spacer--xs)); inset-inline-start: 0; z-index: var(--pf-t--global--z-index--sm, 200); width: max-content; min-width: max(100%, 12rem); max-width: calc(100vw - 2rem); max-height: 22rem; overflow-y: auto; white-space: nowrap; }
 .filter-menu .filter-n { color: var(--pf-t--global--text--color--subtle); margin-inline-start: auto; padding-inline-start: var(--pf-t--global--spacer--lg); }
 .filter-menu .pf-v6-c-menu__item { cursor: pointer; }
+
+/* compare boards */
+.compare-table.only-diff tbody tr:not([data-differs]):not(.compare-sec) { display: none; }
+.compare-table .compare-sec th { font-weight: var(--pf-t--global--font--weight--heading--default); padding-block-start: var(--pf-t--global--spacer--lg); }
+.compare-table th .hint, .compare-table td .hint { display: block; font-weight: 400; font-size: var(--pf-t--global--font--size--body--sm); color: var(--pf-t--global--text--color--subtle); }
+.compare-table td .level-described .status-icon { color: var(--pf-t--global--icon--color--status--success--default); }
+.compare-table td .level-partial .status-icon { color: var(--pf-t--global--icon--color--status--warning--default); }
+.compare-table td .level-disabled { color: var(--pf-t--global--text--color--subtle); }
+.compare-table td .status-icon { display: inline-flex; vertical-align: -0.125em; margin-inline-end: var(--pf-t--global--spacer--xs); }
+.compare-slot { flex: 1 1 14rem; }
+.compare-slot .pf-v6-c-form-control { width: 100%; }

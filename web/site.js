@@ -930,3 +930,71 @@
 
   // On this page: the toggle below xl, and the section in view lit on the rail.
 })();
+
+/* ---- compare boards: two or three side by side, ?b=a,b,c ----------------------- */
+(function () {
+  var root = document.getElementById('compare');
+  if (!root) return;
+  var slots = Array.prototype.slice.call(root.querySelectorAll('select[data-slot]'));
+  var table = document.getElementById('compare-table'), wrap = document.getElementById('compare-wrap');
+  var empty = document.getElementById('compare-empty'), only = document.getElementById('compare-only-diff');
+  var data = null;
+  var params = new URLSearchParams(location.search);
+  (params.get('b') || '').split(',').filter(Boolean).slice(0, 3).forEach(function (id, i) { slots[i].value = id; });
+
+  function has(b, key) { return key.indexOf('f:') === 0 ? !!b.levels[key] : !!b.cells[key]; }
+  // a feature cell: the level's icon and word (constants from render.py), and since when
+  function cell(b, key) {
+    if (key.indexOf('f:') !== 0) return b.cells[key];
+    var v = b.levels[key];
+    if (!v) return '';
+    var lvl = v[0], icon = data.icons[lvl] ? '<span class="status-icon">' + data.icons[lvl] + '</span>' : '';
+    var since = v[1] ? '<span class="hint">' + data.since.replace('{tag}', v[1]) + '</span>' : '';
+    return '<span class="level-text level-' + lvl + '">' + icon + data.levels[lvl] + '</span>' + since;
+  }
+  function draw() {
+    if (!data) return;
+    var ids = slots.map(function (s) { return s.value; }).filter(function (v) { return v && data.boards[v]; });
+    ids = ids.filter(function (v, i) { return ids.indexOf(v) === i; });
+    var q = ids.length ? '?b=' + ids.join(',') : location.pathname;
+    history.replaceState(null, '', ids.length ? q : location.pathname);
+    var show = ids.length >= 2;
+    wrap.hidden = !show; empty.hidden = show;
+    table.textContent = '';
+    if (!show) return;
+    var bs = ids.map(function (id) { return data.boards[id]; });
+    // the html in cells is written by render.py from the data, escaped there
+    var head = '<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr"><th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="col"></th>' +
+      bs.map(function (b) {
+        return '<th class="pf-v6-c-table__th pf-m-wrap" scope="col"><a href="' + root.dataset.root + b.url + '"></a><span class="hint"></span></th>';
+      }).join('') + '</tr></thead>';
+    var body = '';
+    data.sections.forEach(function (sec) {
+      var rows = sec.rows.filter(function (r) { return bs.some(function (b) { return has(b, r[0]); }); });
+      if (!rows.length) return;
+      body += '<tbody class="pf-v6-c-table__tbody"><tr class="pf-v6-c-table__tr compare-sec"><th class="pf-v6-c-table__th" scope="colgroup" colspan="' + (bs.length + 1) + '"></th></tr>';
+      rows.forEach(function (r) {
+        var vals = bs.map(function (b) { return r[0].indexOf('f:') === 0 ? (b.levels[r[0]] || [''])[0] : (b.cells[r[0]] || ''); });
+        var differs = vals.some(function (v) { return v !== vals[0]; });
+        body += '<tr class="pf-v6-c-table__tr"' + (differs ? ' data-differs' : '') + '><th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="row"></th>' +
+          bs.map(function (b) { return '<td class="pf-v6-c-table__td">' + (cell(b, r[0]) || '—') + '</td>'; }).join('') + '</tr>';
+      });
+      body += '</tbody>';
+    });
+    table.innerHTML = head + body;
+    // names and labels are page data: set as text, not html
+    var hs = table.querySelectorAll('thead th a');
+    bs.forEach(function (b, i) { hs[i].textContent = b.name; hs[i].nextSibling.textContent = b.maker + ' ' + b.soc; });
+    var secHeads = table.querySelectorAll('.compare-sec th'), k = 0, rowHeads = table.querySelectorAll('tbody tr:not(.compare-sec) th'), j = 0;
+    data.sections.forEach(function (sec) {
+      var rows = sec.rows.filter(function (r) { return bs.some(function (b) { return has(b, r[0]); }); });
+      if (!rows.length) return;
+      secHeads[k++].textContent = sec.title;
+      rows.forEach(function (r) { rowHeads[j++].textContent = r[1]; });
+    });
+    table.classList.toggle('only-diff', only.checked);
+  }
+  slots.forEach(function (s) { s.addEventListener('change', draw); });
+  only.addEventListener('change', function () { table.classList.toggle('only-diff', only.checked); });
+  fetch(root.dataset.src).then(function (r) { return r.json(); }).then(function (d) { data = d; draw(); });
+})();

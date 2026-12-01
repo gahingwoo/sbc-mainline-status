@@ -63,6 +63,12 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "Vendor", "filter_armbian": "Armbian support", "filter_search": "Search",
         "filter_cover": "Mainline covers Armbian", "cover_opts": {"covers": "Covers", "missing": "Missing features", "unknown": "Cannot say"},
         "cov_term": "Mainline covers Armbian",
+        "compare": "Compare boards", "compare_sub": "Two or three boards side by side, from the same data as their pages.",
+        "compare_pick": "Boards", "compare_slot": "Board {n}", "compare_none": "Choose a board",
+        "compare_only_diff": "Only show rows that differ", "compare_empty": "Choose at least two boards to compare.",
+        "compare_this": "Compare with other boards", "compare_sec": {"summary": "Summary", "chip": "SoC", "features": "Features in mainline {tag}", "armbian": "Armbian"},
+        "compare_since": "since {tag}", "compare_branches": "Branches",
+        "meta_compare": "Compare single-board computers side by side: SoC, mainline Linux support per feature, Armbian.",
         "spec": "SoC spec",
         "spec_note": "Read from the device trees in mainline {tag}: CPU and caches from the cpu nodes and their OPP tables (from {board} and the others of each SoC); the rest counts controllers that at least one board with that SoC enables. A dash means the trees have no such node: the chip may have it, the kernel does not describe it yet. Hover a value for the nodes it came from. Process, memory and power are not in the kernel, so not here.",
         "spec_rows": {"cpu": "CPU", "l1": "L1 cache (per core)", "l2": "L2 cache", "l3": "L3 cache", "gpu": "GPU", "npu": "NPU",
@@ -258,6 +264,12 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "厂商", "filter_armbian": "Armbian 支持", "filter_search": "搜索",
         "filter_cover": "主线覆盖 Armbian", "cover_opts": {"covers": "已覆盖", "missing": "还差功能", "unknown": "无法判断"},
         "cov_term": "主线覆盖 Armbian",
+        "compare": "对比板子", "compare_sub": "两三块板子并排看，数据和各板子页面相同。",
+        "compare_pick": "板子", "compare_slot": "板子 {n}", "compare_none": "选择板子",
+        "compare_only_diff": "只显示不一样的行", "compare_empty": "至少选两块板子才能对比。",
+        "compare_this": "和其他板子对比", "compare_sec": {"summary": "概要", "chip": "芯片", "features": "主线 {tag} 的功能", "armbian": "Armbian"},
+        "compare_since": "{tag} 起", "compare_branches": "分支",
+        "meta_compare": "把单板电脑并排对比：芯片、每个功能的主线 Linux 支持、Armbian。",
         "spec": "芯片规格",
         "spec_note": "从主线 {tag} 的设备树读出：CPU 和缓存来自 cpu 节点和它们的 OPP 表（每颗芯片取 {board} 等板子的设备树），其余是至少一块用这颗芯片的板子启用了的控制器个数。“—”表示设备树里没有这样的节点：芯片可能有，只是内核还没描述。鼠标停在数值上可以看到它来自哪些节点。制程、内存、功耗不在内核里，所以这里没有。",
         "spec_rows": {"cpu": "CPU", "l1": "一级缓存（每核）", "l2": "二级缓存", "l3": "三级缓存", "gpu": "GPU", "npu": "NPU",
@@ -669,6 +681,7 @@ class Site:
 
         site = [link(self.href(lang, rel, ""), t["boards"], rel == "" or rel.startswith("board/")),
                 link(self.href(lang, rel, "finder/"), t["finder"], rel == "finder/"),
+                link(self.href(lang, rel, "compare/"), t["compare"], rel == "compare/"),
                 link(self.href(lang, rel, "releases/"), t["releases"], rel == "releases/"),
                 link(self.href(lang, rel, "about/"), t["about"], rel == "about/")]
         vendors = self.vendors()
@@ -773,7 +786,7 @@ class Site:
         t, d = T[lang], self.d
         url = lambda rel: "/" + self.page_path(lang, rel)
         out = [{"t": t[k], "u": url(r), "p": t["search_page"], "x": ""} for k, r in
-               [("boards", ""), ("finder", "finder/"), ("releases", "releases/"), ("about_title", "about/")]]
+               [("boards", ""), ("finder", "finder/"), ("compare", "compare/"), ("releases", "releases/"), ("about_title", "about/")]]
         for vendor, socs in self.vendors().items():
             out.append({"t": VENDOR_NAMES.get(vendor, vendor.title()), "u": url(f"vendor/{vendor}/"),
                         "p": t["search_page"], "x": " ".join(socs)})
@@ -1320,8 +1333,10 @@ class Site:
                   f'<span class="pf-v6-c-button__icon pf-m-start">{ICON_SEARCH}</span><span class="pf-v6-c-button__text">{e(t["search_web"])}</span></a>')
         feed = (f'<a class="pf-v6-c-button pf-m-secondary" href="{e(self.up(lang, rel))}{self.page_path(lang, "feed/")}{e(b["id"])}.xml">'
                 f'<span class="pf-v6-c-button__icon pf-m-start">{ICON_RSS}</span><span class="pf-v6-c-button__text">{e(t["subscribe"])}</span></a>')
+        compare = (f'<a class="pf-v6-c-button pf-m-secondary" href="{e(self.href(lang, rel, "compare/"))}?b={e(b["id"])}">'
+                   f'<span class="pf-v6-c-button__text">{e(t["compare_this"])}</span></a>')
         self.feed_link = (f'{self.up(lang, rel)}{self.page_path(lang, "feed/")}{b["id"]}.xml', t["feed_title"].format(model=b["model"] or b["id"]))
-        body = self.head(title, t["board_sub"].format(soc=b["soc"].upper(), since=self.since(lang, b["first_tag"], b.get("first_tag_exact"))), action=search + feed) + self.card("summary", t["summary"], summary) \
+        body = self.head(title, t["board_sub"].format(soc=b["soc"].upper(), since=self.since(lang, b["first_tag"], b.get("first_tag_exact"))), action=compare + search + feed) + self.card("summary", t["summary"], summary) \
             + self.card("armbian", t["armbian"], armbian) + self.card("features", t["features"], matrix)
         # Mainline and Armbian, side by side
         arm = max(b["armbian"], key=lambda a: sum(1 for v in a["branches"].values() if v.get("features")), default=None)
@@ -1533,6 +1548,81 @@ class Site:
                          for i, (k, _, html) in enumerate(views))
         return (f'<div class="view-switch" data-views="{e(key)}"><div class="pf-v6-c-toggle-group pf-m-compact" role="group" aria-label="{e(t["view_source"])}">{btns}</div>'
                 f'{panels}</div>')
+
+    def board_spec(self, b: dict) -> dict:
+        return ((self.d.get("soc_spec") or {}).get("socs", {}).get(b["soc_family"]) or {}).get(b["soc"]) or {}
+
+    @staticmethod
+    def cpu_lines(lang: str, spec: dict) -> list[str]:
+        t = T[lang]
+        return [t["spec_cpu"].format(n=c["count"], core=c["core"])
+                + (t["spec_mhz"].format(ghz=f'{c["max_mhz"] / 1000:.2f}'.rstrip("0").rstrip(".")) if c["max_mhz"] else "")
+                for c in spec.get("cpu", [])]
+
+    def compare_data(self, lang: str) -> dict:
+        """data/compare-<lang>.json: each board's rows already written, so the
+        page (site.js) only lays them out."""
+        t, boards = T[lang], self.d["boards"]
+        fnames: dict[str, str] = {}
+        for soc in sorted(self.d["features"], key=soc_order):
+            for f in self.d["features"][soc]:
+                # the generic part of a name: "GPU (Mali-G610)" -> "GPU"
+                fnames.setdefault(f["id"], re.sub(r"\s*[（(][^)）]*[)）]$", "", fname(f, lang)) if f["id"] == "gpu" else fname(f, lang))
+        rows = {"summary": [("soc", t["soc"]), ("vendor", t["vendor"]), ("since", t["since"]), ("cover", t["cov_term"]), ("kci", t["kci"])],
+                "chip": [("cpu", t["spec_rows"]["cpu"]), ("gpu", t["spec_rows"]["gpu"]), ("npu", t["spec_rows"]["npu"])],
+                "features": [("f:" + k, v) for k, v in fnames.items()],
+                "armbian": [("arm_board", t["armbian_board"]), ("arm_support", t["support"]), ("arm_branches", t["compare_branches"])]}
+        out = {}
+        for b in boards:
+            spec = self.board_spec(b)
+            cov = b.get("coverage") or {}
+            cells = {
+                "soc": e(b["soc"].upper()), "vendor": e(b["vendor"] or ""),
+                "since": e(self.since(lang, b["first_tag"], b.get("first_tag_exact"))),
+                "cover": e({"covers": t["cover_opts"]["covers"], "missing": t["cover_opts"]["missing"] + (
+                    "：" if lang == "zh" else ": ") + t["list_sep"].join(fnames.get(m["feature"], m["feature"]) for m in cov.get("missing", []))}
+                    .get(cov.get("state"), t["cover_opts"]["unknown"])) if b["armbian"] else "",
+                "kci": self.kci_line(lang, b["kernelci"]) if b.get("kernelci") else "",
+                "cpu": "<br>".join(e(l) for l in self.cpu_lines(lang, spec)),
+                "gpu": e(spec["gpu"]["model"]) if spec.get("gpu") else "",
+                "npu": e(t["spec_cores"].format(n=spec["npu"]["cores"])) if spec.get("npu") else "",
+                "arm_board": "<br>".join(f'<a href="{e(a["page"])}">{e(a["name"] or a["id"])}</a>' for a in b["armbian"]),
+                "arm_support": e(t["list_sep"].join(support(a["support"], lang) for a in b["armbian"])),
+            }
+            cells["arm_branches"] = self.armbian_summary(lang, b["armbian"]) if b["armbian"] else ""
+            # features: [level, since]; site.js writes the word and icon
+            levels = {"f:" + fid: [st["level"], self.since(lang, st["since"]) if st["level"] == "described" and st.get("since") else ""]
+                      for fid, st in b["features"].items()}
+            out[b["id"]] = {"name": b["model"] or b["id"], "soc": b["soc"].upper(), "maker": VENDOR_NAMES.get(self.soc_vendor(b["soc_family"]), ""),
+                            "url": self.page_path(lang, f"board/{b['id']}/"), "cells": cells, "levels": levels}
+        secs = [{"title": t["compare_sec"][k].format(tag=self.tag), "rows": [[rk, rl] for rk, rl in v]} for k, v in rows.items()]
+        return {"sections": secs, "boards": out, "icons": LEVEL_ICON,
+                "levels": {k: v or t["no_node"] for k, v in t["levels"].items()}, "since": t["compare_since"]}
+
+    def compare(self, lang: str) -> None:
+        t, rel = T[lang], "compare/"
+        boards = sorted(self.d["boards"], key=lambda b: (self.soc_vendor(b["soc_family"]), soc_order(b["soc_family"]), b["soc"], (b["model"] or b["id"]).lower()))
+        groups: dict[str, list] = {}
+        for b in boards:
+            groups.setdefault(f'{VENDOR_NAMES.get(self.soc_vendor(b["soc_family"]), "")} {b["soc"].upper()}', []).append(b)
+        opts = "".join(f'<optgroup label="{e(g)}">' + "".join(f'<option value="{e(b["id"])}">{e(b["model"] or b["id"])}</option>' for b in bs) + "</optgroup>"
+                       for g, bs in groups.items())
+        slots = "".join(
+            f'<div class="pf-v6-c-toolbar__item compare-slot"><span class="pf-v6-c-form-control">'
+            f'<select aria-label="{e(t["compare_slot"].format(n=i))}" data-slot="{i}"><option value="">{e(t["compare_slot"].format(n=i))}: {e(t["compare_none"])}</option>{opts}</select>'
+            f'<span class="pf-v6-c-form-control__utilities"><span class="pf-v6-c-form-control__toggle-icon">{ICON_ANGLE}</span></span></span></div>'
+            for i in (1, 2, 3))
+        body = (self.head(t["compare"], "", t["compare_sub"])
+                + f'<section class="section"><div class="pf-v6-c-card"><div class="pf-v6-c-card__body">'
+                f'<div class="compare" id="compare" data-root="{e(self.up(lang, rel))}" data-src="{e(self.up(lang, rel))}data/compare-{lang}.json">'
+                f'<div class="pf-v6-c-toolbar"><div class="pf-v6-c-toolbar__content"><div class="pf-v6-c-toolbar__content-section">{slots}</div></div></div>'
+                f'<div class="pf-v6-c-check vs-filter"><input class="pf-v6-c-check__input" type="checkbox" id="compare-only-diff">'
+                f'<label class="pf-v6-c-check__label" for="compare-only-diff">{e(t["compare_only_diff"])}</label></div>'
+                f'<p class="card-note" id="compare-empty">{e(t["compare_empty"])}</p>'
+                f'<div class="pf-v6-c-scroll-outer-wrapper matrix-wrap" id="compare-wrap" hidden><div class="pf-v6-c-scroll-inner-wrapper">'
+                f'<table class="pf-v6-c-table pf-m-compact matrix compare-table" id="compare-table" aria-label="{e(t["compare"])}"></table></div></div>'
+                f'</div></div></div></section>')
+        self.write(lang, rel, self.shell(lang, rel, t["compare"], body, description=t["meta_compare"]))
 
     def spec_card(self, lang: str, soc: str) -> str:
         """The family's SoCs side by side, from cache/soc-spec.json (spec.py)."""
@@ -1896,9 +1986,11 @@ class Site:
                 self.vendor(lang, vendor, socs)
             self.releases(lang)
             self.finder(lang)
+            self.compare(lang)
+            (self.out / f"data/compare-{lang}.json").write_text(json.dumps(self.compare_data(lang), ensure_ascii=False, separators=(",", ":")))
             for b in self.d["boards"]:
                 self.board(lang, b)
-            n += 4 + len(self.socs()) + len(self.d["boards"]) + len(self.vendors())
+            n += 5 + len(self.socs()) + len(self.d["boards"]) + len(self.vendors())
         self.badges()
         self.feeds()
         self.sitemap()
