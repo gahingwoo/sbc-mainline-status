@@ -8,9 +8,12 @@ they change the board file format.
 
 from __future__ import annotations
 
+import gzip
 import json
+import re
 import subprocess
 import sys
+import urllib.request
 from pathlib import Path
 
 
@@ -29,3 +32,102 @@ def board_inventory(armbian: Path) -> dict[str, dict]:
 def armbian_commit(armbian: Path) -> str:
     return subprocess.run(["git", "-C", str(armbian), "log", "-1", "--format=%h %cs"],
                           capture_output=True, text=True).stdout.strip()
+
+
+# ---------------------------------------------------------------- branches --
+#
+# Which kernel package a board gets per branch is set in its family file:
+#   case $BRANCH in
+#       current) declare -g KERNEL_MAJOR_MINOR="6.18"; declare -g LINUXFAMILY=rockchip64 ;;
+#   esac
+# Family files `source` shared includes first and override after.  We read
+# only top-level `case $BRANCH` blocks and plain assignments; anything set
+# inside functions or other conditionals is invisible, so a branch with no
+# resolved value is reported as unknown rather than guessed.
+
+_SOURCE_RE = re.compile(r'^\s*source\s+"\$\{BASH_SOURCE%/\*\}/([^"]+)"', re.M)
+_CASE_RE = re.compile(r'^\s*case\s+"?\$\{?BRANCH\}?"?\s+in\s*$')
+_LABEL_RE = re.compile(r"^\s*([\w|\s]+)\)\s*(?:#.*)?$")
+_ASSIGN_RE = re.compile(r'^\s*(?:declare\s+-g\s+)?(LINUXFAMILY|KERNEL_MAJOR_MINOR)="?([\w.+-]+)"?')
+
+
+def _parse_family_file(path: Path, out: dict[str, dict], top: dict) -> None:
+    text = path.read_text(errors="replace")
+    for inc in _SOURCE_RE.findall(text):
+        p = path.parent / inc
+        if p.exists():
+            _parse_family_file(p, out, top)
+    depth = 0          # nesting of `case` inside a BRANCH block
+    branches: list[str] | None = None
+    in_branch_case = False
+    for line in text.splitlines():
+        s = line.split("#", 1)[0] if not line.lstrip().startswith("#") else ""
+        if not in_branch_case:
+            if _CASE_RE.match(s):
+                in_branch_case, branches, depth = True, None, 0
+                continue
+            m = _ASSIGN_RE.match(s)
+            if m and not line.startswith((" ", "\t")):
+                top[m.group(1)] = m.group(2)
+            continue
+        if re.match(r"^\s*case\b", s):
+            depth += 1
+        elif re.match(r"^\s*esac\b", s):
+            if depth == 0:
+                in_branch_case, branches = False, None
+            else:
+                depth -= 1
+        elif depth == 0 and (m := _LABEL_RE.match(s)):
+            branches = [b.strip() for b in m.group(1).split("|") if b.strip()]
+        elif depth == 0 and s.strip() == ";;":
+            branches = None
+        elif branches and (m := _ASSIGN_RE.match(s)):
+            for b in branches:
+                out.setdefault(b, {})[m.group(1)] = m.group(2)
+
+
+def family_branches(armbian: Path, boardfamily: str) -> dict[str, dict]:
+    """{branch: {"LINUXFAMILY": ..., "KERNEL_MAJOR_MINOR": ...}} for a BOARDFAMILY."""
+    fam = armbian / "config/sources/families" / f"{boardfamily}.conf"
+    if not fam.exists():
+        return {}
+    out: dict[str, dict] = {}
+    top: dict[str, str] = {}
+    _parse_family_file(fam, out, top)
+    for vals in out.values():
+        vals.setdefault("LINUXFAMILY", top.get("LINUXFAMILY", boardfamily))
+    return out
+
+
+# --------------------------------------------------------------------- apt --
+
+APT_PACKAGES = "https://apt.armbian.com/dists/{dist}/main/binary-arm64/Packages.gz"
+_KVER_RE = re.compile(r"__(\d+\.\d+(?:\.\d+)?(?:-rc\d+)?)-")
+
+
+def _vkey(v: str) -> tuple:
+    return tuple(int(x) if x.isdigit() else -1 for x in re.split(r"[.\-]", v))
+
+
+def fetch_apt_index(dest: Path, dist: str = "noble") -> Path:
+    url = APT_PACKAGES.format(dist=dist)
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "sbc-mainline/0.1"}), timeout=60) as r:
+        dest.write_bytes(r.read())
+    return dest
+
+
+def kernel_versions(packages_gz: Path) -> dict[str, dict]:
+    """linux-image-<branch>-<family> -> newest {"armbian": "26.11.4", "kernel": "7.3.6"}."""
+    best: dict[str, dict] = {}
+    for stanza in gzip.decompress(packages_gz.read_bytes()).decode("utf-8", "replace").split("\n\n"):
+        f = dict(l.split(": ", 1) for l in stanza.splitlines() if ": " in l and not l.startswith(" "))
+        name = f.get("Package", "")
+        if not name.startswith("linux-image-"):
+            continue
+        m = _KVER_RE.search(f.get("Filename", ""))
+        if not m:
+            continue
+        cur = best.get(name)
+        if cur is None or _vkey(f["Version"]) > _vkey(cur["armbian"]):
+            best[name] = {"armbian": f["Version"], "kernel": m.group(1)}
+    return best

@@ -6,6 +6,8 @@
     python -m sbcml calibrate --soc rk3576
     python -m sbcml lint     [--soc rk3588]
     python -m sbcml kcheck   --image DIR --tag v7.3 [--dtb DIR]
+    python -m sbcml build    --armbian ~/build      # -> data/boards.json
+    python -m sbcml render                          # -> site/
 """
 
 from __future__ import annotations
@@ -69,6 +71,33 @@ def cmd_kcheck(a: argparse.Namespace) -> int:
     return run_kcheck(ROOT, CACHE, WORK, Path(a.image), a.tag, Path(a.dtb) if a.dtb else None)
 
 
+def cmd_build(a: argparse.Namespace) -> int:
+    from .armbian import fetch_apt_index
+    from .build import build_boards, write_boards
+
+    apt = Path(a.apt_index) if a.apt_index else WORK / f"apt-{a.dist}-Packages.gz"
+    if not a.apt_index and (a.refresh or not apt.exists()):
+        WORK.mkdir(exist_ok=True)
+        fetch_apt_index(apt, a.dist)
+    socs = [s for _, ss in SCOPES for s in ss]
+    data = build_boards(ROOT, CACHE, Path(a.armbian) if a.armbian else WORK / "armbian-build", apt, socs)
+    out = ROOT / "data/boards.json"
+    write_boards(out, data)
+    n_arm = sum(1 for b in data["boards"] if b["armbian"])
+    print(f"wrote {out}: {len(data['boards'])} mainline boards ({n_arm} with Armbian), "
+          f"{len(data['armbian_only'])} Armbian-only, latest {data['sources']['latest_tag']}")
+    return 0
+
+
+def cmd_render(a: argparse.Namespace) -> int:
+    from .render import render
+
+    out = Path(a.out) if a.out else ROOT / "site"
+    n = render(ROOT, out, a.report_url)
+    print(f"wrote {n} pages to {out}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="sbcml")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -102,6 +131,18 @@ def main(argv: list[str] | None = None) -> int:
     k.add_argument("--tag", required=True, help="mainline release the kernel is based on, e.g. v7.3")
     k.add_argument("--dtb", help="dir of the distro's compiled rockchip/*.dtb, to diff against mainline")
     k.set_defaults(fn=cmd_kcheck)
+
+    b = sub.add_parser("build", help="generate data/boards.json")
+    b.add_argument("--armbian", help="path to an armbian/build checkout")
+    b.add_argument("--apt-index", help="Armbian Packages.gz to use instead of fetching")
+    b.add_argument("--dist", default="noble", help="Armbian apt dist whose index to fetch")
+    b.add_argument("--refresh", action="store_true", help="re-fetch the apt index")
+    b.set_defaults(fn=cmd_build)
+
+    r = sub.add_parser("render", help="render the static site from data/boards.json")
+    r.add_argument("--out", help="output directory (default: site/)")
+    r.add_argument("--report-url", help="where readers report a wrong result (e.g. the repo's new-issue URL)")
+    r.set_defaults(fn=cmd_render)
 
     a = p.parse_args(argv)
     return a.fn(a)

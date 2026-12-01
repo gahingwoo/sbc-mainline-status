@@ -16,8 +16,6 @@ FDT_PROP = 3
 FDT_NOP = 4
 FDT_END = 9
 
-KEEP_PROPS = {"compatible", "status"}
-
 
 def _cstr(buf: bytes, off: int) -> tuple[str, int]:
     end = buf.index(b"\0", off)
@@ -29,7 +27,7 @@ def _strlist(raw: bytes) -> list[str]:
 
 
 def parse_dtb(blob: bytes) -> dict:
-    """Return ``{"nodes": {path: {"compatible": [...], "status": str}}, "labels": {label: path}}``.
+    """Return ``{"nodes": {path: {"compatible": [...], "status": str}}, "labels": {label: path}, "model": str|None}``.
 
     ``status`` is normalised: a missing property means ``okay`` (DT spec),
     and the legacy spelling ``ok`` is folded into ``okay``.
@@ -43,6 +41,7 @@ def parse_dtb(blob: bytes) -> dict:
 
     nodes: dict[str, dict] = {}
     labels: dict[str, str] = {}
+    model: str | None = None
     stack: list[str] = []
     off = off_struct
     end = off_struct + size_struct
@@ -68,6 +67,8 @@ def parse_dtb(blob: bytes) -> dict:
                 labels[pname] = raw.rstrip(b"\0").decode("ascii", "replace")
             elif pname == "compatible":
                 nodes[cur]["compatible"] = _strlist(raw)
+            elif pname == "model" and cur == "/":
+                model = raw.rstrip(b"\0").decode("utf-8", "replace")
             elif pname == "status":
                 st = raw.rstrip(b"\0").decode("ascii", "replace")
                 nodes[cur]["status"] = "okay" if st == "ok" else st
@@ -82,4 +83,4 @@ def parse_dtb(blob: bytes) -> dict:
     for meta in ("/__symbols__", "/__fixups__", "/__local_fixups__"):
         for p in [p for p in nodes if p == meta or p.startswith(meta + "/")]:
             del nodes[p]
-    return {"nodes": nodes, "labels": labels}
+    return {"nodes": nodes, "labels": labels, "model": model}

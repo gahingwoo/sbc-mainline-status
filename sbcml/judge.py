@@ -35,19 +35,41 @@ def load_cache(cache: Path) -> tuple[list[str], dict[str, dict]]:
     return tags, data
 
 
-def _node_state(label: str, board: dict, drivers: dict) -> tuple[str, str | None]:
+def _problem(kind: str, where: str, compatible: str | None = None) -> dict:
+    """A machine-readable reason; describe() turns it into words.
+    kind: missing (no such node) / disabled / nodriver (no in-tree driver claims it).
+    where: the dtsi label, or the node path for board-level nodes."""
+    p = {"kind": kind, "node": where}
+    if compatible:
+        p["compatible"] = compatible
+    return p
+
+
+PROBLEM_TEXT = {
+    "en": {"missing": "{node}: no such node", "disabled": "{node}: not enabled",
+           "nodriver": "{node}: no driver claims {compatible}"},
+    "zh": {"missing": "{node}: 节点不存在", "disabled": "{node}: 未启用",
+           "nodriver": "{node}: 没有驱动匹配 {compatible}"},
+}
+
+
+def describe(problem: dict, lang: str = "zh") -> str:
+    return PROBLEM_TEXT[lang][problem["kind"]].format(compatible="", **problem)
+
+
+def _node_state(label: str, board: dict, drivers: dict) -> tuple[str, dict | None]:
     """Return (state, problem) for one labelled node: ok / disabled / nodriver / missing."""
     # "new|old" lists aliases for a label renamed between releases.
     names = label.split("|")
     label = names[0]
     path = next((board["labels"][n] for n in names if n in board["labels"]), None)
     if not path or path not in board["nodes"]:
-        return "missing", f"{label}: 节点不存在"
+        return "missing", _problem("missing", label)
     node = board["nodes"][path]
     if node["status"] != "okay":
-        return "disabled", f"{label}: 未启用"
+        return "disabled", _problem("disabled", label)
     if not any(c in drivers for c in node["compatible"]):
-        return "nodriver", f"{label}: 没有驱动匹配 {node['compatible'][0]}"
+        return "nodriver", _problem("nodriver", label, node["compatible"][0])
     return "ok", None
 
 
@@ -78,11 +100,11 @@ def _judge_board_node(spec: dict, board: dict, drivers: dict) -> dict:
         if n_re and not n_re.search(name):
             continue
         if node["status"] != "okay":
-            cand = {"level": "disabled", "problems": [f"{path}: 未启用"]}
+            cand = {"level": "disabled", "problems": [_problem("disabled", path)]}
         elif any(c in drivers for c in node["compatible"]):
             return {"level": "described", "problems": [], "node": path}
         else:
-            cand = {"level": "partial", "problems": [f"{path}: 没有驱动匹配 {node['compatible'][0]}"]}
+            cand = {"level": "partial", "problems": [_problem("nodriver", path, node["compatible"][0])]}
         if LEVELS.index(cand["level"]) < LEVELS.index(best["level"]):
             best = cand
     return best
@@ -151,7 +173,7 @@ def print_matrix(board: str, matrix: dict, features: list[dict], tags: list[str]
         flags = f.get("flags", [])
         flag = " [需固件]" if "needs_firmware" in flags else " [需用户态]" if "needs_userspace" in flags else ""
         latest = row.get(present[-1]) if present else None
-        why = f"  ({'; '.join(latest['problems'])})" if latest and latest["level"] == "partial" else ""
+        why = f"  ({'; '.join(describe(p) for p in latest['problems'])})" if latest and latest["level"] == "partial" else ""
         print(_pad(f["name"], w) + cells + _pad(since(row, present) or "", 7) + flag + why)
 
 

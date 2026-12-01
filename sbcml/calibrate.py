@@ -19,7 +19,7 @@ from pathlib import Path
 
 import yaml
 
-from .judge import LEVEL_ZH, judge_soc
+from .judge import LEVEL_ZH, describe, judge_soc
 
 
 def _agrees(level: str, observed: str) -> bool:
@@ -61,7 +61,7 @@ def run_calibrate(root: Path, cache: Path, soc: str) -> int:
             agree += ok
             mark = "  " if ok else "✗ "
             print(f"  {mark}{names[fid]:<20} 判定 {LEVEL_ZH[cell['level']] or '空':<4} 实测 {observed}"
-                  + ("" if ok or not cell["problems"] else f"   ({'; '.join(cell['problems'])})"))
+                  + ("" if ok or not cell["problems"] else f"   ({'; '.join(describe(p) for p in cell['problems'])})"))
     if total:
         print(f"\naccuracy: {agree}/{total} = {agree / total:.0%}   (M0 gate: >= 90%)")
     else:

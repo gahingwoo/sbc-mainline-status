@@ -15,7 +15,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from . import kernel as K
-from .judge import judge_feature, load_features
+from .judge import describe, judge_feature, load_features
 from .kbuild import built_index
 
 
@@ -77,7 +77,7 @@ def run_kcheck(root: Path, cache: Path, work: Path, image: Path, tag: str, dtb_d
                 checked += 1
                 kb = judge_feature(feat, board, built)
                 if kb["level"] != "described":
-                    gaps[(fm["soc"], feat["name"], "; ".join(kb["problems"]))].append(name)
+                    gaps[(fm["soc"], feat["name"], "; ".join(describe(p) for p in kb["problems"]))].append(name)
 
     print(f"{image.name}: {len(built)} compatibles built; {checked} described features checked against {tag}\n")
     if not gaps:

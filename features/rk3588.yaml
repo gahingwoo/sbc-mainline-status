@@ -15,43 +15,51 @@ root_compatible: ["rockchip,rk3588", "rockchip,rk3588s", "rockchip,rk3582"]   # 
 
 features:
   - id: hdmi
-    name: HDMI 显示 (HDMI0)
+    name: HDMI output (HDMI0)
+    name_zh: HDMI 显示 (HDMI0)
     requires: [hdmi0, vop, "hdptxphy0|hdptxphy_hdmi0"]   # renamed in v6.15
 
   - id: hdmi1
-    name: HDMI 显示 (HDMI1)
+    name: HDMI output (HDMI1)
+    name_zh: HDMI 显示 (HDMI1)
     requires: [hdmi1, vop, hdptxphy1]
 
   - id: hdmi_audio
-    name: HDMI 音频
+    name: HDMI audio
+    name_zh: HDMI 音频
     any_of:
       - [hdmi0_sound, hdmi0]
       - [hdmi1_sound, hdmi1]
 
   - id: hdmi_rx
-    name: HDMI 输入
+    name: HDMI input
+    name_zh: HDMI 输入
     requires: [hdmi_receiver]
 
   - id: dp
     name: DisplayPort (USB-C)
+    name_zh: DisplayPort (USB-C)
     any_of:
       - [dp0, vop, usbdp_phy0]
       - [dp1, vop, usbdp_phy1]
 
   - id: edp
     name: eDP
+    name_zh: eDP
     any_of:
       - [edp0, vop, "hdptxphy0|hdptxphy_hdmi0"]
       - [edp1, vop, hdptxphy1]
 
   - id: dsi
     name: MIPI DSI
+    name_zh: MIPI DSI
     any_of:
       - [dsi0, vop, mipidcphy0]
       - [dsi1, vop, mipidcphy1]
 
   - id: camera
-    name: MIPI CSI 摄像头
+    name: MIPI CSI camera
+    name_zh: MIPI CSI 摄像头
     any_of:
       - [csi2, vicap]
       - [csi4, vicap]
@@ -59,11 +67,13 @@ features:
 
   - id: gpu
     name: GPU (Mali-G610)
+    name_zh: GPU (Mali-G610)
     requires: [gpu]
     flags: [needs_firmware]
 
   - id: vdec
-    name: 视频解码
+    name: Video decode
+    name_zh: 视频解码
     any_of:
       - [vdec0]
       - [vdec1]
@@ -71,29 +81,34 @@ features:
     flags: [needs_userspace]
 
   - id: venc
-    name: 视频编码
+    name: Video encode
+    name_zh: 视频编码
     requires: [vepu121_0]
     flags: [needs_userspace]
 
   - id: npu
     name: NPU
+    name_zh: NPU
     requires: [rknn_core_0]
     flags: [needs_userspace]
 
   - id: ethernet
-    name: 以太网 (SoC GMAC)   # a PCIe NIC (e.g. Rock 5B RTL8125) is not this
+    name: Ethernet (SoC GMAC)   # a PCIe NIC (e.g. Rock 5B RTL8125) is not this
+    name_zh: 以太网 (SoC GMAC)
     any_of:
       - [gmac0]
       - [gmac1]
 
   - id: pcie3
     name: PCIe 3.0
+    name_zh: PCIe 3.0
     any_of:
       - [pcie3x4, pcie30phy]
       - [pcie3x2, pcie30phy]
 
   - id: pcie2
     name: PCIe 2.0
+    name_zh: PCIe 2.0
     any_of:
       - [pcie2x1l0, combphy1_ps]
       - [pcie2x1l1, combphy2_psu]
@@ -101,6 +116,7 @@ features:
 
   - id: sata
     name: SATA
+    name_zh: SATA
     any_of:
       - [sata0, combphy0_ps]
       - [sata1, combphy1_ps]
@@ -108,6 +124,7 @@ features:
 
   - id: usb3
     name: USB 3
+    name_zh: USB 3
     any_of:
       - [usb_host0_xhci, usbdp_phy0]
       - [usb_host1_xhci, usbdp_phy1]
@@ -115,39 +132,48 @@ features:
 
   - id: usb2
     name: USB 2
+    name_zh: USB 2
     any_of:
       - [usb_host0_ehci, u2phy2]
       - [usb_host1_ehci, u2phy3]
 
   - id: usbc_pd
-    name: USB-C 供电协商
+    name: USB-C power delivery
+    name_zh: USB-C 供电协商
     board_node: {name_re: '^(usb-typec|typec|tcpc)@'}
 
   - id: emmc
     name: eMMC
+    name_zh: eMMC
     requires: [sdhci]
 
   - id: sd
-    name: SD 卡
+    name: SD card
+    name_zh: SD 卡
     requires: [sdmmc]
 
   - id: spi_flash
-    name: SPI Flash
+    name: SPI flash
+    name_zh: SPI Flash
     requires: [sfc]
 
   - id: sdio_wifi
-    name: SDIO (Wi-Fi 接口)
+    name: SDIO (Wi-Fi)
+    name_zh: SDIO (Wi-Fi 接口)
     requires: [sdio]
     flags: [needs_firmware]
 
   - id: rtc
     name: RTC
+    name_zh: RTC
     board_node: {name_re: '^rtc@'}
 
   - id: thermal
-    name: 温度传感
+    name: Thermal sensor
+    name_zh: 温度传感
     requires: [tsadc]
 
   - id: adc
     name: ADC
+    name_zh: ADC
     requires: [saradc]

@@ -17,12 +17,14 @@ from . import kernel as K
 from .drivers import index_drivers
 from .dts import board_dts_files, compile_dts
 
-SCHEMA = 1
+SCHEMA = 2  # 2: per-board "model"
 
 
 def scan_tag(repo: Path, tag: str, vendor: str, socs: list[str], cache_dir: Path, force: bool = False) -> Path:
     out = cache_dir / f"{tag}.json.gz"
     existing = json.loads(gzip.decompress(out.read_bytes())) if out.exists() and not force else None
+    if existing and existing.get("schema") != SCHEMA:
+        existing = None  # never merge boards scanned under an older format
     wanted_key = f"{vendor}:{','.join(sorted(socs))}"
     if existing and existing.get("schema") == SCHEMA and wanted_key in existing.get("scopes", []):
         print(f"[{tag}] cached", file=sys.stderr)
@@ -44,6 +46,7 @@ def scan_tag(repo: Path, tag: str, vendor: str, socs: list[str], cache_dir: Path
             continue
         errors.pop(rel, None)
         boards[rel] = {
+            "model": tree["model"],
             "root_compatible": tree["root_compatible"],
             "labels": tree["labels"],
             "nodes": {p: n for p, n in tree["nodes"].items() if n["compatible"]},

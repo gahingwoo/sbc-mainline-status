@@ -34,7 +34,7 @@ class JudgeRules(unittest.TestCase):
         b = board(dp="okay", vop="okay", usbdp_phy="disabled")
         r = judge_feature(DP, b, DRV)
         self.assertEqual(r["level"], "partial")
-        self.assertIn("usbdp_phy: 未启用", r["problems"])
+        self.assertIn({"kind": "disabled", "node": "usbdp_phy"}, r["problems"])
 
     def test_no_driver_is_partial(self):
         b = board(edp="okay", vop="okay")

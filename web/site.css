@@ -1,0 +1,229 @@
+/* Site rules on top of PatternFly 6 (web/patternfly/). PatternFly does the
+   components; this file holds the shell the other projects share (mabc-ws,
+   gahingwoo.com, EzySpeech's shell.css) and the few things the matrix needs.
+   Every value is a PatternFly token. Keep it short. */
+
+/* Red Hat Display ships as a variable font covering 300..900, but PatternFly
+   only declares 600..800. Declare the full range so headings can be light. */
+@font-face {
+  font-family: "Red Hat Display";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: fallback;
+  src: url("patternfly/assets/fonts/RedHatDisplay/RedHatDisplayVF.woff2") format("woff2-variations");
+}
+
+/* ---- shell: PatternFly's own, as Cockpit runs it -------------------------- */
+html, body { height: 100%; overflow: hidden; }
+
+.brand { display: flex; align-items: center; gap: var(--pf-t--global--spacer--sm); text-decoration: none; }
+.brand:hover { text-decoration: none; }
+.brand-name {
+  font-family: var(--pf-t--global--font--family--heading);
+  font-size: var(--pf-t--global--font--size--heading--sm);
+  color: var(--pf-t--global--text--color--regular);
+  white-space: nowrap;
+}
+.brand:hover .brand-name { color: var(--pf-t--global--text--color--link--hover); }
+.pf-v6-c-masthead__content { display: flex; align-items: center; justify-content: flex-end; gap: var(--pf-t--global--spacer--sm); flex-wrap: nowrap; }
+/* The logo slot is sized for an image (11.8rem); the brand here is a word. */
+.pf-v6-c-masthead { position: relative; --pf-v6-c-masthead__logo--Width: auto; }
+.theme-toggle .icon-sun { display: none; }
+html.pf-v6-theme-dark .theme-toggle .icon-sun { display: inline-block; }
+html.pf-v6-theme-dark .theme-toggle .icon-moon { display: none; }
+
+.pf-v6-c-page { --pf-v6-c-page--section--m-limit-width--MaxWidth: none; }
+/* Grid and flex items default to min-width: auto, so one wide table (the
+   matrix) widened the whole content column past the screen instead of
+   scrolling inside its card. The width comes from the viewport. */
+.pf-v6-c-page__main-container, .pf-v6-c-page__main, .pf-v6-c-page__main-section,
+.pf-v6-c-page__main-body, .page-content, .section, .pf-v6-c-card, .pf-v6-c-card__body { min-width: 0; }
+.pf-v6-c-page__main-section.pf-m-limit-width > .pf-v6-c-page__main-body { width: 100%; }
+.pf-v6-c-page__main { scroll-behavior: smooth; }
+.pf-v6-c-page__main > .pf-v6-c-page__main-section:first-child { --pf-v6-c-page__main-section--PaddingBlockStart: var(--pf-t--global--spacer--2xl); }
+.pf-v6-c-page__main > .pf-v6-c-page__main-section:last-child { --pf-v6-c-page__main-section--PaddingBlockEnd: var(--pf-t--global--spacer--2xl); }
+
+/* A page that is read stops short of the screen; the board list is scanned
+   like a dashboard and fills it. */
+.doc-page { --pf-v6-c-page--section--m-limit-width--MaxWidth: 76rem; }
+.doc-page .pf-v6-c-page__main-body { margin-inline: auto; }
+
+/* The sidebar lies over the content below xl; the backdrop dims what is
+   behind it, just under the panel. */
+.site-backdrop {
+  --pf-v6-c-backdrop--ZIndex: calc(var(--pf-t--global--z-index--sm) - 1);
+  opacity: 0;
+  transition: opacity var(--pf-t--global--motion--duration--fade--default, 0.2s) var(--pf-t--global--motion--timing-function--decelerate, ease);
+}
+.site-backdrop.is-on { opacity: 1; }
+.site-backdrop { touch-action: none; overscroll-behavior: contain; }
+@media (min-width: 75rem) { .site-backdrop { display: none !important; } }
+
+/* Below xl the document scrolls, so the browser's own gestures work; the
+   masthead stays by being sticky and the drawer is pinned under it. */
+@media (max-width: 74.99rem) {
+  html, body { height: auto; min-height: 100%; overflow: visible; }
+  .pf-v6-c-page { height: auto; min-height: 100dvh; }
+  .pf-v6-c-page__main-container, .pf-v6-c-page__main { height: auto; max-height: none; overflow: visible; }
+  .pf-v6-c-masthead { position: sticky; top: 0; z-index: var(--pf-t--global--z-index--md); }
+  .pf-v6-c-page__sidebar { position: fixed; inset-block-start: var(--masthead-h, 4.5rem); inset-block-end: 0; height: auto; }
+  .pf-v6-c-button.pf-m-hamburger { --pf-v6-c-button--hamburger-icon--TransitionDuration: var(--pf-t--global--motion--duration--slide-in--default); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-v6-c-page__main, html { scroll-behavior: auto; }
+  .site-backdrop, .rail-marker { transition: none; }
+}
+
+/* ---- page head, sections, cards ------------------------------------------- */
+.page-head { margin-block-end: var(--pf-t--global--spacer--xl); }
+.page-title {
+  margin: 0;
+  font-family: var(--pf-t--global--font--family--heading);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.25;
+}
+.page-title .subtitle {
+  margin-inline-start: var(--pf-t--global--spacer--md);
+  font-family: var(--pf-t--global--font--family--body);
+  font-size: 1.125rem;
+  font-weight: 400;
+  color: var(--pf-t--global--text--color--subtle);
+}
+@media (max-width: 40rem) {
+  .page-title .subtitle { display: block; margin-inline-start: 0; margin-block-start: 2px; }
+}
+.page-lead { margin: var(--pf-t--global--spacer--sm) 0 0; max-width: 789px; color: var(--pf-t--global--text--color--subtle); }
+
+.section { margin-block-start: var(--pf-t--global--spacer--gap--group-to-group--vertical--default); scroll-margin-top: var(--pf-t--global--spacer--md); }
+.section:first-child { margin-block-start: 0; }
+.pf-v6-c-card {
+  --pf-v6-c-card--first-child--PaddingBlockStart: var(--pf-t--global--spacer--xl);
+  --pf-v6-c-card--child--PaddingInlineStart: var(--pf-t--global--spacer--xl);
+  --pf-v6-c-card--child--PaddingInlineEnd: var(--pf-t--global--spacer--xl);
+  --pf-v6-c-card--last-child--PaddingBlockEnd: var(--pf-t--global--spacer--xl);
+}
+.pf-v6-c-card__title-text { font-size: 1.375rem; font-weight: 400; line-height: 1.3; }
+.pf-v6-c-card__title-text .count { margin-inline-start: var(--pf-t--global--spacer--sm); font-size: 1rem; color: var(--pf-t--global--text--color--subtle); }
+.pf-v6-c-card__body { font-size: 1rem; line-height: 1.5; }
+.card-note { margin: 0 0 var(--pf-t--global--spacer--md); max-width: 789px; color: var(--pf-t--global--text--color--subtle); }
+
+/* Key and value rows with hairlines, as Cockpit lays out system information. */
+.kv {
+  --pf-v6-c-description-list--RowGap: 0;
+  --pf-v6-c-description-list--m-horizontal__term--width: minmax(0, 11rem);
+  --pf-v6-c-description-list--GridTemplateColumns--width: minmax(0, 1fr);
+}
+.kv .pf-v6-c-description-list__group {
+  padding-block: 0.625rem;
+  border-block-end: var(--pf-t--global--border--width--divider--default) solid var(--pf-t--global--border--color--default);
+}
+.kv .pf-v6-c-description-list__group:first-child { padding-block-start: 0; }
+.kv .pf-v6-c-description-list__group:last-child { padding-block-end: 0; border-block-end: 0; }
+.kv .pf-v6-c-description-list__term .pf-v6-c-description-list__text { font-weight: 400; overflow-wrap: normal; }
+.kv .pf-v6-c-description-list__text { font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; }
+.meta { display: block; margin-block-start: 2px; color: var(--pf-t--global--text--color--subtle); }
+.kv + .kv { margin-block-start: var(--pf-t--global--spacer--lg); padding-block-start: var(--pf-t--global--spacer--lg);
+  border-block-start: var(--pf-t--global--border--width--divider--default) solid var(--pf-t--global--border--color--default); }
+.plain-list { margin: 0; padding: 0; list-style: none; }
+.plain-list li + li { margin-block-start: 2px; }
+code { font-family: var(--pf-t--global--font--family--mono); font-size: 0.875em; overflow-wrap: anywhere; }
+
+/* ---- on this page ---------------------------------------------------------- */
+.page-rail { margin-block-end: var(--pf-t--global--spacer--md); }
+.page-rail .pf-v6-c-jump-links__label { font-family: var(--pf-t--global--font--family--heading); color: var(--pf-t--global--text--color--subtle); }
+.page-rail .pf-v6-c-jump-links__toggle .pf-v6-c-button { padding-inline-start: 0; }
+@media (max-width: 74.99rem) {
+  .page-rail .pf-v6-c-jump-links:not(.pf-m-expanded) .pf-v6-c-jump-links__list { display: none; }
+}
+@media (min-width: 75rem) {
+  .with-rail .pf-v6-c-page__main-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    column-gap: var(--pf-t--global--spacer--xl);
+    align-items: start;
+  }
+  .page-content { grid-column: 1; grid-row: 1; min-width: 0; }
+  .page-rail {
+    grid-column: 2; grid-row: 1;
+    position: sticky; inset-block-start: var(--pf-t--global--spacer--md);
+    margin-block-end: 0;
+    max-height: calc(100dvh - var(--pf-t--global--spacer--3xl));
+    overflow-y: auto;
+  }
+}
+/* One marker slides between items instead of each item drawing its own. */
+.pf-v6-c-jump-links__list { position: relative; }
+.rail-marker {
+  position: absolute; inset-inline-start: 0; top: 0;
+  width: var(--pf-t--global--border--width--extra-strong); height: 0;
+  border-radius: var(--pf-t--global--border--radius--small);
+  background: var(--pf-t--global--border--color--brand--default);
+  opacity: 0;
+  transition: transform var(--pf-t--global--motion--duration--sm, 0.2s) var(--pf-t--global--motion--timing-function--default, ease),
+              height var(--pf-t--global--motion--duration--sm, 0.2s) var(--pf-t--global--motion--timing-function--default, ease),
+              opacity var(--pf-t--global--motion--duration--sm, 0.2s) linear;
+}
+.rail-marker.is-on { opacity: 1; }
+.has-rail-marker .pf-v6-c-jump-links__item.pf-m-current > .pf-v6-c-jump-links__link {
+  --pf-v6-c-jump-links__item--m-current__link--before--BorderInlineStartWidth: 0;
+}
+
+/* ---- board list ------------------------------------------------------------ */
+/* The filter row sits inside the card, lined up with the text. */
+.card-toolbar { --pf-v6-c-toolbar--PaddingBlockStart: 0; --pf-v6-c-toolbar--BackgroundColor: transparent; padding: 0; margin-block-end: var(--pf-t--global--spacer--md); }
+.card-toolbar .pf-v6-c-toolbar__content { padding-inline: 0; }
+.card-toolbar .pf-v6-c-toolbar__content-section { flex-wrap: wrap; row-gap: var(--pf-t--global--spacer--sm); }
+.card-toolbar .search-item { flex: 1 1 16rem; max-width: 24rem; }
+.card-toolbar .result-count { margin-inline-start: auto; color: var(--pf-t--global--text--color--subtle); align-self: center; }
+.no-js .card-toolbar { display: none; }
+tr[hidden], .pf-v6-c-empty-state[hidden] { display: none; }
+
+@media (min-width: 48rem) {
+  .board-table td.nowrap-md, .board-table th.nowrap-md { white-space: nowrap; }
+}
+
+/* ---- matrix ---------------------------------------------------------------- */
+/* A matrix stays a matrix at any width: it scrolls sideways inside the card
+   with the first column held, rather than stacking into cards (grid-md). */
+.matrix-wrap { --pf-v6-c-scroll-inner-wrapper--MaxHeight: none; border: var(--pf-t--global--border--width--divider--default) solid var(--pf-t--global--border--color--default); border-radius: var(--pf-t--global--border--radius--small); }
+.matrix { --pf-v6-c-table__sticky-cell--MinWidth--base: 11rem; }
+.matrix th, .matrix td { white-space: nowrap; }
+.matrix .pf-v6-c-table__sticky-cell { background: var(--pf-t--global--background--color--primary--default); width: 13rem; max-width: 13rem; white-space: normal; }
+.matrix .hint { display: block; font-size: var(--pf-t--global--font--size--body--sm); color: var(--pf-t--global--text--color--subtle); }
+.matrix td.level-disabled, .matrix td.level-absent { color: var(--pf-t--global--text--color--subtle); }
+.matrix thead th.col-feature { white-space: normal; min-width: 6rem; max-width: 9rem; vertical-align: bottom; }
+.matrix a { text-decoration: none; }
+
+/* ---- board page feature table --------------------------------------------- */
+.feature-table th .hint { display: block; font-size: var(--pf-t--global--font--size--body--sm); color: var(--pf-t--global--text--color--subtle); font-weight: 400; }
+.feature-table td.level-disabled, .feature-table td.level-absent { color: var(--pf-t--global--text--color--subtle); }
+.feature-table td.history { color: var(--pf-t--global--text--color--subtle); }
+@media (min-width: 48rem) {
+  .feature-table tbody th { min-width: 12rem; }
+  .feature-table td.nowrap-md, .feature-table th.nowrap-md { white-space: nowrap; }
+}
+
+/* On a phone the matrix's held column and the card's padding leave little
+   room for the cells; both give some back. */
+@media (max-width: 47.99rem) {
+  .matrix { --pf-v6-c-table__sticky-cell--MinWidth--base: 7.5rem; }
+  .pf-v6-c-card {
+    --pf-v6-c-card--first-child--PaddingBlockStart: var(--pf-t--global--spacer--lg);
+    --pf-v6-c-card--child--PaddingInlineStart: var(--pf-t--global--spacer--md);
+    --pf-v6-c-card--child--PaddingInlineEnd: var(--pf-t--global--spacer--md);
+    --pf-v6-c-card--last-child--PaddingBlockEnd: var(--pf-t--global--spacer--lg);
+  }
+}
+
+/* Stacked (below md), each feature is a small card: its name is the card's
+   heading rather than a "Feature" row, and an empty Since or Changes takes
+   no line. */
+@media (max-width: 47.99rem) {
+  .feature-table .feature-name { font-weight: var(--pf-t--global--font--weight--body--bold); }
+  .feature-table td:empty { display: none; }
+}
+
+/* PatternFly's base zeroes paragraph margins; prose in a card needs them. */
+.pf-v6-c-card__body p + p { margin-block-start: var(--pf-t--global--spacer--sm); }
+.pf-v6-c-card__body p + .kv { margin-block-start: var(--pf-t--global--spacer--lg); }
