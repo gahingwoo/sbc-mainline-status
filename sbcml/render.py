@@ -40,7 +40,7 @@ T = {
         "meta_releases": "What each mainline kernel release from v6.1 to {tag} added for these boards: new boards, and features newly described.",
         "meta_finder": "Find a single-board computer by the features mainline Linux describes for it.",
         "meta_about": "How SBC Mainline judges a feature: the board's device tree compiled as the kernel builds it, and an in-tree driver for every node.",
-        "lang_dialog": "Display language", "search_web": "Search the web", "select": "Select", "cancel": "Cancel", "close": "Close", "github_repo": "Source on GitHub", "contact": "Contact", "source": "Source",
+        "search_site": "Search boards, SoCs and pages", "search_close": "Close search", "search_results": "Search results", "search_none": "No match for", "search_soc": "SoC", "search_page": "Page", "search_armbian_only": "Armbian only", "lang_dialog": "Display language", "search_web": "Search the web", "select": "Select", "cancel": "Cancel", "close": "Close", "github_repo": "Source on GitHub", "contact": "Contact", "source": "Source",
         "foot_pages": "Pages", "foot_data": "Data", "foot_about": "Which features the mainline kernel describes, board by board, generated from the kernel source and armbian/build.",
         "foot_write": "Write about any of it, including to say that something here is wrong.",
         "copyright": "Copyright", "view_source": "View page source", "about_site": "About this site",
@@ -168,7 +168,7 @@ T = {
         "meta_releases": "从 v6.1 到 {tag}，每个主线内核版本给这些板子带来了什么：新板子，以及新描述的功能。",
         "meta_finder": "按主线 Linux 描述的功能找单板电脑。",
         "meta_about": "SBC Mainline 怎么判断一个功能：像内核构建那样编译板子的设备树，并且每个节点都有内核里的驱动匹配。",
-        "lang_dialog": "显示语言", "search_web": "在网上搜索", "select": "选择", "cancel": "取消", "close": "关闭", "github_repo": "GitHub 上的源代码", "contact": "联系", "source": "源代码",
+        "search_site": "搜索板子、SoC 和页面", "search_close": "关闭搜索", "search_results": "搜索结果", "search_none": "没有匹配", "search_soc": "SoC", "search_page": "页面", "search_armbian_only": "仅 Armbian", "lang_dialog": "显示语言", "search_web": "在网上搜索", "select": "选择", "cancel": "取消", "close": "关闭", "github_repo": "GitHub 上的源代码", "contact": "联系", "source": "源代码",
         "foot_pages": "页面", "foot_data": "数据", "foot_about": "按板子列出主线内核描述了哪些功能，由内核源码和 armbian/build 自动生成。",
         "foot_write": "关于这里的任何内容都欢迎来信，包括指出哪里写错了。",
         "copyright": "版权所有", "view_source": "查看页面源代码", "about_site": "关于本站",
@@ -563,6 +563,63 @@ class Site:
       </section>
 """
 
+    def search_box(self, lang: str, rel: str) -> str:
+        """patternfly.org's masthead search, as gahingwoo.com has it: an icon
+        that expands into an input, results in a menu below. The index
+        (data/search-<lang>.json) is fetched the first time it is used."""
+        t = T[lang]
+        index = f"{self.up(lang, rel)}data/search-{lang}.json?v={self.search_ver}"
+        return f"""<div class="search-slot">
+      <div class="pf-v6-c-input-group pf-m-search-expandable pf-m-plain site-search" id="site-search">
+        <div class="pf-v6-c-input-group__item pf-m-search-input">
+          <div class="pf-v6-c-text-input-group">
+            <div class="pf-v6-c-text-input-group__main pf-m-icon">
+              <span class="pf-v6-c-text-input-group__text">
+                <span class="pf-v6-c-text-input-group__icon">{ICON_SEARCH}</span>
+                <input class="pf-v6-c-text-input-group__text-input" type="text" id="search-input" placeholder="{e(t['search_site'])}" autocomplete="off" spellcheck="false" aria-label="{e(t['search_site'])}" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" data-index="{e(index)}" data-none="{e(t['search_none'])}">
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="pf-v6-c-input-group__item pf-m-search-expand pf-m-plain">
+          <button class="pf-v6-c-button pf-m-plain" type="button" id="search-open" aria-label="{e(t['search_site'])}" aria-expanded="false"><span class="pf-v6-c-button__icon">{ICON_SEARCH}</span></button>
+        </div>
+        <div class="pf-v6-c-input-group__item pf-m-search-action pf-m-plain">
+          <button class="pf-v6-c-button pf-m-plain" type="button" id="search-close" aria-label="{e(t['search_close'])}"><span class="pf-v6-c-button__icon">{ICON_CLOSE}</span></button>
+        </div>
+      </div>
+      <div class="pf-v6-c-menu search-results" id="search-results" hidden>
+        <div class="pf-v6-c-menu__content">
+          <ul class="pf-v6-c-menu__list" role="listbox" aria-label="{e(t['search_results'])}" id="search-list"></ul>
+        </div>
+      </div>
+      </div>"""
+
+    def search_index(self, lang: str) -> list[dict]:
+        """One record per thing worth finding: t title, u link (from the site
+        root), p where it is, s a line shown under it, x more words that match
+        but are not shown (ids, vendor, compatible strings)."""
+        t, d = T[lang], self.d
+        url = lambda rel: "/" + self.page_path(lang, rel)
+        out = [{"t": t[k], "u": url(r), "p": t["search_page"], "x": ""} for k, r in
+               [("boards", ""), ("finder", "finder/"), ("releases", "releases/"), ("about_title", "about/")]]
+        for vendor, socs in self.vendors().items():
+            out.append({"t": VENDOR_NAMES.get(vendor, vendor.title()), "u": url(f"vendor/{vendor}/"),
+                        "p": t["search_page"], "x": " ".join(socs)})
+        for soc in d["features"]:
+            n = sum(1 for b in d["boards"] if b["soc_family"] == soc)
+            out.append({"t": self.soc_name(soc), "u": url(f"soc/{soc}/"), "p": t["search_soc"], "x": f"{soc} {n}"})
+        for r in d.get("releases", []):
+            out.append({"t": r["tag"], "u": url("releases/") + "#r-" + r["tag"].replace(".", "-"), "p": t["releases"], "x": ""})
+        for b in d["boards"]:
+            arm = [a.get("name") or a["id"] for a in b.get("armbian") or []]
+            out.append({"t": b["model"] or b["id"], "u": url(f"board/{b['id']}/"), "p": f"{t['col_board']} · {b['soc'].upper()}",
+                        "s": ("Armbian: " + ", ".join(arm)) if arm else "",
+                        "x": f"{b['id']} {b.get('vendor') or ''} {' '.join(b['compatible'])} {' '.join(a['id'] for a in b.get('armbian') or [])}"})
+        for a in d.get("armbian_only", []):
+            out.append({"t": a.get("name") or a["id"], "u": a.get("page") or "", "p": t["search_armbian_only"], "x": a["id"]})
+        return [r for r in out if r["u"]]
+
     def lang_dialog(self, lang: str, rel: str) -> str:
         """Cockpit's display language dialog: a menu of languages, each in its
         own name, the current one ticked; Select goes to this page in it."""
@@ -693,6 +750,7 @@ class Site:
       </div>
     </div>
     <div class="pf-v6-c-masthead__content">
+      {self.search_box(lang, rel)}
       <a class="pf-v6-c-button pf-m-plain lang-button" id="lang-open" href="{e(other_href)}" aria-haspopup="dialog" aria-label="{e(t['lang_dialog'])}: {e(LANG_NAMES[lang])}"><span class="pf-v6-c-button__icon pf-m-start">{ICON_GLOBE}</span><span class="pf-v6-c-button__text">{e(LANG_NAMES[lang])}</span></a>
       <a class="pf-v6-c-button pf-m-plain" href="{e(REPO)}" aria-label="{e(t['github_repo'])}" title="{e(t['github_repo'])}"><span class="pf-v6-c-button__icon">{ICON_GITHUB}</span></a>
       <button class="pf-v6-c-button pf-m-plain theme-toggle" id="theme-toggle" type="button" aria-label="{e(t['theme'])}">
@@ -1365,6 +1423,11 @@ class Site:
         (self.out / "data/boards.json").write_text(json.dumps(self.d, ensure_ascii=False))
         log = self.root_data / "changelog.json"
         (self.out / "data/changelog.json").write_text(log.read_text() if log.exists() else "[]\n")
+        # search indexes first: every page's masthead names their version
+        idx = {lang: json.dumps(self.search_index(lang), ensure_ascii=False, separators=(",", ":")) for lang in LANGS}
+        self.search_ver = hashlib.sha256("".join(idx.values()).encode()).hexdigest()[:10]
+        for lang, text in idx.items():
+            (self.out / f"data/search-{lang}.json").write_text(text)
         n = 0
         for lang in LANGS:
             self.home(lang)
