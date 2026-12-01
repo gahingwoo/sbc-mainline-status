@@ -65,7 +65,7 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "Vendor", "filter_armbian": "Armbian support", "filter_search": "Search",
         "filter_cover": "Mainline covers Armbian", "cover_opts": {"covers": "Covers", "missing": "Missing features", "unknown": "Cannot say"},
         "cov_term": "Mainline covers Armbian",
-        "vendor_notes": {"broadcom": "Most Raspberry Pi users run the Raspberry Pi kernel (github.com/raspberrypi/linux), not mainline; so does Armbian's Raspberry Pi image. This page is about mainline: what runs without that kernel."},
+        "vendor_notes": {"broadcom": "Most Raspberry Pi users run the Raspberry Pi kernel (github.com/raspberrypi/linux), not mainline; so does Armbian's Raspberry Pi image. This page is about mainline: what runs without that kernel. In the Raspberry Pi kernel's own trees, display and GPU are off; its firmware turns them on with overlays named in config.txt (vc4-kms-v3d), which this site does not apply, so on Armbian's branches those read Not enabled."},
         "drv_line": "Drivers: {items}.", "drv_item": "{what} {driver}", "drv_mesa": "Mesa {v} on for {model}", "drv_mesa_first": "Mesa {v} or earlier for {model}",
         "drv_mesa_npu": "Mesa {v} on, through Teflon", "drv_video": "video is V4L2: players use it through GStreamer or FFmpeg, not Mesa",
         "drv_row": "Kernel drivers",
@@ -128,6 +128,7 @@ T = {
         "cov_no": "Not yet. Mainline {tag} still lacks: {items}.",
         "cov_item": "{feature} (only in {branches})",
         "cov_unknown": "Cannot say: Armbian has no vendor kernel for this board, so what hardware it has is not known.",
+        "cov_too_few": "Cannot say: Armbian's vendor tree for this board describes fewer than {n} features, too few to show what hardware it has.",
         "cov_scope": "Checks device tree nodes and drivers only; Armbian's patches to driver code are not seen.",
         "clear_filters": "Clear all filters", "remove_filter": "Remove filter",
         "sort_label": "Sort",
@@ -148,7 +149,7 @@ T = {
         "armbian_only": "In Armbian, not paired with mainline",
         "armbian_only_note": "Armbian builds these, and no mainline device tree could be paired with them. The last column says why: most have a tree of Armbian's own that mainline does not carry; a few boot a mainline tree whose name is not plainly theirs, so they are not paired on a guess.",
         "col_why": "Why", "chassis": {"handset": "phone or handheld", "tablet": "tablet", "laptop": "laptop", "convertible": "convertible", "watch": "watch",
-                    "battery": "battery-powered device (its tree describes the battery)", "gamepad": "handheld console (its tree describes a game controller)",
+                    "battery": "battery-powered device (its tree describes the battery)", "keyboard": "laptop (its tree describes a built-in keyboard)", "gamepad": "handheld console (its tree describes a game controller)",
                     "screen": "device with its own screen (its tree describes a panel made for it)"}, "why_own_tree": "Armbian's tree {tree} is not in mainline",
         "why_uboot_tree": "boots mainline's {tree}, under another name: not paired", "why_none": "no tree named for it",
         "why_not_sbc": "mainline's {tree} is a {chassis}, not a board: outside this site",
@@ -240,6 +241,7 @@ T = {
             ("1p", "The same board under another SoC name of its family (rk3588s-radxa-e52c is rk3582-radxa-e52c), when only one fits."),
             ("u", "The file names no tree, so U-Boot's default is the one it boots: its BOOTCONFIG defconfig in mainline U-Boot names it, and that tree is plainly this board (the same model codes; Armbian often borrows a sibling's U-Boot)."),
             ("c", "The board's product names begin mainline models of the same maker and SoC: one Armbian file can cover several trees (Orange Pi 3B v1.1 and v2.1; NanoPi R6S and R6C). A model named exactly wins over its variants."),
+            ("m", "One image for a maker's whole line: the file names no tree and its product name is the maker's compatible prefix (Raspberry Pi: raspberrypi), so every tree of that maker in its vendor directory; each is compared where the kernel package ships its dtb."),
             ("2", "Its name is plainly one tree's: same SoC, its model codes, and well ahead of the next."),
             ("override", "overrides.yaml, for what the data cannot say (a board sold under two names)."),
         ],
@@ -311,7 +313,7 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "厂商", "filter_armbian": "Armbian 支持", "filter_search": "搜索",
         "filter_cover": "主线覆盖 Armbian", "cover_opts": {"covers": "已覆盖", "missing": "还差功能", "unknown": "无法判断"},
         "cov_term": "主线覆盖 Armbian",
-        "vendor_notes": {"broadcom": "大多数树莓派用户用的是树莓派自己的内核（github.com/raspberrypi/linux），不是主线；Armbian 的树莓派镜像也用它。本页只看主线：不用那个内核时能用什么。"},
+        "vendor_notes": {"broadcom": "大多数树莓派用户用的是树莓派自己的内核（github.com/raspberrypi/linux），不是主线；Armbian 的树莓派镜像也用它。本页只看主线：不用那个内核时能用什么。树莓派内核自己的设备树里，显示和 GPU 默认是关的，由固件按 config.txt 里写的 overlay（vc4-kms-v3d）打开；本站不叠加 overlay，所以 Armbian 各分支这两项显示为“未启用”。"},
         "drv_line": "驱动：{items}。", "drv_item": "{what} {driver}", "drv_mesa": "Mesa {v} 起支持 {model}", "drv_mesa_first": "Mesa {v} 或更早就支持 {model}",
         "drv_mesa_npu": "Mesa {v} 起，经由 Teflon", "drv_video": "视频走 V4L2，播放器经由 GStreamer 或 FFmpeg 使用，和 Mesa 无关",
         "drv_row": "内核驱动",
@@ -374,6 +376,7 @@ T = {
         "cov_no": "还没有。主线 {tag} 还差：{items}。",
         "cov_item": "{feature}（只在 {branches} 里有）",
         "cov_unknown": "无法判断：Armbian 没有这块板的 vendor 内核可以对照，不知道板子实际有哪些硬件。",
+        "cov_too_few": "无法判断：Armbian 这块板的 vendor 设备树描述的功能不到 {n} 个，不足以说明板子有哪些硬件。",
         "cov_scope": "只检查设备树节点和驱动在不在，看不到 Armbian 对驱动代码本身打的补丁。",
         "clear_filters": "清除全部筛选", "remove_filter": "移除筛选",
         "sort_label": "排序",
@@ -394,7 +397,7 @@ T = {
         "armbian_only": "Armbian 支持但没有配上主线",
         "armbian_only_note": "Armbian 为这些板子构建镜像，但没有能配上的主线设备树。最后一列写原因：多数是 Armbian 用自己的设备树，主线里没有；少数启动时用的是主线的某个设备树，但名字对不上，不靠猜来配对。",
         "col_why": "原因", "chassis": {"handset": "手机或掌机", "tablet": "平板", "laptop": "笔记本", "convertible": "二合一", "watch": "手表",
-                    "battery": "带电池的整机（设备树描述了电池）", "gamepad": "游戏掌机（设备树描述了摇杆）",
+                    "battery": "带电池的整机（设备树描述了电池）", "keyboard": "笔记本（设备树描述了内置键盘）", "gamepad": "游戏掌机（设备树描述了摇杆）",
                     "screen": "自带屏幕的整机（设备树描述了专为它做的屏）"}, "why_own_tree": "Armbian 自己的设备树 {tree} 主线里没有",
         "why_uboot_tree": "启动用主线的 {tree}，但名字对不上，未配对", "why_none": "没有指定设备树",
         "why_not_sbc": "主线的 {tree} 是{chassis}，不是开发板，不在本站范围",
@@ -486,6 +489,7 @@ T = {
             ("1p", "同一块板子在同系列另一个 SoC 名下（rk3588s-radxa-e52c 就是 rk3582-radxa-e52c），只有一个对得上时。"),
             ("u", "板子文件没指定设备树，所以启动用的是 U-Boot 默认的那个：它的 BOOTCONFIG 在主线 U-Boot 里指定了这个设备树，并且明显就是这块板子（型号代码相同；Armbian 常借用相近板子的 U-Boot）。"),
             ("c", "板子的产品名是同一厂商、同一 SoC 的主线型号的开头：一个 Armbian 文件可以对应几个设备树（Orange Pi 3B 的 v1.1 和 v2.1；NanoPi R6S 和 R6C）。有完全同名的就只取那个。"),
+            ("m", "一个镜像对应一家厂商的整条产品线：板子文件没指定设备树，产品名本身就是厂商的 compatible 前缀（Raspberry Pi：raspberrypi），于是对应这家厂商在该目录下的所有设备树；内核包里带了同名 dtb 的才做对比。"),
             ("2", "名字明显就是某一个设备树：SoC 相同、型号代码相同、并且远高于第二名。"),
             ("override", "overrides.yaml，用于数据说明不了的事实（同一块板子用两个名字卖）。"),
         ],
@@ -585,7 +589,7 @@ SITE_URL = "https://sbc-mainline.gahingwoo.com/"
 OG_CARD = ("assets/og-card.png", 1200, 630)
 # PatternFly 6 expandable nav: a down chevron, turned -180deg when open.
 ICON_NAV_TOGGLE = _SORT["angle-down"]
-VENDOR_NAMES = {"rockchip": "Rockchip", "allwinner": "Allwinner", "amlogic": "Amlogic", "broadcom": "Broadcom"}
+VENDOR_NAMES = {"rockchip": "Rockchip", "allwinner": "Allwinner", "amlogic": "Amlogic", "broadcom": "Broadcom", "mediatek": "MediaTek"}
 
 
 # What a reader asks for, mapped to the feature ids of every SoC map. A board
@@ -616,7 +620,12 @@ FINDER_NEEDS = [
 AW_YEAR = {"a523": 2023, "h616": 2020, "a100": 2020, "h6": 2017, "h5": 2016, "a64": 2015,
            "a9": 2025, "s7d": 2025, "s7": 2025, "s6": 2025, "a5": 2024, "a4": 2024, "c3": 2023, "t7": 2022, "s4": 2022,
            "a1": 2020, "sm1": 2019, "g12b": 2019, "g12a": 2018, "axg": 2017, "gxm": 2016, "gxlx": 2016, "gxl": 2016, "gxbb": 2015,
-           "bcm2712": 2023, "bcm2711": 2019, "bcm2837": 2016}
+           "bcm2712": 2023, "bcm2711": 2019, "bcm2837": 2016,
+           # MediaTek: for order only, newest first (not shown)
+           "mt7988a": 2023, "mt8390": 2023, "mt8370": 2023, "mt8395": 2022, "mt7981b": 2022, "mt8188": 2022,
+           "mt7986a": 2021, "mt7986b": 2021, "mt8195": 2021, "mt8186": 2021, "mt8192": 2020, "mt8365": 2020,
+           "mt6779": 2019, "mt8183": 2018, "mt8516": 2018, "mt8167": 2018, "mt7622": 2017, "mt6797": 2016,
+           "mt6795": 2015, "mt8173": 2015}
 
 
 def _text_w(text: str) -> int:
@@ -1024,6 +1033,16 @@ class Site:
     try {{ saved = localStorage.getItem('theme'); }} catch (e) {{}}
     if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) r.classList.add('pf-v6-theme-dark');
   }})();
+  // Arriving from another of this site's pages, the sidebar's current-item
+  // bar grows in as PatternFly's does when an item is clicked, rather than
+  // fading with the rest of the page (site.css has the animation; as on
+  // gahingwoo.com).
+  addEventListener('pagereveal', function (e) {{
+    if (!e.viewTransition) return;
+    var root = document.documentElement;
+    root.classList.add('nav-accent-enter');
+    setTimeout(function () {{ root.classList.remove('nav-accent-enter'); }}, 1000);
+  }});
 </script>
 <link rel="stylesheet" href="{e(self.asset(lang, rel, 'patternfly/patternfly-site.css'))}">
 <link rel="stylesheet" href="{e(self.asset(lang, rel, 'site.css'))}">
@@ -1111,7 +1130,8 @@ class Site:
             items = t["list_sep"].join(t["cov_item"].format(feature=names.get(m["feature"], m["feature"]), branches=branches(m["branches"])) for m in c["missing"])
             text = e(t["cov_no"].format(tag=self.tag, items=items))
         else:
-            return e(t["cov_unknown"])
+            from .build import COVER_MIN
+            return e(t["cov_too_few"].format(n=COVER_MIN) if c.get("why") == "too_few" else t["cov_unknown"])
         return text + f'<span class="meta">{e(t["cov_scope"])}</span>'
 
     def issue_url(self, b: dict, template: str, kind: str, feature: str = "", release: str = "") -> str:
@@ -2060,7 +2080,16 @@ class Site:
                 cells.append(cell(text, [c["node"] for c in cs]))
             if any(">—<" not in c for c in cells):
                 rows.append(row(lvl, cells))
-        rows.append(row("gpu", [cell(e(specs[x]["gpu"]["model"]) if specs[x].get("gpu") else "", [specs[x]["gpu"]["node"]] if (specs[x].get("gpu") or {}).get("node") else []) for x in names]))
+        # the model where the map names one; else the GPU node's compatible,
+        # as the tree has it (derived maps call it just "GPU")
+        gpu_compat = next((d["compatible"] for d in ((self.d.get("accel") or {}).get(soc, {}).get("gpu") or [])), None)
+
+        def gpu_cell(x):
+            g = specs[x].get("gpu") or {}
+            if g.get("model") and g["model"] != "GPU":
+                return cell(e(g["model"]), [g["node"]] if g.get("node") else [])
+            return cell(f"<code>{e(gpu_compat)}</code>" if gpu_compat else "", [g["node"]] if g.get("node") else [])
+        rows.append(row("gpu", [gpu_cell(x) for x in names]))
         rows.append(row("npu", [cell(e(t["spec_cores"].format(n=specs[x]["npu"]["cores"])) if specs[x].get("npu") else "", [specs[x]["npu"]["node"]] if specs[x].get("npu") else []) for x in names]))
         acc = (self.d.get("accel") or {}).get(soc, {})
         if acc:

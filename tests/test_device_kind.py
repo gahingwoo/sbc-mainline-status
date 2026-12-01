@@ -26,3 +26,9 @@ class DeviceKind(unittest.TestCase):
         b = tree(["radxa,rock-5b"], "simple-battery")
         b["nodes"]["/n0"]["status"] = "disabled"
         self.assertTrue(is_sbc(b))
+
+
+class Chromebooks(unittest.TestCase):
+    def test_smart_battery_and_ec_keyboard(self):
+        self.assertEqual(device_kind(tree(["google,ciri-sku0"], "sbs,sbs-battery")), "battery")
+        self.assertEqual(device_kind(tree(["google,tomato-rev1"], "google,cros-ec-keyb")), "keyboard")

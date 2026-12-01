@@ -69,7 +69,7 @@ def _changes(cells: dict, tags: list[str]) -> list[list[str]]:
 def soc_of(root_compatible: list, family: str) -> str:
     """The SoC from the root compatibles: the last match, as they go board ->
     chip -> family, and a reference board's own name can look like a chip's."""
-    return next((m.group(1) or m.group(2) or m.group(3) or m.group(4) for c in reversed(root_compatible)
+    return next((m.group(1) or m.group(2) or m.group(3) or m.group(4) or m.group(5) for c in reversed(root_compatible)
                  if (m := SOC_COMPAT.fullmatch(c))), family)
 
 
@@ -231,7 +231,7 @@ def soc_support(fm: dict, tags: list[str], data: dict, judged: dict) -> dict:
 # the SoC in a root compatible, not an EVB's own (rockchip,rk3588-evb1-v10):
 # rockchip,rk3588 -> rk3588; allwinner,sun50i-h616 -> h616
 # amlogic,s922x -> s922x (the chip; a family-only board keeps its family)
-SOC_COMPAT = re.compile(r"(?:rockchip,(rk\d{4}[a-z]*|px\d+)|allwinner,sun\d+i-([a-z]\d+[a-z]?)|amlogic,([sat]\d{3,4}[a-z]*\d*)|brcm,(bcm\d{4}))")
+SOC_COMPAT = re.compile(r"(?:rockchip,(rk\d{4}[a-z]*|px\d+)|allwinner,sun\d+i-([a-z]\d+[a-z]?)|amlogic,([sat]\d{3,4}[a-z]*\d*)|brcm,(bcm\d{4})|mediatek,(mt\d{4}[a-z]?))")
 # Not single-board computers, as the tree itself says (chassis-type); a
 # tree without one counts as a board. Chromebooks, PinePhone, Pinebook,
 # handheld consoles and the like.
@@ -241,8 +241,9 @@ NOT_SBC = {"handset", "tablet", "laptop", "convertible", "watch"}
 def device_kind(board: dict) -> str | None:
     """Why a tree is a device, not a board, or None for a board. Its own
     chassis-type first; then, for older trees that do not set it, what every
-    tree marked handset, tablet or laptop describes: a battery (simple-battery),
-    a game controller (adc-joystick), or a screen made for it (a panel
+    tree marked handset, tablet or laptop describes: a battery (simple-battery,
+    or a smart battery), a built-in keyboard (a Chromebook's), a game
+    controller (adc-joystick), or a screen made for it (a panel
     compatible under the device maker's own prefix). A dev board's generic
     edp-panel is not that."""
     if board.get("chassis") in NOT_SBC:
@@ -251,8 +252,10 @@ def device_kind(board: dict) -> str | None:
     maker = roots[0].split(",", 1)[0] if roots and "," in roots[0] else None
     comps = {c for n in (board.get("nodes") or {}).values() if n.get("status", "okay") in ("okay", "ok")
              for c in n.get("compatible", [])}
-    if "simple-battery" in comps:
+    if comps & {"simple-battery", "sbs,sbs-battery"}:  # a battery, plain or smart
         return "battery"
+    if "google,cros-ec-keyb" in comps:  # a Chromebook's own keyboard
+        return "keyboard"
     if "adc-joystick" in comps:
         return "gamepad"
     if maker and any(c.startswith(maker + ",") and "panel" in c for c in comps):
@@ -264,7 +267,7 @@ def is_sbc(board: dict) -> bool:
     return device_kind(board) is None
 
 
-TRUSTED_TIERS = {"1", "1s", "1p", "u", "c", "2", "override"}
+TRUSTED_TIERS = {"1", "1s", "1p", "u", "c", "m", "2", "override"}
 
 
 def _unlinked_why(link: dict, uboot: dict, mainline: dict, boards: dict | None = None) -> dict:
@@ -615,8 +618,10 @@ def coverage(feats: dict, records: list) -> dict:
     check is device tree and driver, not Armbian's patches to driver code."""
     branches = [(br, v) for r in records for br, v in r.get("branches", {}).items() if v.get("features")]
     vendor = [v for _, v in branches if v.get("vendor_kernel")]
-    if not vendor or max(sum(l == "described" for l in v["features"].values()) for v in vendor) < COVER_MIN:
-        return {"state": "unknown"}
+    if not vendor:
+        return {"state": "unknown", "why": "no_vendor"}
+    if max(sum(l == "described" for l in v["features"].values()) for v in vendor) < COVER_MIN:
+        return {"state": "unknown", "why": "too_few"}
     missing: dict[str, list] = {}
     for br, v in branches:
         for fid, lvl in v["features"].items():

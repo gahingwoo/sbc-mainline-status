@@ -68,7 +68,9 @@ def update(root: Path, cache: Path) -> None:
     tag = tags[-1]
     try:
         have = json.loads(out.read_text())
-        if have.get("tag") == tag and have.get("code") == code():
+        # current only if it has every board tree of the release (a vendor
+        # added since needs its boards read)
+        if have.get("tag") == tag and have.get("code") == code() and set(data[tag]["boards"]) <= set(have.get("boards", {})):
             return
     except (OSError, ValueError):
         pass

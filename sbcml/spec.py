@@ -176,7 +176,12 @@ def board_io(tree: dict, idx: dict) -> dict:
 
 
 def code() -> str:
-    return hashlib.sha256((HERE / "spec.py").read_bytes() + (HERE / "derive.py").read_bytes()).hexdigest()[:12]
+    """This code, the reader it uses, and the feature maps it groups boards by:
+    a map added or changed is a reason to read again."""
+    h = hashlib.sha256((HERE / "spec.py").read_bytes() + (HERE / "derive.py").read_bytes())
+    for f in sorted((HERE.parent / "features").glob("*.yaml")):
+        h.update(f.name.encode() + f.read_bytes())
+    return h.hexdigest()[:12]
 
 
 def update(root: Path, cache: Path) -> None:

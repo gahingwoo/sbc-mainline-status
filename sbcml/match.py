@@ -54,6 +54,8 @@ ARMBIAN_FAMILIES = {
     "amlogic": {"meson-gxbb", "meson-gxl", "meson-g12a", "meson-g12b", "meson-sm1", "meson-axg", "meson-s4t7"},
     # one image for Pi 3, 4 and 5, on the Raspberry Pi kernel
     "broadcom": {"bcm2711"},
+    # filogic: Banana Pi R4 and the like; genio: Radxa NIO 12L (mt7623 is 32-bit)
+    "mediatek": {"filogic", "genio"},
     "allwinner": {"sun50iw1", "sun50iw2", "sun50iw6", "sun50iw9", "sun50iw9-bpi",
                   "sun55iw3", "sun55iw3-syterkit", "sun60iw2"},
 }
@@ -69,7 +71,7 @@ def _in_scope(info: dict, socs: list[str]) -> bool:
 
 
 # a SoC as the dts file names start with it: rk3588, px30, sun50i-h616
-SOC_RE = re.compile(r"(rk\d{4}[a-z]?|px\d+|sun\d+i-[a-z]\d+[a-z]?|meson-[a-z0-9]+|amlogic-[a-z0-9]+|bcm\d{4})")
+SOC_RE = re.compile(r"(rk\d{4}[a-z]?|px\d+|sun\d+i-[a-z]\d+[a-z]?|meson-[a-z0-9]+|amlogic-[a-z0-9]+|bcm\d{4}|mt\d{4}[a-z]?)")
 
 
 def board_soc(v: dict) -> str | None:
@@ -183,6 +185,21 @@ def _family_trees(board: str, v: dict, mainline: dict[str, list[str]], vendors: 
     return sorted(out)
 
 
+def _maker_line(v: dict, mainline: dict[str, list[str]]) -> list[str]:
+    """Tier m: an image for a maker's whole line. A board file that names no
+    tree and whose product name is itself a maker's compatible prefix
+    ("Raspberry Pi" -> raspberrypi) covers that maker's trees in its family's
+    vendor directory. Which of them the kernel package carries a dtb for is
+    seen when each is judged."""
+    fam = str(v.get("BOARDFAMILY") or "")
+    vdir = next((d for d, fs in ARMBIAN_FAMILIES.items() if fam in fs), None)
+    name = _norm(str(v.get("BOARD_NAME") or ""))
+    if not vdir or len(name) < 5:
+        return []
+    return sorted(dts for dts, root in mainline.items()
+                  if dts.startswith(vdir + "/") and root and _norm(root[0].partition(",")[0]) == name)
+
+
 def _codes_extend(product: list[str], tree: list[str]) -> bool:
     """Each of the product's model codes begins the tree's: R6 covers R6S and
     R6C, 3B covers 3B v1.1, but 5T is not 5B."""
@@ -290,6 +307,8 @@ def match_boards(inv: dict, mainline: dict[str, list[str]], overrides: dict, soc
             rec.update(dts=u, tier="u", bootconfig=v["BOOTCONFIG"])
         elif (fam := _family_trees(board, v, mainline, vendors)):
             rec.update(dts=fam[0], dts_all=fam, tier="c")
+        elif not fdt and (line := _maker_line(v, mainline)):
+            rec.update(dts=line[0], dts_all=line, tier="m")
         elif fdt:
             # Armbian names a dtb that mainline does not have: the board is not
             # upstream (or was renamed -> overrides.yaml).  Fuzzy matching here

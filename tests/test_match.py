@@ -96,3 +96,14 @@ class ChipInName(unittest.TestCase):
                                  BOOTCONFIG="sopine_baseboard_defconfig")}
         r = match_boards(inv, main, {}, ["*"], {"sopine_baseboard_defconfig": "sun50i-a64-sopine-baseboard"})
         self.assertEqual(r["pine64so"]["dts"], "allwinner/sun50i-a64-sopine-baseboard.dts")
+
+
+class MakerLine(unittest.TestCase):
+    def test_raspberry_pi_image_covers_the_line(self):
+        main = {"broadcom/bcm2711-rpi-4-b.dts": ["raspberrypi,4-model-b", "brcm,bcm2711"],
+                "broadcom/bcm2712-rpi-5-b.dts": ["raspberrypi,5-model-b", "brcm,bcm2712"],
+                "rockchip/rk3399-rock-pi-4b.dts": ["radxa,rockpi4b", "rockchip,rk3399"]}
+        inv = {"rpi4b": board("rpi4b", BOARD_NAME="Raspberry Pi", BOARD_VENDOR="rpi-foundation", BOARDFAMILY="bcm2711")}
+        r = match_boards(inv, main, {}, ["*"], {})
+        self.assertEqual(r["rpi4b"]["tier"], "m")
+        self.assertEqual(r["rpi4b"]["dts_all"], ["broadcom/bcm2711-rpi-4-b.dts", "broadcom/bcm2712-rpi-5-b.dts"])

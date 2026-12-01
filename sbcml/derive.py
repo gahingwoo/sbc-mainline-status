@@ -233,8 +233,9 @@ def classify(compatibles: list[str], idx: dict[str, str], path: str = "") -> str
             return "hdmi_rx"
         if any(k in c for k in ("vepu", "encoder", "-enc")):
             return "venc"
-        if any(k in c for k in ("vdec", "decoder", "video-engine", "vdpu", "-vpu", "av1")):
-            return "vdec"
+        if any(k in c for k in ("vdec", "decoder", "video-engine", "vdpu", "-vpu", "av1", "vcodec-dec")) or (
+                "decoder" in b.rsplit("/", 1)[-1] and "jpeg" not in b):
+            return "vdec"  # MediaTek: mediatek,mt8195-vcodec-dec, its binding a decoder's
         if any(k in c for k in ("csi", "isp", "vicap", "cif")):
             return "camera"
         return None
@@ -507,7 +508,7 @@ def soc_nodes(boards: list[dict]) -> set[str]:
     return {p for p, c in n.items() if c * 2 > len(boards)}
 
 
-FAMILY_RE = re.compile(r"^(?:(?:meson|amlogic)-([a-z0-9]+)|(bcm\d{4}))-")
+FAMILY_RE = re.compile(r"^(?:(?:meson|amlogic)-([a-z0-9]+)|(bcm\d{4})|(mt\d{4}[a-z]?))-")
 # a vendor directory's compatible prefix where it differs from the directory
 COMPAT_PREFIX = {"broadcom": "brcm"}
 
@@ -528,7 +529,7 @@ def run_emit(root: Path, cache: Path, vendor: str) -> int:
     for dts, b in latest["boards"].items():
         m = FAMILY_RE.match(Path(dts).stem)
         if dts.startswith(vendor + "/") and m and is_sbc(b):
-            fams.setdefault(m.group(1) or m.group(2), []).append(dts)
+            fams.setdefault(m.group(1) or m.group(2) or m.group(3), []).append(dts)
     prefix = COMPAT_PREFIX.get(vendor, vendor)
     vend = {f: {c for d in ds for c in latest["boards"][d]["root_compatible"] if c.startswith(prefix + ",")} for f, ds in fams.items()}
     for fam, dtss in sorted(fams.items()):

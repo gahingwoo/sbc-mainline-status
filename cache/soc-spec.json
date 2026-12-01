@@ -2852,6 +2852,917 @@
    "usb2": [],
    "usb3": []
   },
+  "mediatek/mt2712-evb.dts": {
+   "ethernet": [
+    {
+     "mbps": 1000,
+     "mode": "rgmii-rxid",
+     "node": "/ethernet@1101c000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/usb@11271000/usb@11270000",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/usb@112c1000/usb@112c0000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt6795-evb.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "mediatek/mt7622-bananapi-bpi-r64.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/ethernet@1b100000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/pcie@1a143000"
+    },
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/pcie@1a145000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/usb@1a0c0000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt7622-rfb1.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/ethernet@1b100000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/pcie@1a143000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/usb@1a0c0000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt7981b-cudy-wr3000-v1.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "mediatek/mt7981b-openwrt-one.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/soc/ethernet@15100000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@11280000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11200000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt7981b-xiaomi-ax3000t.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "mediatek/mt7986a-acelink-ew-7886cax.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/soc/ethernet@15100000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "mediatek/mt7986a-bananapi-bpi-r3-mini.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/soc/ethernet@15100000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@11280000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11200000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt7986a-bananapi-bpi-r3.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/soc/ethernet@15100000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@11280000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11200000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt7986a-rfb.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/soc/ethernet@15100000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@11280000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11200000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt7986b-rfb.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/soc/ethernet@15100000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11200000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt7988a-bananapi-bpi-r4-2g5.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/soc/ethernet@15100000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@11280000"
+    },
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@11290000"
+    },
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@11300000"
+    },
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@11310000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11200000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt7988a-bananapi-bpi-r4-pro-4e.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/soc/ethernet@15100000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@11280000"
+    },
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@11290000"
+    },
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@11300000"
+    },
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@11310000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11190000",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@11200000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt7988a-bananapi-bpi-r4-pro-8x.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/soc/ethernet@15100000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@11280000"
+    },
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@11290000"
+    },
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@11300000"
+    },
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@11310000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11190000",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@11200000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt7988a-bananapi-bpi-r4.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/soc/ethernet@15100000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@11280000"
+    },
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@11290000"
+    },
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@11300000"
+    },
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@11310000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11200000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt8167-pumpkin.dts": {
+   "ethernet": [
+    {
+     "mbps": 100,
+     "mode": "rmii",
+     "node": "/soc/ethernet@11180000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "mediatek/mt8173-evb.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11271000/usb@11270000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt8183-evb.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "mediatek/mt8183-pumpkin.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "mediatek/mt8186-evb.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "mediatek/mt8188-evb.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11201000/usb@0",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@112a1000/usb@0",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@112b1000/usb@0",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt8192-evb.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@11230000"
+    }
+   ],
+   "usb2": [],
+   "usb3": []
+  },
+  "mediatek/mt8195-demo.dts": {
+   "ethernet": [
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/ethernet@11021000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11201000/usb@0",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@11290000",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@112a1000/usb@0",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@112b1000/usb@0",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt8195-evb.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11201000/usb@0",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@11290000",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@112a1000/usb@0",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@112b1000/usb@0",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt8365-evk.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11201000/usb@11200000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt8370-genio-510-evk.dts": {
+   "ethernet": [
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/ethernet@11021000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@112f0000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11201000/usb@0",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@112a1000/usb@0",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@112b1000/usb@0",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt8370-grinn-genio-510-sbc.dts": {
+   "ethernet": [
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/ethernet@11021000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@112f0000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11201000/usb@0",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@112a1000/usb@0",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt8370-tungsten-smarc.dts": {
+   "ethernet": [
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/ethernet@11021000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/soc/usb@112a1000/usb@0/ethernet@1"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@112f0000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11201000/usb@0",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@112a1000/usb@0",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@112b1000/usb@0",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt8390-genio-700-evk.dts": {
+   "ethernet": [
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/ethernet@11021000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@112f0000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11201000/usb@0",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@112a1000/usb@0",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@112b1000/usb@0",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt8390-grinn-genio-700-sbc.dts": {
+   "ethernet": [
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/ethernet@11021000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@112f0000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11201000/usb@0",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@112a1000/usb@0",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt8390-tungsten-smarc.dts": {
+   "ethernet": [
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/ethernet@11021000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/soc/usb@112a1000/usb@0/ethernet@1"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@112f0000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11201000/usb@0",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@112a1000/usb@0",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@112b1000/usb@0",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt8395-genio-1200-evk-ufs.dts": {
+   "ethernet": [
+    {
+     "mbps": 1000,
+     "mode": "rgmii-rxid",
+     "node": "/soc/ethernet@11021000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@112f0000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11201000/usb@0",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@11290000",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@112a1000/usb@0",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@112b1000/usb@0",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt8395-genio-1200-evk.dts": {
+   "ethernet": [
+    {
+     "mbps": 1000,
+     "mode": "rgmii-rxid",
+     "node": "/soc/ethernet@11021000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@112f0000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11201000/usb@0",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@11290000",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@112a1000/usb@0",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@112b1000/usb@0",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt8395-kontron-3-5-sbc-i1200.dts": {
+   "ethernet": [
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/ethernet@11021000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@112f0000"
+    },
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@112f8000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11201000/usb@0",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@11290000",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@112a1000/usb@0",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@112b1000/usb@0",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt8395-radxa-nio-12l.dts": {
+   "ethernet": [
+    {
+     "mbps": 1000,
+     "mode": "rgmii-rxid",
+     "node": "/soc/ethernet@11021000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@112f0000"
+    },
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc/pcie@112f8000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@11201000/usb@0",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@11290000",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@112a1000/usb@0",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "mediatek/mt8516-pumpkin.dts": {
+   "ethernet": [
+    {
+     "mbps": 100,
+     "mode": "rmii",
+     "node": "/soc/ethernet@11180000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
   "rockchip/px30-cobra-ltk050h3146w-a2.dts": {
    "ethernet": [
     {
@@ -8784,7 +9695,7 @@
    ]
   }
  },
- "code": "c9efd5e1c9b4",
+ "code": "a5e9ec934d8a",
  "socs": {
   "a1": {
    "a1": {
@@ -11251,6 +12162,1664 @@
      "phy",
      "thermal",
      "usb2",
+     "usb_otg"
+    ]
+   }
+  },
+  "mt2712": {
+   "mt2712": {
+    "board": "mediatek/mt2712-evb.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/adc@11001000"
+      ]
+     },
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/ethernet@1101c000"
+      ]
+     },
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/usb@11271000/usb@11270000",
+       "/usb@112c1000/usb@112c0000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A72",
+      "count": 1,
+      "max_mhz": 1001,
+      "node": "/cpus/cpu@200"
+     },
+     {
+      "core": "Cortex-A35",
+      "count": 2,
+      "max_mhz": 793,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "adc",
+     "ethernet",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "usb3"
+    ]
+   }
+  },
+  "mt6795": {
+   "mt6795": {
+    "board": "mediatek/mt6795-evb.dts",
+    "boards": 1,
+    "cache": [
+     {
+      "core": "Cortex-A53",
+      "count": 7,
+      "level": "L1d",
+      "node": "/cpus/cpu@1",
+      "size": 32768
+     },
+     {
+      "core": "Cortex-A53",
+      "count": 7,
+      "level": "L1i",
+      "node": "/cpus/cpu@1",
+      "size": 32768
+     },
+     {
+      "core": null,
+      "count": 2,
+      "level": "L2",
+      "node": "/cpus/l2-cache0",
+      "size": 1048576
+     }
+    ],
+    "count": {},
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 8,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "display",
+     "dsi",
+     "iommu",
+     "mmc",
+     "phy"
+    ]
+   }
+  },
+  "mt7622": {
+   "mt7622": {
+    "board": "mediatek/mt7622-bananapi-bpi-r64.dts",
+    "boards": 2,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/adc@11001000"
+      ]
+     },
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/ethernet@1b100000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/mmc@11230000",
+       "/mmc@11240000"
+      ]
+     },
+     "sata": {
+      "count": 1,
+      "nodes": [
+       "/sata@1a200000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/usb@1a0c0000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 2,
+      "max_mhz": 1350,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/pcie@1a143000"
+     },
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/pcie@1a145000"
+     }
+    ],
+    "present": [
+     "adc",
+     "ethernet",
+     "mmc",
+     "pcie",
+     "phy",
+     "rng",
+     "sata",
+     "thermal",
+     "usb3"
+    ]
+   }
+  },
+  "mt7981b": {
+   "mt7981b": {
+    "board": "mediatek/mt7981b-cudy-wr3000-v1.dts",
+    "boards": 3,
+    "cache": [],
+    "count": {
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/soc/ethernet@15100000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/soc/usb@11200000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 2,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc/pcie@11280000"
+     }
+    ],
+    "present": [
+     "adc",
+     "ethernet",
+     "pcie",
+     "phy",
+     "thermal",
+     "usb3"
+    ]
+   }
+  },
+  "mt7986a": {
+   "mt7986a": {
+    "board": "mediatek/mt7986a-acelink-ew-7886cax.dts",
+    "boards": 4,
+    "cache": [],
+    "count": {
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/soc/ethernet@15100000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/soc/usb@11200000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc/pcie@11280000"
+     }
+    ],
+    "present": [
+     "adc",
+     "ethernet",
+     "mmc",
+     "pcie",
+     "phy",
+     "rng",
+     "thermal",
+     "usb3"
+    ]
+   }
+  },
+  "mt7986b": {
+   "mt7986b": {
+    "board": "mediatek/mt7986b-rfb.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/soc/ethernet@15100000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/soc/usb@11200000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "adc",
+     "ethernet",
+     "mmc",
+     "pcie",
+     "phy",
+     "rng",
+     "thermal",
+     "usb3"
+    ]
+   }
+  },
+  "mt7988a": {
+   "mt7988a": {
+    "board": "mediatek/mt7988a-bananapi-bpi-r4-2g5.dts",
+    "boards": 4,
+    "cache": [],
+    "count": {
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/soc/ethernet@15100000"
+      ]
+     },
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/soc/usb@11190000",
+       "/soc/usb@11200000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A73",
+      "count": 4,
+      "max_mhz": 1800,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc/pcie@11280000"
+     },
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc/pcie@11290000"
+     },
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc/pcie@11300000"
+     },
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc/pcie@11310000"
+     }
+    ],
+    "present": [
+     "ethernet",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "usb3"
+    ]
+   }
+  },
+  "mt8167": {
+   "mt8167": {
+    "board": "mediatek/mt8167-pumpkin.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/soc/ethernet@11180000"
+      ]
+     },
+     "usb_otg": {
+      "count": 1,
+      "nodes": [
+       "/soc/usb@11100000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A35",
+      "count": 4,
+      "max_mhz": 1300,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "adc",
+     "ethernet",
+     "iommu",
+     "mmc",
+     "phy",
+     "rng",
+     "usb_otg"
+    ]
+   }
+  },
+  "mt8173": {
+   "mt8173": {
+    "board": "mediatek/mt8173-evb.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc/auxadc@11001000"
+      ]
+     },
+     "hdmi": {
+      "count": 2,
+      "nodes": [
+       "/soc/hdmi@14025000",
+       "/soc/i2c@11012000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/soc/mmc@11230000",
+       "/soc/mmc@11240000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/soc/usb@11271000/usb@11270000"
+      ]
+     },
+     "vdec": {
+      "count": 2,
+      "nodes": [
+       "/soc/vcodec@16020000",
+       "/soc/vpu@10020000"
+      ]
+     },
+     "venc": {
+      "count": 2,
+      "nodes": [
+       "/soc/vcodec@18002000",
+       "/soc/vcodec@19002000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A72",
+      "count": 2,
+      "max_mhz": 2106,
+      "node": "/cpus/cpu@100"
+     },
+     {
+      "core": "Cortex-A53",
+      "count": 2,
+      "max_mhz": 1703,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "adc",
+     "display",
+     "dsi",
+     "hdmi",
+     "iommu",
+     "mmc",
+     "phy",
+     "thermal",
+     "usb3",
+     "vdec",
+     "venc"
+    ]
+   }
+  },
+  "mt8183": {
+   "mt8183": {
+    "board": "mediatek/mt8183-evb.dts",
+    "boards": 2,
+    "cache": [
+     {
+      "core": "Cortex-A73",
+      "count": 4,
+      "level": "L1d",
+      "node": "/cpus/cpu@100",
+      "size": 65536
+     },
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": "Cortex-A73",
+      "count": 4,
+      "level": "L1i",
+      "node": "/cpus/cpu@100",
+      "size": 65536
+     },
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": null,
+      "count": 2,
+      "level": "L2",
+      "node": "/cpus/l2-cache0",
+      "size": 1048576
+     }
+    ],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc/auxadc@11001000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/soc/mmc@11230000",
+       "/soc/mmc@11240000"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc/video-codec@16020000"
+      ]
+     },
+     "venc": {
+      "count": 1,
+      "nodes": [
+       "/soc/vcodec@17020000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "max_mhz": 1989,
+      "node": "/cpus/cpu@0"
+     },
+     {
+      "core": "Cortex-A73",
+      "count": 4,
+      "max_mhz": 1989,
+      "node": "/cpus/cpu@100"
+     }
+    ],
+    "gpu": {
+     "model": "Mali (Bifrost)",
+     "node": "/soc/gpu@13040000"
+    },
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "adc",
+     "display",
+     "dsi",
+     "gpu",
+     "iommu",
+     "mmc",
+     "phy",
+     "thermal",
+     "usb3",
+     "vdec",
+     "venc"
+    ]
+   }
+  },
+  "mt8186": {
+   "mt8186": {
+    "board": "mediatek/mt8186-evb.dts",
+    "boards": 1,
+    "cache": [
+     {
+      "core": "Cortex-A76",
+      "count": 2,
+      "level": "L1d",
+      "node": "/cpus/cpu@600",
+      "size": 65536
+     },
+     {
+      "core": "Cortex-A55",
+      "count": 6,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": "Cortex-A76",
+      "count": 2,
+      "level": "L1i",
+      "node": "/cpus/cpu@600",
+      "size": 65536
+     },
+     {
+      "core": "Cortex-A55",
+      "count": 6,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/cpus/l2-cache1",
+      "size": 262144
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/cpus/l2-cache0",
+      "size": 131072
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L3",
+      "node": "/cpus/l3-cache",
+      "size": 1048576
+     }
+    ],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc/adc@11001000"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc/video-decoder@16000000"
+      ]
+     },
+     "venc": {
+      "count": 1,
+      "nodes": [
+       "/soc/video-encoder@17020000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A76",
+      "count": 2,
+      "max_mhz": 2050,
+      "node": "/cpus/cpu@600"
+     },
+     {
+      "core": "Cortex-A55",
+      "count": 6,
+      "max_mhz": 2000,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": {
+     "model": "Mali (Bifrost)",
+     "node": "/soc/gpu@13040000"
+    },
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "adc",
+     "display",
+     "dsi",
+     "gpu",
+     "iommu",
+     "mmc",
+     "phy",
+     "thermal",
+     "usb3",
+     "vdec",
+     "venc"
+    ]
+   }
+  },
+  "mt8188": {
+   "mt8188": {
+    "board": "mediatek/mt8188-evb.dts",
+    "boards": 1,
+    "cache": [
+     {
+      "core": "Cortex-A78",
+      "count": 2,
+      "level": "L1d",
+      "node": "/cpus/cpu@600",
+      "size": 65536
+     },
+     {
+      "core": "Cortex-A55",
+      "count": 6,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": "Cortex-A78",
+      "count": 2,
+      "level": "L1i",
+      "node": "/cpus/cpu@600",
+      "size": 65536
+     },
+     {
+      "core": "Cortex-A55",
+      "count": 6,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/cpus/l2-cache1",
+      "size": 262144
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/cpus/l2-cache0",
+      "size": 131072
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L3",
+      "node": "/cpus/l3-cache",
+      "size": 2097152
+     }
+    ],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc/adc@11002000"
+      ]
+     },
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc/mmc@11230000"
+      ]
+     },
+     "usb3": {
+      "count": 3,
+      "nodes": [
+       "/soc/usb@11201000/usb@0",
+       "/soc/usb@112a1000/usb@0",
+       "/soc/usb@112b1000/usb@0"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc/video-decoder@18000000"
+      ]
+     },
+     "venc": {
+      "count": 1,
+      "nodes": [
+       "/soc/video-encoder@1a020000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A55",
+      "count": 6,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     },
+     {
+      "core": "Cortex-A78",
+      "count": 2,
+      "max_mhz": null,
+      "node": "/cpus/cpu@600"
+     }
+    ],
+    "gpu": {
+     "model": "Mali-VALHALL",
+     "node": "/soc/gpu@13000000"
+    },
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "dsi",
+     "ethernet",
+     "gpu",
+     "hdmi",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "usb3",
+     "vdec",
+     "venc"
+    ]
+   }
+  },
+  "mt8192": {
+   "mt8192": {
+    "board": "mediatek/mt8192-evb.dts",
+    "boards": 1,
+    "cache": [
+     {
+      "core": "Cortex-A76",
+      "count": 4,
+      "level": "L1d",
+      "node": "/cpus/cpu@400",
+      "size": 65536
+     },
+     {
+      "core": "Cortex-A55",
+      "count": 4,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": "Cortex-A76",
+      "count": 4,
+      "level": "L1i",
+      "node": "/cpus/cpu@400",
+      "size": 65536
+     },
+     {
+      "core": "Cortex-A55",
+      "count": 4,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/cpus/l2-cache1",
+      "size": 262144
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/cpus/l2-cache0",
+      "size": 131072
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L3",
+      "node": "/cpus/l3-cache",
+      "size": 2097152
+     }
+    ],
+    "count": {
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc/video-codec@16000000"
+      ]
+     },
+     "venc": {
+      "count": 1,
+      "nodes": [
+       "/soc/vcodec@17020000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A55",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     },
+     {
+      "core": "Cortex-A76",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@400"
+     }
+    ],
+    "gpu": {
+     "model": "Mali-VALHALL",
+     "node": "/soc/gpu@13000000"
+    },
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc/pcie@11230000"
+     }
+    ],
+    "present": [
+     "display",
+     "dsi",
+     "gpu",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "usb3",
+     "vdec",
+     "venc"
+    ]
+   }
+  },
+  "mt8195": {
+   "mt8195": {
+    "board": "mediatek/mt8195-demo.dts",
+    "boards": 2,
+    "cache": [
+     {
+      "core": "Cortex-A78",
+      "count": 4,
+      "level": "L1d",
+      "node": "/cpus/cpu@400",
+      "size": 65536
+     },
+     {
+      "core": "Cortex-A55",
+      "count": 4,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": "Cortex-A78",
+      "count": 4,
+      "level": "L1i",
+      "node": "/cpus/cpu@400",
+      "size": 65536
+     },
+     {
+      "core": "Cortex-A55",
+      "count": 4,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/cpus/l2-cache1",
+      "size": 262144
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/cpus/l2-cache0",
+      "size": 131072
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L3",
+      "node": "/cpus/l3-cache",
+      "size": 2097152
+     }
+    ],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc/auxadc@11002000"
+      ]
+     },
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/soc/ethernet@11021000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/soc/mmc@11230000",
+       "/soc/mmc@11240000"
+      ]
+     },
+     "usb3": {
+      "count": 4,
+      "nodes": [
+       "/soc/usb@11201000/usb@0",
+       "/soc/usb@11290000",
+       "/soc/usb@112a1000/usb@0",
+       "/soc/usb@112b1000/usb@0"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc/video-codec@18000000"
+      ]
+     },
+     "venc": {
+      "count": 1,
+      "nodes": [
+       "/soc/video-codec@1a020000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A55",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     },
+     {
+      "core": "Cortex-A78",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@400"
+     }
+    ],
+    "gpu": {
+     "model": "Mali-VALHALL",
+     "node": "/soc/gpu@13000000"
+    },
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "dsi",
+     "ethernet",
+     "gpu",
+     "hdmi",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "ufs",
+     "usb3",
+     "vdec",
+     "venc"
+    ]
+   }
+  },
+  "mt8365": {
+   "mt8365": {
+    "board": "mediatek/mt8365-evk.dts",
+    "boards": 1,
+    "cache": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/cpus/l2-cache",
+      "size": 524288
+     }
+    ],
+    "count": {
+     "dsi": {
+      "count": 1,
+      "nodes": [
+       "/soc/dsi@14014000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/soc/mmc@11230000",
+       "/soc/mmc@11240000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/soc/usb@11201000/usb@11200000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "max_mhz": 2001,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": {
+     "model": "Mali (Bifrost)",
+     "node": "/soc/gpu@13040000"
+    },
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "display",
+     "dsi",
+     "ethernet",
+     "gpu",
+     "iommu",
+     "mmc",
+     "phy",
+     "rng",
+     "usb3"
+    ]
+   }
+  },
+  "mt8370": {
+   "mt8188": {
+    "board": "mediatek/mt8370-genio-510-evk.dts",
+    "boards": 3,
+    "cache": [
+     {
+      "core": "Cortex-A78",
+      "count": 2,
+      "level": "L1d",
+      "node": "/cpus/cpu@600",
+      "size": 65536
+     },
+     {
+      "core": "Cortex-A55",
+      "count": 4,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": "Cortex-A78",
+      "count": 2,
+      "level": "L1i",
+      "node": "/cpus/cpu@600",
+      "size": 65536
+     },
+     {
+      "core": "Cortex-A55",
+      "count": 4,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/cpus/l2-cache1",
+      "size": 262144
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/cpus/l2-cache0",
+      "size": 131072
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L3",
+      "node": "/cpus/l3-cache",
+      "size": 2097152
+     }
+    ],
+    "count": {
+     "dsi": {
+      "count": 1,
+      "nodes": [
+       "/soc/dsi@1c008000"
+      ]
+     },
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/soc/ethernet@11021000"
+      ]
+     },
+     "hdmi": {
+      "count": 1,
+      "nodes": [
+       "/soc/hdmi@1c300000"
+      ]
+     },
+     "mmc": {
+      "count": 3,
+      "nodes": [
+       "/soc/mmc@11230000",
+       "/soc/mmc@11240000",
+       "/soc/mmc@11250000"
+      ]
+     },
+     "usb3": {
+      "count": 3,
+      "nodes": [
+       "/soc/usb@11201000/usb@0",
+       "/soc/usb@112a1000/usb@0",
+       "/soc/usb@112b1000/usb@0"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc/video-decoder@18000000"
+      ]
+     },
+     "venc": {
+      "count": 1,
+      "nodes": [
+       "/soc/video-encoder@1a020000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A55",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     },
+     {
+      "core": "Cortex-A78",
+      "count": 2,
+      "max_mhz": null,
+      "node": "/cpus/cpu@600"
+     }
+    ],
+    "gpu": {
+     "model": "Mali-VALHALL",
+     "node": "/soc/gpu@13000000"
+    },
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc/pcie@112f0000"
+     }
+    ],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "dsi",
+     "ethernet",
+     "gpu",
+     "hdmi",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "usb3",
+     "vdec",
+     "venc"
+    ]
+   }
+  },
+  "mt8390": {
+   "mt8188": {
+    "board": "mediatek/mt8390-genio-700-evk.dts",
+    "boards": 3,
+    "cache": [
+     {
+      "core": "Cortex-A78",
+      "count": 2,
+      "level": "L1d",
+      "node": "/cpus/cpu@600",
+      "size": 65536
+     },
+     {
+      "core": "Cortex-A55",
+      "count": 6,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": "Cortex-A78",
+      "count": 2,
+      "level": "L1i",
+      "node": "/cpus/cpu@600",
+      "size": 65536
+     },
+     {
+      "core": "Cortex-A55",
+      "count": 6,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/cpus/l2-cache1",
+      "size": 262144
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/cpus/l2-cache0",
+      "size": 131072
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L3",
+      "node": "/cpus/l3-cache",
+      "size": 2097152
+     }
+    ],
+    "count": {
+     "dsi": {
+      "count": 1,
+      "nodes": [
+       "/soc/dsi@1c008000"
+      ]
+     },
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/soc/ethernet@11021000"
+      ]
+     },
+     "hdmi": {
+      "count": 1,
+      "nodes": [
+       "/soc/hdmi@1c300000"
+      ]
+     },
+     "mmc": {
+      "count": 3,
+      "nodes": [
+       "/soc/mmc@11230000",
+       "/soc/mmc@11240000",
+       "/soc/mmc@11250000"
+      ]
+     },
+     "usb3": {
+      "count": 3,
+      "nodes": [
+       "/soc/usb@11201000/usb@0",
+       "/soc/usb@112a1000/usb@0",
+       "/soc/usb@112b1000/usb@0"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc/video-decoder@18000000"
+      ]
+     },
+     "venc": {
+      "count": 1,
+      "nodes": [
+       "/soc/video-encoder@1a020000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A55",
+      "count": 6,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     },
+     {
+      "core": "Cortex-A78",
+      "count": 2,
+      "max_mhz": null,
+      "node": "/cpus/cpu@600"
+     }
+    ],
+    "gpu": {
+     "model": "Mali-VALHALL",
+     "node": "/soc/gpu@13000000"
+    },
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc/pcie@112f0000"
+     }
+    ],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "dsi",
+     "ethernet",
+     "gpu",
+     "hdmi",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "usb3",
+     "vdec",
+     "venc"
+    ]
+   }
+  },
+  "mt8395": {
+   "mt8195": {
+    "board": "mediatek/mt8395-genio-1200-evk-ufs.dts",
+    "boards": 4,
+    "cache": [
+     {
+      "core": "Cortex-A78",
+      "count": 4,
+      "level": "L1d",
+      "node": "/cpus/cpu@400",
+      "size": 65536
+     },
+     {
+      "core": "Cortex-A55",
+      "count": 4,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": "Cortex-A78",
+      "count": 4,
+      "level": "L1i",
+      "node": "/cpus/cpu@400",
+      "size": 65536
+     },
+     {
+      "core": "Cortex-A55",
+      "count": 4,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/cpus/l2-cache1",
+      "size": 262144
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/cpus/l2-cache0",
+      "size": 131072
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L3",
+      "node": "/cpus/l3-cache",
+      "size": 2097152
+     }
+    ],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc/auxadc@11002000"
+      ]
+     },
+     "dsi": {
+      "count": 1,
+      "nodes": [
+       "/soc/dsi@1c008000"
+      ]
+     },
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/soc/ethernet@11021000"
+      ]
+     },
+     "hdmi": {
+      "count": 1,
+      "nodes": [
+       "/soc/hdmi-tx@1c300000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/soc/mmc@11230000",
+       "/soc/mmc@11240000"
+      ]
+     },
+     "ufs": {
+      "count": 1,
+      "nodes": [
+       "/soc/ufshci@11270000"
+      ]
+     },
+     "usb3": {
+      "count": 4,
+      "nodes": [
+       "/soc/usb@11201000/usb@0",
+       "/soc/usb@11290000",
+       "/soc/usb@112a1000/usb@0",
+       "/soc/usb@112b1000/usb@0"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc/video-codec@18000000"
+      ]
+     },
+     "venc": {
+      "count": 1,
+      "nodes": [
+       "/soc/video-codec@1a020000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A55",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     },
+     {
+      "core": "Cortex-A78",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@400"
+     }
+    ],
+    "gpu": {
+     "model": "Mali-VALHALL",
+     "node": "/soc/gpu@13000000"
+    },
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc/pcie@112f0000"
+     },
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc/pcie@112f8000"
+     }
+    ],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "dsi",
+     "ethernet",
+     "gpu",
+     "hdmi",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "ufs",
+     "usb3",
+     "vdec",
+     "venc"
+    ]
+   }
+  },
+  "mt8516": {
+   "mt8516": {
+    "board": "mediatek/mt8516-pumpkin.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/soc/ethernet@11180000"
+      ]
+     },
+     "usb_otg": {
+      "count": 1,
+      "nodes": [
+       "/soc/usb@11100000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A35",
+      "count": 4,
+      "max_mhz": 1300,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "adc",
+     "ethernet",
+     "mmc",
+     "phy",
+     "rng",
      "usb_otg"
     ]
    }
