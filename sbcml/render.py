@@ -1004,11 +1004,17 @@ class Site:
                  f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr">{th}</tr></thead>'
                  f'<tbody class="pf-v6-c-table__tbody">{"".join(rows)}</tbody></table></div>{empty}')
 
+        # a maker's own spelling (ArmSoM, not Armsom), from mainline's model names
+        makers = {}
+        for bd in d["boards"]:
+            m, v = bd.get("model") or "", (bd.get("vendor") or "").lower()
+            if v and m.lower().startswith(v):
+                makers.setdefault(v, m[:len(v)])
         only_rows = []
         for a in d["armbian_only"]:
             brs = branch_list({b: v["kernel_major_minor"] or "" for b, v in a["branches"].items()})
             # the maker with the name: "Edge 2" alone reads as Khadas Edge2
-            maker = (a.get("vendor") or "").replace("-", " ").title()
+            maker = makers.get(a.get("vendor") or "", (a.get("vendor") or "").replace("-", " ").title())
             name = a["name"] or a["id"]
             label = name if not maker or name.lower().startswith(maker.lower().split()[0]) else f"{maker} {name}"
             why = (a.get("link") or {}).get("why") or {"kind": "none"}
