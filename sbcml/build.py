@@ -229,7 +229,7 @@ def is_sbc(board: dict) -> bool:
 TRUSTED_TIERS = {"1", "1s", "1p", "u", "c", "2", "override"}
 
 
-def _unlinked_why(link: dict, uboot: dict, mainline: dict) -> dict:
+def _unlinked_why(link: dict, uboot: dict, mainline: dict, boards: dict | None = None) -> dict:
     """Why an Armbian board has no mainline page: its own tree is not in
     mainline; or it boots a mainline tree U-Boot names that is not plainly
     this board (Renegade on rk3328-roc-cc); or nothing names one."""
@@ -237,7 +237,11 @@ def _unlinked_why(link: dict, uboot: dict, mainline: dict) -> dict:
     if fdt:
         return {"kind": "own_tree", "tree": fdt}
     tree = (uboot or {}).get(str(link.get("bootconfig_seen") or ""))
-    if tree and any(Path(d).stem == Path(tree).stem for d in mainline):
+    d = next((d for d in mainline if Path(d).stem == Path(tree).stem), None) if tree else None
+    if d and not is_sbc((boards or {}).get(d, {})):
+        # boots a mainline tree that is a laptop or phone (Pinebook, TERES-I)
+        return {"kind": "not_sbc", "tree": d, "chassis": boards[d].get("chassis")}
+    if d:
         return {"kind": "uboot_tree", "tree": tree}
     return {"kind": "none"}
 
@@ -411,7 +415,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
                     armbian_by_dts.setdefault(d, []).append(copy.deepcopy(rec))
             else:
                 # why it is on its own: never a bare "not in mainline"
-                rec["link"]["why"] = _unlinked_why(link, uboot, mainline_roots)
+                rec["link"]["why"] = _unlinked_why(link, uboot, mainline_roots, latest["boards"])
                 armbian_only.append(rec)
         # a board on a mainline page must not also be listed as having none
         both = {r["id"] for r in armbian_only} & {r["id"] for rs in armbian_by_dts.values() for r in rs}

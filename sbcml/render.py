@@ -56,7 +56,7 @@ T = {
         "home_sub": "{n} boards, mainline {tag}, updated {date}",
         "about_page": "About this page",
         "about_page_body": [
-            "Every board with a device tree in the mainline Linux kernel. Features described counts the features whose device tree nodes are enabled and claimed by an in-tree driver in {tag}. It does not mean they work.",
+            "Every board with a device tree in the mainline Linux kernel, from {vendors}, arm64. Phones, tablets, laptops and handheld consoles are left out where their own tree says so (chassis-type). Features described counts the features whose device tree nodes are enabled and claimed by an in-tree driver in {tag}. It does not mean they work.",
             "The Armbian column shows the kernel branches Armbian builds for the board. Open a board for each feature and the release it arrived in; {method} says how a feature is judged.",
         ],
         "json_button": "Download boards.json",
@@ -142,7 +142,7 @@ T = {
         "on_this_page": "On this page", "toggle_jump": "On this page",
         "about_title": "Method",
         "m_since": "In mainline since", "m_since_body": [
-            "A board is in mainline from the first release whose arch/arm64/boot/dts/rockchip has its .dts file. Releases from v4.0 to the start of the feature scan are listed once each through the GitHub API and kept; the feature scan itself starts at {first}.",
+            "A board is in mainline from the first release whose arch/arm64/boot/dts/<vendor> directory has its .dts file. Releases from v4.0 to the start of the feature scan are listed once each through the GitHub API and kept; the feature scan itself starts at {first}.",
             "It follows the file name. A board whose file was renamed (rk3399-rock-pi-4.dts became rk3399-rock-pi-4a.dts in v5.10) reads from the rename.",
             "A feature's since is the first scanned release from which it stays described. Since the scan starts at {first}, {first} there means {first} or earlier, and the pages say so.",
         ],
@@ -218,7 +218,7 @@ T = {
         "home_sub": "{n} 块板子，主线 {tag}，{date} 更新",
         "about_page": "关于本页",
         "about_page_body": [
-            "主线 Linux 内核里有设备树的每一块板子。已描述的功能，指在 {tag} 里设备树节点已启用、并且有内核驱动匹配的功能，不代表这些功能能用。",
+            "主线 Linux 内核里有设备树的每一块板子，包括 {vendors} 的 arm64 板子。设备树自己标明是手机、平板、笔记本或掌机的（chassis-type）不收。已描述的功能，指在 {tag} 里设备树节点已启用、并且有内核驱动匹配的功能，不代表这些功能能用。",
             "Armbian 一列是 Armbian 为这块板子构建的内核分支。点开一块板子可以看到每个功能和它从哪个版本开始有；{method}说明每个功能怎么判定。",
         ],
         "json_button": "下载 boards.json",
@@ -304,7 +304,7 @@ T = {
         "on_this_page": "本页内容", "toggle_jump": "本页内容",
         "about_title": "判定方法",
         "m_since": "进入主线的版本", "m_since_body": [
-            "板子从第一个在 arch/arm64/boot/dts/rockchip 里有它的 .dts 文件的版本开始算进入主线。v4.0 到功能扫描起点之间的每个版本，通过 GitHub API 各列一次并存下来；功能扫描本身从 {first} 开始。",
+            "板子从第一个在 arch/arm64/boot/dts/<厂商> 目录里有它的 .dts 文件的版本开始算进入主线。v4.0 到功能扫描起点之间的每个版本，通过 GitHub API 各列一次并存下来；功能扫描本身从 {first} 开始。",
             "按文件名算。文件改过名的板子从改名那个版本算起（rk3399-rock-pi-4.dts 在 v5.10 改名为 rk3399-rock-pi-4a.dts）。",
             "功能的“从哪个版本开始”是它一直保持已描述的第一个扫描版本。扫描从 {first} 开始，所以那里的 {first} 意思是 {first} 或更早，页面上就是这样写的。",
         ],
@@ -441,8 +441,14 @@ FINDER_NEEDS = [
 ]
 
 
+# Allwinner's names do not sort by age: newest first by year of release.
+AW_YEAR = {"a523": 2023, "h616": 2020, "a100": 2020, "h6": 2017, "h5": 2016, "a64": 2015}
+
+
 def soc_order(soc: str) -> tuple:
-    """Newest first within a vendor: RK3588, RK3576, ... RK3308, PX30."""
+    """Newest first within a vendor: RK3588, RK3576, ... PX30; A523, H616, ... A64."""
+    if soc in AW_YEAR:
+        return (-AW_YEAR[soc], soc)
     n = int(re.sub(r"\D", "", soc) or 0)
     if soc.startswith("px"):
         n = 3326  # PX30 / RK3326 generation
@@ -1034,7 +1040,9 @@ class Site:
                 f'<tbody class="pf-v6-c-table__tbody">{"".join(only_rows)}</tbody></table>')
 
         method = f'<a href="{e(self.href(lang, rel, "about/"))}">{e(t["about"])}</a>'
-        about = "".join(f"<p>{e(p).replace('{method}', method).replace('{tag}', e(self.tag))}</p>" for p in t["about_page_body"])
+        vendors = t["list_sep"].join(VENDOR_NAMES.get(v, v.title()) for v in self.vendors())
+        about = "".join(f"<p>{e(p).replace('{method}', method).replace('{tag}', e(self.tag)).replace('{vendors}', e(vendors))}</p>"
+                        for p in t["about_page_body"])
         action = f'<a class="pf-v6-c-button pf-m-secondary" href="{e(self.up(lang, rel))}data/boards.json"><span class="pf-v6-c-button__text">{e(t["json_button"])}</span></a>'
         body = (self.head(t["boards"], t["home_sub"].format(n=len(boards), tag=self.tag, date=self.date(lang)), action=action)
                 + self.card("intro", t["about_page"], about)
