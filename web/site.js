@@ -256,7 +256,7 @@
   if (table) {
     var rows = Array.prototype.slice.call(table.tBodies[0].rows);
     var q = document.getElementById('board-search');
-    var selects = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+    var selects = Array.prototype.slice.call(document.querySelectorAll('.filter-select[data-filter]'));
     var count = document.getElementById('result-count');
     var empty = document.getElementById('board-empty');
     var active = document.getElementById('active-filters');
@@ -271,8 +271,8 @@
       if (text != null) n.textContent = text;
       return n;
     }
-    // One category group: <category name> [value x]
-    function group(category, value, onRemove) {
+    // One category group: <category name> [value x] [value x] ...
+    function group(category, values) {
       var g = el('div', 'pf-v6-c-label-group pf-m-category');
       var main = el('div', 'pf-v6-c-label-group__main');
       var id = 'lg-' + Math.random().toString(36).slice(2, 8);
@@ -282,35 +282,48 @@
       var list = el('ul', 'pf-v6-c-label-group__list');
       list.setAttribute('role', 'list');
       list.setAttribute('aria-labelledby', id);
-      var item = el('li', 'pf-v6-c-label-group__list-item');
-      var label = el('span', 'pf-v6-c-label');
-      var content = el('span', 'pf-v6-c-label__content');
-      content.appendChild(el('span', 'pf-v6-c-label__text', value));
-      var actions = el('span', 'pf-v6-c-label__actions');
-      var btn = el('button', 'pf-v6-c-button pf-m-plain pf-m-no-padding');
-      btn.type = 'button';
-      btn.setAttribute('aria-label', labels.dataset.remove + ': ' + category + ' ' + value);
-      var icon = el('span', 'pf-v6-c-button__icon');
-      icon.innerHTML = closeIcon;   // a constant, not page data
-      btn.appendChild(icon);
-      btn.addEventListener('click', onRemove);
-      actions.appendChild(btn);
-      label.appendChild(content);
-      label.appendChild(actions);
-      item.appendChild(label);
-      list.appendChild(item);
+      values.forEach(function (v) {
+        var item = el('li', 'pf-v6-c-label-group__list-item');
+        var label = el('span', 'pf-v6-c-label');
+        var content = el('span', 'pf-v6-c-label__content');
+        content.appendChild(el('span', 'pf-v6-c-label__text', v.text));
+        var actions = el('span', 'pf-v6-c-label__actions');
+        var btn = el('button', 'pf-v6-c-button pf-m-plain pf-m-no-padding');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', labels.dataset.remove + ': ' + category + ' ' + v.text);
+        var icon = el('span', 'pf-v6-c-button__icon');
+        icon.innerHTML = closeIcon;   // a constant, not page data
+        btn.appendChild(icon);
+        btn.addEventListener('click', v.remove);
+        actions.appendChild(btn);
+        label.appendChild(content);
+        label.appendChild(actions);
+        item.appendChild(label);
+        list.appendChild(item);
+      });
       main.appendChild(name);
       main.appendChild(list);
       g.appendChild(main);
       return g;
     }
+    function checked(f) {
+      return Array.prototype.filter.call(f.querySelectorAll('input[type=checkbox]'), function (c) { return c.checked; });
+    }
 
     function apply() {
       var words = (q.value || '').toLowerCase().split(/\s+/).filter(Boolean);
       var shown = 0;
+      var sel = selects.map(function (f) {
+        var boxes = checked(f);
+        var n = f.querySelector('.pf-v6-c-menu-toggle__count');
+        n.hidden = !boxes.length;
+        n.firstChild.textContent = boxes.length;
+        return { key: f.dataset.filter, boxes: boxes, values: boxes.map(function (c) { return c.value; }) };
+      });
       rows.forEach(function (tr) {
         var ok = words.every(function (w) { return tr.dataset.search.indexOf(w) !== -1; });
-        selects.forEach(function (s) { if (ok && s.value && tr.dataset[s.dataset.filter] !== s.value) ok = false; });
+        // any of the chosen values within a filter, every filter across
+        sel.forEach(function (f) { if (ok && f.values.length && f.values.indexOf(tr.dataset[f.key]) === -1) ok = false; });
         tr.hidden = !ok;
         if (ok) shown++;
       });
@@ -323,13 +336,14 @@
       var any = false;
       if (q.value.trim()) {
         any = true;
-        labels.appendChild(group(q.dataset.category, q.value.trim(), function () { q.value = ''; apply(); q.focus(); }));
+        labels.appendChild(group(q.dataset.category, [{ text: q.value.trim(), remove: function () { q.value = ''; apply(); q.focus(); } }]));
       }
-      selects.forEach(function (s) {
-        if (!s.value) return;
+      selects.forEach(function (f, i) {
+        if (!sel[i].boxes.length) return;
         any = true;
-        var opt = s.options[s.selectedIndex];
-        labels.appendChild(group(s.dataset.category, opt.dataset.text || opt.textContent, function () { s.value = ''; apply(); s.focus(); }));
+        labels.appendChild(group(f.dataset.category, sel[i].boxes.map(function (c) {
+          return { text: c.dataset.text, remove: function () { c.checked = false; apply(); f.querySelector('.pf-v6-c-menu-toggle').focus(); } };
+        })));
       });
       active.hidden = !any;
     }
@@ -373,10 +387,42 @@
     });
 
     q.addEventListener('input', apply);
-    selects.forEach(function (s) { s.addEventListener('change', apply); });
+    // each filter's menu: opens under its toggle, stays open while boxes are
+    // ticked, closes on a click elsewhere, Escape, or Tab out of it
+    function close(f, focus) {
+      var b = f.querySelector('.pf-v6-c-menu-toggle');
+      if (b.getAttribute('aria-expanded') !== 'true') return;
+      b.setAttribute('aria-expanded', 'false');
+      b.classList.remove('pf-m-expanded');
+      f.querySelector('.filter-menu').hidden = true;
+      if (focus) b.focus();
+    }
+    selects.forEach(function (f) {
+      var b = f.querySelector('.pf-v6-c-menu-toggle'), m = f.querySelector('.filter-menu');
+      b.addEventListener('click', function () {
+        var open = b.getAttribute('aria-expanded') !== 'true';
+        selects.forEach(function (o) { if (o !== f) close(o); });
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+        b.classList.toggle('pf-m-expanded', open);
+        m.hidden = !open;
+        if (open) { var c = m.querySelector('input'); if (c) c.focus({ preventScroll: true }); }
+      });
+      m.addEventListener('change', apply);
+      f.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') close(f, true);
+        if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+          var boxes = Array.prototype.slice.call(m.querySelectorAll('input')), i = boxes.indexOf(document.activeElement);
+          if (i !== -1) { ev.preventDefault(); boxes[Math.max(0, Math.min(boxes.length - 1, i + (ev.key === 'ArrowDown' ? 1 : -1)))].focus(); }
+        }
+      });
+      f.addEventListener('focusout', function (ev) { if (!f.contains(ev.relatedTarget) && ev.relatedTarget) close(f); });
+    });
+    document.addEventListener('click', function (ev) {
+      selects.forEach(function (f) { if (!f.contains(ev.target)) close(f); });
+    });
     clearAll.addEventListener('click', function () {
       q.value = '';
-      selects.forEach(function (s) { s.value = ''; });
+      selects.forEach(function (f) { checked(f).forEach(function (c) { c.checked = false; }); });
       apply();
       q.focus();
     });

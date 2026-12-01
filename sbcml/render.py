@@ -61,6 +61,17 @@ T = {
         ],
         "json_button": "Download boards.json",
         "filter_soc": "SoC", "filter_vendor": "Vendor", "filter_armbian": "Armbian support", "filter_search": "Search",
+        "filter_cover": "Mainline covers Armbian", "cover_opts": {"covers": "Covers", "missing": "Missing features", "unknown": "Cannot say"},
+        "cov_term": "Mainline covers Armbian",
+        "m_cover": "Mainline covers Armbian",
+        "m_cover_body": ["A board gets this when every feature that any Armbian branch (edge, current, vendor) describes for it is also described in mainline at the latest release. Mainline describing more than Armbian is not a difference: the question is whether mainline alone gives everything Armbian does.",
+                         "It is said only where Armbian builds a vendor kernel for the board that describes at least {n} features: the vendor tree is what shows which hardware the board has. Without one the page says it cannot tell. A board both sides describe little for does not get it.",
+                         "Where mainline lacks something, the page lists each feature and the branch it is in. Only device tree nodes and in-tree drivers are checked; Armbian's patches to the drivers' code are not seen."],
+        "cov_yes": "Yes: every feature Armbian {branches} describes is also described in mainline {tag}.",
+        "cov_no": "Not yet. Mainline {tag} still lacks: {items}.",
+        "cov_item": "{feature} (only in {branches})",
+        "cov_unknown": "Cannot say: Armbian has no vendor kernel for this board, so what hardware it has is not known.",
+        "cov_scope": "Checks device tree nodes and drivers only; Armbian's patches to driver code are not seen.",
         "clear_filters": "Clear all filters", "remove_filter": "Remove filter",
         "sort_label": "Sort",
         "sorts": [["name:asc", "Board, A to Z"], ["name:desc", "Board, Z to A"], ["soc:asc", "SoC"],
@@ -131,7 +142,7 @@ T = {
         "feed_title": "{model}: mainline Linux and Armbian", "feed_desc": "Changes to what mainline Linux describes for this board, release by release, and to Armbian's kernels for it.",
         "feed_level": "{feature}: {level}", "feed_kernel": "Armbian {branch}: Linux {kernel}", "feed_kernel_gone": "Armbian {branch}: no longer built", "feed_day": "Changes on {date}",
         "feed_release": "Linux {tag}", "feed_added": "In mainline from {tag}", "subscribe": "Follow (RSS)",
-        "badge_note": "For the board's README or wiki: it shows what mainline describes for this board and updates with each release.",
+        "badge_note": "For the board's README or wiki: it says whether mainline describes everything Armbian does for this board (or what it lacks), and updates with each release. Where Armbian has no vendor kernel to compare with, it says which release the board arrived in.",
         "badge_alt": "{model} in mainline Linux", "vs_no_tree": "Armbian {branches}: its kernel package has no device tree for this board, so there is nothing to compare.", "vs_na": "not comparable", "vs_na_title": "The vendor tree has no node where mainline has one: it is written another way, so this says nothing either way", "why_link": "Why: go to the reason",
         "vs_partial": "Why Partial or not comparable", "vs_partial_note": "For each Armbian cell marked Partial, the node the feature needs that this branch's device tree leaves out or disables, or that no driver in its kernel claims. On edge and current, mainline-based kernels, that is a real gap in the tree. On a vendor kernel it only says the mainline description does not fit: vendor trees are written another way, so the hardware may well work there. Not comparable: mainline has the feature's node and the vendor tree has nothing at that place; the reason names the node and where mainline has it, so it can be looked for.",
         "view_source": "Show", "src_mainline": "Mainline {tag}", "src_branch": "Armbian {branch}",
@@ -237,6 +248,17 @@ T = {
         ],
         "json_button": "下载 boards.json",
         "filter_soc": "SoC", "filter_vendor": "厂商", "filter_armbian": "Armbian 支持", "filter_search": "搜索",
+        "filter_cover": "主线覆盖 Armbian", "cover_opts": {"covers": "已覆盖", "missing": "还差功能", "unknown": "无法判断"},
+        "cov_term": "主线覆盖 Armbian",
+        "m_cover": "主线覆盖 Armbian",
+        "m_cover_body": ["Armbian 任一分支（edge、current、vendor）为这块板判为“已描述”的每个功能，在最新主线里也是“已描述”，就算主线覆盖 Armbian。主线比 Armbian 多出来的功能不算不一致：要回答的是只用主线能不能得到 Armbian 给的全部。",
+                         "只有 Armbian 为这块板打包了 vendor 内核、且 vendor 设备树至少描述了 {n} 个功能时才下这个结论：vendor 设备树说明板子实际有哪些硬件。没有的话页面写“无法判断”。两边都几乎什么都没描述的板子拿不到它。",
+                         "主线还差的时候，页面逐项列出缺的功能和它在哪个分支里有。只检查设备树节点和内核自带的驱动，看不到 Armbian 对驱动代码本身打的补丁。"],
+        "cov_yes": "是：Armbian {branches} 里已描述的功能，主线 {tag} 全都已描述。",
+        "cov_no": "还没有。主线 {tag} 还差：{items}。",
+        "cov_item": "{feature}（只在 {branches} 里有）",
+        "cov_unknown": "无法判断：Armbian 没有这块板的 vendor 内核可以对照，不知道板子实际有哪些硬件。",
+        "cov_scope": "只检查设备树节点和驱动在不在，看不到 Armbian 对驱动代码本身打的补丁。",
         "clear_filters": "清除全部筛选", "remove_filter": "移除筛选",
         "sort_label": "排序",
         "sorts": [["name:asc", "板子名，A 到 Z"], ["name:desc", "板子名，Z 到 A"], ["soc:asc", "SoC"],
@@ -307,7 +329,7 @@ T = {
         "feed_title": "{model}：主线 Linux 和 Armbian", "feed_desc": "主线 Linux 对这块板子的描述按版本的变化，以及 Armbian 内核的变化。",
         "feed_level": "{feature}：{level}", "feed_kernel": "Armbian {branch}：Linux {kernel}", "feed_kernel_gone": "Armbian {branch}：不再构建", "feed_day": "{date} 的变化",
         "feed_release": "Linux {tag}", "feed_added": "{tag} 起进入主线", "subscribe": "订阅更新 (RSS)",
-        "badge_note": "可以贴到板子的 README 或 wiki 里：显示主线对这块板子描述了多少功能，随每个版本自动更新。",
+        "badge_note": "可以贴到板子的 README 或 wiki 里：显示主线是否覆盖了 Armbian 为这块板描述的功能（或还差几项），随每个版本自动更新。Armbian 没有 vendor 内核可以对照时，显示板子从哪个版本进入主线。",
         "badge_alt": "{model} 的主线 Linux 支持", "vs_no_tree": "Armbian {branches}：内核包里没有这块板子的设备树，所以没有可对比的。", "vs_na": "无法对比", "vs_na_title": "主线有这个节点，vendor 设备树里没有：它的写法不同，所以说明不了有没有这个功能", "why_link": "原因：跳到下面的说明",
         "vs_partial": "为什么是部分或无法对比", "vs_partial_note": "Armbian 每个标为部分的格子：这个功能需要的节点，在这个分支的设备树里没有或没启用，或者它的内核里没有驱动匹配。edge 和 current 是基于主线的内核，这是设备树里真实的缺口；vendor 内核只说明主线的描述方式对不上，vendor 设备树的写法不同，硬件在那边很可能是能用的。无法对比：主线有这个功能的节点，vendor 设备树在对应位置什么也没有；原因里写出缺的节点和它在主线里的路径，可以自己去找。",
         "view_source": "查看", "src_mainline": "主线 {tag}", "src_branch": "Armbian {branch}",
@@ -946,6 +968,20 @@ class Site:
                 f'<div class="pf-v6-c-card__title"><h2 class="pf-v6-c-card__title-text" id="{e(cid)}-title">{e(title)}{c}</h2></div>'
                 f'<div class="pf-v6-c-card__body">{body}</div></div></section>')
 
+    def cov_line(self, lang: str, b: dict) -> str:
+        """Mainline covers Armbian: yes, or what it still lacks, or why it cannot be said."""
+        t, c = T[lang], b.get("coverage") or {"state": "unknown"}
+        names = {f["id"]: fname(f, lang) for f in self.d["features"][b["soc_family"]]}
+        branches = lambda bs: t["list_sep"].join(sorted(bs, key=branch_key))
+        if c["state"] == "covers":
+            text = f'<span class="level-text"><span class="status-icon cov-yes">{LEVEL_ICON["described"]}</span>{e(t["cov_yes"].format(branches=branches(c["branches"]), tag=self.tag))}</span>'
+        elif c["state"] == "missing":
+            items = t["list_sep"].join(t["cov_item"].format(feature=names.get(m["feature"], m["feature"]), branches=branches(m["branches"])) for m in c["missing"])
+            text = e(t["cov_no"].format(tag=self.tag, items=items))
+        else:
+            return e(t["cov_unknown"])
+        return text + f'<span class="meta">{e(t["cov_scope"])}</span>'
+
     def issue_url(self, b: dict, template: str, kind: str, feature: str = "", release: str = "") -> str:
         """An issue form opened with what the page knows filled in: the board's
         page, and for one feature its name and the release."""
@@ -1026,26 +1062,46 @@ class Site:
         socs = sorted({b["soc"] for b in boards})
         vendors = sorted({b["vendor"] for b in boards if b["vendor"]})
 
-        def select(key, label, options):
-            """A select whose first option names the filter; the chosen value
-            also shows as a removable label under the toolbar (site.js)."""
-            return (f'<div class="pf-v6-c-toolbar__item"><span class="pf-v6-c-form-control">'
-                    f'<select aria-label="{e(label)}" data-filter="{key}" data-category="{e(label)}">'
-                    f'<option value="">{e(label)}</option>{options}</select>'
-                    f'<span class="pf-v6-c-form-control__utilities"><span class="pf-v6-c-form-control__toggle-icon">{ICON_ANGLE}</span></span></span></div>')
+        def select(key, label, groups):
+            """A checkbox menu (PatternFly menu toggle + menu): several values
+            of one filter may be chosen, a board passes if it has any of them;
+            each chosen value also shows as a removable label (site.js).
+            groups: [(title or None, [(value, text, count), ...]), ...]"""
+            body = ""
+            for title, opts in groups:
+                items = "".join(
+                    f'<li class="pf-v6-c-menu__list-item" role="none"><label class="pf-v6-c-menu__item" role="menuitemcheckbox">'
+                    f'<span class="pf-v6-c-menu__item-main"><span class="pf-v6-c-menu__item-check"><span class="pf-v6-c-check pf-m-standalone">'
+                    f'<input class="pf-v6-c-check__input" type="checkbox" value="{e(v)}" data-text="{e(text)}"></span></span>'
+                    f'<span class="pf-v6-c-menu__item-text">{e(text)}</span><span class="filter-n">{n}</span></span></label></li>'
+                    for v, text, n in opts)
+                head = f'<h3 class="pf-v6-c-menu__group-title">{e(title)}</h3>' if title else ""
+                body += f'<section class="pf-v6-c-menu__group">{head}<ul class="pf-v6-c-menu__list" role="menu">{items}</ul></section>'
+            return (f'<div class="pf-v6-c-toolbar__item filter-select" data-filter="{key}" data-category="{e(label)}">'
+                    f'<button class="pf-v6-c-menu-toggle" type="button" aria-expanded="false" aria-haspopup="true">'
+                    f'<span class="pf-v6-c-menu-toggle__text">{e(label)}</span>'
+                    f'<span class="pf-v6-c-menu-toggle__count" hidden><span class="pf-v6-c-badge pf-m-read"></span></span>'
+                    f'<span class="pf-v6-c-menu-toggle__controls"><span class="pf-v6-c-menu-toggle__toggle-icon">{ICON_ANGLE}</span></span></button>'
+                    f'<div class="pf-v6-c-menu filter-menu" hidden><div class="pf-v6-c-menu__content">{body}</div></div></div>')
 
         def counted(values, key, show):
             n = {v: sum(1 for b in boards if b[key] == v) for v in values}
-            return "".join(f'<option value="{e(v)}" data-text="{e(show(v))}">{e(show(v))} ({n[v]})</option>' for v in values)
+            return [(v, show(v), n[v]) for v in values]
 
+        # SoCs under their chip maker, makers and SoCs newest first as elsewhere
+        soc_maker = {b["soc"]: self.soc_vendor(b["soc_family"]) for b in boards}
+        soc_fam = {b["soc"]: b["soc_family"] for b in boards}
+        soc_groups = [(VENDOR_NAMES.get(m, m.title()), counted(sorted((x for x in socs if soc_maker[x] == m), key=lambda x: (soc_order(soc_fam[x]), x)), "soc", str.upper))
+                      for m in self.vendors() if any(soc_maker[x] == m for x in socs)]
         n_arm = sum(1 for b in boards if b["armbian"])
         toolbar = f"""<div class="pf-v6-c-toolbar card-toolbar" id="board-toolbar"><div class="pf-v6-c-toolbar__content"><div class="pf-v6-c-toolbar__content-section">
 <div class="pf-v6-c-toolbar__item search-item"><div class="pf-v6-c-text-input-group"><div class="pf-v6-c-text-input-group__main pf-m-icon">
 <span class="pf-v6-c-text-input-group__text"><span class="pf-v6-c-text-input-group__icon">{ICON_SEARCH}</span>
 <input class="pf-v6-c-text-input-group__text-input" type="search" id="board-search" placeholder="{e(t['search'])}" aria-label="{e(t['search'])}" autocomplete="off" spellcheck="false" data-category="{e(t['filter_search'])}"></span></div></div></div>
-{select('soc', t['filter_soc'], counted(socs, 'soc', str.upper))}
-{select('vendor', t['filter_vendor'], counted(vendors, 'vendor', str))}
-{select('armbian', t['filter_armbian'], f'<option value="yes" data-text="{e(t["armbian_yes"])}">{e(t["armbian_yes"])} ({n_arm})</option><option value="no" data-text="{e(t["armbian_no"])}">{e(t["armbian_no"])} ({len(boards) - n_arm})</option>')}
+{select('soc', t['filter_soc'], soc_groups)}
+{select('vendor', t['filter_vendor'], [(None, counted(vendors, 'vendor', str))])}
+{select('armbian', t['filter_armbian'], [(None, [("yes", t["armbian_yes"], n_arm), ("no", t["armbian_no"], len(boards) - n_arm)])])}
+{select('cover', t['filter_cover'], [(None, [(k, v, sum(1 for b in boards if (b.get("coverage") or {}).get("state", "unknown") == k)) for k, v in t["cover_opts"].items()])])}
 <div class="pf-v6-c-toolbar__item sort-item"><span class="pf-v6-c-form-control">
 <select aria-label="{e(t['sort_label'])}" id="board-sort">{''.join(f'<option value="{e(v)}">{e(t["sort_label"])}: {e(n)}</option>' for v, n in t["sorts"])}</select>
 <span class="pf-v6-c-form-control__utilities"><span class="pf-v6-c-form-control__toggle-icon">{ICON_ANGLE}</span></span></span></div>
@@ -1065,7 +1121,7 @@ class Site:
             search = " ".join([b["model"] or "", b["id"], b["soc"], b["vendor"] or "", arm_names]).lower()
             link = self.href(lang, rel, f"board/{b['id']}/")
             rows.append(
-                f'<tr class="pf-v6-c-table__tr" data-search="{e(search)}" data-soc="{e(b["soc"])}" data-vendor="{e(b["vendor"])}" data-armbian="{"yes" if b["armbian"] else "no"}"'
+                f'<tr class="pf-v6-c-table__tr" data-search="{e(search)}" data-soc="{e(b["soc"])}" data-vendor="{e(b["vendor"])}" data-armbian="{"yes" if b["armbian"] else "no"}" data-cover="{e((b.get("coverage") or {}).get("state", "unknown"))}"'
                 f' data-k-name="{e((b["model"] or b["id"]).lower())}" data-k-soc="{e(b["soc"])}" data-k-since="{_vkey(b["first_tag"])}"'
                 f' data-k-described="{described / relevant if relevant else 0:.4f}"'
                 f' data-k-armbian="{max([_vkey(v.get("kernel")) for a in b["armbian"] for v in a["branches"].values()] or [-1])}">'
@@ -1204,7 +1260,8 @@ class Site:
             (t["vendor"], e(b["vendor"])),
             (t["dts"], f'<a href="{e(b["dts_url"])}"><code>{e(b["dts"])}</code></a>'),
             (t["since"], e(self.since(lang, b["first_tag"], b.get("first_tag_exact")))),
-        ] + ([(t["kci"], self.kci_line(lang, b["kernelci"]))] if b.get("kernelci") else []) + [
+        ] + ([(t["cov_term"], self.cov_line(lang, b))] if b["armbian"] else [])
+          + ([(t["kci"], self.kci_line(lang, b["kernelci"]))] if b.get("kernelci") else []) + [
             (t["compatible"], "<br>".join(f"<code>{e(c)}</code>" for c in b["compatible"])),
         ])
 
@@ -1718,13 +1775,15 @@ class Site:
                 + f'<p>{e(t["m_pair_counts"].format(counts=counts, n=len(d["armbian_only"])))}</p>')
         terms = self.kv([(k, e(v)) for k, v in t["m_terms_rows"]])
         accuracy = "".join(f"<p>{e(p)}</p>" for p in t["m_accuracy_body"])
+        from .build import COVER_MIN
+        cover = "".join(f"<p>{e(p.format(n=COVER_MIN))}</p>" for p in t["m_cover_body"])
         body = (self.head(t["about_title"]) + self.card("rules", t["rules"], rules) + self.card("terms", t["m_terms"], terms)
                 + self.card("since", t["m_since"], since) + self.card("denominators", t["m_denom"], denom)
-                + self.card("pairing", t["m_pair"], pair) + self.card("accuracy", t["m_accuracy"], accuracy)
+                + self.card("pairing", t["m_pair"], pair) + self.card("cover", t["m_cover"], cover) + self.card("accuracy", t["m_accuracy"], accuracy)
                 + self.card("sources", t["sources"], sources) + self.card("data", t["data"], self.kv(data_rows)))
         self.write(lang, rel, self.shell(lang, rel, t["about_title"], body,
                                          rail=self.rail(lang, [("rules", t["rules"]), ("terms", t["m_terms"]), ("since", t["m_since"]),
-                                                               ("denominators", t["m_denom"]), ("pairing", t["m_pair"]),
+                                                               ("denominators", t["m_denom"]), ("pairing", t["m_pair"]), ("cover", t["m_cover"]),
                                                                ("accuracy", t["m_accuracy"]), ("sources", t["sources"]), ("data", t["data"])]),
                                          description=t["meta_about"]))
 
@@ -1825,9 +1884,20 @@ class Site:
         out = self.out / "badge"
         out.mkdir(exist_ok=True)
         for b in self.d["boards"]:
-            n, total = self.badge_counts(b)
-            (out / f"{b['id']}.svg").write_text(badge_svg(f"mainline {self.tag}", f"{n}/{total} described",
-                                                          f"{b['model'] or b['id']}: {n} of {total} features described in mainline {self.tag}"))
+            # the coverage result where it can be said; otherwise the release
+            # the board arrived in. A count of features is not shown: its
+            # denominator differs from SoC to SoC
+            c, t, model = b.get("coverage") or {}, T["en"], b["model"] or b["id"]
+            if c.get("state") == "covers":
+                value, title = "covers Armbian", f"{model}: every feature Armbian describes is also described in mainline {self.tag} (device tree and drivers)"
+            elif c.get("state") == "missing":
+                value = f"{len(c['missing'])} missing vs Armbian"
+                names = {f["id"]: f["name"] for f in self.d["features"][b["soc_family"]]}
+                title = f"{model}: mainline {self.tag} lacks " + ", ".join(names.get(m["feature"], m["feature"]) for m in c["missing"]) + " that Armbian describes"
+            else:
+                value = f"since {b['first_tag']}" + ("" if b.get("first_tag_exact") else " or earlier")
+                title = f"{model}: in mainline Linux since {b['first_tag']}"
+            (out / f"{b['id']}.svg").write_text(badge_svg(f"mainline {self.tag}", value, title))
 
     def sitemap(self) -> None:
         """sitemap.xml lists every page with its other-language twin; robots.txt points to it."""

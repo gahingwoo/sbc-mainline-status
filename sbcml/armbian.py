@@ -54,7 +54,7 @@ _SOURCE_RE = re.compile(r'^\s*source\s+"\$\{BASH_SOURCE%/\*\}/([^"]+)"', re.M)
 _CASE_RE = re.compile(r'^\s*case\s+"?\$\{?BRANCH\}?"?\s+in\s*$')
 # A case label is a list of glob patterns: `current)`, `legacy | oldlts)`, `vendor*)`.
 _LABEL_RE = re.compile(r"""^\s*([\w*?\[\].\-|\s"']+)\)\s*(?:#.*)?$""")
-_ASSIGN_RE = re.compile(r'^\s*(?:declare\s+-g\s+)?(LINUXFAMILY|KERNEL_MAJOR_MINOR)="?([\w.+-]+)"?')
+_ASSIGN_RE = re.compile(r'''^\s*(?:declare\s+-g\s+)?(LINUXFAMILY|KERNEL_MAJOR_MINOR|KERNELSOURCE)=["']?([^"'\s]+)["']?''')
 
 
 def _parse_family_file(path: Path, entries: list, top: dict) -> None:

@@ -14,7 +14,7 @@ COMPONENTS="Page/page Masthead/masthead Button/button Card/card Backdrop/backdro
             Content/content Title/title DescriptionList/description-list \
             Table/table Table/table-grid Table/table-scrollable \
             Toolbar/toolbar TextInputGroup/text-input-group FormControl/form-control \
-            EmptyState/empty-state Badge/badge AboutModalBox/about-modal-box BackToTop/back-to-top Label/label Label/label-group Wizard/wizard Radio/radio Check/check Form/form ActionList/action-list ModalBox/modal-box Menu/menu ToggleGroup/toggle-group InputGroup/input-group"
+            EmptyState/empty-state Badge/badge AboutModalBox/about-modal-box BackToTop/back-to-top Label/label Label/label-group Wizard/wizard Radio/radio Check/check Form/form ActionList/action-list ModalBox/modal-box Menu/menu ToggleGroup/toggle-group InputGroup/input-group MenuToggle/menu-toggle"
 LAYOUTS="Stack/stack Flex/flex Grid/grid Bullseye/bullseye"
 
 OUT=web/patternfly

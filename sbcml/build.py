@@ -66,6 +66,14 @@ def _changes(cells: dict, tags: list[str]) -> list[list[str]]:
     return out
 
 
+def vendor_kernel(branch: str, family: dict) -> bool:
+    """A vendor (BSP) kernel: the vendor branch, or one built from a source
+    other than mainline (rk35xx legacy from armbian/linux-rockchip). Allwinner's
+    legacy is an older mainline with patches, so it is not."""
+    src = family.get("KERNELSOURCE", "")
+    return branch == "vendor" or bool(src) and "MAINLINE" not in src and "kernel.org" not in src
+
+
 def _armbian_record(board: str, info: dict, armbian: Path, kv: dict, tags: list[str], images: bool = True) -> dict:
     v = info["BOARD_TOP_LEVEL_VARS"]
     branches = {}
@@ -79,8 +87,8 @@ def _armbian_record(board: str, info: dict, armbian: Path, kv: dict, tags: list[
         rec = {"package": pkg, "kernel": kernel, "armbian_version": apt["armbian"] if apt else None,
                "kernel_major_minor": mm,
                # current/edge are mainline + patches: point at the matching mainline column
-               "mainline_tag": f"v{mm}" if br != "vendor" and mm and f"v{mm}" in tags else None,
-               "vendor_kernel": br in ("vendor", "legacy")}
+               "mainline_tag": f"v{mm}" if not vendor_kernel(br, f) and mm and f"v{mm}" in tags else None,
+               "vendor_kernel": vendor_kernel(br, f)}
         if apt is None:
             rec["note"] = "no package found in the Armbian apt index"
         elif f.get("KERNEL_MAJOR_MINOR") and f["KERNEL_MAJOR_MINOR"] != mm:
@@ -527,6 +535,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
                 "first_tag": first, "first_tag_exact": exact, "features": feats,
                 "peripherals": peripherals(dts, present, data),
                 "armbian": sorted(armbian_by_dts.get(dts, []), key=lambda r: r["id"]),
+                "coverage": coverage(feats, armbian_by_dts.get(dts, [])),
                 **({"kernelci": kci[Path(dts).stem]} if Path(dts).stem in kci else {}),
             })
 
@@ -554,6 +563,30 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
         "boards": sorted(boards, key=lambda r: (r["soc_family"], r["id"])),
         "armbian_only": sorted(armbian_only, key=lambda r: r["id"]),
     }
+
+
+# A vendor branch must describe at least this many features before "mainline
+# covers Armbian" is said: with fewer, it shows too little of the hardware.
+COVER_MIN = 5
+
+
+def coverage(feats: dict, records: list) -> dict:
+    """Does mainline, at the latest release, describe every feature some
+    Armbian branch describes for this board? Mainline describing more is not a
+    difference. Said only when a vendor branch shows what the board has; the
+    check is device tree and driver, not Armbian's patches to driver code."""
+    branches = [(br, v) for r in records for br, v in r.get("branches", {}).items() if v.get("features")]
+    vendor = [v for _, v in branches if v.get("vendor_kernel")]
+    if not vendor or max(sum(l == "described" for l in v["features"].values()) for v in vendor) < COVER_MIN:
+        return {"state": "unknown"}
+    missing: dict[str, list] = {}
+    for br, v in branches:
+        for fid, lvl in v["features"].items():
+            if lvl == "described" and fid in feats and feats[fid]["level"] != "described" and br not in missing.get(fid, []):
+                missing.setdefault(fid, []).append(br)
+    return {"state": "missing" if missing else "covers",
+            "branches": sorted({br for br, _ in branches}),
+            "missing": [{"feature": f, "branches": sorted(b)} for f, b in sorted(missing.items())]}
 
 
 def _content(d: dict) -> dict:
