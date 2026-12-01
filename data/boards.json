@@ -1,6 +1,232 @@
 {
+ "next": {
+  "tag": "next-20261130",
+  "boards": {
+   "sun50i-h5-orangepi-zero-plus2": [
+    {
+     "feature": "usb2",
+     "from": "described",
+     "to": "disabled"
+    }
+   ],
+   "sun50i-h6-taiqicat-a01": [
+    {
+     "feature": "ethernet",
+     "from": "disabled",
+     "to": "described"
+    }
+   ],
+   "sun50i-h6-tanix-tx6-mini": [
+    {
+     "feature": "ethernet",
+     "from": "disabled",
+     "to": "described"
+    }
+   ],
+   "sun50i-h6-tanix-tx6": [
+    {
+     "feature": "ethernet",
+     "from": "disabled",
+     "to": "described"
+    }
+   ],
+   "sun50i-h618-yuzukihd-chameleon": [
+    {
+     "feature": "gpu",
+     "from": "disabled",
+     "to": "described"
+    }
+   ],
+   "rk3399-firefly": [
+    {
+     "feature": "hdmi_audio",
+     "from": "disabled",
+     "to": "described"
+    }
+   ],
+   "rk3399-kobol-helios64": [
+    {
+     "feature": "gpu",
+     "from": "disabled",
+     "to": "described"
+    },
+    {
+     "feature": "usb2",
+     "from": "disabled",
+     "to": "described"
+    },
+    {
+     "feature": "adc",
+     "from": "disabled",
+     "to": "described"
+    }
+   ],
+   "rk3568-evb1-v10": [
+    {
+     "feature": "pcie3",
+     "from": "disabled",
+     "to": "described"
+    }
+   ],
+   "rk3576-evb1-v10": [
+    {
+     "feature": "dp",
+     "from": "disabled",
+     "to": "described"
+    }
+   ],
+   "rk3576-nanopi-m5": [
+    {
+     "feature": "sdio_wifi",
+     "from": "disabled",
+     "to": "described"
+    }
+   ],
+   "rk3582-radxa-e52c": [
+    {
+     "feature": "npu",
+     "from": "disabled",
+     "to": "described"
+    }
+   ],
+   "rk3588-evb1-v10": [
+    {
+     "feature": "hdmi_audio",
+     "from": "disabled",
+     "to": "described"
+    },
+    {
+     "feature": "dsi",
+     "from": "disabled",
+     "to": "described"
+    },
+    {
+     "feature": "npu",
+     "from": "disabled",
+     "to": "described"
+    }
+   ],
+   "rk3588-orangepi-5-ultra": [
+    {
+     "feature": "hdmi_rx",
+     "from": "disabled",
+     "to": "described"
+    }
+   ],
+   "rk3588s-lubancat-4": [
+    {
+     "feature": "dp",
+     "from": "disabled",
+     "to": "described"
+    },
+    {
+     "feature": "npu",
+     "from": "disabled",
+     "to": "described"
+    },
+    {
+     "feature": "usbc_pd",
+     "from": "absent",
+     "to": "described"
+    }
+   ],
+   "rk3588s-odroid-m2": [
+    {
+     "feature": "npu",
+     "from": "disabled",
+     "to": "described"
+    }
+   ]
+  },
+  "new_boards": [
+   {
+    "id": "sun50i-h6-orangepi-3-lts",
+    "model": "OrangePi 3 LTS",
+    "soc_family": "h6",
+    "dts": "allwinner/sun50i-h6-orangepi-3-lts.dts"
+   },
+   {
+    "id": "rk3308-unihiker-m10-v1.2",
+    "model": "DFRobot UNIHIKER M10 V1.2",
+    "soc_family": "rk3308",
+    "dts": "rockchip/rk3308-unihiker-m10-v1.2.dts"
+   },
+   {
+    "id": "rk3528-mangopi-m28k",
+    "model": "MangoPi M28K",
+    "soc_family": "rk3528",
+    "dts": "rockchip/rk3528-mangopi-m28k.dts"
+   },
+   {
+    "id": "rk3528-nanopi-neo3-plus",
+    "model": "FriendlyElec NanoPi NEO3 Plus",
+    "soc_family": "rk3528",
+    "dts": "rockchip/rk3528-nanopi-neo3-plus.dts"
+   },
+   {
+    "id": "rk3528-nanopi-r28s",
+    "model": "FriendlyElec NanoPi R28S",
+    "soc_family": "rk3528",
+    "dts": "rockchip/rk3528-nanopi-r28s.dts"
+   },
+   {
+    "id": "rk3568-ok3568-c",
+    "model": "Forlinx OK3568-C",
+    "soc_family": "rk356x",
+    "dts": "rockchip/rk3568-ok3568-c.dts"
+   },
+   {
+    "id": "rk3576-vicharak-axon-lite",
+    "model": "Vicharak Axon Lite",
+    "soc_family": "rk3576",
+    "dts": "rockchip/rk3576-vicharak-axon-lite.dts"
+   },
+   {
+    "id": "rk3582-radxa-e54c",
+    "model": "Radxa E54C",
+    "soc_family": "rk3588",
+    "dts": "rockchip/rk3582-radxa-e54c.dts"
+   },
+   {
+    "id": "rk3588-axelera-embedded-111c",
+    "model": "Axelera Embedded 111c",
+    "soc_family": "rk3588",
+    "dts": "rockchip/rk3588-axelera-embedded-111c.dts"
+   },
+   {
+    "id": "rk3588-lubancat-5io",
+    "model": "EmbedFire LubanCat 5IO",
+    "soc_family": "rk3588",
+    "dts": "rockchip/rk3588-lubancat-5io.dts"
+   },
+   {
+    "id": "rk3588-tiger-displayport-carrier",
+    "model": "Theobroma Systems RK3588-Q7 SoM on Tiger Displayport Carrier v1",
+    "soc_family": "rk3588",
+    "dts": "rockchip/rk3588-tiger-displayport-carrier.dts"
+   },
+   {
+    "id": "rk3588s-armsom-sige7s",
+    "model": "ArmSoM Sige7s",
+    "soc_family": "rk3588",
+    "dts": "rockchip/rk3588s-armsom-sige7s.dts"
+   },
+   {
+    "id": "rk3588s-nanopi-m6v1",
+    "model": "FriendlyElec NanoPi M6",
+    "soc_family": "rk3588",
+    "dts": "rockchip/rk3588s-nanopi-m6v1.dts"
+   },
+   {
+    "id": "rk3588s-nanopi-m6v2",
+    "model": "FriendlyElec NanoPi M6V2",
+    "soc_family": "rk3588",
+    "dts": "rockchip/rk3588s-nanopi-m6v2.dts"
+   }
+  ]
+ },
  "schema": 1,
- "generated": "2026-12-01T06:21:25+00:00",
+ "generated": "2026-12-01T06:32:27+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -8687,7 +8913,100 @@
      "since": "v6.1"
     }
    ],
-   "armbian": []
+   "armbian": [
+    {
+     "id": "pine64",
+     "name": "Pine A64 / A64+",
+     "vendor": "pine64",
+     "support": "community",
+     "maintainers": [
+      "janprunk"
+     ],
+     "page": "https://armbian.com/boards/pine64",
+     "image": "https://cache.armbian.com/images/272/pine64.png",
+     "branches": {
+      "current": {
+       "package": "linux-image-current-sunxi64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "sun50i-a64-pine64.dtb",
+       "features": {
+        "hdmi": "described",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "usb2": "described",
+        "emmc": "disabled",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "spi_flash": "disabled",
+        "usbc_pd": "absent",
+        "rtc": "described",
+        "thermal": "described",
+        "audio_codec": "described"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-sunxi64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "sun50i-a64-pine64.dtb",
+       "features": {
+        "hdmi": "described",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "usb2": "described",
+        "emmc": "disabled",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "spi_flash": "disabled",
+        "usbc_pd": "absent",
+        "rtc": "described",
+        "thermal": "described",
+        "audio_codec": "described"
+       }
+      },
+      "legacy": {
+       "package": "linux-image-legacy-sunxi64",
+       "kernel": "6.12.119",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.12",
+       "mainline_tag": "v6.12",
+       "vendor_kernel": true,
+       "dtb": "sun50i-a64-pine64.dtb",
+       "features": {
+        "hdmi": "described",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "usb2": "described",
+        "emmc": "disabled",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "spi_flash": "disabled",
+        "usbc_pd": "absent",
+        "rtc": "described",
+        "thermal": "described",
+        "audio_codec": "described"
+       }
+      }
+     },
+     "link": {
+      "tier": "c",
+      "boot_fdt_file": null
+     }
+    }
+   ]
   },
   {
    "id": "sun50i-a64-pine64-lts",
@@ -9099,7 +9418,22 @@
      "since": "v6.1"
     }
    ],
-   "armbian": []
+   "armbian": [],
+   "kernelci": {
+    "platform": "sun50i-a64-pine64-plus",
+    "days": 30,
+    "url": "https://dashboard.kernelci.org/hardware/sun50i-a64-pine64-plus",
+    "boot": {
+     "PASS": 820,
+     "FAIL": 0,
+     "INCONCLUSIVE": 0
+    },
+    "tests": {
+     "PASS": 96024,
+     "FAIL": 2566,
+     "INCONCLUSIVE": 57786
+    }
+   }
   },
   {
    "id": "sun50i-a64-sopine-baseboard",
@@ -10295,7 +10629,22 @@
      "since": "v6.1"
     }
    ],
-   "armbian": []
+   "armbian": [],
+   "kernelci": {
+    "platform": "sun50i-h5-libretech-all-h3-cc",
+    "days": 30,
+    "url": "https://dashboard.kernelci.org/hardware/sun50i-h5-libretech-all-h3-cc",
+    "boot": {
+     "PASS": 799,
+     "FAIL": 0,
+     "INCONCLUSIVE": 0
+    },
+    "tests": {
+     "PASS": 36699,
+     "FAIL": 1792,
+     "INCONCLUSIVE": 55997
+    }
+   }
   },
   {
    "id": "sun50i-h5-libretech-all-h3-it",
@@ -37318,7 +37667,22 @@
       "boot_fdt_file": "rockchip/rk3399-rock-pi-4b.dtb"
      }
     }
-   ]
+   ],
+   "kernelci": {
+    "platform": "rk3399-rock-pi-4b",
+    "days": 30,
+    "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
+    "boot": {
+     "PASS": 427,
+     "FAIL": 0,
+     "INCONCLUSIVE": 0
+    },
+    "tests": {
+     "PASS": 24683,
+     "FAIL": 5,
+     "INCONCLUSIVE": 2026
+    }
+   }
   },
   {
    "id": "rk3399-rock-pi-4b-plus",
@@ -60859,7 +61223,22 @@
       "boot_fdt_file": "rockchip/rk3568-rock-3a.dtb"
      }
     }
-   ]
+   ],
+   "kernelci": {
+    "platform": "rk3568-rock3a",
+    "days": 30,
+    "url": "https://dashboard.kernelci.org/hardware/rk3568-rock3a",
+    "boot": {
+     "PASS": 781,
+     "FAIL": 0,
+     "INCONCLUSIVE": 0
+    },
+    "tests": {
+     "PASS": 0,
+     "FAIL": 0,
+     "INCONCLUSIVE": 0
+    }
+   }
   },
   {
    "id": "rk3568-rock-3b",
@@ -67288,7 +67667,22 @@
       "boot_fdt_file": "rockchip/rk3576-rock-4d-spi.dtb"
      }
     }
-   ]
+   ],
+   "kernelci": {
+    "platform": "rk3576-rock-4d",
+    "days": 30,
+    "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
+    "boot": {
+     "PASS": 1648,
+     "FAIL": 0,
+     "INCONCLUSIVE": 0
+    },
+    "tests": {
+     "PASS": 24980,
+     "FAIL": 2,
+     "INCONCLUSIVE": 1669
+    }
+   }
   },
   {
    "id": "rk3582-radxa-e52c",
@@ -81243,7 +81637,22 @@
       "boot_fdt_file": "rockchip/rk3588-rock-5b.dtb"
      }
     }
-   ]
+   ],
+   "kernelci": {
+    "platform": "rk3588-rock-5b",
+    "days": 30,
+    "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
+    "boot": {
+     "PASS": 1867,
+     "FAIL": 0,
+     "INCONCLUSIVE": 0
+    },
+    "tests": {
+     "PASS": 28796,
+     "FAIL": 0,
+     "INCONCLUSIVE": 1930
+    }
+   }
   },
   {
    "id": "rk3588-rock-5b-plus",
@@ -98767,51 +99176,6 @@
     "why": {
      "kind": "own_tree",
      "tree": "rockchip/rk3576-photonicat2.dtb"
-    }
-   }
-  },
-  {
-   "id": "pine64",
-   "name": "Pine A64 / A64+",
-   "vendor": "pine64",
-   "support": "community",
-   "maintainers": [
-    "janprunk"
-   ],
-   "page": "https://armbian.com/boards/pine64",
-   "image": "https://cache.armbian.com/images/272/pine64.png",
-   "branches": {
-    "current": {
-     "package": "linux-image-current-sunxi64",
-     "kernel": "6.18.65",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "6.18",
-     "mainline_tag": "v6.18",
-     "vendor_kernel": false
-    },
-    "edge": {
-     "package": "linux-image-edge-sunxi64",
-     "kernel": "7.3.6",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "7.3",
-     "mainline_tag": "v7.3",
-     "vendor_kernel": false
-    },
-    "legacy": {
-     "package": "linux-image-legacy-sunxi64",
-     "kernel": "6.12.119",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "6.12",
-     "mainline_tag": "v6.12",
-     "vendor_kernel": true
-    }
-   },
-   "link": {
-    "tier": "none",
-    "boot_fdt_file": null,
-    "why": {
-     "kind": "uboot_tree",
-     "tree": "sun50i-a64-pine64-plus"
     }
    }
   },
