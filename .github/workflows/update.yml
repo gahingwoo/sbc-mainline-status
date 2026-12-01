@@ -89,10 +89,10 @@ jobs:
       - name: Render site
         run: python -m sbcml render --report-url "${{ github.server_url }}/${{ github.repository }}/issues/new"
 
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
         if: steps.data.outputs.changed == 'true' || github.event_name != 'schedule'
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         if: steps.data.outputs.changed == 'true' || github.event_name != 'schedule'
         with:
           path: site
@@ -106,4 +106,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
