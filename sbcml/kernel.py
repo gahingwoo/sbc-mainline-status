@@ -21,6 +21,8 @@ SPARSE = [
     "/scripts/dtc/include-prefixes/",
     "/drivers/**/*.c",
     "/sound/**/*.c",
+    "/drivers/**/Makefile",  # driver file -> Kconfig symbol (sbcml/kbuild.py)
+    "/sound/**/Makefile",
 ]
 
 RELEASE_RE = re.compile(r"^v(\d+)\.(\d+)$")

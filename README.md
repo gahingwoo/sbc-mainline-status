@@ -17,6 +17,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m sbcml match --armbian ~/build # Armbian board -> mainline dts
 .venv/bin/python -m sbcml calibrate               # accuracy vs calibration/rk3576.yaml
 .venv/bin/python -m sbcml lint                    # renamed / unknown labels in features/*.yaml
+.venv/bin/python -m sbcml kcheck --image DIR --tag v7.3 --dtb DIR   # vs an unpacked distro kernel
 ```
 
 Needs `git`, `cc` (gcc or clang, for `-E`), and `dtc`.
@@ -32,6 +33,7 @@ Needs `git`, `cc` (gcc or clang, for `-E`), and `dtc`.
 | Features | `features/<soc>.yaml` | The only hand-written part: feature → dtsi labels. First label is the feature's own node; the rest (VOP, PHYs) may be shared. `new\|old` = label renamed between releases; `sbcml lint` finds those. |
 | Judging | `sbcml/judge.py` | 已描述 / 部分 / 未启用 / blank per board × feature × tag. |
 | Armbian | `sbcml/armbian.py`, `sbcml/match.py` | Runs Armbian's own `lib/tools/info/board-inventory.py`, then links boards: tier 1 (`BOOT_FDT_FILE`), tier 1s (minus `-spi`/`-sd`/… suffix), tier 1p (other SoC prefix in the same family, e.g. rk3588s→rk3582), tier 2 fuzzy (only when `BOOT_FDT_FILE` is empty), `overrides.yaml`. |
+| Built kernel | `sbcml/kbuild.py`, `sbcml/kcheck.py` | Against an unpacked `linux-image`/`linux-dtb` .deb: which compatibles the build really supports (`modules.alias`, `modules.builtin.modinfo`, then Makefile → Kconfig symbol → `boot/config-*` for drivers without a device table), and how the distro's dtbs differ from mainline per feature. |
 | Calibration | `sbcml/calibrate.py` | Scores judgements against `calibration/<soc>.yaml` (hand-tested) and matching against `calibration/armbian-match.yaml`. |
 
 ## M0 gates (suggested values, adopted 2026-12-01)

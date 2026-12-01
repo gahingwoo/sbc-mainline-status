@@ -5,6 +5,7 @@
     python -m sbcml match
     python -m sbcml calibrate --soc rk3576
     python -m sbcml lint     [--soc rk3588]
+    python -m sbcml kcheck   --image DIR --tag v7.3 [--dtb DIR]
 """
 
 from __future__ import annotations
@@ -62,6 +63,12 @@ def cmd_lint(a: argparse.Namespace) -> int:
     return max(run_lint(ROOT, CACHE, s) for s in socs)
 
 
+def cmd_kcheck(a: argparse.Namespace) -> int:
+    from .kcheck import run_kcheck
+
+    return run_kcheck(ROOT, CACHE, WORK, Path(a.image), a.tag, Path(a.dtb) if a.dtb else None)
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="sbcml")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -89,6 +96,12 @@ def main(argv: list[str] | None = None) -> int:
     li = sub.add_parser("lint", help="find renamed or unknown labels in feature maps")
     li.add_argument("--soc")
     li.set_defaults(fn=cmd_lint)
+
+    k = sub.add_parser("kcheck", help="check described features against a built kernel package")
+    k.add_argument("--image", required=True, help="unpacked linux-image .deb (dir containing lib/modules and boot/)")
+    k.add_argument("--tag", required=True, help="mainline release the kernel is based on, e.g. v7.3")
+    k.add_argument("--dtb", help="dir of the distro's compiled rockchip/*.dtb, to diff against mainline")
+    k.set_defaults(fn=cmd_kcheck)
 
     a = p.parse_args(argv)
     return a.fn(a)
