@@ -176,6 +176,8 @@ def classify(compatibles: list[str], idx: dict[str, str], path: str = "") -> str
     b, c = binding.lower(), " ".join(compatibles).lower()
     name = path.rsplit("/", 1)[-1].split("@")[0].lower()
     top = b.split("/")[0]
+    if top == "iommu":
+        return "iommu"
     if "phy" in c.replace("phy-", "") and top in ("display", "phy") or name.endswith("phy"):
         return "phy"  # an HDMI or DSI PHY is what HDMI needs, not HDMI
     if name.startswith("npu") or "npu" in c:
@@ -275,18 +277,34 @@ def derive_soc(soc_paths: set[str], trees: list[dict], idx: dict[str, str]) -> l
         kind = classify(nodes[p]["compatible"], idx, p)
         if not kind or kind in SUPPORT:
             continue
+        # what a feature needs is support: display controllers, PHYs, IOMMUs.
+        # Through a display controller the chain reaches the other encoders
+        # it drives too (HDMI and DSI on one VPU): those are not needs.
         need, todo = set(), [p]
         while todo:
             q = todo.pop()
             for t in trees:
                 if q in t["nodes"]:
                     for d in links_of(q, t["nodes"]) & soc_paths:
-                        if d != p and d not in need:
-                            need.add(d)
-                            if classify(t["nodes"][d]["compatible"], idx, d) == "display":
-                                todo.append(d)
+                        k = classify(t["nodes"][d]["compatible"], idx, d) if t["nodes"][d]["compatible"] else None
+                        if d == p or d in need or k not in SUPPORT:
+                            continue
+                        need.add(d)
+                        if k == "display":
+                            todo.append(d)
+        if kind == "usb3" and usb2_only(p, trees):
+            kind = "usb2"  # a DWC3 wired to USB 2 PHYs only (S905X, S912)
         out.append({"kind": kind, "node": p, "needs": sorted(need)})
     return out
+
+
+def usb2_only(path: str, trees: list[dict]) -> bool:
+    """A USB controller (or its glue parent) whose phys are all USB 2 ones."""
+    parent = path.rsplit("/", 1)[0]
+    phys = {q for t in trees for x in (path, parent) if x in t["nodes"] for q in t["nodes"][x]["phys"]}
+    # a phy's node name (u2phy, otg-port) or its labels (usb2_phy0) say USB 2
+    names = {q: [q.rsplit("/", 1)[-1]] + [l for t in trees for l, lp in t["labels"].items() if lp == q] for q in phys}
+    return bool(phys) and all(any(re.search(r"usb2|u2phy|otg", n) for n in names[q]) for q in phys)
 
 
 # ----------------------------------------------------------------- compare --
@@ -353,14 +371,13 @@ def run_derive(root: Path, cache: Path) -> int:
     report, totals = {}, {"found": 0, "kind": 0, "missed": 0, "deps_hand": 0, "deps_found": 0, "extra": 0}
     for fpath in sorted((root / "features").glob("*.yaml")):
         fm = yaml.safe_load(fpath.read_text())
-        if fm["soc"] == "other":
-            continue
+        if fm["soc"] == "other" or fm.get("derived"):
+            continue  # only hand maps are the measure
         roots = fm["root_compatible"] if isinstance(fm["root_compatible"], list) else [fm["root_compatible"]]
         boards = {k: b for k, b in latest["boards"].items() if covers(roots, b, claimed) and is_sbc(b)}
         if not boards:
             continue
-        # the SoC's own nodes: those every board of it has
-        soc_paths = set.intersection(*({p for p in b["nodes"]} for b in boards.values()))
+        soc_paths = soc_nodes([b["nodes"] for b in boards.values()])
         ref = sorted(boards)[0]
         trees = []
         for dts in sorted(boards):
@@ -394,4 +411,128 @@ def run_derive(root: Path, cache: Path) -> int:
           f"needed nodes found by links: {totals['deps_found']}/{totals['deps_hand']} "
           f"({totals['deps_found'] / max(totals['deps_hand'], 1):.0%}); derived features the hand maps lack: {totals['extra']}")
     (root / "work/derive-report.json").write_text(json.dumps(report, indent=1))
+    return 0
+
+
+# -------------------------------------------------------------------- emit --
+
+# Display names, as the hand maps write them
+NAMES = {
+    "hdmi": ("HDMI output", "HDMI 显示"), "hdmi_audio": ("HDMI audio", "HDMI 音频"), "hdmi_rx": ("HDMI input", "HDMI 输入"),
+    "dp": ("DisplayPort", "DisplayPort"), "dsi": ("MIPI DSI", "MIPI DSI"), "vdec": ("Video decode", "视频解码"),
+    "venc": ("Video encode", "视频编码"), "npu": ("NPU", "NPU"), "ethernet": ("Ethernet (SoC MAC)", "以太网 (SoC MAC)"),
+    "pcie": ("PCIe", "PCIe"), "sata": ("SATA", "SATA"), "usb3": ("USB 3", "USB 3"), "usb2": ("USB 2 host", "USB 2 主机"),
+    "usb_otg": ("USB OTG", "USB OTG"), "emmc": ("eMMC", "eMMC"), "sd": ("SD card", "SD 卡"), "sdio_wifi": ("SDIO", "SDIO"),
+    "ufs": ("UFS", "UFS"), "spi_flash": ("SPI flash", "SPI Flash"), "thermal": ("Thermal sensor", "温度传感"),
+    "adc": ("ADC", "ADC"), "audio_codec": ("Audio codec (SoC)", "音频编解码 (SoC)"), "camera": ("Camera", "摄像头"),
+    "rng": ("Hardware RNG", "硬件随机数"), "usbc_pd": ("USB-C power delivery", "USB-C 供电协商"), "rtc": ("RTC", "RTC"),
+}
+ORDER = ["hdmi", "hdmi_audio", "hdmi_rx", "dp", "dsi", "gpu", "vdec", "venc", "npu", "camera", "ethernet", "pcie", "sata",
+         "usb3", "usb2", "usb_otg", "emmc", "sd", "sdio_wifi", "ufs", "spi_flash", "usbc_pd", "rtc", "thermal", "adc",
+         "audio_codec", "rng"]
+FLAGS = {"vdec": ["needs_userspace"], "venc": ["needs_userspace"], "npu": ["needs_userspace"], "sdio_wifi": ["needs_firmware"]}
+# Which MMC controller is SD, eMMC or SDIO cannot be told from the SoC; each
+# vendor's trees keep one convention, written in their dtsi (Amlogic:
+# sd_emmc_a SDIO, sd_emmc_b SD card, sd_emmc_c eMMC).
+MMC_ROLE = {"sd_emmc_a": "sdio_wifi", "sd_emmc_b": "sd", "sd_emmc_c": "emmc"}
+BOARD_RULES = {
+    "spi_flash": {"board_node": {"compatible_re": "^jedec,spi-nor$"}},
+    "usbc_pd": {"board_node": {"name_re": "^(usb-typec|typec|tcpc)@"}},
+    "rtc": {"board_node": {"name_re": "^rtc@", "match": "any", "compatible_re":
+            r"^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$"}},
+}
+
+
+def emit_map(soc: str, title: str, roots: list[str], derived: list[dict], tree: dict, tag: str) -> str:
+    """A feature map in the hand maps' form, from derived features: one
+    feature per kind, its instances as alternatives (any one described is
+    enough), each instance its own node first and the nodes it needs after."""
+    inv = {}
+    for label, path in tree["labels"].items():
+        inv.setdefault(path, label)
+    name_of = lambda p: inv.get(p, p)
+    groups: dict[str, list[list[str]]] = {}
+    gpu = None
+    for d in derived:
+        kind = d["kind"]
+        if kind == "mmc":
+            kind = MMC_ROLE.get(inv.get(d["node"], ""))
+            if not kind:
+                continue
+        if kind == "gpu":
+            c = tree["nodes"][d["node"]]["compatible"]
+            m = next((re.match(r"arm,mali-(\w+)", x) for x in c if x.startswith("arm,mali-") and x not in
+                      ("arm,mali-bifrost", "arm,mali-midgard", "arm,mali-utgard", "arm,mali-valhall-csf")), None)
+            arch = next((x.split("-", 1)[1].split("-")[0].title() for x in c if x in ("arm,mali-bifrost", "arm,mali-midgard",
+                                                                                      "arm,mali-utgard", "arm,mali-valhall-csf")), None)
+            gpu = f"Mali-{m.group(1).upper()}" if m else (f"Mali ({arch})" if arch else None)
+        groups.setdefault(kind, []).append([name_of(d["node"])] + [name_of(n) for n in d["needs"]])
+    feats = []
+    for kind in ORDER:
+        if kind in BOARD_RULES:
+            name, name_zh = NAMES[kind]
+            feats.append({"id": kind, "name": name, "name_zh": name_zh, **BOARD_RULES[kind]})
+            continue
+        if kind not in groups:
+            continue
+        name, name_zh = (f"GPU ({gpu})", f"GPU ({gpu})") if kind == "gpu" and gpu else NAMES.get(kind, ("GPU", "GPU"))
+        sets = groups[kind]
+        f = {"id": kind, "name": name, "name_zh": name_zh}
+        f.update({"requires": sets[0]} if len(sets) == 1 else {"any_of": sets})
+        if kind in FLAGS:
+            f["flags"] = FLAGS[kind]
+        feats.append(f)
+    head = (f"# {title} feature map, derived from the kernel at {tag} by `python -m sbcml derive --emit`:\n"
+            f"# each SoC node's kind from its binding, the nodes it needs from its phys,\n"
+            f"# iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.\n\n")
+    return head + yaml.safe_dump({"soc": soc, "title": title, "root_compatible": roots, "derived": True, "features": feats},
+                                 sort_keys=False, allow_unicode=True, width=200)
+
+
+def soc_nodes(boards: list[dict]) -> set[str]:
+    """The SoC's own nodes: those most of its boards have. Not all: a board
+    may delete one it lacks (a headless box drops the GPU)."""
+    from collections import Counter
+    n = Counter(p for b in boards for p in b)
+    return {p for p, c in n.items() if c * 2 > len(boards)}
+
+
+FAMILY_RE = re.compile(r"^(meson|amlogic)-([a-z0-9]+)-")
+
+
+def run_emit(root: Path, cache: Path, vendor: str) -> int:
+    """`python -m sbcml derive --emit amlogic`: one derived map per SoC
+    family of a vendor directory (the family is the dts name's prefix,
+    meson-g12b-*), written to features/<family>.yaml. A family's map
+    applies to the root compatibles only its boards carry."""
+    from .judge import load_cache
+    from .build import is_sbc
+    tags, data = load_cache(cache)
+    tag = tags[-1]
+    latest = data[tag]
+    idx = bindings_index(bindings_checkout(root / "work/bindings", tag))
+    K.checkout(root / "work/linux", tag)
+    fams: dict[str, list[str]] = {}
+    for dts, b in latest["boards"].items():
+        m = FAMILY_RE.match(Path(dts).stem)
+        if dts.startswith(vendor + "/") and m and is_sbc(b):
+            fams.setdefault(m.group(2), []).append(dts)
+    vend = {f: {c for d in ds for c in latest["boards"][d]["root_compatible"] if c.startswith(vendor + ",")} for f, ds in fams.items()}
+    for fam, dtss in sorted(fams.items()):
+        others = set().union(*(v for f, v in vend.items() if f != fam))
+        roots = sorted(vend[fam] - others)
+        chips = sorted({c.split(",", 1)[1].upper() for c in roots if re.fullmatch(rf"{vendor},[sat]\d{{3,4}}[a-z]*\d*", c)})
+        title = " / ".join([fam.upper()] + chips)
+        soc_paths = soc_nodes([latest["boards"][d]["nodes"] for d in dtss])
+        trees = []
+        for dts in sorted(dtss):
+            try:
+                trees.append(tree_links(compile_blob(root / "work/linux", root / "work/linux/arch/arm64/boot/dts" / dts)))
+            except subprocess.CalledProcessError:
+                continue
+        derived = derive_soc(soc_paths, trees, idx)
+        out = root / "features" / f"{fam}.yaml"
+        out.write_text(emit_map(fam, title, roots, derived, trees[0], tag))
+        print(f"{fam:6} {len(dtss):3} boards  roots {roots}  -> {out.name}: "
+              f"{', '.join(sorted({d['kind'] for d in derived}))}")
     return 0

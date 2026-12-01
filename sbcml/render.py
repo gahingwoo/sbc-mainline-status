@@ -121,6 +121,9 @@ T = {
         "vs_note": "Each feature judged the same way on mainline's device tree and on the device tree each Armbian branch ships for this board ({dtb}), with that kernel's own drivers. A marked cell differs from mainline. Edge and current are compared with mainline at the release their kernel is based on (current 6.18 with v6.18), so a mark there is Armbian's patches, not a later mainline change; on a vendor kernel it is often only that its tree is written another way, and where it has no node that mainline has the cell says not comparable.",
         "vs_only_diff": "Only show rows that differ from mainline", "vs_differs": "Differs from mainline",
         "vs_vendor_note": "approximate: a different device tree", "vs_against": "against mainline {tag}", "badge": "Badge",
+        "report_row": "Report", "report_row_title": "This row does not match the source: open a report with it filled in",
+        "report_title": "Report a problem", "report_data": "The page does not match the source", "report_hw": "The board behaves differently",
+        "report_note": "Results come only from the source; a report changes them once the source or a test on the board confirms it. The first needs a link to the source line; the second needs the board's logs.",
         "next_title": "linux-next preview", "next_rel_title": "Next release, preview ({tag})", "next_rel_rail": "Next (preview)",
         "next_note": "From linux-next {tag}, against {latest}: not released, and linux-next sometimes drops what it carries. It shows what the next release is likely to bring.",
         "kci": "KernelCI", "kci_v": "booted {n} times in its labs in the last {days} days, {fail} failed",
@@ -293,6 +296,9 @@ T = {
         "vs_note": "每个功能用同样的方法分别判定：主线的设备树，以及 Armbian 每个分支为这块板子打包的设备树（{dtb}），驱动按那个内核实际编译的算。标记的格子和主线不同。edge 和 current 是和它们内核所基于的主线版本比的（current 6.18 对照 v6.18），所以那里的标记是 Armbian 的补丁，不是主线后来的改动；vendor 内核上往往只是设备树写法不同，主线有、vendor 设备树里没有的节点，格子里写“无法对比”。",
         "vs_only_diff": "只显示和主线不一样的行", "vs_differs": "和主线不同",
         "vs_vendor_note": "近似：设备树是另一套", "vs_against": "对照主线 {tag}", "badge": "徽章",
+        "report_row": "报告", "report_row_title": "这一行和源码对不上：打开一份已填好的报告",
+        "report_title": "报告问题", "report_data": "页面和源码对不上", "report_hw": "板子实际表现不一样",
+        "report_note": "结果只从源码生成；报告要在源码或实机测试确认后才会改变结果。前一种只需要源码行的链接，后一种需要板子的日志。",
         "next_title": "linux-next 预告", "next_rel_title": "下个版本预告（{tag}）", "next_rel_rail": "下个版本（预告）",
         "next_note": "来自 linux-next {tag}，和 {latest} 对比：还没发布，linux-next 里的东西有时会被撤掉。这里只是下个版本可能带来的变化。",
         "kci": "KernelCI", "kci_v": "最近 {days} 天在 KernelCI 实验室启动 {n} 次，失败 {fail} 次",
@@ -464,8 +470,10 @@ FINDER_NEEDS = [
 ]
 
 
-# Allwinner's names do not sort by age: newest first by year of release.
-AW_YEAR = {"a523": 2023, "h616": 2020, "a100": 2020, "h6": 2017, "h5": 2016, "a64": 2015}
+# Allwinner's and Amlogic's names do not sort by age: newest first by year.
+AW_YEAR = {"a523": 2023, "h616": 2020, "a100": 2020, "h6": 2017, "h5": 2016, "a64": 2015,
+           "a9": 2025, "s7d": 2025, "s7": 2025, "s6": 2025, "a5": 2024, "a4": 2024, "c3": 2023, "t7": 2022, "s4": 2022,
+           "a1": 2020, "sm1": 2019, "g12b": 2019, "g12a": 2018, "axg": 2017, "gxm": 2016, "gxlx": 2016, "gxl": 2016, "gxbb": 2015}
 
 
 def _text_w(text: str) -> int:
@@ -936,6 +944,18 @@ class Site:
                 f'<div class="pf-v6-c-card__title"><h2 class="pf-v6-c-card__title-text" id="{e(cid)}-title">{e(title)}{c}</h2></div>'
                 f'<div class="pf-v6-c-card__body">{body}</div></div></section>')
 
+    def issue_url(self, b: dict, template: str, kind: str, feature: str = "", release: str = "") -> str:
+        """An issue form opened with what the page knows filled in: the board's
+        page, and for one feature its name and the release."""
+        page = SITE_URL + self.page_path("en", f"board/{b['id']}/")
+        fields = {"template": template, "board": page,
+                  "title": f"[{kind}] {b['id']}: " + (f"{feature} at {release}" if feature else "")}
+        if feature:
+            fields["feature"] = feature
+        if release:
+            fields["release"] = release
+        return f"{REPO}/issues/new?{urllib.parse.urlencode(fields)}"
+
     def kci_line(self, lang: str, k: dict) -> str:
         """Boots in KernelCI's labs: the one sign here that a board runs."""
         t, boot = T[lang], k["boot"]
@@ -1160,14 +1180,17 @@ class Site:
                 # out each child separately and split them apart
                 f'<span class="level-text">{f"""<span class="status-icon">{LEVEL_ICON[lvl]}</span>""" if lvl in LEVEL_ICON else ""}{e(t["levels"][lvl])}</span></td>'
                 f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_from"])}">{e(self.since(lang, st["since"]))}</td>'
-                f'<td class="pf-v6-c-table__td history" data-label="{e(t["col_history"])}">{e(history)}</td></tr>')
+                f'<td class="pf-v6-c-table__td history" data-label="{e(t["col_history"])}">{e(history)}</td>'
+                f'<td class="pf-v6-c-table__td pf-m-fit-content row-report" data-label="{e(t["report_row"])}">'
+                f'<a class="no-ext" href="{e(self.issue_url(b, "wrong-data.yml", "data", f["name"], self.tag))}" title="{e(t["report_row_title"])}">{e(t["report_row"])}</a></td></tr>')
             if lvl == "partial":
                 notes.append((f'why-mainline-{f["id"]}', fname(f, lang),
                               t["list_sep"].join(describe(p, lang) for p in st["problems"])))
         th = (f'<th class="pf-v6-c-table__th" scope="col">{e(t["col_feature"])}</th>'
               f'<th class="pf-v6-c-table__th pf-m-fit-content nowrap-md" scope="col">{e(self.tag)}</th>'
               f'<th class="pf-v6-c-table__th pf-m-fit-content nowrap-md" scope="col">{e(t["col_from"])}</th>'
-              f'<th class="pf-v6-c-table__th" scope="col">{e(t["col_history"])}</th>')
+              f'<th class="pf-v6-c-table__th" scope="col">{e(t["col_history"])}</th>'
+              f'<th class="pf-v6-c-table__th pf-m-fit-content" scope="col"><span class="pf-v6-screen-reader">{e(t["report_row"])}</span></th>')
         matrix = (f'<p class="card-note">{e(t["matrix_note"])}</p>'
                   f'<table class="pf-v6-c-table pf-m-compact pf-m-grid-md feature-table" aria-label="{e(t["features"])}">'
                   f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr">{th}</tr></thead>'
@@ -1379,6 +1402,14 @@ class Site:
                               + self.kv([(k, e(v)) for k, v in rows]))
             rail_items.append(("next", t["next_title"]))
         body += self.card("badge", t["badge"], badge)
+        # report a problem with this board: each issue form, its board filled in
+        def issue(template: str, kind: str) -> str:
+            return self.issue_url(b, template, kind)
+        report = (f'<p class="card-note">{e(t["report_note"])}</p><div class="report-actions">'
+                  f'<a class="pf-v6-c-button pf-m-secondary" href="{e(issue("wrong-data.yml", "data"))}"><span class="pf-v6-c-button__text">{e(t["report_data"])}</span></a>'
+                  f'<a class="pf-v6-c-button pf-m-secondary" href="{e(issue("hardware-report.yml", "hardware"))}"><span class="pf-v6-c-button__text">{e(t["report_hw"])}</span></a></div>')
+        body += self.card("report", t["report_title"], report)
+        rail_items.append(("report", t["report_title"]))
         rail_items.append(("badge", t["badge"]))
         feats = b["features"]
         desc = t["meta_board"].format(model=title, soc=b["soc"].upper(), tag=self.tag, since=self.since(lang, b["first_tag"], b.get("first_tag_exact")),

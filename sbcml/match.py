@@ -51,6 +51,7 @@ def _norm(s: str) -> str:
 # and "d1" keeps its trees under allwinner/ but is RISC-V.
 ARMBIAN_FAMILIES = {
     "rockchip": {"rockchip64", "rk35xx", "rockchip-rk3588"},
+    "amlogic": {"meson-gxbb", "meson-gxl", "meson-g12a", "meson-g12b", "meson-sm1", "meson-axg", "meson-s4t7"},
     "allwinner": {"sun50iw1", "sun50iw2", "sun50iw6", "sun50iw9", "sun50iw9-bpi",
                   "sun55iw3", "sun55iw3-syterkit", "sun60iw2"},
 }
@@ -66,7 +67,7 @@ def _in_scope(info: dict, socs: list[str]) -> bool:
 
 
 # a SoC as the dts file names start with it: rk3588, px30, sun50i-h616
-SOC_RE = re.compile(r"(rk\d{4}[a-z]?|px\d+|sun\d+i-[a-z]\d+[a-z]?)")
+SOC_RE = re.compile(r"(rk\d{4}[a-z]?|px\d+|sun\d+i-[a-z]\d+[a-z]?|meson-[a-z0-9]+|amlogic-[a-z0-9]+)")
 
 
 def board_soc(v: dict) -> str | None:

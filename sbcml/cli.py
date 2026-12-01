@@ -25,7 +25,7 @@ CACHE = ROOT / "cache"
 # What is scanned: every board .dts under these vendor directories.
 # The kernel's arch/arm64/boot/dts directories this site covers, every board
 # in each (phones, laptops and tablets are left out by their chassis-type).
-VENDORS = ["rockchip", "allwinner"]
+VENDORS = ["rockchip", "allwinner", "amlogic"]
 SCOPES = [(v, ["*"]) for v in VENDORS]
 
 
@@ -200,7 +200,9 @@ def main(argv: list[str] | None = None) -> int:
     b.set_defaults(fn=cmd_build)
 
     dv = sub.add_parser("derive", help="derive feature maps from the kernel and compare with features/*.yaml")
-    dv.set_defaults(fn=lambda a: __import__("sbcml.derive", fromlist=["run_derive"]).run_derive(ROOT, CACHE))
+    dv.add_argument("--emit", metavar="VENDOR", help="write derived maps for a vendor directory's SoC families to features/")
+    dv.set_defaults(fn=lambda a: (__import__("sbcml.derive", fromlist=["run_emit"]).run_emit(ROOT, CACHE, a.emit) if a.emit
+                                  else __import__("sbcml.derive", fromlist=["run_derive"]).run_derive(ROOT, CACHE)))
     r = sub.add_parser("render", help="render the static site from data/boards.json")
     r.add_argument("--out", help="output directory (default: site/)")
     r.add_argument("--report-url", help="where readers report a wrong result (e.g. the repo's new-issue URL)")

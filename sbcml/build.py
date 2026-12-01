@@ -215,7 +215,8 @@ def soc_support(fm: dict, tags: list[str], data: dict, judged: dict) -> dict:
 
 # the SoC in a root compatible, not an EVB's own (rockchip,rk3588-evb1-v10):
 # rockchip,rk3588 -> rk3588; allwinner,sun50i-h616 -> h616
-SOC_COMPAT = re.compile(r"(?:rockchip,(rk\d{4}[a-z]*|px\d+)|allwinner,sun\d+i-([a-z]\d+[a-z]?))")
+# amlogic,s922x -> s922x (the chip; a family-only board keeps its family)
+SOC_COMPAT = re.compile(r"(?:rockchip,(rk\d{4}[a-z]*|px\d+)|allwinner,sun\d+i-([a-z]\d+[a-z]?)|amlogic,([sat]\d{3,4}[a-z]*\d*))")
 # Not single-board computers, as the tree itself says (chassis-type); a
 # tree without one counts as a board. Chromebooks, PinePhone, Pinebook,
 # handheld consoles and the like.
@@ -508,7 +509,10 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
             if present[0] == tags[0] and history_complete.get(dts.split("/")[0]):
                 first, exact = seen.get(dts, tags[0]), True
             # the SoC compatible, not a Rockchip EVB's own (rockchip,rk3588-evb1-v10)
-            soc_exact = next((m.group(1) or m.group(2) for c in b["root_compatible"] if (m := SOC_COMPAT.fullmatch(c))), soc)
+            # the last match: root compatibles go board -> chip -> family, and a
+            # reference board's own name can look like a chip's (amlogic,s400)
+            soc_exact = next((m.group(1) or m.group(2) or m.group(3) for c in reversed(b["root_compatible"])
+                              if (m := SOC_COMPAT.fullmatch(c))), soc)
             feats = {}
             for f in fm["features"]:
                 cells = matrix[f["id"]]

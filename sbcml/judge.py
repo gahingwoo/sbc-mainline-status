@@ -108,7 +108,9 @@ def _node_state(label: str, board: dict, drivers: dict, paths: dict | None = Non
     # "new|old" lists aliases for a label renamed between releases.
     names = label.split("|")
     label = names[0]
-    path = next((board["labels"][n] for n in names if n in board["labels"]), None)
+    # a derived map names an unlabelled node by its path
+    path = next((n if n.startswith("/") else board["labels"][n] for n in names
+                 if n.startswith("/") or n in board["labels"]), None)
     if (not path or path not in board["nodes"]) and paths:
         path = next((paths[n] for n in names if paths.get(n) in board["nodes"]), path)
     if not path or path not in board["nodes"]:
