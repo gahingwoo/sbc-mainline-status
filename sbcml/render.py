@@ -111,6 +111,7 @@ T = {
         "f_armbian_yes": "Yes, any Armbian kernel", "f_armbian_yes_d": "Armbian builds for the board, with any branch, vendor included.",
         "f_armbian_mainline": "Yes, with a mainline-based kernel", "f_armbian_mainline_d": "Armbian builds its current or edge branch for the board: mainline plus Armbian patches.",
         "f_needs_q": "Which features must the mainline device tree describe?",
+        "f_needs_q_armbian": "Which features must the Armbian kernel's device tree describe?", "f_on": "on Armbian {b}:",
         "f_needs_d": "Leave all unticked for no requirement. Described means the board's device tree enables it and a driver claims it, not that it works.",
         "f_soc_q": "Which SoCs?", "f_soc_d": "Leave all unticked for any SoC.",
         "f_result_q": "{n} boards fit", "f_result_none": "No board fits all of that. Go back and drop a requirement.",
@@ -273,6 +274,7 @@ T = {
         "f_armbian_yes": "需要，内核不限", "f_armbian_yes_d": "Armbian 为这块板子构建镜像，任何分支都行，包括厂商内核。",
         "f_armbian_mainline": "需要，而且要基于主线的内核", "f_armbian_mainline_d": "Armbian 为这块板子构建 current 或 edge 分支：主线加 Armbian 补丁。",
         "f_needs_q": "主线设备树必须描述了哪些功能？",
+        "f_needs_q_armbian": "Armbian 内核的设备树必须描述了哪些功能？", "f_on": "在 Armbian {b} 上",
         "f_needs_d": "都不勾表示没有要求。已描述指板子的设备树启用了它并且有驱动匹配，不代表能用。",
         "f_soc_q": "哪些 SoC？", "f_soc_d": "都不勾表示不限 SoC。",
         "f_result_q": "{n} 块板子符合条件", "f_result_none": "没有板子同时满足这些条件。返回去去掉一个要求试试。",
@@ -1429,13 +1431,15 @@ class Site:
         bodies = {
             "kernel": f'<p class="finder-q">{e(t["f_kernel_q"])}</p>' + radios("kernel", [("mainline", "f_kernel_mainline", "f_kernel_mainline_d"), ("any", "f_kernel_any", "f_kernel_any_d")], "mainline"),
             "armbian": f'<p class="finder-q">{e(t["f_armbian_q"])}</p>' + radios("armbian", [("any", "f_armbian_any", "f_armbian_any_d"), ("yes", "f_armbian_yes", "f_armbian_yes_d"), ("mainline", "f_armbian_mainline", "f_armbian_mainline_d")], "any"),
-            "needs": f'<p class="finder-q">{e(t["f_needs_q"])}</p><p class="finder-d">{e(t["f_needs_d"])}</p><div class="finder-grid">{checks("need", needs)}</div>',
+            # the question follows the Armbian answer (site.js): with an Armbian
+            # kernel asked for, that kernel's own tree and drivers are checked
+            "needs": f'<p class="finder-q" id="finder-needs-q" data-mainline="{e(t["f_needs_q"])}" data-armbian="{e(t["f_needs_q_armbian"])}">{e(t["f_needs_q"])}</p><p class="finder-d">{e(t["f_needs_d"])}</p><div class="finder-grid">{checks("need", needs)}</div>',
             "soc": f'<p class="finder-q">{e(t["f_soc_q"])}</p><p class="finder-d">{e(t["f_soc_d"])}</p><div class="finder-grid">{checks("soc", socs)}</div>',
             "result": f'<p class="finder-q" id="finder-count" data-some="{e(t["f_result_q"])}" data-none="{e(t["f_result_none"])}"></p><ul class="finder-results" id="finder-results"></ul><p class="finder-d">{e(t["f_share"])}</p>',
         }
         main = "".join(f'<div class="pf-v6-c-wizard__main-body finder-step" data-step="{k}"{"" if i == 0 else " hidden"}>{bodies[k]}</div>'
                        for i, (k, _) in enumerate(steps))
-        wizard = f"""<div class="pf-v6-c-wizard finder" id="finder" data-src="{e(self.up(lang, rel))}data/boards.json" data-boards="{e(self.up(lang, rel))}board/" data-needs="{e(json.dumps(need_map))}" data-t="{e(json.dumps({"desc": t["of"] + " " + t["levels"]["described"].lower() if lang == "en" else "已描述 " + t["of"], "arm": "Armbian: {b}", "noarm": t["not_in_armbian"], "armonly": t["f_kernel_any"]}))}">
+        wizard = f"""<div class="pf-v6-c-wizard finder" id="finder" data-src="{e(self.up(lang, rel))}data/boards.json" data-boards="{e(self.up(lang, rel))}board/" data-needs="{e(json.dumps(need_map))}" data-t="{e(json.dumps({"desc": t["of"] + " " + t["levels"]["described"].lower() if lang == "en" else "已描述 " + t["of"], "arm": "Armbian: {b}", "noarm": t["not_in_armbian"], "armonly": t["f_kernel_any"], "on": t["f_on"]}))}">
   <div class="pf-v6-c-wizard__outer-wrap">
     <button class="pf-v6-c-wizard__toggle" type="button" id="finder-toggle" aria-expanded="false" aria-controls="finder-nav">
       <span class="pf-v6-c-wizard__toggle-list"><span class="pf-v6-c-wizard__toggle-list-item">

@@ -522,6 +522,10 @@
     return i < 0 ? 0 : i;
   }
 
+  function levels(features) {
+    var o = {}; Object.keys(features).forEach(function (k) { o[k] = features[k].level; }); return o;
+  }
+
   function matches() {
     var s = state(), out = [];
     data.boards.forEach(function (b) {
@@ -530,13 +534,35 @@
       b.armbian.forEach(function (a) { Object.keys(a.branches).forEach(function (k) { branches[k] = 1; }); });
       if (s.armbian === 'yes' && !b.armbian.length) return;
       if (s.armbian === 'mainline' && !(branches.current || branches.edge)) return;
-      var ok = s.need.every(function (n) {
-        return (needMap[n] || []).some(function (id) { return b.features[id] && b.features[id].level === 'described'; });
+      // The trees the features are checked on: mainline's, or, once an
+      // Armbian kernel is asked for, each allowed Armbian branch's own (its
+      // device tree, judged with the drivers that kernel builds).
+      var trees = [];
+      if (s.armbian === 'any') trees.push({ name: '', feats: levels(b.features) });
+      else b.armbian.forEach(function (a) {
+        Object.keys(a.branches).forEach(function (br) {
+          var v = a.branches[br];
+          if (!v.features || (s.armbian === 'mainline' && br !== 'edge' && br !== 'current')) return;
+          trees.push({ name: br, feats: v.features });
+        });
       });
-      if (!ok) return;
-      var fs = Object.keys(b.features).map(function (k) { return b.features[k].level; });
-      out.push({ b: b, described: fs.filter(function (l) { return l === 'described'; }).length,
-                 relevant: fs.filter(function (l) { return l !== 'absent'; }).length, branches: Object.keys(branches).sort(byBranch) });
+      var fit = trees.filter(function (tr) {
+        return s.need.every(function (n) { return (needMap[n] || []).some(function (id) { return tr.feats[id] === 'described'; }); });
+      });
+      if (!fit.length && (s.need.length || s.armbian === 'any')) return;
+      var best = null;
+      fit.forEach(function (tr) {
+        var fs = Object.keys(tr.feats).map(function (k) { return tr.feats[k]; });
+        var d = fs.filter(function (l) { return l === 'described'; }).length;
+        if (!best || d > best.described) best = { name: tr.name, described: d, relevant: fs.filter(function (l) { return l && l !== 'absent'; }).length };
+      });
+      if (!best) {  // an Armbian branch exists but ships no tree to check, and nothing was asked of it
+        var fs0 = levels(b.features);
+        best = { name: '', described: Object.keys(fs0).filter(function (k) { return fs0[k] === 'described'; }).length,
+                 relevant: Object.keys(fs0).filter(function (k) { return fs0[k] !== 'absent'; }).length };
+      }
+      out.push({ b: b, described: best.described, relevant: best.relevant, on: best.name,
+                 fitting: fit.map(function (tr) { return tr.name; }).filter(Boolean), branches: Object.keys(branches).sort(byBranch) });
     });
     if (s.kernel === 'any' && !s.need.length && !s.soc.length && s.armbian !== 'mainline') {
       data.armbian_only.forEach(function (a) { out.push({ only: a, described: -1, branches: Object.keys(a.branches).sort(byBranch) }); });
@@ -558,7 +584,9 @@
       if (r.b) {
         a.href = root.dataset.boards + encodeURIComponent(r.b.id) + '/';
         a.textContent = r.b.model || r.b.id;
-        meta.textContent = r.b.soc.toUpperCase() + ', ' + tx.desc.replace('{a}', r.described).replace('{b}', r.relevant)
+        // which tree the count is from: mainline, or the Armbian branch that fits
+        var on = r.on ? tx.on.replace('{b}', r.on) + ' ' : '';
+        meta.textContent = r.b.soc.toUpperCase() + ', ' + on + tx.desc.replace('{a}', r.described).replace('{b}', r.relevant)
           + ', ' + (r.branches.length ? tx.arm.replace('{b}', r.branches.join(', ')) : tx.noarm);
       } else {
         a.href = r.only.page;
@@ -571,6 +599,8 @@
 
   function go(i) {
     current = Math.max(0, Math.min(steps.length - 1, i));
+    var q = document.getElementById('finder-needs-q');
+    if (q) q.textContent = state().armbian === 'any' ? q.dataset.mainline : q.dataset.armbian;
     Array.prototype.forEach.call(root.querySelectorAll('.finder-step'), function (el, j) { el.hidden = j !== current; });
     navs.forEach(function (n, j) {
       n.classList.toggle('pf-m-current', j === current);
