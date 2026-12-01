@@ -151,8 +151,10 @@ code { font-family: var(--pf-t--global--font--family--mono); font-size: 0.875em;
     grid-column: 2; grid-row: 1;
     position: sticky; inset-block-start: var(--pf-t--global--spacer--md);
     margin-block-end: 0;
-    max-height: calc(100dvh - var(--pf-t--global--spacer--3xl));
+    /* the masthead and the sticky offset above, a little room below */
+    max-height: calc(100dvh - 8rem);
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
 }
 /* One marker slides between items instead of each item drawing its own. */

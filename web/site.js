@@ -206,6 +206,21 @@
         if (i === current) li.setAttribute('aria-current', 'location'); else li.removeAttribute('aria-current');
       });
       placeMarker(items[current]);
+      keepInView(items[current]);
+    }
+    // A rail longer than the screen (Kernel releases lists every version)
+    // scrolls itself so the current item stays in sight. Only the rail
+    // moves: scrollIntoView would scroll the page as well.
+    var rail = jumpList.closest('.page-rail');
+    var lastKept = null;
+    function keepInView(li) {
+      if (!rail || !li || li === lastKept || rail.scrollHeight <= rail.clientHeight) return;
+      lastKept = li;
+      var top = li.getBoundingClientRect().top - rail.getBoundingClientRect().top + rail.scrollTop, pad = 32;
+      var y = top < rail.scrollTop + pad ? top - pad
+            : top + li.offsetHeight > rail.scrollTop + rail.clientHeight - pad ? top + li.offsetHeight - rail.clientHeight + pad
+            : null;
+      if (y !== null) rail.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
     }
     onScroll(function () {
       if (!spyTicking) { spyTicking = true; window.requestAnimationFrame(spy); }
