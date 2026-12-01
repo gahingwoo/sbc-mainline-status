@@ -464,7 +464,7 @@ a.foot-brand:hover .foot-name { color: var(--pf-t--global--text--color--link--ho
 
 /* ---- page head action and active filters ----------------------------------- */
 /* One outlined action under the title, as gahingwoo.com's "View CV". */
-.page-action { margin-block-start: var(--pf-t--global--spacer--md); }
+.page-action { margin-block-start: var(--pf-t--global--spacer--md); display: flex; flex-wrap: wrap; gap: var(--pf-t--global--spacer--sm); }
 .page-head:has(.page-action) .page-title { margin-block-end: 0; }
 
 /* The filters that are on, as removable labels under the toolbar: what is
