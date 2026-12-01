@@ -16,6 +16,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import urllib.parse
 import re
 import shutil
 from pathlib import Path
@@ -32,7 +33,7 @@ T = {
         "compare_note": "Each feature across every {vendor} SoC: the release whose SoC device tree first has its node, Not yet if the SoC has the hardware but mainline has no node, blank if the feature does not apply.",
         "vendor_sub": "{n} SoCs, {b} boards, mainline {tag}",
         "vendor_note": "Every {vendor} SoC with boards in mainline Linux. Open one for the support table and every board against every feature.",
-        "col_boards_n": "Boards in mainline", "col_armbian_n": "Supported by Armbian", "col_first": "First board in mainline", "nav_elsewhere": "Elsewhere", "author": "Author", "lang_dialog": "Display language", "select": "Select", "cancel": "Cancel", "close": "Close", "github_repo": "Source on GitHub", "contact": "Contact", "source": "Source",
+        "col_boards_n": "Boards in mainline", "col_armbian_n": "Supported by Armbian", "col_first": "First board in mainline", "nav_elsewhere": "Elsewhere", "author": "Author", "lang_dialog": "Display language", "search_web": "Search the web", "select": "Select", "cancel": "Cancel", "close": "Close", "github_repo": "Source on GitHub", "contact": "Contact", "source": "Source",
         "foot_pages": "Pages", "foot_data": "Data", "foot_about": "Which features the mainline kernel describes, board by board, generated from the kernel source and armbian/build.",
         "foot_write": "Write about any of it, including to say that something here is wrong.",
         "copyright": "Copyright", "view_source": "View page source", "about_site": "About this site",
@@ -151,7 +152,7 @@ T = {
         "compare_note": "每个功能在每款 {vendor} SoC 上的情况：SoC 设备树从哪个版本开始有它的节点；硬件有但主线还没有节点的写还没有；不适用的留空。",
         "vendor_sub": "{n} 款 SoC，{b} 块板子，主线 {tag}",
         "vendor_note": "主线 Linux 里有板子的每一款 {vendor} SoC。点开一款可以看到它的支持表，以及每块板子的每个功能。",
-        "col_boards_n": "主线里的板子", "col_armbian_n": "Armbian 支持的", "col_first": "最早进入主线的板子", "nav_elsewhere": "其他", "author": "作者主页", "lang_dialog": "显示语言", "select": "选择", "cancel": "取消", "close": "关闭", "github_repo": "GitHub 上的源代码", "contact": "联系", "source": "源代码",
+        "col_boards_n": "主线里的板子", "col_armbian_n": "Armbian 支持的", "col_first": "最早进入主线的板子", "nav_elsewhere": "其他", "author": "作者主页", "lang_dialog": "显示语言", "search_web": "在网上搜索", "select": "选择", "cancel": "取消", "close": "关闭", "github_repo": "GitHub 上的源代码", "contact": "联系", "source": "源代码",
         "foot_pages": "页面", "foot_data": "数据", "foot_about": "按板子列出主线内核描述了哪些功能，由内核源码和 armbian/build 自动生成。",
         "foot_write": "关于这里的任何内容都欢迎来信，包括指出哪里写错了。",
         "copyright": "版权所有", "view_source": "查看页面源代码", "about_site": "关于本站",
@@ -919,10 +920,14 @@ class Site:
 
         if photo:
             summary = (f'<div class="summary-with-photo">{summary}<figure class="board-photo">'
-                       f'<img src="{e(photo)}" alt="{e(b["model"] or b["id"])}" width="272" loading="lazy" decoding="async">'
+                       f'<img src="{e(photo)}" alt="{e(b["model"] or b["id"])}" width="272" height="153" decoding="async">'
                        f'<figcaption>{e(T[lang]["photo_credit"])}</figcaption></figure></div>')
         title = b["model"] or b["id"]
-        body = self.head(title, t["board_sub"].format(soc=b["soc"].upper(), since=b["first_tag"])) + self.card("summary", t["summary"], summary) \
+        # The board's name and SoC, as anyone would type them into Google.
+        query = urllib.parse.quote_plus(f'{b["model"] or b["id"]} {b["soc"].upper()}')
+        search = (f'<a class="pf-v6-c-button pf-m-secondary" href="https://www.google.com/search?q={query}" rel="noopener" target="_blank">'
+                  f'<span class="pf-v6-c-button__icon pf-m-start">{ICON_SEARCH}</span><span class="pf-v6-c-button__text">{e(t["search_web"])}</span></a>')
+        body = self.head(title, t["board_sub"].format(soc=b["soc"].upper(), since=b["first_tag"]), action=search) + self.card("summary", t["summary"], summary) \
             + self.card("armbian", t["armbian"], armbian) + self.card("features", t["features"], matrix)
         # Mainline and Armbian, side by side
         arm = max(b["armbian"], key=lambda a: sum(1 for v in a["branches"].values() if v.get("features")), default=None)

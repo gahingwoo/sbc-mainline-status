@@ -246,7 +246,7 @@ tr[hidden], .pf-v6-c-empty-state[hidden] { display: none; }
    PatternFly's external-link icon, drawn through a mask so it takes the
    link's own colour in either theme. It also serves as the warning that the
    accessibility guidance asks for wherever a link opens a new tab. */
-a[href^="http"]::after,
+a[href^="http"]:not(.pf-v6-c-button)::after,
 .pf-v6-c-nav__link[href^="http"] .pf-v6-c-nav__link-text::after {
   content: "";
   display: inline-block;
@@ -481,7 +481,8 @@ a.foot-brand:hover .foot-name { color: var(--pf-t--global--text--color--link--ho
 @media (max-width: 47.99rem) { .board-photo { order: -1; } }
 .board-photo { margin: 0; }
 .board-photo img {
-  display: block; width: 100%; height: auto; max-width: 17rem;
+  /* the space is kept from the first paint, so nothing jumps when it loads */
+  display: block; width: 100%; height: auto; max-width: 17rem; aspect-ratio: 272 / 153; object-fit: contain;
   padding: var(--pf-t--global--spacer--sm);
   border-radius: var(--pf-t--global--border--radius--small);
   background: #fff;
