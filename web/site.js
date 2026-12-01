@@ -738,19 +738,23 @@
         if (!starts(title, tokens[i]) && !starts(body, tokens[i]) && !starts(page, tokens[i])) return -1;
       }
       var score = 0;
-      if (title.indexOf(q) === 0) score += 100;
+      // the query at the start of any word of the title, so "orange pi" ranks
+      // Xunlong Orange Pi 5 as high as a title that begins with it
+      if (starts(title, q)) score += 100;
       else if (title.indexOf(q) >= 0) score += 60;
-      tokens.forEach(function (t) { if (title.indexOf(t) >= 0) score += 10; });
+      tokens.forEach(function (t) { if (starts(title, t)) score += 10; });
+      // a board with a mainline page before one only Armbian builds
+      if (rec.o) score -= 15;
       return score;
     }
 
     function render(q) {
       var tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
-      results = (index || []).map(function (rec) { return { rec: rec, score: rank(rec, tokens, q.toLowerCase()) }; })
+      var all = (index || []).map(function (rec) { return { rec: rec, score: rank(rec, tokens, q.toLowerCase()) }; })
         .filter(function (r) { return r.score >= 0; })
-        .sort(function (a, b) { return b.score - a.score; })
-        .slice(0, 8)
-        .map(function (r) { return r.rec; });
+        .sort(function (a, b) { return b.score - a.score; });
+      results = all.slice(0, 12).map(function (r) { return r.rec; });
+      var more = all.length - results.length;
       active = -1;
       list.innerHTML = '';
       if (!results.length) {
@@ -768,6 +772,12 @@
             '</span></span></a>';
           list.appendChild(li);
         });
+        if (more > 0) {  // say there is more, rather than cut silently
+          var m = document.createElement('li');
+          m.className = 'search-empty'; m.setAttribute('role', 'presentation');
+          m.textContent = (searchInput.dataset.more || '{n} more: type more to narrow').replace('{n}', more);
+          list.appendChild(m);
+        }
       }
       open(true);
     }

@@ -40,7 +40,7 @@ T = {
         "meta_releases": "What each mainline kernel release from v6.1 to {tag} added for these boards: new boards, and features newly described.",
         "meta_finder": "Find a single-board computer by the features mainline Linux describes for it.",
         "meta_about": "How SBC Mainline judges a feature: the board's device tree compiled as the kernel builds it, and an in-tree driver for every node.",
-        "search_site": "Search boards, SoCs and pages", "search_close": "Close search", "search_results": "Search results", "search_none": "No match for", "search_soc": "SoC", "search_page": "Page", "search_armbian_only": "Armbian only", "lang_dialog": "Display language", "search_web": "Search the web", "select": "Select", "cancel": "Cancel", "close": "Close", "github_repo": "Source on GitHub", "contact": "Contact", "source": "Source",
+        "search_site": "Search boards, SoCs and pages", "search_close": "Close search", "search_results": "Search results", "search_none": "No match for", "search_more": "{n} more: type more to narrow", "search_soc": "SoC", "search_page": "Page", "search_armbian_only": "Armbian only", "lang_dialog": "Display language", "search_web": "Search the web", "select": "Select", "cancel": "Cancel", "close": "Close", "github_repo": "Source on GitHub", "contact": "Contact", "source": "Source",
         "foot_pages": "Pages", "foot_data": "Data", "foot_about": "Which features the mainline kernel describes, board by board, generated from the kernel source and armbian/build.",
         "foot_write": "Write about any of it, including to say that something here is wrong.",
         "copyright": "Copyright", "view_source": "View page source", "about_site": "About this site",
@@ -201,7 +201,7 @@ T = {
         "meta_releases": "从 v6.1 到 {tag}，每个主线内核版本给这些板子带来了什么：新板子，以及新描述的功能。",
         "meta_finder": "按主线 Linux 描述的功能找单板电脑。",
         "meta_about": "SBC Mainline 怎么判断一个功能：像内核构建那样编译板子的设备树，并且每个节点都有内核里的驱动匹配。",
-        "search_site": "搜索板子、SoC 和页面", "search_close": "关闭搜索", "search_results": "搜索结果", "search_none": "没有匹配", "search_soc": "SoC", "search_page": "页面", "search_armbian_only": "仅 Armbian", "lang_dialog": "显示语言", "search_web": "在网上搜索", "select": "选择", "cancel": "取消", "close": "关闭", "github_repo": "GitHub 上的源代码", "contact": "联系", "source": "源代码",
+        "search_site": "搜索板子、SoC 和页面", "search_close": "关闭搜索", "search_results": "搜索结果", "search_none": "没有匹配", "search_more": "还有 {n} 个，多输入几个字来缩小范围", "search_soc": "SoC", "search_page": "页面", "search_armbian_only": "仅 Armbian", "lang_dialog": "显示语言", "search_web": "在网上搜索", "select": "选择", "cancel": "取消", "close": "关闭", "github_repo": "GitHub 上的源代码", "contact": "联系", "source": "源代码",
         "foot_pages": "页面", "foot_data": "数据", "foot_about": "按板子列出主线内核描述了哪些功能，由内核源码和 armbian/build 自动生成。",
         "foot_write": "关于这里的任何内容都欢迎来信，包括指出哪里写错了。",
         "copyright": "版权所有", "view_source": "查看页面源代码", "about_site": "关于本站",
@@ -649,7 +649,7 @@ class Site:
             <div class="pf-v6-c-text-input-group__main pf-m-icon">
               <span class="pf-v6-c-text-input-group__text">
                 <span class="pf-v6-c-text-input-group__icon">{ICON_SEARCH}</span>
-                <input class="pf-v6-c-text-input-group__text-input" type="text" id="search-input" placeholder="{e(t['search_site'])}" autocomplete="off" spellcheck="false" aria-label="{e(t['search_site'])}" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" data-index="{e(index)}" data-none="{e(t['search_none'])}">
+                <input class="pf-v6-c-text-input-group__text-input" type="text" id="search-input" placeholder="{e(t['search_site'])}" autocomplete="off" spellcheck="false" aria-label="{e(t['search_site'])}" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" data-index="{e(index)}" data-none="{e(t['search_none'])}" data-more="{e(t['search_more'])}">
               </span>
             </div>
           </div>
@@ -690,7 +690,8 @@ class Site:
                         "s": ("Armbian: " + ", ".join(arm)) if arm else "",
                         "x": f"{b['id']} {b.get('vendor') or ''} {' '.join(b['compatible'])} {' '.join(a['id'] for a in b.get('armbian') or [])}"})
         for a in d.get("armbian_only", []):
-            out.append({"t": a.get("name") or a["id"], "u": a.get("page") or "", "p": t["search_armbian_only"], "x": a["id"]})
+            out.append({"t": a.get("name") or a["id"], "u": a.get("page") or "", "p": t["search_armbian_only"],
+                        "x": f"{a['id']} {a.get('vendor') or ''}", "o": 1})
         return [r for r in out if r["u"]]
 
     def lang_dialog(self, lang: str, rel: str) -> str:
@@ -1135,6 +1136,9 @@ class Site:
                        f'<img src="{e(photo)}" alt="{e(b["model"] or b["id"])}" width="272" height="153" decoding="async">'
                        f'<figcaption>{e(T[lang]["photo_credit"])}</figcaption></figure></div>')
         title = b["model"] or b["id"]
+        # a model name several trees share (Google Scarlet x3) takes its tree's name
+        if sum(1 for x in self.d["boards"] if (x["model"] or x["id"]) == title) > 1:
+            title = f'{title} ({b["id"]})'
         # The board's name and SoC, as anyone would type them into Google.
         query = urllib.parse.quote_plus(f'{b["model"] or b["id"]} {b["soc"].upper()}')
         search = (f'<a class="pf-v6-c-button pf-m-secondary" href="https://www.google.com/search?q={query}" rel="noopener" target="_blank">'
@@ -1257,7 +1261,7 @@ class Site:
             else:
                 drv = f'<span class="status-icon warn">{LEVEL_ICON["partial"]}</span>{e(t["drv_none"])}'
             prow.append(f'<tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" data-label="{e(t["col_chip"])}"><code>{e(p["compatible"])}</code></td>'
-                        f'<td class="pf-v6-c-table__td" data-label="{e(t["col_node"])}">{e(p["name"])}<span class="meta">{e(p["bus"])}</span></td>'
+                        f'<td class="pf-v6-c-table__td" data-label="{e(t["col_node"])}">{e(p["name"])}<span class="meta">{e(p["path"].rsplit("/", 2)[-2] if p["path"].count("/") >= 2 else p["bus"])}</span></td>'
                         f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_enabled"])}">{e(t["yes"] if p["enabled"] else t["no"])}</td>'
                         f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_driver_status"])}">{drv}</td></tr>')
         pth = "".join(f'<th class="pf-v6-c-table__th" scope="col">{e(t[c])}</th>' for c in ["col_chip", "col_node", "col_enabled", "col_driver_status"])
