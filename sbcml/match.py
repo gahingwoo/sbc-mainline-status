@@ -52,6 +52,8 @@ def _norm(s: str) -> str:
 ARMBIAN_FAMILIES = {
     "rockchip": {"rockchip64", "rk35xx", "rockchip-rk3588"},
     "amlogic": {"meson-gxbb", "meson-gxl", "meson-g12a", "meson-g12b", "meson-sm1", "meson-axg", "meson-s4t7"},
+    # one image for Pi 3, 4 and 5, on the Raspberry Pi kernel
+    "broadcom": {"bcm2711"},
     "allwinner": {"sun50iw1", "sun50iw2", "sun50iw6", "sun50iw9", "sun50iw9-bpi",
                   "sun55iw3", "sun55iw3-syterkit", "sun60iw2"},
 }
@@ -67,7 +69,7 @@ def _in_scope(info: dict, socs: list[str]) -> bool:
 
 
 # a SoC as the dts file names start with it: rk3588, px30, sun50i-h616
-SOC_RE = re.compile(r"(rk\d{4}[a-z]?|px\d+|sun\d+i-[a-z]\d+[a-z]?|meson-[a-z0-9]+|amlogic-[a-z0-9]+)")
+SOC_RE = re.compile(r"(rk\d{4}[a-z]?|px\d+|sun\d+i-[a-z]\d+[a-z]?|meson-[a-z0-9]+|amlogic-[a-z0-9]+|bcm\d{4})")
 
 
 def board_soc(v: dict) -> str | None:
@@ -100,9 +102,33 @@ def model_codes(name: str) -> list[str]:
 
 def _uboot_tree(board: str, v: dict, uboot: dict | None, by_stem: dict[str, str]) -> str | None:
     tree = (uboot or {}).get(str(v.get("BOOTCONFIG") or ""))
-    if not tree or _stem(tree) not in by_stem or not names_agree(board, _stem(tree)):
+    if not tree or _stem(tree) not in by_stem:
+        return None
+    stem = _norm(SOC_RE.sub("", _stem(tree), count=1))
+    # the board's file name, or one of its product names beginning the tree's
+    # (pine64so is "SoPine A64": sopine begins sopine-baseboard)
+    if not (names_agree(board, _stem(tree)) or any(
+            len(n) >= 5 and stem.startswith(n) and _codes_extend(model_codes(n), model_codes(stem))
+            for n in chipless_names(v))):
         return None
     return by_stem[_stem(tree)]
+
+
+CHIP_TAIL = re.compile(r"\s+\(?(?:[AHRST]\d{2,3}[A-Z]?|RK\d{4}[A-Z]?|S9\d{2}[A-Z]?|A311D|BCM\d{4})\)?$", re.I)
+
+
+def chipless_names(v: dict) -> list[str]:
+    """Product names that end in the chip, without it, and without the maker
+    in front: "SoPine A64" -> sopine. Only these may begin a U-Boot tree's
+    name; a board's file name may not (pine64 begins pine64-plus)."""
+    vendor = _norm(str(v.get("BOARD_VENDOR") or ""))
+    out = set()
+    for p in re.split(r"[/,]", str(v.get("BOARD_NAME") or "")):
+        q = CHIP_TAIL.sub("", p.strip())
+        if q != p.strip() and q:
+            n = _norm(q)
+            out.add(n[len(vendor):] if vendor and n.startswith(vendor) and len(n) > len(vendor) else n)
+    return sorted(out)
 
 
 def product_names(board: str, v: dict) -> list[str]:

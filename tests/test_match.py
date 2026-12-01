@@ -87,3 +87,12 @@ class Tiers(unittest.TestCase):
                                BOOTCONFIG="pine64_plus_defconfig")}
         r = match_boards(inv, main, {}, ["*"], {"pine64_plus_defconfig": "sun50i-a64-pine64-plus"})
         self.assertEqual(r["pine64"]["dts_all"], ["allwinner/sun50i-a64-pine64.dts"])
+
+
+class ChipInName(unittest.TestCase):
+    def test_sopine_by_uboot_with_chip_in_name(self):
+        main = {"allwinner/sun50i-a64-sopine-baseboard.dts": ["pine64,sopine-baseboard", "pine64,sopine", "allwinner,sun50i-a64"]}
+        inv = {"pine64so": board("pine64so", BOARD_NAME="SoPine A64", BOARD_VENDOR="pine64", BOARDFAMILY="sun50iw1",
+                                 BOOTCONFIG="sopine_baseboard_defconfig")}
+        r = match_boards(inv, main, {}, ["*"], {"sopine_baseboard_defconfig": "sun50i-a64-sopine-baseboard"})
+        self.assertEqual(r["pine64so"]["dts"], "allwinner/sun50i-a64-sopine-baseboard.dts")
