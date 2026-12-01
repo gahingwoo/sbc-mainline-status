@@ -238,7 +238,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-01T09:35:04+00:00",
+ "generated": "2026-12-01T11:05:36+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -266,7 +266,7 @@
    "v7.3"
   ],
   "latest_tag": "v7.3",
-  "armbian_build": "0b2350d 2026-12-01",
+  "armbian_build": "5e46be3 2026-12-01",
   "armbian_apt": "apt.armbian.com apt-noble-Packages.gz"
  },
  "levels": {
@@ -5978,7 +5978,7 @@
   }
  },
  "soc_spec": {
-  "code": "6d7621bb61f9",
+  "code": "b37fe5193e45",
   "socs": {
    "a1": {
     "a1": {
@@ -13349,7 +13349,19 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@fe004400/usb@ff400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-a1-ad402",
@@ -13503,7 +13515,19 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@fe004400/usb@ff400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "sun50i-a100-allwinner-perf1",
@@ -13691,7 +13715,13 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-a133-helperboard",
@@ -13861,7 +13891,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@5020000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@5200000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-a133-liontron-h-a133l",
@@ -14029,7 +14077,30 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@5020000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@5101000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@5200000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "amlogic-a4-a113l2-ba400",
@@ -14098,7 +14169,13 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "amlogic-a5-a113x2-av400",
@@ -14167,7 +14244,13 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "sun55i-a527-cubie-a5e",
@@ -14449,7 +14532,35 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@4500000"
+     },
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@4510000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@4101000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@4200000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun55i-h728-x96qpro+",
@@ -14649,7 +14760,24 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@4101000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@4200000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun55i-t527-avaota-a1",
@@ -14923,7 +15051,35 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@4500000"
+     },
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@4510000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@4101000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@4200000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun55i-t527-orangepi-4a",
@@ -15204,7 +15360,30 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@4510000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@4101000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@4200000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-a64-amarula-relic",
@@ -15465,7 +15644,19 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-a64-bananapi-m64",
@@ -15791,7 +15982,30 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@1c30000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1b000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-a64-nanopi-a64",
@@ -16113,7 +16327,30 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@1c30000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1b000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-a64-oceanic-5205-5inmfd",
@@ -16379,7 +16616,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@1c30000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-a64-olinuxino",
@@ -16690,7 +16945,30 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@1c30000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1b000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-a64-olinuxino-emmc",
@@ -16908,7 +17186,30 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@1c30000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1b000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-a64-orangepi-win",
@@ -17247,7 +17548,30 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@1c30000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1b000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-a64-pine64",
@@ -17563,7 +17887,30 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@1c30000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1b000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-a64-pine64-lts",
@@ -17802,7 +18149,30 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-txid",
+      "node": "/soc/ethernet@1c30000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1b000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-a64-pine64-plus",
@@ -18031,19 +18401,42 @@
      ]
     ]
    ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-txid",
+      "node": "/soc/ethernet@1c30000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1b000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   },
    "kernelci": {
     "platform": "sun50i-a64-pine64-plus",
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-a64-pine64-plus",
     "boot": {
-     "PASS": 823,
+     "PASS": 826,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 96048,
-     "FAIL": 2574,
-     "INCONCLUSIVE": 57796
+     "PASS": 96079,
+     "FAIL": 2585,
+     "INCONCLUSIVE": 57851
     }
    }
   },
@@ -18279,7 +18672,30 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-txid",
+      "node": "/soc/ethernet@1c30000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1b000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h64-remix-mini-pc",
@@ -18498,7 +18914,24 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1b000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "amlogic-a9-a311y3-by401",
@@ -18562,7 +18995,13 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "meson-axg-jethome-jethub-j100",
@@ -18785,7 +19224,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09080/usb@ff500000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-axg-jethome-jethub-j110-rev-2",
@@ -19008,7 +19465,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09080/usb@ff500000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-axg-jethome-jethub-j110-rev-3",
@@ -19221,7 +19696,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09080/usb@ff500000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-axg-s400",
@@ -19435,7 +19928,36 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/soc/pcie@f9800000"
+     },
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/soc/pcie@fa000000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09080/usb@ff500000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "amlogic-c3-c302x-aw409",
@@ -19559,7 +20081,19 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@fdc00000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "amlogic-c3-c308l-aw419",
@@ -19684,7 +20218,19 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@fdc00000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "meson-g12a-fbx8am",
@@ -19993,7 +20539,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-g12a-radxa-zero",
@@ -20409,7 +20973,19 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-g12a-sei510",
@@ -20742,7 +21318,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-g12a-u200",
@@ -21064,7 +21658,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-g12a-x96-max",
@@ -21402,7 +22014,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-g12b-a311d-bananapi-m2s",
@@ -21805,7 +22435,31 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/soc/pcie@fc000000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-g12b-a311d-khadas-vim3",
@@ -22271,12 +22925,30 @@
      ]
     ]
    ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   },
    "kernelci": {
     "platform": "meson-g12b-a311d-khadas-vim3",
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12b-a311d-khadas-vim3",
     "boot": {
-     "PASS": 207,
+     "PASS": 208,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -22701,7 +23373,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-g12b-bananapi-cm4-cm4io",
@@ -23105,7 +23795,31 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-txid",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/soc/pcie@fc000000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-g12b-dreambox-one",
@@ -23460,7 +24174,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-g12b-dreambox-two",
@@ -23815,7 +24547,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-g12b-gsking-x",
@@ -24188,7 +24938,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-g12b-gtking",
@@ -24561,7 +25329,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-g12b-gtking-pro",
@@ -24934,7 +25720,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-g12b-odroid-go-ultra",
@@ -25288,7 +26092,19 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-g12b-odroid-n2",
@@ -25714,7 +26530,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-g12b-odroid-n2-plus",
@@ -26062,7 +26896,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-g12b-odroid-n2l",
@@ -26467,7 +27319,19 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-g12b-radxa-zero2",
@@ -26892,7 +27756,19 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-g12b-s922x-bananapi-m2s",
@@ -27221,7 +28097,31 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/soc/pcie@fc000000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-g12b-s922x-khadas-vim3",
@@ -27608,7 +28508,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-g12b-ugoos-am6",
@@ -27971,7 +28889,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxbb-kii-pro",
@@ -28175,7 +29111,19 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "meson-gxbb-nanopi-k2",
@@ -28450,7 +29398,19 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "meson-gxbb-nexbox-a95x",
@@ -28638,7 +29598,19 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "meson-gxbb-odroidc2",
@@ -28903,7 +29875,19 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "meson-gxbb-p200",
@@ -29091,7 +30075,19 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "meson-gxbb-p201",
@@ -29284,7 +30280,19 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "meson-gxbb-vega-s95-meta",
@@ -29494,7 +30502,19 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "meson-gxbb-vega-s95-pro",
@@ -29704,7 +30724,19 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "meson-gxbb-vega-s95-telos",
@@ -29914,7 +30946,19 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "meson-gxbb-wetek-hub",
@@ -30123,7 +31167,19 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "meson-gxbb-wetek-play2",
@@ -30332,7 +31388,19 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "meson-gxl-s805x-libretech-ac",
@@ -30661,7 +31729,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxl-s805x-p241",
@@ -30907,7 +31993,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxl-s805y-xiaomi-aquaman",
@@ -31163,7 +32267,19 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxl-s905d-libretech-pc",
@@ -31428,7 +32544,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxl-s905d-mecool-kii-pro",
@@ -31688,7 +32822,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxl-s905d-p230",
@@ -31928,7 +33080,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxl-s905d-p231",
@@ -32168,7 +33338,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxl-s905d-phicomm-n1",
@@ -32423,7 +33611,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxl-s905d-sml5442tw",
@@ -32673,7 +33879,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxl-s905d-vero4k-plus",
@@ -32933,7 +34157,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-txid",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxl-s905w-jethome-jethub-j80",
@@ -33185,7 +34427,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxl-s905w-p281",
@@ -33425,7 +34685,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxl-s905w-tx3-mini",
@@ -33665,7 +34943,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxl-s905x-hwacom-amazetv",
@@ -33916,7 +35212,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxl-s905x-khadas-vim",
@@ -34177,7 +35491,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxl-s905x-libretech-cc",
@@ -34419,19 +35751,37 @@
      ]
     ]
    ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   },
    "kernelci": {
     "platform": "meson-gxl-s905x-libretech-cc",
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-gxl-s905x-libretech-cc",
     "boot": {
-     "PASS": 46,
+     "PASS": 47,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 7839,
-     "FAIL": 406,
-     "INCONCLUSIVE": 2435
+     "PASS": 7999,
+     "FAIL": 421,
+     "INCONCLUSIVE": 2491
     }
    }
   },
@@ -34752,7 +36102,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxl-s905x-nexbox-a95x",
@@ -34993,7 +36361,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxl-s905x-p212",
@@ -35312,7 +36698,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxl-s905x-vero4k",
@@ -35563,7 +36967,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxlx-s905l-p271",
@@ -35811,7 +37233,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxm-gt1-ultimate",
@@ -36062,7 +37502,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxm-khadas-vim2",
@@ -36397,7 +37855,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxm-mecool-kiii-pro",
@@ -36648,7 +38124,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxm-minix-neo-u9h",
@@ -36909,7 +38403,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxm-nexbox-a1",
@@ -37146,7 +38658,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxm-q200",
@@ -37377,7 +38907,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxm-q201",
@@ -37608,7 +39156,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxm-rbox-pro",
@@ -37855,7 +39421,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxm-s912-libretech-pc",
@@ -38121,7 +39705,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxm-tx9-pro",
@@ -38372,7 +39974,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxm-ugoos-am3",
@@ -38613,7 +40233,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxm-vega-s96",
@@ -38844,7 +40482,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@c9410000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "meson-gxm-wetek-core2",
@@ -39090,7 +40746,19 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@d0078080/usb@c9000000",
+      "role": "host",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "sun50i-h5-bananapi-m2-plus",
@@ -39324,7 +40992,35 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@1c30000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1b000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1c000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h5-bananapi-m2-plus-v1.2",
@@ -39567,7 +41263,35 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@1c30000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1b000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1c000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h5-emlid-neutis-n5-devboard",
@@ -39792,7 +41516,40 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "mii",
+      "node": "/soc/ethernet@1c30000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1b000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1c000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1d000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h5-libretech-all-h3-cc",
@@ -39996,19 +41753,52 @@
      ]
     ]
    ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "mii",
+      "node": "/soc/ethernet@1c30000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1b000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1c000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1d000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   },
    "kernelci": {
     "platform": "sun50i-h5-libretech-all-h3-cc",
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-h5-libretech-all-h3-cc",
     "boot": {
-     "PASS": 802,
+     "PASS": 805,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 36720,
-     "FAIL": 1806,
-     "INCONCLUSIVE": 56006
+     "PASS": 36743,
+     "FAIL": 1822,
+     "INCONCLUSIVE": 56060
     }
    }
   },
@@ -40234,7 +42024,19 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1b000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h5-libretech-all-h5-cc",
@@ -40462,7 +42264,40 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@1c30000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1b000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1c000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1d000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h5-nanopi-neo-plus2",
@@ -40767,7 +42602,30 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@1c30000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1d000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h5-nanopi-neo2",
@@ -41077,7 +42935,30 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@1c30000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1d000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h5-nanopi-r1s-h5",
@@ -41394,7 +43275,30 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@1c30000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1b000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1c000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h5-orangepi-pc2",
@@ -41718,7 +43622,40 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@1c30000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1b000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1c000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1d000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h5-orangepi-prime",
@@ -42011,7 +43948,40 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@1c30000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1b000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1c000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1d000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h5-orangepi-zero-plus",
@@ -42326,7 +44296,30 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@1c30000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1b000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h5-orangepi-zero-plus2",
@@ -42536,7 +44529,19 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h6-beelink-gs1",
@@ -42744,7 +44749,31 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@5020000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@5101000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/soc/usb@5200000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "sun50i-h6-orangepi-3",
@@ -43046,7 +45075,30 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@5101000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@5311000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/soc/usb@5200000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "sun50i-h6-orangepi-lite2",
@@ -43363,7 +45415,24 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@5101000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@5311000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h6-orangepi-one-plus",
@@ -43670,7 +45739,30 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@5020000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@5101000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@5311000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h6-pine-h64",
@@ -43991,7 +46083,30 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@5020000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@5101000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@5311000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h6-pine-h64-model-b",
@@ -44322,7 +46437,30 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@5020000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@5101000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@5311000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h6-taiqicat-a01",
@@ -44540,7 +46678,30 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@5101000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@5311000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/soc/usb@5200000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "sun50i-h6-tanix-tx6",
@@ -44827,7 +46988,30 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@5101000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@5311000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/soc/usb@5200000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "sun50i-h6-tanix-tx6-mini",
@@ -45015,7 +47199,30 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@5101000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@5311000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/soc/usb@5200000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "sun50i-h313-tanix-tx1",
@@ -45220,7 +47427,19 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@5101000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h313-x96q",
@@ -45413,7 +47632,24 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@5101000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@5311000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h616-bigtreetech-cb1-manta",
@@ -45633,7 +47869,19 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@5200000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h616-bigtreetech-pi",
@@ -45852,7 +48100,34 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@5101000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@5200000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@5310000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@5311000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h616-orangepi-zero2",
@@ -46142,7 +48417,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@5020000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@5200000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h616-x96-mate",
@@ -46408,7 +48701,24 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@5101000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@5310000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h618-longanpi-3h",
@@ -46629,7 +48939,35 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@5020000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@5200000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@5310000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@5311000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h618-orangepi-zero2w",
@@ -46917,7 +49255,19 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@5200000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h618-orangepi-zero3",
@@ -47215,7 +49565,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-rxid",
+      "node": "/soc/ethernet@5020000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@5200000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h618-transpeed-8k618-t",
@@ -47423,7 +49791,24 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@5101000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@5200000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h618-yuzukihd-chameleon",
@@ -47616,7 +50001,34 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@5101000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@5200000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@5310000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@5311000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "px30-cobra-ltk050h3146w",
@@ -47853,7 +50265,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/ethernet@ff360000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff340000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "px30-cobra-ltk050h3146w-a2",
@@ -48090,7 +50520,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/ethernet@ff360000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff340000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "px30-cobra-ltk050h3148w",
@@ -48327,7 +50775,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/ethernet@ff360000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff340000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "px30-cobra-ltk500hd1829",
@@ -48559,7 +51025,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/ethernet@ff360000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff340000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "px30-engicam-px30-core-ctouch2",
@@ -48807,7 +51291,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/ethernet@ff360000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff340000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "px30-engicam-px30-core-ctouch2-of10",
@@ -49047,7 +51549,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/ethernet@ff360000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff340000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "px30-engicam-px30-core-edimm2.2",
@@ -49287,7 +51807,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/ethernet@ff360000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff340000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "px30-evb",
@@ -49528,7 +52066,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/ethernet@ff360000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff340000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "px30-firefly-jd4-core-mb",
@@ -49748,7 +52304,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/ethernet@ff360000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff340000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "px30-pp1516-ltk050h3146w-a2",
@@ -50010,7 +52584,19 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff340000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "px30-pp1516-ltk050h3148w",
@@ -50272,7 +52858,19 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff340000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "px30-ringneck-haikou",
@@ -50546,7 +53144,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/ethernet@ff360000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff340000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "rk3326-anbernic-rg351m",
@@ -50782,7 +53398,13 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "rk3326-anbernic-rg351v",
@@ -51018,7 +53640,13 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "rk3326-odroid-go2",
@@ -51254,7 +53882,13 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "rk3326-odroid-go2-v11",
@@ -51495,7 +54129,13 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "rk3326-odroid-go3",
@@ -51731,7 +54371,13 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "rk3308-bpi-p2-pro",
@@ -51908,7 +54554,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/ethernet@ff4e0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff440000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "rk3308-evb",
@@ -52101,7 +54765,13 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "rk3308-roc-cc",
@@ -52300,7 +54970,13 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "rk3308-rock-pi-s",
@@ -52536,7 +55212,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/ethernet@ff4e0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff440000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "rk3308-rock-s0",
@@ -52778,7 +55472,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/ethernet@ff4e0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff440000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "rk3308-sakurapi-rk3308b",
@@ -53015,7 +55727,19 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff440000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "rk3318-a95x-z2",
@@ -53211,7 +55935,31 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/ethernet@ff550000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff5c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@ff600000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3328-a1",
@@ -53431,7 +56179,31 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@ff540000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff5c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@ff600000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3328-evb",
@@ -53669,7 +56441,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/ethernet@ff550000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff5c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "rk3328-nanopi-r2c",
@@ -54008,7 +56798,31 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@ff540000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff5c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@ff600000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3328-nanopi-r2c-plus",
@@ -54276,7 +57090,31 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@ff540000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff5c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@ff600000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3328-nanopi-r2s",
@@ -54605,7 +57443,31 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@ff540000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff5c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@ff600000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3328-nanopi-r2s-plus",
@@ -54929,7 +57791,31 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@ff540000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff5c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@ff600000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3328-orangepi-r1-plus",
@@ -55263,7 +58149,31 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@ff540000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff5c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@ff600000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3328-orangepi-r1-plus-lts",
@@ -55607,7 +58517,31 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@ff540000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff5c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@ff600000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3328-roc-cc",
@@ -55828,7 +58762,31 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@ff540000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff5c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@ff600000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3328-roc-pc",
@@ -56112,7 +59070,31 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@ff540000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff5c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@ff600000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3328-rock-pi-e",
@@ -56413,7 +59395,36 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@ff540000"
+     },
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/ethernet@ff550000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff5c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@ff600000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3328-rock64",
@@ -56705,7 +59716,31 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@ff540000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff5c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@ff600000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3368-evb-act8846",
@@ -56938,7 +59973,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/ethernet@ff290000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff500000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "rk3368-geekbox",
@@ -57146,7 +60199,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@ff290000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff500000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "rk3368-lba3368",
@@ -57399,7 +60470,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/ethernet@ff290000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff500000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "rk3368-lion-haikou",
@@ -57649,7 +60738,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@ff290000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff500000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "rk3368-orion-r68-meta",
@@ -57862,7 +60969,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@ff290000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff500000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "rk3368-px5-evb",
@@ -58091,7 +61216,19 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff500000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "rk3368-r88",
@@ -58299,7 +61436,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/ethernet@ff290000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@ff500000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "rk3399-eaidk-610",
@@ -58653,7 +61808,41 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-evb",
@@ -59004,7 +62193,30 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "rk3399-evb-ind",
@@ -59328,7 +62540,35 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-ficus",
@@ -59658,7 +62898,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 4,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-firefly",
@@ -60077,7 +63357,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 4,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-hugsun-x99",
@@ -60426,7 +63746,41 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-khadas-edge",
@@ -60775,7 +64129,35 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-khadas-edge-captain",
@@ -61110,7 +64492,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 4,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-khadas-edge-v",
@@ -61519,7 +64941,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 4,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-kobol-helios64",
@@ -61974,7 +65436,31 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 2,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-leez-p710",
@@ -62379,7 +65865,41 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-nanopc-t4",
@@ -62778,7 +66298,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 4,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-nanopi-m4",
@@ -63182,7 +66742,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 2,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-nanopi-m4b",
@@ -63502,7 +67102,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 2,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-nanopi-neo4",
@@ -63901,7 +67541,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 2,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-nanopi-r4s",
@@ -64335,7 +68015,42 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 1,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-nanopi-r4s-enterprise",
@@ -64777,7 +68492,42 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 1,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-orangepi",
@@ -65230,7 +68980,41 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-puma-haikou",
@@ -65628,7 +69412,36 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 4,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-roc-pc",
@@ -65987,7 +69800,41 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-roc-pc-mezzanine",
@@ -66406,7 +70253,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 4,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-roc-pc-plus",
@@ -66848,7 +70735,41 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-rock-4c-plus",
@@ -67265,7 +71186,41 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-rock-4se",
@@ -67683,7 +71638,47 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 4,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-rock-pi-4a",
@@ -68097,7 +72092,47 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 4,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-rock-pi-4a-plus",
@@ -68427,7 +72462,47 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 4,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-rock-pi-4b",
@@ -68857,12 +72932,52 @@
      ]
     ]
    ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 4,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   },
    "kernelci": {
     "platform": "rk3399-rock-pi-4b",
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
     "boot": {
-     "PASS": 430,
+     "PASS": 432,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -69292,7 +73407,47 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 4,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-rock-pi-4c",
@@ -69721,7 +73876,47 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 4,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-rock960",
@@ -70056,7 +74251,41 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 4,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-rockpro64",
@@ -70478,7 +74707,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 4,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-rockpro64-v2",
@@ -70824,7 +75093,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 4,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-sapphire",
@@ -71143,7 +75452,41 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-sapphire-excavator",
@@ -71463,7 +75806,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 4,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-vicharak-vaaman",
@@ -71829,7 +76212,19 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "rk3399pro-rock-pi-n10",
@@ -72217,7 +76612,42 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe300000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 4,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "otg",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3528-armsom-sige1",
@@ -72504,7 +76934,37 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@ffbe0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/soc/pcie@fe000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/soc/usb@ff100000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/soc/usb@fe500000",
+      "role": "otg",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "rk3528-hinlink-h28k",
@@ -72755,7 +77215,31 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@ffbe0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/soc/pcie@fe000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/soc/usb@ff100000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "rk3528-nanopi-zero2",
@@ -73094,7 +77578,31 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@ffbe0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@ff100000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/soc/usb@fe500000",
+      "role": "otg",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "rk3528-radxa-e20c",
@@ -73393,7 +77901,37 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@ffbe0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/soc/pcie@fe000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/soc/usb@ff100000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/soc/usb@fe500000",
+      "role": "peripheral",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "rk3528-rock-2a",
@@ -73715,7 +78253,31 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@ffbe0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@ff100000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/soc/usb@fe500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3528-rock-2f",
@@ -74047,7 +78609,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@ff100000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/soc/usb@fe500000",
+      "role": "otg",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "rk3562-evb2-v10",
@@ -74213,7 +78793,19 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/soc/pcie@fe000000"
+     }
+    ],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "rk3566-bigtreetech-cb2-manta",
@@ -74616,7 +79208,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe010000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "host",
+      "speed": "high-speed"
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3566-bigtreetech-pi2",
@@ -75102,7 +79734,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe010000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "host",
+      "speed": "high-speed"
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3566-box-demo",
@@ -75562,7 +80234,36 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe010000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3566-lckfb-tspi",
@@ -76100,7 +80801,35 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "otg",
+      "speed": "high-speed"
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3566-lubancat-1",
@@ -76471,7 +81200,42 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe010000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3566-nanopi-r3s",
@@ -76958,7 +81722,36 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe010000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "otg",
+      "speed": "high-speed"
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3566-odroid-m1s",
@@ -77407,7 +82200,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe010000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "otg",
+      "speed": "high-speed"
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3566-onething-edge-cube",
@@ -77781,7 +82614,36 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe010000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3566-orangepi-3b-v1.1",
@@ -78302,7 +83164,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe010000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "host",
+      "speed": "high-speed"
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3566-orangepi-3b-v2.1",
@@ -78843,7 +83745,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe010000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "host",
+      "speed": "high-speed"
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3566-qnap-ts133",
@@ -79285,7 +84227,30 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe010000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "host",
+      "speed": "high-speed"
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3566-quartz64-a",
@@ -79758,7 +84723,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe010000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "host",
+      "speed": "high-speed"
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3566-quartz64-b",
@@ -80221,7 +85226,42 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe010000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "otg",
+      "speed": "high-speed"
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3566-radxa-cm3-io",
@@ -80621,7 +85661,36 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe010000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "otg",
+      "speed": "high-speed"
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3566-radxa-zero-3e",
@@ -81190,7 +86259,30 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe010000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "otg",
+      "speed": "high-speed"
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3566-radxa-zero-3w",
@@ -81738,7 +86830,24 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "otg",
+      "speed": "high-speed"
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3566-roc-pc",
@@ -82285,7 +87394,42 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe010000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "otg",
+      "speed": "high-speed"
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3566-rock-3c",
@@ -82748,7 +87892,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe010000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "host",
+      "speed": "high-speed"
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3566-soquartz-blade",
@@ -83153,7 +88337,31 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe010000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "otg",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "rk3566-soquartz-cm4",
@@ -83584,7 +88792,31 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe010000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "otg",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "rk3566-soquartz-model-a",
@@ -83999,7 +89231,31 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe010000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "otg",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "rk3566-tinker-board-3",
@@ -84450,7 +89706,24 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "rk3566-tinker-board-3s",
@@ -84896,7 +90169,24 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "rk3568-9tripod-x3568-v4",
@@ -85363,7 +90653,52 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe010000"
+     },
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe2a0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/pcie@fe280000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3568-bpi-r2-pro",
@@ -85807,7 +91142,57 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe010000"
+     },
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe2a0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe270000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe280000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3568-easepi-r1",
@@ -86267,7 +91652,51 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe010000"
+     },
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe2a0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe270000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe280000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "peripheral",
+      "speed": "high-speed"
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3568-evb1-v10",
@@ -86652,7 +92081,46 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe010000"
+     },
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe2a0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3568-fastrhino-r66s",
@@ -87045,7 +92513,35 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe270000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe280000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3568-fastrhino-r68s",
@@ -87453,7 +92949,46 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe010000"
+     },
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe2a0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe270000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe280000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3568-graperain-g3568-v2",
@@ -87920,7 +93455,52 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe010000"
+     },
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe2a0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/pcie@fe280000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3568-hinlink-h66k",
@@ -88345,7 +93925,46 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe270000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe280000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3568-hinlink-h68k",
@@ -88785,7 +94404,57 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe010000"
+     },
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe2a0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe270000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe280000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3568-lincstation-e1",
@@ -89148,7 +94817,46 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe270000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe280000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3568-lubancat-2",
@@ -89556,7 +95264,57 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe010000"
+     },
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe2a0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     },
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/pcie@fe280000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "host",
+      "speed": "high-speed"
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3568-mecsbc",
@@ -89960,7 +95718,52 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe010000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     },
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/pcie@fe280000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3568-nanopi-r5c",
@@ -90404,7 +96207,51 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe270000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe280000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3568-nanopi-r5s",
@@ -90855,7 +96702,57 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe2a0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe270000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe280000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3568-odroid-m1",
@@ -91296,7 +97193,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe2a0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/pcie@fe280000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3568-photonicat",
@@ -91644,7 +97581,42 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe010000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 1,
+      "node": "/pcie@fe280000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3568-qnap-ts233",
@@ -92077,7 +98049,36 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe2a0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3568-qnap-ts433",
@@ -92525,7 +98526,47 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe2a0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe270000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe280000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3568-radxa-cm3j-rpi-cm4",
@@ -92947,7 +98988,31 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe010000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "otg",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "rk3568-radxa-e25",
@@ -93479,7 +99544,46 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe270000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe280000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "otg",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3568-roc-pc",
@@ -93913,7 +100017,52 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe010000"
+     },
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe2a0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/pcie@fe280000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3568-rock-3a",
@@ -94438,12 +100587,57 @@
      ]
     ]
    ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe010000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     },
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/pcie@fe280000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fd880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   },
    "kernelci": {
     "platform": "rk3568-rock3a",
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3568-rock3a",
     "boot": {
-     "PASS": 781,
+     "PASS": 783,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -94839,7 +101033,52 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe010000"
+     },
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe2a0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe260000"
+     },
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/pcie@fe280000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fd000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3568-wolfvision-pf5",
@@ -95232,7 +101471,19 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "peripheral",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3576-100ask-dshanpi-a1",
@@ -95725,7 +101976,41 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@2a220000"
+     },
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@2a230000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/soc/pcie@22000000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@23000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@23400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3576-armsom-cm5-io",
@@ -96240,7 +102525,36 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@2a220000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/soc/pcie@22000000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@23000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@23400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3576-armsom-sige5",
@@ -96933,7 +103247,41 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@2a220000"
+     },
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@2a230000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/soc/pcie@22000000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@23000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@23400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3576-evb1-v10",
@@ -97417,7 +103765,41 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-rxid",
+      "node": "/soc/ethernet@2a220000"
+     },
+     {
+      "mbps": 1000,
+      "mode": "rgmii-rxid",
+      "node": "/soc/ethernet@2a230000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/soc/pcie@22000000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@23000000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@23400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3576-evb2-v10",
@@ -97819,7 +104201,35 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@2a220000"
+     },
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@2a230000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@23000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@23400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3576-khadas-edge-2l",
@@ -98253,7 +104663,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/soc/pcie@22000000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@23400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3576-lckfb-tspi-3m",
@@ -98805,7 +105233,30 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-rxid",
+      "node": "/soc/ethernet@2a220000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@23000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@23400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3576-luckfox-omni3576",
@@ -99207,7 +105658,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/soc/pcie@22000000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@23400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3576-nanopi-m5",
@@ -99796,7 +106265,41 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@2a220000"
+     },
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@2a230000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/soc/pcie@22000000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@23000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@23400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3576-nanopi-r76s",
@@ -100300,7 +106803,30 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/soc/pcie@22000000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/soc/pcie@22400000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@23000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3576-roc-pc",
@@ -100757,7 +107283,19 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-rxid",
+      "node": "/soc/ethernet@2a220000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "rk3576-rock-4d",
@@ -101328,12 +107866,41 @@
      ]
     ]
    ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/soc/ethernet@2a220000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/soc/pcie@22000000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@23000000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@23400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   },
    "kernelci": {
     "platform": "rk3576-rock-4d",
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1654,
+     "PASS": 1657,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -102085,7 +108652,30 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe180000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-armsom-sige7",
@@ -102969,7 +109559,46 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 4,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe170000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe180000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-armsom-w3",
@@ -103588,7 +110217,51 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 4,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe170000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc400000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fcd00000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-coolpi-cm5-evb",
@@ -104183,7 +110856,51 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-rxid",
+      "node": "/ethernet@fe1b0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/pcie@fe160000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe180000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "rk3588-coolpi-cm5-genbook",
@@ -104890,7 +111607,46 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 4,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe170000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "peripheral",
+      "speed": "high-speed"
+     },
+     {
+      "node": "/usb@fc400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-edgeble-neu6a-io",
@@ -105504,7 +112260,46 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 4,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/pcie@fe160000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe170000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcd00000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-edgeble-neu6b-io",
@@ -106094,7 +112889,46 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 4,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/pcie@fe160000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe170000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcd00000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-evb1-v10",
@@ -106684,7 +113518,57 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-rxid",
+      "node": "/ethernet@fe1b0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 4,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe170000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe180000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fc400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-evb2-v10",
@@ -107190,7 +114074,30 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-firefly-itx-3588j",
@@ -107899,7 +114806,62 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-rxid",
+      "node": "/ethernet@fe1b0000"
+     },
+     {
+      "mbps": 1000,
+      "mode": "rgmii-rxid",
+      "node": "/ethernet@fe1c0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 4,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe170000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fc400000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fcd00000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-friendlyelec-cm3588-nas",
@@ -108614,7 +115576,66 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe160000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe170000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/pcie@fe180000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fc400000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fcd00000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-h96-max-v58",
@@ -109157,7 +116178,36 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe1c0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe170000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fc400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-jaguar",
@@ -109729,7 +116779,52 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe1b0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 4,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe170000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fc400000",
+      "role": "otg",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-nanopc-t6",
@@ -110653,7 +117748,56 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 4,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe170000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe180000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fc400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-nanopc-t6-lts",
@@ -111373,7 +118517,56 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 4,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe170000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe180000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fc400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-ok3588-c",
@@ -111977,7 +119170,51 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-rxid",
+      "node": "/ethernet@fe1b0000"
+     },
+     {
+      "mbps": 1000,
+      "mode": "rgmii-rxid",
+      "node": "/ethernet@fe1c0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 4,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe170000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "rk3588-orangepi-5-max",
@@ -112677,7 +119914,46 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 4,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe180000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fc400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-orangepi-5-plus",
@@ -113399,7 +120675,56 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 4,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe170000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe180000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fc400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-orangepi-5-ultra",
@@ -114109,7 +121434,46 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 4,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe180000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fc400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-quartzpro64",
@@ -114661,7 +122025,46 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-rxid",
+      "node": "/ethernet@fe1b0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 4,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe170000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe180000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "rk3588-roc-rt",
@@ -115153,7 +122556,57 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe1b0000"
+     },
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe1c0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe170000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fc400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-rock-5-itx",
@@ -115879,7 +123332,61 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/pcie@fe160000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe170000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe180000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fc400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-rock-5b",
@@ -116672,12 +124179,61 @@
      ]
     ]
    ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 4,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe170000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fc400000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fcd00000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   },
    "kernelci": {
     "platform": "rk3588-rock-5b",
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
     "boot": {
-     "PASS": 1874,
+     "PASS": 1878,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -117385,7 +124941,61 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/pcie@fe160000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe170000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fc400000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fcd00000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-rock-5t",
@@ -118078,7 +125688,61 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/pcie@fe160000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe170000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe180000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fc400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-tiger-haikou",
@@ -118647,7 +126311,52 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe1b0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 4,
+      "node": "/pcie@fe150000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fc400000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fcd00000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-toybrick-x0",
@@ -119241,7 +126950,30 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-rxid",
+      "node": "/ethernet@fe1b0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "rk3588-turing-rk1",
@@ -120027,7 +127759,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-rxid",
+      "node": "/ethernet@fe1c0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 4,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe180000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": "high-speed"
+     },
+     {
+      "node": "/usb@fc400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-vicharak-axon",
@@ -120504,7 +128276,46 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-rxid",
+      "node": "/ethernet@fe1c0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 4,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe170000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe180000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "rk3588-vicharak-vaaman2",
@@ -121063,7 +128874,13 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "rk3588-youyeetoo-yy3588",
@@ -121738,7 +129555,57 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-rxid",
+      "node": "/ethernet@fe1c0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 4,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe170000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe180000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fc400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588s-coolpi-4b",
@@ -122246,7 +130113,36 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588s-evb1-v10",
@@ -122747,7 +130643,41 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe180000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588s-indiedroid-nova",
@@ -123417,7 +131347,41 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fcd00000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588s-khadas-edge2",
@@ -124190,7 +132154,36 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcd00000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588s-lubancat-4",
@@ -124769,7 +132762,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe1c0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fcd00000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588s-nanopi-r6c",
@@ -125620,7 +133653,42 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-rxid",
+      "node": "/ethernet@fe1c0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe180000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588s-nanopi-r6s",
@@ -126471,7 +134539,42 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-rxid",
+      "node": "/ethernet@fe1c0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe180000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588s-odroid-m2",
@@ -127074,7 +135177,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe1c0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fcd00000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588s-orangepi-5",
@@ -127797,7 +135940,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-rxid",
+      "node": "/ethernet@fe1c0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fcd00000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588s-orangepi-5-pro",
@@ -128478,7 +136661,41 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe180000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588s-orangepi-5b",
@@ -129152,7 +137369,41 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-rxid",
+      "node": "/ethernet@fe1c0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fcd00000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588s-orangepi-cm5-base",
@@ -129727,7 +137978,42 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe1c0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe180000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588s-radxa-cm5-io",
@@ -130461,7 +138747,47 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe1c0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": null
+     },
+     {
+      "node": "/usb@fcd00000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588s-roc-pc",
@@ -131105,7 +139431,42 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe1c0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe180000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588s-rock-5a",
@@ -131880,7 +140241,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/ethernet@fe1c0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fcd00000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588s-rock-5c",
@@ -132589,7 +140990,47 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/ethernet@fe1c0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe190000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fcd00000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-s4-s805x2-aq222",
@@ -132723,7 +141164,19 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@fdc00000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "meson-s4-s905y4-khadas-vim1s",
@@ -132914,7 +141367,19 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@fdc00000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "amlogic-s6-s905x5-bl209",
@@ -132978,7 +141443,13 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "amlogic-s7-s805x3-bp201",
@@ -133042,7 +141513,13 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "amlogic-s7d-s905x5m-bm202",
@@ -133106,7 +141583,13 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "meson-sm1-a95xf3-air",
@@ -133419,7 +141902,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-sm1-a95xf3-air-gbit",
@@ -133732,7 +142233,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-txid",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-sm1-bananapi-m2-pro",
@@ -134124,7 +142643,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-txid",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-sm1-bananapi-m5",
@@ -134515,7 +143052,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-txid",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-sm1-h96-max",
@@ -134838,7 +143393,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-txid",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-sm1-khadas-vim3l",
@@ -135288,7 +143861,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-sm1-odroid-c4",
@@ -135684,7 +144275,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-sm1-odroid-hc4",
@@ -136100,7 +144709,31 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/soc/pcie@fc000000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-sm1-s905d3-libretech-cc",
@@ -136506,7 +145139,25 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-sm1-sei610",
@@ -136834,7 +145485,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-sm1-x96-air",
@@ -137147,7 +145816,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 100,
+      "mode": "rmii",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "meson-sm1-x96-air-gbit",
@@ -137460,7 +146147,25 @@
       ]
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-txid",
+      "node": "/soc/ethernet@ff3f0000"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@ffe09000/usb@ff500000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "amlogic-t7-a311d2-an400",
@@ -137585,7 +146290,13 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   },
   {
    "id": "amlogic-t7-a311d2-khadas-vim4",
@@ -137706,7 +146417,13 @@
       []
      ]
     ]
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
   }
  ],
  "armbian_only": [
