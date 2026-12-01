@@ -238,7 +238,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-01T19:30:13+00:00",
+ "generated": "2026-12-01T21:02:09+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -780,6 +780,198 @@
     "id": "adc",
     "name": "ADC",
     "name_zh": "ADC",
+    "scope": "soc"
+   },
+   {
+    "id": "rng",
+    "name": "Hardware RNG",
+    "name_zh": "硬件随机数",
+    "scope": "soc"
+   }
+  ],
+  "bcm2711": [
+   {
+    "id": "hdmi",
+    "name": "HDMI output",
+    "name_zh": "HDMI 显示",
+    "scope": "soc"
+   },
+   {
+    "id": "dsi",
+    "name": "MIPI DSI",
+    "name_zh": "MIPI DSI",
+    "scope": "soc"
+   },
+   {
+    "id": "gpu",
+    "name": "GPU",
+    "name_zh": "GPU",
+    "scope": "soc"
+   },
+   {
+    "id": "ethernet",
+    "name": "Ethernet (SoC MAC)",
+    "name_zh": "以太网 (SoC MAC)",
+    "scope": "soc"
+   },
+   {
+    "id": "pcie",
+    "name": "PCIe",
+    "name_zh": "PCIe",
+    "scope": "soc"
+   },
+   {
+    "id": "usb3",
+    "name": "USB 3",
+    "name_zh": "USB 3",
+    "scope": "soc"
+   },
+   {
+    "id": "usb_otg",
+    "name": "USB OTG",
+    "name_zh": "USB OTG",
+    "scope": "soc"
+   },
+   {
+    "id": "spi_flash",
+    "name": "SPI flash",
+    "name_zh": "SPI Flash",
+    "scope": "board"
+   },
+   {
+    "id": "usbc_pd",
+    "name": "USB-C power delivery",
+    "name_zh": "USB-C 供电协商",
+    "scope": "board"
+   },
+   {
+    "id": "rtc",
+    "name": "RTC",
+    "name_zh": "RTC",
+    "scope": "board"
+   },
+   {
+    "id": "thermal",
+    "name": "Thermal sensor",
+    "name_zh": "温度传感",
+    "scope": "soc"
+   },
+   {
+    "id": "rng",
+    "name": "Hardware RNG",
+    "name_zh": "硬件随机数",
+    "scope": "soc"
+   }
+  ],
+  "bcm2712": [
+   {
+    "id": "hdmi",
+    "name": "HDMI output",
+    "name_zh": "HDMI 显示",
+    "scope": "soc"
+   },
+   {
+    "id": "gpu",
+    "name": "GPU",
+    "name_zh": "GPU",
+    "scope": "soc"
+   },
+   {
+    "id": "camera",
+    "name": "Camera",
+    "name_zh": "摄像头",
+    "scope": "soc"
+   },
+   {
+    "id": "ethernet",
+    "name": "Ethernet (SoC MAC)",
+    "name_zh": "以太网 (SoC MAC)",
+    "scope": "soc"
+   },
+   {
+    "id": "pcie",
+    "name": "PCIe",
+    "name_zh": "PCIe",
+    "scope": "soc"
+   },
+   {
+    "id": "usb3",
+    "name": "USB 3",
+    "name_zh": "USB 3",
+    "scope": "soc"
+   },
+   {
+    "id": "spi_flash",
+    "name": "SPI flash",
+    "name_zh": "SPI Flash",
+    "scope": "board"
+   },
+   {
+    "id": "usbc_pd",
+    "name": "USB-C power delivery",
+    "name_zh": "USB-C 供电协商",
+    "scope": "board"
+   },
+   {
+    "id": "rtc",
+    "name": "RTC",
+    "name_zh": "RTC",
+    "scope": "board"
+   },
+   {
+    "id": "rng",
+    "name": "Hardware RNG",
+    "name_zh": "硬件随机数",
+    "scope": "soc"
+   }
+  ],
+  "bcm2837": [
+   {
+    "id": "hdmi",
+    "name": "HDMI output",
+    "name_zh": "HDMI 显示",
+    "scope": "soc"
+   },
+   {
+    "id": "dsi",
+    "name": "MIPI DSI",
+    "name_zh": "MIPI DSI",
+    "scope": "soc"
+   },
+   {
+    "id": "gpu",
+    "name": "GPU",
+    "name_zh": "GPU",
+    "scope": "soc"
+   },
+   {
+    "id": "usb_otg",
+    "name": "USB OTG",
+    "name_zh": "USB OTG",
+    "scope": "soc"
+   },
+   {
+    "id": "spi_flash",
+    "name": "SPI flash",
+    "name_zh": "SPI Flash",
+    "scope": "board"
+   },
+   {
+    "id": "usbc_pd",
+    "name": "USB-C power delivery",
+    "name_zh": "USB-C 供电协商",
+    "scope": "board"
+   },
+   {
+    "id": "rtc",
+    "name": "RTC",
+    "name_zh": "RTC",
+    "scope": "board"
+   },
+   {
+    "id": "thermal",
+    "name": "Thermal sensor",
+    "name_zh": "温度传感",
     "scope": "soc"
    },
    {
@@ -2717,6 +2909,12 @@
     "name": "ADC",
     "name_zh": "ADC",
     "scope": "soc"
+   },
+   {
+    "id": "rng",
+    "name": "Hardware RNG",
+    "name_zh": "硬件随机数",
+    "scope": "soc"
    }
   ],
   "s4": [
@@ -2994,6 +3192,9 @@
   "a64": "A64 / R18",
   "a9": "A9",
   "axg": "AXG / A113D / S400",
+  "bcm2711": "BCM2711",
+  "bcm2712": "BCM2712",
+  "bcm2837": "BCM2837",
   "c3": "C3",
   "g12a": "G12A",
   "g12b": "G12B / A311D / S922X",
@@ -3593,6 +3794,229 @@
     "first_board": "v6.1"
    }
   },
+  "bcm2711": {
+   "hdmi": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 3,
+    "described": 3,
+    "first_board": "v6.1"
+   },
+   "dsi": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 3,
+    "described": 0,
+    "first_board": null
+   },
+   "gpu": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 3,
+    "described": 3,
+    "first_board": "v6.1"
+   },
+   "ethernet": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 3,
+    "described": 3,
+    "first_board": "v6.1"
+   },
+   "pcie": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 3,
+    "described": 3,
+    "first_board": "v6.1"
+   },
+   "usb3": {
+    "soc_dt": "v6.8",
+    "driver": "v6.8",
+    "boards": 3,
+    "described": 0,
+    "first_board": null
+   },
+   "usb_otg": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 3,
+    "described": 3,
+    "first_board": "v6.1"
+   },
+   "spi_flash": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 3,
+    "described": 0,
+    "first_board": null
+   },
+   "usbc_pd": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 3,
+    "described": 0,
+    "first_board": null
+   },
+   "rtc": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 3,
+    "described": 1,
+    "first_board": "v6.10"
+   },
+   "thermal": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 3,
+    "described": 3,
+    "first_board": "v6.1"
+   },
+   "rng": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 3,
+    "described": 3,
+    "first_board": "v6.1"
+   }
+  },
+  "bcm2712": {
+   "hdmi": {
+    "soc_dt": "v6.14",
+    "driver": "v6.14",
+    "boards": 2,
+    "described": 2,
+    "first_board": "v6.14"
+   },
+   "gpu": {
+    "soc_dt": "v7.1",
+    "driver": "v7.1",
+    "boards": 2,
+    "described": 2,
+    "first_board": "v7.1"
+   },
+   "camera": {
+    "soc_dt": "v7.1",
+    "driver": "v7.1",
+    "boards": 2,
+    "described": 2,
+    "first_board": "v7.1"
+   },
+   "ethernet": {
+    "soc_dt": "v6.18",
+    "driver": "v6.18",
+    "boards": 2,
+    "described": 2,
+    "first_board": "v6.18"
+   },
+   "pcie": {
+    "soc_dt": "v6.16",
+    "driver": "v6.16",
+    "boards": 2,
+    "described": 2,
+    "first_board": "v6.16"
+   },
+   "usb3": {
+    "soc_dt": "v6.18",
+    "driver": "v6.18",
+    "boards": 2,
+    "described": 2,
+    "first_board": "v6.18"
+   },
+   "spi_flash": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 2,
+    "described": 0,
+    "first_board": null
+   },
+   "usbc_pd": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 2,
+    "described": 0,
+    "first_board": null
+   },
+   "rtc": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 2,
+    "described": 0,
+    "first_board": null
+   },
+   "rng": {
+    "soc_dt": "v7.0",
+    "driver": "v7.0",
+    "boards": 2,
+    "described": 2,
+    "first_board": "v7.0"
+   }
+  },
+  "bcm2837": {
+   "hdmi": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 6,
+    "described": 6,
+    "first_board": "v6.1"
+   },
+   "dsi": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 6,
+    "described": 0,
+    "first_board": null
+   },
+   "gpu": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 6,
+    "described": 6,
+    "first_board": "v6.1"
+   },
+   "usb_otg": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 6,
+    "described": 6,
+    "first_board": "v6.1"
+   },
+   "spi_flash": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 6,
+    "described": 0,
+    "first_board": null
+   },
+   "usbc_pd": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 6,
+    "described": 0,
+    "first_board": null
+   },
+   "rtc": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 6,
+    "described": 0,
+    "first_board": null
+   },
+   "thermal": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 6,
+    "described": 6,
+    "first_board": "v6.1"
+   },
+   "rng": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 6,
+    "described": 6,
+    "first_board": "v6.1"
+   }
+  },
   "c3": {
    "camera": {
     "soc_dt": "v6.19",
@@ -3769,134 +4193,134 @@
    "hdmi": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
+    "boards": 16,
     "described": 16,
     "first_board": "v6.1"
    },
    "dsi": {
     "soc_dt": "v6.10",
     "driver": "v6.10",
-    "boards": 17,
+    "boards": 16,
     "described": 0,
     "first_board": null
    },
    "gpu": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
-    "described": 17,
+    "boards": 16,
+    "described": 16,
     "first_board": "v6.1"
    },
    "vdec": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
-    "described": 17,
+    "boards": 16,
+    "described": 16,
     "first_board": "v6.1"
    },
    "npu": {
     "soc_dt": "v6.3",
     "driver": "v6.3",
-    "boards": 17,
+    "boards": 16,
     "described": 4,
     "first_board": "v6.4"
    },
    "ethernet": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
+    "boards": 16,
     "described": 14,
     "first_board": "v6.1"
    },
    "pcie": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
+    "boards": 16,
     "described": 3,
     "first_board": "v6.4"
    },
    "usb3": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
-    "described": 17,
+    "boards": 16,
+    "described": 16,
     "first_board": "v6.1"
    },
    "usb_otg": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
-    "described": 17,
+    "boards": 16,
+    "described": 16,
     "first_board": "v6.1"
    },
    "emmc": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
-    "described": 17,
+    "boards": 16,
+    "described": 16,
     "first_board": "v6.1"
    },
    "sd": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
-    "described": 17,
+    "boards": 16,
+    "described": 16,
     "first_board": "v6.1"
    },
    "sdio_wifi": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
+    "boards": 16,
     "described": 10,
     "first_board": "v6.1"
    },
    "spi_flash": {
     "soc_dt": null,
     "driver": null,
-    "boards": 17,
+    "boards": 16,
     "described": 5,
     "first_board": "v6.1"
    },
    "usbc_pd": {
     "soc_dt": null,
     "driver": null,
-    "boards": 17,
+    "boards": 16,
     "described": 0,
     "first_board": null
    },
    "rtc": {
     "soc_dt": null,
     "driver": null,
-    "boards": 17,
-    "described": 17,
+    "boards": 16,
+    "described": 16,
     "first_board": "v6.1"
    },
    "thermal": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
-    "described": 17,
+    "boards": 16,
+    "described": 16,
     "first_board": "v6.1"
    },
    "adc": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
-    "described": 13,
+    "boards": 16,
+    "described": 12,
     "first_board": "v6.1"
    },
    "audio_codec": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
+    "boards": 16,
     "described": 3,
     "first_board": "v6.1"
    },
    "rng": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
-    "described": 17,
+    "boards": 16,
+    "described": 16,
     "first_board": "v6.1"
    }
   },
@@ -4569,99 +4993,99 @@
    "dsi": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
-    "described": 12,
+    "boards": 13,
+    "described": 8,
     "first_board": "v6.1"
    },
    "gpu": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
-    "described": 14,
+    "boards": 13,
+    "described": 10,
     "first_board": "v6.1"
    },
    "vdec": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
-    "described": 17,
+    "boards": 13,
+    "described": 13,
     "first_board": "v6.1"
    },
    "ethernet": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
+    "boards": 13,
     "described": 10,
     "first_board": "v6.1"
    },
    "usb2": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
+    "boards": 13,
     "described": 12,
     "first_board": "v6.1"
    },
    "usb_otg": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
-    "described": 17,
+    "boards": 13,
+    "described": 13,
     "first_board": "v6.1"
    },
    "emmc": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
+    "boards": 13,
     "described": 12,
     "first_board": "v6.1"
    },
    "sd": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
-    "described": 12,
+    "boards": 13,
+    "described": 8,
     "first_board": "v6.1"
    },
    "sdio_wifi": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
-    "described": 6,
+    "boards": 13,
+    "described": 5,
     "first_board": "v6.1"
    },
    "spi_flash": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
-    "described": 5,
-    "first_board": "v6.1"
+    "boards": 13,
+    "described": 1,
+    "first_board": "v6.2"
    },
    "usbc_pd": {
     "soc_dt": null,
     "driver": null,
-    "boards": 17,
+    "boards": 13,
     "described": 0,
     "first_board": null
    },
    "rtc": {
     "soc_dt": null,
     "driver": null,
-    "boards": 17,
-    "described": 17,
+    "boards": 13,
+    "described": 13,
     "first_board": "v6.1"
    },
    "thermal": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
-    "described": 17,
+    "boards": 13,
+    "described": 13,
     "first_board": "v6.1"
    },
    "adc": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 17,
-    "described": 14,
+    "boards": 13,
+    "described": 10,
     "first_board": "v6.1"
    }
   },
@@ -5185,155 +5609,155 @@
    "hdmi": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 47,
-    "described": 36,
+    "boards": 46,
+    "described": 35,
     "first_board": "v6.1"
    },
    "hdmi_audio": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 47,
-    "described": 36,
+    "boards": 46,
+    "described": 35,
     "first_board": "v6.1"
    },
    "dsi": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 47,
+    "boards": 46,
     "described": 1,
     "first_board": "v6.17"
    },
    "gpu": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 47,
-    "described": 45,
+    "boards": 46,
+    "described": 44,
     "first_board": "v6.1"
    },
    "vdec": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 47,
-    "described": 47,
+    "boards": 46,
+    "described": 46,
     "first_board": "v6.1"
    },
    "venc": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 47,
-    "described": 47,
+    "boards": 46,
+    "described": 46,
     "first_board": "v6.1"
    },
    "npu": {
     "soc_dt": null,
     "driver": null,
-    "boards": 47,
+    "boards": 46,
     "described": 0,
     "first_board": null
    },
    "ethernet": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 47,
-    "described": 37,
+    "boards": 46,
+    "described": 36,
     "first_board": "v6.1"
    },
    "pcie3": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 47,
-    "described": 20,
+    "boards": 46,
+    "described": 19,
     "first_board": "v6.1"
    },
    "pcie2": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 47,
+    "boards": 46,
     "described": 26,
     "first_board": "v6.1"
    },
    "sata": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 47,
+    "boards": 46,
     "described": 14,
     "first_board": "v6.1"
    },
    "usb3": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 47,
-    "described": 42,
+    "boards": 46,
+    "described": 41,
     "first_board": "v6.1"
    },
    "usb2": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 47,
-    "described": 35,
+    "boards": 46,
+    "described": 34,
     "first_board": "v6.1"
    },
    "usbc_pd": {
     "soc_dt": null,
     "driver": null,
-    "boards": 47,
+    "boards": 46,
     "described": 0,
     "first_board": null
    },
    "emmc": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 47,
-    "described": 44,
+    "boards": 46,
+    "described": 43,
     "first_board": "v6.1"
    },
    "sd": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 47,
-    "described": 39,
+    "boards": 46,
+    "described": 38,
     "first_board": "v6.1"
    },
    "sdio_wifi": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 47,
-    "described": 21,
+    "boards": 46,
+    "described": 20,
     "first_board": "v6.1"
    },
    "spi_flash": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 47,
+    "boards": 46,
     "described": 10,
     "first_board": "v6.1"
    },
    "rtc": {
     "soc_dt": null,
     "driver": null,
-    "boards": 47,
+    "boards": 46,
     "described": 44,
     "first_board": "v6.1"
    },
    "thermal": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 47,
-    "described": 45,
+    "boards": 46,
+    "described": 44,
     "first_board": "v6.1"
    },
    "adc": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
-    "boards": 47,
-    "described": 34,
+    "boards": 46,
+    "described": 33,
     "first_board": "v6.1"
    },
    "rng": {
     "soc_dt": "v6.12",
     "driver": "v6.12",
-    "boards": 47,
-    "described": 24,
+    "boards": 46,
+    "described": 23,
     "first_board": "v6.12"
    }
   },
@@ -5504,184 +5928,191 @@
    "hdmi": {
     "soc_dt": "v6.13",
     "driver": "v6.13",
-    "boards": 47,
-    "described": 36,
+    "boards": 46,
+    "described": 35,
     "first_board": "v6.13"
    },
    "hdmi1": {
     "soc_dt": "v6.15",
     "driver": "v6.15",
-    "boards": 47,
+    "boards": 46,
     "described": 17,
     "first_board": "v6.15"
    },
    "hdmi_audio": {
     "soc_dt": "v6.15",
     "driver": "v6.15",
-    "boards": 47,
+    "boards": 46,
     "described": 26,
     "first_board": "v6.15"
    },
    "hdmi_rx": {
     "soc_dt": "v6.15",
     "driver": "v6.15",
-    "boards": 47,
+    "boards": 46,
     "described": 11,
     "first_board": "v6.15"
    },
    "dp": {
     "soc_dt": "v6.18",
     "driver": "v6.18",
-    "boards": 47,
+    "boards": 46,
     "described": 4,
     "first_board": "v6.18"
    },
    "edp": {
     "soc_dt": "v6.16",
     "driver": "v6.16",
-    "boards": 47,
-    "described": 2,
+    "boards": 46,
+    "described": 1,
     "first_board": "v6.16"
    },
    "dsi": {
     "soc_dt": "v6.16",
     "driver": "v6.16",
-    "boards": 47,
+    "boards": 46,
     "described": 0,
     "first_board": null
    },
    "camera": {
     "soc_dt": "v7.2",
     "driver": "v7.2",
-    "boards": 47,
+    "boards": 46,
     "described": 0,
     "first_board": null
    },
    "gpu": {
     "soc_dt": "v6.10",
     "driver": "v6.10",
-    "boards": 47,
-    "described": 41,
+    "boards": 46,
+    "described": 40,
     "first_board": "v6.10"
    },
    "vdec": {
     "soc_dt": "v6.7",
     "driver": "v6.7",
-    "boards": 47,
-    "described": 47,
+    "boards": 46,
+    "described": 46,
     "first_board": "v6.7"
    },
    "venc": {
     "soc_dt": "v6.12",
     "driver": "v6.12",
-    "boards": 47,
-    "described": 47,
+    "boards": 46,
+    "described": 46,
     "first_board": "v6.12"
    },
    "npu": {
     "soc_dt": "v6.18",
     "driver": "v6.18",
-    "boards": 47,
+    "boards": 46,
     "described": 21,
     "first_board": "v6.18"
    },
    "ethernet": {
     "soc_dt": "v6.3",
     "driver": "v6.3",
-    "boards": 47,
+    "boards": 46,
     "described": 24,
     "first_board": "v6.3"
    },
    "pcie3": {
     "soc_dt": "v6.6",
     "driver": "v6.6",
-    "boards": 47,
-    "described": 25,
+    "boards": 46,
+    "described": 24,
     "first_board": "v6.6"
    },
    "pcie2": {
     "soc_dt": "v6.6",
     "driver": "v6.6",
-    "boards": 47,
-    "described": 42,
+    "boards": 46,
+    "described": 41,
     "first_board": "v6.6"
    },
    "sata": {
     "soc_dt": "v6.6",
     "driver": "v6.6",
-    "boards": 47,
+    "boards": 46,
     "described": 9,
     "first_board": "v6.6"
    },
    "usb3": {
     "soc_dt": "v6.7",
     "driver": "v6.7",
-    "boards": 47,
-    "described": 41,
+    "boards": 46,
+    "described": 40,
     "first_board": "v6.8"
    },
    "usb2": {
     "soc_dt": "v6.6",
     "driver": "v6.6",
-    "boards": 47,
-    "described": 44,
+    "boards": 46,
+    "described": 43,
     "first_board": "v6.6"
    },
    "usbc_pd": {
     "soc_dt": null,
     "driver": null,
-    "boards": 47,
+    "boards": 46,
     "described": 13,
     "first_board": "v6.10"
    },
    "emmc": {
     "soc_dt": "v6.3",
     "driver": "v6.3",
-    "boards": 47,
-    "described": 46,
+    "boards": 46,
+    "described": 45,
     "first_board": "v6.3"
    },
    "sd": {
     "soc_dt": "v6.4",
     "driver": "v6.4",
-    "boards": 47,
+    "boards": 46,
     "described": 40,
     "first_board": "v6.5"
    },
    "spi_flash": {
     "soc_dt": "v6.7",
     "driver": "v6.7",
-    "boards": 47,
-    "described": 12,
+    "boards": 46,
+    "described": 11,
     "first_board": "v6.7"
    },
    "sdio_wifi": {
     "soc_dt": "v6.5",
     "driver": "v6.5",
-    "boards": 47,
+    "boards": 46,
     "described": 7,
     "first_board": "v6.5"
    },
    "rtc": {
     "soc_dt": null,
     "driver": null,
-    "boards": 47,
-    "described": 46,
+    "boards": 46,
+    "described": 45,
     "first_board": "v6.3"
    },
    "thermal": {
     "soc_dt": "v6.4",
     "driver": "v6.4",
-    "boards": 47,
-    "described": 44,
+    "boards": 46,
+    "described": 43,
     "first_board": "v6.5"
    },
    "adc": {
     "soc_dt": "v6.5",
     "driver": "v6.5",
-    "boards": 47,
-    "described": 40,
+    "boards": 46,
+    "described": 39,
     "first_board": "v6.5"
+   },
+   "rng": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 46,
+    "described": 46,
+    "first_board": "v6.15"
    }
   },
   "s4": {
@@ -6041,6 +6472,43 @@
   },
   "a9": {},
   "axg": {},
+  "bcm2711": {
+   "gpu": [
+    {
+     "node": "/scb-bus@fc000000/gpu@7ec00000",
+     "compatible": "brcm,2711-v3d",
+     "files": [
+      "drivers/gpu/drm/v3d/v3d_drv.c"
+     ],
+     "driver": "v3d"
+    }
+   ]
+  },
+  "bcm2712": {
+   "gpu": [
+    {
+     "node": "/axi/gpu@1002000000",
+     "compatible": "brcm,2712-v3d",
+     "files": [
+      "drivers/gpu/drm/v3d/v3d_drv.c"
+     ],
+     "driver": "v3d"
+    }
+   ]
+  },
+  "bcm2837": {
+   "gpu": [
+    {
+     "node": "/soc/v3d@7ec00000",
+     "compatible": "brcm,bcm2835-v3d",
+     "files": [
+      "drivers/gpu/drm/vc4/vc4_drv.c",
+      "drivers/gpu/drm/vc4/vc4_v3d.c"
+     ],
+     "driver": "vc4"
+    }
+   ]
+  },
   "c3": {},
   "g12a": {
    "gpu": [
@@ -6519,7 +6987,7 @@
   "Mali-G925": "mesa-26.3.0"
  },
  "soc_spec": {
-  "code": "b37fe5193e45",
+  "code": "c9efd5e1c9b4",
   "socs": {
    "a1": {
     "a1": {
@@ -6584,7 +7052,16 @@
      ],
      "gpu": null,
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "adc",
+      "mmc",
+      "phy",
+      "rng",
+      "thermal",
+      "usb3",
+      "usb_otg"
+     ]
     }
    },
    "a100": {
@@ -6630,7 +7107,15 @@
      ],
      "gpu": null,
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "ethernet",
+      "mmc",
+      "phy",
+      "thermal",
+      "usb2",
+      "usb_otg"
+     ]
     }
    },
    "a4": {
@@ -6671,7 +7156,8 @@
      ],
      "gpu": null,
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": []
     }
    },
    "a5": {
@@ -6690,7 +7176,8 @@
      ],
      "gpu": null,
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": []
     }
    },
    "a523": {
@@ -6742,7 +7229,18 @@
       "cores": 1,
       "node": "/soc/npu@7122000"
      },
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "adc",
+      "ethernet",
+      "gpu",
+      "i2s",
+      "mmc",
+      "npu",
+      "phy",
+      "usb2",
+      "usb_otg"
+     ]
     },
     "h728": {
      "board": "allwinner/sun55i-h728-x96qpro+.dts",
@@ -6786,7 +7284,18 @@
       "cores": 1,
       "node": "/soc/npu@7122000"
      },
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "adc",
+      "ethernet",
+      "gpu",
+      "i2s",
+      "mmc",
+      "npu",
+      "phy",
+      "usb2",
+      "usb_otg"
+     ]
     },
     "t527": {
      "board": "allwinner/sun55i-t527-avaota-a1.dts",
@@ -6838,7 +7347,18 @@
       "cores": 1,
       "node": "/soc/npu@7122000"
      },
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "adc",
+      "ethernet",
+      "gpu",
+      "i2s",
+      "mmc",
+      "npu",
+      "phy",
+      "usb2",
+      "usb_otg"
+     ]
     }
    },
    "a64": {
@@ -6928,7 +7448,23 @@
       "node": "/soc/gpu@1c40000"
      },
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "audio_codec",
+      "camera",
+      "display",
+      "dsi",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "i2s",
+      "mmc",
+      "phy",
+      "thermal",
+      "usb2",
+      "usb_otg",
+      "vdec"
+     ]
     }
    },
    "a9": {
@@ -6953,7 +7489,8 @@
      ],
      "gpu": null,
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": []
     }
    },
    "axg": {
@@ -7037,6 +7574,280 @@
        "lanes": 1,
        "node": "/soc/pcie@fa000000"
       }
+     ],
+     "present": [
+      "adc",
+      "ethernet",
+      "i2s",
+      "mmc",
+      "pcie",
+      "phy",
+      "rng",
+      "usb3",
+      "usb_otg"
+     ]
+    }
+   },
+   "bcm2711": {
+    "bcm2711": {
+     "board": "broadcom/bcm2711-rpi-4-b.dts",
+     "boards": 3,
+     "cache": [
+      {
+       "core": "Cortex-A72",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A72",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 49152
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache0",
+       "size": 1048576
+      }
+     ],
+     "count": {
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/scb-bus@fc000000/ethernet@7d580000"
+       ]
+      },
+      "hdmi": {
+       "count": 2,
+       "nodes": [
+        "/soc/hdmi@7ef00700",
+        "/soc/hdmi@7ef05700"
+       ]
+      },
+      "mmc": {
+       "count": 2,
+       "nodes": [
+        "/emmc2-bus@fe000000/mmc@7e340000",
+        "/soc/mmc@7e300000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@7e980000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A72",
+       "count": 4,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": [
+      {
+       "gen": null,
+       "lanes": null,
+       "node": "/scb-bus@fc000000/pcie@7d500000"
+      }
+     ],
+     "present": [
+      "display",
+      "dsi",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "i2s",
+      "mmc",
+      "pcie",
+      "rng",
+      "usb3",
+      "usb_otg"
+     ]
+    }
+   },
+   "bcm2712": {
+    "bcm2712": {
+     "board": "broadcom/bcm2712-d-rpi-5-b.dts",
+     "boards": 2,
+     "cache": [
+      {
+       "core": "Cortex-A76",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 65536
+      },
+      {
+       "core": "Cortex-A76",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 65536
+      },
+      {
+       "core": null,
+       "count": 4,
+       "level": "L2",
+       "node": "/cpus/cpu@0/l2-cache",
+       "size": 524288
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L3",
+       "node": "/cpus/l3-cache",
+       "size": 2097152
+      }
+     ],
+     "count": {
+      "camera": {
+       "count": 1,
+       "nodes": [
+        "/axi/isp@1000880000"
+       ]
+      },
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/axi/pcie@1000120000/pci@0,0/dev@0,0/pci-ep-bus@1/ethernet@40100000"
+       ]
+      },
+      "hdmi": {
+       "count": 2,
+       "nodes": [
+        "/soc@107c000000/hdmi@7c701400",
+        "/soc@107c000000/hdmi@7c706400"
+       ]
+      },
+      "mmc": {
+       "count": 2,
+       "nodes": [
+        "/soc@107c000000/mmc@1100000",
+        "/soc@107c000000/mmc@fff000"
+       ]
+      },
+      "usb3": {
+       "count": 2,
+       "nodes": [
+        "/axi/pcie@1000120000/pci@0,0/dev@0,0/pci-ep-bus@1/usb@40200000",
+        "/axi/pcie@1000120000/pci@0,0/dev@0,0/pci-ep-bus@1/usb@40300000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A76",
+       "count": 4,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": [
+      {
+       "gen": 2,
+       "lanes": 1,
+       "node": "/axi/pcie@1000110000"
+      },
+      {
+       "gen": 2,
+       "lanes": 4,
+       "node": "/axi/pcie@1000120000"
+      }
+     ],
+     "present": [
+      "camera",
+      "display",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "mmc",
+      "pcie",
+      "rng",
+      "usb3"
+     ]
+    }
+   },
+   "bcm2837": {
+    "bcm2837": {
+     "board": "broadcom/bcm2837-rpi-2-b.dts",
+     "boards": 6,
+     "cache": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 32768
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L2",
+       "node": "/cpus/l2-cache0",
+       "size": 524288
+      }
+     ],
+     "count": {
+      "hdmi": {
+       "count": 1,
+       "nodes": [
+        "/soc/hdmi@7e902000"
+       ]
+      },
+      "mmc": {
+       "count": 2,
+       "nodes": [
+        "/soc/mmc@7e202000",
+        "/soc/mmc@7e300000"
+       ]
+      },
+      "usb_otg": {
+       "count": 1,
+       "nodes": [
+        "/soc/usb@7e980000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A53",
+       "count": 4,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": [],
+     "present": [
+      "display",
+      "dsi",
+      "gpu",
+      "hdmi",
+      "i2s",
+      "mmc",
+      "rng",
+      "thermal",
+      "usb_otg"
      ]
     }
    },
@@ -7098,7 +7909,12 @@
      ],
      "gpu": null,
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "camera",
+      "ethernet",
+      "mmc"
+     ]
     }
    },
    "g12a": {
@@ -7187,7 +8003,26 @@
       "node": "/soc/gpu@ffe40000"
      },
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "adc",
+      "audio_codec",
+      "display",
+      "dsi",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "i2s",
+      "mmc",
+      "npu",
+      "pcie",
+      "phy",
+      "rng",
+      "thermal",
+      "usb3",
+      "usb_otg",
+      "vdec"
+     ]
     }
    },
    "g12b": {
@@ -7312,11 +8147,30 @@
        "lanes": 1,
        "node": "/soc/pcie@fc000000"
       }
+     ],
+     "present": [
+      "adc",
+      "audio_codec",
+      "display",
+      "dsi",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "i2s",
+      "mmc",
+      "npu",
+      "pcie",
+      "phy",
+      "rng",
+      "thermal",
+      "usb3",
+      "usb_otg",
+      "vdec"
      ]
     },
     "s922x": {
      "board": "amlogic/meson-g12b-dreambox-one.dts",
-     "boards": 12,
+     "boards": 11,
      "cache": [
       {
        "core": "Cortex-A53",
@@ -7432,6 +8286,25 @@
        "lanes": 1,
        "node": "/soc/pcie@fc000000"
       }
+     ],
+     "present": [
+      "adc",
+      "audio_codec",
+      "display",
+      "dsi",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "i2s",
+      "mmc",
+      "npu",
+      "pcie",
+      "phy",
+      "rng",
+      "thermal",
+      "usb3",
+      "usb_otg",
+      "vdec"
      ]
     }
    },
@@ -7516,7 +8389,19 @@
       "node": "/soc/apb@d0000000/gpu@c0000"
      },
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "adc",
+      "display",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "mmc",
+      "phy",
+      "rng",
+      "usb_otg",
+      "vdec"
+     ]
     }
    },
    "gxl": {
@@ -7604,7 +8489,20 @@
       "node": "/soc/apb@d0000000/gpu@c0000"
      },
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "adc",
+      "display",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "mmc",
+      "phy",
+      "rng",
+      "usb3",
+      "usb_otg",
+      "vdec"
+     ]
     },
     "s805y": {
      "board": "amlogic/meson-gxl-s805y-xiaomi-aquaman.dts",
@@ -7684,7 +8582,20 @@
       "node": "/soc/apb@d0000000/gpu@c0000"
      },
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "adc",
+      "display",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "mmc",
+      "phy",
+      "rng",
+      "usb3",
+      "usb_otg",
+      "vdec"
+     ]
     },
     "s905d": {
      "board": "amlogic/meson-gxl-s905d-libretech-pc.dts",
@@ -7771,7 +8682,20 @@
       "node": "/soc/apb@d0000000/gpu@c0000"
      },
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "adc",
+      "display",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "mmc",
+      "phy",
+      "rng",
+      "usb3",
+      "usb_otg",
+      "vdec"
+     ]
     },
     "s905w": {
      "board": "amlogic/meson-gxl-s905w-jethome-jethub-j80.dts",
@@ -7858,7 +8782,19 @@
       "node": null
      },
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "adc",
+      "display",
+      "ethernet",
+      "hdmi",
+      "mmc",
+      "phy",
+      "rng",
+      "usb3",
+      "usb_otg",
+      "vdec"
+     ]
     },
     "s905x": {
      "board": "amlogic/meson-gxl-s905x-hwacom-amazetv.dts",
@@ -7945,7 +8881,20 @@
       "node": "/soc/apb@d0000000/gpu@c0000"
      },
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "adc",
+      "display",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "mmc",
+      "phy",
+      "rng",
+      "usb3",
+      "usb_otg",
+      "vdec"
+     ]
     }
    },
    "gxlx": {
@@ -8034,7 +8983,20 @@
       "node": "/soc/apb@d0000000/gpu@c0000"
      },
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "adc",
+      "display",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "mmc",
+      "phy",
+      "rng",
+      "usb3",
+      "usb_otg",
+      "vdec"
+     ]
     }
    },
    "gxm": {
@@ -8123,7 +9085,20 @@
       "node": "/soc/apb@d0000000/gpu@c0000"
      },
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "adc",
+      "display",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "mmc",
+      "phy",
+      "rng",
+      "usb3",
+      "usb_otg",
+      "vdec"
+     ]
     }
    },
    "h5": {
@@ -8187,7 +9162,22 @@
       "node": "/soc/gpu@1e80000"
      },
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "audio_codec",
+      "camera",
+      "display",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "i2s",
+      "mmc",
+      "phy",
+      "thermal",
+      "usb2",
+      "usb_otg",
+      "vdec"
+     ]
     }
    },
    "h6": {
@@ -8278,7 +9268,22 @@
       "node": "/soc/gpu@1800000"
      },
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "display",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "i2s",
+      "iommu",
+      "mmc",
+      "phy",
+      "thermal",
+      "usb2",
+      "usb3",
+      "usb_otg",
+      "vdec"
+     ]
     }
    },
    "h616": {
@@ -8352,7 +9357,20 @@
       "node": "/soc/gpu@1800000"
      },
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "adc",
+      "audio_codec",
+      "ethernet",
+      "gpu",
+      "i2s",
+      "iommu",
+      "mmc",
+      "phy",
+      "thermal",
+      "usb2",
+      "usb_otg"
+     ]
     },
     "h618": {
      "board": "allwinner/sun50i-h618-longanpi-3h.dts",
@@ -8424,7 +9442,20 @@
       "node": "/soc/gpu@1800000"
      },
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "adc",
+      "audio_codec",
+      "ethernet",
+      "gpu",
+      "i2s",
+      "iommu",
+      "mmc",
+      "phy",
+      "thermal",
+      "usb2",
+      "usb_otg"
+     ]
     }
    },
    "px30": {
@@ -8497,11 +9528,28 @@
       "node": "/gpu@ff400000"
      },
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "adc",
+      "camera",
+      "display",
+      "dsi",
+      "ethernet",
+      "gpu",
+      "i2s",
+      "iommu",
+      "mmc",
+      "phy",
+      "spi_flash",
+      "thermal",
+      "usb2",
+      "usb_otg",
+      "vdec"
+     ]
     },
     "rk3326": {
      "board": "rockchip/rk3326-anbernic-rg351m.dts",
-     "boards": 5,
+     "boards": 1,
      "cache": [],
      "count": {
       "adc": {
@@ -8517,10 +9565,9 @@
        ]
       },
       "mmc": {
-       "count": 2,
+       "count": 1,
        "nodes": [
-        "/mmc@ff370000",
-        "/mmc@ff380000"
+        "/mmc@ff370000"
        ]
       },
       "usb_otg": {
@@ -8549,7 +9596,24 @@
       "node": "/gpu@ff400000"
      },
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "adc",
+      "camera",
+      "display",
+      "dsi",
+      "ethernet",
+      "gpu",
+      "i2s",
+      "iommu",
+      "mmc",
+      "phy",
+      "spi_flash",
+      "thermal",
+      "usb2",
+      "usb_otg",
+      "vdec"
+     ]
     }
    },
    "rk3308": {
@@ -8601,7 +9665,18 @@
      ],
      "gpu": null,
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "adc",
+      "audio_codec",
+      "ethernet",
+      "i2s",
+      "mmc",
+      "phy",
+      "spi_flash",
+      "usb2",
+      "usb_otg"
+     ]
     }
    },
    "rk3328": {
@@ -8697,7 +9772,24 @@
       "node": "/gpu@ff300000"
      },
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "adc",
+      "audio_codec",
+      "display",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "i2s",
+      "iommu",
+      "mmc",
+      "phy",
+      "thermal",
+      "usb2",
+      "usb3",
+      "usb_otg",
+      "vdec"
+     ]
     },
     "rk3328": {
      "board": "rockchip/rk3328-a1.dts",
@@ -8792,7 +9884,24 @@
       "node": "/gpu@ff300000"
      },
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "adc",
+      "audio_codec",
+      "display",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "i2s",
+      "iommu",
+      "mmc",
+      "phy",
+      "thermal",
+      "usb2",
+      "usb3",
+      "usb_otg",
+      "vdec"
+     ]
     }
    },
    "rk3368": {
@@ -8850,7 +9959,21 @@
      ],
      "gpu": null,
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "adc",
+      "display",
+      "dsi",
+      "ethernet",
+      "hdmi",
+      "i2s",
+      "iommu",
+      "mmc",
+      "phy",
+      "thermal",
+      "usb2",
+      "usb_otg"
+     ]
     }
    },
    "rk3399": {
@@ -8981,6 +10104,25 @@
        "lanes": null,
        "node": "/pcie@f8000000"
       }
+     ],
+     "present": [
+      "adc",
+      "camera",
+      "display",
+      "dp",
+      "dsi",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "i2s",
+      "iommu",
+      "mmc",
+      "pcie",
+      "phy",
+      "thermal",
+      "usb2",
+      "usb3",
+      "vdec"
      ]
     },
     "rk3399pro": {
@@ -9097,6 +10239,25 @@
        "lanes": 4,
        "node": "/pcie@f8000000"
       }
+     ],
+     "present": [
+      "adc",
+      "camera",
+      "display",
+      "dp",
+      "dsi",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "i2s",
+      "iommu",
+      "mmc",
+      "pcie",
+      "phy",
+      "thermal",
+      "usb2",
+      "usb3",
+      "vdec"
      ]
     }
    },
@@ -9158,6 +10319,16 @@
        "lanes": 1,
        "node": "/soc/pcie@fe000000"
       }
+     ],
+     "present": [
+      "adc",
+      "ethernet",
+      "gpu",
+      "mmc",
+      "pcie",
+      "phy",
+      "usb2",
+      "usb3"
      ]
     }
    },
@@ -9201,6 +10372,14 @@
        "lanes": 1,
        "node": "/soc/pcie@fe000000"
       }
+     ],
+     "present": [
+      "adc",
+      "gpu",
+      "mmc",
+      "pcie",
+      "phy",
+      "spi_flash"
      ]
     }
    },
@@ -9310,11 +10489,33 @@
        "lanes": 1,
        "node": "/pcie@fe260000"
       }
+     ],
+     "present": [
+      "adc",
+      "camera",
+      "display",
+      "dsi",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "i2s",
+      "iommu",
+      "mmc",
+      "pcie",
+      "phy",
+      "rng",
+      "sata",
+      "spi_flash",
+      "thermal",
+      "usb2",
+      "usb3",
+      "vdec",
+      "venc"
      ]
     },
     "rk3568": {
      "board": "rockchip/rk3568-9tripod-x3568-v4.dts",
-     "boards": 24,
+     "boards": 23,
      "cache": [
       {
        "core": "Cortex-A55",
@@ -9437,6 +10638,28 @@
        "lanes": 2,
        "node": "/pcie@fe280000"
       }
+     ],
+     "present": [
+      "adc",
+      "camera",
+      "display",
+      "dsi",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "i2s",
+      "iommu",
+      "mmc",
+      "pcie",
+      "phy",
+      "rng",
+      "sata",
+      "spi_flash",
+      "thermal",
+      "usb2",
+      "usb3",
+      "vdec",
+      "venc"
      ]
     }
    },
@@ -9535,13 +10758,34 @@
        "lanes": 1,
        "node": "/soc/pcie@22400000"
       }
+     ],
+     "present": [
+      "adc",
+      "display",
+      "dp",
+      "dsi",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "i2s",
+      "iommu",
+      "mmc",
+      "pcie",
+      "phy",
+      "rng",
+      "sata",
+      "spi_flash",
+      "thermal",
+      "ufs",
+      "usb3",
+      "vdec"
      ]
     }
    },
    "rk3588": {
     "rk3588": {
      "board": "rockchip/rk3588-armsom-sige7.dts",
-     "boards": 30,
+     "boards": 29,
      "cache": [
       {
        "core": "Cortex-A76",
@@ -9601,11 +10845,10 @@
        ]
       },
       "dp": {
-       "count": 3,
+       "count": 2,
        "nodes": [
         "/dp@fde50000",
-        "/dp@fde60000",
-        "/edp@fded0000"
+        "/dp@fde60000"
        ]
       },
       "ethernet": {
@@ -9726,6 +10969,31 @@
        "lanes": 1,
        "node": "/pcie@fe190000"
       }
+     ],
+     "present": [
+      "adc",
+      "camera",
+      "display",
+      "dp",
+      "dsi",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "hdmi_rx",
+      "i2s",
+      "iommu",
+      "mmc",
+      "npu",
+      "pcie",
+      "phy",
+      "rng",
+      "sata",
+      "spi_flash",
+      "thermal",
+      "usb2",
+      "usb3",
+      "vdec",
+      "venc"
      ]
     },
     "rk3588s": {
@@ -9882,6 +11150,30 @@
        "lanes": 1,
        "node": "/pcie@fe190000"
       }
+     ],
+     "present": [
+      "adc",
+      "camera",
+      "display",
+      "dp",
+      "dsi",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "i2s",
+      "iommu",
+      "mmc",
+      "npu",
+      "pcie",
+      "phy",
+      "rng",
+      "sata",
+      "spi_flash",
+      "thermal",
+      "usb2",
+      "usb3",
+      "vdec",
+      "venc"
      ]
     }
    },
@@ -9914,7 +11206,13 @@
      ],
      "gpu": null,
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "adc",
+      "ethernet",
+      "mmc",
+      "rng"
+     ]
     },
     "s905y4": {
      "board": "amlogic/meson-s4-s905y4-khadas-vim1s.dts",
@@ -9952,7 +11250,13 @@
      ],
      "gpu": null,
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "adc",
+      "ethernet",
+      "mmc",
+      "rng"
+     ]
     }
    },
    "s6": {
@@ -9971,7 +11275,8 @@
      ],
      "gpu": null,
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": []
     }
    },
    "s7": {
@@ -10012,7 +11317,8 @@
      ],
      "gpu": null,
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": []
     }
    },
    "s7d": {
@@ -10031,7 +11337,8 @@
      ],
      "gpu": null,
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": []
     }
    },
    "sm1": {
@@ -10126,6 +11433,25 @@
        "lanes": 1,
        "node": "/soc/pcie@fc000000"
       }
+     ],
+     "present": [
+      "adc",
+      "audio_codec",
+      "display",
+      "dsi",
+      "ethernet",
+      "gpu",
+      "hdmi",
+      "i2s",
+      "mmc",
+      "npu",
+      "pcie",
+      "phy",
+      "rng",
+      "thermal",
+      "usb3",
+      "usb_otg",
+      "vdec"
      ]
     }
    },
@@ -10203,7 +11529,10 @@
      ],
      "gpu": null,
      "npu": null,
-     "pcie": []
+     "pcie": [],
+     "present": [
+      "mmc"
+     ]
     }
    }
   },
@@ -10448,7 +11777,6 @@
    "meson-g12b-gsking-x",
    "meson-g12b-gtking",
    "meson-g12b-gtking-pro",
-   "meson-g12b-odroid-go-ultra",
    "meson-g12b-odroid-n2",
    "meson-g12b-odroid-n2-plus",
    "meson-g12b-odroid-n2l",
@@ -10484,7 +11812,6 @@
    "meson-g12b-gsking-x",
    "meson-g12b-gtking",
    "meson-g12b-gtking-pro",
-   "meson-g12b-odroid-go-ultra",
    "meson-g12b-odroid-n2",
    "meson-g12b-odroid-n2-plus",
    "meson-g12b-odroid-n2l",
@@ -10539,7 +11866,6 @@
    "meson-g12b-gsking-x",
    "meson-g12b-gtking",
    "meson-g12b-gtking-pro",
-   "meson-g12b-odroid-go-ultra",
    "meson-g12b-odroid-n2",
    "meson-g12b-s922x-bananapi-m2s",
    "meson-g12b-s922x-khadas-vim3",
@@ -10563,7 +11889,6 @@
    "meson-g12b-gsking-x",
    "meson-g12b-gtking",
    "meson-g12b-gtking-pro",
-   "meson-g12b-odroid-go-ultra",
    "meson-g12b-odroid-n2",
    "meson-g12b-odroid-n2-plus",
    "meson-g12b-odroid-n2l",
@@ -10904,11 +12229,7 @@
    "px30-pp1516-ltk050h3146w-a2",
    "px30-pp1516-ltk050h3148w",
    "px30-ringneck-haikou",
-   "rk3326-anbernic-rg351m",
-   "rk3326-anbernic-rg351v",
-   "rk3326-odroid-go2",
-   "rk3326-odroid-go2-v11",
-   "rk3326-odroid-go3"
+   "rk3326-anbernic-rg351m"
   ],
   "rockchip/rk3308.dtsi": [
    "rk3308-bpi-p2-pro",
@@ -10919,20 +12240,10 @@
    "rk3308-sakurapi-rk3308b"
   ],
   "rockchip/rk3326-anbernic-rg351m.dtsi": [
-   "rk3326-anbernic-rg351m",
-   "rk3326-anbernic-rg351v"
-  ],
-  "rockchip/rk3326-odroid-go.dtsi": [
-   "rk3326-odroid-go2",
-   "rk3326-odroid-go2-v11",
-   "rk3326-odroid-go3"
+   "rk3326-anbernic-rg351m"
   ],
   "rockchip/rk3326.dtsi": [
-   "rk3326-anbernic-rg351m",
-   "rk3326-anbernic-rg351v",
-   "rk3326-odroid-go2",
-   "rk3326-odroid-go2-v11",
-   "rk3326-odroid-go3"
+   "rk3326-anbernic-rg351m"
   ],
   "rockchip/rk3328-nanopi-r2.dtsi": [
    "rk3328-nanopi-r2c",
@@ -11270,7 +12581,6 @@
    "rk3568-nanopi-r5c",
    "rk3568-nanopi-r5s",
    "rk3568-odroid-m1",
-   "rk3568-photonicat",
    "rk3568-qnap-ts233",
    "rk3568-qnap-ts433",
    "rk3568-radxa-cm3j-rpi-cm4",
@@ -11307,7 +12617,6 @@
    "rk3568-nanopi-r5c",
    "rk3568-nanopi-r5s",
    "rk3568-odroid-m1",
-   "rk3568-photonicat",
    "rk3568-qnap-ts233",
    "rk3568-qnap-ts433",
    "rk3568-radxa-cm3j-rpi-cm4",
@@ -11356,7 +12665,6 @@
    "rk3568-nanopi-r5c",
    "rk3568-nanopi-r5s",
    "rk3568-odroid-m1",
-   "rk3568-photonicat",
    "rk3568-qnap-ts233",
    "rk3568-qnap-ts433",
    "rk3568-radxa-cm3j-rpi-cm4",
@@ -11408,7 +12716,6 @@
    "rk3588-armsom-sige7",
    "rk3588-armsom-w3",
    "rk3588-coolpi-cm5-evb",
-   "rk3588-coolpi-cm5-genbook",
    "rk3588-edgeble-neu6a-io",
    "rk3588-edgeble-neu6b-io",
    "rk3588-evb1-v10",
@@ -11457,7 +12764,6 @@
    "rk3588-armsom-sige7",
    "rk3588-armsom-w3",
    "rk3588-coolpi-cm5-evb",
-   "rk3588-coolpi-cm5-genbook",
    "rk3588-edgeble-neu6a-io",
    "rk3588-edgeble-neu6b-io",
    "rk3588-evb1-v10",
@@ -11502,8 +12808,7 @@
    "rk3588s-rock-5c"
   ],
   "rockchip/rk3588-coolpi-cm5.dtsi": [
-   "rk3588-coolpi-cm5-evb",
-   "rk3588-coolpi-cm5-genbook"
+   "rk3588-coolpi-cm5-evb"
   ],
   "rockchip/rk3588-edgeble-neu6a-common.dtsi": [
    "rk3588-edgeble-neu6a-io",
@@ -11523,7 +12828,6 @@
    "rk3588-armsom-sige7",
    "rk3588-armsom-w3",
    "rk3588-coolpi-cm5-evb",
-   "rk3588-coolpi-cm5-genbook",
    "rk3588-edgeble-neu6a-io",
    "rk3588-edgeble-neu6b-io",
    "rk3588-evb1-v10",
@@ -11555,7 +12859,6 @@
    "rk3588-armsom-sige7",
    "rk3588-armsom-w3",
    "rk3588-coolpi-cm5-evb",
-   "rk3588-coolpi-cm5-genbook",
    "rk3588-edgeble-neu6a-io",
    "rk3588-edgeble-neu6b-io",
    "rk3588-evb1-v10",
@@ -11601,7 +12904,6 @@
    "rk3588-armsom-sige7",
    "rk3588-armsom-w3",
    "rk3588-coolpi-cm5-evb",
-   "rk3588-coolpi-cm5-genbook",
    "rk3588-edgeble-neu6a-io",
    "rk3588-evb1-v10",
    "rk3588-evb2-v10",
@@ -11672,7 +12974,6 @@
    "rk3588-armsom-sige7",
    "rk3588-armsom-w3",
    "rk3588-coolpi-cm5-evb",
-   "rk3588-coolpi-cm5-genbook",
    "rk3588-edgeble-neu6a-io",
    "rk3588-evb1-v10",
    "rk3588-evb2-v10",
@@ -11786,7 +13087,6 @@
    "rk3568-nanopi-r5c",
    "rk3568-nanopi-r5s",
    "rk3568-odroid-m1",
-   "rk3568-photonicat",
    "rk3568-qnap-ts233",
    "rk3568-qnap-ts433",
    "rk3568-radxa-cm3j-rpi-cm4",
@@ -11811,7 +13111,6 @@
    "rk3588-armsom-sige7",
    "rk3588-armsom-w3",
    "rk3588-coolpi-cm5-evb",
-   "rk3588-coolpi-cm5-genbook",
    "rk3588-edgeble-neu6a-io",
    "rk3588-edgeble-neu6b-io",
    "rk3588-evb1-v10",
@@ -12061,6 +13360,22 @@
    ],
    "described": [
     {
+     "board": "bcm2712-d-rpi-5-b",
+     "feature": "gpu"
+    },
+    {
+     "board": "bcm2712-d-rpi-5-b",
+     "feature": "camera"
+    },
+    {
+     "board": "bcm2712-rpi-5-b",
+     "feature": "gpu"
+    },
+    {
+     "board": "bcm2712-rpi-5-b",
+     "feature": "camera"
+    },
+    {
      "board": "rk3588-rock-5-itx",
      "feature": "hdmi_rx"
     }
@@ -12080,6 +13395,14 @@
     {
      "board": "sun55i-t527-orangepi-4a",
      "feature": "spi_flash"
+    },
+    {
+     "board": "bcm2712-d-rpi-5-b",
+     "feature": "rng"
+    },
+    {
+     "board": "bcm2712-rpi-5-b",
+     "feature": "rng"
     },
     {
      "board": "meson-g12b-radxa-zero2",
@@ -12248,6 +13571,22 @@
     {
      "board": "sun55i-t527-orangepi-4a",
      "feature": "npu"
+    },
+    {
+     "board": "bcm2712-d-rpi-5-b",
+     "feature": "ethernet"
+    },
+    {
+     "board": "bcm2712-d-rpi-5-b",
+     "feature": "usb3"
+    },
+    {
+     "board": "bcm2712-rpi-5-b",
+     "feature": "ethernet"
+    },
+    {
+     "board": "bcm2712-rpi-5-b",
+     "feature": "usb3"
     },
     {
      "board": "amlogic-c3-c302x-aw409",
@@ -12461,6 +13800,7 @@
     "amlogic-s6-s905x5-bl209",
     "amlogic-s7-s805x3-bp201",
     "amlogic-s7d-s905x5m-bm202",
+    "bcm2837-rpi-2-b",
     "meson-gxl-s805y-xiaomi-aquaman",
     "px30-cobra-ltk050h3146w",
     "px30-cobra-ltk050h3146w-a2",
@@ -12479,6 +13819,14 @@
     "sun55i-t527-avaota-a1"
    ],
    "described": [
+    {
+     "board": "bcm2712-d-rpi-5-b",
+     "feature": "pcie"
+    },
+    {
+     "board": "bcm2712-rpi-5-b",
+     "feature": "pcie"
+    },
     {
      "board": "sun50i-h313-tanix-tx1",
      "feature": "gpu"
@@ -12576,10 +13924,6 @@
      "feature": "hdmi_audio"
     },
     {
-     "board": "rk3588-coolpi-cm5-genbook",
-     "feature": "edp"
-    },
-    {
      "board": "rk3588-jaguar",
      "feature": "hdmi_audio"
     },
@@ -12639,7 +13983,6 @@
   {
    "tag": "v6.15",
    "boards_added": [
-    "rk3568-photonicat",
     "rk3576-roc-pc",
     "rk3576-rock-4d",
     "rk3588-orangepi-5-ultra"
@@ -12666,6 +14009,10 @@
      "feature": "hdmi"
     },
     {
+     "board": "rk3582-radxa-e52c",
+     "feature": "rng"
+    },
+    {
      "board": "rk3588-armsom-sige7",
      "feature": "hdmi"
     },
@@ -12674,22 +14021,74 @@
      "feature": "hdmi_audio"
     },
     {
+     "board": "rk3588-armsom-sige7",
+     "feature": "rng"
+    },
+    {
+     "board": "rk3588-armsom-w3",
+     "feature": "rng"
+    },
+    {
+     "board": "rk3588-coolpi-cm5-evb",
+     "feature": "rng"
+    },
+    {
      "board": "rk3588-edgeble-neu6a-io",
      "feature": "hdmi1"
+    },
+    {
+     "board": "rk3588-edgeble-neu6a-io",
+     "feature": "rng"
     },
     {
      "board": "rk3588-edgeble-neu6b-io",
      "feature": "hdmi1"
     },
     {
+     "board": "rk3588-edgeble-neu6b-io",
+     "feature": "rng"
+    },
+    {
      "board": "rk3588-evb1-v10",
      "feature": "hdmi1"
+    },
+    {
+     "board": "rk3588-evb1-v10",
+     "feature": "rng"
+    },
+    {
+     "board": "rk3588-firefly-itx-3588j",
+     "feature": "rng"
+    },
+    {
+     "board": "rk3588-friendlyelec-cm3588-nas",
+     "feature": "rng"
+    },
+    {
+     "board": "rk3588-h96-max-v58",
+     "feature": "rng"
     },
     {
      "board": "rk3588-jaguar",
      "feature": "usb3"
     },
     {
+     "board": "rk3588-jaguar",
+     "feature": "rng"
+    },
+    {
+     "board": "rk3588-nanopc-t6-lts",
+     "feature": "rng"
+    },
+    {
+     "board": "rk3588-nanopc-t6",
+     "feature": "rng"
+    },
+    {
+     "board": "rk3588-ok3588-c",
+     "feature": "rng"
+    },
+    {
      "board": "rk3588-orangepi-5-max",
      "feature": "hdmi1"
     },
@@ -12698,16 +14097,32 @@
      "feature": "hdmi_audio"
     },
     {
+     "board": "rk3588-orangepi-5-max",
+     "feature": "rng"
+    },
+    {
      "board": "rk3588-orangepi-5-plus",
      "feature": "hdmi1"
     },
     {
      "board": "rk3588-orangepi-5-plus",
      "feature": "hdmi_audio"
+    },
+    {
+     "board": "rk3588-orangepi-5-plus",
+     "feature": "rng"
+    },
+    {
+     "board": "rk3588-quartzpro64",
+     "feature": "rng"
     },
     {
      "board": "rk3588-rock-5-itx",
      "feature": "hdmi1"
+    },
+    {
+     "board": "rk3588-rock-5-itx",
+     "feature": "rng"
     },
     {
      "board": "rk3588-rock-5b",
@@ -12722,16 +14137,76 @@
      "feature": "hdmi_rx"
     },
     {
+     "board": "rk3588-rock-5b",
+     "feature": "rng"
+    },
+    {
+     "board": "rk3588-tiger-haikou",
+     "feature": "rng"
+    },
+    {
+     "board": "rk3588-toybrick-x0",
+     "feature": "rng"
+    },
+    {
+     "board": "rk3588-turing-rk1",
+     "feature": "rng"
+    },
+    {
      "board": "rk3588s-coolpi-4b",
      "feature": "usb3"
+    },
+    {
+     "board": "rk3588s-coolpi-4b",
+     "feature": "rng"
+    },
+    {
+     "board": "rk3588s-evb1-v10",
+     "feature": "rng"
+    },
+    {
+     "board": "rk3588s-indiedroid-nova",
+     "feature": "rng"
+    },
+    {
+     "board": "rk3588s-khadas-edge2",
+     "feature": "rng"
+    },
+    {
+     "board": "rk3588s-nanopi-r6c",
+     "feature": "rng"
+    },
+    {
+     "board": "rk3588s-nanopi-r6s",
+     "feature": "rng"
+    },
+    {
+     "board": "rk3588s-odroid-m2",
+     "feature": "rng"
     },
     {
      "board": "rk3588s-orangepi-5",
      "feature": "hdmi_audio"
     },
     {
+     "board": "rk3588s-orangepi-5",
+     "feature": "rng"
+    },
+    {
      "board": "rk3588s-orangepi-5b",
      "feature": "hdmi_audio"
+    },
+    {
+     "board": "rk3588s-orangepi-5b",
+     "feature": "rng"
+    },
+    {
+     "board": "rk3588s-rock-5a",
+     "feature": "rng"
+    },
+    {
+     "board": "rk3588s-rock-5c",
+     "feature": "rng"
     }
    ],
    "no_longer_described": []
@@ -12739,6 +14214,7 @@
   {
    "tag": "v6.14",
    "boards_added": [
+    "bcm2712-d-rpi-5-b",
     "rk3566-bigtreetech-cb2-manta",
     "rk3566-bigtreetech-pi2",
     "rk3576-evb1-v10",
@@ -12748,6 +14224,10 @@
     "rk3588-orangepi-5-max"
    ],
    "described": [
+    {
+     "board": "bcm2712-rpi-5-b",
+     "feature": "hdmi"
+    },
     {
      "board": "rk3568-wolfvision-pf5",
      "feature": "hdmi_audio"
@@ -12818,10 +14298,6 @@
     },
     {
      "board": "rk3588-coolpi-cm5-evb",
-     "feature": "hdmi"
-    },
-    {
-     "board": "rk3588-coolpi-cm5-genbook",
      "feature": "hdmi"
     },
     {
@@ -12923,11 +14399,11 @@
    "tag": "v6.12",
    "boards_added": [
     "amlogic-c3-c308l-aw419",
+    "bcm2712-rpi-5-b",
     "px30-firefly-jd4-core-mb",
     "rk3328-nanopi-r2s-plus",
     "rk3566-lckfb-tspi",
     "rk3566-odroid-m1s",
-    "rk3588-coolpi-cm5-genbook",
     "rk3588-nanopc-t6-lts",
     "rk3588s-odroid-m2"
    ],
@@ -13218,6 +14694,10 @@
    ],
    "described": [
     {
+     "board": "bcm2711-rpi-cm4-io",
+     "feature": "rtc"
+    },
+    {
      "board": "rk3568-rock-3a",
      "feature": "spi_flash"
     },
@@ -13407,7 +14887,6 @@
   {
    "tag": "v6.8",
    "boards_added": [
-    "rk3326-anbernic-rg351v",
     "rk3588-coolpi-cm5-evb",
     "rk3588-jaguar",
     "rk3588s-coolpi-4b",
@@ -13658,11 +15137,8 @@
   {
    "tag": "v6.2",
    "boards_added": [
-    "meson-g12b-odroid-go-ultra",
     "px30-ringneck-haikou",
     "rk3326-anbernic-rg351m",
-    "rk3326-odroid-go2-v11",
-    "rk3326-odroid-go3",
     "rk3566-box-demo",
     "rk3566-soquartz-blade",
     "rk3566-soquartz-model-a",
@@ -18970,14 +20446,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-a64-pine64-plus",
     "boot": {
-     "PASS": 848,
+     "PASS": 854,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 96693,
-     "FAIL": 2596,
-     "INCONCLUSIVE": 58256
+     "PASS": 97948,
+     "FAIL": 2624,
+     "INCONCLUSIVE": 59106
     }
    }
   },
@@ -19188,7 +20664,98 @@
      "since": "v6.1"
     }
    ],
-   "armbian": [],
+   "armbian": [
+    {
+     "id": "pine64so",
+     "name": "SoPine A64",
+     "vendor": "pine64",
+     "support": "community",
+     "maintainers": [],
+     "page": "https://armbian.com/boards/pine64so",
+     "image": "https://cache.armbian.com/images/272/pine64so.png",
+     "branches": {
+      "current": {
+       "package": "linux-image-current-sunxi64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "sun50i-a64-sopine-baseboard.dtb",
+       "features": {
+        "hdmi": "described",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "usb2": "described",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "spi_flash": "described",
+        "usbc_pd": "absent",
+        "rtc": "described",
+        "thermal": "described",
+        "audio_codec": "described"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-sunxi64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "sun50i-a64-sopine-baseboard.dtb",
+       "features": {
+        "hdmi": "described",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "usb2": "described",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "spi_flash": "described",
+        "usbc_pd": "absent",
+        "rtc": "described",
+        "thermal": "described",
+        "audio_codec": "described"
+       }
+      },
+      "legacy": {
+       "package": "linux-image-legacy-sunxi64",
+       "kernel": "6.12.119",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.12",
+       "mainline_tag": "v6.12",
+       "vendor_kernel": false,
+       "dtb": "sun50i-a64-sopine-baseboard.dtb",
+       "features": {
+        "hdmi": "described",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "usb2": "described",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "spi_flash": "described",
+        "usbc_pd": "absent",
+        "rtc": "described",
+        "thermal": "described",
+        "audio_codec": "described"
+       }
+      }
+     },
+     "link": {
+      "tier": "u",
+      "boot_fdt_file": null
+     }
+    }
+   ],
    "coverage": {
     "state": "unknown"
    },
@@ -20498,6 +22065,2022 @@
       "speed": "high-speed"
      }
     ]
+   }
+  },
+  {
+   "id": "bcm2711-rpi-4-b",
+   "model": "Raspberry Pi 4 Model B",
+   "soc": "bcm2711",
+   "soc_family": "bcm2711",
+   "vendor": "raspberrypi",
+   "compatible": [
+    "raspberrypi,4-model-b",
+    "brcm,bcm2711"
+   ],
+   "dts": "arch/arm64/boot/dts/broadcom/bcm2711-rpi-4-b.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/broadcom/bcm2711-rpi-4-b.dts?h=v7.3",
+   "first_tag": "v5.5",
+   "first_tag_exact": true,
+   "features": {
+    "hdmi": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "dsi": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "dsi0"
+      }
+     ]
+    },
+    "gpu": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "ethernet": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "pcie": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb3": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ],
+      [
+       "v6.8",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "xhci"
+      }
+     ]
+    },
+    "usb_otg": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/soc/mmc@7e300000/wifi@1",
+     "name": "wifi@1",
+     "compatible": "brcm,bcm4329-fmac",
+     "bus": "mmc",
+     "enabled": true,
+     "match": "bus",
+     "driver_since": null,
+     "since": "v6.1"
+    },
+    {
+     "path": "/soc/serial@7e201000/bluetooth",
+     "name": "bluetooth",
+     "compatible": "brcm,bcm43438-bt",
+     "bus": "serial",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown"
+   },
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-rxid",
+      "node": "/scb-bus@fc000000/ethernet@7d580000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/scb-bus@fc000000/pcie@7d500000"
+     }
+    ],
+    "usb2": [],
+    "usb3": []
+   },
+   "kernelci": {
+    "platform": "bcm2711-rpi-4-b",
+    "days": 30,
+    "url": "https://dashboard.kernelci.org/hardware/bcm2711-rpi-4-b",
+    "boot": {
+     "PASS": 3388,
+     "FAIL": 0,
+     "INCONCLUSIVE": 0
+    },
+    "tests": {
+     "PASS": 255148,
+     "FAIL": 43085,
+     "INCONCLUSIVE": 236957
+    }
+   }
+  },
+  {
+   "id": "bcm2711-rpi-400",
+   "model": "Raspberry Pi 400",
+   "soc": "bcm2711",
+   "soc_family": "bcm2711",
+   "vendor": "raspberrypi",
+   "compatible": [
+    "raspberrypi,400",
+    "brcm,bcm2711"
+   ],
+   "dts": "arch/arm64/boot/dts/broadcom/bcm2711-rpi-400.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/broadcom/bcm2711-rpi-400.dts?h=v7.3",
+   "first_tag": "v5.14",
+   "first_tag_exact": true,
+   "features": {
+    "hdmi": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "dsi": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "dsi0"
+      }
+     ]
+    },
+    "gpu": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "ethernet": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "pcie": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb3": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ],
+      [
+       "v6.8",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "xhci"
+      }
+     ]
+    },
+    "usb_otg": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/soc/mmc@7e300000/wifi@1",
+     "name": "wifi@1",
+     "compatible": "brcm,bcm4329-fmac",
+     "bus": "mmc",
+     "enabled": true,
+     "match": "bus",
+     "driver_since": null,
+     "since": "v6.1"
+    },
+    {
+     "path": "/soc/serial@7e201000/bluetooth",
+     "name": "bluetooth",
+     "compatible": "brcm,bcm43438-bt",
+     "bus": "serial",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown"
+   },
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-rxid",
+      "node": "/scb-bus@fc000000/ethernet@7d580000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/scb-bus@fc000000/pcie@7d500000"
+     }
+    ],
+    "usb2": [],
+    "usb3": []
+   }
+  },
+  {
+   "id": "bcm2711-rpi-cm4-io",
+   "model": "Raspberry Pi Compute Module 4 IO Board",
+   "soc": "bcm2711",
+   "soc_family": "bcm2711",
+   "vendor": "raspberrypi",
+   "compatible": [
+    "raspberrypi,4-compute-module",
+    "brcm,bcm2711"
+   ],
+   "dts": "arch/arm64/boot/dts/broadcom/bcm2711-rpi-cm4-io.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/broadcom/bcm2711-rpi-cm4-io.dts?h=v7.3",
+   "first_tag": "v5.16",
+   "first_tag_exact": true,
+   "features": {
+    "hdmi": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "dsi": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "dsi0"
+      }
+     ]
+    },
+    "gpu": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "ethernet": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "pcie": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb3": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ],
+      [
+       "v6.8",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "xhci"
+      }
+     ]
+    },
+    "usb_otg": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "described",
+     "since": "v6.10",
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ],
+      [
+       "v6.10",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/i2c-mux0/i2c@1/rtc@51",
+     "name": "rtc@51",
+     "compatible": "nxp,pcf85063a",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.10",
+     "since": "v6.10"
+    },
+    {
+     "path": "/soc/mmc@7e300000/wifi@1",
+     "name": "wifi@1",
+     "compatible": "brcm,bcm4329-fmac",
+     "bus": "mmc",
+     "enabled": true,
+     "match": "bus",
+     "driver_since": null,
+     "since": "v6.1"
+    },
+    {
+     "path": "/soc/serial@7e201000/bluetooth",
+     "name": "bluetooth",
+     "compatible": "brcm,bcm43438-bt",
+     "bus": "serial",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown"
+   },
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-rxid",
+      "node": "/scb-bus@fc000000/ethernet@7d580000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/scb-bus@fc000000/pcie@7d500000"
+     }
+    ],
+    "usb2": [],
+    "usb3": []
+   }
+  },
+  {
+   "id": "bcm2712-d-rpi-5-b",
+   "model": "Raspberry Pi 5",
+   "soc": "bcm2712",
+   "soc_family": "bcm2712",
+   "vendor": "raspberrypi",
+   "compatible": [
+    "raspberrypi,5-model-b",
+    "brcm,bcm2712"
+   ],
+   "dts": "arch/arm64/boot/dts/broadcom/bcm2712-d-rpi-5-b.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/broadcom/bcm2712-d-rpi-5-b.dts?h=v7.3",
+   "first_tag": "v6.14",
+   "first_tag_exact": true,
+   "features": {
+    "hdmi": {
+     "level": "described",
+     "since": "v6.14",
+     "changes": [
+      [
+       "v6.14",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "gpu": {
+     "level": "described",
+     "since": "v7.1",
+     "changes": [
+      [
+       "v6.14",
+       "absent"
+      ],
+      [
+       "v7.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "camera": {
+     "level": "described",
+     "since": "v7.1",
+     "changes": [
+      [
+       "v6.14",
+       "absent"
+      ],
+      [
+       "v7.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "ethernet": {
+     "level": "described",
+     "since": "v6.18",
+     "changes": [
+      [
+       "v6.14",
+       "absent"
+      ],
+      [
+       "v6.18",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "pcie": {
+     "level": "described",
+     "since": "v6.16",
+     "changes": [
+      [
+       "v6.14",
+       "absent"
+      ],
+      [
+       "v6.16",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb3": {
+     "level": "described",
+     "since": "v6.18",
+     "changes": [
+      [
+       "v6.14",
+       "absent"
+      ],
+      [
+       "v6.18",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.14",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.14",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.14",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v7.0",
+     "changes": [
+      [
+       "v6.14",
+       "absent"
+      ],
+      [
+       "v7.0",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/soc@107c000000/mmc@1100000/wifi@1",
+     "name": "wifi@1",
+     "compatible": "brcm,bcm4329-fmac",
+     "bus": "mmc",
+     "enabled": true,
+     "match": "bus",
+     "driver_since": null,
+     "since": "v6.18"
+    },
+    {
+     "path": "/soc@107c000000/serial@7d50c000/bluetooth",
+     "name": "bluetooth",
+     "compatible": "brcm,bcm43438-bt",
+     "bus": "serial",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.18",
+     "since": "v6.18"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown"
+   },
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/axi/pcie@1000120000/pci@0,0/dev@0,0/pci-ep-bus@1/ethernet@40100000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/axi/pcie@1000110000"
+     },
+     {
+      "gen": 2,
+      "lanes": 4,
+      "node": "/axi/pcie@1000120000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/axi/pcie@1000120000/pci@0,0/dev@0,0/pci-ep-bus@1/usb@40200000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/axi/pcie@1000120000/pci@0,0/dev@0,0/pci-ep-bus@1/usb@40300000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "bcm2712-rpi-5-b",
+   "model": "Raspberry Pi 5",
+   "soc": "bcm2712",
+   "soc_family": "bcm2712",
+   "vendor": "raspberrypi",
+   "compatible": [
+    "raspberrypi,5-model-b",
+    "brcm,bcm2712"
+   ],
+   "dts": "arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dts?h=v7.3",
+   "first_tag": "v6.12",
+   "first_tag_exact": true,
+   "features": {
+    "hdmi": {
+     "level": "described",
+     "since": "v6.14",
+     "changes": [
+      [
+       "v6.12",
+       "absent"
+      ],
+      [
+       "v6.14",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "gpu": {
+     "level": "described",
+     "since": "v7.1",
+     "changes": [
+      [
+       "v6.12",
+       "absent"
+      ],
+      [
+       "v7.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "camera": {
+     "level": "described",
+     "since": "v7.1",
+     "changes": [
+      [
+       "v6.12",
+       "absent"
+      ],
+      [
+       "v7.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "ethernet": {
+     "level": "described",
+     "since": "v6.18",
+     "changes": [
+      [
+       "v6.12",
+       "absent"
+      ],
+      [
+       "v6.18",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "pcie": {
+     "level": "described",
+     "since": "v6.16",
+     "changes": [
+      [
+       "v6.12",
+       "absent"
+      ],
+      [
+       "v6.16",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb3": {
+     "level": "described",
+     "since": "v6.18",
+     "changes": [
+      [
+       "v6.12",
+       "absent"
+      ],
+      [
+       "v6.18",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.12",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.12",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.12",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v7.0",
+     "changes": [
+      [
+       "v6.12",
+       "absent"
+      ],
+      [
+       "v7.0",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/soc@107c000000/mmc@1100000/wifi@1",
+     "name": "wifi@1",
+     "compatible": "brcm,bcm4329-fmac",
+     "bus": "mmc",
+     "enabled": true,
+     "match": "bus",
+     "driver_since": null,
+     "since": "v6.18"
+    },
+    {
+     "path": "/soc@107c000000/serial@7d50c000/bluetooth",
+     "name": "bluetooth",
+     "compatible": "brcm,bcm43438-bt",
+     "bus": "serial",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.18",
+     "since": "v6.18"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown"
+   },
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 1000,
+      "mode": "rgmii-id",
+      "node": "/axi/pcie@1000120000/pci@0,0/dev@0,0/pci-ep-bus@1/ethernet@40100000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/axi/pcie@1000110000"
+     },
+     {
+      "gen": 2,
+      "lanes": 4,
+      "node": "/axi/pcie@1000120000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/axi/pcie@1000120000/pci@0,0/dev@0,0/pci-ep-bus@1/usb@40200000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/axi/pcie@1000120000/pci@0,0/dev@0,0/pci-ep-bus@1/usb@40300000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "bcm2837-rpi-2-b",
+   "model": "Raspberry Pi 2 Model B rev 1.2",
+   "soc": "bcm2837",
+   "soc_family": "bcm2837",
+   "vendor": "raspberrypi",
+   "compatible": [
+    "raspberrypi,2-model-b-rev2",
+    "brcm,bcm2837"
+   ],
+   "dts": "arch/arm64/boot/dts/broadcom/bcm2837-rpi-2-b.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/broadcom/bcm2837-rpi-2-b.dts?h=v7.3",
+   "first_tag": "v6.16",
+   "first_tag_exact": true,
+   "features": {
+    "hdmi": {
+     "level": "described",
+     "since": "v6.16",
+     "changes": [
+      [
+       "v6.16",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "dsi": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.16",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "dsi0"
+      }
+     ]
+    },
+    "gpu": {
+     "level": "described",
+     "since": "v6.16",
+     "changes": [
+      [
+       "v6.16",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb_otg": {
+     "level": "described",
+     "since": "v6.16",
+     "changes": [
+      [
+       "v6.16",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.16",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.16",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.16",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.16",
+     "changes": [
+      [
+       "v6.16",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.16",
+     "changes": [
+      [
+       "v6.16",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/soc/usb@7e980000/usb1@1",
+     "name": "usb1@1",
+     "compatible": "usb424,9514",
+     "bus": "usb",
+     "enabled": true,
+     "match": "bus",
+     "driver_since": null,
+     "since": "v6.16"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown"
+   },
+   "io": {
+    "ethernet": [
+     {
+      "mbps": null,
+      "mode": null,
+      "node": "/soc/usb@7e980000/usb1@1/ethernet@1"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
+  },
+  {
+   "id": "bcm2837-rpi-3-a-plus",
+   "model": "Raspberry Pi 3 Model A+",
+   "soc": "bcm2837",
+   "soc_family": "bcm2837",
+   "vendor": "raspberrypi",
+   "compatible": [
+    "raspberrypi,3-model-a-plus",
+    "brcm,bcm2837"
+   ],
+   "dts": "arch/arm64/boot/dts/broadcom/bcm2837-rpi-3-a-plus.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/broadcom/bcm2837-rpi-3-a-plus.dts?h=v7.3",
+   "first_tag": "v5.1",
+   "first_tag_exact": true,
+   "features": {
+    "hdmi": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "dsi": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "dsi0"
+      }
+     ]
+    },
+    "gpu": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb_otg": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/soc/mmc@7e300000/wifi@1",
+     "name": "wifi@1",
+     "compatible": "brcm,bcm4329-fmac",
+     "bus": "mmc",
+     "enabled": true,
+     "match": "bus",
+     "driver_since": null,
+     "since": "v6.1"
+    },
+    {
+     "path": "/soc/serial@7e201000/bluetooth",
+     "name": "bluetooth",
+     "compatible": "brcm,bcm43438-bt",
+     "bus": "serial",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown"
+   },
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
+  },
+  {
+   "id": "bcm2837-rpi-3-b",
+   "model": "Raspberry Pi 3 Model B",
+   "soc": "bcm2837",
+   "soc_family": "bcm2837",
+   "vendor": "raspberrypi",
+   "compatible": [
+    "raspberrypi,3-model-b",
+    "brcm,bcm2837"
+   ],
+   "dts": "arch/arm64/boot/dts/broadcom/bcm2837-rpi-3-b.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/broadcom/bcm2837-rpi-3-b.dts?h=v7.3",
+   "first_tag": "v4.8",
+   "first_tag_exact": true,
+   "features": {
+    "hdmi": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "dsi": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "dsi0"
+      }
+     ]
+    },
+    "gpu": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb_otg": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/soc/mmc@7e300000/wifi@1",
+     "name": "wifi@1",
+     "compatible": "brcm,bcm4329-fmac",
+     "bus": "mmc",
+     "enabled": true,
+     "match": "bus",
+     "driver_since": null,
+     "since": "v6.1"
+    },
+    {
+     "path": "/soc/serial@7e201000/bluetooth",
+     "name": "bluetooth",
+     "compatible": "brcm,bcm43438-bt",
+     "bus": "serial",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/soc/usb@7e980000/usb1@1",
+     "name": "usb1@1",
+     "compatible": "usb424,9514",
+     "bus": "usb",
+     "enabled": true,
+     "match": "bus",
+     "driver_since": null,
+     "since": "v6.1"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown"
+   },
+   "io": {
+    "ethernet": [
+     {
+      "mbps": null,
+      "mode": null,
+      "node": "/soc/usb@7e980000/usb1@1/ethernet@1"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
+  },
+  {
+   "id": "bcm2837-rpi-3-b-plus",
+   "model": "Raspberry Pi 3 Model B+",
+   "soc": "bcm2837",
+   "soc_family": "bcm2837",
+   "vendor": "raspberrypi",
+   "compatible": [
+    "raspberrypi,3-model-b-plus",
+    "brcm,bcm2837"
+   ],
+   "dts": "arch/arm64/boot/dts/broadcom/bcm2837-rpi-3-b-plus.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/broadcom/bcm2837-rpi-3-b-plus.dts?h=v7.3",
+   "first_tag": "v4.18",
+   "first_tag_exact": true,
+   "features": {
+    "hdmi": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "dsi": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "dsi0"
+      }
+     ]
+    },
+    "gpu": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb_otg": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/soc/mmc@7e300000/wifi@1",
+     "name": "wifi@1",
+     "compatible": "brcm,bcm4329-fmac",
+     "bus": "mmc",
+     "enabled": true,
+     "match": "bus",
+     "driver_since": null,
+     "since": "v6.1"
+    },
+    {
+     "path": "/soc/serial@7e201000/bluetooth",
+     "name": "bluetooth",
+     "compatible": "brcm,bcm43438-bt",
+     "bus": "serial",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/soc/usb@7e980000/usb-port@1",
+     "name": "usb-port@1",
+     "compatible": "usb424,2514",
+     "bus": "usb",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown"
+   },
+   "io": {
+    "ethernet": [
+     {
+      "mbps": null,
+      "mode": null,
+      "node": "/soc/usb@7e980000/usb-port@1/usb-port@1/ethernet@1"
+     }
+    ],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   },
+   "kernelci": {
+    "platform": "bcm2837-rpi-3-b-plus",
+    "days": 30,
+    "url": "https://dashboard.kernelci.org/hardware/bcm2837-rpi-3-b-plus",
+    "boot": {
+     "PASS": 11,
+     "FAIL": 0,
+     "INCONCLUSIVE": 0
+    },
+    "tests": {
+     "PASS": 1077,
+     "FAIL": 37,
+     "INCONCLUSIVE": 842
+    }
+   }
+  },
+  {
+   "id": "bcm2837-rpi-cm3-io3",
+   "model": "Raspberry Pi Compute Module 3 IO board V3.0",
+   "soc": "bcm2837",
+   "soc_family": "bcm2837",
+   "vendor": "raspberrypi",
+   "compatible": [
+    "raspberrypi,3-compute-module",
+    "brcm,bcm2837"
+   ],
+   "dts": "arch/arm64/boot/dts/broadcom/bcm2837-rpi-cm3-io3.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/broadcom/bcm2837-rpi-cm3-io3.dts?h=v7.3",
+   "first_tag": "v4.20",
+   "first_tag_exact": true,
+   "features": {
+    "hdmi": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "dsi": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "dsi0"
+      }
+     ]
+    },
+    "gpu": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb_otg": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown"
+   },
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
+  },
+  {
+   "id": "bcm2837-rpi-zero-2-w",
+   "model": "Raspberry Pi Zero 2 W",
+   "soc": "bcm2837",
+   "soc_family": "bcm2837",
+   "vendor": "raspberrypi",
+   "compatible": [
+    "raspberrypi,model-zero-2-w",
+    "brcm,bcm2837"
+   ],
+   "dts": "arch/arm64/boot/dts/broadcom/bcm2837-rpi-zero-2-w.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/broadcom/bcm2837-rpi-zero-2-w.dts?h=v7.3",
+   "first_tag": "v5.18",
+   "first_tag_exact": true,
+   "features": {
+    "hdmi": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "dsi": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "dsi0"
+      }
+     ]
+    },
+    "gpu": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb_otg": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/soc/mmc@7e300000/wifi@1",
+     "name": "wifi@1",
+     "compatible": "brcm,bcm4329-fmac",
+     "bus": "mmc",
+     "enabled": true,
+     "match": "bus",
+     "driver_since": null,
+     "since": "v6.1"
+    },
+    {
+     "path": "/soc/serial@7e201000/bluetooth",
+     "name": "bluetooth",
+     "compatible": "brcm,bcm43438-bt",
+     "bus": "serial",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown"
+   },
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
    }
   },
   {
@@ -23494,9 +27077,9 @@
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 6451,
+     "PASS": 6489,
      "FAIL": 189,
-     "INCONCLUSIVE": 572
+     "INCONCLUSIVE": 575
     }
    }
   },
@@ -26270,372 +29853,6 @@
       "node": "/soc/ethernet@ff3f0000"
      }
     ],
-    "pcie": [],
-    "usb2": [],
-    "usb3": [
-     {
-      "node": "/soc/usb@ffe09000/usb@ff500000",
-      "role": "host",
-      "speed": null
-     }
-    ]
-   }
-  },
-  {
-   "id": "meson-g12b-odroid-go-ultra",
-   "model": "Hardkernel ODROID-GO-Ultra",
-   "soc": "s922x",
-   "soc_family": "g12b",
-   "vendor": "hardkernel",
-   "compatible": [
-    "hardkernel,odroid-go-ultra",
-    "amlogic,s922x",
-    "amlogic,g12b"
-   ],
-   "dts": "arch/arm64/boot/dts/amlogic/meson-g12b-odroid-go-ultra.dts",
-   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/amlogic/meson-g12b-odroid-go-ultra.dts?h=v7.3",
-   "first_tag": "v6.2",
-   "first_tag_exact": true,
-   "features": {
-    "hdmi": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.2",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "hdmi_tx"
-      }
-     ]
-    },
-    "dsi": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.2",
-       "absent"
-      ],
-      [
-       "v6.10",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "mipi_dsi"
-      },
-      {
-       "kind": "disabled",
-       "node": "mipi_dphy"
-      }
-     ]
-    },
-    "gpu": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "vdec": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "npu": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.2",
-       "absent"
-      ],
-      [
-       "v6.3",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "npu"
-      }
-     ]
-    },
-    "ethernet": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.2",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "ethmac"
-      }
-     ]
-    },
-    "pcie": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.2",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "pcie"
-      }
-     ]
-    },
-    "usb3": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "usb_otg": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "emmc": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "sd": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "sdio_wifi": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.2",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "sd_emmc_a"
-      }
-     ]
-    },
-    "spi_flash": {
-     "level": "absent",
-     "since": null,
-     "changes": [
-      [
-       "v6.2",
-       "absent"
-      ]
-     ],
-     "problems": []
-    },
-    "usbc_pd": {
-     "level": "absent",
-     "since": null,
-     "changes": [
-      [
-       "v6.2",
-       "absent"
-      ]
-     ],
-     "problems": []
-    },
-    "rtc": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "thermal": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "adc": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "audio_codec": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.2",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "toacodec"
-      }
-     ]
-    },
-    "rng": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    }
-   },
-   "peripherals": [
-    {
-     "path": "/soc/bus@ff600000/mdio-multiplexer@4c000/mdio@1/ethernet-phy@8",
-     "name": "ethernet-phy@8",
-     "compatible": "ethernet-phy-id0180.3301",
-     "bus": "mdio",
-     "enabled": true,
-     "match": "id",
-     "driver_since": null,
-     "since": "v6.3"
-    },
-    {
-     "path": "/soc/bus@ff800000/i2c@5000/pmic@1c",
-     "name": "pmic@1c",
-     "compatible": "rockchip,rk818",
-     "bus": "i2c",
-     "enabled": true,
-     "match": "driver",
-     "driver_since": "v6.2",
-     "since": "v6.2"
-    },
-    {
-     "path": "/soc/bus@ffd00000/i2c@1c000/pmic@20",
-     "name": "pmic@20",
-     "compatible": "rockchip,rk817",
-     "bus": "i2c",
-     "enabled": true,
-     "match": "driver",
-     "driver_since": "v6.2",
-     "since": "v6.2"
-    },
-    {
-     "path": "/soc/usb@ffe09000/usb@ff400000",
-     "name": "usb@ff400000",
-     "compatible": "amlogic,meson-g12a-usb",
-     "bus": "usb",
-     "enabled": true,
-     "match": "driver",
-     "driver_since": "v6.2",
-     "since": "v6.2"
-    },
-    {
-     "path": "/soc/usb@ffe09000/usb@ff500000",
-     "name": "usb@ff500000",
-     "compatible": "snps,dwc3",
-     "bus": "usb",
-     "enabled": true,
-     "match": "driver",
-     "driver_since": "v6.2",
-     "since": "v6.2"
-    }
-   ],
-   "armbian": [],
-   "coverage": {
-    "state": "unknown"
-   },
-   "includes": [
-    "amlogic/meson-g12b-odroid-go-ultra.dts",
-    [
-     [
-      "amlogic/meson-g12b-s922x.dtsi",
-      [
-       [
-        "amlogic/meson-g12b.dtsi",
-        [
-         [
-          "amlogic/meson-g12.dtsi",
-          [
-           [
-            "amlogic/meson-g12-common.dtsi",
-            []
-           ]
-          ]
-         ]
-        ]
-       ]
-      ]
-     ]
-    ]
-   ],
-   "io": {
-    "ethernet": [],
     "pcie": [],
     "usb2": [],
     "usb3": [
@@ -42332,14 +45549,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-h5-libretech-all-h3-cc",
     "boot": {
-     "PASS": 828,
+     "PASS": 832,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 36984,
-     "FAIL": 1831,
-     "INCONCLUSIVE": 56465
+     "PASS": 37468,
+     "FAIL": 1849,
+     "INCONCLUSIVE": 57308
     }
    }
   },
@@ -53926,979 +57143,6 @@
     [
      [
       "rockchip/rk3326-anbernic-rg351m.dtsi",
-      [
-       [
-        "rockchip/rk3326.dtsi",
-        [
-         [
-          "rockchip/px30.dtsi",
-          []
-         ]
-        ]
-       ]
-      ]
-     ]
-    ]
-   ],
-   "io": {
-    "ethernet": [],
-    "pcie": [],
-    "usb2": [],
-    "usb3": []
-   }
-  },
-  {
-   "id": "rk3326-anbernic-rg351v",
-   "model": "Anbernic RG351V",
-   "soc": "rk3326",
-   "soc_family": "px30",
-   "vendor": "anbernic",
-   "compatible": [
-    "anbernic,rg351v",
-    "rockchip,rk3326"
-   ],
-   "dts": "arch/arm64/boot/dts/rockchip/rk3326-anbernic-rg351v.dts",
-   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3326-anbernic-rg351v.dts?h=v7.3",
-   "first_tag": "v6.8",
-   "first_tag_exact": true,
-   "features": {
-    "dsi": {
-     "level": "described",
-     "since": "v6.8",
-     "changes": [
-      [
-       "v6.8",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "gpu": {
-     "level": "described",
-     "since": "v6.8",
-     "changes": [
-      [
-       "v6.8",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "vdec": {
-     "level": "described",
-     "since": "v6.8",
-     "changes": [
-      [
-       "v6.8",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "ethernet": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.8",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "gmac"
-      }
-     ]
-    },
-    "usb2": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.8",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "usb_host0_ehci"
-      }
-     ]
-    },
-    "usb_otg": {
-     "level": "described",
-     "since": "v6.8",
-     "changes": [
-      [
-       "v6.8",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "emmc": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.8",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "emmc"
-      }
-     ]
-    },
-    "sd": {
-     "level": "described",
-     "since": "v6.8",
-     "changes": [
-      [
-       "v6.8",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "sdio_wifi": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.8",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "sdio"
-      }
-     ]
-    },
-    "spi_flash": {
-     "level": "described",
-     "since": "v6.8",
-     "changes": [
-      [
-       "v6.8",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "usbc_pd": {
-     "level": "absent",
-     "since": null,
-     "changes": [
-      [
-       "v6.8",
-       "absent"
-      ]
-     ],
-     "problems": []
-    },
-    "rtc": {
-     "level": "described",
-     "since": "v6.8",
-     "changes": [
-      [
-       "v6.8",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "thermal": {
-     "level": "described",
-     "since": "v6.8",
-     "changes": [
-      [
-       "v6.8",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "adc": {
-     "level": "described",
-     "since": "v6.8",
-     "changes": [
-      [
-       "v6.8",
-       "described"
-      ]
-     ],
-     "problems": []
-    }
-   },
-   "peripherals": [
-    {
-     "path": "/i2c@ff180000/pmic@20",
-     "name": "pmic@20",
-     "compatible": "rockchip,rk817",
-     "bus": "i2c",
-     "enabled": true,
-     "match": "driver",
-     "driver_since": "v6.8",
-     "since": "v6.8"
-    },
-    {
-     "path": "/spi@ff3a0000/flash@0",
-     "name": "flash@0",
-     "compatible": "jedec,spi-nor",
-     "bus": "spi",
-     "enabled": true,
-     "match": "driver",
-     "driver_since": "v6.8",
-     "since": "v6.8"
-    }
-   ],
-   "armbian": [],
-   "coverage": {
-    "state": "unknown"
-   },
-   "includes": [
-    "rockchip/rk3326-anbernic-rg351v.dts",
-    [
-     [
-      "rockchip/rk3326-anbernic-rg351m.dtsi",
-      [
-       [
-        "rockchip/rk3326.dtsi",
-        [
-         [
-          "rockchip/px30.dtsi",
-          []
-         ]
-        ]
-       ]
-      ]
-     ]
-    ]
-   ],
-   "io": {
-    "ethernet": [],
-    "pcie": [],
-    "usb2": [],
-    "usb3": []
-   }
-  },
-  {
-   "id": "rk3326-odroid-go2",
-   "model": "ODROID-GO Advance",
-   "soc": "rk3326",
-   "soc_family": "px30",
-   "vendor": "hardkernel",
-   "compatible": [
-    "hardkernel,rk3326-odroid-go2",
-    "rockchip,rk3326"
-   ],
-   "dts": "arch/arm64/boot/dts/rockchip/rk3326-odroid-go2.dts",
-   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3326-odroid-go2.dts?h=v7.3",
-   "first_tag": "v5.8",
-   "first_tag_exact": true,
-   "features": {
-    "dsi": {
-     "level": "described",
-     "since": "v6.1",
-     "changes": [
-      [
-       "v6.1",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "gpu": {
-     "level": "described",
-     "since": "v6.1",
-     "changes": [
-      [
-       "v6.1",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "vdec": {
-     "level": "described",
-     "since": "v6.1",
-     "changes": [
-      [
-       "v6.1",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "ethernet": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.1",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "gmac"
-      }
-     ]
-    },
-    "usb2": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.1",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "usb_host0_ehci"
-      }
-     ]
-    },
-    "usb_otg": {
-     "level": "described",
-     "since": "v6.1",
-     "changes": [
-      [
-       "v6.1",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "emmc": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.1",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "emmc"
-      }
-     ]
-    },
-    "sd": {
-     "level": "described",
-     "since": "v6.1",
-     "changes": [
-      [
-       "v6.1",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "sdio_wifi": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.1",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "sdio"
-      }
-     ]
-    },
-    "spi_flash": {
-     "level": "described",
-     "since": "v6.1",
-     "changes": [
-      [
-       "v6.1",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "usbc_pd": {
-     "level": "absent",
-     "since": null,
-     "changes": [
-      [
-       "v6.1",
-       "absent"
-      ]
-     ],
-     "problems": []
-    },
-    "rtc": {
-     "level": "described",
-     "since": "v6.1",
-     "changes": [
-      [
-       "v6.1",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "thermal": {
-     "level": "described",
-     "since": "v6.1",
-     "changes": [
-      [
-       "v6.1",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "adc": {
-     "level": "described",
-     "since": "v6.1",
-     "changes": [
-      [
-       "v6.1",
-       "described"
-      ]
-     ],
-     "problems": []
-    }
-   },
-   "peripherals": [
-    {
-     "path": "/i2c@ff180000/pmic@20",
-     "name": "pmic@20",
-     "compatible": "rockchip,rk817",
-     "bus": "i2c",
-     "enabled": true,
-     "match": "driver",
-     "driver_since": "v6.1",
-     "since": "v6.1"
-    },
-    {
-     "path": "/spi@ff3a0000/flash@0",
-     "name": "flash@0",
-     "compatible": "jedec,spi-nor",
-     "bus": "spi",
-     "enabled": true,
-     "match": "driver",
-     "driver_since": "v6.1",
-     "since": "v6.1"
-    }
-   ],
-   "armbian": [],
-   "coverage": {
-    "state": "unknown"
-   },
-   "includes": [
-    "rockchip/rk3326-odroid-go2.dts",
-    [
-     [
-      "rockchip/rk3326-odroid-go.dtsi",
-      [
-       [
-        "rockchip/rk3326.dtsi",
-        [
-         [
-          "rockchip/px30.dtsi",
-          []
-         ]
-        ]
-       ]
-      ]
-     ]
-    ]
-   ],
-   "io": {
-    "ethernet": [],
-    "pcie": [],
-    "usb2": [],
-    "usb3": []
-   }
-  },
-  {
-   "id": "rk3326-odroid-go2-v11",
-   "model": "ODROID-GO Advance Black Edition",
-   "soc": "rk3326",
-   "soc_family": "px30",
-   "vendor": "hardkernel",
-   "compatible": [
-    "hardkernel,rk3326-odroid-go2-v11",
-    "rockchip,rk3326"
-   ],
-   "dts": "arch/arm64/boot/dts/rockchip/rk3326-odroid-go2-v11.dts",
-   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3326-odroid-go2-v11.dts?h=v7.3",
-   "first_tag": "v6.2",
-   "first_tag_exact": true,
-   "features": {
-    "dsi": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "gpu": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "vdec": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "ethernet": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.2",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "gmac"
-      }
-     ]
-    },
-    "usb2": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.2",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "usb_host0_ehci"
-      }
-     ]
-    },
-    "usb_otg": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "emmc": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.2",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "emmc"
-      }
-     ]
-    },
-    "sd": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "sdio_wifi": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "spi_flash": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "usbc_pd": {
-     "level": "absent",
-     "since": null,
-     "changes": [
-      [
-       "v6.2",
-       "absent"
-      ]
-     ],
-     "problems": []
-    },
-    "rtc": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "thermal": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "adc": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    }
-   },
-   "peripherals": [
-    {
-     "path": "/i2c@ff180000/pmic@20",
-     "name": "pmic@20",
-     "compatible": "rockchip,rk817",
-     "bus": "i2c",
-     "enabled": true,
-     "match": "driver",
-     "driver_since": "v6.2",
-     "since": "v6.2"
-    },
-    {
-     "path": "/mmc@ff380000/wifi@1",
-     "name": "wifi@1",
-     "compatible": "esp,esp8089",
-     "bus": "mmc",
-     "enabled": true,
-     "match": "bus",
-     "driver_since": null,
-     "since": "v6.2"
-    },
-    {
-     "path": "/spi@ff3a0000/flash@0",
-     "name": "flash@0",
-     "compatible": "jedec,spi-nor",
-     "bus": "spi",
-     "enabled": true,
-     "match": "driver",
-     "driver_since": "v6.2",
-     "since": "v6.2"
-    }
-   ],
-   "armbian": [],
-   "coverage": {
-    "state": "unknown"
-   },
-   "includes": [
-    "rockchip/rk3326-odroid-go2-v11.dts",
-    [
-     [
-      "rockchip/rk3326-odroid-go.dtsi",
-      [
-       [
-        "rockchip/rk3326.dtsi",
-        [
-         [
-          "rockchip/px30.dtsi",
-          []
-         ]
-        ]
-       ]
-      ]
-     ]
-    ]
-   ],
-   "io": {
-    "ethernet": [],
-    "pcie": [],
-    "usb2": [],
-    "usb3": []
-   }
-  },
-  {
-   "id": "rk3326-odroid-go3",
-   "model": "ODROID-GO Super",
-   "soc": "rk3326",
-   "soc_family": "px30",
-   "vendor": "hardkernel",
-   "compatible": [
-    "hardkernel,rk3326-odroid-go3",
-    "rockchip,rk3326"
-   ],
-   "dts": "arch/arm64/boot/dts/rockchip/rk3326-odroid-go3.dts",
-   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3326-odroid-go3.dts?h=v7.3",
-   "first_tag": "v6.2",
-   "first_tag_exact": true,
-   "features": {
-    "dsi": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "gpu": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "vdec": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "ethernet": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.2",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "gmac"
-      }
-     ]
-    },
-    "usb2": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.2",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "usb_host0_ehci"
-      }
-     ]
-    },
-    "usb_otg": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "emmc": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.2",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "emmc"
-      }
-     ]
-    },
-    "sd": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "sdio_wifi": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.2",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "sdio"
-      }
-     ]
-    },
-    "spi_flash": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "usbc_pd": {
-     "level": "absent",
-     "since": null,
-     "changes": [
-      [
-       "v6.2",
-       "absent"
-      ]
-     ],
-     "problems": []
-    },
-    "rtc": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "thermal": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "adc": {
-     "level": "described",
-     "since": "v6.2",
-     "changes": [
-      [
-       "v6.2",
-       "described"
-      ]
-     ],
-     "problems": []
-    }
-   },
-   "peripherals": [
-    {
-     "path": "/i2c@ff180000/pmic@20",
-     "name": "pmic@20",
-     "compatible": "rockchip,rk817",
-     "bus": "i2c",
-     "enabled": true,
-     "match": "driver",
-     "driver_since": "v6.2",
-     "since": "v6.2"
-    },
-    {
-     "path": "/spi@ff3a0000/flash@0",
-     "name": "flash@0",
-     "compatible": "jedec,spi-nor",
-     "bus": "spi",
-     "enabled": true,
-     "match": "driver",
-     "driver_since": "v6.2",
-     "since": "v6.2"
-    }
-   ],
-   "armbian": [],
-   "coverage": {
-    "state": "unknown"
-   },
-   "includes": [
-    "rockchip/rk3326-odroid-go3.dts",
-    [
-     [
-      "rockchip/rk3326-odroid-go.dtsi",
       [
        [
         "rockchip/rk3326.dtsi",
@@ -73523,9 +75767,9 @@
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 24992,
+     "PASS": 25201,
      "FAIL": 5,
-     "INCONCLUSIVE": 2051
+     "INCONCLUSIVE": 2069
     }
    }
   },
@@ -97777,389 +100021,6 @@
    }
   },
   {
-   "id": "rk3568-photonicat",
-   "model": "Ariaboard Photonicat",
-   "soc": "rk3568",
-   "soc_family": "rk356x",
-   "vendor": "ariaboard",
-   "compatible": [
-    "ariaboard,photonicat",
-    "rockchip,rk3568"
-   ],
-   "dts": "arch/arm64/boot/dts/rockchip/rk3568-photonicat.dts",
-   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3568-photonicat.dts?h=v7.3",
-   "first_tag": "v6.15",
-   "first_tag_exact": true,
-   "features": {
-    "hdmi": {
-     "level": "described",
-     "since": "v6.15",
-     "changes": [
-      [
-       "v6.15",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "hdmi_audio": {
-     "level": "described",
-     "since": "v6.15",
-     "changes": [
-      [
-       "v6.15",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "dsi": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.15",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "dsi0"
-      },
-      {
-       "kind": "disabled",
-       "node": "dsi_dphy0"
-      }
-     ]
-    },
-    "gpu": {
-     "level": "described",
-     "since": "v6.15",
-     "changes": [
-      [
-       "v6.15",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "vdec": {
-     "level": "described",
-     "since": "v6.15",
-     "changes": [
-      [
-       "v6.15",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "venc": {
-     "level": "described",
-     "since": "v6.15",
-     "changes": [
-      [
-       "v6.15",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "npu": {
-     "level": "absent",
-     "since": null,
-     "changes": [
-      [
-       "v6.15",
-       "absent"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "missing",
-       "node": "rknn_core_0"
-      }
-     ]
-    },
-    "ethernet": {
-     "level": "described",
-     "since": "v6.15",
-     "changes": [
-      [
-       "v6.15",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "pcie3": {
-     "level": "described",
-     "since": "v6.15",
-     "changes": [
-      [
-       "v6.15",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "pcie2": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.15",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "pcie2x1"
-      }
-     ]
-    },
-    "sata": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.15",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "sata0"
-      }
-     ]
-    },
-    "usb3": {
-     "level": "described",
-     "since": "v6.15",
-     "changes": [
-      [
-       "v6.15",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "usb2": {
-     "level": "described",
-     "since": "v6.15",
-     "changes": [
-      [
-       "v6.15",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "usbc_pd": {
-     "level": "absent",
-     "since": null,
-     "changes": [
-      [
-       "v6.15",
-       "absent"
-      ]
-     ],
-     "problems": []
-    },
-    "emmc": {
-     "level": "described",
-     "since": "v6.15",
-     "changes": [
-      [
-       "v6.15",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "sd": {
-     "level": "described",
-     "since": "v6.15",
-     "changes": [
-      [
-       "v6.15",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "sdio_wifi": {
-     "level": "described",
-     "since": "v6.15",
-     "changes": [
-      [
-       "v6.15",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "spi_flash": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.15",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "sfc"
-      }
-     ]
-    },
-    "rtc": {
-     "level": "absent",
-     "since": null,
-     "changes": [
-      [
-       "v6.15",
-       "absent"
-      ]
-     ],
-     "problems": []
-    },
-    "thermal": {
-     "level": "described",
-     "since": "v6.15",
-     "changes": [
-      [
-       "v6.15",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "adc": {
-     "level": "described",
-     "since": "v6.15",
-     "changes": [
-      [
-       "v6.15",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "rng": {
-     "level": "described",
-     "since": "v6.15",
-     "changes": [
-      [
-       "v6.15",
-       "described"
-      ]
-     ],
-     "problems": []
-    }
-   },
-   "peripherals": [
-    {
-     "path": "/ethernet@fe010000/mdio/ethernet-phy@3",
-     "name": "ethernet-phy@3",
-     "compatible": "ethernet-phy-ieee802.3-c22",
-     "bus": "mdio",
-     "enabled": true,
-     "match": "id",
-     "driver_since": null,
-     "since": "v6.15"
-    },
-    {
-     "path": "/i2c@fdd40000/regulator@1c",
-     "name": "regulator@1c",
-     "compatible": "tcs,tcs4525",
-     "bus": "i2c",
-     "enabled": true,
-     "match": "driver",
-     "driver_since": "v6.15",
-     "since": "v6.15"
-    },
-    {
-     "path": "/serial@fe650000/bluetooth",
-     "name": "bluetooth",
-     "compatible": "qcom,qca9377-bt",
-     "bus": "serial",
-     "enabled": true,
-     "match": "driver",
-     "driver_since": "v6.15",
-     "since": "v6.15"
-    }
-   ],
-   "armbian": [],
-   "coverage": {
-    "state": "unknown"
-   },
-   "includes": [
-    "rockchip/rk3568-photonicat.dts",
-    [
-     [
-      "rockchip/rk3568.dtsi",
-      [
-       [
-        "rockchip/rk356x-base.dtsi",
-        [
-         [
-          "rockchip/rk3568-pinctrl.dtsi",
-          [
-           [
-            "rockchip/rockchip-pinconf.dtsi",
-            []
-           ]
-          ]
-         ]
-        ]
-       ]
-      ]
-     ]
-    ]
-   ],
-   "io": {
-    "ethernet": [
-     {
-      "mbps": 1000,
-      "mode": "rgmii-id",
-      "node": "/ethernet@fe010000"
-     }
-    ],
-    "pcie": [
-     {
-      "gen": 1,
-      "lanes": 1,
-      "node": "/pcie@fe280000"
-     }
-    ],
-    "usb2": [
-     {
-      "node": "/usb@fd800000",
-      "role": null,
-      "speed": null
-     }
-    ],
-    "usb3": [
-     {
-      "node": "/usb@fcc00000",
-      "role": "host",
-      "speed": null
-     },
-     {
-      "node": "/usb@fd000000",
-      "role": "host",
-      "speed": null
-     }
-    ]
-   }
-  },
-  {
    "id": "rk3568-qnap-ts233",
    "model": "Qnap TS-233-2G NAS System 2-Bay",
    "soc": "rk3568",
@@ -101178,7 +103039,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3568-rock3a",
     "boot": {
-     "PASS": 806,
+     "PASS": 810,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -108441,14 +110302,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1702,
+     "PASS": 1711,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 25352,
+     "PASS": 25568,
      "FAIL": 2,
-     "INCONCLUSIVE": 1695
+     "INCONCLUSIVE": 1708
     }
    }
   },
@@ -108909,6 +110770,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.14",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -109020,7 +110896,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "camera": [
@@ -109085,7 +110962,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -109122,7 +111000,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       }
      },
@@ -109637,6 +111516,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.10",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -109755,7 +111649,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -109792,7 +111687,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "vendor": {
@@ -109829,7 +111725,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "hdmi_rx": [
@@ -109918,7 +111815,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -109955,7 +111853,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "vendor": {
@@ -109992,7 +111891,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "hdmi_rx": [
@@ -110543,6 +112443,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.13",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -110641,7 +112556,8 @@
         "sdio_wifi": "described",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "hdmi_rx": [
@@ -111218,6 +113134,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.8",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -111338,7 +113269,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       }
      },
@@ -111441,752 +113373,6 @@
      }
     ],
     "usb3": []
-   }
-  },
-  {
-   "id": "rk3588-coolpi-cm5-genbook",
-   "model": "CoolPi CM5 GenBook",
-   "soc": "rk3588",
-   "soc_family": "rk3588",
-   "vendor": "coolpi",
-   "compatible": [
-    "coolpi,pi-cm5-genbook",
-    "coolpi,pi-cm5",
-    "rockchip,rk3588"
-   ],
-   "dts": "arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts",
-   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts?h=v7.3",
-   "first_tag": "v6.12",
-   "first_tag_exact": true,
-   "features": {
-    "hdmi": {
-     "level": "described",
-     "since": "v6.13",
-     "changes": [
-      [
-       "v6.12",
-       "absent"
-      ],
-      [
-       "v6.13",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "hdmi1": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.12",
-       "absent"
-      ],
-      [
-       "v6.15",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "hdmi1"
-      }
-     ]
-    },
-    "hdmi_audio": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.12",
-       "absent"
-      ],
-      [
-       "v6.15",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "hdmi0_sound"
-      }
-     ]
-    },
-    "hdmi_rx": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.12",
-       "absent"
-      ],
-      [
-       "v6.15",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "hdmi_receiver"
-      }
-     ]
-    },
-    "dp": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.12",
-       "absent"
-      ],
-      [
-       "v6.18",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "dp0"
-      }
-     ]
-    },
-    "edp": {
-     "level": "described",
-     "since": "v6.16",
-     "changes": [
-      [
-       "v6.12",
-       "absent"
-      ],
-      [
-       "v6.16",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "dsi": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.12",
-       "absent"
-      ],
-      [
-       "v6.16",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "dsi0"
-      },
-      {
-       "kind": "disabled",
-       "node": "mipidcphy0"
-      }
-     ]
-    },
-    "camera": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.12",
-       "absent"
-      ],
-      [
-       "v7.2",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "csi2"
-      },
-      {
-       "kind": "disabled",
-       "node": "vicap"
-      }
-     ]
-    },
-    "gpu": {
-     "level": "described",
-     "since": "v6.12",
-     "changes": [
-      [
-       "v6.12",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "vdec": {
-     "level": "described",
-     "since": "v6.12",
-     "changes": [
-      [
-       "v6.12",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "venc": {
-     "level": "described",
-     "since": "v6.12",
-     "changes": [
-      [
-       "v6.12",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "npu": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.12",
-       "absent"
-      ],
-      [
-       "v6.18",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "rknn_core_0"
-      }
-     ]
-    },
-    "ethernet": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.12",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "gmac0"
-      }
-     ]
-    },
-    "pcie3": {
-     "level": "described",
-     "since": "v6.12",
-     "changes": [
-      [
-       "v6.12",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "pcie2": {
-     "level": "described",
-     "since": "v6.12",
-     "changes": [
-      [
-       "v6.12",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "sata": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.12",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "sata0"
-      }
-     ]
-    },
-    "usb3": {
-     "level": "described",
-     "since": "v6.12",
-     "changes": [
-      [
-       "v6.12",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "usb2": {
-     "level": "described",
-     "since": "v6.12",
-     "changes": [
-      [
-       "v6.12",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "usbc_pd": {
-     "level": "absent",
-     "since": null,
-     "changes": [
-      [
-       "v6.12",
-       "absent"
-      ]
-     ],
-     "problems": []
-    },
-    "emmc": {
-     "level": "described",
-     "since": "v6.12",
-     "changes": [
-      [
-       "v6.12",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "sd": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.12",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "sdmmc"
-      }
-     ]
-    },
-    "spi_flash": {
-     "level": "described",
-     "since": "v6.12",
-     "changes": [
-      [
-       "v6.12",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "sdio_wifi": {
-     "level": "disabled",
-     "since": null,
-     "changes": [
-      [
-       "v6.12",
-       "disabled"
-      ]
-     ],
-     "problems": [
-      {
-       "kind": "disabled",
-       "node": "sdio"
-      }
-     ]
-    },
-    "rtc": {
-     "level": "described",
-     "since": "v6.12",
-     "changes": [
-      [
-       "v6.12",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "thermal": {
-     "level": "described",
-     "since": "v6.12",
-     "changes": [
-      [
-       "v6.12",
-       "described"
-      ]
-     ],
-     "problems": []
-    },
-    "adc": {
-     "level": "described",
-     "since": "v6.12",
-     "changes": [
-      [
-       "v6.12",
-       "described"
-      ]
-     ],
-     "problems": []
-    }
-   },
-   "peripherals": [
-    {
-     "path": "/ethernet@fe1b0000/mdio/ethernet-phy@1",
-     "name": "ethernet-phy@1",
-     "compatible": "ethernet-phy-ieee802.3-c22",
-     "bus": "mdio",
-     "enabled": true,
-     "match": "id",
-     "driver_since": null,
-     "since": "v6.12"
-    },
-    {
-     "path": "/i2c@fd880000/regulator@42",
-     "name": "regulator@42",
-     "compatible": "rockchip,rk8602",
-     "bus": "i2c",
-     "enabled": true,
-     "match": "driver",
-     "driver_since": "v6.12",
-     "since": "v6.12"
-    },
-    {
-     "path": "/i2c@fd880000/regulator@43",
-     "name": "regulator@43",
-     "compatible": "rockchip,rk8603",
-     "bus": "i2c",
-     "enabled": true,
-     "match": "driver",
-     "driver_since": "v6.12",
-     "since": "v6.12"
-    },
-    {
-     "path": "/i2c@feaa0000/regulator@42",
-     "name": "regulator@42",
-     "compatible": "rockchip,rk8602",
-     "bus": "i2c",
-     "enabled": true,
-     "match": "driver",
-     "driver_since": "v6.12",
-     "since": "v6.12"
-    },
-    {
-     "path": "/i2c@feac0000/cw2015@62",
-     "name": "cw2015@62",
-     "compatible": "cellwise,cw2015",
-     "bus": "i2c",
-     "enabled": true,
-     "match": "driver",
-     "driver_since": "v6.12",
-     "since": "v6.12"
-    },
-    {
-     "path": "/i2c@fead0000/touchpad@2c",
-     "name": "touchpad@2c",
-     "compatible": "hid-over-i2c",
-     "bus": "i2c",
-     "enabled": true,
-     "match": "driver",
-     "driver_since": "v6.12",
-     "since": "v6.12"
-    },
-    {
-     "path": "/i2c@fec80000/rtc@51",
-     "name": "rtc@51",
-     "compatible": "haoyu,hym8563",
-     "bus": "i2c",
-     "enabled": true,
-     "match": "driver",
-     "driver_since": "v6.12",
-     "since": "v6.12"
-    },
-    {
-     "path": "/i2c@fec90000/audio-codec@10",
-     "name": "audio-codec@10",
-     "compatible": "everest,es8316",
-     "bus": "i2c",
-     "enabled": true,
-     "match": "driver",
-     "driver_since": "v6.12",
-     "since": "v6.12"
-    },
-    {
-     "path": "/spi@fe2b0000/flash@0",
-     "name": "flash@0",
-     "compatible": "jedec,spi-nor",
-     "bus": "spi",
-     "enabled": true,
-     "match": "driver",
-     "driver_since": "v6.12",
-     "since": "v6.12"
-    },
-    {
-     "path": "/spi@feb20000/pmic@0",
-     "name": "pmic@0",
-     "compatible": "rockchip,rk806",
-     "bus": "spi",
-     "enabled": true,
-     "match": "driver",
-     "driver_since": "v6.12",
-     "since": "v6.12"
-    }
-   ],
-   "armbian": [
-    {
-     "id": "coolpi-genbook",
-     "name": "GenBook",
-     "vendor": "cool-pi",
-     "support": "community",
-     "maintainers": [
-      "andyshrk"
-     ],
-     "page": "https://armbian.com/boards/coolpi-genbook",
-     "image": "https://cache.armbian.com/images/272/coolpi-genbook.png",
-     "branches": {
-      "edge": {
-       "package": "linux-image-edge-rockchip64",
-       "kernel": "7.3.6",
-       "armbian_version": "26.11.4",
-       "kernel_major_minor": "7.3",
-       "mainline_tag": "v7.3",
-       "vendor_kernel": false,
-       "dtb": "rk3588-coolpi-cm5-genbook.dtb",
-       "features": {
-        "hdmi": "described",
-        "hdmi1": "disabled",
-        "hdmi_audio": "disabled",
-        "hdmi_rx": "disabled",
-        "dp": "disabled",
-        "edp": "described",
-        "dsi": "disabled",
-        "camera": "disabled",
-        "gpu": "described",
-        "vdec": "described",
-        "venc": "described",
-        "npu": "disabled",
-        "ethernet": "disabled",
-        "pcie3": "described",
-        "pcie2": "described",
-        "sata": "disabled",
-        "usb3": "described",
-        "usb2": "described",
-        "usbc_pd": "absent",
-        "emmc": "described",
-        "sd": "disabled",
-        "spi_flash": "described",
-        "sdio_wifi": "disabled",
-        "rtc": "described",
-        "thermal": "described",
-        "adc": "described"
-       }
-      },
-      "vendor": {
-       "package": "linux-image-vendor-rk35xx",
-       "kernel": "6.1.172",
-       "armbian_version": "26.11.4",
-       "kernel_major_minor": "6.1",
-       "mainline_tag": null,
-       "vendor_kernel": true,
-       "dtb": "rk3588-coolpi-cm5-genbook.dtb",
-       "features": {
-        "hdmi": "described",
-        "hdmi1": "disabled",
-        "hdmi_audio": "described",
-        "hdmi_rx": "absent",
-        "dp": "described",
-        "edp": "described",
-        "dsi": "disabled",
-        "camera": "absent",
-        "gpu": "disabled",
-        "vdec": "disabled",
-        "venc": "absent",
-        "npu": "described",
-        "ethernet": "disabled",
-        "pcie3": "described",
-        "pcie2": "described",
-        "sata": "disabled",
-        "usb3": "absent",
-        "usb2": "described",
-        "usbc_pd": "absent",
-        "emmc": "described",
-        "sd": "disabled",
-        "spi_flash": "described",
-        "sdio_wifi": "disabled",
-        "rtc": "described",
-        "thermal": "described",
-        "adc": "described"
-       },
-       "problems": {
-        "hdmi_rx": [
-         {
-          "kind": "missing",
-          "node": "hdmi_receiver",
-          "path": "/hdmi_receiver@fdee0000"
-         }
-        ],
-        "camera": [
-         {
-          "kind": "missing",
-          "node": "csi2",
-          "path": "/csi@fdd30000"
-         },
-         {
-          "kind": "missing",
-          "node": "vicap",
-          "path": "/video-capture@fdce0000"
-         }
-        ],
-        "venc": [
-         {
-          "kind": "missing",
-          "node": "vepu121_0",
-          "path": "/video-codec@fdba0000"
-         }
-        ],
-        "usb3": [
-         {
-          "kind": "missing",
-          "node": "usb_host0_xhci",
-          "path": "/usb@fc000000"
-         }
-        ]
-       }
-      }
-     },
-     "link": {
-      "tier": "1",
-      "boot_fdt_file": "rockchip/rk3588-coolpi-cm5-genbook.dtb"
-     }
-    }
-   ],
-   "coverage": {
-    "state": "missing",
-    "branches": [
-     "edge",
-     "vendor"
-    ],
-    "missing": [
-     {
-      "feature": "dp",
-      "branches": [
-       "vendor"
-      ]
-     },
-     {
-      "feature": "hdmi_audio",
-      "branches": [
-       "vendor"
-      ]
-     },
-     {
-      "feature": "npu",
-      "branches": [
-       "vendor"
-      ]
-     }
-    ]
-   },
-   "includes": [
-    "rockchip/rk3588-coolpi-cm5-genbook.dts",
-    [
-     [
-      "rockchip/rk3588-coolpi-cm5.dtsi",
-      [
-       [
-        "rockchip/rk3588.dtsi",
-        [
-         [
-          "rockchip/rk3588-extra.dtsi",
-          [
-           [
-            "rockchip/rk3588-base.dtsi",
-            [
-             [
-              "rockchip/rk3588-base-pinctrl.dtsi",
-              [
-               [
-                "rockchip/rockchip-pinconf.dtsi",
-                []
-               ]
-              ]
-             ]
-            ]
-           ],
-           [
-            "rockchip/rk3588-extra-pinctrl.dtsi",
-            [
-             [
-              "rockchip/rockchip-pinconf.dtsi",
-              []
-             ]
-            ]
-           ]
-          ]
-         ],
-         [
-          "rockchip/rk3588-opp.dtsi",
-          []
-         ]
-        ]
-       ]
-      ]
-     ]
-    ]
-   ],
-   "io": {
-    "ethernet": [],
-    "pcie": [
-     {
-      "gen": 3,
-      "lanes": 4,
-      "node": "/pcie@fe150000"
-     },
-     {
-      "gen": 2,
-      "lanes": 1,
-      "node": "/pcie@fe170000"
-     }
-    ],
-    "usb2": [
-     {
-      "node": "/usb@fc800000",
-      "role": null,
-      "speed": null
-     },
-     {
-      "node": "/usb@fc880000",
-      "role": null,
-      "speed": null
-     }
-    ],
-    "usb3": [
-     {
-      "node": "/usb@fc000000",
-      "role": "peripheral",
-      "speed": "high-speed"
-     },
-     {
-      "node": "/usb@fc400000",
-      "role": "host",
-      "speed": null
-     }
-    ]
    }
   },
   {
@@ -112699,6 +113885,21 @@
        "node": "saradc"
       }
      ]
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.3",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -113332,6 +114533,21 @@
        "node": "saradc"
       }
      ]
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.5",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -113940,6 +115156,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.3",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -114526,6 +115757,17 @@
        "node": "saradc"
       }
      ]
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.16",
+     "changes": [
+      [
+       "v6.16",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -115050,6 +116292,21 @@
        "node": "saradc"
       }
      ]
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.14",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -115200,7 +116457,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "hdmi_rx": [
@@ -115810,6 +117068,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.11",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -115928,7 +117201,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -115965,7 +117239,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "vendor": {
@@ -116002,7 +117277,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "hdmi_rx": [
@@ -116600,6 +117876,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.14",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -117167,6 +118458,21 @@
      "changes": [
       [
        "v6.8",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.8",
+       "absent"
+      ],
+      [
+       "v6.15",
        "described"
       ]
      ],
@@ -117798,6 +119104,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.6",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -117930,7 +119251,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -117967,7 +119289,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "vendor": {
@@ -118004,7 +119327,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "hdmi_rx": [
@@ -118102,7 +119426,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -118139,7 +119464,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "vendor": {
@@ -118176,7 +119502,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "hdmi_rx": [
@@ -118739,6 +120066,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.12",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -118871,7 +120213,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -118908,7 +120251,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "vendor": {
@@ -118945,7 +120289,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "hdmi_rx": [
@@ -119567,6 +120912,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.10",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -120141,6 +121501,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.14",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -120269,7 +121644,8 @@
         "sdio_wifi": "described",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "hdmi_rx": [
@@ -120341,7 +121717,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -120378,7 +121755,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       }
      },
@@ -120899,6 +122277,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.7",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -121029,7 +122422,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -121066,7 +122460,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "vendor": {
@@ -121103,7 +122498,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "hdmi_rx": [
@@ -121652,6 +123048,17 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -121782,7 +123189,8 @@
         "sdio_wifi": "described",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "hdmi_rx": [
@@ -121854,7 +123262,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -121891,7 +123300,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       }
      },
@@ -122467,6 +123877,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.7",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -122959,6 +124384,17 @@
      "problems": []
     },
     "adc": {
+     "level": "described",
+     "since": "v6.18",
+     "changes": [
+      [
+       "v6.18",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "rng": {
      "level": "described",
      "since": "v6.18",
      "changes": [
@@ -123547,6 +124983,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.11",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -123698,7 +125149,8 @@
         "sdio_wifi": "described",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -123735,7 +125187,8 @@
         "sdio_wifi": "described",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "vendor": {
@@ -123772,7 +125225,8 @@
         "sdio_wifi": "described",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "hdmi_rx": [
@@ -124396,6 +125850,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.3",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -124527,7 +125996,8 @@
         "sdio_wifi": "described",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -124564,7 +126034,8 @@
         "sdio_wifi": "described",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "vendor": {
@@ -124601,7 +126072,8 @@
         "sdio_wifi": "described",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "hdmi_rx": [
@@ -124774,14 +126246,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
     "boot": {
-     "PASS": 1927,
+     "PASS": 1935,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 29230,
+     "PASS": 29454,
      "FAIL": 0,
-     "INCONCLUSIVE": 1960
+     "INCONCLUSIVE": 1974
     }
    }
   },
@@ -125149,6 +126621,17 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.16",
+     "changes": [
+      [
+       "v6.16",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -125290,7 +126773,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "hdmi_rx": [
@@ -125368,7 +126852,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -125405,7 +126890,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       }
      },
@@ -125902,6 +127388,17 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.17",
+     "changes": [
+      [
+       "v6.17",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -126042,7 +127539,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "hdmi_rx": [
@@ -126120,7 +127618,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -126157,7 +127656,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       }
      },
@@ -126704,6 +128204,21 @@
      "changes": [
       [
        "v6.9",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.9",
+       "absent"
+      ],
+      [
+       "v6.15",
        "described"
       ]
      ],
@@ -127392,6 +128907,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.9",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -127993,6 +129523,21 @@
        "node": "saradc"
       }
      ]
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.7",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -128101,7 +129646,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "disabled"
+        "adc": "disabled",
+        "rng": "described"
        }
       },
       "edge": {
@@ -128138,7 +129684,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "disabled"
+        "adc": "disabled",
+        "rng": "described"
        }
       },
       "vendor": {
@@ -128175,7 +129722,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "hdmi_rx": [
@@ -128689,6 +130237,17 @@
      "problems": []
     },
     "adc": {
+     "level": "described",
+     "since": "v7.3",
+     "changes": [
+      [
+       "v7.3",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "rng": {
      "level": "described",
      "since": "v7.3",
      "changes": [
@@ -129316,6 +130875,17 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v7.3",
+     "changes": [
+      [
+       "v7.3",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -129770,6 +131340,17 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v7.3",
+     "changes": [
+      [
+       "v7.3",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -129900,7 +131481,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "hdmi_rx": [
@@ -129978,7 +131560,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "camera": [
@@ -130029,7 +131612,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       }
      },
@@ -130555,6 +132139,21 @@
      "changes": [
       [
        "v6.8",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.8",
+       "absent"
+      ],
+      [
+       "v6.15",
        "described"
       ]
      ],
@@ -131095,6 +132694,21 @@
      "changes": [
       [
        "v6.13",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.13",
+       "absent"
+      ],
+      [
+       "v6.15",
        "described"
       ]
      ],
@@ -131673,6 +133287,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.5",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -131803,7 +133432,8 @@
         "sdio_wifi": "described",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -131840,7 +133470,8 @@
         "sdio_wifi": "described",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "vendor": {
@@ -132407,6 +134038,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.4",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -132527,7 +134173,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -132564,7 +134211,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "vendor": {
@@ -132601,7 +134249,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "camera": [
@@ -133102,6 +134751,17 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v7.3",
+     "changes": [
+      [
+       "v7.3",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -133212,7 +134872,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "camera": [
@@ -133263,7 +134924,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       }
      },
@@ -133759,6 +135421,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.9",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -133871,7 +135548,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -133908,7 +135586,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "vendor": {
@@ -133945,7 +135624,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "hdmi": [
@@ -134035,7 +135715,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -134072,7 +135753,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "vendor": {
@@ -134109,7 +135791,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "hdmi": [
@@ -134645,6 +136328,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.9",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -134757,7 +136455,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -134794,7 +136493,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "vendor": {
@@ -134831,7 +136531,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "hdmi": [
@@ -134921,7 +136622,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -134958,7 +136660,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "vendor": {
@@ -134995,7 +136698,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "hdmi": [
@@ -135521,6 +137225,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.12",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -135641,7 +137360,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -135678,7 +137398,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       }
      },
@@ -136170,6 +137891,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.7",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -136310,7 +138046,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -136347,7 +138084,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "vendor": {
@@ -136384,7 +138122,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "camera": [
@@ -136889,6 +138628,17 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v7.3",
+     "changes": [
+      [
+       "v7.3",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -137027,7 +138777,8 @@
         "sdio_wifi": "described",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "camera": [
@@ -137078,7 +138829,8 @@
         "sdio_wifi": "described",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "vendor": {
@@ -137115,7 +138867,8 @@
         "sdio_wifi": "described",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "camera": [
@@ -137633,6 +139386,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.13",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -137771,7 +139539,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "vendor": {
@@ -137808,7 +139577,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "camera": [
@@ -138327,6 +140097,17 @@
        "node": "saradc"
       }
      ]
+    },
+    "rng": {
+     "level": "described",
+     "since": "v7.0",
+     "changes": [
+      [
+       "v7.0",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -138437,7 +140218,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "disabled"
+        "adc": "disabled",
+        "rng": "described"
        }
       },
       "edge": {
@@ -138474,7 +140256,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "disabled"
+        "adc": "disabled",
+        "rng": "described"
        }
       }
      },
@@ -138946,6 +140729,17 @@
        "node": "saradc"
       }
      ]
+    },
+    "rng": {
+     "level": "described",
+     "since": "v7.0",
+     "changes": [
+      [
+       "v7.0",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -139057,7 +140851,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "camera": [
@@ -139128,7 +140923,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "disabled",
-        "adc": "disabled"
+        "adc": "disabled",
+        "rng": "described"
        }
       }
      },
@@ -139180,7 +140976,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "camera": [
@@ -139722,6 +141519,17 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.17",
+     "changes": [
+      [
+       "v6.17",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -139842,7 +141650,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "camera": [
@@ -139907,7 +141716,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       }
      },
@@ -140485,6 +142295,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.3",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -140615,7 +142440,8 @@
         "sdio_wifi": "disabled",
         "rtc": "absent",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -140652,7 +142478,8 @@
         "sdio_wifi": "disabled",
         "rtc": "absent",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "vendor": {
@@ -140689,7 +142516,8 @@
         "sdio_wifi": "disabled",
         "rtc": "absent",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "camera": [
@@ -141224,6 +143052,21 @@
       ]
      ],
      "problems": []
+    },
+    "rng": {
+     "level": "described",
+     "since": "v6.15",
+     "changes": [
+      [
+       "v6.13",
+       "absent"
+      ],
+      [
+       "v6.15",
+       "described"
+      ]
+     ],
+     "problems": []
     }
    },
    "peripherals": [
@@ -141364,7 +143207,8 @@
         "sdio_wifi": "disabled",
         "rtc": "absent",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        },
        "problems": {
         "camera": [
@@ -141435,7 +143279,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       },
       "edge": {
@@ -141472,7 +143317,8 @@
         "sdio_wifi": "disabled",
         "rtc": "described",
         "thermal": "described",
-        "adc": "described"
+        "adc": "described",
+        "rng": "described"
        }
       }
      },
@@ -147611,6 +149457,44 @@
    }
   },
   {
+   "id": "coolpi-genbook",
+   "name": "GenBook",
+   "vendor": "cool-pi",
+   "support": "community",
+   "maintainers": [
+    "andyshrk"
+   ],
+   "page": "https://armbian.com/boards/coolpi-genbook",
+   "image": "https://cache.armbian.com/images/272/coolpi-genbook.png",
+   "branches": {
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
+    },
+    "vendor": {
+     "package": "linux-image-vendor-rk35xx",
+     "kernel": "6.1.172",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.1",
+     "mainline_tag": null,
+     "vendor_kernel": true
+    }
+   },
+   "link": {
+    "tier": "1",
+    "boot_fdt_file": "rockchip/rk3588-coolpi-cm5-genbook.dtb",
+    "why": {
+     "kind": "not_sbc",
+     "tree": "rockchip/rk3588-coolpi-cm5-genbook.dts",
+     "chassis": "battery"
+    }
+   }
+  },
+  {
    "id": "cubie-a7z",
    "name": "Cubie A7Z",
    "vendor": "radxa",
@@ -149694,7 +151578,7 @@
     }
    },
    "link": {
-    "tier": "none",
+    "tier": "u",
     "boot_fdt_file": null,
     "why": {
      "kind": "not_sbc",
@@ -150053,49 +151937,6 @@
    }
   },
   {
-   "id": "pine64so",
-   "name": "SoPine A64",
-   "vendor": "pine64",
-   "support": "community",
-   "maintainers": [],
-   "page": "https://armbian.com/boards/pine64so",
-   "image": "https://cache.armbian.com/images/272/pine64so.png",
-   "branches": {
-    "current": {
-     "package": "linux-image-current-sunxi64",
-     "kernel": "6.18.65",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "6.18",
-     "mainline_tag": "v6.18",
-     "vendor_kernel": false
-    },
-    "edge": {
-     "package": "linux-image-edge-sunxi64",
-     "kernel": "7.3.6",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "7.3",
-     "mainline_tag": "v7.3",
-     "vendor_kernel": false
-    },
-    "legacy": {
-     "package": "linux-image-legacy-sunxi64",
-     "kernel": "6.12.119",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "6.12",
-     "mainline_tag": "v6.12",
-     "vendor_kernel": false
-    }
-   },
-   "link": {
-    "tier": "none",
-    "boot_fdt_file": null,
-    "why": {
-     "kind": "uboot_tree",
-     "tree": "sun50i-a64-sopine-baseboard"
-    }
-   }
-  },
-  {
    "id": "pinebook-a64",
    "name": "Pinebook A64",
    "vendor": "pine64",
@@ -150132,7 +151973,7 @@
     }
    },
    "link": {
-    "tier": "none",
+    "tier": "u",
     "boot_fdt_file": null,
     "why": {
      "kind": "not_sbc",
@@ -150681,6 +152522,50 @@
     "why": {
      "kind": "own_tree",
      "tree": "rockchip/rk3588s-radxa-cm5-rpi-cm4-io.dtb"
+    }
+   }
+  },
+  {
+   "id": "rpi4b",
+   "name": "Raspberry Pi",
+   "vendor": "rpi-foundation",
+   "support": "standard",
+   "maintainers": [
+    "teknoid"
+   ],
+   "page": "https://armbian.com/boards/rpi4b",
+   "image": "https://cache.armbian.com/images/272/rpi4b.png",
+   "branches": {
+    "current": {
+     "package": "linux-image-current-bcm2711",
+     "kernel": "6.18.65",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.18",
+     "mainline_tag": null,
+     "vendor_kernel": true
+    },
+    "edge": {
+     "package": "linux-image-edge-bcm2711",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": null,
+     "vendor_kernel": true
+    },
+    "legacy": {
+     "package": "linux-image-legacy-bcm2711",
+     "kernel": "6.12.119",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.12",
+     "mainline_tag": null,
+     "vendor_kernel": true
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": null,
+    "why": {
+     "kind": "none"
     }
    }
   },
