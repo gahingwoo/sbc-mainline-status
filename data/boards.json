@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-01T02:42:12+00:00",
+ "generated": "2026-12-01T02:48:11+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -28,7 +28,7 @@
    "v7.3"
   ],
   "latest_tag": "v7.3",
-  "armbian_build": "6303f6438 2026-04-13",
+  "armbian_build": "f2f4bfd 2026-11-30",
   "armbian_apt": "apt.armbian.com apt-noble-Packages.gz"
  },
  "levels": {
@@ -8847,7 +8847,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3308-rock-pi-s.dtb",
        "features": {
         "audio_codec": "described",
@@ -9077,7 +9076,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3308-rock-s0.dtb",
        "features": {
         "audio_codec": "described",
@@ -9265,7 +9263,7 @@
    "armbian": [
     {
      "id": "sakurapi-rk3308b",
-     "name": "Sakura Pi RK3308B",
+     "name": "Pi RK3308B",
      "vendor": "sakura",
      "support": "standard",
      "maintainers": [
@@ -9280,6 +9278,27 @@
        "armbian_version": "26.11.4",
        "kernel_major_minor": "6.18",
        "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3308-sakurapi-rk3308b.dtb",
+       "features": {
+        "audio_codec": "disabled",
+        "ethernet": "disabled",
+        "usb2": "described",
+        "usb_otg": "described",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "spi_flash": "disabled",
+        "rtc": "absent",
+        "adc": "described"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
        "vendor_kernel": false,
        "dtb": "rk3308-sakurapi-rk3308b.dtb",
        "features": {
@@ -11139,7 +11158,7 @@
    "armbian": [
     {
      "id": "orangepi-r1plus",
-     "name": "Orange Pi R1 Plus",
+     "name": "Orange Pi R1+",
      "vendor": "xunlong",
      "support": "community",
      "maintainers": [],
@@ -11178,7 +11197,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3328-orangepi-r1-plus.dtb",
        "features": {
         "hdmi": "disabled",
@@ -11466,7 +11484,7 @@
    "armbian": [
     {
      "id": "orangepi-r1plus-lts",
-     "name": "Orange Pi R1 Plus LTS",
+     "name": "Orange Pi R1+ LTS",
      "vendor": "xunlong",
      "support": "community",
      "maintainers": [],
@@ -11505,7 +11523,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3328-orangepi-r1-plus-lts.dtb",
        "features": {
         "hdmi": "disabled",
@@ -11975,7 +11992,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3328-roc-pc.dtb",
        "features": {
         "hdmi": "described",
@@ -12264,7 +12280,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3328-rock-pi-e.dtb",
        "features": {
         "hdmi": "disabled",
@@ -12544,7 +12559,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3328-rock64.dtb",
        "features": {
         "hdmi": "described",
@@ -15679,7 +15693,7 @@
    "armbian": [
     {
      "id": "firefly-rk3399",
-     "name": "Firefly RK3399",
+     "name": "RK3399",
      "vendor": "firefly",
      "support": "community",
      "maintainers": [],
@@ -15722,7 +15736,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3399-firefly.dtb",
        "features": {
         "hdmi": "described",
@@ -18367,7 +18380,7 @@
    "armbian": [
     {
      "id": "khadas-edge",
-     "name": "Khadas Edge",
+     "name": "Edge",
      "vendor": "khadas",
      "support": "community",
      "maintainers": [],
@@ -18410,7 +18423,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3399-khadas-edge.dtb",
        "features": {
         "hdmi": "described",
@@ -19430,6 +19442,7 @@
      "vendor": "kobol",
      "support": "standard",
      "maintainers": [
+      "iav",
       "prahal"
      ],
      "page": "https://armbian.com/boards/helios64",
@@ -19471,7 +19484,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3399-kobol-helios64.dtb",
        "features": {
         "hdmi": "disabled",
@@ -19814,8 +19826,8 @@
    "armbian": [
     {
      "id": "leez-p710",
-     "name": "Lenovo Leez P710",
-     "vendor": "rockchip",
+     "name": "Leez P710",
+     "vendor": "lenovo",
      "support": "community",
      "maintainers": [
       "andyshrk"
@@ -19859,7 +19871,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3399-leez-p710.dtb",
        "features": {
         "hdmi": "described",
@@ -20236,7 +20247,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3399-nanopc-t4.dtb",
        "features": {
         "hdmi": "described",
@@ -20613,7 +20623,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3399-nanopi-m4.dtb",
        "features": {
         "hdmi": "described",
@@ -21282,7 +21291,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3399-nanopi-neo4.dtb",
        "features": {
         "hdmi": "described",
@@ -21689,7 +21697,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3399-nanopi-r4s.dtb",
        "features": {
         "hdmi": "disabled",
@@ -22817,7 +22824,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3399-pinebook-pro.dtb",
        "features": {
         "hdmi": "disabled",
@@ -24358,7 +24364,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3399-roc-pc-mezzanine.dtb",
        "features": {
         "hdmi": "described",
@@ -24778,7 +24783,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3399-roc-pc-plus.dtb",
        "features": {
         "hdmi": "described",
@@ -25500,7 +25504,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3399-rock-4se.dtb",
        "features": {
         "hdmi": "described",
@@ -25893,7 +25896,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3399-rock-pi-4a.dtb",
        "features": {
         "hdmi": "described",
@@ -26609,7 +26611,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3399-rock-pi-4b.dtb",
        "features": {
         "hdmi": "described",
@@ -26966,8 +26967,10 @@
      "id": "rockpi-4bplus",
      "name": "Rockpi 4B+",
      "vendor": "radxa",
-     "support": "community",
-     "maintainers": [],
+     "support": "standard",
+     "maintainers": [
+      "igorpecovnik"
+     ],
      "page": "https://armbian.com/boards/rockpi-4bplus",
      "image": "https://cache.armbian.com/images/272/rockpi-4bplus.png",
      "branches": {
@@ -27007,7 +27010,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3399-rock-pi-4b-plus.dtb",
        "features": {
         "hdmi": "described",
@@ -27415,7 +27417,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3399-rock-pi-4c.dtb",
        "features": {
         "hdmi": "described",
@@ -27489,7 +27490,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3399-rock-pi-4c.dtb",
        "features": {
         "hdmi": "described",
@@ -28481,7 +28481,7 @@
      "id": "rockpro64",
      "name": "RockPro 64",
      "vendor": "pine64",
-     "support": "community",
+     "support": "standard",
      "maintainers": [
       "joekhoobyar"
      ],
@@ -28524,7 +28524,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3399-rockpro64-v2.dtb",
        "features": {
         "hdmi": "described",
@@ -29828,7 +29827,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3399pro-rock-pi-n10.dtb",
        "features": {
         "hdmi": "described",
@@ -30055,7 +30053,7 @@
    "armbian": [
     {
      "id": "armsom-sige1",
-     "name": "ArmSoM Sige1",
+     "name": "Sige1",
      "vendor": "armsom",
      "support": "community",
      "maintainers": [
@@ -30253,7 +30251,7 @@
    "armbian": [
     {
      "id": "hinlink-h28k",
-     "name": "HinLink H28k",
+     "name": "H28k",
      "vendor": "hinlink",
      "support": "community",
      "maintainers": [
@@ -30682,7 +30680,7 @@
    "armbian": [
     {
      "id": "radxa-e20c",
-     "name": "Radxa E20C",
+     "name": "E20C",
      "vendor": "radxa",
      "support": "community",
      "maintainers": [
@@ -30931,6 +30929,48 @@
         "rtc": "absent",
         "adc": "described"
        }
+      },
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3528-rock-2a.dtb",
+       "features": {
+        "gpu": "described",
+        "ethernet": "described",
+        "pcie": "disabled",
+        "usb3": "described",
+        "usb2": "partial",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "disabled",
+        "rtc": "absent",
+        "adc": "described"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3528-rock-2a.dtb",
+       "features": {
+        "gpu": "described",
+        "ethernet": "described",
+        "pcie": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "disabled",
+        "rtc": "absent",
+        "adc": "described"
+       }
       }
      },
      "link": {
@@ -31141,6 +31181,48 @@
         "usb3": "absent",
         "usb2": "described",
         "emmc": "partial",
+        "sd": "described",
+        "sdio_wifi": "disabled",
+        "rtc": "absent",
+        "adc": "described"
+       }
+      },
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3528-rock-2f.dtb",
+       "features": {
+        "gpu": "described",
+        "ethernet": "disabled",
+        "pcie": "disabled",
+        "usb3": "partial",
+        "usb2": "partial",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "disabled",
+        "rtc": "absent",
+        "adc": "described"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3528-rock-2f.dtb",
+       "features": {
+        "gpu": "described",
+        "ethernet": "disabled",
+        "pcie": "described",
+        "usb3": "described",
+        "usb2": "described",
+        "emmc": "described",
         "sd": "described",
         "sdio_wifi": "disabled",
         "rtc": "absent",
@@ -34500,7 +34582,7 @@
    "armbian": [
     {
      "id": "bigtreetech-cb2",
-     "name": "BigTreeTech CB2",
+     "name": "CB2",
      "vendor": "bigtreetech",
      "support": "standard",
      "maintainers": [
@@ -34549,7 +34631,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3566-bigtreetech-pi2.dtb",
        "features": {
         "hdmi": "described",
@@ -34977,7 +35058,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3566-box-demo.dtb",
        "features": {
         "hdmi": "described",
@@ -35362,8 +35442,8 @@
    "armbian": [
     {
      "id": "lckfb-taishanpi",
-     "name": "LCKFB Taishan Pi",
-     "vendor": "rockchip",
+     "name": "Taishan Pi 1M",
+     "vendor": "lckfb",
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/lckfb-taishanpi",
@@ -35442,7 +35522,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3566-lckfb-tspi.dtb",
        "features": {
         "hdmi": "described",
@@ -36235,7 +36314,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3566-nanopi-r3s.dtb",
        "features": {
         "hdmi": "disabled",
@@ -36652,7 +36730,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3566-odroid-m1s.dtb",
        "features": {
         "hdmi": "described",
@@ -41876,7 +41953,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3566-quartz64-a.dtb",
        "features": {
         "hdmi": "described",
@@ -42307,7 +42383,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3566-quartz64-b.dtb",
        "features": {
         "hdmi": "described",
@@ -43816,7 +43891,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3566-roc-pc.dtb",
        "features": {
         "hdmi": "described",
@@ -44280,7 +44354,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3566-rock-3c.dtb",
        "features": {
         "hdmi": "described",
@@ -46629,8 +46702,8 @@
    "armbian": [
     {
      "id": "9tripod-x3568-v4",
-     "name": "9Tripod X3568 v4",
-     "vendor": "rockchip",
+     "name": "X3568 v4",
+     "vendor": "9tripod",
      "support": "community",
      "maintainers": [
       "rbqvq"
@@ -46678,7 +46751,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3568-9tripod-x3568-v4.dtb",
        "features": {
         "hdmi": "described",
@@ -47123,7 +47195,58 @@
      "since": "v7.0"
     }
    ],
-   "armbian": []
+   "armbian": [
+    {
+     "id": "anbernic-rg-ds",
+     "name": "RG DS",
+     "vendor": "anbernic",
+     "support": "standard",
+     "maintainers": [
+      "crackerjacques"
+     ],
+     "page": "https://armbian.com/boards/anbernic-rg-ds",
+     "image": "https://cache.armbian.com/images/272/anbernic-rg-ds.png",
+     "branches": {
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3568-anbernic-rg-ds.dtb",
+       "features": {
+        "hdmi": "disabled",
+        "hdmi_audio": "disabled",
+        "dsi": "described",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "absent",
+        "ethernet": "disabled",
+        "pcie3": "disabled",
+        "pcie2": "disabled",
+        "sata": "disabled",
+        "usb3": "partial",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "spi_flash": "disabled",
+        "rtc": "absent",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "described"
+       }
+      }
+     },
+     "link": {
+      "tier": "1",
+      "boot_fdt_file": "rockchip/rk3568-anbernic-rg-ds.dtb"
+     }
+    }
+   ]
   },
   {
    "id": "rk3568-bpi-r2-pro",
@@ -47507,7 +47630,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3568-bpi-r2-pro.dtb",
        "features": {
         "hdmi": "described",
@@ -47888,7 +48010,91 @@
      "since": "v6.19"
     }
    ],
-   "armbian": []
+   "armbian": [
+    {
+     "id": "easepi-r1",
+     "name": "EasePi-R1",
+     "vendor": "linkease",
+     "support": "community",
+     "maintainers": [
+      "kunxiang1"
+     ],
+     "page": "https://armbian.com/boards/easepi-r1",
+     "image": "https://cache.armbian.com/images/272/easepi-r1.png",
+     "branches": {
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3568-easepi-r1.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "absent",
+        "ethernet": "described",
+        "pcie3": "described",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "disabled",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "disabled",
+        "sdio_wifi": "disabled",
+        "spi_flash": "disabled",
+        "rtc": "absent",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "described"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3568-easepi-r1.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "absent",
+        "ethernet": "described",
+        "pcie3": "described",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "disabled",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "disabled",
+        "sdio_wifi": "disabled",
+        "spi_flash": "disabled",
+        "rtc": "absent",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "described"
+       }
+      }
+     },
+     "link": {
+      "tier": "1",
+      "boot_fdt_file": "rockchip/rk3568-easepi-r1.dtb"
+     }
+    }
+   ]
   },
   {
    "id": "rk3568-evb1-v10",
@@ -49335,7 +49541,91 @@
      "since": "v7.3"
     }
    ],
-   "armbian": []
+   "armbian": [
+    {
+     "id": "graperain-g3568-v2",
+     "name": "G3568 v2",
+     "vendor": "graperain",
+     "support": "community",
+     "maintainers": [
+      "rbqvq"
+     ],
+     "page": "https://armbian.com/boards/graperain-g3568-v2",
+     "image": "https://cache.armbian.com/images/272/graperain-g3568-v2.png",
+     "branches": {
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3568-graperain-g3568-v2.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "absent",
+        "ethernet": "described",
+        "pcie3": "described",
+        "pcie2": "disabled",
+        "sata": "described",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "spi_flash": "disabled",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "described"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3568-graperain-g3568-v2.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "absent",
+        "ethernet": "described",
+        "pcie3": "described",
+        "pcie2": "disabled",
+        "sata": "described",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "spi_flash": "disabled",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "described"
+       }
+      }
+     },
+     "link": {
+      "tier": "1",
+      "boot_fdt_file": "rockchip/rk3568-graperain-g3568-v2.dtb"
+     }
+    }
+   ]
   },
   {
    "id": "rk3568-hinlink-h66k",
@@ -49648,7 +49938,7 @@
    "armbian": [
     {
      "id": "hinlink-h66k",
-     "name": "Hinlink H66K",
+     "name": "H66K",
      "vendor": "hinlink",
      "support": "community",
      "maintainers": [],
@@ -49695,7 +49985,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3568-hinlink-h66k.dtb",
        "features": {
         "hdmi": "described",
@@ -50056,7 +50345,7 @@
    "armbian": [
     {
      "id": "hinlink-h68k",
-     "name": "Hinlink H68K",
+     "name": "H68K",
      "vendor": "hinlink",
      "support": "community",
      "maintainers": [],
@@ -50103,7 +50392,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3568-hinlink-h68k.dtb",
        "features": {
         "hdmi": "described",
@@ -50819,7 +51107,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3568-lubancat-2.dtb",
        "features": {
         "hdmi": "described",
@@ -51607,7 +51894,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3568-nanopi-r5c.dtb",
        "features": {
         "hdmi": "described",
@@ -52026,7 +52312,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3568-nanopi-r5s.dtb",
        "features": {
         "hdmi": "described",
@@ -52440,7 +52725,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3568-odroid-m1.dtb",
        "features": {
         "hdmi": "described",
@@ -54353,11 +54637,11 @@
    "armbian": [
     {
      "id": "radxa-e25",
-     "name": "Radxa E25",
+     "name": "E25",
      "vendor": "radxa",
      "support": "standard",
      "maintainers": [
-      "krachlatte"
+      "igorpecovnik"
      ],
      "page": "https://armbian.com/boards/radxa-e25",
      "image": "https://cache.armbian.com/images/272/radxa-e25.png",
@@ -54402,7 +54686,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3568-radxa-e25.dtb",
        "features": {
         "hdmi": "disabled",
@@ -54842,7 +55125,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3568-roc-pc.dtb",
        "features": {
         "hdmi": "described",
@@ -55238,10 +55520,8 @@
      "vendor": "radxa",
      "support": "standard",
      "maintainers": [
-      "ZazaBR",
       "amazingfate",
-      "catalinii",
-      "vamzii"
+      "catalinii"
      ],
      "page": "https://armbian.com/boards/rock-3a",
      "image": "https://cache.armbian.com/images/272/rock-3a.png",
@@ -55286,7 +55566,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3568-rock-3a.dtb",
        "features": {
         "hdmi": "described",
@@ -56899,7 +57178,59 @@
      "since": "v7.3"
     }
    ],
-   "armbian": []
+   "armbian": [
+    {
+     "id": "anbernic-rg-vita-pro",
+     "name": "RG Vita Pro",
+     "vendor": "anbernic",
+     "support": "standard",
+     "maintainers": [
+      "crackerjacques"
+     ],
+     "page": "https://armbian.com/boards/anbernic-rg-vita-pro",
+     "image": "https://cache.armbian.com/images/272/anbernic-rg-vita-pro.png",
+     "branches": {
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3576-anbernic-rg-vita-pro.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dp": "described",
+        "edp": "disabled",
+        "dsi": "described",
+        "gpu": "described",
+        "vdec": "described",
+        "npu": "disabled",
+        "ethernet": "disabled",
+        "pcie": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "ufs": "disabled",
+        "spi_flash": "disabled",
+        "sdio_wifi": "described",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "described"
+       }
+      }
+     },
+     "link": {
+      "tier": "1",
+      "boot_fdt_file": "rockchip/rk3576-anbernic-rg-vita-pro.dtb"
+     }
+    }
+   ]
   },
   {
    "id": "rk3576-armsom-cm5-io",
@@ -57258,10 +57589,12 @@
    "armbian": [
     {
      "id": "armsom-cm5-io",
-     "name": "ArmSoM CM5 IO",
+     "name": "CM5 IO (RK3576)",
      "vendor": "armsom",
      "support": "community",
-     "maintainers": [],
+     "maintainers": [
+      "gahingwoo"
+     ],
      "page": "https://armbian.com/boards/armsom-cm5-io",
      "image": "https://cache.armbian.com/images/272/armsom-cm5-io.png",
      "branches": {
@@ -57297,6 +57630,40 @@
         "thermal": "described",
         "adc": "described",
         "rng": "partial"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3576-armsom-cm5-io.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "npu": "described",
+        "ethernet": "described",
+        "pcie": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "described",
+        "emmc": "described",
+        "sd": "described",
+        "ufs": "disabled",
+        "spi_flash": "disabled",
+        "sdio_wifi": "described",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "described"
        }
       }
      },
@@ -57755,7 +58122,7 @@
    "armbian": [
     {
      "id": "armsom-sige5",
-     "name": "ArmSoM Sige5",
+     "name": "Sige5",
      "vendor": "armsom",
      "support": "community",
      "maintainers": [],
@@ -57803,7 +58170,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3576-armsom-sige5.dtb",
        "features": {
         "hdmi": "described",
@@ -57855,7 +58221,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3576-bananapi-m5-pro.dtb",
        "features": {
         "hdmi": "described",
@@ -59564,7 +59929,93 @@
      "since": "v7.3"
     }
    ],
-   "armbian": []
+   "armbian": [
+    {
+     "id": "lckfb-taishanpi-3m",
+     "name": "Taishan Pi 3M",
+     "vendor": "lckfb",
+     "support": "community",
+     "maintainers": [
+      "gahingwoo"
+     ],
+     "page": "https://armbian.com/boards/lckfb-taishanpi-3m",
+     "image": "https://cache.armbian.com/images/272/lckfb-taishanpi-3m.png",
+     "branches": {
+      "vendor": {
+       "package": "linux-image-vendor-rk35xx",
+       "kernel": "6.1.172",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.1",
+       "mainline_tag": null,
+       "vendor_kernel": true,
+       "dtb": "rk3576-lckfb-tspi-3m.dtb",
+       "features": {
+        "hdmi": "partial",
+        "hdmi_audio": "partial",
+        "dp": "described",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "absent",
+        "npu": "absent",
+        "ethernet": "described",
+        "pcie": "disabled",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "ufs": "absent",
+        "spi_flash": "disabled",
+        "sdio_wifi": "described",
+        "rtc": "absent",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "partial"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3576-lckfb-tspi-3m.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dp": "described",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "npu": "described",
+        "ethernet": "described",
+        "pcie": "disabled",
+        "sata": "described",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "described",
+        "emmc": "described",
+        "sd": "described",
+        "ufs": "disabled",
+        "spi_flash": "disabled",
+        "sdio_wifi": "described",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "described"
+       }
+      }
+     },
+     "link": {
+      "tier": "1",
+      "boot_fdt_file": "rockchip/rk3576-lckfb-tspi-3m.dtb"
+     }
+    }
+   ]
   },
   {
    "id": "rk3576-luckfox-omni3576",
@@ -60348,11 +60799,80 @@
      "vendor": "friendlyelec",
      "support": "standard",
      "maintainers": [
+      "MarusGradinaru",
       "SuperKali"
      ],
      "page": "https://armbian.com/boards/nanopi-m5",
      "image": "https://cache.armbian.com/images/272/nanopi-m5.png",
      "branches": {
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3576-nanopi-m5.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "disabled",
+        "dp": "absent",
+        "edp": "absent",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "npu": "absent",
+        "ethernet": "described",
+        "pcie": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "disabled",
+        "sd": "described",
+        "ufs": "described",
+        "spi_flash": "described",
+        "sdio_wifi": "described",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "described"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3576-nanopi-m5.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "npu": "disabled",
+        "ethernet": "described",
+        "pcie": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "disabled",
+        "sd": "described",
+        "ufs": "described",
+        "spi_flash": "described",
+        "sdio_wifi": "described",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "described"
+       }
+      },
       "vendor": {
        "package": "linux-image-vendor-rk35xx",
        "kernel": "6.1.172",
@@ -60385,41 +60905,6 @@
         "thermal": "described",
         "adc": "described",
         "rng": "partial"
-       }
-      },
-      "edge": {
-       "package": "linux-image-edge-rockchip64",
-       "kernel": "7.3.6",
-       "armbian_version": "26.11.4",
-       "kernel_major_minor": "7.3",
-       "mainline_tag": "v7.3",
-       "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
-       "dtb": "rk3576-nanopi-m5.dtb",
-       "features": {
-        "hdmi": "described",
-        "hdmi_audio": "described",
-        "dp": "disabled",
-        "edp": "disabled",
-        "dsi": "disabled",
-        "gpu": "described",
-        "vdec": "described",
-        "npu": "disabled",
-        "ethernet": "described",
-        "pcie": "described",
-        "sata": "disabled",
-        "usb3": "described",
-        "usb2": "described",
-        "usbc_pd": "absent",
-        "emmc": "disabled",
-        "sd": "described",
-        "ufs": "described",
-        "spi_flash": "described",
-        "sdio_wifi": "described",
-        "rtc": "described",
-        "thermal": "described",
-        "adc": "described",
-        "rng": "described"
        }
       }
      },
@@ -60843,7 +61328,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3576-nanopi-r76s.dtb",
        "features": {
         "hdmi": "described",
@@ -61736,7 +62220,7 @@
    "armbian": [
     {
      "id": "radxa-rock-4d",
-     "name": "Radxa Rock 4D",
+     "name": "Rock 4D",
      "vendor": "radxa",
      "support": "standard",
      "maintainers": [
@@ -61786,7 +62270,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3576-rock-4d.dtb",
        "features": {
         "hdmi": "described",
@@ -62345,7 +62828,7 @@
    "armbian": [
     {
      "id": "radxa-e52c",
-     "name": "Radxa E52C",
+     "name": "E52C",
      "vendor": "radxa",
      "support": "standard",
      "maintainers": [
@@ -62436,7 +62919,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3582-radxa-e52c.dtb",
        "features": {
         "hdmi": "disabled",
@@ -62970,7 +63452,7 @@
    "armbian": [
     {
      "id": "armsom-sige7",
-     "name": "ArmSoM Sige7",
+     "name": "Sige7",
      "vendor": "armsom",
      "support": "community",
      "maintainers": [],
@@ -63021,7 +63503,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588-armsom-sige7.dtb",
        "features": {
         "hdmi": "described",
@@ -63150,7 +63631,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588-bananapi-m7.dtb",
        "features": {
         "hdmi": "described",
@@ -63684,7 +64164,7 @@
    "armbian": [
     {
      "id": "armsom-w3",
-     "name": "ArmSoM W3",
+     "name": "W3",
      "vendor": "armsom",
      "support": "community",
      "maintainers": [],
@@ -64226,7 +64706,7 @@
    "armbian": [
     {
      "id": "coolpi-cm5",
-     "name": "CoolPi CM5",
+     "name": "CM5 EVB",
      "vendor": "cool-pi",
      "support": "community",
      "maintainers": [
@@ -64242,7 +64722,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588-coolpi-cm5-evb.dtb",
        "features": {
         "hdmi": "described",
@@ -64787,7 +65266,7 @@
    "armbian": [
     {
      "id": "coolpi-genbook",
-     "name": "CoolPi GenBook",
+     "name": "GenBook",
      "vendor": "cool-pi",
      "support": "community",
      "maintainers": [
@@ -64803,7 +65282,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588-coolpi-cm5-genbook.dtb",
        "features": {
         "hdmi": "described",
@@ -67489,7 +67967,7 @@
    "armbian": [
     {
      "id": "firefly-itx-3588j",
-     "name": "Firefly ITX-3588J",
+     "name": "ITX-3588J",
      "vendor": "firefly",
      "support": "community",
      "maintainers": [
@@ -68025,12 +68503,10 @@
    "armbian": [
     {
      "id": "cm3588-nas",
-     "name": "FriendlyElec CM3588 NAS",
+     "name": "CM3588 NAS",
      "vendor": "friendlyelec",
      "support": "community",
-     "maintainers": [
-      "ColorfulRhino"
-     ],
+     "maintainers": [],
      "page": "https://armbian.com/boards/cm3588-nas",
      "image": "https://cache.armbian.com/images/272/cm3588-nas.png",
      "branches": {
@@ -68078,7 +68554,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588-friendlyelec-cm3588-nas.dtb",
        "features": {
         "hdmi": "described",
@@ -70149,10 +70624,12 @@
      "id": "nanopct6",
      "name": "NanoPC T6",
      "vendor": "friendlyelec",
-     "support": "standard",
+     "support": "end of support",
      "maintainers": [
       "SuperKali",
-      "Tonymac32"
+      "Tonymac32",
+      "efectn",
+      "rpardini"
      ],
      "page": "https://armbian.com/boards/nanopct6",
      "image": "https://cache.armbian.com/images/272/nanopct6.png",
@@ -70201,7 +70678,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588-nanopc-t6.dtb",
        "features": {
         "hdmi": "described",
@@ -70764,10 +71240,11 @@
      "id": "nanopct6-lts",
      "name": "NanoPC T6 LTS",
      "vendor": "friendlyelec",
-     "support": "standard",
+     "support": "end of support",
      "maintainers": [
       "SuperKali",
-      "Tonymac32"
+      "efectn",
+      "rpardini"
      ],
      "page": "https://armbian.com/boards/nanopct6-lts",
      "image": "https://cache.armbian.com/images/272/nanopct6-lts.png",
@@ -70816,7 +71293,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588-nanopc-t6-lts.dtb",
        "features": {
         "hdmi": "described",
@@ -72003,7 +72479,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588-orangepi-5-max.dtb",
        "features": {
         "hdmi": "described",
@@ -72531,11 +73006,11 @@
    "armbian": [
     {
      "id": "orangepi5-plus",
-     "name": "Orange Pi 5 Plus",
+     "name": "Orange Pi 5+",
      "vendor": "xunlong",
      "support": "standard",
      "maintainers": [
-      "alexl83"
+      "leoppark94"
      ],
      "page": "https://armbian.com/boards/orangepi5-plus",
      "image": "https://cache.armbian.com/images/272/orangepi5-plus.png",
@@ -72584,7 +73059,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588-orangepi-5-plus.dtb",
        "features": {
         "hdmi": "described",
@@ -73133,8 +73607,10 @@
      "id": "orangepi5-ultra",
      "name": "Orange Pi 5 Ultra",
      "vendor": "xunlong",
-     "support": "community",
-     "maintainers": [],
+     "support": "standard",
+     "maintainers": [
+      "KingFalse"
+     ],
      "page": "https://armbian.com/boards/orangepi5-ultra",
      "image": "https://cache.armbian.com/images/272/orangepi5-ultra.png",
      "branches": {
@@ -73219,7 +73695,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588-orangepi-5-ultra.dtb",
        "features": {
         "hdmi": "disabled",
@@ -74768,7 +75243,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588-rock-5-itx.dtb",
        "features": {
         "hdmi": "disabled",
@@ -75451,7 +75925,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588-rock-5b.dtb",
        "features": {
         "hdmi": "described",
@@ -75987,7 +76460,7 @@
    "armbian": [
     {
      "id": "rock-5b-plus",
-     "name": "Rock 5B Plus",
+     "name": "Rock 5B+",
      "vendor": "radxa",
      "support": "standard",
      "maintainers": [
@@ -76078,7 +76551,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588-rock-5b-plus.dtb",
        "features": {
         "hdmi": "described",
@@ -76640,6 +77112,43 @@
         "edp": "disabled",
         "dsi": "disabled",
         "camera": "absent",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "described",
+        "ethernet": "disabled",
+        "pcie3": "described",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "disabled",
+        "emmc": "described",
+        "sd": "described",
+        "spi_flash": "described",
+        "sdio_wifi": "disabled",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3588-rock-5t.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi1": "described",
+        "hdmi_audio": "described",
+        "hdmi_rx": "described",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "camera": "disabled",
         "gpu": "described",
         "vdec": "described",
         "venc": "described",
@@ -78328,7 +78837,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588-turing-rk1.dtb",
        "features": {
         "hdmi": "disabled",
@@ -79781,9 +80289,9 @@
    "armbian": [
     {
      "id": "youyeetoo-yy3588",
-     "name": "Youyeetoo YY3588",
+     "name": "YY3588",
      "vendor": "youyeetoo",
-     "support": "community",
+     "support": "standard",
      "maintainers": [
       "SuperKali"
      ],
@@ -79871,7 +80379,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588-youyeetoo-yy3588.dtb",
        "features": {
         "hdmi": "described",
@@ -82014,7 +82521,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588s-indiedroid-nova.dtb",
        "features": {
         "hdmi": "described",
@@ -82620,7 +83126,7 @@
    "armbian": [
     {
      "id": "khadas-edge2",
-     "name": "Khadas Edge2",
+     "name": "Edge2",
      "vendor": "khadas",
      "support": "standard",
      "maintainers": [
@@ -82673,7 +83179,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588s-khadas-edge2.dtb",
        "features": {
         "hdmi": "described",
@@ -83188,7 +83693,99 @@
      "since": "v7.3"
     }
    ],
-   "armbian": []
+   "armbian": [
+    {
+     "id": "lubancat-4",
+     "name": "LubanCat 4",
+     "vendor": "embedfire",
+     "support": "community",
+     "maintainers": [
+      "miskin-lee"
+     ],
+     "page": "https://armbian.com/boards/lubancat-4",
+     "image": "https://cache.armbian.com/images/272/lubancat-4.png",
+     "branches": {
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3588s-lubancat-4.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi1": "absent",
+        "hdmi_audio": "disabled",
+        "hdmi_rx": "absent",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "camera": "absent",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "disabled",
+        "ethernet": "described",
+        "pcie3": "absent",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "spi_flash": "disabled",
+        "sdio_wifi": "disabled",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3588s-lubancat-4.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi1": "absent",
+        "hdmi_audio": "disabled",
+        "hdmi_rx": "absent",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "camera": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "disabled",
+        "ethernet": "described",
+        "pcie3": "absent",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "spi_flash": "disabled",
+        "sdio_wifi": "disabled",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described"
+       }
+      }
+     },
+     "link": {
+      "tier": "1",
+      "boot_fdt_file": "rockchip/rk3588s-lubancat-4.dtb"
+     }
+    }
+   ]
   },
   {
    "id": "rk3588s-nanopi-r6c",
@@ -83672,9 +84269,11 @@
      "id": "nanopi-r6c",
      "name": "NanoPi R6C",
      "vendor": "friendlyelec",
-     "support": "community",
+     "support": "end of support",
      "maintainers": [
-      "ColorfulRhino"
+      "SuperKali",
+      "efectn",
+      "rpardini"
      ],
      "page": "https://armbian.com/boards/nanopi-r6c",
      "image": "https://cache.armbian.com/images/272/nanopi-r6c.png",
@@ -83723,7 +84322,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588s-nanopi-r6c.dtb",
        "features": {
         "hdmi": "described",
@@ -84281,9 +84879,11 @@
      "id": "nanopi-r6s",
      "name": "NanoPi R6S",
      "vendor": "friendlyelec",
-     "support": "standard",
+     "support": "end of support",
      "maintainers": [
-      "efectn"
+      "SuperKali",
+      "efectn",
+      "rpardini"
      ],
      "page": "https://armbian.com/boards/nanopi-r6s",
      "image": "https://cache.armbian.com/images/272/nanopi-r6s.png",
@@ -84332,7 +84932,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588s-nanopi-r6s.dtb",
        "features": {
         "hdmi": "described",
@@ -84941,7 +85540,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588s-odroid-m2.dtb",
        "features": {
         "hdmi": "described",
@@ -85539,7 +86137,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588s-orangepi-5.dtb",
        "features": {
         "hdmi": "described",
@@ -85631,7 +86228,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588s-orangepi-5.dtb",
        "features": {
         "hdmi": "described",
@@ -86220,7 +86816,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588s-orangepi-5-pro.dtb",
        "features": {
         "hdmi": "described",
@@ -86875,7 +87470,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588s-orangepi-5b.dtb",
        "features": {
         "hdmi": "described",
@@ -86928,7 +87522,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588s-orangepi-5b.dtb",
        "features": {
         "hdmi": "described",
@@ -87906,7 +88499,7 @@
    "armbian": [
     {
      "id": "radxa-cm5-io",
-     "name": "Radxa CM5 IO",
+     "name": "CM5 IO",
      "vendor": "radxa",
      "support": "standard",
      "maintainers": [
@@ -87952,6 +88545,43 @@
         "thermal": "described",
         "adc": "described"
        }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3588s-radxa-cm5-io.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi1": "absent",
+        "hdmi_audio": "described",
+        "hdmi_rx": "absent",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "camera": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "disabled",
+        "ethernet": "described",
+        "pcie3": "absent",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "described",
+        "emmc": "described",
+        "sd": "described",
+        "spi_flash": "disabled",
+        "sdio_wifi": "disabled",
+        "rtc": "described",
+        "thermal": "disabled",
+        "adc": "disabled"
+       }
       }
      },
      "link": {
@@ -87961,7 +88591,7 @@
     },
     {
      "id": "rock-5-cmio",
-     "name": "Radxa CM5",
+     "name": "CM5",
      "vendor": "radxa",
      "support": "community",
      "maintainers": [],
@@ -89187,7 +89817,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588s-rock-5a.dtb",
        "features": {
         "hdmi": "described",
@@ -89849,7 +90478,6 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
-       "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale",
        "dtb": "rk3588s-rock-5c.dtb",
        "features": {
         "hdmi": "described",
@@ -89892,7 +90520,7 @@
  "armbian_only": [
   {
    "id": "armsom-aim7-io",
-   "name": "ArmSoM AIM7 IO",
+   "name": "AIM7 IO",
    "vendor": "armsom",
    "support": "community",
    "maintainers": [],
@@ -89915,7 +90543,7 @@
   },
   {
    "id": "armsom-cm5-rpi-cm4-io",
-   "name": "ArmSoM CM5 CM4 IO",
+   "name": "CM5 CM4 IO",
    "vendor": "armsom",
    "support": "community",
    "maintainers": [],
@@ -89937,8 +90565,33 @@
    }
   },
   {
+   "id": "armsom-cm7s-io",
+   "name": "CM7s IO",
+   "vendor": "armsom",
+   "support": "community",
+   "maintainers": [
+    "amazingfate"
+   ],
+   "page": "https://armbian.com/boards/armsom-cm7s-io",
+   "image": "https://cache.armbian.com/images/272/armsom-cm7s-io.png",
+   "branches": {
+    "vendor": {
+     "package": "linux-image-vendor-rk35xx",
+     "kernel": "6.1.172",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.1",
+     "mainline_tag": null,
+     "vendor_kernel": true
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3588s-armsom-cm7s-io.dtb"
+   }
+  },
+  {
    "id": "armsom-sige3",
-   "name": "ArmSom Sige3",
+   "name": "Sige3",
    "vendor": "armsom",
    "support": "community",
    "maintainers": [
@@ -89962,8 +90615,112 @@
    }
   },
   {
+   "id": "armsom-sige7s",
+   "name": "Sige7s",
+   "vendor": "armsom",
+   "support": "community",
+   "maintainers": [],
+   "page": "https://armbian.com/boards/armsom-sige7s",
+   "image": "https://cache.armbian.com/images/272/armsom-sige7s.png",
+   "branches": {
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3588s-armsom-sige7s.dtb"
+   }
+  },
+  {
+   "id": "boardcon-em3588",
+   "name": "EM3588",
+   "vendor": "boardcon",
+   "support": "standard",
+   "maintainers": [
+    "boardcon-arm"
+   ],
+   "page": "https://armbian.com/boards/boardcon-em3588",
+   "image": "https://cache.armbian.com/images/272/boardcon-em3588.png",
+   "branches": {
+    "vendor": {
+     "package": "linux-image-vendor-rk35xx",
+     "kernel": "6.1.172",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.1",
+     "mainline_tag": null,
+     "vendor_kernel": true
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3588-boardcon-em-v2.dtb"
+   }
+  },
+  {
+   "id": "boardcon-sbc3568",
+   "name": "SBC3568",
+   "vendor": "boardcon",
+   "support": "standard",
+   "maintainers": [
+    "boardcon-arm"
+   ],
+   "page": "https://armbian.com/boards/boardcon-sbc3568",
+   "image": "https://cache.armbian.com/images/272/boardcon-sbc3568.png",
+   "branches": {
+    "vendor": {
+     "package": "linux-image-vendor-rk35xx",
+     "kernel": "6.1.172",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.1",
+     "mainline_tag": null,
+     "vendor_kernel": true
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3568-boardcon-sbc-v4.dtb"
+   }
+  },
+  {
+   "id": "bobcat-29x",
+   "name": "29X",
+   "vendor": "bobcat",
+   "support": "community",
+   "maintainers": [],
+   "page": "https://armbian.com/boards/bobcat-29x",
+   "image": "https://cache.armbian.com/images/272/bobcat-29x.png",
+   "branches": {
+    "current": {
+     "package": "linux-image-current-rockchip64",
+     "kernel": "6.18.65",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.18",
+     "mainline_tag": "v6.18",
+     "vendor_kernel": false
+    },
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3566-bobcat-29x.dtb"
+   }
+  },
+  {
    "id": "clockworkpi-a06",
-   "name": "Clockworkpi A06",
+   "name": "DevTerm A06",
    "vendor": "clockwork",
    "support": "community",
    "maintainers": [],
@@ -89984,8 +90741,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -90016,8 +90772,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -90026,14 +90781,63 @@
    }
   },
   {
+   "id": "dshanpi-a1-cm5-waveshare-cm5-to-pi5-adapter",
+   "name": "100ASK DshanPi A1 CM5 on Waveshare CM5-to-Pi5-Adapter",
+   "vendor": "dongshanpi",
+   "support": "community",
+   "maintainers": [
+    "sckiyo"
+   ],
+   "page": "https://armbian.com/boards/dshanpi-a1-cm5-waveshare-cm5-to-pi5-adapter",
+   "image": "https://cache.armbian.com/images/272/dshanpi-a1-cm5-waveshare-cm5-to-pi5-adapter.png",
+   "branches": {
+    "current": {
+     "package": "linux-image-current-rockchip64",
+     "kernel": "6.18.65",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.18",
+     "mainline_tag": "v6.18",
+     "vendor_kernel": false
+    },
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3576-dshanpi-a1-cm5-waveshare-cm5-to-pi5-adapter.dtb"
+   }
+  },
+  {
    "id": "dshanpi-r1",
-   "name": "100ASK DShanPI R1",
+   "name": "100ASK DshanPi R1 / R1+",
    "vendor": "dongshanpi",
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/dshanpi-r1",
    "image": "https://cache.armbian.com/images/272/dshanpi-r1.png",
    "branches": {
+    "current": {
+     "package": "linux-image-current-rockchip64",
+     "kernel": "6.18.65",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.18",
+     "mainline_tag": "v6.18",
+     "vendor_kernel": false
+    },
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
+    },
     "vendor": {
      "package": "linux-image-vendor-rk35xx",
      "kernel": "6.1.172",
@@ -90045,7 +90849,7 @@
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3568-dshapi-r1.dtb"
+    "boot_fdt_file": "rockchip/rk3568-dshanpi-r1.dtb"
    }
   },
   {
@@ -90073,13 +90877,135 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
     "tier": "none",
     "boot_fdt_file": "rockchip/rk3328-dusun-dsom-010r.dtb"
+   }
+  },
+  {
+   "id": "easepi-a2",
+   "name": "EasePi-A2",
+   "vendor": "linkease",
+   "support": "standard",
+   "maintainers": [
+    "ifroncy01"
+   ],
+   "page": "https://armbian.com/boards/easepi-a2",
+   "image": "https://cache.armbian.com/images/272/easepi-a2.png",
+   "branches": {
+    "current": {
+     "package": "linux-image-current-rockchip64",
+     "kernel": "6.18.65",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.18",
+     "mainline_tag": "v6.18",
+     "vendor_kernel": false
+    },
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
+    },
+    "vendor": {
+     "package": "linux-image-vendor-rk35xx",
+     "kernel": "6.1.172",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.1",
+     "mainline_tag": null,
+     "vendor_kernel": true
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3568-easepi-a2.dtb"
+   }
+  },
+  {
+   "id": "easepi-r2",
+   "name": "EasePi-R2",
+   "vendor": "linkease",
+   "support": "standard",
+   "maintainers": [
+    "ifroncy01"
+   ],
+   "page": "https://armbian.com/boards/easepi-r2",
+   "image": "https://cache.armbian.com/images/272/easepi-r2.png",
+   "branches": {
+    "current": {
+     "package": "linux-image-current-rockchip64",
+     "kernel": "6.18.65",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.18",
+     "mainline_tag": "v6.18",
+     "vendor_kernel": false
+    },
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
+    },
+    "vendor": {
+     "package": "linux-image-vendor-rk35xx",
+     "kernel": "6.1.172",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.1",
+     "mainline_tag": null,
+     "vendor_kernel": true
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3588-easepi-r2.dtb"
+   }
+  },
+  {
+   "id": "eltay-rm66",
+   "name": "ELTAY RM66",
+   "vendor": "elron",
+   "support": "community",
+   "maintainers": [
+    "RiPetitor"
+   ],
+   "page": "https://armbian.com/boards/eltay-rm66",
+   "image": "https://cache.armbian.com/images/272/eltay-rm66.png",
+   "branches": {
+    "current": {
+     "package": "linux-image-current-rockchip64",
+     "kernel": "6.18.65",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.18",
+     "mainline_tag": "v6.18",
+     "vendor_kernel": false
+    },
+    "vendor": {
+     "package": "linux-image-vendor-rk35xx",
+     "kernel": "6.1.172",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.1",
+     "mainline_tag": null,
+     "vendor_kernel": true
+    },
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3566-eltay-rm66-bb-cm4.dtb"
    }
   },
   {
@@ -90105,8 +91031,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -90139,13 +91064,55 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
     "tier": "none",
     "boot_fdt_file": "rockchip/rk3399-fine3399.dtb"
+   }
+  },
+  {
+   "id": "friendlyelec-rk3588",
+   "name": "NanoPi R6/M6, NanoPC T6",
+   "vendor": "friendlyelec",
+   "support": "standard",
+   "maintainers": [
+    "SuperKali",
+    "efectn",
+    "rpardini"
+   ],
+   "page": "https://armbian.com/boards/friendlyelec-rk3588",
+   "image": null,
+   "branches": {
+    "current": {
+     "package": "linux-image-current-rockchip64",
+     "kernel": "6.18.65",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.18",
+     "mainline_tag": "v6.18",
+     "vendor_kernel": false
+    },
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
+    },
+    "vendor": {
+     "package": "linux-image-vendor-rk35xx",
+     "kernel": "6.1.172",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.1",
+     "mainline_tag": null,
+     "vendor_kernel": true
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": null
    }
   },
   {
@@ -90174,6 +91141,29 @@
    }
   },
   {
+   "id": "h96-max-m9",
+   "name": "H96 Max M9",
+   "vendor": "rockchip",
+   "support": "tv box",
+   "maintainers": [],
+   "page": "https://armbian.com/boards/h96-max-m9",
+   "image": "https://cache.armbian.com/images/272/h96-max-m9.png",
+   "branches": {
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3576-h96-max-m9.dtb"
+   }
+  },
+  {
    "id": "h96-tvbox-3566",
    "name": "h96-tvbox-3566",
    "vendor": "rockchip",
@@ -90198,8 +91188,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -90209,7 +91198,7 @@
   },
   {
    "id": "hinlink-h88k",
-   "name": "Hinlink H88K",
+   "name": "H88K",
    "vendor": "hinlink",
    "support": "community",
    "maintainers": [],
@@ -90230,8 +91219,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -90241,7 +91229,7 @@
   },
   {
    "id": "hinlink-hnas",
-   "name": "Hinlink HNAS",
+   "name": "HNAS",
    "vendor": "hinlink",
    "support": "community",
    "maintainers": [],
@@ -90262,8 +91250,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -90273,7 +91260,7 @@
   },
   {
    "id": "hinlink-ht2",
-   "name": "HinLink HT2",
+   "name": "HT2",
    "vendor": "hinlink",
    "support": "community",
    "maintainers": [
@@ -90346,8 +91333,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -90356,8 +91342,107 @@
    }
   },
   {
+   "id": "kickpi-k3b",
+   "name": "K3B",
+   "vendor": "kickpi",
+   "support": "standard",
+   "maintainers": [
+    "retro98boy"
+   ],
+   "page": "https://armbian.com/boards/kickpi-k3b",
+   "image": "https://cache.armbian.com/images/272/kickpi-k3b.png",
+   "branches": {
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3562-kickpi-k3b.dtb"
+   }
+  },
+  {
+   "id": "lubancat-3-v2",
+   "name": "LubanCat 3 v2",
+   "vendor": "embedfire",
+   "support": "community",
+   "maintainers": [
+    "hqnicolas"
+   ],
+   "page": "https://armbian.com/boards/lubancat-3-v2",
+   "image": "https://cache.armbian.com/images/272/lubancat-3-v2.png",
+   "branches": {
+    "vendor": {
+     "package": "linux-image-vendor-rk35xx",
+     "kernel": "6.1.172",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.1",
+     "mainline_tag": null,
+     "vendor_kernel": true
+    },
+    "current": {
+     "package": "linux-image-current-rockchip64",
+     "kernel": "6.18.65",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.18",
+     "mainline_tag": "v6.18",
+     "vendor_kernel": false
+    },
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3576-lubancat-3-v2.dtb"
+   }
+  },
+  {
+   "id": "lubancat-5io",
+   "name": "LubanCat 5IO",
+   "vendor": "embedfire",
+   "support": "standard",
+   "maintainers": [
+    "lch08"
+   ],
+   "page": "https://armbian.com/boards/lubancat-5io",
+   "image": "https://cache.armbian.com/images/272/lubancat-5io.png",
+   "branches": {
+    "current": {
+     "package": "linux-image-current-rockchip64",
+     "kernel": "6.18.65",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.18",
+     "mainline_tag": "v6.18",
+     "vendor_kernel": false
+    },
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3588-lubancat-5io.dtb"
+   }
+  },
+  {
    "id": "luckfox-core3566",
-   "name": "Luckfox Core3566",
+   "name": "Core3566",
    "vendor": "luckfox",
    "support": "community",
    "maintainers": [],
@@ -90379,8 +91464,41 @@
    }
   },
   {
+   "id": "luckfox-rk3308b-nova",
+   "name": "Nova",
+   "vendor": "luckfox",
+   "support": "standard",
+   "maintainers": [
+    "crackerjacques"
+   ],
+   "page": "https://armbian.com/boards/luckfox-rk3308b-nova",
+   "image": "https://cache.armbian.com/images/272/luckfox-rk3308b-nova.png",
+   "branches": {
+    "current": {
+     "package": "linux-image-current-rockchip64",
+     "kernel": "6.18.65",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.18",
+     "mainline_tag": "v6.18",
+     "vendor_kernel": false
+    },
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3308-luckfox-nova.dtb"
+   }
+  },
+  {
    "id": "mangopi-m28k",
-   "name": "Mangopi M28K",
+   "name": "M28K",
    "vendor": "mangopi",
    "support": "community",
    "maintainers": [
@@ -90405,7 +91523,7 @@
   },
   {
    "id": "mekotronics-r58-4x4",
-   "name": "Mekotronics R58-4X4",
+   "name": "R58-4X4",
    "vendor": "mekotronics",
    "support": "standard",
    "maintainers": [
@@ -90420,8 +91538,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     },
     "vendor": {
      "package": "linux-image-vendor-rk35xx",
@@ -90439,7 +91556,7 @@
   },
   {
    "id": "mekotronics-r58-minipc",
-   "name": "Mekotronics R58 MiniPC",
+   "name": "R58 MiniPC",
    "vendor": "mekotronics",
    "support": "community",
    "maintainers": [],
@@ -90462,7 +91579,7 @@
   },
   {
    "id": "mekotronics-r58hd",
-   "name": "Mekotronics R58HD",
+   "name": "R58HD",
    "vendor": "mekotronics",
    "support": "standard",
    "maintainers": [
@@ -90487,7 +91604,7 @@
   },
   {
    "id": "mekotronics-r58s2",
-   "name": "Mekotronics R58S2",
+   "name": "R58S2",
    "vendor": "mekotronics",
    "support": "standard",
    "maintainers": [
@@ -90512,7 +91629,7 @@
   },
   {
    "id": "mekotronics-r58x",
-   "name": "Mekotronics R58X",
+   "name": "R58X",
    "vendor": "mekotronics",
    "support": "community",
    "maintainers": [],
@@ -90535,7 +91652,7 @@
   },
   {
    "id": "mekotronics-r58x-4g",
-   "name": "Mekotronics R58X-4G",
+   "name": "R58X-4G",
    "vendor": "mekotronics",
    "support": "community",
    "maintainers": [],
@@ -90548,8 +91665,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     },
     "vendor": {
      "package": "linux-image-vendor-rk35xx",
@@ -90567,7 +91683,7 @@
   },
   {
    "id": "mekotronics-r58x-pro",
-   "name": "Mekotronics R58X-Pro",
+   "name": "R58X-Pro",
    "vendor": "mekotronics",
    "support": "community",
    "maintainers": [],
@@ -90580,8 +91696,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     },
     "vendor": {
      "package": "linux-image-vendor-rk35xx",
@@ -90599,7 +91714,7 @@
   },
   {
    "id": "mixtile-blade3",
-   "name": "Mixtile Blade 3",
+   "name": "Blade 3",
    "vendor": "mixtile",
    "support": "community",
    "maintainers": [
@@ -90615,16 +91730,24 @@
      "kernel_major_minor": "6.1",
      "mainline_tag": null,
      "vendor_kernel": true
+    },
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
     }
    },
    "link": {
     "tier": "none",
-    "boot_fdt_file": "rockchip/rk3588-blade3-v101-linux.dtb"
+    "boot_fdt_file": "rockchip/rk3588-mixtile-blade3.dtb"
    }
   },
   {
    "id": "mixtile-core3588e",
-   "name": "Mixtile Core3588E",
+   "name": "Core3588E",
    "vendor": "mixtile",
    "support": "community",
    "maintainers": [
@@ -90639,8 +91762,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     },
     "vendor": {
      "package": "linux-image-vendor-rk35xx",
@@ -90658,7 +91780,7 @@
   },
   {
    "id": "mixtile-edge2",
-   "name": "Mixtile Edge 2",
+   "name": "Edge 2",
    "vendor": "mixtile",
    "support": "community",
    "maintainers": [],
@@ -90679,8 +91801,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     },
     "vendor": {
      "package": "linux-image-vendor-rk35xx",
@@ -90721,8 +91842,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -90755,8 +91875,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -90768,9 +91887,11 @@
    "id": "nanopi-m6",
    "name": "NanoPi M6",
    "vendor": "friendlyelec",
-   "support": "standard",
+   "support": "end of support",
    "maintainers": [
-    "efectn"
+    "SuperKali",
+    "efectn",
+    "rpardini"
    ],
    "page": "https://armbian.com/boards/nanopi-m6",
    "image": "https://cache.armbian.com/images/272/nanopi-m6.png",
@@ -90789,8 +91910,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     },
     "vendor": {
      "package": "linux-image-vendor-rk35xx",
@@ -90807,8 +91927,66 @@
    }
   },
   {
+   "id": "nanopi-neo3-plus",
+   "name": "NanoPi NEO3+",
+   "vendor": "friendlyelec",
+   "support": "community",
+   "maintainers": [
+    "cjkoenig"
+   ],
+   "page": "https://armbian.com/boards/nanopi-neo3-plus",
+   "image": "https://cache.armbian.com/images/272/nanopi-neo3-plus.png",
+   "branches": {
+    "current": {
+     "package": "linux-image-current-rockchip64",
+     "kernel": "6.18.65",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.18",
+     "mainline_tag": "v6.18",
+     "vendor_kernel": false
+    },
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3528-nanopi-neo3-plus.dtb"
+   }
+  },
+  {
+   "id": "nanopi-r28s",
+   "name": "NanoPi R28S",
+   "vendor": "friendlyelec",
+   "support": "community",
+   "maintainers": [
+    "wukibaka"
+   ],
+   "page": "https://armbian.com/boards/nanopi-r28s",
+   "image": "https://cache.armbian.com/images/272/nanopi-r28s.png",
+   "branches": {
+    "vendor": {
+     "package": "linux-image-vendor-rk35xx",
+     "kernel": "6.1.172",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.1",
+     "mainline_tag": null,
+     "vendor_kernel": true
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3528-nanopi-rev03.dtb"
+   }
+  },
+  {
    "id": "nanopi-r2c",
-   "name": "Nanopi R2C",
+   "name": "NanoPi R2C",
    "vendor": "friendlyelec",
    "support": "community",
    "maintainers": [],
@@ -90829,8 +92007,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -90840,7 +92017,7 @@
   },
   {
    "id": "nanopi-r2s",
-   "name": "Nanopi R2S",
+   "name": "NanoPi R2S",
    "vendor": "friendlyelec",
    "support": "community",
    "maintainers": [],
@@ -90861,8 +92038,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -90872,7 +92048,7 @@
   },
   {
    "id": "nanopi-r2s-plus",
-   "name": "Nanopi R2S Plus",
+   "name": "NanoPi R2S+",
    "vendor": "friendlyelec",
    "support": "community",
    "maintainers": [],
@@ -90893,8 +92069,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -90927,8 +92102,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -90959,8 +92133,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -90999,8 +92172,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -91033,8 +92205,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -91065,8 +92236,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -91076,7 +92246,7 @@
   },
   {
    "id": "norco-emb-3531",
-   "name": "NORCO EMB-3531",
+   "name": "EMB-3531",
    "vendor": "norco",
    "support": "community",
    "maintainers": [
@@ -91099,13 +92269,45 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
     "tier": "none",
     "boot_fdt_file": "rockchip/rk3399-emb-3531.dtb"
+   }
+  },
+  {
+   "id": "orangepi-cm5",
+   "name": "OrangePi CM5",
+   "vendor": "xunlong",
+   "support": "work in progress",
+   "maintainers": [
+    "ECO1AI"
+   ],
+   "page": "https://armbian.com/boards/orangepi-cm5",
+   "image": "https://cache.armbian.com/images/272/orangepi-cm5.png",
+   "branches": {
+    "current": {
+     "package": "linux-image-current-rockchip64",
+     "kernel": "6.18.65",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.18",
+     "mainline_tag": "v6.18",
+     "vendor_kernel": false
+    },
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3588s-orangepi-cm5.dtb"
    }
   },
   {
@@ -91131,8 +92333,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -91165,8 +92366,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -91176,9 +92376,9 @@
   },
   {
    "id": "panther-x2",
-   "name": "panther-x2",
+   "name": "X2",
    "vendor": "panther",
-   "support": "community",
+   "support": "end of support",
    "maintainers": [],
    "page": "https://armbian.com/boards/panther-x2",
    "image": "https://cache.armbian.com/images/272/panther-x2.png",
@@ -91197,8 +92397,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -91211,7 +92410,9 @@
    "name": "Photonicat2",
    "vendor": "ariaboard",
    "support": "community",
-   "maintainers": [],
+   "maintainers": [
+    "HackingGate"
+   ],
    "page": "https://armbian.com/boards/photonicat2",
    "image": "https://cache.armbian.com/images/272/photonicat2.png",
    "branches": {
@@ -91233,7 +92434,7 @@
    "id": "qidi-x6",
    "name": "Qidi-x6",
    "vendor": "makerbase",
-   "support": "community",
+   "support": "standard",
    "maintainers": [
     "Shadowrom2020"
    ],
@@ -91254,8 +92455,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -91264,8 +92464,39 @@
    }
   },
   {
+   "id": "quartz64-zero",
+   "name": "Quartz64 Zero",
+   "vendor": "pine64",
+   "support": "community",
+   "maintainers": [],
+   "page": "https://armbian.com/boards/quartz64-zero",
+   "image": "https://cache.armbian.com/images/272/quartz64-zero.png",
+   "branches": {
+    "current": {
+     "package": "linux-image-current-rockchip64",
+     "kernel": "6.18.65",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.18",
+     "mainline_tag": "v6.18",
+     "vendor_kernel": false
+    },
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3566-quartz64-zero.dtb"
+   }
+  },
+  {
    "id": "radxa-cm4-io",
-   "name": "Radxa CM4-IO",
+   "name": "CM4-IO",
    "vendor": "radxa",
    "support": "standard",
    "maintainers": [
@@ -91290,9 +92521,9 @@
   },
   {
    "id": "radxa-e24c",
-   "name": "Radxa E24C",
+   "name": "E24C",
    "vendor": "radxa",
-   "support": "work in progress",
+   "support": "standard",
    "maintainers": [
     "rpardini"
    ],
@@ -91305,8 +92536,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     },
     "vendor": {
      "package": "linux-image-vendor-rk35xx",
@@ -91324,7 +92554,7 @@
   },
   {
    "id": "radxa-e54c",
-   "name": "Radxa E54C",
+   "name": "E54C",
    "vendor": "radxa",
    "support": "standard",
    "maintainers": [
@@ -91350,7 +92580,7 @@
   },
   {
    "id": "radxa-zero3",
-   "name": "Radxa ZERO 3",
+   "name": "ZERO 3",
    "vendor": "radxa",
    "support": "standard",
    "maintainers": [
@@ -91381,13 +92611,131 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
     "tier": "none",
     "boot_fdt_file": "rockchip/rk3566-radxa-zero3.dtb"
+   }
+  },
+  {
+   "id": "recomputer-rk3576-devkit",
+   "name": "reComputer RK3576",
+   "vendor": "seeed-studio",
+   "support": "standard",
+   "maintainers": [
+    "HeyMeco",
+    "Pillar1989"
+   ],
+   "page": "https://armbian.com/boards/recomputer-rk3576-devkit",
+   "image": "https://cache.armbian.com/images/272/recomputer-rk3576-devkit.png",
+   "branches": {
+    "vendor": {
+     "package": "linux-image-vendor-rk35xx",
+     "kernel": "6.1.172",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.1",
+     "mainline_tag": null,
+     "vendor_kernel": true
+    },
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3576-recomputer-rk3576-devkit.dtb"
+   }
+  },
+  {
+   "id": "recomputer-rk3576-industrial",
+   "name": "reComputer RK3576 Industrial",
+   "vendor": "seeed-studio",
+   "support": "community",
+   "maintainers": [
+    "Pillar1989"
+   ],
+   "page": "https://armbian.com/boards/recomputer-rk3576-industrial",
+   "image": "https://cache.armbian.com/images/272/recomputer-rk3576-industrial.png",
+   "branches": {
+    "vendor": {
+     "package": "linux-image-vendor-rk35xx",
+     "kernel": "6.1.172",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.1",
+     "mainline_tag": null,
+     "vendor_kernel": true
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3576-recomputer-industrial.dtb"
+   }
+  },
+  {
+   "id": "recomputer-rk3576-module-devkit",
+   "name": "reComputer RK3576 Module Dev Kit",
+   "vendor": "seeed-studio",
+   "support": "community",
+   "maintainers": [
+    "Pillar1989"
+   ],
+   "page": "https://armbian.com/boards/recomputer-rk3576-module-devkit",
+   "image": "https://cache.armbian.com/images/272/recomputer-rk3576-module-devkit.png",
+   "branches": {
+    "vendor": {
+     "package": "linux-image-vendor-rk35xx",
+     "kernel": "6.1.172",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.1",
+     "mainline_tag": null,
+     "vendor_kernel": true
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3576-recomputer-rk3576-module-devkit.dtb"
+   }
+  },
+  {
+   "id": "recomputer-rk3588-devkit",
+   "name": "reComputer RK3588",
+   "vendor": "seeed-studio",
+   "support": "standard",
+   "maintainers": [
+    "HeyMeco",
+    "Pillar1989",
+    "djurny"
+   ],
+   "page": "https://armbian.com/boards/recomputer-rk3588-devkit",
+   "image": "https://cache.armbian.com/images/272/recomputer-rk3588-devkit.png",
+   "branches": {
+    "vendor": {
+     "package": "linux-image-vendor-rk35xx",
+     "kernel": "6.1.172",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.1",
+     "mainline_tag": null,
+     "vendor_kernel": true
+    },
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3588-recomputer-rk3588-devkit.dtb"
    }
   },
   {
@@ -91415,8 +92763,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -91474,8 +92821,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -91508,8 +92854,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -91519,7 +92864,7 @@
   },
   {
    "id": "rock-5-cm-rpi-cm4-io",
-   "name": "Radxa CM5 on RPi CM4 IO",
+   "name": "CM5 on RPi CM4 IO",
    "vendor": "radxa",
    "support": "community",
    "maintainers": [],
@@ -91542,7 +92887,7 @@
   },
   {
    "id": "smart-am40",
-   "name": "SMART AM40",
+   "name": "AM40",
    "vendor": "smart",
    "support": "community",
    "maintainers": [
@@ -91565,8 +92910,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -91597,8 +92941,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -91629,13 +92972,70 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
     "tier": "none",
     "boot_fdt_file": "rockchip/rk3399-tinker-2.dtb"
+   }
+  },
+  {
+   "id": "torder-r10d",
+   "name": "R10D",
+   "vendor": "torder",
+   "support": "community",
+   "maintainers": [
+    "JasonYANG170"
+   ],
+   "page": "https://armbian.com/boards/torder-r10d",
+   "image": "https://cache.armbian.com/images/272/torder-r10d.png",
+   "branches": {
+    "vendor": {
+     "package": "linux-image-vendor-rk35xx",
+     "kernel": "6.1.172",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.1",
+     "mainline_tag": null,
+     "vendor_kernel": true
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3566-torder-r10d.dtb"
+   }
+  },
+  {
+   "id": "xc3399fr",
+   "name": "XC3399FR",
+   "vendor": "proembed",
+   "support": "community",
+   "maintainers": [
+    "liamhnam"
+   ],
+   "page": "https://armbian.com/boards/xc3399fr",
+   "image": "https://cache.armbian.com/images/272/xc3399fr.png",
+   "branches": {
+    "current": {
+     "package": "linux-image-current-rockchip64",
+     "kernel": "6.18.65",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.18",
+     "mainline_tag": "v6.18",
+     "vendor_kernel": false
+    },
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3399-xc3399fr.dtb"
    }
   },
   {
@@ -91663,8 +93063,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -91674,9 +93073,9 @@
   },
   {
    "id": "youyeetoo-r1-v3",
-   "name": "Youyeetoo R1 v3",
+   "name": "R1 v3",
    "vendor": "youyeetoo",
-   "support": "community",
+   "support": "standard",
    "maintainers": [
     "SuperKali"
    ],
@@ -91705,8 +93104,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     }
    },
    "link": {
@@ -91716,7 +93114,7 @@
   },
   {
    "id": "yy3568",
-   "name": "YouYeeToo YY3568",
+   "name": "YY3568",
    "vendor": "youyeetoo",
    "support": "community",
    "maintainers": [
@@ -91739,8 +93137,7 @@
      "armbian_version": "26.11.4",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false,
-     "note": "armbian/build checkout says 7.0, apt has 7.3: checkout is stale"
+     "vendor_kernel": false
     },
     "vendor": {
      "package": "linux-image-vendor-rk35xx",
@@ -91777,6 +93174,39 @@
    "link": {
     "tier": "none",
     "boot_fdt_file": "rockchip/rk3328-z28pro.dtb"
+   }
+  },
+  {
+   "id": "ztl-a568",
+   "name": "A568",
+   "vendor": "ztl",
+   "support": "work in progress",
+   "maintainers": [
+    "yanhy2000"
+   ],
+   "page": "https://armbian.com/boards/ztl-a568",
+   "image": "https://cache.armbian.com/images/272/ztl-a568.png",
+   "branches": {
+    "current": {
+     "package": "linux-image-current-rockchip64",
+     "kernel": "6.18.65",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.18",
+     "mainline_tag": "v6.18",
+     "vendor_kernel": false
+    },
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "rockchip/rk3568-ztl-a568.dtb"
    }
   }
  ]
