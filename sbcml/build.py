@@ -291,12 +291,18 @@ def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str
                 # and where this tree lacks a feature mainline has, which node
                 # it lacks and where mainline has it, so a reader can check.
                 ml = judged[soc]["boards"].get(dts, {})
+                # a mainline-based branch is held against mainline at its own
+                # base release (current 6.18 against v6.18), not the latest
+                base = v.get("mainline_tag") if v.get("mainline_tag") in tags else tags[-1]
+                present = [t for t in tags if dts in data[t]["boards"]]
+                if present and tags.index(present[0]) > tags.index(base):
+                    base = present[0]  # a newer board, carried back: as it arrived
                 problems = {}
                 for fid, r in results.items():
                     if r["level"] == "partial" and r["problems"]:
                         problems[fid] = r["problems"]
                     elif r["level"] == "absent":
-                        m = ml.get(fid, {}).get(tags[-1], {})
+                        m = ml.get(fid, {}).get(base, {})
                         if m.get("level", "absent") == "absent":
                             continue  # mainline lacks it too: nothing to explain
                         if m.get("node"):  # a board-level rule matched this node in mainline

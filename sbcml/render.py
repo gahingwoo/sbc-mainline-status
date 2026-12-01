@@ -116,9 +116,9 @@ T = {
         "f_back": "Back", "f_next": "Next", "f_restart": "Start over", "f_share": "The address of this page keeps your answers, so you can share it.",
         "f_steps": "Steps",
         "vs_armbian": "Mainline and Armbian", "mainline_col": "Mainline {tag}",
-        "vs_note": "Each feature judged the same way on mainline's device tree and on the device tree each Armbian branch ships for this board ({dtb}), with that kernel's own drivers. A marked cell differs from mainline. On edge and current that is Armbian's patches; on a vendor kernel it is often only that its tree is written another way, and where it has no node that mainline has the cell says not comparable.",
+        "vs_note": "Each feature judged the same way on mainline's device tree and on the device tree each Armbian branch ships for this board ({dtb}), with that kernel's own drivers. A marked cell differs from mainline. Edge and current are compared with mainline at the release their kernel is based on (current 6.18 with v6.18), so a mark there is Armbian's patches, not a later mainline change; on a vendor kernel it is often only that its tree is written another way, and where it has no node that mainline has the cell says not comparable.",
         "vs_only_diff": "Only show rows that differ from mainline", "vs_differs": "Differs from mainline",
-        "vs_vendor_note": "approximate: a different device tree", "vs_na": "not comparable", "vs_na_title": "The vendor tree has no node where mainline has one: it is written another way, so this says nothing either way", "why_link": "Why: go to the reason",
+        "vs_vendor_note": "approximate: a different device tree", "vs_against": "against mainline {tag}", "vs_na": "not comparable", "vs_na_title": "The vendor tree has no node where mainline has one: it is written another way, so this says nothing either way", "why_link": "Why: go to the reason",
         "vs_partial": "Why Partial or not comparable", "vs_partial_note": "For each Armbian cell marked Partial, the node the feature needs that this branch's device tree leaves out or disables, or that no driver in its kernel claims. On edge and current, mainline-based kernels, that is a real gap in the tree. On a vendor kernel it only says the mainline description does not fit: vendor trees are written another way, so the hardware may well work there. Not comparable: mainline has the feature's node and the vendor tree has nothing at that place; the reason names the node and where mainline has it, so it can be looked for.",
         "view_source": "Show", "src_mainline": "Mainline {tag}", "src_branch": "Armbian {branch}",
         "armbian_view_note": "What Armbian's {branch} kernel package ships for each board: its own device tree, judged by the same rules, with the drivers that package builds. Boards Armbian does not build on {branch} are left out.",
@@ -246,9 +246,9 @@ T = {
         "f_back": "上一步", "f_next": "下一步", "f_restart": "重新开始", "f_share": "这个页面的网址会记下你的选择，可以直接分享。",
         "f_steps": "步骤",
         "vs_armbian": "主线与 Armbian", "mainline_col": "主线 {tag}",
-        "vs_note": "每个功能用同样的方法分别判定：主线的设备树，以及 Armbian 每个分支为这块板子打包的设备树（{dtb}），驱动按那个内核实际编译的算。标记的格子和主线不同。edge 和 current 上是 Armbian 的补丁造成的；vendor 内核上往往只是设备树写法不同，主线有、vendor 设备树里没有的节点，格子里写“无法对比”。",
+        "vs_note": "每个功能用同样的方法分别判定：主线的设备树，以及 Armbian 每个分支为这块板子打包的设备树（{dtb}），驱动按那个内核实际编译的算。标记的格子和主线不同。edge 和 current 是和它们内核所基于的主线版本比的（current 6.18 对照 v6.18），所以那里的标记是 Armbian 的补丁，不是主线后来的改动；vendor 内核上往往只是设备树写法不同，主线有、vendor 设备树里没有的节点，格子里写“无法对比”。",
         "vs_only_diff": "只显示和主线不一样的行", "vs_differs": "和主线不同",
-        "vs_vendor_note": "近似：设备树是另一套", "vs_na": "无法对比", "vs_na_title": "主线有这个节点，vendor 设备树里没有：它的写法不同，所以说明不了有没有这个功能", "why_link": "原因：跳到下面的说明",
+        "vs_vendor_note": "近似：设备树是另一套", "vs_against": "对照主线 {tag}", "vs_na": "无法对比", "vs_na_title": "主线有这个节点，vendor 设备树里没有：它的写法不同，所以说明不了有没有这个功能", "why_link": "原因：跳到下面的说明",
         "vs_partial": "为什么是部分或无法对比", "vs_partial_note": "Armbian 每个标为部分的格子：这个功能需要的节点，在这个分支的设备树里没有或没启用，或者它的内核里没有驱动匹配。edge 和 current 是基于主线的内核，这是设备树里真实的缺口；vendor 内核只说明主线的描述方式对不上，vendor 设备树的写法不同，硬件在那边很可能是能用的。无法对比：主线有这个功能的节点，vendor 设备树在对应位置什么也没有；原因里写出缺的节点和它在主线里的路径，可以自己去找。",
         "view_source": "查看", "src_mainline": "主线 {tag}", "src_branch": "Armbian {branch}",
         "armbian_view_note": "Armbian {branch} 内核包给每块板子带的东西：它自己的设备树，用同样的规则判断，驱动看这个包实际编进去的。Armbian 没有 {branch} 内核的板子不列出。",
@@ -1085,25 +1085,49 @@ class Site:
                 if lvl == "partial" and why:  # a click goes to the reason, which lights up
                     text = f'<a class="why-link" href="#{e(why)}" title="{e(t["why_link"])}">{text}</a>'
                 return f'<td class="pf-v6-c-table__td level-{e(lvl)}{" differs" if differs else ""}"{mark}>{icon}{text}</td>'
+            tags = self.d["sources"]["kernel_tags"]
+
+            def level_at(feat: dict, tag: str | None) -> str:
+                """Mainline's level for this board at a release, from its changes."""
+                if tag not in tags:
+                    return feat["level"]
+                lvl = "absent"
+                for t_, l_ in feat.get("changes", []):
+                    if tags.index(t_) <= tags.index(tag):
+                        lvl = l_
+                return lvl
+
+            def ref_tag(v: dict) -> str | None:
+                # a board newer than the branch's base (Armbian carries its
+                # tree back) is held against mainline as the board arrived
+                base = v.get("mainline_tag")
+                if base in tags and b["first_tag"] in tags and tags.index(b["first_tag"]) > tags.index(base):
+                    return b["first_tag"]
+                return base
+
             vrows = []
             for f in feats:
                 ml = b["features"][f["id"]]["level"]
                 cells, any_diff = "", False
                 for br, v in cols:
                     lv = v["features"].get(f["id"])
-                    d = (lv or "absent") != ml
+                    # edge and current are held against mainline at their own
+                    # base release; a vendor kernel against the latest
+                    ref = ml if v.get("vendor_kernel") else level_at(b["features"][f["id"]], ref_tag(v))
+                    na = bool(v.get("vendor_kernel")) and (lv or "absent") == "absent" and ref != "absent"
+                    d = (lv or "absent") != ref and not na
                     any_diff |= d
-                    na = bool(v.get("vendor_kernel")) and (lv or "absent") == "absent" and ml != "absent"
                     has_why = f["id"] in v.get("problems", {})
-                    gap = not na and has_why and (lv or "absent") == "absent"
-                    cells += vcell(lv, d and not na, f'why-{br}-{f["id"]}' if has_why else None, na, gap)
+                    gap = not na and has_why and (lv or "absent") == "absent" and ref != "absent"
+                    cells += vcell(lv, d, f'why-{br}-{f["id"]}' if has_why else None, na, gap)
                 ml_cell = vcell(ml, False, "why-mainline-" + f["id"])
                 vrows.append(f'<tr class="pf-v6-c-table__tr"{" data-differs" if any_diff else ""}><th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="row">{e(fname(f, lang))}</th>'
                              f'{ml_cell}{cells}</tr>')
             def branch_head(br: str, v: dict) -> str:
                 # one line each: the kernel, then for vendor kernels the note;
                 # pf-m-wrap lets them wrap instead of being cut short
-                hints = [t["kernel"].format(v=v.get("kernel") or "")] + ([t["vs_vendor_note"]] if v.get("vendor_kernel") else [])
+                hints = [t["kernel"].format(v=v.get("kernel") or "")] + ([t["vs_vendor_note"]] if v.get("vendor_kernel") else
+                                                                          [t["vs_against"].format(tag=v["mainline_tag"])] if v.get("mainline_tag") else [])
                 return (f'<th class="pf-v6-c-table__th pf-m-wrap" scope="col">Armbian {e(br)}'
                         + "".join(f'<span class="hint">{e(h)}</span>' for h in hints) + '</th>')
             vhead = (f'<th class="pf-v6-c-table__th pf-m-wrap" scope="col">{e(t["mainline_col"].format(tag=self.tag))}</th>'
