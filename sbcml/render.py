@@ -999,9 +999,14 @@ class Site:
                     cells += vcell(lv, d)
                 vrows.append(f'<tr class="pf-v6-c-table__tr"{" data-differs" if any_diff else ""}><th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="row">{e(fname(f, lang))}</th>'
                              f'{vcell(ml, False)}{cells}</tr>')
-            vhead = (f'<th class="pf-v6-c-table__th" scope="col">{e(t["mainline_col"].format(tag=self.tag))}</th>'
-                     + "".join(f'<th class="pf-v6-c-table__th" scope="col">Armbian {e(br)}<span class="hint">{e(t["kernel"].format(v=v.get("kernel") or ""))}'
-                               f'{(", " + e(t["vs_vendor_note"])) if v.get("vendor_kernel") else ""}</span></th>' for br, v in cols))
+            def branch_head(br: str, v: dict) -> str:
+                # one line each: the kernel, then for vendor kernels the note;
+                # pf-m-wrap lets them wrap instead of being cut short
+                hints = [t["kernel"].format(v=v.get("kernel") or "")] + ([t["vs_vendor_note"]] if v.get("vendor_kernel") else [])
+                return (f'<th class="pf-v6-c-table__th pf-m-wrap" scope="col">Armbian {e(br)}'
+                        + "".join(f'<span class="hint">{e(h)}</span>' for h in hints) + '</th>')
+            vhead = (f'<th class="pf-v6-c-table__th pf-m-wrap" scope="col">{e(t["mainline_col"].format(tag=self.tag))}</th>'
+                     + "".join(branch_head(br, v) for br, v in cols))
             dtb = ", ".join(sorted({v["dtb"] for _, v in cols if v.get("dtb")}))
             vs = (f'<p class="card-note">{e(t["vs_note"].format(dtb=dtb))}</p>'
                   f'<div class="pf-v6-c-check vs-filter"><input class="pf-v6-c-check__input" type="checkbox" id="vs-only-diff">'
