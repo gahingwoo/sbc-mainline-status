@@ -1,0 +1,397 @@
+"""Derive a SoC's feature map from the kernel itself, and compare it with the
+hand-written one in features/<soc>.yaml.
+
+A hand map says two things: which SoC nodes make a feature, and which other
+nodes that feature needs. Both are in the kernel:
+
+  * what a node is: its compatible's binding lives under a directory of
+    Documentation/devicetree/bindings that says (display/, gpu/, net/,
+    mmc/, usb/, pci/, media/, iio/adc/, thermal/, sound/, ...);
+  * what it needs: its own links, phys = <&phy> and the OF graph's
+    remote-endpoint (HDMI -> the display controller driving it).
+
+This module only measures how close that gets to the hand maps (`python -m
+sbcml derive`); nothing on the site uses it yet.
+"""
+
+from __future__ import annotations
+
+import re
+import struct
+import subprocess
+from pathlib import Path
+
+import yaml
+
+from . import kernel as K
+
+BINDINGS = "Documentation/devicetree/bindings"
+
+
+# ---------------------------------------------------------------- bindings --
+
+def bindings_checkout(repo: Path, tag: str) -> Path:
+    """A sparse, blobless checkout of the bindings at a release (its own
+    repository: the scan's checkout and its fingerprint stay as they are)."""
+    if not (repo / ".git").exists():
+        repo.mkdir(parents=True, exist_ok=True)
+        K.git(repo, "init", "-q")
+        K.git(repo, "remote", "add", "origin", K.REMOTE)
+        K.git(repo, "config", "extensions.partialClone", "origin")
+        K.git(repo, "config", "remote.origin.promisor", "true")
+        K.git(repo, "config", "remote.origin.partialclonefilter", "blob:none")
+    K.git(repo, "sparse-checkout", "set", "--no-cone", f"/{BINDINGS}/")
+    have = subprocess.run(["git", "-C", str(repo), "rev-parse", "-q", "--verify", f"refs/tags/{tag}^{{commit}}"],
+                          capture_output=True).returncode == 0
+    if not have:
+        K.git(repo, "fetch", "-q", "--depth=1", "--filter=blob:none", "--no-tags", "origin", f"refs/tags/{tag}:refs/tags/{tag}")
+    # the checkout fetches every binding's blob in one request, which has
+    # stalled with no traffic: give it a time limit and try again
+    for n in range(3):
+        try:
+            subprocess.run(["git", "-C", str(repo), "checkout", "-q", "-f", tag], check=True, timeout=240)
+            break
+        except subprocess.TimeoutExpired:
+            (repo / ".git/index.lock").unlink(missing_ok=True)  # left by the killed git
+            if n == 2:
+                raise
+    return repo / BINDINGS
+
+
+def _compatibles(schema) -> set[str]:
+    """Every vendor,name string under a binding's properties: compatible."""
+    out: set[str] = set()
+    comp = ((schema or {}).get("properties") or {}).get("compatible")
+
+    def walk(x):
+        if isinstance(x, str):
+            if re.fullmatch(r"[a-z0-9-]+,[a-z0-9.+_-]+|generic-[a-z0-9-]+|simple-audio-card", x):
+                out.add(x)
+        elif isinstance(x, dict):
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+    walk(comp)
+    return out
+
+
+def bindings_index(root: Path) -> dict[str, str]:
+    """compatible -> its binding's path under the bindings directory."""
+    idx: dict[str, str] = {}
+    for f in sorted(root.rglob("*.yaml")):
+        try:
+            schema = yaml.safe_load(f.read_text(errors="replace"))
+        except yaml.YAMLError:
+            continue
+        for c in _compatibles(schema):
+            idx.setdefault(c, str(f.relative_to(root)))
+    return idx
+
+
+# ------------------------------------------------------------------- links --
+
+def tree_links(blob: bytes) -> dict:
+    """From a DTB: {"nodes": {path: {"compatible", "status", "phys",
+    "endpoints"}}, "labels"}, with phys and each OF-graph endpoint's
+    remote-endpoint as node paths (via phandle)."""
+    (magic, _t, off_struct, off_strings, _r, _v, _l, _c, size_strings, size_struct) = struct.unpack_from(">10I", blob, 0)
+    strings = blob[off_strings:off_strings + size_strings]
+    nodes, labels, by_phandle, raw_links = {}, {}, {}, []
+    stack, off, end = [], off_struct, off_struct + size_struct
+
+    def cstr(buf, o):
+        e = buf.index(b"\0", o)
+        return buf[o:e].decode("ascii", "replace"), e + 1
+    while off < end:
+        (tok,) = struct.unpack_from(">I", blob, off)
+        off += 4
+        if tok == 1:
+            name, off = cstr(blob, off)
+            off = (off + 3) & ~3
+            path = "/" if not stack else stack[-1].rstrip("/") + "/" + name
+            stack.append(path)
+            nodes[path] = {"compatible": [], "status": "okay", "phys": [], "remote": []}
+        elif tok == 2:
+            stack.pop()
+        elif tok == 3:
+            length, nameoff = struct.unpack_from(">II", blob, off)
+            off += 8
+            raw = blob[off:off + length]
+            off = (off + length + 3) & ~3
+            pname, _ = cstr(strings, nameoff)
+            cur = stack[-1]
+            if cur == "/__symbols__":
+                labels[pname] = raw.rstrip(b"\0").decode("ascii", "replace")
+            elif pname == "compatible":
+                nodes[cur]["compatible"] = [s.decode("ascii", "replace") for s in raw.rstrip(b"\0").split(b"\0")]
+            elif pname == "status":
+                st = raw.rstrip(b"\0").decode("ascii", "replace")
+                nodes[cur]["status"] = "okay" if st == "ok" else st
+            elif pname == "phandle" and length == 4:
+                by_phandle[struct.unpack(">I", raw)[0]] = cur
+            elif pname in ("phys", "remote-endpoint", "iommus") and length >= 4:
+                raw_links.append((cur, pname, raw))
+        elif tok == 9:
+            break
+    for path, pname, raw in raw_links:
+        cells = struct.unpack(f">{len(raw) // 4}I", raw)
+        if pname == "remote-endpoint":
+            if cells[0] in by_phandle:
+                nodes[path]["remote"].append(by_phandle[cells[0]])
+        else:  # phys/iommus = <&node args...>: phandles are the cells naming a node
+            nodes[path]["phys"] += [by_phandle[c] for c in cells if c in by_phandle]
+    return {"nodes": nodes, "labels": labels}
+
+
+def device_of(path: str, nodes: dict) -> str:
+    """The device an OF-graph endpoint belongs to: up past endpoint/port/ports."""
+    while path != "/" and not nodes.get(path, {}).get("compatible"):
+        path = path.rsplit("/", 1)[0] or "/"
+    return path
+
+
+def links_of(path: str, nodes: dict) -> set[str]:
+    """The devices a node needs: its phys, and the devices at the far end of
+    its OF-graph endpoints (an HDMI encoder's display controller)."""
+    # a phy given as a port child (usb2phy@8000/host-port) is its device's
+    out = {device_of(p, nodes) for p in nodes[path]["phys"]}
+    for p, n in nodes.items():
+        if p.startswith(path + "/") and n["remote"]:
+            out |= {device_of(r, nodes) for r in n["remote"]}
+    out.discard(path)
+    return out
+
+
+# ---------------------------------------------------------------- classify --
+
+def classify(compatibles: list[str], idx: dict[str, str], path: str = "") -> str | None:
+    """What a node is, from its binding's directory and its compatible: a
+    feature (hdmi, gpu, ethernet, mmc, ...), a support node a feature needs
+    ("display", "phy", "i2s"), or None."""
+    binding = next((idx[c] for c in compatibles if c in idx), None)
+    if binding is None:
+        return None
+    b, c = binding.lower(), " ".join(compatibles).lower()
+    name = path.rsplit("/", 1)[-1].split("@")[0].lower()
+    top = b.split("/")[0]
+    if "phy" in c.replace("phy-", "") and top in ("display", "phy") or name.endswith("phy"):
+        return "phy"  # an HDMI or DSI PHY is what HDMI needs, not HDMI
+    if name.startswith("npu") or "npu" in c:
+        return "npu"  # Vivante cores bind under gpu/
+    if top == "sound" and "hdmi" in name:
+        return "hdmi_audio"  # the HDMI sound card (simple-audio-card)
+    if top == "rng":
+        return "rng"
+    if top == "ufs":
+        return "ufs"
+    if top == "spi" and any(k in c for k in ("sfc", "qspi", "fspi")):
+        return "spi_flash"
+    if top == "display":
+        if "hdmi" in b or "hdmi" in c:
+            return "hdmi_rx" if ("receiver" in c or "hdmirx" in c or "hdmi-rx" in c or "/media/" in b) else "hdmi"
+        if "dsi" in b or "dsi" in c:
+            return "dsi"
+        if re.search(r"(^|[-/,])e?dp([-.]|$)", b) or re.search(r"[-,]e?dp\b", c):
+            return "dp"
+        return "display"
+    if top == "gpu":
+        return "gpu"
+    if top == "npu" or "rknn" in c or "npu" in b.split("/")[-1]:
+        return "npu"
+    if top == "accel":
+        return "npu"
+    if top == "net" and not any(k in b for k in ("wireless", "can", "bluetooth", "dsa", "mdio", "phy")):
+        return "ethernet"
+    if top == "mmc":
+        return "mmc"
+    if top == "usb":
+        if any(k in c for k in ("dwc3", "xhci")):
+            return "usb3"
+        if any(k in c for k in ("ehci", "ohci")):
+            return "usb2"
+        return "usb_otg" if any(k in c for k in ("musb", "dwc2", "otg")) else None
+    if top == "pci":
+        return None if c.endswith("-ep") or "-ep " in c or name.endswith("-ep") else "pcie"
+    if top == "ata":
+        return "sata"
+    if top == "media":
+        if any(k in c for k in ("hdmirx", "hdmi-rx")):
+            return "hdmi_rx"
+        if any(k in c for k in ("vepu", "encoder", "-enc")):
+            return "venc"
+        if any(k in c for k in ("vdec", "decoder", "video-engine", "vdpu", "-vpu", "av1")):
+            return "vdec"
+        if any(k in c for k in ("csi", "isp", "vicap", "cif")):
+            return "camera"
+        return None
+    if top == "iio" and "/adc/" in b:
+        return "adc"
+    if top == "thermal":
+        return "thermal"
+    if top == "sound":
+        if "analog" in c or "dai" in c or any(k in c for k in ("i2s", "spdif", "sai")):
+            return "i2s"  # parts a codec needs
+        return "audio_codec" if "codec" in c and "hdmi" not in c else None
+    if top == "phy":
+        return "phy"
+    return None
+
+
+SUPPORT = {"display", "phy", "i2s", "iommu"}
+# the hand maps' ids that a derived kind stands for
+KIND_OF = {"hdmi": "hdmi", "hdmi_rx": "hdmi_rx", "dp": "dp", "edp": "dp", "dsi": "dsi", "gpu": "gpu", "vdec": "vdec",
+           "venc": "venc", "npu": "npu", "ethernet": "ethernet", "pcie": "pcie", "pcie2": "pcie", "pcie3": "pcie",
+           "sata": "sata", "usb3": "usb3", "usb2": "usb2", "emmc": "mmc", "sd": "mmc", "sdio_wifi": "mmc",
+           "thermal": "thermal", "adc": "adc", "audio_codec": "audio_codec", "camera": "camera",
+           "hdmi_audio": "hdmi_audio", "spi_flash": "spi_flash", "rng": "rng", "ufs": "ufs"}
+
+
+# ------------------------------------------------------------------ derive --
+
+def compile_blob(kernel: Path, dts: Path) -> bytes:
+    """The DTB of a board, compiled as `make dtbs` would (as dts.compile_dts)."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        pp, dtb = Path(td) / "b.pp", Path(td) / "b.dtb"
+        subprocess.run(["cc", "-E", "-nostdinc", "-undef", "-D__DTS__", "-x", "assembler-with-cpp",
+                        "-I", str(kernel / "scripts/dtc/include-prefixes"), "-I", str(dts.parent), str(dts), "-o", str(pp)],
+                       check=True, capture_output=True)
+        subprocess.run(["dtc", "-q", "-@", "-I", "dts", "-O", "dtb", "-o", str(dtb), str(pp)], check=True, capture_output=True)
+        return dtb.read_bytes()
+
+
+def derive_soc(soc_paths: set[str], trees: list[dict], idx: dict[str, str]) -> list[dict]:
+    """Every feature node of the SoC (paths every board of it has), with
+    the nodes it needs: its links on any of the SoC's boards (a board wires
+    HDMI to the display controller in its own tree), followed through
+    display nodes (Allwinner's HDMI reaches the mixer through the TCON)."""
+    nodes = trees[0]["nodes"]
+    out = []
+    for p in sorted(soc_paths):
+        if p not in nodes or not nodes[p]["compatible"]:
+            continue
+        kind = classify(nodes[p]["compatible"], idx, p)
+        if not kind or kind in SUPPORT:
+            continue
+        need, todo = set(), [p]
+        while todo:
+            q = todo.pop()
+            for t in trees:
+                if q in t["nodes"]:
+                    for d in links_of(q, t["nodes"]) & soc_paths:
+                        if d != p and d not in need:
+                            need.add(d)
+                            if classify(t["nodes"][d]["compatible"], idx, d) == "display":
+                                todo.append(d)
+        out.append({"kind": kind, "node": p, "needs": sorted(need)})
+    return out
+
+
+# ----------------------------------------------------------------- compare --
+
+def _kind_of(fid: str) -> str | None:
+    if fid in KIND_OF:
+        return KIND_OF[fid]
+    for k in ("hdmi_in", "hdmirx"):
+        if fid.startswith(k):
+            return "hdmi_rx"
+    for k, v in (("hdmi_audio", "hdmi_audio"), ("hdmi", "hdmi"), ("pcie", "pcie"), ("dp", "dp"), ("usb3", "usb3"), ("usb2", "usb2")):
+        if fid.startswith(k):
+            return v
+    return None
+
+
+def compare(fm: dict, derived: list[dict], labels: dict[str, str], soc_paths: set[str]) -> dict:
+    """The hand map's SoC-level features against the derived ones, by the
+    feature's own node: found or not, same kind or not, and how many of the
+    nodes it needs the links found."""
+    def path(label):
+        return next((labels[n] for n in label.split("|") if n in labels), None)
+    by_node = {d["node"]: d for d in derived}
+    rows, used = [], set()
+    for f in fm["features"]:
+        if "board_node" in f:
+            rows.append({"feature": f["id"], "status": "rule"})
+            continue
+        sets = [f["requires"]] if "requires" in f else f.get("any_of", [])
+        for s in sets:
+            primary, deps = path(s[0]), {path(l) for l in s[1:]} - {None}
+            want = _kind_of(f["id"])
+            row = {"feature": f["id"], "label": s[0], "node": primary}
+            if primary is None or primary not in soc_paths:
+                row["status"] = "board"  # its own node is a board-level one (hdmi_sound, a sound card)
+            elif primary not in by_node:
+                row["status"] = "missed"
+            else:
+                d = by_node[primary]
+                used.add(primary)
+                row["status"] = "kind" if want and d["kind"] != want else "found"
+                row["derived_kind"] = d["kind"]
+                need = set(d["needs"])
+                row["deps_hand"], row["deps_found"] = len(deps), len(deps & need)
+                row["deps_missed"] = sorted(deps - need)
+                row["deps_extra"] = sorted(need - deps)
+            rows.append(row)
+    extra = [d for d in derived if d["node"] not in used]
+    return {"rows": rows, "extra": extra}
+
+
+def run_derive(root: Path, cache: Path) -> int:
+    """`python -m sbcml derive`: derive every SoC with a hand map at the
+    latest release and say how close the derived maps come."""
+    import json
+    from .judge import covers, load_cache, specific_roots
+    from .build import is_sbc
+    tags, data = load_cache(cache)
+    tag = tags[-1]
+    latest = data[tag]
+    idx = bindings_index(bindings_checkout(root / "work/bindings", tag))
+    K.checkout(root / "work/linux", tag)
+    claimed = specific_roots(root / "features")
+    report, totals = {}, {"found": 0, "kind": 0, "missed": 0, "deps_hand": 0, "deps_found": 0, "extra": 0}
+    for fpath in sorted((root / "features").glob("*.yaml")):
+        fm = yaml.safe_load(fpath.read_text())
+        if fm["soc"] == "other":
+            continue
+        roots = fm["root_compatible"] if isinstance(fm["root_compatible"], list) else [fm["root_compatible"]]
+        boards = {k: b for k, b in latest["boards"].items() if covers(roots, b, claimed) and is_sbc(b)}
+        if not boards:
+            continue
+        # the SoC's own nodes: those every board of it has
+        soc_paths = set.intersection(*({p for p in b["nodes"]} for b in boards.values()))
+        ref = sorted(boards)[0]
+        trees = []
+        for dts in sorted(boards):
+            try:
+                trees.append(tree_links(compile_blob(root / "work/linux", root / "work/linux/arch/arm64/boot/dts" / dts)))
+            except subprocess.CalledProcessError:
+                continue
+        derived = derive_soc(soc_paths, trees, idx)
+        r = compare(fm, derived, trees[0]["labels"], soc_paths)
+        report[fm["soc"]] = {"reference": ref, **r}
+        for row in r["rows"]:
+            if row["status"] in ("found", "kind", "missed"):
+                totals[row["status"]] += 1
+            totals["deps_hand"] += row.get("deps_hand", 0)
+            totals["deps_found"] += row.get("deps_found", 0)
+        totals["extra"] += len(r["extra"])
+        st = {s: sum(1 for x in r["rows"] if x["status"] == s) for s in ("found", "kind", "missed", "board", "rule")}
+        print(f"{fm['soc']:7} found {st['found']:2}  other kind {st['kind']}  missed {st['missed']}  "
+              f"(board-level {st['board']}, rules {st['rule']})  derived but not in the hand map: {len(r['extra'])}")
+        for x in r["rows"]:
+            if x["status"] in ("kind", "missed") or x.get("deps_missed"):
+                print(f"         {x['feature']:12} {x['status']:6} {x.get('label')} -> {x.get('node')}"
+                      f"{'  derived ' + x['derived_kind'] if x.get('derived_kind') else ''}"
+                      f"{'  needs not found: ' + ', '.join(x['deps_missed']) if x.get('deps_missed') else ''}")
+        for d in r["extra"]:
+            print(f"         + {d['kind']:12} {d['node']}")
+    soc_feats = totals["found"] + totals["kind"] + totals["missed"]
+    print(f"\nSoC-level features in the hand maps: {soc_feats}; derived with the same node: "
+          f"{totals['found'] + totals['kind']} ({(totals['found'] + totals['kind']) / max(soc_feats, 1):.0%}), "
+          f"same kind too: {totals['found']} ({totals['found'] / max(soc_feats, 1):.0%}); "
+          f"needed nodes found by links: {totals['deps_found']}/{totals['deps_hand']} "
+          f"({totals['deps_found'] / max(totals['deps_hand'], 1):.0%}); derived features the hand maps lack: {totals['extra']}")
+    (root / "work/derive-report.json").write_text(json.dumps(report, indent=1))
+    return 0

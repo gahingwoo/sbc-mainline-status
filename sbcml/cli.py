@@ -199,6 +199,8 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--refresh", action="store_true", help="re-fetch the apt index")
     b.set_defaults(fn=cmd_build)
 
+    dv = sub.add_parser("derive", help="derive feature maps from the kernel and compare with features/*.yaml")
+    dv.set_defaults(fn=lambda a: __import__("sbcml.derive", fromlist=["run_derive"]).run_derive(ROOT, CACHE))
     r = sub.add_parser("render", help="render the static site from data/boards.json")
     r.add_argument("--out", help="output directory (default: site/)")
     r.add_argument("--report-url", help="where readers report a wrong result (e.g. the repo's new-issue URL)")
