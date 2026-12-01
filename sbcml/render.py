@@ -941,7 +941,7 @@ class Site:
 
     @staticmethod
     def card(cid: str, title: str, body: str, count: str = "") -> str:
-        c = f'<span class="count">{e(count)}</span>' if count else ""
+        c = f'<span class="pf-v6-c-badge pf-m-read count">{e(count)}</span>' if count else ""
         return (f'<section class="section" id="{e(cid)}" aria-labelledby="{e(cid)}-title"><div class="pf-v6-c-card">'
                 f'<div class="pf-v6-c-card__title"><h2 class="pf-v6-c-card__title-text" id="{e(cid)}-title">{e(title)}{c}</h2></div>'
                 f'<div class="pf-v6-c-card__body">{body}</div></div></section>')
