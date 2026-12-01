@@ -88,7 +88,7 @@ its device trees differ from mainline).
 
 ## How it stays current
 
-`.github/workflows/update.yml` runs every day and needs nobody. It scans any
+`.github/workflows/update.yml` runs twice a day and needs nobody. It scans any
 kernel release not yet in `cache/` (released tags never change, so each is
 scanned once), reads armbian/build and the Armbian apt index again, rebuilds
 `boards.json`, commits what changed and publishes the site to GitHub Pages.

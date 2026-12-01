@@ -1,4 +1,4 @@
-# Daily: scan any new kernel release, re-read Armbian, rebuild boards.json,
+# Twice a day: scan any new kernel release, re-read Armbian, rebuild boards.json,
 # commit what changed, and publish the site to GitHub Pages.
 #
 # Meant to run with nobody watching: a tag that cannot be fetched is retried
@@ -12,7 +12,7 @@ name: Update
 
 on:
   schedule:
-    - cron: "17 4 * * *"
+    - cron: "17 4,16 * * *"
   workflow_dispatch:
   push:
     branches: [main]
