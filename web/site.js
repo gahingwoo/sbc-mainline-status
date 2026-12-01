@@ -974,7 +974,7 @@
   function cell(b, key) {
     if (key.indexOf('f:') !== 0) return b.cells[key];
     var v = b.levels[key];
-    if (!v) return '';
+    if (!v) return '<span class="hint">' + data.not_listed + '</span>';
     var lvl = v[0], icon = data.icons[lvl] ? '<span class="status-icon">' + data.icons[lvl] + '</span>' : '';
     var since = v[1] ? '<span class="hint">' + data.since.replace('{tag}', v[1]) + '</span>' : '';
     return '<span class="level-text level-' + lvl + '">' + icon + data.levels[lvl] + '</span>' + since;

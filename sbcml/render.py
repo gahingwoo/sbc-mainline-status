@@ -65,6 +65,7 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "Vendor", "filter_armbian": "Armbian support", "filter_search": "Search",
         "filter_cover": "Mainline covers Armbian", "cover_opts": {"covers": "Covers", "missing": "Missing features", "unknown": "Cannot say"},
         "cov_term": "Mainline covers Armbian",
+        "vendor_notes": {"broadcom": "Most Raspberry Pi users run the Raspberry Pi kernel (github.com/raspberrypi/linux), not mainline; so does Armbian's Raspberry Pi image. This page is about mainline: what runs without that kernel."},
         "drv_line": "Drivers: {items}.", "drv_item": "{what} {driver}", "drv_mesa": "Mesa {v} on for {model}", "drv_mesa_first": "Mesa {v} or earlier for {model}",
         "drv_mesa_npu": "Mesa {v} on, through Teflon", "drv_video": "video is V4L2: players use it through GStreamer or FFmpeg, not Mesa",
         "drv_row": "Kernel drivers",
@@ -107,7 +108,7 @@ T = {
         "compare_pick": "Boards", "compare_slot": "Board {n}", "compare_none": "Choose a board",
         "compare_only_diff": "Only show rows that differ", "compare_empty": "Choose at least two boards to compare.",
         "compare_this": "Compare with other boards", "compare_sec": {"summary": "Summary", "chip": "SoC", "features": "Features in mainline {tag}", "armbian": "Armbian"},
-        "compare_since": "since {tag}", "compare_branches": "Branches",
+        "compare_since": "since {tag}", "compare_branches": "Branches", "compare_not_listed": "not listed for this SoC",
         "meta_compare": "Compare single-board computers side by side: SoC, mainline Linux support per feature, Armbian.",
         "spec": "SoC spec",
         "spec_note": "Read from the device trees in mainline {tag}: CPU and caches from the cpu nodes and their OPP tables (from {board} and the others of each SoC); the rest counts controllers that at least one board with that SoC enables. A dash means the trees have no such node: the chip may have it, the kernel does not describe it yet. Hover a value for the nodes it came from. Process, memory and power are not in the kernel, so not here.",
@@ -306,6 +307,7 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "厂商", "filter_armbian": "Armbian 支持", "filter_search": "搜索",
         "filter_cover": "主线覆盖 Armbian", "cover_opts": {"covers": "已覆盖", "missing": "还差功能", "unknown": "无法判断"},
         "cov_term": "主线覆盖 Armbian",
+        "vendor_notes": {"broadcom": "大多数树莓派用户用的是树莓派自己的内核（github.com/raspberrypi/linux），不是主线；Armbian 的树莓派镜像也用它。本页只看主线：不用那个内核时能用什么。"},
         "drv_line": "驱动：{items}。", "drv_item": "{what} {driver}", "drv_mesa": "Mesa {v} 起支持 {model}", "drv_mesa_first": "Mesa {v} 或更早就支持 {model}",
         "drv_mesa_npu": "Mesa {v} 起，经由 Teflon", "drv_video": "视频走 V4L2，播放器经由 GStreamer 或 FFmpeg 使用，和 Mesa 无关",
         "drv_row": "内核驱动",
@@ -348,7 +350,7 @@ T = {
         "compare_pick": "板子", "compare_slot": "板子 {n}", "compare_none": "选择板子",
         "compare_only_diff": "只显示不一样的行", "compare_empty": "至少选两块板子才能对比。",
         "compare_this": "和其他板子对比", "compare_sec": {"summary": "概要", "chip": "芯片", "features": "主线 {tag} 的功能", "armbian": "Armbian"},
-        "compare_since": "{tag} 起", "compare_branches": "分支",
+        "compare_since": "{tag} 起", "compare_branches": "分支", "compare_not_listed": "这颗芯片的功能表里没有这项",
         "meta_compare": "把单板电脑并排对比：芯片、每个功能的主线 Linux 支持、Armbian。",
         "spec": "芯片规格",
         "spec_note": "从主线 {tag} 的设备树读出：CPU 和缓存来自 cpu 节点和它们的 OPP 表（每颗芯片取 {board} 等板子的设备树），其余是至少一块用这颗芯片的板子启用了的控制器个数。“—”表示设备树里没有这样的节点：芯片可能有，只是内核还没描述。鼠标停在数值上可以看到它来自哪些节点。制程、内存、功耗不在内核里，所以这里没有。",
@@ -575,7 +577,7 @@ SITE_URL = "https://sbc-mainline.gahingwoo.com/"
 OG_CARD = ("assets/og-card.png", 1200, 630)
 # PatternFly 6 expandable nav: a down chevron, turned -180deg when open.
 ICON_NAV_TOGGLE = _SORT["angle-down"]
-VENDOR_NAMES = {"rockchip": "Rockchip", "allwinner": "Allwinner", "amlogic": "Amlogic"}
+VENDOR_NAMES = {"rockchip": "Rockchip", "allwinner": "Allwinner", "amlogic": "Amlogic", "broadcom": "Broadcom"}
 
 
 # What a reader asks for, mapped to the feature ids of every SoC map. A board
@@ -692,7 +694,8 @@ class Site:
     def soc_vendor(self, soc: str) -> str:
         for b in self.d["boards"]:
             if b["soc_family"] == soc:
-                return next((c.split(",")[0] for c in reversed(b["compatible"]) if "," in c), "other")
+                maker = next((c.split(",")[0] for c in reversed(b["compatible"]) if "," in c), "other")
+                return {"brcm": "broadcom"}.get(maker, maker)
         return "other"
 
     def socs(self) -> list[str]:
@@ -1928,7 +1931,8 @@ class Site:
                             "url": self.page_path(lang, f"board/{b['id']}/"), "cells": cells, "levels": levels}
         secs = [{"title": t["compare_sec"][k].format(tag=self.tag), "rows": [[rk, rl] for rk, rl in v]} for k, v in rows.items()]
         return {"sections": secs, "boards": out, "icons": LEVEL_ICON,
-                "levels": {k: v or t["no_node"] for k, v in t["levels"].items()}, "since": t["compare_since"]}
+                "levels": {k: v or t["no_node"] for k, v in t["levels"].items()}, "since": t["compare_since"],
+                "not_listed": t["compare_not_listed"]}
 
     def compare(self, lang: str) -> None:
         t, rel = T[lang], "compare/"
@@ -2215,8 +2219,10 @@ class Site:
                         f'<td class="pf-v6-c-table__td" data-label="{e(t["col_armbian_n"])}">{arm}</td>'
                         f'<td class="pf-v6-c-table__td" data-label="{e(t["col_first"])}">{e(first)}</td></tr>')
         th = "".join(f'<th class="pf-v6-c-table__th" scope="col">{e(t[c])}</th>' for c in ["col_soc", "col_boards_n", "col_armbian_n", "col_first"])
+        extra = t["vendor_notes"].get(vendor)
         table = (f'<p class="card-note">{e(t["vendor_note"].format(vendor=vname))}</p>'
-                 f'<table class="pf-v6-c-table pf-m-compact pf-m-grid-md" aria-label="{e(vname)}">'
+                 + (f'<p class="card-note">{e(extra)}</p>' if extra else "")
+                 + f'<table class="pf-v6-c-table pf-m-compact pf-m-grid-md" aria-label="{e(vname)}">'
                  f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr">{th}</tr></thead>'
                  f'<tbody class="pf-v6-c-table__tbody">{"".join(rows)}</tbody></table>')
         # Compare SoCs: features as rows (in the order the maps give them,
