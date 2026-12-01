@@ -117,7 +117,7 @@ T = {
         "vs_note": "Each feature judged the same way on mainline's device tree and on the device tree each Armbian branch ships for this board ({dtb}), with that kernel's own drivers. A marked cell differs from mainline. On edge and current that is Armbian's patches; on a vendor kernel it is often only that its tree is written another way, and where it has no node that mainline has the cell says not comparable.",
         "vs_only_diff": "Only show rows that differ from mainline", "vs_differs": "Differs from mainline",
         "vs_vendor_note": "approximate: a different device tree", "vs_na": "not comparable", "vs_na_title": "The vendor tree has no node where mainline has one: it is written another way, so this says nothing either way", "why_link": "Why: go to the reason",
-        "vs_partial": "Why these are Partial", "vs_partial_note": "For each Armbian cell marked Partial, the node the feature needs that this branch's device tree leaves out or disables, or that no driver in its kernel claims. On edge and current, mainline-based kernels, that is a real gap in the tree. On a vendor kernel it only says the mainline description does not fit: vendor trees are written another way, so the hardware may well work there.",
+        "vs_partial": "Why Partial or not comparable", "vs_partial_note": "For each Armbian cell marked Partial, the node the feature needs that this branch's device tree leaves out or disables, or that no driver in its kernel claims. On edge and current, mainline-based kernels, that is a real gap in the tree. On a vendor kernel it only says the mainline description does not fit: vendor trees are written another way, so the hardware may well work there. Not comparable: mainline has the feature's node and the vendor tree has nothing at that place; the reason names the node and where mainline has it, so it can be looked for.",
         "view_source": "Show", "src_mainline": "Mainline {tag}", "src_branch": "Armbian {branch}",
         "armbian_view_note": "What Armbian's {branch} kernel package ships for each board: its own device tree, judged by the same rules, with the drivers that package builds. Boards Armbian does not build on {branch} are left out.",
         "armbian_view_none": "No board with this SoC has an Armbian {branch} kernel to check.", "col_kernel": "Kernel",
@@ -245,7 +245,7 @@ T = {
         "vs_note": "每个功能用同样的方法分别判定：主线的设备树，以及 Armbian 每个分支为这块板子打包的设备树（{dtb}），驱动按那个内核实际编译的算。标记的格子和主线不同。edge 和 current 上是 Armbian 的补丁造成的；vendor 内核上往往只是设备树写法不同，主线有、vendor 设备树里没有的节点，格子里写“无法对比”。",
         "vs_only_diff": "只显示和主线不一样的行", "vs_differs": "和主线不同",
         "vs_vendor_note": "近似：设备树是另一套", "vs_na": "无法对比", "vs_na_title": "主线有这个节点，vendor 设备树里没有：它的写法不同，所以说明不了有没有这个功能", "why_link": "原因：跳到下面的说明",
-        "vs_partial": "为什么是部分", "vs_partial_note": "Armbian 每个标为部分的格子：这个功能需要的节点，在这个分支的设备树里没有或没启用，或者它的内核里没有驱动匹配。edge 和 current 是基于主线的内核，这是设备树里真实的缺口；vendor 内核只说明主线的描述方式对不上，vendor 设备树的写法不同，硬件在那边很可能是能用的。",
+        "vs_partial": "为什么是部分或无法对比", "vs_partial_note": "Armbian 每个标为部分的格子：这个功能需要的节点，在这个分支的设备树里没有或没启用，或者它的内核里没有驱动匹配。edge 和 current 是基于主线的内核，这是设备树里真实的缺口；vendor 内核只说明主线的描述方式对不上，vendor 设备树的写法不同，硬件在那边很可能是能用的。无法对比：主线有这个功能的节点，vendor 设备树在对应位置什么也没有；原因里写出缺的节点和它在主线里的路径，可以自己去找。",
         "view_source": "查看", "src_mainline": "主线 {tag}", "src_branch": "Armbian {branch}",
         "armbian_view_note": "Armbian {branch} 内核包给每块板子带的东西：它自己的设备树，用同样的规则判断，驱动看这个包实际编进去的。Armbian 没有 {branch} 内核的板子不列出。",
         "armbian_view_none": "这个 SoC 的板子都没有可以检查的 Armbian {branch} 内核。", "col_kernel": "内核",
@@ -1000,7 +1000,10 @@ class Site:
                     # a vendor tree that lacks the node mainline has is written
                     # another way, not known to lack the feature
                     if na:
-                        return f'<td class="pf-v6-c-table__td level-na" title="{e(t["vs_na_title"])}">{e(t["vs_na"])}</td>'
+                        text = e(t["vs_na"])
+                        if why:  # links to which node it lacks, as Partial links to its reason
+                            text = f'<a class="why-link" href="#{e(why)}" title="{e(t["why_link"])}">{text}</a>'
+                        return f'<td class="pf-v6-c-table__td level-na" title="{e(t["vs_na_title"])}">{text}</td>'
                     return '<td class="pf-v6-c-table__td"></td>'
                 icon = f'<span class="status-icon">{LEVEL_ICON[lvl]}</span>' if lvl in LEVEL_ICON else ""
                 mark = f' title="{e(t["vs_differs"])}"' if differs else ""
@@ -1017,7 +1020,8 @@ class Site:
                     d = (lv or "absent") != ml
                     any_diff |= d
                     na = bool(v.get("vendor_kernel")) and (lv or "absent") == "absent" and ml != "absent"
-                    cells += vcell(lv, d and not na, f'why-{br}-{f["id"]}', na)
+                    has_why = f["id"] in v.get("problems", {})
+                    cells += vcell(lv, d and not na, f'why-{br}-{f["id"]}' if has_why else None, na)
                 ml_cell = vcell(ml, False, "why-mainline-" + f["id"])
                 vrows.append(f'<tr class="pf-v6-c-table__tr"{" data-differs" if any_diff else ""}><th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="row">{e(fname(f, lang))}</th>'
                              f'{ml_cell}{cells}</tr>')

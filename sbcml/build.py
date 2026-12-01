@@ -273,8 +273,24 @@ def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str
                 paths = data[tags[-1]]["boards"].get(dts, {}).get("labels", {})
                 results = {f["id"]: judge_feature(f, board, pk["drivers"], paths) for f in feature_maps[soc]["features"]}
                 v["features"] = {fid: r["level"] for fid, r in results.items()}
-                # why each Partial is partial, as mainline's features carry it
-                problems = {fid: r["problems"] for fid, r in results.items() if r["level"] == "partial" and r["problems"]}
+                # Why each Partial is partial, as mainline's features carry it;
+                # and where this tree lacks a feature mainline has, which node
+                # it lacks and where mainline has it, so a reader can check.
+                ml = judged[soc]["boards"].get(dts, {})
+                problems = {}
+                for fid, r in results.items():
+                    if r["level"] == "partial" and r["problems"]:
+                        problems[fid] = r["problems"]
+                    elif r["level"] == "absent":
+                        m = ml.get(fid, {}).get(tags[-1], {})
+                        if m.get("level", "absent") == "absent":
+                            continue  # mainline lacks it too: nothing to explain
+                        if m.get("node"):  # a board-level rule matched this node in mainline
+                            problems[fid] = [{"kind": "nomatch", "node": m["node"]}]
+                        else:
+                            problems[fid] = [dict(p, path=paths[p["node"]]) if p["node"] in paths else p
+                                             for p in r["problems"] if p["kind"] == "missing"]
+                problems = {fid: ps for fid, ps in problems.items() if ps}
                 if problems:
                     v["problems"] = problems
     return warnings
