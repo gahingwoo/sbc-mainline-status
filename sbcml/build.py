@@ -14,7 +14,7 @@ from pathlib import Path
 
 import yaml
 
-from .armbian import armbian_commit, board_inventory, family_branches, kernel_versions
+from .armbian import armbian_commit, board_inventory, family_branch, kernel_versions
 from .judge import LEVELS, judge_soc, load_cache, since
 from .match import match_boards
 
@@ -40,10 +40,9 @@ def _changes(cells: dict, tags: list[str]) -> list[list[str]]:
 
 def _armbian_record(board: str, info: dict, armbian: Path, kv: dict, tags: list[str]) -> dict:
     v = info["BOARD_TOP_LEVEL_VARS"]
-    fam = family_branches(armbian, str(v.get("BOARDFAMILY", "")))
     branches = {}
     for br in info["BOARD_POSSIBLE_BRANCHES"]:
-        f = fam.get(br, {})
+        f = family_branch(armbian, str(v.get("BOARDFAMILY", "")), br)
         lf = f.get("LINUXFAMILY")
         pkg = f"linux-image-{br}-{lf}" if lf else None
         apt = kv.get(pkg) if pkg else None

@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from sbcml.armbian import family_branches, kernel_versions
+from sbcml.armbian import _family_entries, family_branch, kernel_versions
 
 COMMON = """\
 # shared include
@@ -47,6 +47,7 @@ esac
 
 class FamilyBranches(unittest.TestCase):
     def setUp(self):
+        _family_entries.cache_clear()
         self.tmp = tempfile.TemporaryDirectory()
         fams = Path(self.tmp.name) / "config/sources/families"
         (fams / "include").mkdir(parents=True)
@@ -58,24 +59,29 @@ class FamilyBranches(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_include_then_own_blocks(self):
-        b = family_branches(self.root, "myfam")
-        self.assertEqual(b["current"], {"KERNEL_MAJOR_MINOR": "6.18", "LINUXFAMILY": "rockchip64"})
-        self.assertEqual(b["edge"]["KERNEL_MAJOR_MINOR"], "7.0")
+        self.assertEqual(family_branch(self.root, "myfam", "current"), {"KERNEL_MAJOR_MINOR": "6.18", "LINUXFAMILY": "rockchip64"})
+        self.assertEqual(family_branch(self.root, "myfam", "edge")["KERNEL_MAJOR_MINOR"], "7.0")
 
     def test_default_linuxfamily_is_boardfamily_and_nested_case_ignored(self):
-        self.assertEqual(family_branches(self.root, "myfam")["vendor"],
-                         {"KERNEL_MAJOR_MINOR": "6.1", "LINUXFAMILY": "myfam"})
+        self.assertEqual(family_branch(self.root, "myfam", "vendor"), {"KERNEL_MAJOR_MINOR": "6.1", "LINUXFAMILY": "myfam"})
 
     def test_multi_label(self):
-        b = family_branches(self.root, "myfam")
-        self.assertEqual(b["legacy"], b["oldlts"])
-        self.assertEqual(b["oldlts"]["LINUXFAMILY"], "rk35xx")
+        self.assertEqual(family_branch(self.root, "myfam", "legacy"), family_branch(self.root, "myfam", "oldlts"))
+        self.assertEqual(family_branch(self.root, "myfam", "oldlts")["LINUXFAMILY"], "rk35xx")
 
-    def test_non_branch_case_ignored(self):
-        self.assertNotIn("rk3399", family_branches(self.root, "myfam"))
+    def test_glob_label_and_later_file_overrides(self):
+        # armbian/build rockchip-rk3588.conf, 2026-11: `vendor*)` after the common include
+        (self.root / "config/sources/families/globfam.conf").write_text(
+            'source "${BASH_SOURCE%/*}/include/common.inc"\n'
+            "case $BRANCH in\n\tvendor*)\n\t\tLINUXFAMILY=rk35xx\n\t\t;;\n"
+            '\t"edge")\n\t\tdeclare -g KERNEL_MAJOR_MINOR="7.3"\n\t\t;;\nesac\n')
+        self.assertEqual(family_branch(self.root, "globfam", "vendor")["LINUXFAMILY"], "rk35xx")
+        self.assertEqual(family_branch(self.root, "globfam", "vendor-6.12")["LINUXFAMILY"], "rk35xx")
+        self.assertEqual(family_branch(self.root, "globfam", "edge"), {"KERNEL_MAJOR_MINOR": "7.3", "LINUXFAMILY": "rockchip64"})
 
-    def test_unknown_family(self):
-        self.assertEqual(family_branches(self.root, "nope"), {})
+    def test_unmatched_branch_and_unknown_family(self):
+        self.assertEqual(family_branch(self.root, "myfam", "rk3399"), {})
+        self.assertEqual(family_branch(self.root, "nope", "edge"), {})
 
 
 class AptIndex(unittest.TestCase):

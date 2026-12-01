@@ -8,6 +8,8 @@ they change the board file format.
 
 from __future__ import annotations
 
+import fnmatch
+import functools
 import gzip
 import json
 import re
@@ -47,24 +49,26 @@ def armbian_commit(armbian: Path) -> str:
 
 _SOURCE_RE = re.compile(r'^\s*source\s+"\$\{BASH_SOURCE%/\*\}/([^"]+)"', re.M)
 _CASE_RE = re.compile(r'^\s*case\s+"?\$\{?BRANCH\}?"?\s+in\s*$')
-_LABEL_RE = re.compile(r"^\s*([\w|\s]+)\)\s*(?:#.*)?$")
+# A case label is a list of glob patterns: `current)`, `legacy | oldlts)`, `vendor*)`.
+_LABEL_RE = re.compile(r"""^\s*([\w*?\[\].\-|\s"']+)\)\s*(?:#.*)?$""")
 _ASSIGN_RE = re.compile(r'^\s*(?:declare\s+-g\s+)?(LINUXFAMILY|KERNEL_MAJOR_MINOR)="?([\w.+-]+)"?')
 
 
-def _parse_family_file(path: Path, out: dict[str, dict], top: dict) -> None:
+def _parse_family_file(path: Path, entries: list, top: dict) -> None:
+    """Append (patterns, key, value) in the order bash would apply them."""
     text = path.read_text(errors="replace")
     for inc in _SOURCE_RE.findall(text):
         p = path.parent / inc
         if p.exists():
-            _parse_family_file(p, out, top)
+            _parse_family_file(p, entries, top)
     depth = 0          # nesting of `case` inside a BRANCH block
-    branches: list[str] | None = None
+    patterns: list[str] | None = None
     in_branch_case = False
     for line in text.splitlines():
         s = line.split("#", 1)[0] if not line.lstrip().startswith("#") else ""
         if not in_branch_case:
             if _CASE_RE.match(s):
-                in_branch_case, branches, depth = True, None, 0
+                in_branch_case, patterns, depth = True, None, 0
                 continue
             m = _ASSIGN_RE.match(s)
             if m and not line.startswith((" ", "\t")):
@@ -74,28 +78,42 @@ def _parse_family_file(path: Path, out: dict[str, dict], top: dict) -> None:
             depth += 1
         elif re.match(r"^\s*esac\b", s):
             if depth == 0:
-                in_branch_case, branches = False, None
+                in_branch_case, patterns = False, None
             else:
                 depth -= 1
         elif depth == 0 and (m := _LABEL_RE.match(s)):
-            branches = [b.strip() for b in m.group(1).split("|") if b.strip()]
+            patterns = [b.strip().strip("\"'") for b in m.group(1).split("|") if b.strip()]
         elif depth == 0 and s.strip() == ";;":
-            branches = None
-        elif branches and (m := _ASSIGN_RE.match(s)):
-            for b in branches:
-                out.setdefault(b, {})[m.group(1)] = m.group(2)
+            patterns = None
+        elif patterns and (m := _ASSIGN_RE.match(s)):
+            entries.append((patterns, m.group(1), m.group(2)))
 
 
-def family_branches(armbian: Path, boardfamily: str) -> dict[str, dict]:
-    """{branch: {"LINUXFAMILY": ..., "KERNEL_MAJOR_MINOR": ...}} for a BOARDFAMILY."""
+@functools.lru_cache(maxsize=None)
+def _family_entries(armbian: Path, boardfamily: str) -> tuple[tuple, dict] | None:
     fam = armbian / "config/sources/families" / f"{boardfamily}.conf"
     if not fam.exists():
-        return {}
-    out: dict[str, dict] = {}
+        return None
+    entries: list = []
     top: dict[str, str] = {}
-    _parse_family_file(fam, out, top)
-    for vals in out.values():
-        vals.setdefault("LINUXFAMILY", top.get("LINUXFAMILY", boardfamily))
+    _parse_family_file(fam, entries, top)
+    return tuple(entries), top
+
+
+def family_branch(armbian: Path, boardfamily: str, branch: str) -> dict:
+    """{"LINUXFAMILY": ..., "KERNEL_MAJOR_MINOR": ...} for one branch of a
+    BOARDFAMILY, applying every matching case label in file order, as bash
+    would.  {} when no case label in the family matches the branch."""
+    parsed = _family_entries(armbian, boardfamily)
+    if parsed is None:
+        return {}
+    entries, top = parsed
+    out: dict[str, str] = {}
+    for patterns, key, value in entries:
+        if any(fnmatch.fnmatchcase(branch, p) for p in patterns):
+            out[key] = value
+    if out:
+        out.setdefault("LINUXFAMILY", top.get("LINUXFAMILY", boardfamily))
     return out
 
 
