@@ -140,6 +140,37 @@ T = {
         "soc_note": "Every board with this SoC, at mainline {tag}. Described means the device tree enables the feature and a driver claims it, not that it works.",
         "on_this_page": "On this page", "toggle_jump": "On this page",
         "about_title": "Method",
+        "m_since": "In mainline since", "m_since_body": [
+            "A board is in mainline from the first release whose arch/arm64/boot/dts/rockchip has its .dts file. Releases from v4.0 to the start of the feature scan are listed once each through the GitHub API and kept; the feature scan itself starts at {first}.",
+            "It follows the file name. A board whose file was renamed (rk3399-rock-pi-4.dts became rk3399-rock-pi-4a.dts in v5.10) reads from the rename.",
+            "A feature's since is the first scanned release from which it stays described. Since the scan starts at {first}, {first} there means {first} or earlier, and the pages say so.",
+        ],
+        "m_denom": "What the counts are out of", "m_denom_body": "Each SoC has its own feature list, so a board's count is out of its SoC's list, not one shared total: 12 of 12 on one SoC and 13 of 17 on another are not ranked by the bare numbers. The board list sorts by share. Board-level features (RTC, USB-C power delivery) count only where the board has the part.",
+        "m_col_soc": "SoC", "m_col_feats": "Features judged", "m_col_board_level": "Of them board-level",
+        "m_pair": "Pairing Armbian with mainline", "m_pair_body": [
+            "Each Armbian board file is paired with mainline trees by the first of these that holds, all from Armbian's and U-Boot's own data:",
+        ],
+        "m_tiers": [
+            ("1", "Armbian's BOOT_FDT_FILE is a mainline tree of the same name."),
+            ("1s", "The same, after dropping a boot-media suffix (rock-4d-spi is rock-4d)."),
+            ("1p", "The same board under another SoC name of its family (rk3588s-radxa-e52c is rk3582-radxa-e52c), when only one fits."),
+            ("u", "The file names no tree, so U-Boot's default is the one it boots: its BOOTCONFIG defconfig in mainline U-Boot names it, and that tree is plainly this board (the same model codes; Armbian often borrows a sibling's U-Boot)."),
+            ("c", "The board's product names begin mainline models of the same maker and SoC: one Armbian file can cover several trees (Orange Pi 3B v1.1 and v2.1; NanoPi R6S and R6C). A model named exactly wins over its variants."),
+            ("2", "Its name is plainly one tree's: same SoC, its model codes, and well ahead of the next."),
+            ("override", "overrides.yaml, for what the data cannot say (a board sold under two names)."),
+        ],
+        "m_pair_counts": "Armbian boards paired, by rule: {counts}. Not paired: {n}, each with its reason in the table on the home page: Armbian's own tree that mainline does not carry, a mainline tree booted under another name (not paired on a guess), or no tree named. A board on a mainline page is never also in that table.",
+        "m_terms": "Words in the Mainline and Armbian table", "m_terms_rows": [
+            ("Partial", "The feature's own node is there and enabled, but a node it needs is disabled, missing or unclaimed. The reason is linked."),
+            ("No node", "A mainline-based Armbian tree (edge, current) lacks a node mainline has at the release it is based on: a real gap. The reason names the node and where mainline has it."),
+            ("Not comparable", "A vendor kernel's tree has nothing where mainline has the feature's node. Vendor trees are written another way, so this says nothing either way; the reason names the node to look for."),
+            ("Marked cell", "Differs from mainline: edge and current against mainline at their base release, vendor against the latest."),
+        ],
+        "m_accuracy": "How it is checked", "m_accuracy_body": [
+            "Unit tests cover the judging rules, the matching tiers (with the cases that went wrong before: sibling U-Boots, other makers' boards of the same name), the kernel image reader and the cache.",
+            "Every cache file carries a fingerprint of the code that made it; other code re-extracts it. Once a week everything is extracted again from nothing and compared with the cache; a difference is a warning on the run.",
+            "There is no hand-checked accuracy figure. Each board page links the device tree it was judged on; a reader can check any cell against it, and the report link is for what is wrong.",
+        ],
         "rules": "How a feature is judged", "sources": "Sources", "data": "Data",
         "rules_body": [
             "Each board's device tree is compiled the way the kernel builds it (cc -E and dtc), for every release tag, and read back from the DTB. A hand-written map lists, per SoC, which device tree nodes make up each feature.",
@@ -270,6 +301,37 @@ T = {
         "soc_note": "这个 SoC 的所有板子在主线 {tag} 的状态。已描述指设备树启用了这个功能且有驱动匹配，不代表能用。",
         "on_this_page": "本页内容", "toggle_jump": "本页内容",
         "about_title": "判定方法",
+        "m_since": "进入主线的版本", "m_since_body": [
+            "板子从第一个在 arch/arm64/boot/dts/rockchip 里有它的 .dts 文件的版本开始算进入主线。v4.0 到功能扫描起点之间的每个版本，通过 GitHub API 各列一次并存下来；功能扫描本身从 {first} 开始。",
+            "按文件名算。文件改过名的板子从改名那个版本算起（rk3399-rock-pi-4.dts 在 v5.10 改名为 rk3399-rock-pi-4a.dts）。",
+            "功能的“从哪个版本开始”是它一直保持已描述的第一个扫描版本。扫描从 {first} 开始，所以那里的 {first} 意思是 {first} 或更早，页面上就是这样写的。",
+        ],
+        "m_denom": "数字的分母", "m_denom_body": "每个 SoC 有自己的功能表，所以板子的已描述数是相对它那个 SoC 的功能数，不是统一的总数：一个 SoC 上的 12/12 和另一个上的 13/17 不能按数字直接比。板子列表按比例排序。板级功能（RTC、USB-C 供电协商）只在板子有那个部件时才计入。",
+        "m_col_soc": "SoC", "m_col_feats": "判定的功能数", "m_col_board_level": "其中板级",
+        "m_pair": "Armbian 怎么和主线配对", "m_pair_body": [
+            "每个 Armbian 板子文件按下面第一条成立的规则配上主线设备树，全部来自 Armbian 和 U-Boot 自己的数据：",
+        ],
+        "m_tiers": [
+            ("1", "Armbian 的 BOOT_FDT_FILE 就是同名的主线设备树。"),
+            ("1s", "同上，去掉启动介质后缀之后（rock-4d-spi 就是 rock-4d）。"),
+            ("1p", "同一块板子在同系列另一个 SoC 名下（rk3588s-radxa-e52c 就是 rk3582-radxa-e52c），只有一个对得上时。"),
+            ("u", "板子文件没指定设备树，所以启动用的是 U-Boot 默认的那个：它的 BOOTCONFIG 在主线 U-Boot 里指定了这个设备树，并且明显就是这块板子（型号代码相同；Armbian 常借用相近板子的 U-Boot）。"),
+            ("c", "板子的产品名是同一厂商、同一 SoC 的主线型号的开头：一个 Armbian 文件可以对应几个设备树（Orange Pi 3B 的 v1.1 和 v2.1；NanoPi R6S 和 R6C）。有完全同名的就只取那个。"),
+            ("2", "名字明显就是某一个设备树：SoC 相同、型号代码相同、并且远高于第二名。"),
+            ("override", "overrides.yaml，用于数据说明不了的事实（同一块板子用两个名字卖）。"),
+        ],
+        "m_pair_counts": "按规则配上的 Armbian 板子：{counts}。没配上的 {n} 块，首页的表里每块都写了原因：Armbian 用自己的设备树、主线里没有；启动用的是主线某个设备树但名字不同（不靠猜来配对）；或者没有指定设备树。出现在主线板子页上的板子，不会同时出现在那张表里。",
+        "m_terms": "主线与 Armbian 表里的词", "m_terms_rows": [
+            ("部分", "功能自己的节点在并且启用了，但它需要的某个节点没启用、没有或没有驱动。原因可以点开。"),
+            ("无节点", "基于主线的 Armbian 设备树（edge、current）缺少主线在它所基于的版本里有的节点：真实的缺口。原因写出缺的节点和它在主线里的路径。"),
+            ("无法对比", "vendor 内核的设备树在主线放这个功能节点的地方什么也没有。vendor 设备树写法不同，所以说明不了有没有；原因写出该去找的节点。"),
+            ("标记的格子", "和主线不同：edge 和 current 对照它们所基于的主线版本，vendor 对照最新主线。"),
+        ],
+        "m_accuracy": "怎么检查", "m_accuracy_body": [
+            "单元测试覆盖判定规则、配对规则（包括以前出过错的情况：借用相近板子的 U-Boot、不同厂商的同名板子）、内核镜像的读取和缓存。",
+            "每份缓存都记录生成它的代码的指纹，代码一变就重新提取。每周一次从零重新提取全部数据并和缓存对比，有差异就在运行记录里报警告。",
+            "没有人工抽检得出的准确率数字。每个板子页都链接了判定所依据的设备树，任何一个格子都可以对照它检查；发现错误请用报告链接。",
+        ],
         "rules": "判定规则", "sources": "数据来源", "data": "数据",
         "rules_body": [
             "每块板子的设备树按内核的方式编译（cc -E 和 dtc），每个正式版本都编译一次，再从 DTB 读回。一份手写的映射表按 SoC 列出每个功能由哪些设备树节点组成。",
@@ -1463,10 +1525,33 @@ class Site:
         ]
         if self.report_url:
             data_rows.append((t["report"], f'<a href="{e(self.report_url)}">{e(self.report_url)}</a>'))
-        body = self.head(t["about_title"]) + self.card("rules", t["rules"], rules) \
-            + self.card("sources", t["sources"], sources) + self.card("data", t["data"], self.kv(data_rows))
+        first = tags[0]
+        since = "".join(f"<p>{e(p.format(first=first))}</p>" for p in t["m_since_body"])
+        drows = "".join(
+            f'<tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" data-label="{e(t["m_col_soc"])}">{e(self.soc_name(soc))}</td>'
+            f'<td class="pf-v6-c-table__td" data-label="{e(t["m_col_feats"])}">{len(fs)}</td>'
+            f'<td class="pf-v6-c-table__td" data-label="{e(t["m_col_board_level"])}">{sum(1 for f in fs if f.get("scope") == "board")}</td></tr>'
+            for soc, fs in sorted(d["features"].items(), key=lambda kv: soc_order(kv[0])) if any(b["soc_family"] == soc for b in d["boards"]))
+        denom = (f'<p>{e(t["m_denom_body"])}</p><table class="pf-v6-c-table pf-m-compact pf-m-grid-md" aria-label="{e(t["m_denom"])}">'
+                 f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr">' + "".join(
+                     f'<th class="pf-v6-c-table__th" scope="col">{e(t[c])}</th>' for c in ["m_col_soc", "m_col_feats", "m_col_board_level"])
+                 + f'</tr></thead><tbody class="pf-v6-c-table__tbody">{drows}</tbody></table>')
+        # how many boards each rule paired, from the data itself
+        from collections import Counter
+        tiers = Counter((a.get("link") or {}).get("tier") for b in d["boards"] for a in b.get("armbian") or [])
+        counts = t["list_sep"].join(f"{k} {tiers[k]}" for k, _ in t["m_tiers"] if tiers.get(k))
+        pair = ("".join(f"<p>{e(p)}</p>" for p in t["m_pair_body"]) + self.kv([(k, e(v)) for k, v in t["m_tiers"]])
+                + f'<p>{e(t["m_pair_counts"].format(counts=counts, n=len(d["armbian_only"])))}</p>')
+        terms = self.kv([(k, e(v)) for k, v in t["m_terms_rows"]])
+        accuracy = "".join(f"<p>{e(p)}</p>" for p in t["m_accuracy_body"])
+        body = (self.head(t["about_title"]) + self.card("rules", t["rules"], rules) + self.card("terms", t["m_terms"], terms)
+                + self.card("since", t["m_since"], since) + self.card("denominators", t["m_denom"], denom)
+                + self.card("pairing", t["m_pair"], pair) + self.card("accuracy", t["m_accuracy"], accuracy)
+                + self.card("sources", t["sources"], sources) + self.card("data", t["data"], self.kv(data_rows)))
         self.write(lang, rel, self.shell(lang, rel, t["about_title"], body,
-                                         rail=self.rail(lang, [("rules", t["rules"]), ("sources", t["sources"]), ("data", t["data"])]),
+                                         rail=self.rail(lang, [("rules", t["rules"]), ("terms", t["m_terms"]), ("since", t["m_since"]),
+                                                               ("denominators", t["m_denom"]), ("pairing", t["m_pair"]),
+                                                               ("accuracy", t["m_accuracy"]), ("sources", t["sources"]), ("data", t["data"])]),
                                          description=t["meta_about"]))
 
     def build(self) -> int:
