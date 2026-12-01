@@ -117,7 +117,10 @@ def product_names(board: str, v: dict) -> list[str]:
             p = f"{lead} {p}"
         out.add(_norm(p))
     vendor = _norm(str(v.get("BOARD_VENDOR") or ""))
-    return sorted({n[len(vendor):] if vendor and n.startswith(vendor) else n for n in out if n})
+    # with and without the maker in front (radxa-zero3 is zero3 too); a board
+    # named after its maker (pine64) keeps its name
+    stripped = {n[len(vendor):] for n in out if vendor and n.startswith(vendor) and len(n) > len(vendor)}
+    return sorted({n for n in out | stripped if n})
 
 
 def _family_trees(board: str, v: dict, mainline: dict[str, list[str]], vendors: dict[str, set[str]]) -> list[str]:

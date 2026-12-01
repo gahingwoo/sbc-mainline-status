@@ -79,3 +79,11 @@ class Tiers(unittest.TestCase):
         self.assertFalse(names_agree("rock-2f", "rk3528-rock-2a"))
         self.assertTrue(names_agree("rockpi-4cplus", "rk3399-rock-4c-plus"))
         self.assertTrue(names_agree("khadas-edge", "rk3399-khadas-edge-v"))
+
+    def test_board_named_after_its_maker(self):
+        main = {"allwinner/sun50i-a64-pine64.dts": ["pine64,pine64", "allwinner,sun50i-a64"],
+                "allwinner/sun50i-a64-pine64-plus.dts": ["pine64,pine64-plus", "allwinner,sun50i-a64"]}
+        inv = {"pine64": board("pine64", BOARD_NAME="Pine A64 / A64+", BOARD_VENDOR="pine64", BOARDFAMILY="sun50iw1",
+                               BOOTCONFIG="pine64_plus_defconfig")}
+        r = match_boards(inv, main, {}, ["*"], {"pine64_plus_defconfig": "sun50i-a64-pine64-plus"})
+        self.assertEqual(r["pine64"]["dts_all"], ["allwinner/sun50i-a64-pine64.dts"])
