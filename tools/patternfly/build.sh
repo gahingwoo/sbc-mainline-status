@@ -14,8 +14,8 @@ COMPONENTS="Page/page Masthead/masthead Button/button Card/card Backdrop/backdro
             Content/content Title/title DescriptionList/description-list \
             Table/table Table/table-grid Table/table-scrollable \
             Toolbar/toolbar TextInputGroup/text-input-group FormControl/form-control \
-            EmptyState/empty-state Badge/badge"
-LAYOUTS="Stack/stack Flex/flex"
+            EmptyState/empty-state Badge/badge AboutModalBox/about-modal-box BackToTop/back-to-top"
+LAYOUTS="Stack/stack Flex/flex Grid/grid Bullseye/bullseye"
 
 OUT=web/patternfly
 WORK=$(mktemp -d)
@@ -37,6 +37,10 @@ for d in RedHatDisplay RedHatText RedHatMono; do
   mkdir -p "$OUT/assets/fonts/$d"
   cp "$PKG/assets/fonts/$d/"*VF.woff2 "$PKG/assets/fonts/$d/"*VF-Italic.woff2 "$OUT/assets/fonts/$d/"
 done
+
+# The about modal's background artwork, addressed from inside the stylesheet.
+mkdir -p "$OUT/assets/images"
+cp "$PKG/assets/images/pf-background.svg" "$OUT/assets/images/"
 
 node -p "'@patternfly/patternfly ' + require('$PKG/package.json').version" > "$OUT/VERSION"
 echo "components: $COMPONENTS" >> "$OUT/VERSION"

@@ -1,67 +1,100 @@
 # SBC Mainline
 
-For each single-board computer: which features the **mainline kernel
-describes**, from which release, and what Armbian ships. Generated from the
-kernel source tree and armbian/build, not maintained by hand.
+**https://blog.gahingwoo.com/sbc-mainline-status/**
 
-"Described" means the board's final device tree enables every node the
-feature needs and an in-tree driver claims each one. It does **not** mean the
-feature works.
+For each single-board computer, which features the mainline Linux kernel
+describes, from which kernel release, and what Armbian ships for it. Every
+page is generated from the kernel source tree and armbian/build; nothing on it
+is maintained by hand except the list of which device tree nodes make up each
+feature.
 
-## Status: M0 (RK3576, RK3588 / RK3588S / RK3582)
+Boards covered: Rockchip RK3576, RK3588, RK3588S and RK3582.
+
+## What "described" means
+
+A feature is **described** on a board when the board's final device tree, as
+the kernel builds it, enables every node the feature needs, and an in-tree
+driver claims each of those nodes. **Partial** means the feature's own node is
+enabled but something it depends on is disabled or has no driver. **Not
+enabled** means the SoC has the node and this board leaves it off.
+
+Described is not the same as works. Firmware, userspace libraries and bugs are
+outside what the source can show, and the site says so wherever it matters.
+
+## What each page shows
+
+- **Boards**: every board with a mainline device tree, the release it arrived
+  in, how many of its features are described, and its Armbian branches.
+  Search and filter by SoC, vendor and Armbian support.
+- **A board**: its device tree and compatible strings; each Armbian branch
+  with the kernel version Armbian currently ships and whether that is mainline
+  plus patches or a vendor kernel; and every feature with its state in the
+  latest release, the release it was first described in, and each change.
+- **A SoC**: all its boards against all its features in the latest release.
+- **Method**: the rules above and where the data comes from.
+
+The site is in English and Chinese.
+
+## Data
+
+`data/boards.json` is what the pages are built from, and it is meant to be
+used by others: one record per board with its features per release and its
+Armbian branches, plus the Armbian boards that have no mainline device tree.
+It carries a `schema` number that changes on any incompatible change.
+`data/changelog.json` lists what changed each time the data moved: a new
+kernel release, boards added or removed, feature states, Armbian kernel
+versions.
+
+Both are published with the site under `/data/`.
+
+## Where the data comes from
+
+| Source | What is read |
+|---|---|
+| torvalds/linux release tags | Each board `.dts` compiled with `cc -E` and `dtc` as `make dtbs` does; every `compatible` claimed by a driver under `drivers/` and `sound/` |
+| armbian/build | Boards, branches and maintainers through Armbian's own `board-inventory.py`; which kernel package each branch uses from the family files |
+| apt.armbian.com | The kernel version each branch ships today |
+| `features/<soc>.yaml` | Which device tree nodes make up each feature (the hand-written part) |
+| `overrides.yaml` | Armbian boards that cannot be linked to their mainline device tree by name |
+
+## Running it
+
+Needs Python 3, `git`, a C compiler (for `cc -E`) and `dtc`.
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m sbcml scan --since v6.1       # release tags -> cache/<tag>.json.gz
-.venv/bin/python -m sbcml judge --board rockchip/rk3576-rock-4d.dts
-.venv/bin/python -m sbcml match --armbian ~/build # Armbian board -> mainline dts
-.venv/bin/python -m sbcml calibrate               # accuracy vs calibration/rk3576.yaml
-.venv/bin/python -m sbcml lint                    # renamed / unknown labels in features/*.yaml
-.venv/bin/python -m sbcml kcheck --image DIR --tag v7.3 --dtb DIR   # vs an unpacked distro kernel
+.venv/bin/python -m sbcml scan --since v6.1          # kernel releases -> cache/
+.venv/bin/python -m sbcml build --armbian PATH       # armbian/build checkout -> data/boards.json
+.venv/bin/python -m sbcml render                     # -> site/
 ```
 
-Needs `git`, `cc` (gcc or clang, for `-E`), and `dtc`.
+Other commands: `judge` prints one board's feature table in the terminal,
+`match` shows how Armbian boards were linked, `lint` checks the feature maps
+against renamed device tree labels, and `kcheck` checks the result against an
+unpacked distribution kernel package (which drivers are really built, and how
+its device trees differ from mainline).
 
-## How it works
+## How it stays current
 
-| Step | Module | What it does |
-|---|---|---|
-| Kernel trees | `sbcml/kernel.py` | One partial clone in `work/linux`; each release tag is shallow-fetched with `--filter=blob:none` and sparse-checked-out (`arch/arm64/boot/dts`, `include/dt-bindings`, `drivers/**/*.c`, `sound/**/*.c`). ~20 s and ~150 MB for the first tag, less for each later one. |
-| Board trees | `sbcml/dts.py`, `sbcml/fdt.py` | `cc -E` + `dtc -@` exactly like `make dtbs`, so `&label` overrides, `/delete-node/` and includes are resolved by dtc. A small DTB reader pulls out node paths, `compatible`, `status` and the label table. |
-| Drivers | `sbcml/drivers.py` | Every `.compatible = "..."` and `*_DECLARE(name, "...")` string in `drivers/` and `sound/`. |
-| Cache | `sbcml/scan.py` | `cache/<tag>.json.gz` per release tag (v6.1–v7.3: 5 MB total). Tags never change, so each is scanned once and committed. |
-| Features | `features/<soc>.yaml` | The only hand-written part: feature → dtsi labels. First label is the feature's own node; the rest (VOP, PHYs) may be shared. `new\|old` = label renamed between releases; `sbcml lint` finds those. |
-| Judging | `sbcml/judge.py` | 已描述 / 部分 / 未启用 / blank per board × feature × tag. |
-| Armbian | `sbcml/armbian.py`, `sbcml/match.py` | Runs Armbian's own `lib/tools/info/board-inventory.py`, then links boards: tier 1 (`BOOT_FDT_FILE`), tier 1s (minus `-spi`/`-sd`/… suffix), tier 1p (other SoC prefix in the same family, e.g. rk3588s→rk3582), tier 2 fuzzy (only when `BOOT_FDT_FILE` is empty), `overrides.yaml`. |
-| Built kernel | `sbcml/kbuild.py`, `sbcml/kcheck.py` | Against an unpacked `linux-image`/`linux-dtb` .deb: which compatibles the build really supports (`modules.alias`, `modules.builtin.modinfo`, then Makefile → Kconfig symbol → `boot/config-*` for drivers without a device table), and how the distro's dtbs differ from mainline per feature. |
-| Calibration | `sbcml/calibrate.py` | Scores judgements against `calibration/<soc>.yaml` (hand-tested) and matching against `calibration/armbian-match.yaml`. |
+`.github/workflows/update.yml` runs every day. It scans any kernel release not
+yet in `cache/` (released tags never change, so each is scanned once), reads
+armbian/build and the Armbian apt index again, rebuilds `boards.json`,
+commits what changed and publishes the site to GitHub Pages. If any step
+fails, for example because Armbian changed its configuration format, nothing
+is committed or published and the site keeps its last good data.
 
-## M0 gates (suggested values, adopted 2026-12-01)
+## Layout
 
-| Gate | Value |
+| Path | |
 |---|---|
-| Feature judgement accuracy vs CM5-IO and ROCK 4D hand tests | ≥ 90% |
-| Auto-link coverage (tier 1/1s/2), over boards that have a mainline dts | ≥ 80% |
-| M1 done | 2 weekends after M0 |
-| M2: stars 4 weeks after launch | 128 |
-| M2: unrelated people asking for this | ≥ 2 |
+| `sbcml/` | The generator: kernel fetch, device tree compile and read, driver index, judging, Armbian, `boards.json`, pages |
+| `features/` | Feature maps, one per SoC |
+| `cache/` | One file per kernel release, scanned once |
+| `data/` | `boards.json` and `changelog.json` |
+| `web/` | Stylesheet, script and the PatternFly CSS the pages use (`tools/patternfly/build.sh` rebuilds it) |
+| `tests/` | Unit tests |
 
-## Updates (CI)
+## Wrong result?
 
-`.github/workflows/update.yml` runs daily, by hand, and on pushes that change
-code, feature maps or styles:
-
-1. tests; a shallow sparse clone of armbian/build (`config/`, `lib/tools/`);
-2. `scan`: only release tags not yet in `cache/` are fetched and scanned
-   (about a minute and 150 MB each); cached tags are skipped;
-3. `lint`: fails on a dtsi label renamed upstream and not yet aliased;
-4. `build --refresh`: re-reads Armbian and its apt index. `boards.json` is
-   left untouched when only its timestamp would change; otherwise the
-   differences are appended to `data/changelog.json`;
-5. changes to `cache/` and `data/` are committed back to `main`;
-6. `render`, then publish `site/` to GitHub Pages (on a scheduled run, only
-   when the data changed).
-
-Any failing step stops the run before the commit and the publish, so the
-site keeps the last good data and the failed run is the alarm. Pages must be
-set to deploy from GitHub Actions (Settings → Pages → Source).
+Open an issue on this repository with the board and the feature, or write to
+gahing@gahingwoo.com.

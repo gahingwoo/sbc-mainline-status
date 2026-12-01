@@ -231,4 +231,94 @@
     selects.forEach(function (s) { s.addEventListener('change', apply); });
     apply();
   }
+
+  // About this site and back to top: ported from gahingwoo.com.
+  // About this site, opened from the footer. The accessibility guidance for a
+  // modal dialog asks for four things beyond showing the box: focus moves
+  // inside, Tab stays inside, Escape closes, and whatever opened it gets focus
+  // back. Everything that is not the dialog is switched off with inert while it
+  // is open, so a screen reader cannot wander into the page behind it; where
+  // inert is missing, aria-hidden still hides the background and the Tab
+  // handler keeps the keyboard in.
+  var about = document.getElementById('about-page');
+  var aboutOpen = document.getElementById('about-page-open');
+  if (about && aboutOpen) {
+    var opener = null;
+    var siblings = Array.prototype.filter.call(document.body.children, function (el) {
+      return el !== about && el.tagName !== 'SCRIPT';
+    });
+    var background = function (off) {
+      siblings.forEach(function (el) {
+        if ('inert' in HTMLElement.prototype) el.inert = off;
+        if (off) el.setAttribute('aria-hidden', 'true');
+        else el.removeAttribute('aria-hidden');
+      });
+    };
+    var focusable = function () {
+      return Array.prototype.filter.call(
+        about.querySelectorAll('a[href], button:not([disabled])'),
+        function (el) { return el.offsetParent !== null; });
+    };
+    // It fades, as the drawer's backdrop does. [hidden] comes off and the
+    // dialog is laid out at no opacity before the class that fades it in goes
+    // on; going, the class comes off first and [hidden] goes back only once
+    // the fade has run. Toggling [hidden] alone snapped it open and shut.
+    var closeAbout = function () {
+      if (!about.classList.contains('is-open')) return;
+      about.classList.remove('is-open');
+      window.setTimeout(function () {
+        if (!about.classList.contains('is-open')) about.hidden = true;
+      }, 250);
+      background(false);
+      if (opener && opener.focus) opener.focus();
+      opener = null;
+    };
+    aboutOpen.addEventListener('click', function () {
+      opener = aboutOpen;
+      about.hidden = false;
+      void about.offsetHeight;
+      about.classList.add('is-open');
+      background(true);
+      var first = focusable()[0];
+      if (first) first.focus();
+    });
+    // A click on the backdrop itself, not on the box sitting on top of it.
+    about.addEventListener('click', function (e) { if (e.target === about) closeAbout(); });
+    Array.prototype.forEach.call(about.querySelectorAll('[data-dialog-close]'), function (b) {
+      b.addEventListener('click', closeAbout);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!about.classList.contains('is-open')) return;
+      if (e.key === 'Escape') { closeAbout(); return; }
+      if (e.key !== 'Tab') return;
+      var items = focusable();
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+
+  // Back to top.
+  var totop = document.getElementById('back-to-top');
+  if (totop) {
+    var ticking = false;
+    // Shown once the reader is well down a page that is long enough for the
+    // trip back to be worth a button: two screens or more.
+    function sync() {
+      ticking = false;
+      var sc = scroller();
+      var longEnough = sc.scrollHeight > sc.clientHeight * 2;
+      totop.classList.toggle('pf-m-hidden', !longEnough || sc.scrollTop < 600);
+    }
+    onScroll(function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(sync); }
+    });
+    sync();
+    totop.querySelector('a').addEventListener('click', function (e) {
+      e.preventDefault();
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      scroller().scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
 })();

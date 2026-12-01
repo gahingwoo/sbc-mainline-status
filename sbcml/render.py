@@ -26,7 +26,18 @@ LANGS = ("en", "zh")
 T = {
     "en": {
         "site": "SBC Mainline", "lang_name": "English", "other_lang": "中文",
-        "boards": "Boards", "socs": "SoCs", "about": "About",
+        "boards": "Boards", "socs": "SoCs", "about": "Method",
+        "nav_site": "Site", "nav_socs": "SoCs", "nav_elsewhere": "Elsewhere", "contact": "Contact", "source": "Source",
+        "foot_pages": "Pages", "foot_data": "Data", "foot_about": "Which features the mainline kernel describes, board by board, generated from the kernel source and armbian/build.",
+        "foot_write": "Write about any of it, including to say that something here is wrong.",
+        "copyright": "Copyright", "view_source": "View page source", "about_site": "About this site",
+        "changelog": "changelog.json", "back_to_top": "Back to top", "close_about": "Close About this site",
+        "ab_design": "Design system", "ab_analytics": "Analytics", "ab_analytics_v": "None.",
+        "ab_elsewhere": "Loaded from elsewhere", "ab_elsewhere_v": "Nothing. Fonts, styles and scripts are served from this domain.",
+        "ab_device": "Kept on your device", "ab_device_v": "Your light or dark choice. Nothing else.",
+        "ab_search": "Search", "ab_search_v": "Runs in your browser. What you type is not sent anywhere.",
+        "ab_made": "Made by", "ab_source": "Source",
+        "ab_strapline": "Rebuilt every day by the workflow that publishes it: new kernel releases are scanned once, Armbian is read again, and the pages are regenerated from the result.",
         "nav": "Site", "skip": "Skip to content", "theme": "Toggle light and dark theme", "menu": "Site navigation",
         "home_sub": "{n} boards, mainline {tag}",
         "home_lead": "For each board: which features the mainline kernel describes, from which release, and what Armbian ships. Generated from the kernel source and armbian/build.",
@@ -57,7 +68,7 @@ T = {
         "soc_sub": "{n} boards, mainline {tag}",
         "soc_note": "Every board with this SoC, at mainline {tag}. Described means the device tree enables the feature and a driver claims it, not that it works.",
         "on_this_page": "On this page", "toggle_jump": "On this page",
-        "about_title": "About",
+        "about_title": "Method",
         "rules": "How a feature is judged", "sources": "Sources", "data": "Data",
         "rules_body": [
             "Each board's device tree is compiled the way the kernel builds it (cc -E and dtc), for every release tag, and read back from the DTB. A hand-written map lists, per SoC, which device tree nodes make up each feature.",
@@ -75,7 +86,18 @@ T = {
     },
     "zh": {
         "site": "SBC Mainline", "lang_name": "中文", "other_lang": "English",
-        "boards": "板子", "socs": "SoC", "about": "说明",
+        "boards": "板子", "socs": "SoC", "about": "判定方法",
+        "nav_site": "站点", "nav_socs": "SoC", "nav_elsewhere": "其他", "contact": "联系", "source": "源代码",
+        "foot_pages": "页面", "foot_data": "数据", "foot_about": "按板子列出主线内核描述了哪些功能，由内核源码和 armbian/build 自动生成。",
+        "foot_write": "关于这里的任何内容都欢迎来信，包括指出哪里写错了。",
+        "copyright": "版权所有", "view_source": "查看页面源代码", "about_site": "关于本站",
+        "changelog": "changelog.json", "back_to_top": "回到顶部", "close_about": "关闭关于本站",
+        "ab_design": "设计系统", "ab_analytics": "访问统计", "ab_analytics_v": "无。",
+        "ab_elsewhere": "外部加载", "ab_elsewhere_v": "无。字体、样式和脚本都由本站提供。",
+        "ab_device": "保存在你的设备上", "ab_device_v": "你选择的亮色或暗色，没有别的。",
+        "ab_search": "搜索", "ab_search_v": "在你的浏览器里进行，输入的内容不会发送到任何地方。",
+        "ab_made": "作者", "ab_source": "源代码",
+        "ab_strapline": "发布它的工作流每天重建一次：新的内核版本只扫描一次，Armbian 每次重新读取，页面根据结果重新生成。",
         "nav": "站点", "skip": "跳到正文", "theme": "切换亮色和暗色", "menu": "站点导航",
         "home_sub": "{n} 块板子，主线 {tag}",
         "home_lead": "每块板子：主线内核描述了哪些功能、从哪个版本开始，以及 Armbian 提供什么。由内核源码和 armbian/build 自动生成。",
@@ -106,7 +128,7 @@ T = {
         "soc_sub": "{n} 块板子，主线 {tag}",
         "soc_note": "这个 SoC 的所有板子在主线 {tag} 的状态。已描述指设备树启用了这个功能且有驱动匹配，不代表能用。",
         "on_this_page": "本页内容", "toggle_jump": "本页内容",
-        "about_title": "说明",
+        "about_title": "判定方法",
         "rules": "判定规则", "sources": "数据来源", "data": "数据",
         "rules_body": [
             "每块板子的设备树按内核的方式编译（cc -E 和 dtc），每个正式版本都编译一次，再从 DTB 读回。一份手写的映射表按 SoC 列出每个功能由哪些设备树节点组成。",
@@ -126,11 +148,36 @@ T = {
 
 SOC_NAMES = {"rk3576": "RK3576", "rk3588": "RK3588 / RK3588S / RK3582"}
 
+# Who made it and where else they are, as on gahingwoo.com.
+OWNER = {
+    "name": "Ga Hing Woo (Jiaxing Hu)",
+    "email": "gahing@gahingwoo.com",
+    "home": "https://gahingwoo.com",
+    "elsewhere": [
+        ("Blog", "https://blog.gahingwoo.com"),
+        ("GitHub", "https://github.com/gahingwoo"),
+        ("LinkedIn", "https://www.linkedin.com/in/ga-hing-woo-906aa7423/"),
+        ("ORCID", "https://orcid.org/0009-0002-0840-8951"),
+    ],
+}
+REPO = "https://github.com/gahingwoo/sbc-mainline-status"
+
 ICON_MOON = '<svg class="pf-v6-svg icon-moon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" role="img" width="1em" height="1em"><path d="M10.6 2a8 8 0 1 0 7.4 11 6.6 6.6 0 0 1-7.4-11Z"/></svg>'
 ICON_SUN = '<svg class="pf-v6-svg icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" role="img" width="1em" height="1em"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.6 1.6M14.4 14.4 16 16M4 16l1.6-1.6M14.4 5.6 16 4"/></svg>'
 ICON_SEARCH = '<svg class="pf-v6-svg" fill="currentColor" viewBox="0 0 512 512" aria-hidden="true" role="img" width="1em" height="1em"><path d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"/></svg>'
 ICON_HAMBURGER = '<svg viewBox="0 0 10 10" class="pf-v6-c-button--hamburger-icon pf-v6-svg" width="1em" height="1em"><path class="pf-v6-c-button--hamburger-icon--top" d="M1,1 L9,1"/><path class="pf-v6-c-button--hamburger-icon--middle" d="M1,5 L9,5"/><path class="pf-v6-c-button--hamburger-icon--arrow" d="M1,5 L1,5 L1,5"/><path class="pf-v6-c-button--hamburger-icon--bottom" d="M9,9 L1,9"/></svg>'
 ICON_ANGLE = '<svg class="pf-v6-svg" viewBox="0 0 320 512" fill="currentColor" aria-hidden="true" role="img" width="1em" height="1em"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"/></svg>'
+
+
+ICON_CLOSE = '<svg class="pf-v6-svg" viewBox="0 0 352 512" fill="currentColor" aria-hidden="true" role="img" width="1em" height="1em"><path d="M242.72 256l100.07-100.07c12.28-12.28 12.28-32.19 0-44.48l-22.24-22.24c-12.28-12.28-32.19-12.28-44.48 0L176 189.28 75.93 89.21c-12.28-12.28-32.19-12.28-44.48 0L9.21 111.45c-12.28 12.28-12.28 32.19 0 44.48L109.28 256 9.21 356.07c-12.28 12.28-12.28 32.19 0 44.48l22.24 22.24c12.28 12.28 32.2 12.28 44.48 0L176 322.72l100.07 100.07c12.28 12.28 32.2 12.28 44.48 0l22.24-22.24c12.28-12.28 12.28-32.19 0-44.48L242.72 256z"/></svg>'
+ICON_UP = '<svg class="pf-v6-svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" role="img" width="1em" height="1em"><path d="M1.29 14.71a.996.996 0 0 0 1.41 0L10 7.42l7.3 7.29a.987.987 0 0 0 1.41.02.987.987 0 0 0 .02-1.41l-.02-.02-7.65-7.65A1.49 1.49 0 0 0 10 5.21c-.38 0-.77.15-1.06.44L1.29 13.3a.996.996 0 0 0 0 1.41Z"/></svg>'
+# The credit wordmark from gahingwoo.com's About dialog.
+CREDIT_BADGE = ('<svg class="credit-badge" viewBox="14 0 346 110" role="img" aria-label="Engineered by gahingwoo">'
+                '<g class="credit-badge__mark" transform="translate(14,19) scale(0.257143)">'
+                '<rect x="0" y="0" width="350" height="70"/><rect x="70" y="70" width="70" height="70"/>'
+                '<rect x="210" y="70" width="70" height="70"/><rect x="0" y="210" width="350" height="70"/></g>'
+                '<text class="credit-badge__label" x="124" y="48">Engineered by</text>'
+                '<text class="credit-badge__name" x="123" y="88">gahingwoo</text></svg>')
 
 
 def e(s) -> str:
@@ -150,6 +197,14 @@ def branch_list(branches: dict[str, str]) -> str:
     return ", ".join(f"{b} {v}".strip() for b, v in sorted(branches.items(), key=lambda kv: branch_key(kv[0])))
 
 
+SUPPORT_ZH = {"standard": "标准", "community": "社区", "work in progress": "开发中",
+              "end of support": "停止支持", "tv box": "电视盒", "unknown": "未知"}
+
+
+def support(level: str, lang: str) -> str:
+    return SUPPORT_ZH.get(level, level) if lang == "zh" else level
+
+
 def fname(f: dict, lang: str) -> str:
     return f.get("name_zh", f["name"]) if lang == "zh" else f["name"]
 
@@ -157,6 +212,7 @@ def fname(f: dict, lang: str) -> str:
 class Site:
     def __init__(self, data: dict, out: Path, web: Path, report_url: str | None = None):
         self.d, self.out, self.web = data, out, web
+        self.root_data = web.parent / "data"
         self.report_url = report_url
         self.tag = data["sources"]["latest_tag"]
         self.assets = {}
@@ -184,21 +240,98 @@ class Site:
         if dst.exists():
             shutil.rmtree(dst)
         shutil.copytree(self.web, dst, ignore=shutil.ignore_patterns("VERSION"))
-        for name in ("site.css", "site.js", "patternfly/patternfly-site.css"):
+        for name in ("site.css", "site.js", "patternfly/patternfly-site.css", "avatar.png"):
             self.assets[name] = hashlib.sha256((dst / name).read_bytes()).hexdigest()[:10]
         (self.out / "data").mkdir(parents=True, exist_ok=True)
 
     # ---- shell -------------------------------------------------------------
     def nav(self, lang: str, rel: str) -> str:
         t = T[lang]
-        items = [("", t["boards"])] + [(f"soc/{s}/", SOC_NAMES.get(s, s.upper())) for s in self.d["features"]] + [("about/", t["about"])]
-        out = []
-        for to, label in items:
-            cur = rel == to or (to == "" and rel.startswith("board/"))
+
+        def link(href, label, cur=False):
             attrs = ' pf-m-current" aria-current="page' if cur else ""
-            out.append(f'<li class="pf-v6-c-nav__item"><a class="pf-v6-c-nav__link{attrs}" href="{e(self.href(lang, rel, to))}">'
-                       f'<span class="pf-v6-c-nav__link-text">{e(label)}</span></a></li>')
-        return '<ul class="pf-v6-c-nav__list" role="list">' + "".join(out) + "</ul>"
+            return (f'<li class="pf-v6-c-nav__item"><a class="pf-v6-c-nav__link{attrs}" href="{e(href)}">'
+                    f'<span class="pf-v6-c-nav__link-text">{e(label)}</span></a></li>')
+
+        def section(sid, title, items):
+            return (f'<section class="pf-v6-c-nav__section" aria-labelledby="nav-{sid}">'
+                    f'<h2 class="pf-v6-c-nav__section-title" id="nav-{sid}">{e(title)}</h2>'
+                    f'<ul class="pf-v6-c-nav__list" role="list">{"".join(items)}</ul></section>')
+
+        site = [link(self.href(lang, rel, ""), t["boards"], rel == "" or rel.startswith("board/")),
+                link(self.href(lang, rel, "about/"), t["about"], rel == "about/")]
+        socs = [link(self.href(lang, rel, f"soc/{s}/"), SOC_NAMES.get(s, s.upper()), rel == f"soc/{s}/") for s in self.d["features"]]
+        elsewhere = [link(f"mailto:{OWNER['email']}", t["contact"])] + [link(u, n) for n, u in OWNER["elsewhere"]] + [link(REPO, t["source"])]
+        return section("site", t["nav_site"], site) + section("socs", t["nav_socs"], socs) + section("elsewhere", t["nav_elsewhere"], elsewhere)
+
+    def footer(self, lang: str, rel: str) -> str:
+        t = T[lang]
+        up = self.up(lang, rel)
+        pages = [(self.href(lang, rel, ""), t["boards"])] + [(self.href(lang, rel, f"soc/{s}/"), SOC_NAMES.get(s, s.upper())) for s in self.d["features"]] + [(self.href(lang, rel, "about/"), t["about"])]
+        data = [(f"{up}data/boards.json", "boards.json"), (f"{up}data/changelog.json", t["changelog"]), (REPO, t["source"])]
+        if self.report_url:
+            data.append((self.report_url, t["report"]))
+
+        def col(title, links):
+            a = "".join(f'<a href="{e(h)}">{e(n)}</a>' for h, n in links)
+            return (f'<div class="pf-v6-l-grid__item pf-m-6-col-on-sm pf-m-3-col-on-lg"><p class="foot-title">{e(title)}</p>'
+                    f'<nav aria-label="{e(title)}">{a}</nav></div>')
+
+        year = self.d["generated"][:4]
+        page_src = f"{REPO}/blob/main/sbcml/render.py"
+        return f"""      <footer class="pf-v6-c-page__main-section site-footer">
+        <div class="pf-v6-c-page__main-body">
+          <div class="pf-v6-l-grid pf-m-gutter">
+            {col(t['foot_pages'], pages)}
+            {col(t['foot_data'], data)}
+            {col(t['nav_elsewhere'], [(u, n) for n, u in OWNER['elsewhere']])}
+            <div class="pf-v6-l-grid__item pf-m-12-col-on-sm pf-m-3-col-on-lg">
+              <a class="foot-brand" href="{e(OWNER['home'])}"><img class="foot-mark" src="{e(self.asset(lang, rel, 'avatar.png'))}" width="420" height="420" alt="" loading="lazy"><span class="foot-name">{e(OWNER['name'])}</span></a>
+              <p class="foot-about">{e(t['foot_about'])}</p>
+              <address><a href="mailto:{e(OWNER['email'])}">{e(OWNER['email'])}</a><br>{e(t['foot_write'])}</address>
+            </div>
+          </div>
+        </div>
+      </footer>
+      <section class="pf-v6-c-page__main-section pf-m-no-fill foot-legal" aria-label="{e(t['about_site'])}">
+        <div class="pf-v6-c-page__main-body">
+          <span>{e(t['copyright'])} &copy; {e(year)} {e(OWNER['name'])}</span>
+          <span><a href="{e(page_src)}">{e(t['view_source'])}</a></span>
+          <span><button class="link-button" type="button" id="about-page-open">{e(t['about_site'])}</button></span>
+          <span><a href="mailto:{e(OWNER['email'])}">{e(t['contact'])}</a></span>
+        </div>
+      </section>
+"""
+
+    def about_dialog(self, lang: str) -> str:
+        t = T[lang]
+        pf_version = (self.web / "patternfly/VERSION").read_text().split()[1]
+        rows = [(t["ab_design"], e(f"PatternFly {pf_version}")), (t["ab_analytics"], e(t["ab_analytics_v"])),
+                (t["ab_elsewhere"], e(t["ab_elsewhere_v"])), (t["ab_device"], e(t["ab_device_v"])),
+                (t["ab_search"], e(t["ab_search_v"])),
+                (t["ab_made"], f'<a href="{e(OWNER["home"])}">{e(OWNER["name"])}</a>'),
+                (t["ab_source"], f'<a href="{e(REPO)}">{e(REPO.removeprefix("https://"))}</a>')]
+        dl = "".join(f'<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">{e(k)}</span></dt>'
+                     f'<dd class="pf-v6-c-description-list__description"><div class="pf-v6-c-description-list__text">{v}</div></dd></div>' for k, v in rows)
+        return f"""<div class="pf-v6-c-backdrop about-backdrop" id="about-page" hidden>
+  <div class="pf-v6-l-bullseye">
+  <div class="pf-v6-c-about-modal-box" role="dialog" aria-modal="true" aria-labelledby="about-page-title">
+    <div class="pf-v6-c-about-modal-box__brand">{CREDIT_BADGE}</div>
+    <div class="pf-v6-c-about-modal-box__close">
+      <button class="pf-v6-c-button pf-m-plain" type="button" data-dialog-close aria-label="{e(t['close_about'])}"><span class="pf-v6-c-button__icon">{ICON_CLOSE}</span></button>
+    </div>
+    <div class="pf-v6-c-about-modal-box__header"><h1 class="pf-v6-c-title pf-m-4xl" id="about-page-title">{e(t['about_site'])}</h1></div>
+    <div class="pf-v6-c-about-modal-box__content">
+      <dl class="pf-v6-c-description-list pf-m-horizontal">{dl}</dl>
+      <p class="pf-v6-c-about-modal-box__strapline">{e(t['ab_strapline'])}</p>
+    </div>
+  </div>
+  </div>
+</div>
+<div class="pf-v6-c-back-to-top pf-m-hidden" id="back-to-top">
+  <a class="pf-v6-c-button pf-m-primary" href="#main-content"><span class="pf-v6-c-button__text">{e(t['back_to_top'])}</span><span class="pf-v6-c-button__icon pf-m-end">{ICON_UP}</span></a>
+</div>
+"""
 
     def shell(self, lang: str, rel: str, title: str, body: str, rail: str = "", doc: bool = True, description: str = "") -> str:
         t = T[lang]
@@ -268,10 +401,10 @@ class Site:
           </div>
         </div>
       </section>
-    </main>
+{self.footer(lang, rel)}    </main>
   </div>
 </div>
-<script src="{e(self.asset(lang, rel, 'site.js'))}"></script>
+{self.about_dialog(lang)}<script src="{e(self.asset(lang, rel, 'site.js'))}"></script>
 </body>
 </html>
 """
@@ -391,7 +524,7 @@ class Site:
             brs = branch_list({b: v["kernel_major_minor"] or "" for b, v in a["branches"].items()})
             only_rows.append(
                 f'<tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" data-label="{e(t["col_board"])}"><a href="{e(a["page"])}">{e(a["name"] or a["id"])}</a></td>'
-                f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_support"])}">{e(a["support"])}</td>'
+                f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_support"])}">{e(support(a["support"], lang))}</td>'
                 f'<td class="pf-v6-c-table__td" data-label="{e(t["col_branches"])}">{e(brs)}</td></tr>')
         only_th = "".join(f'<th class="pf-v6-c-table__th" scope="col">{e(t[c])}</th>' for c in ["col_board", "col_support", "col_branches"])
         only = (f'<p class="card-note">{e(t["armbian_only_note"])}</p>'
@@ -466,7 +599,7 @@ class Site:
                 maint = ", ".join(a["maintainers"]) or t["none"]
                 blocks.append(self.kv([
                     (t["armbian_board"], f'<a href="{e(a["page"])}">{e(a["name"] or a["id"])}</a><span class="meta"><code>{e(a["id"])}</code></span>'),
-                    (t["support"], e(a["support"])),
+                    (t["support"], e(support(a["support"], lang))),
                     (t["maintainers"], e(maint)),
                     (t["branches"], f'<ul class="plain-list">{"".join(br_lines)}</ul>'),
                 ]))
@@ -534,6 +667,8 @@ class Site:
         self.out.mkdir(parents=True)
         self.copy_assets()
         (self.out / "data/boards.json").write_text(json.dumps(self.d, ensure_ascii=False))
+        log = self.root_data / "changelog.json"
+        (self.out / "data/changelog.json").write_text(log.read_text() if log.exists() else "[]\n")
         n = 0
         for lang in LANGS:
             self.home(lang)

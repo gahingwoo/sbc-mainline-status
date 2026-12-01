@@ -227,3 +227,220 @@ tr[hidden], .pf-v6-c-empty-state[hidden] { display: none; }
 /* PatternFly's base zeroes paragraph margins; prose in a card needs them. */
 .pf-v6-c-card__body p + p { margin-block-start: var(--pf-t--global--spacer--sm); }
 .pf-v6-c-card__body p + .kv { margin-block-start: var(--pf-t--global--spacer--lg); }
+
+/* ======================================================================
+   Ported from gahingwoo.com: link glyphs, sidebar sections, footer,
+   About this site, back to top. Same rules, this site's paths.
+   ====================================================================== */
+
+/* A link that leaves the site says so before it is clicked. The glyph is
+   PatternFly's external-link icon, drawn through a mask so it takes the
+   link's own colour in either theme. It also serves as the warning that the
+   accessibility guidance asks for wherever a link opens a new tab. */
+a[href^="http"]::after,
+.pf-v6-c-nav__link[href^="http"] .pf-v6-c-nav__link-text::after {
+  content: "";
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-inline-start: 0.3em;
+  vertical-align: -0.02em;
+  background-color: currentColor;
+  opacity: 0.75;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M30 21v7.5c0 .827-.673 1.5-1.5 1.5h-25c-.827 0-1.5-.673-1.5-1.5v-25C2 2.673 2.673 2 3.5 2H11a1 1 0 1 1 0 2H4v24h24v-7a1 1 0 1 1 2 0ZM28.5 2H18a1 1 0 1 0 0 2h8.586L13.293 17.293a.999.999 0 1 0 1.414 1.414L28 5.414V14a1 1 0 1 0 2 0V3.5c0-.827-.673-1.5-1.5-1.5Z'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M30 21v7.5c0 .827-.673 1.5-1.5 1.5h-25c-.827 0-1.5-.673-1.5-1.5v-25C2 2.673 2.673 2 3.5 2H11a1 1 0 1 1 0 2H4v24h24v-7a1 1 0 1 1 2 0ZM28.5 2H18a1 1 0 1 0 0 2h8.586L13.293 17.293a.999.999 0 1 0 1.414 1.414L28 5.414V14a1 1 0 1 0 2 0V3.5c0-.827-.673-1.5-1.5-1.5Z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+/* A mailto link leaves the page too, but for a compose window rather than a
+   website, so it carries an envelope rather than the arrow: the same warning,
+   the truthful symbol. */
+a[href^="mailto:"]::after,
+.pf-v6-c-nav__link[href^="mailto:"] .pf-v6-c-nav__link-text::after {
+  content: "";
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-inline-start: 0.3em;
+  vertical-align: -0.02em;
+  background-color: currentColor;
+  opacity: 0.75;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M29.5 5h-27C1.673 5 1 5.673 1 6.5v19c0 .827.673 1.5 1.5 1.5h27c.827 0 1.5-.673 1.5-1.5v-19c0-.827-.673-1.5-1.5-1.5ZM3 8.238 10.762 16 3 23.762V8.238Zm16.382 7.143h-.001v.001l-3.38 3.38-3.38-3.38v-.001h-.001L4.238 7h23.524l-8.38 8.381ZM12 17.238l3.027 3.027c.26.26.605.403.973.403s.713-.143.973-.403L20 17.238 27.762 25H4.238L12 17.238ZM21.238 16 29 8.238v15.524L21.238 16Z'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M29.5 5h-27C1.673 5 1 5.673 1 6.5v19c0 .827.673 1.5 1.5 1.5h27c.827 0 1.5-.673 1.5-1.5v-19c0-.827-.673-1.5-1.5-1.5ZM3 8.238 10.762 16 3 23.762V8.238Zm16.382 7.143h-.001v.001l-3.38 3.38-3.38-3.38v-.001h-.001L4.238 7h23.524l-8.38 8.381ZM12 17.238l3.027 3.027c.26.26.605.403.973.403s.713-.143.973-.403L20 17.238 27.762 25H4.238L12 17.238ZM21.238 16 29 8.238v15.524L21.238 16Z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+a.pf-v6-c-nav__link[href^="mailto:"]::after { content: none; }
+
+/* In the sidebar the markers line up down the right edge rather than trailing
+   labels of different lengths. The label takes the row and the marker is
+   pushed to its end, which also keeps it on the same line: on the link itself
+   it would become a row of its own above the label.
+   Not on the masthead's own controls, nor in print, where the address is
+   already spelled out and the glyph would be noise. */
+.pf-v6-c-nav__link-text { display: flex; align-items: center; width: 100%; }
+.pf-v6-c-nav__link-text::after { margin-inline-start: auto !important; }
+
+/* The rest of the suppressions.
+   Not on the masthead's own controls, nor in print, where the address is
+   already spelled out and the glyph would be noise. */
+a.pf-v6-c-nav__link[href^="http"]::after { content: none; }
+.pf-v6-c-masthead a::after { content: none; }
+@media print { a::after { content: none !important; } }
+
+.pf-v6-c-page__sidebar-body { padding-block-start: var(--pf-t--global--spacer--md); }
+.pf-v6-c-nav__section-title { font-family: var(--pf-t--global--font--family--heading); }
+@media print { .pf-v6-c-page__sidebar, .page-rail { display: none !important; } }
+
+/* About dialog: fades in, its box drifts up a little as it arrives. */
+.about-backdrop {
+  opacity: 0;
+  transition: opacity var(--pf-t--global--motion--duration--fade--default, 0.2s) var(--pf-t--global--motion--timing-function--accelerate, ease-in);
+}
+.about-backdrop.is-open {
+  opacity: 1;
+  transition-timing-function: var(--pf-t--global--motion--timing-function--decelerate, ease-out);
+}
+.about-backdrop .pf-v6-c-about-modal-box {
+  translate: 0 -0.75rem;
+  transition: translate var(--pf-t--global--motion--duration--fade--default, 0.2s) var(--pf-t--global--motion--timing-function--decelerate, ease-out);
+}
+.about-backdrop.is-open .pf-v6-c-about-modal-box { translate: 0 0; }
+
+/* ---- footer ---- */
+/* ---- footer ----
+   Four columns: three of links and one that says who this is, which is the
+   arrangement the church site uses and the one a reader arriving at the bottom
+   of a long page expects. The legal line sits under a rule beneath it. */
+/* The footer is its own region on the secondary surface rather than more
+   content on the sheet, which is how redhat.com and the PatternFly demos end a
+   page: the change of ground does the separating, so no rule is needed above
+   it. It sits outside the content section, so it also runs the full width
+   instead of stopping where the right-hand rail begins. */
+.site-footer, .foot-legal {
+  background: var(--pf-t--global--background--color--secondary--default);
+  font-size: var(--pf-t--global--font--size--body--sm);
+  color: var(--pf-t--global--text--color--subtle);
+}
+.site-footer { padding-block-start: var(--pf-t--global--spacer--2xl); }
+.foot-legal { padding-block-start: 0; }
+.foot-title {
+  font-family: var(--pf-t--global--font--family--heading);
+  font-weight: 500;
+  color: var(--pf-t--global--text--color--regular);
+  margin: 0 0 var(--pf-t--global--spacer--sm) 0;
+}
+.site-footer nav { display: flex; flex-direction: column; gap: var(--pf-t--global--spacer--xs); }
+/* The footer does not colour its links, and a footer link is navigation rather
+   than a citation, so it carries neither the link colour nor the
+   leaves-the-site glyph that a reference in the content does. */
+.site-footer a, .foot-legal a { color: inherit; }
+.site-footer a::after, .foot-legal a::after { content: none !important; }
+.foot-brand { display: flex; align-items: center; gap: var(--pf-t--global--spacer--sm); }
+.foot-mark { width: 2rem; height: 2rem; border-radius: 50%; }
+.foot-name { font-family: var(--pf-t--global--font--family--heading); font-weight: 500; color: var(--pf-t--global--text--color--regular); }
+.foot-about { margin: var(--pf-t--global--spacer--sm) 0 var(--pf-t--global--spacer--md) 0; }
+.site-footer address { font-style: normal; line-height: 1.9; }
+.foot-legal .pf-v6-c-page__main-body {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pf-t--global--spacer--xs) var(--pf-t--global--spacer--lg);
+  padding-block-start: var(--pf-t--global--spacer--md);
+}
+/* The rule belongs to the columns of links, not to the whole footer: run it
+   the full width and it draws a box around the identity block on the right,
+   which is a separate thing that happens to sit alongside. So it stops where
+   the fourth column begins. That column starts at 75% plus three quarters of
+   one gutter, so the rule ends a quarter of a gutter before it. Below lg the
+   columns stack and there is nothing to the right, so it spans the width. */
+.foot-legal .pf-v6-c-page__main-body::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  border-block-start: 1px solid var(--pf-t--global--border--color--default);
+}
+@media (min-width: 75rem) {
+  .foot-legal .pf-v6-c-page__main-body::before {
+    inline-size: calc(75% - 0.25 * var(--pf-t--global--spacer--md));
+  }
+}
+/* A button that has to sit in a run of links and read as one of them. */
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 0.2em;
+}
+.link-button:hover { text-decoration-style: solid; }
+
+/* ---- about this site ----
+   PatternFly's about modal box, which is the component this exact content is
+   for: a product's name, a list of facts about it, and a closing line. */
+.about-backdrop .pf-v6-c-about-modal-box {
+  /* The artwork PatternFly leaves the right-hand column for, shipped in the
+     package. It is grey at low opacity rather than a fixed colour, so one file
+     serves both themes. */
+  /* A url() in a custom property resolves against the stylesheet that uses
+     it (PatternFly's, in patternfly/), not this one. */
+  --pf-v6-c-about-modal-box--BackgroundImage: url("assets/images/pf-background.svg");
+  --pf-v6-c-about-modal-box--BackgroundPosition: bottom right;
+  /* The component fixes the box at 47.625rem tall from lg, sized for a
+     product's about box. This one takes the height its rows ask for, and the
+     viewport caps it. */
+  --pf-v6-c-about-modal-box--Height: auto;
+  --pf-v6-c-about-modal-box--lg--Height: auto;
+  border-radius: var(--pf-t--global--border--radius--large);
+  width: min(64rem, calc(100vw - 2 * var(--pf-t--global--spacer--lg)));
+  max-height: calc(100dvh - 2 * var(--pf-t--global--spacer--lg));
+  overflow: auto;
+}
+/* The brand slot carries the wordmark rather than a logo. One element, and the
+   stylesheet picks which of the two files it draws: a hidden <img> is fetched
+   anyway, so a pair of them would cost every visitor both downloads to show
+   one. */
+.credit-badge { display: block; width: 11.25rem; height: auto; }
+.credit-badge__mark { fill: #9472db; }
+.credit-badge__label,
+.credit-badge__name { font-family: var(--pf-t--global--font--family--mono); }
+.credit-badge__label { font-size: 20px; font-weight: 500; letter-spacing: 0.5px; fill: var(--pf-t--global--text--color--subtle); }
+.credit-badge__name { font-size: 38px; font-weight: 800; letter-spacing: -0.5px; fill: var(--pf-t--global--text--color--regular); }
+/* On a near-black surface the badge's own purple and its near-white wordmark
+   both glow. The mark takes a dimmer purple and the wordmark drops to the
+   subtle text colour, so a credit line reads as a credit line rather than as
+   the brightest thing in the dialog. */
+html.pf-v6-theme-dark .credit-badge__mark { fill: #8b73c9; }
+html.pf-v6-theme-dark .credit-badge__name { fill: var(--pf-t--global--text--color--subtle); }
+html.pf-v6-theme-dark .credit-badge__label { fill: var(--pf-t--global--text--color--subtle); opacity: 0.7; }
+/* Every group in this component is its own grid, so a term column given a
+   minmax() is resolved per row: the row holding a long URL squeezes its own
+   term column and that row's value starts further along than the rest. A fixed
+   width lines them all up, and the value wraps instead. */
+.about-backdrop .pf-v6-c-description-list {
+  --pf-v6-c-description-list--m-horizontal__term--width: 10rem;
+  --pf-v6-c-description-list--RowGap: var(--pf-t--global--spacer--md);
+}
+.about-backdrop .pf-v6-c-description-list__description a { overflow-wrap: anywhere; }
+/* Back to top: PatternFly positions this inside a scrolling container; the
+   page scrolls as a document, so it is fixed to the viewport instead, at the
+   normal button size rather than the component's compact one. */
+.pf-v6-c-back-to-top {
+  position: fixed;
+  inset-inline-end: var(--pf-t--global--spacer--lg);
+  inset-block-end: var(--pf-t--global--spacer--xl);
+  /* The page's main container sits at z-index xs; the button must be above it. */
+  z-index: var(--pf-t--global--z-index--lg);
+  --pf-v6-c-back-to-top--c-button--FontSize: var(--pf-t--global--font--size--body--default);
+  --pf-v6-c-back-to-top--c-button--PaddingBlockStart: var(--pf-t--global--spacer--sm);
+  --pf-v6-c-back-to-top--c-button--PaddingBlockEnd: var(--pf-t--global--spacer--sm);
+  --pf-v6-c-back-to-top--c-button--PaddingInlineStart: var(--pf-t--global--spacer--md);
+  --pf-v6-c-back-to-top--c-button--PaddingInlineEnd: var(--pf-t--global--spacer--md);
+  --pf-v6-c-back-to-top--c-button--BoxShadow: var(--pf-t--global--box-shadow--md);
+}
+/* The footer brand is a link to the author's site; it reads as the name. */
+a.foot-brand { text-decoration: none; }
+a.foot-brand:hover .foot-name { color: var(--pf-t--global--text--color--link--hover); }
+@media print { .site-footer, .foot-legal, .pf-v6-c-back-to-top { display: none !important; } }
