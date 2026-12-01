@@ -66,3 +66,29 @@ class Packages(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Image(unittest.TestCase):
+    """Built-in drivers keep their of_device_id tables in the kernel image."""
+
+    def table(self, *compats: str) -> bytes:
+        # struct of_device_id: name[32], type[32], compatible[128], data
+        return b"".join(b"\0" * 64 + c.encode().ljust(128, b"\0") + b"\0" * 8 for c in compats)
+
+    def test_plain_gzip_and_zboot(self):
+        from sbcml.armbian_kernels import _image, in_image
+        raw = b"ARMd" + self.table("rockchip,rk3588-pcie", "rockchip,rk3588-dw-hdmi") + b"code"
+        zboot = b"MZ\0\0zimg" + (64).to_bytes(4, "little")
+        payload = gzip.compress(raw)
+        zboot += len(payload).to_bytes(4, "little")
+        zboot = zboot.ljust(64, b"\0") + payload
+        for name, blob in [("./boot/vmlinuz-6.1", raw), ("./boot/vmlinuz-6.1", gzip.compress(raw)), ("./boot/vmlinuz-7.3", zboot)]:
+            img = _image(_deb_data(deb({name: blob})))
+            self.assertTrue(in_image(img, "rockchip,rk3588-pcie"))
+            self.assertTrue(in_image(img, "rockchip,rk3588-dw-hdmi"))
+            # a prefix of a longer string is not a match
+            self.assertFalse(in_image(img, "rockchip,rk3588"))
+
+    def test_no_image(self):
+        from sbcml.armbian_kernels import _image
+        self.assertIsNone(_image(_deb_data(deb({"./lib/modules/x/modules.alias": b""}))))

@@ -141,6 +141,7 @@ T = {
         "rules_body": [
             "Each board's device tree is compiled the way the kernel builds it (cc -E and dtc), for every release tag, and read back from the DTB. A hand-written map lists, per SoC, which device tree nodes make up each feature.",
             "Described: the feature's own node is enabled, every node it needs is enabled, and an in-tree driver claims each one (a compatible string in an of_device_id table under drivers/ or sound/).",
+            "For Armbian's kernels the same rules run on the device tree each kernel package ships, and a driver counts when that package builds it: its modules.alias or modules.builtin.modinfo lists the compatible, or the compatible string is in the kernel image, where a built-in driver keeps its match table. Older kernels such as vendor 6.1 list few built-in drivers, so the image is what sees them. Rarely, a string the kernel only uses to look a node up would count as well.",
             "Partial: the feature's own node is enabled, but a node it needs is disabled or has no driver.",
             "Not enabled: the SoC has the node, this board does not enable it. Blank: the node does not exist in that release.",
             "Needs firmware and needs userspace are hints only: those features also need files or libraries outside the kernel.",
@@ -267,6 +268,7 @@ T = {
         "rules_body": [
             "每块板子的设备树按内核的方式编译（cc -E 和 dtc），每个正式版本都编译一次，再从 DTB 读回。一份手写的映射表按 SoC 列出每个功能由哪些设备树节点组成。",
             "已描述：功能自己的节点已启用，它需要的每个节点都已启用，并且每个节点都有内核里的驱动匹配（drivers/ 或 sound/ 下 of_device_id 表里的 compatible 字符串）。",
+            "Armbian 的内核用同样的规则，判断的是每个内核包自带的设备树；驱动要这个包真的编了才算：它的 modules.alias 或 modules.builtin.modinfo 里列了这个 compatible，或者内核镜像里有这个 compatible 字符串（编进内核的驱动，匹配表就在镜像里）。vendor 6.1 这类老内核很少把编进内核的驱动列出来，所以要靠查镜像。极少数情况下，内核只是用这个字符串去查找节点，也会被算进去。",
             "部分：功能自己的节点已启用，但它需要的某个节点没启用或没有驱动。",
             "未启用：SoC 有这个节点，但这块板子没启用。空白：那个版本里没有这个节点。",
             "需要固件和需要用户态只是提示：这些功能还需要内核以外的文件或库。",

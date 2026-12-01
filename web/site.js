@@ -220,7 +220,8 @@
       var y = top < rail.scrollTop + pad ? top - pad
             : top + li.offsetHeight > rail.scrollTop + rail.clientHeight - pad ? top + li.offsetHeight - rail.clientHeight + pad
             : null;
-      if (y !== null) rail.scrollTo({ top: Math.max(0, y), behavior: 'auto' });
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (y !== null) rail.scrollTo({ top: Math.max(0, y), behavior: still ? 'auto' : 'smooth' });
     }
     onScroll(function () {
       if (!spyTicking) { spyTicking = true; window.requestAnimationFrame(spy); }

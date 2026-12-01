@@ -203,7 +203,7 @@ def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str
     Armbian current, edge and vendor. Packages are fetched only when a version
     is not cached yet; any failure leaves that branch without the comparison."""
     from . import kernel as K
-    from .armbian_kernels import build_package_cache, load, packages_index
+    from .armbian_kernels import build_package_cache, is_current, load, packages_index
     from .judge import covers, judge_feature, specific_roots
 
     warnings: list[str] = []
@@ -243,7 +243,7 @@ def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str
                     info = pkgs.get(image)
                     try:
                         cached = kcache / f"{image}_{info['version']}.json.gz" if info else None
-                        if info and not (cached and cached.exists()):
+                        if info and not is_current(cached):
                             build_package_cache(kcache, image, pkgs, kernel_tree(), source_drivers)
                         loaded[image] = load(kcache, image, info["version"]) if info else None
                     except Exception as ex:  # noqa: BLE001

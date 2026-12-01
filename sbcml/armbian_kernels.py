@@ -10,10 +10,18 @@ for it.
 Per package the cache holds:
   boards   every rockchip/*.dtb: labels and compatible nodes, as the kernel
            cache does for mainline;
-  drivers  compatibles this build supports, from modules.alias,
-           modules.builtin.modinfo, and for drivers without a device table
-           (builtin_platform_driver: Rockchip PCIe, IOMMU) the Kconfig symbol
-           of their source file checked against the package's config.
+  drivers  compatibles this build supports, from, in order:
+             modules.alias and modules.builtin.modinfo (the driver tables
+             the build itself lists);
+             the kernel image: a driver built in keeps its of_device_id table,
+             compatible strings and all, in the image. Older kernels (vendor
+             6.1) list few built-in drivers in modules.builtin.modinfo, and
+             their Kconfig symbols are not mainline's, so this is the check
+             that sees them. A string the kernel only looks a node up by,
+             without a driver behind it, would count too: rare, and said on
+             the Method page;
+             the Kconfig symbol of the mainline source file that declares the
+             compatible, checked against the package's config.
 """
 
 from __future__ import annotations
@@ -34,7 +42,7 @@ from .fdt import parse_dtb
 from .kbuild import ALIAS_RE, kconfig_symbols, parse_config
 
 APT_POOL = "https://apt.armbian.com/"
-SCHEMA = 1
+SCHEMA = 2  # 2: compatibles found in the kernel image
 
 
 def _deb_data(blob: bytes) -> tarfile.TarFile:
@@ -96,6 +104,28 @@ def _built(tar: tarfile.TarFile) -> tuple[dict[str, str], dict[str, str]]:
     return idx, cfg
 
 
+def _image(tar: tarfile.TarFile) -> bytes | None:
+    """The kernel image, uncompressed: plain Image, gzip, xz, or EFI zboot
+    (an EFI stub wrapping a gzip or xz payload)."""
+    m = next((m for m in tar.getmembers() if m.isfile() and re.search(r"boot/(vmlinuz|Image)", m.name)), None)
+    if m is None:
+        return None
+    blob = tar.extractfile(m).read()
+    if blob[:2] == b"MZ" and blob[4:8] == b"zimg":  # EFI zboot: payload offset and size at 8 and 12
+        off, size = int.from_bytes(blob[8:12], "little"), int.from_bytes(blob[12:16], "little")
+        blob = blob[off:off + size]
+    if blob[:2] == b"\x1f\x8b":
+        return gzip.decompress(blob)
+    if blob[:6] == b"\xfd7zXZ\x00":
+        return lzma.decompress(blob)
+    return blob
+
+
+def in_image(image: bytes, compatible: str) -> bool:
+    """A compatible as an of_device_id table holds it: NUL on both sides."""
+    return b"\0" + compatible.encode() + b"\0" in image
+
+
 def _boards(tar: tarfile.TarFile, vendor: str) -> dict[str, dict]:
     out = {}
     for m in tar.getmembers():
@@ -120,14 +150,19 @@ def build_package_cache(cache_dir: Path, image: str, pkgs: dict, kernel_tree: Pa
     if info is None or dtb is None:
         return None
     out = cache_dir / f"{image}_{info['version']}.json.gz"
-    if out.exists():
+    if is_current(out):
         return out
     print(f"[armbian] fetching {image} {info['version']}", file=sys.stderr)
     img_tar = _deb_data(_fetch(APT_POOL + info["filename"]))
     raw, cfg = _built(img_tar)
+    kimage = _image(img_tar)
     boards = _boards(_deb_data(_fetch(APT_POOL + dtb["filename"])), vendor)
     used = {c for b in boards.values() for n in b["nodes"].values() for c in n["compatible"]}
     drivers = {c: raw[c] for c in used if c in raw}
+    if kimage:
+        for c in used - set(drivers):
+            if in_image(kimage, c):
+                drivers[c] = "image"
     # drivers with no device table: their Kconfig symbol, from the mainline
     # tree's Makefiles, checked against this kernel's own config
     if cfg and kernel_tree is not None:
@@ -144,6 +179,15 @@ def build_package_cache(cache_dir: Path, image: str, pkgs: dict, kernel_tree: Pa
     out.write_bytes(gzip.compress(json.dumps(data, sort_keys=True, separators=(",", ":")).encode(), mtime=0))
     print(f"[armbian] wrote {out.name}: {len(boards)} dtbs, {len(drivers)} compatibles built", file=sys.stderr)
     return out
+
+
+def is_current(p: Path) -> bool:
+    """Cached, and made by this version of the reduction (an older one is
+    fetched again once)."""
+    try:
+        return p.exists() and json.loads(gzip.decompress(p.read_bytes())).get("schema", 1) >= SCHEMA
+    except (OSError, ValueError):
+        return False
 
 
 def load(cache_dir: Path, image: str, version: str) -> dict | None:
