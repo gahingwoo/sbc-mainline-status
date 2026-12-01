@@ -92,6 +92,11 @@ def bindings_index(root: Path) -> dict[str, str]:
 
 # ------------------------------------------------------------------- links --
 
+# properties the SoC spec reads (spec.py): raw bytes, decoded there
+SPEC_PROPS = {"device_type", "operating-points-v2", "opp-hz", "cache-size", "cache-level", "next-level-cache",
+              "d-cache-size", "i-cache-size", "num-lanes", "max-link-speed", "phy-mode", "max-speed", "phandle"}
+
+
 def tree_links(blob: bytes) -> dict:
     """From a DTB: {"nodes": {path: {"compatible", "status", "phys",
     "endpoints"}}, "labels"}, with phys and each OF-graph endpoint's
@@ -112,7 +117,7 @@ def tree_links(blob: bytes) -> dict:
             off = (off + 3) & ~3
             path = "/" if not stack else stack[-1].rstrip("/") + "/" + name
             stack.append(path)
-            nodes[path] = {"compatible": [], "status": "okay", "phys": [], "remote": []}
+            nodes[path] = {"compatible": [], "status": "okay", "phys": [], "remote": [], "props": {}}
         elif tok == 2:
             stack.pop()
         elif tok == 3:
@@ -133,6 +138,8 @@ def tree_links(blob: bytes) -> dict:
                 by_phandle[struct.unpack(">I", raw)[0]] = cur
             elif pname in ("phys", "remote-endpoint", "iommus") and length >= 4:
                 raw_links.append((cur, pname, raw))
+            if pname in SPEC_PROPS:
+                nodes[cur]["props"][pname] = raw
         elif tok == 9:
             break
     for path, pname, raw in raw_links:

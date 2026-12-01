@@ -1,0 +1,180 @@
+"""A SoC's spec, read from the kernel's device trees.
+
+Per SoC, from its boards' compiled trees at the newest release (CPU and
+caches from the first; a node counts when some board of the SoC enables it):
+CPU cores and their top frequency (each core's OPP table), caches, the GPU's
+model, NPU cores, and how many of each feature the SoC has with, for PCIe,
+lanes and generation. Every value names the node it came from. What the
+kernel does not carry (process, memory, power, launch date) is not here.
+
+Kept in cache/soc-spec.json with the release and this code's fingerprint;
+recomputed when either changes.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import struct
+import subprocess
+from pathlib import Path
+
+import yaml
+
+from . import kernel as K
+from .derive import bindings_checkout, bindings_index, classify, compile_blob, tree_links
+
+HERE = Path(__file__).parent
+
+
+def _str(raw: bytes) -> str:
+    return raw.rstrip(b"\0").split(b"\0")[0].decode("ascii", "replace")
+
+
+def _u32(raw: bytes) -> int:
+    return struct.unpack(">I", raw[:4])[0]
+
+
+def _u64(raw: bytes) -> int:
+    return struct.unpack(">Q", raw[:8])[0] if len(raw) >= 8 else _u32(raw)
+
+
+def core_name(compatible: str) -> str:
+    """arm,cortex-a76 -> Cortex-A76."""
+    name = compatible.split(",", 1)[-1]
+    return "-".join(p.upper() if re.fullmatch(r"[a-z]\d+\w*", p) else p.title() for p in name.split("-"))
+
+
+def _kb(n: int) -> str:
+    return f"{n // 1048576} MB" if n >= 1048576 and n % 1048576 == 0 else f"{n // 1024} KB"
+
+
+def _group(caches) -> list:
+    """One row per level, size and core: per-core L1, per-cluster L2, shared L3."""
+    rows: dict[tuple, dict] = {}
+    for c in caches:
+        r = rows.setdefault((c["level"], c["size"], c["core"]), {**c, "count": 0})
+        r["count"] += c["count"]
+    return sorted(rows.values(), key=lambda c: (c["level"], -c["size"]))
+
+
+# what is counted: the SoC's controllers, not board parts
+COUNTED = {"hdmi", "hdmi_rx", "dp", "dsi", "npu", "vdec", "venc", "camera", "ethernet",
+           "pcie", "sata", "usb3", "usb2", "usb_otg", "mmc", "ufs", "adc"}
+
+
+def soc_spec(tree: dict, fm: dict, idx: dict, soc_paths: set, enabled: set | None = None) -> dict:
+    """enabled: paths some board of this SoC enables. A shared .dtsi can carry
+    a node the chip lacks (G12B's NPU on S922X), so only those count."""
+    nodes = tree["nodes"]
+    on = (lambda p: p in enabled) if enabled is not None else (lambda p: True)
+    by_ph = {_u32(n["props"]["phandle"]): p for p, n in nodes.items() if "phandle" in n["props"]}
+    labels = tree["labels"]
+
+    def path(entry: str) -> str | None:
+        e = entry.split("|")[0]
+        return e if e.startswith("/") else labels.get(e)
+
+    # CPUs: cores of one model and top frequency are one row
+    cpus = sorted(p for p, n in nodes.items() if _str(n["props"].get("device_type", b"")) == "cpu" and n["compatible"])
+    rows: dict[tuple, dict] = {}
+    caches: dict[str, dict] = {}
+    for p in cpus:
+        n = nodes[p]
+        mhz = None
+        if "operating-points-v2" in n["props"]:
+            table = by_ph.get(_u32(n["props"]["operating-points-v2"]))
+            hz = [_u64(c["props"]["opp-hz"]) for q, c in nodes.items() if table and q.startswith(table + "/") and "opp-hz" in c["props"]]
+            mhz = max(hz) // 1_000_000 if hz else None
+        key = (core_name(n["compatible"][0]), mhz)
+        r = rows.setdefault(key, {"core": key[0], "count": 0, "max_mhz": mhz, "node": p})
+        r["count"] += 1
+        for k, lvl in (("d-cache-size", "L1d"), ("i-cache-size", "L1i")):
+            if k in n["props"]:
+                caches.setdefault(f"{lvl}:{key[0]}", {"level": lvl, "size": _u32(n["props"][k]), "count": 0, "node": p, "core": key[0]})["count"] += 1
+        nxt = by_ph.get(_u32(n["props"]["next-level-cache"])) if "next-level-cache" in n["props"] else None
+        seen = set()
+        while nxt and nxt not in seen:
+            seen.add(nxt)
+            c = nodes.get(nxt, {}).get("props", {})
+            lvl = f"L{_u32(c['cache-level'])}" if "cache-level" in c else "L2"
+            if "cache-size" in c:
+                caches.setdefault(nxt, {"level": lvl, "size": _u32(c["cache-size"]), "count": 1, "node": nxt, "core": None})
+            nxt = by_ph.get(_u32(c["next-level-cache"])) if "next-level-cache" in c else None
+
+    # controllers of the SoC, by what their binding says they are
+    kinds: dict[str, list[str]] = {}
+    for p in sorted(soc_paths):
+        n = nodes.get(p)
+        if not n or not on(p) or "@" not in p.rsplit("/", 1)[-1]:
+            continue
+        if "syscon" in n["compatible"]:
+            continue  # register blocks named after a unit (rk3576-npu-grf)
+        k = classify(n["compatible"], idx, p)
+        if k not in COUNTED or k == "usb2" and any("ohci" in c for c in n["compatible"]):
+            continue  # OHCI is the EHCI's companion: one USB 2 port
+        parent = p.rsplit("/", 1)[0]
+        if any(parent == q or parent.startswith(q + "/") for q in kinds.get(k, [])):
+            continue  # DWC3 inside its glue node, one controller
+        kinds.setdefault(k, []).append(p)
+    pcie = [{"node": p, "lanes": _u32(nodes[p]["props"]["num-lanes"]) if "num-lanes" in nodes[p]["props"] else None,
+             "gen": _u32(nodes[p]["props"]["max-link-speed"]) if "max-link-speed" in nodes[p]["props"] else None}
+            for p in kinds.get("pcie", [])]
+    gpu = next(({"model": f["name"].removeprefix("GPU (").removesuffix(")"), "node": path(f["requires"][0]) if "requires" in f else None}
+                for f in fm["features"] if f["id"] == "gpu" and "(" in f["name"]), None)
+    npu = kinds.get("npu", [])
+    return {"cpu": sorted(rows.values(), key=lambda r: -(r["max_mhz"] or 0)),
+            "cache": _group(caches.values()),
+            "gpu": gpu, "npu": {"cores": len(npu), "node": npu[0]} if npu else None,
+            "count": {k: {"count": len(v), "nodes": v} for k, v in kinds.items() if k not in ("npu", "pcie")},
+            "pcie": pcie}
+
+
+def code() -> str:
+    return hashlib.sha256((HERE / "spec.py").read_bytes() + (HERE / "derive.py").read_bytes()).hexdigest()[:12]
+
+
+def update(root: Path, cache: Path) -> None:
+    """cache/soc-spec.json for the newest release, unless it is current."""
+    from .build import is_sbc, soc_of
+    from .judge import covers, load_cache, specific_roots
+    out = cache / "soc-spec.json"
+    tags, data = load_cache(cache)
+    tag = tags[-1]
+    try:
+        have = json.loads(out.read_text())
+        if have.get("tag") == tag and have.get("code") == code():
+            return
+    except (OSError, ValueError):
+        pass
+    K.checkout(root / "work/linux", tag)
+    idx = bindings_index(bindings_checkout(root / "work/bindings", tag))
+    claimed = specific_roots(root / "features")
+    socs: dict[str, dict] = {}
+    for f in sorted((root / "features").glob("*.yaml")):
+        fm = yaml.safe_load(f.read_text())
+        if fm["soc"] == "other":
+            continue
+        roots = fm["root_compatible"] if isinstance(fm["root_compatible"], list) else [fm["root_compatible"]]
+        # one spec per SoC, not per family: RK3588S and RK3582 have less than RK3588
+        by_soc: dict[str, list] = {}
+        for d, b in sorted(data[tag]["boards"].items()):
+            if covers(roots, b, claimed) and is_sbc(b):
+                by_soc.setdefault(soc_of(b["root_compatible"], fm["soc"]), []).append(d)
+        out_f = socs.setdefault(fm["soc"], {})
+        for soc, boards in sorted(by_soc.items()):
+            trees = []
+            for dts in boards:
+                try:
+                    trees.append((dts, tree_links(compile_blob(root / "work/linux", root / "work/linux/arch/arm64/boot/dts" / dts))))
+                except subprocess.CalledProcessError:
+                    continue
+            if trees:
+                enabled = {p for _, t in trees for p, n in t["nodes"].items() if n["status"] == "okay"}
+                # the SoC's own nodes: those every board of it has (all of
+                # them when there is one board; board parts are then left out
+                # by having no unit address or a kind not counted)
+                common = set.intersection(*(set(t["nodes"]) for _, t in trees))
+                out_f[soc] = {"board": trees[0][0], "boards": len(trees), **soc_spec(trees[0][1], fm, idx, common, enabled)}
+    out.write_text(json.dumps({"tag": tag, "code": code(), "socs": socs}, indent=1, sort_keys=True) + "\n")

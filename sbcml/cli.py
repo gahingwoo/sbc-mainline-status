@@ -58,6 +58,12 @@ def cmd_scan(a: argparse.Namespace) -> int:
                 warn(f"{tag} not scanned ({type(ex).__name__}: {ex}); it is retried next run")
     if not a.tag:
         scan_next()
+        # each SoC's spec at the newest release, kept apart from the scan
+        try:
+            from .spec import update as spec_update
+            spec_update(ROOT, CACHE)
+        except Exception as ex:  # noqa: BLE001 - SoC pages keep the previous spec meanwhile
+            warn(f"SoC spec not updated ({type(ex).__name__}: {ex})")
     return 0
 
 

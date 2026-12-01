@@ -63,6 +63,14 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "Vendor", "filter_armbian": "Armbian support", "filter_search": "Search",
         "filter_cover": "Mainline covers Armbian", "cover_opts": {"covers": "Covers", "missing": "Missing features", "unknown": "Cannot say"},
         "cov_term": "Mainline covers Armbian",
+        "spec": "SoC spec",
+        "spec_note": "Read from the device trees in mainline {tag}: CPU and caches from the cpu nodes and their OPP tables (from {board} and the others of each SoC); the rest counts controllers that at least one board with that SoC enables. A dash means the trees have no such node: the chip may have it, the kernel does not describe it yet. Hover a value for the nodes it came from. Process, memory and power are not in the kernel, so not here.",
+        "spec_rows": {"cpu": "CPU", "l1": "L1 cache (per core)", "l2": "L2 cache", "l3": "L3 cache", "gpu": "GPU", "npu": "NPU",
+                      "vdec": "Video decoders", "venc": "Video encoders", "hdmi": "HDMI out", "hdmi_rx": "HDMI in", "dp": "DisplayPort / eDP",
+                      "dsi": "MIPI DSI", "camera": "Camera interfaces", "ethernet": "Ethernet MACs", "pcie": "PCIe", "sata": "SATA",
+                      "usb3": "USB 3", "usb2": "USB 2 (EHCI)", "usb_otg": "USB OTG", "mmc": "SD / eMMC / SDIO", "ufs": "UFS", "adc": "ADC"},
+        "spec_cpu": "{n} × {core}", "spec_mhz": ", up to {ghz} GHz", "spec_l1": "{core}: {i} instruction + {d} data",
+        "spec_cores": "{n} cores", "spec_boards": "{n} boards",
         "m_cover": "Mainline covers Armbian",
         "m_cover_body": ["A board gets this when every feature that any Armbian branch (edge, current, vendor) describes for it is also described in mainline at the latest release. Mainline describing more than Armbian is not a difference: the question is whether mainline alone gives everything Armbian does.",
                          "It is said only where Armbian builds a vendor kernel for the board that describes at least {n} features: the vendor tree is what shows which hardware the board has. Without one the page says it cannot tell. A board both sides describe little for does not get it.",
@@ -250,6 +258,14 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "厂商", "filter_armbian": "Armbian 支持", "filter_search": "搜索",
         "filter_cover": "主线覆盖 Armbian", "cover_opts": {"covers": "已覆盖", "missing": "还差功能", "unknown": "无法判断"},
         "cov_term": "主线覆盖 Armbian",
+        "spec": "芯片规格",
+        "spec_note": "从主线 {tag} 的设备树读出：CPU 和缓存来自 cpu 节点和它们的 OPP 表（每颗芯片取 {board} 等板子的设备树），其余是至少一块用这颗芯片的板子启用了的控制器个数。“—”表示设备树里没有这样的节点：芯片可能有，只是内核还没描述。鼠标停在数值上可以看到它来自哪些节点。制程、内存、功耗不在内核里，所以这里没有。",
+        "spec_rows": {"cpu": "CPU", "l1": "一级缓存（每核）", "l2": "二级缓存", "l3": "三级缓存", "gpu": "GPU", "npu": "NPU",
+                      "vdec": "视频解码器", "venc": "视频编码器", "hdmi": "HDMI 输出", "hdmi_rx": "HDMI 输入", "dp": "DisplayPort / eDP",
+                      "dsi": "MIPI DSI", "camera": "摄像头接口", "ethernet": "以太网 MAC", "pcie": "PCIe", "sata": "SATA",
+                      "usb3": "USB 3", "usb2": "USB 2（EHCI）", "usb_otg": "USB OTG", "mmc": "SD / eMMC / SDIO", "ufs": "UFS", "adc": "ADC"},
+        "spec_cpu": "{n} × {core}", "spec_mhz": "，最高 {ghz} GHz", "spec_l1": "{core}：指令 {i} + 数据 {d}",
+        "spec_cores": "{n} 核", "spec_boards": "{n} 块板子",
         "m_cover": "主线覆盖 Armbian",
         "m_cover_body": ["Armbian 任一分支（edge、current、vendor）为这块板判为“已描述”的每个功能，在最新主线里也是“已描述”，就算主线覆盖 Armbian。主线比 Armbian 多出来的功能不算不一致：要回答的是只用主线能不能得到 Armbian 给的全部。",
                          "只有 Armbian 为这块板打包了 vendor 内核、且 vendor 设备树至少描述了 {n} 个功能时才下这个结论：vendor 设备树说明板子实际有哪些硬件。没有的话页面写“无法判断”。两边都几乎什么都没描述的板子拿不到它。",
@@ -1518,6 +1534,74 @@ class Site:
         return (f'<div class="view-switch" data-views="{e(key)}"><div class="pf-v6-c-toggle-group pf-m-compact" role="group" aria-label="{e(t["view_source"])}">{btns}</div>'
                 f'{panels}</div>')
 
+    def spec_card(self, lang: str, soc: str) -> str:
+        """The family's SoCs side by side, from cache/soc-spec.json (spec.py)."""
+        t = T[lang]
+        specs = (self.d.get("soc_spec") or {}).get("socs", {}).get(soc) or {}
+        if not specs:
+            return ""
+        names = sorted(specs, key=lambda x: (-sum(c["count"] for c in specs[x]["cpu"]), x))
+
+        def size(n):
+            return f"{n // 1048576} MB" if n >= 1048576 and n % 1048576 == 0 else f"{n // 1024} KB"
+
+        def cell(text, nodes=()):
+            title = f' title="{e(chr(10).join(nodes))}"' if nodes else ""
+            return f'<td class="pf-v6-c-table__td"{title}>{text or "—"}</td>'
+
+        def row(key, cells):
+            return (f'<tr class="pf-v6-c-table__tr"><th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="row">'
+                    f'{e(t["spec_rows"][key])}</th>{"".join(cells)}</tr>')
+
+        rows = []
+        cpu = []
+        for x in names:
+            lines = [t["spec_cpu"].format(n=c["count"], core=c["core"])
+                     + (t["spec_mhz"].format(ghz=f'{c["max_mhz"] / 1000:.2f}'.rstrip("0").rstrip(".")) if c["max_mhz"] else "")
+                     for c in specs[x]["cpu"]]
+            cpu.append(cell("<br>".join(e(l) for l in lines), [c["node"] for c in specs[x]["cpu"]]))
+        rows.append(row("cpu", cpu))
+        for lvl in ("l1", "l2", "l3"):
+            cells = []
+            for x in names:
+                cs = [c for c in specs[x]["cache"] if c["level"].lower().startswith(lvl)]
+                if lvl == "l1":
+                    cores = [k for k in dict.fromkeys(c["core"] for c in specs[x]["cpu"]) if any(c["core"] == k for c in cs)]
+                    text = "<br>".join(e(t["spec_l1"].format(core=k, i=size(next((c["size"] for c in cs if c["core"] == k and c["level"] == "L1i"), 0)),
+                                                             d=size(next((c["size"] for c in cs if c["core"] == k and c["level"] == "L1d"), 0))))
+                                       for k in cores)
+                else:
+                    text = e(t["list_sep"].join((f'{c["count"]} × ' if c["count"] > 1 else "") + size(c["size"]) for c in cs))
+                cells.append(cell(text, [c["node"] for c in cs]))
+            if any(">—<" not in c for c in cells):
+                rows.append(row(lvl, cells))
+        rows.append(row("gpu", [cell(e(specs[x]["gpu"]["model"]) if specs[x].get("gpu") else "", [specs[x]["gpu"]["node"]] if (specs[x].get("gpu") or {}).get("node") else []) for x in names]))
+        rows.append(row("npu", [cell(e(t["spec_cores"].format(n=specs[x]["npu"]["cores"])) if specs[x].get("npu") else "", [specs[x]["npu"]["node"]] if specs[x].get("npu") else []) for x in names]))
+        for k in ("vdec", "venc", "hdmi", "hdmi_rx", "dp", "dsi", "camera", "ethernet", "pcie", "sata", "usb3", "usb2", "usb_otg", "mmc", "ufs", "adc"):
+            cells = []
+            for x in names:
+                if k == "pcie":
+                    ps = specs[x]["pcie"]
+                    groups: dict[str, int] = {}
+                    for p in ps:
+                        label = (f'x{p["lanes"]}' if p["lanes"] else "") + (f' Gen {p["gen"]}' if p["gen"] else "")
+                        groups[label.strip()] = groups.get(label.strip(), 0) + 1
+                    text = t["list_sep"].join((f"{n} × " if n > 1 else "") + (lab or "1") if lab else str(n) for lab, n in groups.items())
+                    cells.append(cell(e(text), [p["node"] for p in ps]))
+                else:
+                    c = specs[x]["count"].get(k)
+                    cells.append(cell(str(c["count"]) if c else "", c["nodes"] if c else []))
+            if any(">—<" not in c for c in cells):
+                rows.append(row(k, cells))
+        head = "".join(f'<th class="pf-v6-c-table__th" scope="col">{e(x.upper())}<span class="hint">{e(t["spec_boards"].format(n=specs[x]["boards"]))}</span></th>' for x in names)
+        first = specs[names[0]]["board"].rsplit("/", 1)[-1].removesuffix(".dts")
+        tag = (self.d.get("soc_spec") or {}).get("tag", self.tag)
+        return (f'<p class="card-note">{e(t["spec_note"].format(tag=tag, board=first))}</p>'
+                f'<div class="pf-v6-c-scroll-outer-wrapper matrix-wrap"><div class="pf-v6-c-scroll-inner-wrapper">'
+                f'<table class="pf-v6-c-table pf-m-compact matrix spec-table" aria-label="{e(t["spec"])}">'
+                f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr"><th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="col"></th>{head}</tr></thead>'
+                f'<tbody class="pf-v6-c-table__tbody">{"".join(rows)}</tbody></table></div></div>')
+
     def soc(self, lang: str, soc: str) -> None:
         t, rel = T[lang], f"soc/{soc}/"
         feats = self.d["features"][soc]
@@ -1565,10 +1649,12 @@ class Site:
             body = (self.head(name, t["soc_sub"].format(n=len(boards), tag=self.tag), t["generic_note"])
                     + self.card("boards", t["boards"], table, str(len(boards))))
         else:
+            spec = self.spec_card(lang, soc)
             body = (self.head(name, t["soc_sub"].format(n=len(boards), tag=self.tag))
+                    + (self.card("spec", t["spec"], spec) if spec else "")
                     + self.card("soc-support", t["soc_support"], support)
                     + self.card("boards", t["boards"], table, str(len(boards))))
-        items = ([] if soc == "other" else [("soc-support", t["soc_support"])]) + [("boards", t["boards"])]
+        items = ([] if soc == "other" else ([("spec", t["spec"])] if (self.d.get("soc_spec") or {}).get("socs", {}).get(soc) else []) + [("soc-support", t["soc_support"])]) + [("boards", t["boards"])]
         self.write(lang, rel, self.shell(lang, rel, name, body, rail=self.rail(lang, items),
                                          description=t["meta_soc"].format(name=name, n=len(boards), tag=self.tag)))
 

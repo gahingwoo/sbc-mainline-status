@@ -66,6 +66,13 @@ def _changes(cells: dict, tags: list[str]) -> list[list[str]]:
     return out
 
 
+def soc_of(root_compatible: list, family: str) -> str:
+    """The SoC from the root compatibles: the last match, as they go board ->
+    chip -> family, and a reference board's own name can look like a chip's."""
+    return next((m.group(1) or m.group(2) or m.group(3) for c in reversed(root_compatible)
+                 if (m := SOC_COMPAT.fullmatch(c))), family)
+
+
 def vendor_kernel(branch: str, family: dict) -> bool:
     """A vendor (BSP) kernel: the vendor branch, or one built from a source
     other than mainline (rk35xx legacy from armbian/linux-rockchip). Allwinner's
@@ -519,8 +526,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
             # the SoC compatible, not a Rockchip EVB's own (rockchip,rk3588-evb1-v10)
             # the last match: root compatibles go board -> chip -> family, and a
             # reference board's own name can look like a chip's (amlogic,s400)
-            soc_exact = next((m.group(1) or m.group(2) or m.group(3) for c in reversed(b["root_compatible"])
-                              if (m := SOC_COMPAT.fullmatch(c))), soc)
+            soc_exact = soc_of(b["root_compatible"], soc)
             feats = {}
             for f in fm["features"]:
                 cells = matrix[f["id"]]
@@ -559,6 +565,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
                      for soc, fm in feature_maps.items()},
         "socs": {soc: fm.get("title", soc.upper()) for soc, fm in feature_maps.items()},
         "soc_support": {soc: soc_support(fm, tags, data, judged[soc]) for soc, fm in feature_maps.items()},
+        "soc_spec": _soc_spec(cache),
         "releases": releases(boards, tags),
         "boards": sorted(boards, key=lambda r: (r["soc_family"], r["id"])),
         "armbian_only": sorted(armbian_only, key=lambda r: r["id"]),
@@ -587,6 +594,14 @@ def coverage(feats: dict, records: list) -> dict:
     return {"state": "missing" if missing else "covers",
             "branches": sorted({br for br, _ in branches}),
             "missing": [{"feature": f, "branches": sorted(b)} for f, b in sorted(missing.items())]}
+
+
+def _soc_spec(cache: Path) -> dict:
+    """cache/soc-spec.json (spec.py), with the release it was read at."""
+    try:
+        return json.loads((cache / "soc-spec.json").read_text())
+    except (OSError, ValueError):
+        return {}
 
 
 def _content(d: dict) -> dict:
