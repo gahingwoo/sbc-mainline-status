@@ -508,6 +508,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
         warn(f"KernelCI not read ({type(ex).__name__}); keeping the last results")
         kci = {b["id"]: b["kernelci"] for b in (prev or {}).get("boards", []) if b.get("kernelci")}
     includes = _includes(cache)  # includes.py, kept apart from the scan
+    io = _soc_spec(cache).get("boards", {})  # spec.py: each board's interfaces
     boards = []
     for soc, res in judged.items():
         fm = feature_maps[soc]
@@ -544,6 +545,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
                 "armbian": sorted(armbian_by_dts.get(dts, []), key=lambda r: r["id"]),
                 "coverage": coverage(feats, armbian_by_dts.get(dts, [])),
                 **({"includes": includes[dts]} if dts in includes else {}),
+                **({"io": io[dts]} if dts in io else {}),
                 **({"kernelci": kci[Path(dts).stem]} if Path(dts).stem in kci else {}),
             })
 
@@ -567,7 +569,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
                      for soc, fm in feature_maps.items()},
         "socs": {soc: fm.get("title", soc.upper()) for soc, fm in feature_maps.items()},
         "soc_support": {soc: soc_support(fm, tags, data, judged[soc]) for soc, fm in feature_maps.items()},
-        "soc_spec": _soc_spec(cache),
+        "soc_spec": {k: v for k, v in _soc_spec(cache).items() if k != "boards"},
         "dtsi_users": _dtsi_users(cache, boards),
         "releases": releases(boards, tags),
         "boards": sorted(boards, key=lambda r: (r["soc_family"], r["id"])),

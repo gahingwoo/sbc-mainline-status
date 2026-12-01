@@ -131,6 +131,47 @@ def soc_spec(tree: dict, fm: dict, idx: dict, soc_paths: set, enabled: set | Non
             "pcie": pcie}
 
 
+MODE_MBPS = [(r"^(rgmii|gmii|sgmii|1000base)", 1000), (r"^(rmii|mii)$", 100), (r"^2500base|^2500", 2500),
+             (r"^(5gbase|5000)", 5000), (r"^(10gbase|xgmii|usxgmii|10gbase)", 10000)]
+
+
+def board_io(tree: dict, idx: dict) -> dict:
+    """What this board enables of PCIe, Ethernet and USB, with lanes and
+    generation, PHY mode and speed, and USB 3 controllers held to USB 2 speed
+    or to device mode (maximum-speed, dr_mode on the controller or its DWC3)."""
+    nodes = tree["nodes"]
+    by_ph = {_u32(n["props"]["phandle"]): p for p, n in nodes.items() if "phandle" in n["props"]}
+    seen: dict[str, list] = {}
+    io = {"pcie": [], "ethernet": [], "usb3": [], "usb2": []}
+    for p in sorted(nodes):
+        n = nodes[p]
+        if n["status"] != "okay" or "@" not in p.rsplit("/", 1)[-1] or "syscon" in n["compatible"]:
+            continue
+        k = classify(n["compatible"], idx, p)
+        if k not in io or k == "usb2" and any("ohci" in c for c in n["compatible"]):
+            continue
+        parent = p.rsplit("/", 1)[0]
+        if any(parent == q or parent.startswith(q + "/") for q in seen.get(k, [])):
+            continue
+        seen.setdefault(k, []).append(p)
+        pr = n["props"]
+        if k == "pcie":
+            io[k].append({"node": p, "lanes": _u32(pr["num-lanes"]) if "num-lanes" in pr else None,
+                          "gen": _u32(pr["max-link-speed"]) if "max-link-speed" in pr else None})
+        elif k == "ethernet":
+            mode = _str(pr["phy-mode"]) if "phy-mode" in pr else None
+            phy = nodes.get(by_ph.get(_u32(pr["phy-handle"]), ""), {}).get("props", {}) if "phy-handle" in pr else {}
+            mbps = _u32(phy["max-speed"]) if "max-speed" in phy else _u32(pr["max-speed"]) if "max-speed" in pr else \
+                next((v for r, v in MODE_MBPS if mode and re.search(r, mode)), None)
+            io[k].append({"node": p, "mode": mode, "mbps": mbps})
+        else:
+            # the glue node and the DWC3 inside it: properties sit on either
+            kids = [n] + [c for q, c in nodes.items() if q.startswith(p + "/")]
+            get = lambda name: next((_str(c["props"][name]) for c in kids if name in c["props"]), None)
+            io[k].append({"node": p, "speed": get("maximum-speed"), "role": get("dr_mode")})
+    return io
+
+
 def code() -> str:
     return hashlib.sha256((HERE / "spec.py").read_bytes() + (HERE / "derive.py").read_bytes()).hexdigest()[:12]
 
@@ -152,6 +193,7 @@ def update(root: Path, cache: Path) -> None:
     idx = bindings_index(bindings_checkout(root / "work/bindings", tag))
     claimed = specific_roots(root / "features")
     socs: dict[str, dict] = {}
+    io_all: dict[str, dict] = {}
     for f in sorted((root / "features").glob("*.yaml")):
         fm = yaml.safe_load(f.read_text())
         if fm["soc"] == "other":
@@ -177,4 +219,6 @@ def update(root: Path, cache: Path) -> None:
                 # by having no unit address or a kind not counted)
                 common = set.intersection(*(set(t["nodes"]) for _, t in trees))
                 out_f[soc] = {"board": trees[0][0], "boards": len(trees), **soc_spec(trees[0][1], fm, idx, common, enabled)}
-    out.write_text(json.dumps({"tag": tag, "code": code(), "socs": socs}, indent=1, sort_keys=True) + "\n")
+                for dts, tr in trees:
+                    io_all[dts] = board_io(tr, idx)
+    out.write_text(json.dumps({"tag": tag, "code": code(), "socs": socs, "boards": io_all}, indent=1, sort_keys=True) + "\n")

@@ -65,6 +65,11 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "Vendor", "filter_armbian": "Armbian support", "filter_search": "Search",
         "filter_cover": "Mainline covers Armbian", "cover_opts": {"covers": "Covers", "missing": "Missing features", "unknown": "Cannot say"},
         "cov_term": "Mainline covers Armbian",
+        "io": "Interfaces",
+        "io_note": "Read from this board's device tree as mainline {tag} compiles it: only what the board enables. Ethernet speed is the PHY's max-speed, or else follows from the PHY mode (RGMII 1 Gbit/s, RMII 100 Mbit/s). A network card on PCIe (an RTL8125, say) is not in the device tree, so not here.",
+        "io_rows": {"pcie": "PCIe", "ethernet": "Ethernet", "usb3": "USB 3 controllers", "usb2": "USB 2 controllers (EHCI)"},
+        "io_none": "none enabled", "io_mbps": "{n} Mbit/s", "io_gbps": "{n} Gbit/s", "io_count": "{n} × {what}",
+        "io_usb2speed": "held to USB 2 speed", "io_roles": {"host": "host", "otg": "OTG", "peripheral": "device only"},
         "prof": "Profile by category",
         "prof_note": "The same facts as the tables below, grouped. No score: each line says what mainline {tag} describes, since when, and where Armbian has more.",
         "prof_cats": {"display": "Display", "graphics": "Graphics and AI", "video": "Video and camera", "storage": "Storage",
@@ -279,6 +284,11 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "厂商", "filter_armbian": "Armbian 支持", "filter_search": "搜索",
         "filter_cover": "主线覆盖 Armbian", "cover_opts": {"covers": "已覆盖", "missing": "还差功能", "unknown": "无法判断"},
         "cov_term": "主线覆盖 Armbian",
+        "io": "接口",
+        "io_note": "从主线 {tag} 编译出的这块板子的设备树读出，只算板子启用了的。以太网速率取 PHY 的 max-speed，没有就按 PHY 模式推算（RGMII 1 Gbit/s，RMII 100 Mbit/s）。接在 PCIe 上的网卡（比如 RTL8125）不在设备树里，所以这里没有。",
+        "io_rows": {"pcie": "PCIe", "ethernet": "以太网", "usb3": "USB 3 控制器", "usb2": "USB 2 控制器（EHCI）"},
+        "io_none": "没有启用", "io_mbps": "{n} Mbit/s", "io_gbps": "{n} Gbit/s", "io_count": "{n} × {what}",
+        "io_usb2speed": "限 USB 2 速度", "io_roles": {"host": "主机", "otg": "OTG", "peripheral": "仅设备模式"},
         "prof": "按类别概况",
         "prof_note": "和下面几张表是同样的事实，只是按类别归在一起。不打分：每一行说明主线 {tag} 描述了什么、从哪个版本起，以及哪些是 Armbian 有而主线没有的。",
         "prof_cats": {"display": "显示", "graphics": "图形和 AI", "video": "视频和摄像头", "storage": "存储",
@@ -1369,6 +1379,7 @@ class Site:
         self.feed_link = (f'{self.up(lang, rel)}{self.page_path(lang, "feed/")}{b["id"]}.xml', t["feed_title"].format(model=b["model"] or b["id"]))
         body = self.head(title, t["board_sub"].format(soc=b["soc"].upper(), since=self.since(lang, b["first_tag"], b.get("first_tag_exact"))), action=compare + search + feed) + self.card("summary", t["summary"], summary) \
             + self.card("profile", t["prof"], self.profile(lang, b)) \
+            + (self.card("io", t["io"], self.interfaces(lang, b)) if b.get("io") else "") \
             + self.card("armbian", t["armbian"], armbian) + self.card("features", t["features"], matrix)
         # Mainline and Armbian, side by side
         arm = max(b["armbian"], key=lambda a: sum(1 for v in a["branches"].values() if v.get("features")), default=None)
@@ -1497,7 +1508,7 @@ class Site:
                   f'<tbody class="pf-v6-c-table__tbody">{"".join(prow)}</tbody></table>') if prow else ""
         if periph:
             body += self.card("peripherals", t["peripherals"], periph, str(len(prow)))
-        rail_items = [("summary", t["summary"]), ("profile", t["prof"]), ("armbian", t["armbian"]), ("features", t["features"])]
+        rail_items = [("summary", t["summary"]), ("profile", t["prof"])] + ([("io", t["io"])] if b.get("io") else []) + [("armbian", t["armbian"]), ("features", t["features"])]
         if vs:
             rail_items.append(("vs-armbian", t["vs_armbian"]))
             if 'id="vs-why"' in body:
@@ -1665,6 +1676,42 @@ class Site:
             rows.append((t["prof_cats"][cat], "<br>".join(e(l) for l in lines)))
         rows.append((t["prof_cats"]["validation"], self.kci_line(lang, b["kernelci"]) if b.get("kernelci") else e(t["prof_no_kci"])))
         return f'<p class="card-note">{e(t["prof_note"].format(tag=self.tag))}</p>' + self.kv(rows)
+
+    def interfaces(self, lang: str, b: dict) -> str:
+        """PCIe lanes and generation, Ethernet mode and speed, USB controllers (spec.board_io)."""
+        t, io = T[lang], b.get("io")
+        if not io:
+            return ""
+
+        def counted(items):
+            c: dict[str, int] = {}
+            for x in items:
+                c[x] = c.get(x, 0) + 1
+            return t["list_sep"].join(t["io_count"].format(n=n, what=x) if n > 1 else x for x, n in c.items())
+
+        def pcie(p):
+            return " ".join(x for x in [f'x{p["lanes"]}' if p["lanes"] else "", f'Gen {p["gen"]}' if p["gen"] else ""] if x) or "PCIe"
+
+        def eth(x):
+            speed = (t["io_gbps"].format(n=f'{x["mbps"] / 1000:g}') if x["mbps"] >= 1000 else t["io_mbps"].format(n=x["mbps"])) if x["mbps"] else ""
+            return " ".join(v for v in [(x["mode"] or "").upper(), speed] if v)
+
+        def usb(u):
+            bits = [t["io_roles"].get(u["role"], u["role"]) if u["role"] else ""] + ([t["io_usb2speed"]] if u["speed"] == "high-speed" else [])
+            return " ".join(x for x in bits if x) or "USB"
+
+        rows = []
+        for k, fmt in (("pcie", pcie), ("ethernet", eth), ("usb3", usb), ("usb2", None)):
+            items = io.get(k, [])
+            if not items:
+                v = e(t["io_none"])
+            elif fmt is None:
+                v = e(str(len(items)))
+            else:
+                v = e(counted(fmt(x) for x in items))
+            nodes = "\n".join(x["node"] for x in items)
+            rows.append((t["io_rows"][k], f'<span title="{e(nodes)}">{v}</span>' if nodes else v))
+        return f'<p class="card-note">{e(t["io_note"].format(tag=self.tag))}</p>' + self.kv(rows)
 
     def board_spec(self, b: dict) -> dict:
         return ((self.d.get("soc_spec") or {}).get("socs", {}).get(b["soc_family"]) or {}).get(b["soc"]) or {}

@@ -94,7 +94,7 @@ def bindings_index(root: Path) -> dict[str, str]:
 
 # properties the SoC spec reads (spec.py): raw bytes, decoded there
 SPEC_PROPS = {"device_type", "operating-points-v2", "opp-hz", "cache-size", "cache-level", "next-level-cache",
-              "d-cache-size", "i-cache-size", "num-lanes", "max-link-speed", "phy-mode", "max-speed", "phandle"}
+              "d-cache-size", "i-cache-size", "num-lanes", "max-link-speed", "phy-mode", "max-speed", "phandle", "phy-handle", "maximum-speed", "dr_mode"}
 
 
 def tree_links(blob: bytes) -> dict:
