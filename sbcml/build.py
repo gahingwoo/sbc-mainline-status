@@ -570,6 +570,9 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
         "socs": {soc: fm.get("title", soc.upper()) for soc, fm in feature_maps.items()},
         "soc_support": {soc: soc_support(fm, tags, data, judged[soc]) for soc, fm in feature_maps.items()},
         "lts": lts_branches(cache),
+        "accel": {soc: accel_drivers(fm, data[tags[-1]], [b["dts"].removeprefix("arch/arm64/boot/dts/") for b in boards if b["soc_family"] == soc])
+                  for soc, fm in feature_maps.items()},
+        "mesa": _mesa(cache),
         "soc_spec": {k: v for k, v in _soc_spec(cache).items() if k != "boards"},
         "dtsi_users": _dtsi_users(cache, boards),
         "releases": releases(boards, tags),
@@ -622,6 +625,49 @@ def _dtsi_users(cache: Path, boards: list) -> dict:
     return {f: sorted(v) for f, v in sorted(out.items())}
 
 
+ACCEL = ("gpu", "npu", "vdec", "venc")
+
+
+def driver_name(path: str) -> str:
+    """drivers/gpu/drm/panthor/panthor_drv.c -> panthor; drivers/accel/rocket/... -> rocket;
+    drivers/media/platform/verisilicon/hantro_drv.c -> hantro."""
+    parts = path.split("/")
+    if parts[:3] == ["drivers", "gpu", "drm"] and len(parts) > 4:
+        return parts[3]
+    if parts[:2] == ["drivers", "accel"] and len(parts) > 3:
+        return parts[2]
+    if parts[:2] == ["drivers", "staging"] and len(parts) > 4:
+        return parts[3]
+    if parts[:3] == ["drivers", "media", "platform"] and len(parts) > 5:
+        return parts[4]
+    return parts[-1].removesuffix(".c").removesuffix("_drv").split("_")[0]
+
+
+def accel_drivers(fm: dict, tagdata: dict, dts_list: list) -> dict:
+    """GPU, NPU and video nodes of a SoC and the in-tree driver files that
+    claim them at the newest release, from a board of the SoC."""
+    b = next((tagdata["boards"][d] for d in dts_list if d in tagdata["boards"]), None)
+    if not b:
+        return {}
+    out: dict[str, list] = {}
+    for f in fm["features"]:
+        if f["id"] not in ACCEL:
+            continue
+        sets = [f["requires"]] if "requires" in f else f.get("any_of", [])
+        for s in sets:
+            entry = s[0].split("|")[0]
+            path = entry if entry.startswith("/") else b["labels"].get(entry)
+            node = b["nodes"].get(path or "")
+            if not node:
+                continue
+            c = next((c for c in node["compatible"] if c in tagdata["drivers"]), None)
+            if c:
+                files = tagdata["drivers"][c]
+                out.setdefault(f["id"], []).append({"node": path, "compatible": c, "files": files,
+                                                   "driver": driver_name(files[0])})
+    return out
+
+
 RELEASES = "https://www.kernel.org/releases.json"
 
 
@@ -646,6 +692,11 @@ def lts_branches(cache: Path) -> list[dict]:
             return json.loads(path.read_text())
         except (OSError, ValueError):
             return []
+
+
+def _mesa(cache: Path) -> dict:
+    from .mesa import first_support, update
+    return first_support(update(cache))
 
 
 def _soc_spec(cache: Path) -> dict:

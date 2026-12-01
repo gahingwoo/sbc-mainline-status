@@ -65,6 +65,9 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "Vendor", "filter_armbian": "Armbian support", "filter_search": "Search",
         "filter_cover": "Mainline covers Armbian", "cover_opts": {"covers": "Covers", "missing": "Missing features", "unknown": "Cannot say"},
         "cov_term": "Mainline covers Armbian",
+        "drv_line": "Drivers: {items}.", "drv_item": "{what} {driver}", "drv_mesa": "Mesa {v} on for {model}", "drv_mesa_first": "Mesa {v} or earlier for {model}",
+        "drv_mesa_npu": "Mesa {v} on, through Teflon", "drv_video": "video is V4L2: players use it through GStreamer or FFmpeg, not Mesa",
+        "drv_row": "Kernel drivers",
         "life": "Lifecycle",
         "life_note": "The longterm kernels kernel.org still maintains, and whether each carries this board. Each is judged by the device tree of its own release (6.12 LTS by v6.12): stable updates take fixes, not new board support.",
         "life_lts": "{branch} LTS", "life_no": "Not carried: the board arrived in {since}.",
@@ -303,6 +306,9 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "厂商", "filter_armbian": "Armbian 支持", "filter_search": "搜索",
         "filter_cover": "主线覆盖 Armbian", "cover_opts": {"covers": "已覆盖", "missing": "还差功能", "unknown": "无法判断"},
         "cov_term": "主线覆盖 Armbian",
+        "drv_line": "驱动：{items}。", "drv_item": "{what} {driver}", "drv_mesa": "Mesa {v} 起支持 {model}", "drv_mesa_first": "Mesa {v} 或更早就支持 {model}",
+        "drv_mesa_npu": "Mesa {v} 起，经由 Teflon", "drv_video": "视频走 V4L2，播放器经由 GStreamer 或 FFmpeg 使用，和 Mesa 无关",
+        "drv_row": "内核驱动",
         "life": "生命周期",
         "life_note": "kernel.org 还在维护的长期支持（LTS）内核，以及每个是否包含这块板子。每个都按它自己那个正式版的设备树判定（6.12 LTS 按 v6.12）：stable 更新只收修复，不加新的板子支持。",
         "life_lts": "{branch} LTS", "life_no": "不包含：这块板子 {since} 才进入主线。",
@@ -1686,6 +1692,51 @@ class Site:
                "network": ["ethernet", "sdio_wifi"], "io": ["usb3", "usb2", "usb_otg", "usbc_pd", "pcie", "pcie2", "pcie3"],
                "board": ["rtc", "thermal", "adc", "rng", "audio_codec"]}
 
+    def mesa_text(self, lang: str, soc: str, fid: str, driver: str, model: str | None) -> str:
+        """When Mesa took this GPU or NPU, from mesa.py's reading of its releases."""
+        t, m = T[lang], self.d.get("mesa") or {}
+        first = min(m.values(), key=lambda v: tuple(int(x) for x in v[5:].split(".")), default=None)
+        short = lambda tag: tag.removeprefix("mesa-").removesuffix(".0")
+        if fid == "gpu":
+            key = model if driver in ("panfrost", "panthor") else driver if driver in ("lima", "etnaviv") else None
+            if key and key in m:
+                name = model or driver
+                return (t["drv_mesa_first"] if m[key] == first else t["drv_mesa"]).format(v=short(m[key]), model=name)
+        if fid == "npu":
+            key, via = ("rocket", "rocket") if driver == "rocket" else ("teflon", "Teflon") if driver == "etnaviv" else (None, None)
+            if key and key in m:
+                return t["drv_mesa_npu"].format(v=short(m[key]), via=via)
+        return ""
+
+    def drivers_text(self, lang: str, soc: str, fids: tuple, model: str | None = None) -> str:
+        t = T[lang]
+        items = self.driver_items(lang, soc, fids, model)
+        if not items:
+            return ""
+        text = t["drv_line"].format(items=t["list_sep"].join(items))
+        if any(f in fids for f in ("vdec", "venc")):
+            text = text.removesuffix("。").removesuffix(".") + ("；" if lang == "zh" else "; ") + t["drv_video"] + ("。" if lang == "zh" else ".")
+        return text
+
+    def driver_items(self, lang: str, soc: str, fids: tuple, model: str | None = None) -> list[str]:
+        t = T[lang]
+        acc = (self.d.get("accel") or {}).get(soc, {})
+        what = {"gpu": "GPU", "npu": "NPU", "vdec": t["spec_rows"]["vdec"].removesuffix("器").removesuffix("s"), "venc": t["spec_rows"]["venc"].removesuffix("器").removesuffix("s")}
+        items = []
+        for fid in fids:
+            names = list(dict.fromkeys(x["driver"] for x in acc.get(fid, [])))
+            if not names:
+                continue
+            item = t["drv_item"].format(what=what[fid], driver="、".join(names) if lang == "zh" else ", ".join(names))
+            mt = self.mesa_text(lang, soc, fid, names[0], model)
+            items.append(item + (f"（{mt}）" if lang == "zh" else f" ({mt})") if mt else item)
+        return items
+
+    def gpu_model(self, b: dict) -> str | None:
+        spec = self.board_spec(b)
+        m = (spec.get("gpu") or {}).get("model") or ""
+        return m if re.fullmatch(r"Mali-[TG]\d+", m) else None
+
     def profile(self, lang: str, b: dict) -> str:
         """Each category's facts in words, from the board's own data; no score."""
         t, tags = T[lang], self.d["sources"]["kernel_tags"]
@@ -1710,6 +1761,11 @@ class Site:
             lines = [t[k].format(items=sep.join(by[lv])) for lv, k in (("described", "prof_described"), ("partial", "prof_partial"),
                                                                      ("disabled", "prof_off"), ("absent", "prof_none")) if by.get(lv)]
             arm = [t["prof_arm_item"].format(name=names[i], branches=sep.join(sorted(missing[i], key=branch_key))) for i in ids if i in missing]
+            drv = {"graphics": ("gpu", "npu"), "video": ("vdec", "venc")}.get(cat)
+            if drv:
+                dt = self.drivers_text(lang, b["soc_family"], drv, self.gpu_model(b))
+                if dt:
+                    lines.append(dt)
             if arm:
                 lines.append(t["prof_armbian"].format(items=sep.join(arm)))
             rows.append((t["prof_cats"][cat], "<br>".join(e(l) for l in lines)))
@@ -1942,6 +1998,15 @@ class Site:
                 rows.append(row(lvl, cells))
         rows.append(row("gpu", [cell(e(specs[x]["gpu"]["model"]) if specs[x].get("gpu") else "", [specs[x]["gpu"]["node"]] if (specs[x].get("gpu") or {}).get("node") else []) for x in names]))
         rows.append(row("npu", [cell(e(t["spec_cores"].format(n=specs[x]["npu"]["cores"])) if specs[x].get("npu") else "", [specs[x]["npu"]["node"]] if specs[x].get("npu") else []) for x in names]))
+        acc = (self.d.get("accel") or {}).get(soc, {})
+        if acc:
+            dl = []
+            for x in names:
+                model = (specs[x].get("gpu") or {}).get("model")
+                model = model if model and re.fullmatch(r"Mali-[TG]\d+", model) else None
+                dl.append(cell("<br>".join(e(i) for i in self.driver_items(lang, soc, ("gpu", "npu", "vdec", "venc"), model)),
+                               [f for v in acc.values() for d in v for f in d["files"]]))
+            rows.append(f'<tr class="pf-v6-c-table__tr"><th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="row">{e(t["drv_row"])}</th>{"".join(dl)}</tr>')
         for k in ("vdec", "venc", "hdmi", "hdmi_rx", "dp", "dsi", "camera", "ethernet", "pcie", "sata", "usb3", "usb2", "usb_otg", "mmc", "ufs", "adc"):
             cells = []
             for x in names:
