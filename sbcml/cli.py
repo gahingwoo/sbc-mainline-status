@@ -87,7 +87,8 @@ def cmd_build(a: argparse.Namespace) -> int:
         except Exception as ex:  # noqa: BLE001 - build keeps the previous kernel versions
             print(f"warning: could not fetch the Armbian apt index ({ex})", file=sys.stderr)
     socs = [s for _, ss in SCOPES for s in ss]
-    data = build_boards(ROOT, CACHE, Path(a.armbian) if a.armbian else WORK / "armbian-build", apt, socs)
+    data = build_boards(ROOT, CACHE, Path(a.armbian) if a.armbian else WORK / "armbian-build", apt, socs,
+                        force_armbian=a.force_armbian)
     out = ROOT / "data/boards.json"
     prev = write_boards(out, data)
     if prev is None:
@@ -121,7 +122,7 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("scan", help="scan kernel release tags into cache/")
     s.add_argument("--since", default="v6.13")
     s.add_argument("--tag", action="append")
-    s.add_argument("--force", action="store_true")
+    s.add_argument("--force", action="store_true", help="scan every tag again, ignoring cache/")
     s.set_defaults(fn=cmd_scan)
 
     j = sub.add_parser("judge", help="print feature x kernel-version matrix")
@@ -151,6 +152,8 @@ def main(argv: list[str] | None = None) -> int:
     b = sub.add_parser("build", help="generate data/boards.json")
     b.add_argument("--armbian", help="path to an armbian/build checkout")
     b.add_argument("--apt-index", help="Armbian Packages.gz to use instead of fetching")
+    b.add_argument("--force-armbian", action="store_true",
+                   help="fetch and reduce every Armbian kernel package again, ignoring cache/armbian")
     b.add_argument("--dist", default="noble", help="Armbian apt dist whose index to fetch")
     b.add_argument("--refresh", action="store_true", help="re-fetch the apt index")
     b.set_defaults(fn=cmd_build)

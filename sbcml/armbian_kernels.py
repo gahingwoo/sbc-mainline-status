@@ -39,10 +39,11 @@ from pathlib import Path
 from .net import urlopen
 
 from .fdt import parse_dtb
+from .fingerprint import armbian_code
 from .kbuild import ALIAS_RE, kconfig_symbols, parse_config
 
 APT_POOL = "https://apt.armbian.com/"
-SCHEMA = 2  # 2: compatibles found in the kernel image
+SCHEMA = 2  # 2: compatibles found in the kernel image (the code fingerprint decides reuse)
 
 
 def _deb_data(blob: bytes) -> tarfile.TarFile:
@@ -142,7 +143,7 @@ def _boards(tar: tarfile.TarFile, vendor: str) -> dict[str, dict]:
 
 
 def build_package_cache(cache_dir: Path, image: str, pkgs: dict, kernel_tree: Path | None,
-                        source_drivers: dict[str, list[str]], vendor: str = "rockchip") -> Path | None:
+                        source_drivers: dict[str, list[str]], vendor: str = "rockchip", force: bool = False) -> Path | None:
     """Fetch and reduce one linux-image package (and its linux-dtb), unless cached."""
     info = pkgs.get(image)
     dtb_name = image.replace("linux-image-", "linux-dtb-", 1)
@@ -150,7 +151,7 @@ def build_package_cache(cache_dir: Path, image: str, pkgs: dict, kernel_tree: Pa
     if info is None or dtb is None:
         return None
     out = cache_dir / f"{image}_{info['version']}.json.gz"
-    if is_current(out):
+    if not force and is_current(out):
         return out
     print(f"[armbian] fetching {image} {info['version']}", file=sys.stderr)
     img_tar = _deb_data(_fetch(APT_POOL + info["filename"]))
@@ -173,7 +174,7 @@ def build_package_cache(cache_dir: Path, image: str, pkgs: dict, kernel_tree: Pa
                     drivers[c] = "config:" + "+".join(syms)
                     break
     m = re.search(r"__(\d+\.\d+(?:\.\d+)?(?:-rc\d+)?)-", info["filename"])
-    data = {"schema": SCHEMA, "package": image, "version": info["version"], "kernel": m.group(1) if m else None,
+    data = {"schema": SCHEMA, "code": armbian_code(), "package": image, "version": info["version"], "kernel": m.group(1) if m else None,
             "drivers": dict(sorted(drivers.items())), "boards": boards}
     cache_dir.mkdir(parents=True, exist_ok=True)
     out.write_bytes(gzip.compress(json.dumps(data, sort_keys=True, separators=(",", ":")).encode(), mtime=0))
@@ -182,10 +183,9 @@ def build_package_cache(cache_dir: Path, image: str, pkgs: dict, kernel_tree: Pa
 
 
 def is_current(p: Path) -> bool:
-    """Cached, and made by this version of the reduction (an older one is
-    fetched again once)."""
+    """Cached, and made by this code (any other is fetched and reduced again)."""
     try:
-        return p.exists() and json.loads(gzip.decompress(p.read_bytes())).get("schema", 1) >= SCHEMA
+        return p.exists() and json.loads(gzip.decompress(p.read_bytes())).get("code") == armbian_code()
     except (OSError, ValueError):
         return False
 

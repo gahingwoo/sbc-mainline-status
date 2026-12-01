@@ -6,14 +6,27 @@
 # feature map of its own is judged by the generic one, and if Armbian cannot
 # be read its previous data is kept (dated) while the kernel side updates.
 # Problems show as warnings in the run log. Only a failing unit test (a bug
-# in this code) stops a run before it commits or publishes. Released kernel
-# tags never change, so each is scanned once.
+# in this code) stops a run before it commits or publishes.
+#
+# Released kernel tags never change, so each is scanned once; every cache
+# file records the fingerprint of the code that made it, and a run with
+# other code scans again (sbcml/fingerprint.py). Once a week, and whenever
+# it is started by hand with "full rescan", everything is scanned again from
+# nothing and compared with the cache: a difference is a warning, and the
+# fresh result replaces the cache.
 name: Update
 
 on:
   schedule:
     - cron: "17 4,16 * * *"
+    # weekly full rescan, Sunday
+    - cron: "47 1 * * 0"
   workflow_dispatch:
+    inputs:
+      full:
+        description: "Full rescan: scan every kernel release and Armbian kernel again, ignoring the cache"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -36,7 +49,10 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # a full rescan fetches every release again
+    timeout-minutes: 240
+    env:
+      FULL: ${{ (github.event_name == 'schedule' && github.event.schedule == '47 1 * * 0') || inputs.full == true }}
     outputs:
       publish: ${{ steps.data.outputs.changed == 'true' || github.event_name != 'schedule' }}
     steps:
@@ -64,13 +80,23 @@ jobs:
             || echo "::warning::armbian/build could not be cloned; keeping the previous Armbian data"
 
       - name: Scan new kernel releases
-        run: python -m sbcml scan --since v6.1
+        run: python -m sbcml scan --since v6.1 $([ "$FULL" = true ] && echo --force)
 
       - name: Check feature maps
         run: python -m sbcml lint
 
       - name: Build boards.json
-        run: python -m sbcml build --refresh
+        run: python -m sbcml build --refresh $([ "$FULL" = true ] && echo --force-armbian)
+
+      - name: Compare full rescan with the cache
+        if: env.FULL == 'true'
+        run: |
+          changed=$(git status --porcelain -- cache | awk '{print $2}')
+          if [ -n "$changed" ]; then
+            echo "::warning::Full rescan differs from the cache in: $(echo $changed | tr '\n' ' '). The fresh result replaces it."
+          else
+            echo "Full rescan matches the cache."
+          fi
 
       - name: Commit data
         id: data

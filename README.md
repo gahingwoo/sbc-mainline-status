@@ -93,6 +93,16 @@ kernel release not yet in `cache/` (released tags never change, so each is
 scanned once), reads armbian/build and the Armbian apt index again, rebuilds
 `boards.json`, commits what changed and publishes the site to GitHub Pages.
 
+The conclusions (described, partial, since which release) are judged afresh
+on every run. What is cached is the raw material: each release's compiled
+device trees and driver list, and each Armbian kernel package's. Every cache
+file records a fingerprint of the code that extracted it
+(`sbcml/fingerprint.py`); when that code changes, the next run extracts
+everything again. Once a week (Sunday 01:47 UTC), and whenever the workflow
+is started by hand with **full rescan** ticked, everything is extracted again
+from nothing and compared with the cache; a difference shows as a warning and
+the fresh result replaces it.
+
 What would otherwise need a person is handled in code:
 
 - a kernel tag that cannot be fetched today stays uncached and is retried the

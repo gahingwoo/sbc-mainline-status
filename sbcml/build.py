@@ -197,7 +197,7 @@ def soc_support(fm: dict, tags: list[str], data: dict, judged: dict) -> dict:
 
 
 def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str], data: dict,
-                        armbian_by_dts: dict, feature_maps: dict, judged: dict) -> list[str]:
+                        armbian_by_dts: dict, feature_maps: dict, judged: dict, force: bool = False) -> list[str]:
     """Judge each Armbian branch's own device tree, as its kernel package ships
     it, with the same feature maps, so a board page can set mainline beside
     Armbian current, edge and vendor. Packages are fetched only when a version
@@ -243,8 +243,8 @@ def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str
                     info = pkgs.get(image)
                     try:
                         cached = kcache / f"{image}_{info['version']}.json.gz" if info else None
-                        if info and not is_current(cached):
-                            build_package_cache(kcache, image, pkgs, kernel_tree(), source_drivers)
+                        if info and (force or not is_current(cached)):
+                            build_package_cache(kcache, image, pkgs, kernel_tree(), source_drivers, force=True)
                         loaded[image] = load(kcache, image, info["version"]) if info else None
                     except Exception as ex:  # noqa: BLE001
                         warnings.append(f"{image}: {type(ex).__name__}: {ex}")
@@ -263,7 +263,8 @@ def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str
     return warnings
 
 
-def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: list[str]) -> dict:
+def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: list[str],
+                 force_armbian: bool = False) -> dict:
     tags, data = load_cache(cache)
     latest = data[tags[-1]]
     if latest.get("schema", 1) < 2:
@@ -324,7 +325,8 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
                     o = old.get((a["id"], br))
                     if o and not v.get("kernel"):
                         a["branches"][br] = o
-    warnings += armbian_dt_features(root, cache, apt_index, tags, data, armbian_by_dts, feature_maps, judged)
+    warnings += armbian_dt_features(root, cache, apt_index, tags, data, armbian_by_dts, feature_maps, judged,
+                                    force=force_armbian)
     for w in warnings:
         print(f"warning: {w}", file=sys.stderr)
 

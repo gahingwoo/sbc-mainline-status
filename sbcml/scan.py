@@ -1,7 +1,9 @@
 """Scan one kernel release tag into ``cache/<tag>.json.gz``.
 
-Stored gzipped (~10x smaller).  A released tag never changes, so each tag is scanned once and the result
-committed.  The cache keeps, per board .dts, every node that has a
+Stored gzipped (~10x smaller).  A released tag never changes, so each tag is
+scanned once and the result committed, along with the fingerprint of the code
+that scanned it (fingerprint.scan_code): when that code changes, every tag is
+scanned again.  The cache keeps, per board .dts, every node that has a
 ``compatible`` (path, compatible list, status) plus the label table, and a
 driver index trimmed to the compatibles those boards actually use.
 """
@@ -16,6 +18,7 @@ from pathlib import Path
 from . import kernel as K
 from .drivers import index_drivers
 from .dts import board_dts_files, compile_dts
+from .fingerprint import scan_code
 
 SCHEMA = 2  # 2: per-board "model"
 
@@ -23,20 +26,17 @@ SCHEMA = 2  # 2: per-board "model"
 def scan_tag(repo: Path, tag: str, vendor: str, socs: list[str], cache_dir: Path, force: bool = False) -> Path:
     out = cache_dir / f"{tag}.json.gz"
     existing = json.loads(gzip.decompress(out.read_bytes())) if out.exists() and not force else None
-    if existing and existing.get("schema") != SCHEMA:
-        existing = None  # never merge boards scanned under an older format
+    code = scan_code()
+    if existing and existing.get("code") != code:
+        # made by other code: never reuse or merge any of it
+        print(f"[{tag}] cached by other code ({existing.get('code')} != {code}), scanning again", file=sys.stderr)
+        existing = None
     wanted_key = f"{vendor}:{','.join(sorted(socs))}"
-    retry_only: set[str] | None = None
-    if existing and existing.get("schema") == SCHEMA and wanted_key in existing.get("scopes", []):
-        if not existing.get("errors") or existing.get("sparse") == K.sparse_key():
-            # nothing failed, or it failed with the checkout we still use:
-            # retrying would fail the same way, every run
-            print(f"[{tag}] cached", file=sys.stderr)
-            return out
-        # Cached, but some boards failed to compile (e.g. a header the sparse
-        # checkout lacked at the time): retry just those.
-        retry_only = set(existing["errors"])
-        print(f"[{tag}] cached, retrying {len(retry_only)} failed boards", file=sys.stderr)
+    if existing and wanted_key in existing.get("scopes", []):
+        # Failed boards stay failed: the same code and checkout would fail
+        # the same way. A change to either changes the fingerprint.
+        print(f"[{tag}] cached", file=sys.stderr)
+        return out
 
     print(f"[{tag}] fetching tree", file=sys.stderr)
     K.checkout(repo, tag)
@@ -45,8 +45,6 @@ def scan_tag(repo: Path, tag: str, vendor: str, socs: list[str], cache_dir: Path
     errors: dict[str, str] = dict(existing.get("errors", {})) if existing else {}
     for dts in board_dts_files(repo, vendor, socs):
         rel = str(dts.relative_to(repo / "arch/arm64/boot/dts"))
-        if retry_only is not None and rel not in retry_only:
-            continue
         try:
             tree = compile_dts(repo, dts)
         except Exception as e:  # keep going; a broken board must not hide the others
@@ -68,8 +66,8 @@ def scan_tag(repo: Path, tag: str, vendor: str, socs: list[str], cache_dir: Path
     drivers = {c: full[c] for c in sorted(used) if c in full}
 
     scopes = sorted(set((existing or {}).get("scopes", [])) | {wanted_key})
-    data = {"schema": SCHEMA, "tag": tag, "scopes": scopes, "drivers": drivers, "boards": boards, "errors": errors,
-            "sparse": K.sparse_key()}
+    data = {"schema": SCHEMA, "code": code, "tag": tag, "scopes": scopes, "drivers": drivers, "boards": boards,
+            "errors": errors}
     cache_dir.mkdir(parents=True, exist_ok=True)
     # mtime=0: identical scans give byte-identical files, so git sees no change
     out.write_bytes(gzip.compress(json.dumps(data, sort_keys=True, separators=(",", ":")).encode(), mtime=0))
