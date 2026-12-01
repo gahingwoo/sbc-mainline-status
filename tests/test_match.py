@@ -29,10 +29,12 @@ class Tiers(unittest.TestCase):
                        {"rock-4c-plus-rk3399_defconfig": "rockchip/rk3399-rock-4c-plus"})
         self.assertEqual((r["rockpi-4cplus"]["tier"], r["rockpi-4cplus"]["dts"]), ("u", "rockchip/rk3399-rock-4c-plus.dts"))
 
-    def test_uboot_tree_not_in_kernel_links_nothing(self):
-        r = self.match({"orangepi3b": board("orangepi3b", BOOTCONFIG="orangepi-3b-rk3566_defconfig", BOARDFAMILY="rk35xx")},
+    def test_one_product_split_into_revisions_links_all(self):
+        r = self.match({"orangepi3b": board("orangepi3b", BOARD_NAME="Orange Pi 3B", BOARD_VENDOR="xunlong",
+                                            BOOTCONFIG="orangepi-3b-rk3566_defconfig", BOARDFAMILY="rk35xx")},
                        {"orangepi-3b-rk3566_defconfig": "rk3566-orangepi-3b"})
-        self.assertIsNone(r["orangepi3b"]["dts"])  # v1.1 and v2.1 tie on name too
+        self.assertEqual(r["orangepi3b"]["tier"], "c")
+        self.assertEqual(r["orangepi3b"]["dts_all"], ["rockchip/rk3566-orangepi-3b-v1.1.dts", "rockchip/rk3566-orangepi-3b-v2.1.dts"])
 
     def test_name_needs_same_soc_and_its_numbers(self):
         r = self.match({"orangepi4": board("orangepi4", BOOTCONFIG="orangepi-4-rk3399_defconfig")})
@@ -40,7 +42,7 @@ class Tiers(unittest.TestCase):
 
     def test_name_match_when_clear(self):
         r = self.match({"helios64": board("helios64", BOOTCONFIG="helios64-rk3399_defconfig", BOARD_VENDOR="kobol")})
-        self.assertEqual((r["helios64"]["tier"], r["helios64"]["dts"]), ("2", "rockchip/rk3399-kobol-helios64.dts"))
+        self.assertEqual(r["helios64"]["dts"], "rockchip/rk3399-kobol-helios64.dts")
 
     def test_no_soc_no_name_match(self):
         r = self.match({"helios64": board("helios64")})
@@ -51,3 +53,29 @@ class Tiers(unittest.TestCase):
         r = match_boards({"armsom-sige7s": board("armsom-sige7s", BOOTCONFIG="coolpi-4b-rk3588s_defconfig", BOARDFAMILY="rk35xx")},
                          main, {}, ["*"], {"coolpi-4b-rk3588s_defconfig": "rockchip/rk3588s-coolpi-4b"})
         self.assertIsNone(r["armsom-sige7s"]["dts"])
+
+    def test_one_file_many_products(self):
+        main = {"rockchip/rk3588s-nanopi-r6s.dts": ["friendlyarm,nanopi-r6s", "rockchip,rk3588s"],
+                "rockchip/rk3588s-nanopi-r6c.dts": ["friendlyarm,nanopi-r6c", "rockchip,rk3588s"],
+                "rockchip/rk3588-nanopc-t6.dts": ["friendlyarm,nanopc-t6", "rockchip,rk3588"],
+                "rockchip/rk3588-nanopi-r6x.dts": ["friendlyarm,nanopi-r6x", "rockchip,rk3588"]}
+        inv = {"friendlyelec-rk3588": board("friendlyelec-rk3588", BOARD_NAME="NanoPi R6/M6, NanoPC T6", BOARD_VENDOR="friendlyelec",
+                                            BOOT_SOC="rk3588", BOARDFAMILY="rk35xx"),
+               # teaches friendlyelec ~ friendlyarm
+               "nanopi-r6s": board("nanopi-r6s", BOARD_VENDOR="friendlyelec", BOOT_FDT_FILE="rockchip/rk3588s-nanopi-r6s.dtb")}
+        r = match_boards(inv, main, {}, ["*"], {})
+        self.assertEqual(r["friendlyelec-rk3588"]["dts_all"], sorted(main))
+
+    def test_same_name_other_maker_is_not_it(self):
+        main = {"rockchip/rk3588s-khadas-edge2.dts": ["khadas,edge2", "rockchip,rk3588s"]}
+        r = match_boards({"mixtile-edge2": board("mixtile-edge2", BOARD_NAME="Edge 2", BOARD_VENDOR="mixtile",
+                                                 BOOT_FDT_FILE="rockchip/rk3568-mixtile-edge2.dtb", BOARDFAMILY="rk35xx")},
+                         main, {}, ["*"], {})
+        self.assertIsNone(r["mixtile-edge2"]["dts"])
+
+    def test_sibling_uboot_is_not_the_board(self):
+        from sbcml.match import names_agree
+        self.assertFalse(names_agree("rock-5t", "rk3588-rock-5b"))
+        self.assertFalse(names_agree("rock-2f", "rk3528-rock-2a"))
+        self.assertTrue(names_agree("rockpi-4cplus", "rk3399-rock-4c-plus"))
+        self.assertTrue(names_agree("khadas-edge", "rk3399-khadas-edge-v"))

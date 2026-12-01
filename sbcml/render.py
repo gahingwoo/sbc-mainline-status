@@ -77,8 +77,10 @@ T = {
         "col_board": "Board", "col_soc": "SoC", "col_vendor": "Vendor", "col_since": "In mainline since",
         "col_described": "Features described", "col_armbian": "Armbian",
         "not_in_armbian": "Not in Armbian",
-        "armbian_only": "In Armbian, not in mainline",
-        "armbian_only_note": "Armbian builds these, but the mainline kernel has no device tree for them.",
+        "armbian_only": "In Armbian, not paired with mainline",
+        "armbian_only_note": "Armbian builds these, and no mainline device tree could be paired with them. The last column says why: most have a tree of Armbian's own that mainline does not carry; a few boot a mainline tree whose name is not plainly theirs, so they are not paired on a guess.",
+        "col_why": "Why", "why_own_tree": "Armbian's tree {tree} is not in mainline",
+        "why_uboot_tree": "boots mainline's {tree}, under another name: not paired", "why_none": "no tree named for it",
         "col_support": "Support", "col_branches": "Branches",
         "summary": "Summary", "features": "Features", "notes": "Notes", "armbian": "Armbian",
         "soc": "SoC", "vendor": "Vendor", "dts": "Device tree", "since": "In mainline since",
@@ -205,8 +207,10 @@ T = {
         "col_board": "板子", "col_soc": "SoC", "col_vendor": "厂商", "col_since": "进入主线",
         "col_described": "已描述的功能", "col_armbian": "Armbian",
         "not_in_armbian": "Armbian 不支持",
-        "armbian_only": "Armbian 支持但主线没有",
-        "armbian_only_note": "Armbian 为这些板子构建镜像，但主线内核里没有它们的设备树。",
+        "armbian_only": "Armbian 支持但没有配上主线",
+        "armbian_only_note": "Armbian 为这些板子构建镜像，但没有能配上的主线设备树。最后一列写原因：多数是 Armbian 用自己的设备树，主线里没有；少数启动时用的是主线的某个设备树，但名字对不上，不靠猜来配对。",
+        "col_why": "原因", "why_own_tree": "Armbian 自己的设备树 {tree} 主线里没有",
+        "why_uboot_tree": "启动用主线的 {tree}，但名字对不上，未配对", "why_none": "没有指定设备树",
         "col_support": "支持等级", "col_branches": "分支",
         "summary": "概要", "features": "功能", "notes": "备注", "armbian": "Armbian",
         "soc": "SoC", "vendor": "厂商", "dts": "设备树", "since": "进入主线",
@@ -933,11 +937,18 @@ class Site:
         only_rows = []
         for a in d["armbian_only"]:
             brs = branch_list({b: v["kernel_major_minor"] or "" for b, v in a["branches"].items()})
+            # the maker with the name: "Edge 2" alone reads as Khadas Edge2
+            maker = (a.get("vendor") or "").replace("-", " ").title()
+            name = a["name"] or a["id"]
+            label = name if not maker or name.lower().startswith(maker.lower().split()[0]) else f"{maker} {name}"
+            why = (a.get("link") or {}).get("why") or {"kind": "none"}
+            reason = t["why_" + why["kind"]].format(tree=Path(why.get("tree") or "").stem)
             only_rows.append(
-                f'<tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" data-label="{e(t["col_board"])}"><a href="{e(a["page"])}">{e(a["name"] or a["id"])}</a></td>'
+                f'<tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" data-label="{e(t["col_board"])}"><a href="{e(a["page"])}">{e(label)}</a></td>'
                 f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_support"])}">{e(support(a["support"], lang))}</td>'
-                f'<td class="pf-v6-c-table__td" data-label="{e(t["col_branches"])}">{e(brs)}</td></tr>')
-        only_th = "".join(f'<th class="pf-v6-c-table__th" scope="col">{e(t[c])}</th>' for c in ["col_board", "col_support", "col_branches"])
+                f'<td class="pf-v6-c-table__td" data-label="{e(t["col_branches"])}">{e(brs)}</td>'
+                f'<td class="pf-v6-c-table__td" data-label="{e(t["col_why"])}">{e(reason)}</td></tr>')
+        only_th = "".join(f'<th class="pf-v6-c-table__th" scope="col">{e(t[c])}</th>' for c in ["col_board", "col_support", "col_branches", "col_why"])
         only = (f'<p class="card-note">{e(t["armbian_only_note"])}</p>'
                 f'<table class="pf-v6-c-table pf-m-compact pf-m-grid-md board-table" aria-label="{e(t["armbian_only"])}">'
                 f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr">{only_th}</tr></thead>'

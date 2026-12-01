@@ -7,6 +7,7 @@ it on any incompatible change so consumers can refuse what they don't know.
 
 from __future__ import annotations
 
+import copy
 import datetime as dt
 import json
 import re
@@ -203,7 +204,20 @@ def soc_support(fm: dict, tags: list[str], data: dict, judged: dict) -> dict:
     return out
 
 
-TRUSTED_TIERS = {"1", "1s", "1p", "u", "2", "override"}
+TRUSTED_TIERS = {"1", "1s", "1p", "u", "c", "2", "override"}
+
+
+def _unlinked_why(link: dict, uboot: dict, mainline: dict) -> dict:
+    """Why an Armbian board has no mainline page: its own tree is not in
+    mainline; or it boots a mainline tree U-Boot names that is not plainly
+    this board (Renegade on rk3328-roc-cc); or nothing names one."""
+    fdt = link.get("boot_fdt_file")
+    if fdt:
+        return {"kind": "own_tree", "tree": fdt}
+    tree = (uboot or {}).get(str(link.get("bootconfig_seen") or ""))
+    if tree and any(Path(d).stem == Path(tree).stem for d in mainline):
+        return {"kind": "uboot_tree", "tree": tree}
+    return {"kind": "none"}
 
 
 def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str], data: dict,
@@ -347,13 +361,19 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
             # own data (see its docstring); the loose name match that once put
             # RK3399 and RK3566 boards on Orange Pi 5 trees is gone.
             if link.get("dts") and link["tier"] in TRUSTED_TIERS:
-                armbian_by_dts.setdefault(link["dts"], []).append(rec)
-            elif link.get("dts"):
-                rec["link"]["suggested"] = link["dts"]
-                armbian_only.append(rec)
-                warnings.append(f"{board}: match tier {link['tier']} not used ({link['dts']})")
+                # one Armbian file can cover several mainline trees (tier c);
+                # each page judges its own copy against its own tree
+                for d in link.get("dts_all") or [link["dts"]]:
+                    armbian_by_dts.setdefault(d, []).append(copy.deepcopy(rec))
             else:
+                # why it is on its own: never a bare "not in mainline"
+                rec["link"]["why"] = _unlinked_why(link, uboot, mainline_roots)
                 armbian_only.append(rec)
+        # a board on a mainline page must not also be listed as having none
+        both = {r["id"] for r in armbian_only} & {r["id"] for rs in armbian_by_dts.values() for r in rs}
+        if both:
+            warnings.append(f"linked and unlinked at once, dropped from the unlinked list: {', '.join(sorted(both))}")
+            armbian_only = [r for r in armbian_only if r["id"] not in both]
     elif prev:
         for b in prev.get("boards", []):
             if b.get("armbian"):

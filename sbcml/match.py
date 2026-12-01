@@ -79,8 +79,15 @@ def names_agree(board: str, tree_stem: str) -> bool:
     plainly this board's."""
     a = _norm(SOC_RE.sub("", board))
     b = _norm(SOC_RE.sub("", tree_stem, count=1))
-    return (set(re.findall(r"\d+", a)) <= set(re.findall(r"\d+", b))
-            and SequenceMatcher(None, a, b).ratio() >= 0.8)
+    # the model codes must be the same, not merely alike: rock-5t is not
+    # rock-5b, rock-2f is not rock-2a, rockpi-4b is not rock-pi-4a
+    return model_codes(a) == model_codes(b) and SequenceMatcher(None, a, b).ratio() >= 0.8
+
+
+def model_codes(name: str) -> list[str]:
+    """The digit runs of a board name with the letter that follows each:
+    rockpi4cplus -> [4c], nanopir2s -> [2s], rockpro64 -> [64]."""
+    return re.findall(r"\d+[a-z]?", _norm(name))
 
 
 def _uboot_tree(board: str, v: dict, uboot: dict | None, by_stem: dict[str, str]) -> str | None:
@@ -88,6 +95,76 @@ def _uboot_tree(board: str, v: dict, uboot: dict | None, by_stem: dict[str, str]
     if not tree or _stem(tree) not in by_stem or not names_agree(board, _stem(tree)):
         return None
     return by_stem[_stem(tree)]
+
+
+def product_names(board: str, v: dict) -> list[str]:
+    """The products an Armbian board file covers, normalised. One file can
+    cover several: "NanoPi R6/M6, NanoPC T6" -> nanopir6, nanopim6, nanopct6
+    (a part with no letters of its own takes the first part's leading word)."""
+    out = {_norm(board)}
+    name = str(v.get("BOARD_NAME") or "").replace("+", " plus")  # R2S+ is R2S Plus, not R2S
+    parts = [p.strip() for p in re.split(r"[/,]", name) if p.strip()]
+    lead = re.match(r"[A-Za-z]+", parts[0]).group(0) if parts and re.match(r"[A-Za-z]+", parts[0]) else ""
+    for i, p in enumerate(parts):
+        if i and lead and not re.match(r"[A-Za-z]{3,}", p):
+            p = f"{lead} {p}"
+        out.add(_norm(p))
+    vendor = _norm(str(v.get("BOARD_VENDOR") or ""))
+    return sorted({n[len(vendor):] if vendor and n.startswith(vendor) else n for n in out if n})
+
+
+def _family_trees(board: str, v: dict, mainline: dict[str, list[str]], vendors: dict[str, set[str]]) -> list[str]:
+    """Tier c: every mainline tree of the same maker (and SoC, when known)
+    whose model starts with one of the board's product names. Mainline often
+    splits one product into trees per revision or variant: Orange Pi 3B into
+    v1.1 and v2.1, Radxa ZERO 3 into 3E and 3W, NanoPi R4SE is
+    nanopi-r4s-enterprise."""
+    soc = board_soc(v)
+    vendor = _norm(str(v.get("BOARD_VENDOR") or ""))
+    if not vendor:
+        return []
+    makers = vendors.get(vendor, {vendor})
+    names = [n for n in product_names(board, v) if len(n) >= 5 and re.search(r"\d", n)]
+    cands = []  # (tree, its model names) of this maker and SoC
+    for dts, root in mainline.items():
+        stem = _stem(dts)
+        m = SOC_RE.match(stem)
+        if not root or not m or (soc and not same_soc(m.group(1), soc)):
+            continue
+        if not any(_norm(c.partition(",")[0]) in makers for c in root):
+            continue
+        models = [_norm(c.partition(",")[2]) for c in root if _norm(c.partition(",")[0]) in makers]
+        models.append(_norm(SOC_RE.sub("", stem, count=1)).removeprefix(vendor))
+        cands.append((dts, [md for md in models if md]))
+    out = set()
+    for n in names:
+        # a tree named exactly this is the board (R2S is not also R2S Plus);
+        # only when none is, every variant that starts with it (R6: R6S, R6C)
+        exact = [dts for dts, mds in cands if n in mds]
+        out |= set(exact or [dts for dts, mds in cands
+                             if any(md.startswith(n) and _codes_extend(model_codes(n), model_codes(md)) for md in mds)])
+    return sorted(out)
+
+
+def _codes_extend(product: list[str], tree: list[str]) -> bool:
+    """Each of the product's model codes begins the tree's: R6 covers R6S and
+    R6C, 3B covers 3B v1.1, but 5T is not 5B."""
+    return len(tree) >= len(product) and all(t.startswith(p) for p, t in zip(product, tree))
+
+
+def maker_aliases(inv: dict, mainline: dict[str, list[str]], by_stem: dict[str, str]) -> dict[str, set[str]]:
+    """Armbian's BOARD_VENDOR and the compatible's vendor prefix, as the
+    boards Armbian points at by file name pair them (friendlyelec ~ friendlyarm),
+    learned each run rather than listed."""
+    pairs: dict[str, set[str]] = {}
+    for b, info in inv.items():
+        v = info["BOARD_TOP_LEVEL_VARS"]
+        fdt = str(v.get("BOOT_FDT_FILE", "") or "").split('"')[0].strip()
+        vendor = _norm(str(v.get("BOARD_VENDOR") or ""))
+        d = by_stem.get(_stem(fdt)) if fdt else None
+        if vendor and d and mainline.get(d):
+            pairs.setdefault(vendor, {vendor}).add(_norm(mainline[d][0].partition(",")[0]))
+    return pairs
 
 
 def same_soc(a: str, b: str) -> bool:
@@ -140,6 +217,7 @@ def match_boards(inv: dict, mainline: dict[str, list[str]], overrides: dict, soc
     for d in mainline:
         if soc_re.match(_stem(d)):
             by_model.setdefault(soc_re.sub("", _stem(d)), []).append(d)
+    vendors = maker_aliases(inv, mainline, by_stem)
     out = {}
     for board, info in sorted(inv.items()):
         if not _in_scope(info, socs):
@@ -150,6 +228,7 @@ def match_boards(inv: dict, mainline: dict[str, list[str]], overrides: dict, soc
         fdt = str(v.get("BOOT_FDT_FILE", "") or "").split('"')[0].strip()
         model = soc_re.sub("", _stem(fdt)) if fdt and soc_re.match(_stem(fdt)) else None
         rec = {"board_name": v.get("BOARD_NAME"), "support": info["BOARD_SUPPORT_LEVEL"],
+               "bootconfig_seen": v.get("BOOTCONFIG"),
                "branches": info["BOARD_POSSIBLE_BRANCHES"], "maintainers": info.get("BOARD_MAINTAINERS", []),
                "boot_fdt_file": fdt or None, "dts": None, "tier": None}
         if board in overrides:
@@ -168,8 +247,12 @@ def match_boards(inv: dict, mainline: dict[str, list[str]], overrides: dict, soc
             # Same board, other SoC name within the scope family, e.g. Armbian
             # rk3588s-radxa-e52c vs mainline rk3582-radxa-e52c.  Unique only.
             rec.update(dts=by_model[model][0], tier="1p")
-        elif (u := _uboot_tree(board, v, uboot, by_stem)):
+        elif not fdt and (u := _uboot_tree(board, v, uboot, by_stem)):
+            # only when the file names no tree: then U-Boot's default is the
+            # tree the board boots with
             rec.update(dts=u, tier="u", bootconfig=v["BOOTCONFIG"])
+        elif (fam := _family_trees(board, v, mainline, vendors)):
+            rec.update(dts=fam[0], dts_all=fam, tier="c")
         elif fdt:
             # Armbian names a dtb that mainline does not have: the board is not
             # upstream (or was renamed -> overrides.yaml).  Fuzzy matching here
@@ -188,7 +271,7 @@ def match_boards(inv: dict, mainline: dict[str, list[str]], overrides: dict, soc
 
 def coverage(result: dict[str, dict], truth: dict) -> dict:
     """Auto (tier 1/1s/2) matching scored against hand-labelled truth."""
-    auto = {b: r["dts"] if r["tier"] in ("1", "1s", "1p", "u", "2") else None for b, r in result.items()}
+    auto = {b: r["dts"] if r["tier"] in ("1", "1s", "1p", "u", "c", "2") else None for b, r in result.items()}
     has_dts = [b for b, d in truth.items() if d]
     hit = [b for b in has_dts if auto.get(b) == truth[b]]
     wrong = [b for b in truth if auto.get(b) and auto[b] != truth[b]]
