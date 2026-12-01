@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated": "2026-12-01T03:10:06+00:00",
+ "generated": "2026-12-01T04:07:17+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -1403,8 +1403,8 @@
     "soc_dt": null,
     "driver": null,
     "boards": 18,
-    "described": 1,
-    "first_board": "v6.2"
+    "described": 18,
+    "first_board": "v6.1"
    },
    "thermal": {
     "soc_dt": "v6.1",
@@ -1575,8 +1575,8 @@
     "soc_dt": null,
     "driver": null,
     "boards": 13,
-    "described": 0,
-    "first_board": null
+    "described": 12,
+    "first_board": "v6.1"
    },
    "thermal": {
     "soc_dt": "v6.1",
@@ -1654,7 +1654,7 @@
     "soc_dt": null,
     "driver": null,
     "boards": 7,
-    "described": 4,
+    "described": 6,
     "first_board": "v6.1"
    },
    "thermal": {
@@ -1782,7 +1782,7 @@
     "soc_dt": null,
     "driver": null,
     "boards": 43,
-    "described": 3,
+    "described": 38,
     "first_board": "v6.1"
    },
    "thermal": {
@@ -1926,8 +1926,8 @@
     "soc_dt": null,
     "driver": null,
     "boards": 1,
-    "described": 0,
-    "first_board": null
+    "described": 1,
+    "first_board": "v6.16"
    },
    "adc": {
     "soc_dt": "v6.16",
@@ -2068,7 +2068,7 @@
     "soc_dt": null,
     "driver": null,
     "boards": 64,
-    "described": 19,
+    "described": 61,
     "first_board": "v6.1"
    },
    "thermal": {
@@ -4285,12 +4285,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.16",
      "changes": [
       [
        "v6.16",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -4504,12 +4504,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.16",
      "changes": [
       [
        "v6.16",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -4723,12 +4723,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.16",
      "changes": [
       [
        "v6.16",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -4937,12 +4937,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.16",
      "changes": [
       [
        "v6.16",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -5164,12 +5164,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -5219,7 +5219,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.1"
     }
@@ -5378,12 +5378,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -5433,7 +5433,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.1"
     }
@@ -5592,12 +5592,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -5647,7 +5647,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.1"
     }
@@ -5795,12 +5795,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -6037,12 +6037,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.12",
      "changes": [
       [
        "v6.12",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -6241,12 +6241,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.16",
      "changes": [
       [
        "v6.16",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -6485,12 +6485,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.16",
      "changes": [
       [
        "v6.16",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -6984,12 +6984,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.2",
      "changes": [
       [
        "v6.2",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -7197,12 +7197,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.8",
      "changes": [
       [
        "v6.8",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -7405,12 +7405,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.10",
      "changes": [
       [
        "v6.10",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -7628,12 +7628,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -7836,12 +7836,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.2",
      "changes": [
       [
        "v6.2",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -7886,7 +7886,7 @@
      "compatible": "esp,esp8089",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.2"
     },
@@ -8059,12 +8059,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.2",
      "changes": [
       [
        "v6.2",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -8263,7 +8263,7 @@
      "compatible": "brcm,bcm43456-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.13"
     },
@@ -9021,7 +9021,7 @@
      "compatible": "brcm,bcm43430a1-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.11"
     },
@@ -9245,7 +9245,7 @@
      "compatible": "brcm,bcm43455-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.17"
     },
@@ -9650,12 +9650,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -9875,12 +9875,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -10105,12 +10105,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.4",
      "changes": [
       [
        "v6.4",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -10180,7 +10180,7 @@
      "compatible": "usbbda,8153",
      "bus": "usb",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.4"
     }
@@ -10350,12 +10350,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.5",
      "changes": [
       [
        "v6.5",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -10425,7 +10425,7 @@
      "compatible": "usbbda,8153",
      "bus": "usb",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.5"
     }
@@ -10600,12 +10600,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -10665,7 +10665,7 @@
      "compatible": "usbbda,8153",
      "bus": "usb",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.1"
     }
@@ -10835,12 +10835,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.12",
      "changes": [
       [
        "v6.12",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -10900,7 +10900,7 @@
      "compatible": "usbbda,8153",
      "bus": "usb",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.12"
     }
@@ -11075,12 +11075,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.3",
      "changes": [
       [
        "v6.3",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -11150,7 +11150,7 @@
      "compatible": "usbbda,8153",
      "bus": "usb",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.3"
     }
@@ -11185,7 +11185,7 @@
         "sd": "described",
         "sdio_wifi": "disabled",
         "usbc_pd": "absent",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "disabled"
        }
@@ -11210,7 +11210,7 @@
         "sd": "described",
         "sdio_wifi": "disabled",
         "usbc_pd": "absent",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "disabled"
        }
@@ -11391,12 +11391,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.4",
      "changes": [
       [
        "v6.4",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -11476,7 +11476,7 @@
      "compatible": "usbbda,8153",
      "bus": "usb",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.4"
     }
@@ -11511,7 +11511,7 @@
         "sd": "described",
         "sdio_wifi": "disabled",
         "usbc_pd": "absent",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "disabled"
        }
@@ -11536,7 +11536,7 @@
         "sd": "described",
         "sdio_wifi": "disabled",
         "usbc_pd": "absent",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "disabled"
        }
@@ -11690,12 +11690,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -11893,12 +11893,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -11980,7 +11980,7 @@
         "sd": "described",
         "sdio_wifi": "disabled",
         "usbc_pd": "absent",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -12005,7 +12005,7 @@
         "sd": "described",
         "sdio_wifi": "disabled",
         "usbc_pd": "absent",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -12181,12 +12181,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -12268,7 +12268,7 @@
         "sd": "described",
         "sdio_wifi": "disabled",
         "usbc_pd": "absent",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -12293,14 +12293,14 @@
         "sd": "described",
         "sdio_wifi": "disabled",
         "usbc_pd": "absent",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
       }
      },
      "link": {
-      "tier": "2",
+      "tier": "override",
       "boot_fdt_file": null
      }
     }
@@ -12447,12 +12447,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -12547,7 +12547,7 @@
         "sd": "described",
         "sdio_wifi": "disabled",
         "usbc_pd": "absent",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "disabled"
        }
@@ -12572,14 +12572,14 @@
         "sd": "described",
         "sdio_wifi": "disabled",
         "usbc_pd": "absent",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "disabled"
        }
       }
      },
      "link": {
-      "tier": "2",
+      "tier": "override",
       "boot_fdt_file": null
      }
     }
@@ -12943,12 +12943,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -13208,7 +13208,7 @@
      "compatible": "brcm,bcm43455-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.11"
     },
@@ -13228,8 +13228,8 @@
      "compatible": "usb5e3,610",
      "bus": "usb",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.11",
      "since": "v6.11"
     }
    ],
@@ -13811,12 +13811,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -14287,12 +14287,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -14377,7 +14377,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.1"
     },
@@ -14655,12 +14655,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -14966,12 +14966,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.16",
      "changes": [
       [
        "v6.16",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -15253,12 +15253,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -15328,7 +15328,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.1"
     },
@@ -15565,12 +15565,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -15665,7 +15665,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.1"
     },
@@ -15724,7 +15724,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -15753,7 +15753,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -17926,12 +17926,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -18006,7 +18006,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.1"
     },
@@ -18262,12 +18262,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -18332,7 +18332,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.1"
     },
@@ -18411,7 +18411,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -18440,14 +18440,14 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
       }
      },
      "link": {
-      "tier": "2",
+      "tier": "override",
       "boot_fdt_file": null
      }
     }
@@ -18648,12 +18648,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -18718,7 +18718,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.1"
     },
@@ -18960,12 +18960,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -19030,7 +19030,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.1"
     },
@@ -19325,12 +19325,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -19430,7 +19430,7 @@
      "compatible": "usb2109,0815",
      "bus": "usb",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.1"
     }
@@ -19472,7 +19472,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -19501,14 +19501,14 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
       }
      },
      "link": {
-      "tier": "2",
+      "tier": "override",
       "boot_fdt_file": null
      }
     }
@@ -19718,12 +19718,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -19788,7 +19788,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.1"
     },
@@ -19859,7 +19859,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -19888,7 +19888,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -20096,12 +20096,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -20235,7 +20235,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -20264,7 +20264,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -20472,12 +20472,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -20611,7 +20611,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -20640,14 +20640,14 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
       }
      },
      "link": {
-      "tier": "2",
+      "tier": "override",
       "boot_fdt_file": null
      }
     }
@@ -20848,12 +20848,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -21140,12 +21140,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -21279,7 +21279,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -21308,14 +21308,14 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
       }
      },
      "link": {
-      "tier": "2",
+      "tier": "override",
       "boot_fdt_file": null
      }
     }
@@ -21564,12 +21564,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -21685,7 +21685,7 @@
         "emmc": "disabled",
         "sd": "described",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -21714,14 +21714,14 @@
         "emmc": "disabled",
         "sd": "described",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
       }
      },
      "link": {
-      "tier": "2",
+      "tier": "override",
       "boot_fdt_file": null
      }
     }
@@ -21970,12 +21970,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -22271,12 +22271,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -22391,7 +22391,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.1"
     },
@@ -22641,12 +22641,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -22812,7 +22812,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -22841,7 +22841,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -23106,12 +23106,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -23645,8 +23645,8 @@
      "compatible": "usb4b4,6502",
      "bus": "usb",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.16",
      "since": "v6.16"
     },
     {
@@ -23655,8 +23655,8 @@
      "compatible": "usb4b4,6500",
      "bus": "usb",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.16",
      "since": "v6.16"
     }
    ],
@@ -23871,12 +23871,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -24193,12 +24193,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -24352,7 +24352,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -24381,7 +24381,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -25017,12 +25017,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -25101,7 +25101,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.1"
     },
@@ -25136,7 +25136,81 @@
      "since": "v6.1"
     }
    ],
-   "armbian": []
+   "armbian": [
+    {
+     "id": "rockpi-4cplus",
+     "name": "Rockpi 4C+",
+     "vendor": "radxa",
+     "support": "community",
+     "maintainers": [],
+     "page": "https://armbian.com/boards/rockpi-4cplus",
+     "image": "https://cache.armbian.com/images/272/rockpi-4cplus.png",
+     "branches": {
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3399-rock-4c-plus.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "pcie": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3399-rock-4c-plus.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "pcie": "disabled",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described"
+       }
+      }
+     },
+     "link": {
+      "tier": "override",
+      "boot_fdt_file": null
+     }
+    }
+   ]
   },
   {
    "id": "rk3399-rock-4se",
@@ -25333,12 +25407,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.6",
      "changes": [
       [
        "v6.6",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -25423,7 +25497,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.6"
     },
@@ -25492,7 +25566,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -25521,7 +25595,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -25735,12 +25809,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -25884,7 +25958,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -25913,7 +25987,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -26127,12 +26201,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -26430,12 +26504,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -26520,7 +26594,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.1"
     },
@@ -26599,7 +26673,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -26628,7 +26702,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -26837,12 +26911,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -26927,7 +27001,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.1"
     },
@@ -26998,7 +27072,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -27027,7 +27101,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -27236,12 +27310,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -27326,7 +27400,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.1"
     },
@@ -27405,7 +27479,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -27434,7 +27508,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -27443,79 +27517,6 @@
      "link": {
       "tier": "1",
       "boot_fdt_file": "rockchip/rk3399-rock-pi-4c.dtb"
-     }
-    },
-    {
-     "id": "rockpi-4cplus",
-     "name": "Rockpi 4C+",
-     "vendor": "radxa",
-     "support": "community",
-     "maintainers": [],
-     "page": "https://armbian.com/boards/rockpi-4cplus",
-     "image": "https://cache.armbian.com/images/272/rockpi-4cplus.png",
-     "branches": {
-      "current": {
-       "package": "linux-image-current-rockchip64",
-       "kernel": "6.18.65",
-       "armbian_version": "26.11.4",
-       "kernel_major_minor": "6.18",
-       "mainline_tag": "v6.18",
-       "vendor_kernel": false,
-       "dtb": "rk3399-rock-pi-4c.dtb",
-       "features": {
-        "hdmi": "described",
-        "hdmi_audio": "described",
-        "dp": "disabled",
-        "edp": "disabled",
-        "dsi": "disabled",
-        "gpu": "described",
-        "vdec": "described",
-        "ethernet": "described",
-        "pcie": "described",
-        "usb3": "described",
-        "usb2": "described",
-        "usbc_pd": "absent",
-        "emmc": "described",
-        "sd": "described",
-        "sdio_wifi": "described",
-        "rtc": "absent",
-        "thermal": "described",
-        "adc": "described"
-       }
-      },
-      "edge": {
-       "package": "linux-image-edge-rockchip64",
-       "kernel": "7.3.6",
-       "armbian_version": "26.11.4",
-       "kernel_major_minor": "7.3",
-       "mainline_tag": "v7.3",
-       "vendor_kernel": false,
-       "dtb": "rk3399-rock-pi-4c.dtb",
-       "features": {
-        "hdmi": "described",
-        "hdmi_audio": "described",
-        "dp": "disabled",
-        "edp": "disabled",
-        "dsi": "disabled",
-        "gpu": "described",
-        "vdec": "described",
-        "ethernet": "described",
-        "pcie": "described",
-        "usb3": "described",
-        "usb2": "described",
-        "usbc_pd": "absent",
-        "emmc": "described",
-        "sd": "described",
-        "sdio_wifi": "described",
-        "rtc": "absent",
-        "thermal": "described",
-        "adc": "described"
-       }
-      }
-     },
-     "link": {
-      "tier": "2",
-      "boot_fdt_file": null
      }
     }
    ]
@@ -27720,12 +27721,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -27795,7 +27796,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.1"
     },
@@ -28028,12 +28029,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -28153,7 +28154,83 @@
      "since": "v6.1"
     }
    ],
-   "armbian": []
+   "armbian": [
+    {
+     "id": "rockpro64",
+     "name": "RockPro 64",
+     "vendor": "pine64",
+     "support": "standard",
+     "maintainers": [
+      "joekhoobyar"
+     ],
+     "page": "https://armbian.com/boards/rockpro64",
+     "image": "https://cache.armbian.com/images/272/rockpro64.png",
+     "branches": {
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3399-rockpro64.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "pcie": "described",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3399-rockpro64.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "pcie": "described",
+        "usb3": "described",
+        "usb2": "described",
+        "usbc_pd": "absent",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "described",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described"
+       }
+      }
+     },
+     "link": {
+      "tier": "override",
+      "boot_fdt_file": null
+     }
+    }
+   ]
   },
   {
    "id": "rk3399-rockpro64-v2",
@@ -28351,12 +28428,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -28476,83 +28553,7 @@
      "since": "v6.1"
     }
    ],
-   "armbian": [
-    {
-     "id": "rockpro64",
-     "name": "RockPro 64",
-     "vendor": "pine64",
-     "support": "standard",
-     "maintainers": [
-      "joekhoobyar"
-     ],
-     "page": "https://armbian.com/boards/rockpro64",
-     "image": "https://cache.armbian.com/images/272/rockpro64.png",
-     "branches": {
-      "current": {
-       "package": "linux-image-current-rockchip64",
-       "kernel": "6.18.65",
-       "armbian_version": "26.11.4",
-       "kernel_major_minor": "6.18",
-       "mainline_tag": "v6.18",
-       "vendor_kernel": false,
-       "dtb": "rk3399-rockpro64-v2.dtb",
-       "features": {
-        "hdmi": "described",
-        "hdmi_audio": "described",
-        "dp": "disabled",
-        "edp": "disabled",
-        "dsi": "disabled",
-        "gpu": "described",
-        "vdec": "described",
-        "ethernet": "described",
-        "pcie": "described",
-        "usb3": "described",
-        "usb2": "described",
-        "usbc_pd": "absent",
-        "emmc": "described",
-        "sd": "described",
-        "sdio_wifi": "described",
-        "rtc": "absent",
-        "thermal": "described",
-        "adc": "described"
-       }
-      },
-      "edge": {
-       "package": "linux-image-edge-rockchip64",
-       "kernel": "7.3.6",
-       "armbian_version": "26.11.4",
-       "kernel_major_minor": "7.3",
-       "mainline_tag": "v7.3",
-       "vendor_kernel": false,
-       "dtb": "rk3399-rockpro64-v2.dtb",
-       "features": {
-        "hdmi": "described",
-        "hdmi_audio": "described",
-        "dp": "disabled",
-        "edp": "disabled",
-        "dsi": "disabled",
-        "gpu": "described",
-        "vdec": "described",
-        "ethernet": "described",
-        "pcie": "described",
-        "usb3": "described",
-        "usb2": "described",
-        "usbc_pd": "absent",
-        "emmc": "described",
-        "sd": "described",
-        "sdio_wifi": "described",
-        "rtc": "absent",
-        "thermal": "described",
-        "adc": "described"
-       }
-      }
-     },
-     "link": {
-      "tier": "2",
-      "boot_fdt_file": null
-     }
-    }
-   ]
+   "armbian": []
   },
   {
    "id": "rk3399-sapphire",
@@ -28763,12 +28764,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -29040,12 +29041,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -29408,12 +29409,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v7.3",
      "changes": [
       [
        "v7.3",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -30035,7 +30036,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.18"
     },
@@ -30079,7 +30080,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "adc": "described"
        }
       }
@@ -30706,7 +30707,7 @@
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "adc": "described"
        }
       }
@@ -30943,7 +30944,7 @@
         "ethernet": "described",
         "pcie": "disabled",
         "usb3": "described",
-        "usb2": "partial",
+        "usb2": "described",
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "disabled",
@@ -31200,12 +31201,20 @@
         "ethernet": "disabled",
         "pcie": "disabled",
         "usb3": "partial",
-        "usb2": "partial",
+        "usb2": "described",
         "emmc": "described",
         "sd": "described",
         "sdio_wifi": "disabled",
         "rtc": "absent",
         "adc": "described"
+       },
+       "problems": {
+        "usb3": [
+         {
+          "kind": "disabled",
+          "node": "combphy"
+         }
+        ]
        }
       },
       "edge": {
@@ -31344,12 +31353,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.16",
      "changes": [
       [
        "v6.16",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -31631,12 +31640,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.9",
      "changes": [
       [
        "v6.9",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -31984,12 +31993,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.9",
      "changes": [
       [
        "v6.9",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -32326,12 +32335,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -32689,12 +32698,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.5",
      "changes": [
       [
        "v6.5",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -33041,12 +33050,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.2",
      "changes": [
       [
        "v6.2",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -33408,12 +33417,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.2",
      "changes": [
       [
        "v6.2",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -33765,12 +33774,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -34094,12 +34103,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.14",
      "changes": [
       [
        "v6.14",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -34190,7 +34199,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.15"
     },
@@ -34458,12 +34467,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.14",
      "changes": [
       [
        "v6.14",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -34554,7 +34563,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.15"
     },
@@ -34618,7 +34627,7 @@
         "sd": "described",
         "sdio_wifi": "described",
         "spi_flash": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "disabled"
@@ -34651,7 +34660,7 @@
         "sd": "described",
         "sdio_wifi": "described",
         "spi_flash": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "disabled"
@@ -34991,7 +35000,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.3"
     },
@@ -35348,12 +35357,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.12",
      "changes": [
       [
        "v6.12",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -35424,7 +35433,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.12"
     },
@@ -35468,7 +35477,7 @@
         "ethernet": "described",
         "pcie3": "absent",
         "pcie2": "disabled",
-        "sata": "partial",
+        "sata": "described",
         "usb3": "absent",
         "usb2": "described",
         "usbc_pd": "absent",
@@ -35476,10 +35485,19 @@
         "sd": "described",
         "sdio_wifi": "described",
         "spi_flash": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
+       },
+       "problems": {
+        "vdec": [
+         {
+          "kind": "nodriver",
+          "node": "vpu",
+          "compatible": "rockchip,rk3568-vpu"
+         }
+        ]
        }
       },
       "current": {
@@ -35509,7 +35527,7 @@
         "sd": "described",
         "sdio_wifi": "described",
         "spi_flash": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "disabled"
@@ -35542,7 +35560,7 @@
         "sd": "described",
         "sdio_wifi": "described",
         "spi_flash": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "disabled"
@@ -35807,12 +35825,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.3",
      "changes": [
       [
        "v6.3",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -36599,12 +36617,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.12",
      "changes": [
       [
        "v6.12",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -36717,7 +36735,7 @@
         "sd": "described",
         "sdio_wifi": "disabled",
         "spi_flash": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "disabled"
@@ -36750,7 +36768,7 @@
         "sd": "described",
         "sdio_wifi": "disabled",
         "spi_flash": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "disabled"
@@ -37347,12 +37365,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.11",
      "changes": [
       [
        "v6.11",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -37686,12 +37704,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.11",
      "changes": [
       [
        "v6.11",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -37776,7 +37794,7 @@
      "compatible": "brcm,bcm43456-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.11"
     },
@@ -38113,12 +38131,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -38560,12 +38578,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -38935,12 +38953,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.9",
      "changes": [
       [
        "v6.9",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -39300,12 +39318,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.9",
      "changes": [
       [
        "v6.9",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -39683,12 +39701,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.9",
      "changes": [
       [
        "v6.9",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -40026,12 +40044,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.13",
      "changes": [
       [
        "v6.13",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -40365,12 +40383,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.7",
      "changes": [
       [
        "v6.7",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -40708,12 +40726,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.8",
      "changes": [
       [
        "v6.8",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -41055,12 +41073,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.8",
      "changes": [
       [
        "v6.8",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -41793,12 +41811,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -41940,7 +41958,7 @@
         "sd": "described",
         "sdio_wifi": "described",
         "spi_flash": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "disabled",
         "rng": "disabled"
@@ -41973,7 +41991,7 @@
         "sd": "described",
         "sdio_wifi": "described",
         "spi_flash": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "disabled",
         "rng": "disabled"
@@ -42228,12 +42246,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -42370,7 +42388,7 @@
         "sd": "described",
         "sdio_wifi": "described",
         "spi_flash": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "disabled"
@@ -42403,7 +42421,7 @@
         "sd": "described",
         "sdio_wifi": "described",
         "spi_flash": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "disabled"
@@ -42673,12 +42691,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.3",
      "changes": [
       [
        "v6.3",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -42763,7 +42781,7 @@
      "compatible": "brcm,bcm43455-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.3"
     },
@@ -43054,12 +43072,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.11",
      "changes": [
       [
        "v6.11",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -43410,12 +43428,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.11",
      "changes": [
       [
        "v6.11",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -43741,12 +43759,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -43878,7 +43896,7 @@
         "sd": "described",
         "sdio_wifi": "described",
         "spi_flash": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "disabled"
@@ -43911,7 +43929,7 @@
         "sd": "described",
         "sdio_wifi": "described",
         "spi_flash": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "disabled"
@@ -43935,7 +43953,7 @@
         "npu": "absent",
         "ethernet": "described",
         "pcie3": "absent",
-        "pcie2": "partial",
+        "pcie2": "described",
         "sata": "disabled",
         "usb3": "absent",
         "usb2": "described",
@@ -43944,10 +43962,19 @@
         "sd": "described",
         "sdio_wifi": "described",
         "spi_flash": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
+       },
+       "problems": {
+        "vdec": [
+         {
+          "kind": "nodriver",
+          "node": "vpu",
+          "compatible": "rockchip,rk3568-vpu"
+         }
+        ]
        }
       }
      },
@@ -44199,12 +44226,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.10",
      "changes": [
       [
        "v6.10",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -44341,7 +44368,7 @@
         "sd": "described",
         "sdio_wifi": "described",
         "spi_flash": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "disabled"
@@ -44374,7 +44401,7 @@
         "sd": "described",
         "sdio_wifi": "described",
         "spi_flash": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "disabled"
@@ -44653,12 +44680,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.2",
      "changes": [
       [
        "v6.2",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -46684,7 +46711,7 @@
      "compatible": "brcm,bcm43752-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v7.3"
     },
@@ -47059,12 +47086,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v7.0",
      "changes": [
       [
        "v7.0",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -47234,10 +47261,18 @@
         "sd": "described",
         "sdio_wifi": "described",
         "spi_flash": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
+       },
+       "problems": {
+        "usb3": [
+         {
+          "kind": "disabled",
+          "node": "combphy0"
+         }
+        ]
        }
       }
      },
@@ -47924,12 +47959,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.19",
      "changes": [
       [
        "v6.19",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -48049,7 +48084,7 @@
         "sd": "disabled",
         "sdio_wifi": "disabled",
         "spi_flash": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
@@ -48082,7 +48117,7 @@
         "sd": "disabled",
         "sdio_wifi": "disabled",
         "spi_flash": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
@@ -48351,12 +48386,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -48741,12 +48776,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.5",
      "changes": [
       [
        "v6.5",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -49096,12 +49131,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.5",
      "changes": [
       [
        "v6.5",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -49526,7 +49561,7 @@
      "compatible": "brcm,bcm4356-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v7.3"
     },
@@ -49869,12 +49904,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.18",
      "changes": [
       [
        "v6.18",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -49972,7 +50007,7 @@
         "sd": "described",
         "sdio_wifi": "disabled",
         "spi_flash": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
@@ -50005,7 +50040,7 @@
         "sd": "described",
         "sdio_wifi": "disabled",
         "spi_flash": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
@@ -50256,12 +50291,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.18",
      "changes": [
       [
        "v6.18",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -50379,7 +50414,7 @@
         "sd": "described",
         "sdio_wifi": "disabled",
         "spi_flash": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
@@ -50412,7 +50447,7 @@
         "sd": "described",
         "sdio_wifi": "disabled",
         "spi_flash": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
@@ -50998,12 +51033,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.3",
      "changes": [
       [
        "v6.3",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -51127,7 +51162,7 @@
         "sd": "described",
         "sdio_wifi": "disabled",
         "spi_flash": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
@@ -52583,12 +52618,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.2",
      "changes": [
       [
        "v6.2",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -52712,7 +52747,7 @@
         "sd": "described",
         "sdio_wifi": "disabled",
         "spi_flash": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
@@ -52745,7 +52780,7 @@
         "sd": "described",
         "sdio_wifi": "disabled",
         "spi_flash": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
@@ -54258,7 +54293,7 @@
      "compatible": "brcm,bcm43456-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v7.0"
     },
@@ -54554,12 +54589,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.3",
      "changes": [
       [
        "v6.3",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -54673,7 +54708,7 @@
         "sd": "described",
         "sdio_wifi": "disabled",
         "spi_flash": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
@@ -54706,7 +54741,7 @@
         "sd": "described",
         "sdio_wifi": "disabled",
         "spi_flash": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
@@ -54730,8 +54765,8 @@
         "npu": "absent",
         "ethernet": "disabled",
         "pcie3": "described",
-        "pcie2": "partial",
-        "sata": "partial",
+        "pcie2": "described",
+        "sata": "described",
         "usb3": "absent",
         "usb2": "described",
         "usbc_pd": "absent",
@@ -54739,10 +54774,19 @@
         "sd": "described",
         "sdio_wifi": "disabled",
         "spi_flash": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
+       },
+       "problems": {
+        "vdec": [
+         {
+          "kind": "nodriver",
+          "node": "vpu",
+          "compatible": "rockchip,rk3568-vpu"
+         }
+        ]
        }
       }
      },
@@ -54995,12 +55039,12 @@
      ]
     },
     "rtc": {
-     "level": "absent",
-     "since": null,
+     "level": "described",
+     "since": "v6.6",
      "changes": [
       [
        "v6.6",
-       "absent"
+       "described"
       ]
      ],
      "problems": []
@@ -55112,7 +55156,7 @@
         "sd": "described",
         "sdio_wifi": "described",
         "spi_flash": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
@@ -55145,7 +55189,7 @@
         "sd": "described",
         "sdio_wifi": "described",
         "spi_flash": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
@@ -55610,7 +55654,7 @@
         "npu": "absent",
         "ethernet": "described",
         "pcie3": "described",
-        "pcie2": "partial",
+        "pcie2": "described",
         "sata": "disabled",
         "usb3": "absent",
         "usb2": "described",
@@ -55619,10 +55663,19 @@
         "sd": "described",
         "sdio_wifi": "described",
         "spi_flash": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
+       },
+       "problems": {
+        "vdec": [
+         {
+          "kind": "nodriver",
+          "node": "vpu",
+          "compatible": "rockchip,rk3568-vpu"
+         }
+        ]
        }
       }
      },
@@ -56775,10 +56828,18 @@
         "ufs": "absent",
         "spi_flash": "disabled",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
+       },
+       "problems": {
+        "dsi": [
+         {
+          "kind": "missing",
+          "node": "mipidcphy"
+         }
+        ]
        }
       }
      },
@@ -57626,7 +57687,7 @@
         "ufs": "absent",
         "spi_flash": "disabled",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
@@ -58157,7 +58218,7 @@
         "ufs": "absent",
         "spi_flash": "disabled",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
@@ -58276,7 +58337,7 @@
         "ufs": "absent",
         "spi_flash": "disabled",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
@@ -58734,7 +58795,7 @@
      "compatible": "pci14e4,449d",
      "bus": "pcie",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.18"
     },
@@ -59103,7 +59164,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v7.1"
     },
@@ -59123,8 +59184,8 @@
      "compatible": "usb1a86,8091",
      "bus": "usb",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v7.1",
      "since": "v7.1"
     }
    ],
@@ -59524,7 +59585,7 @@
      "compatible": "pci14e4,449d",
      "bus": "pcie",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v7.2"
     },
@@ -59904,7 +59965,7 @@
      "compatible": "brcm,bcm43456-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v7.3"
     },
@@ -59924,7 +59985,7 @@
      "compatible": "usb1a40,0201",
      "bus": "usb",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v7.3"
     }
@@ -59969,7 +60030,7 @@
         "ufs": "absent",
         "spi_flash": "disabled",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
@@ -60901,7 +60962,7 @@
         "ufs": "absent",
         "spi_flash": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
@@ -61315,7 +61376,7 @@
         "ufs": "absent",
         "spi_flash": "disabled",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
@@ -62257,7 +62318,7 @@
         "ufs": "absent",
         "spi_flash": "described",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described",
         "rng": "described"
@@ -62858,7 +62919,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "disabled",
         "pcie3": "absent",
         "pcie2": "described",
@@ -62870,7 +62931,7 @@
         "sd": "described",
         "spi_flash": "disabled",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -63424,7 +63485,7 @@
      "compatible": "pci14e4,449d",
      "bus": "pcie",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.15"
     },
@@ -63553,7 +63614,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "disabled",
         "pcie3": "described",
         "pcie2": "described",
@@ -63565,7 +63626,7 @@
         "sd": "described",
         "spi_flash": "disabled",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -63681,7 +63742,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "disabled",
         "pcie3": "described",
         "pcie2": "described",
@@ -63693,7 +63754,7 @@
         "sd": "described",
         "spi_flash": "disabled",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -64191,7 +64252,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "disabled",
         "pcie3": "described",
         "pcie2": "described",
@@ -64203,7 +64264,7 @@
         "sd": "described",
         "spi_flash": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -65332,7 +65393,7 @@
         "gpu": "disabled",
         "vdec": "disabled",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "disabled",
         "pcie3": "described",
         "pcie2": "described",
@@ -65344,7 +65405,7 @@
         "sd": "disabled",
         "spi_flash": "described",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -66964,7 +67025,7 @@
      "compatible": "pci14e4,449d",
      "bus": "pcie",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.14"
     },
@@ -67424,7 +67485,7 @@
      "compatible": "brcm,bcm4329-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.16"
     },
@@ -67996,7 +68057,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "described",
         "pcie3": "described",
         "pcie2": "described",
@@ -68008,7 +68069,7 @@
         "sd": "described",
         "spi_flash": "disabled",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -68604,7 +68665,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "disabled",
         "pcie3": "described",
         "pcie2": "described",
@@ -68616,7 +68677,7 @@
         "sd": "described",
         "spi_flash": "disabled",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -69099,7 +69160,7 @@
      "compatible": "pci14e4,449d",
      "bus": "pcie",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.14"
     },
@@ -70728,7 +70789,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "disabled",
         "pcie3": "described",
         "pcie2": "described",
@@ -70740,7 +70801,7 @@
         "sd": "described",
         "spi_flash": "described",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -71343,7 +71404,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "disabled",
         "pcie3": "described",
         "pcie2": "described",
@@ -71355,7 +71416,7 @@
         "sd": "described",
         "spi_flash": "described",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -72418,7 +72479,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "disabled",
         "pcie3": "described",
         "pcie2": "described",
@@ -72430,7 +72491,7 @@
         "sd": "described",
         "spi_flash": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -73109,7 +73170,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "disabled",
         "pcie3": "described",
         "pcie2": "described",
@@ -73121,7 +73182,7 @@
         "sd": "described",
         "spi_flash": "described",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -73634,7 +73695,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "disabled",
         "pcie3": "described",
         "pcie2": "described",
@@ -73646,7 +73707,7 @@
         "sd": "described",
         "spi_flash": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -75171,8 +75232,8 @@
      "compatible": "usb5e3,610",
      "bus": "usb",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.11",
      "since": "v6.11"
     },
     {
@@ -75181,8 +75242,8 @@
      "compatible": "usb5e3,620",
      "bus": "usb",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.11",
      "since": "v6.11"
     }
    ],
@@ -75293,7 +75354,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "disabled",
         "pcie3": "described",
         "pcie2": "described",
@@ -75305,7 +75366,7 @@
         "sd": "described",
         "spi_flash": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -75975,7 +76036,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "disabled",
         "pcie3": "described",
         "pcie2": "described",
@@ -75987,7 +76048,7 @@
         "sd": "described",
         "spi_flash": "described",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -76490,7 +76551,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "disabled",
         "pcie3": "described",
         "pcie2": "described",
@@ -76502,7 +76563,7 @@
         "sd": "described",
         "spi_flash": "described",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -77078,7 +77139,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "disabled",
         "pcie3": "described",
         "pcie2": "described",
@@ -77090,7 +77151,7 @@
         "sd": "described",
         "spi_flash": "described",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -78887,7 +78948,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "described",
         "pcie3": "described",
         "pcie2": "described",
@@ -80318,7 +80379,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "described",
         "pcie3": "described",
         "pcie2": "described",
@@ -80330,7 +80391,7 @@
         "sd": "described",
         "spi_flash": "disabled",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -81902,7 +81963,7 @@
      "compatible": "brcm,bcm43456-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.12"
     },
@@ -83088,7 +83149,7 @@
      "compatible": "pci14e4,449d",
      "bus": "pcie",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v6.13"
     },
@@ -83229,7 +83290,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "disabled",
         "pcie3": "absent",
         "pcie2": "described",
@@ -83241,7 +83302,7 @@
         "sd": "described",
         "spi_flash": "described",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -84372,7 +84433,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "described",
         "pcie3": "absent",
         "pcie2": "described",
@@ -84384,9 +84445,17 @@
         "sd": "described",
         "spi_flash": "disabled",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "hdmi": [
+         {
+          "kind": "disabled",
+          "node": "hdptxphy0"
+         }
+        ]
        }
       }
      },
@@ -84982,7 +85051,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "described",
         "pcie3": "absent",
         "pcie2": "described",
@@ -84994,9 +85063,17 @@
         "sd": "described",
         "spi_flash": "disabled",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
+       },
+       "problems": {
+        "hdmi": [
+         {
+          "kind": "disabled",
+          "node": "hdptxphy0"
+         }
+        ]
        }
       }
      },
@@ -86083,97 +86160,6 @@
    ],
    "armbian": [
     {
-     "id": "orangepi4",
-     "name": "Orange Pi 4",
-     "vendor": "xunlong",
-     "support": "community",
-     "maintainers": [
-      "paolosabatino"
-     ],
-     "page": "https://armbian.com/boards/orangepi4",
-     "image": "https://cache.armbian.com/images/272/orangepi4.png",
-     "branches": {
-      "current": {
-       "package": "linux-image-current-rockchip64",
-       "kernel": "6.18.65",
-       "armbian_version": "26.11.4",
-       "kernel_major_minor": "6.18",
-       "mainline_tag": "v6.18",
-       "vendor_kernel": false,
-       "dtb": "rk3588s-orangepi-5.dtb",
-       "features": {
-        "hdmi": "described",
-        "hdmi1": "absent",
-        "hdmi_audio": "described",
-        "hdmi_rx": "absent",
-        "dp": "disabled",
-        "edp": "disabled",
-        "dsi": "disabled",
-        "camera": "absent",
-        "gpu": "described",
-        "vdec": "described",
-        "venc": "described",
-        "npu": "described",
-        "ethernet": "described",
-        "pcie3": "absent",
-        "pcie2": "described",
-        "sata": "disabled",
-        "usb3": "described",
-        "usb2": "described",
-        "usbc_pd": "described",
-        "emmc": "disabled",
-        "sd": "described",
-        "spi_flash": "described",
-        "sdio_wifi": "disabled",
-        "rtc": "described",
-        "thermal": "described",
-        "adc": "described"
-       }
-      },
-      "edge": {
-       "package": "linux-image-edge-rockchip64",
-       "kernel": "7.3.6",
-       "armbian_version": "26.11.4",
-       "kernel_major_minor": "7.3",
-       "mainline_tag": "v7.3",
-       "vendor_kernel": false,
-       "dtb": "rk3588s-orangepi-5.dtb",
-       "features": {
-        "hdmi": "described",
-        "hdmi1": "absent",
-        "hdmi_audio": "described",
-        "hdmi_rx": "absent",
-        "dp": "disabled",
-        "edp": "disabled",
-        "dsi": "disabled",
-        "camera": "disabled",
-        "gpu": "described",
-        "vdec": "described",
-        "venc": "described",
-        "npu": "described",
-        "ethernet": "described",
-        "pcie3": "absent",
-        "pcie2": "described",
-        "sata": "disabled",
-        "usb3": "described",
-        "usb2": "described",
-        "usbc_pd": "described",
-        "emmc": "disabled",
-        "sd": "described",
-        "spi_flash": "described",
-        "sdio_wifi": "disabled",
-        "rtc": "described",
-        "thermal": "described",
-        "adc": "described"
-       }
-      }
-     },
-     "link": {
-      "tier": "2",
-      "boot_fdt_file": null
-     }
-    },
-    {
      "id": "orangepi5",
      "name": "Orange Pi 5",
      "vendor": "xunlong",
@@ -86278,7 +86264,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "described",
         "pcie3": "absent",
         "pcie2": "described",
@@ -86290,7 +86276,7 @@
         "sd": "described",
         "spi_flash": "described",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -86727,7 +86713,7 @@
      "compatible": "brcm,bcm43456-fmac",
      "bus": "mmc",
      "enabled": true,
-     "match": "none",
+     "match": "bus",
      "driver_since": null,
      "since": "v7.3"
     },
@@ -86866,7 +86852,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "disabled",
         "pcie3": "absent",
         "pcie2": "described",
@@ -86878,7 +86864,7 @@
         "sd": "described",
         "spi_flash": "disabled",
         "sdio_wifi": "described",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -87381,132 +87367,6 @@
    ],
    "armbian": [
     {
-     "id": "orangepi3b",
-     "name": "Orange Pi 3B",
-     "vendor": "xunlong",
-     "support": "community",
-     "maintainers": [],
-     "page": "https://armbian.com/boards/orangepi3b",
-     "image": "https://cache.armbian.com/images/272/orangepi3b.png",
-     "branches": {
-      "vendor": {
-       "package": "linux-image-vendor-rk35xx",
-       "kernel": "6.1.172",
-       "armbian_version": "26.11.4",
-       "kernel_major_minor": "6.1",
-       "mainline_tag": null,
-       "vendor_kernel": true,
-       "dtb": "rk3588s-orangepi-5b.dtb",
-       "features": {
-        "hdmi": "described",
-        "hdmi1": "absent",
-        "hdmi_audio": "described",
-        "hdmi_rx": "absent",
-        "dp": "described",
-        "edp": "disabled",
-        "dsi": "disabled",
-        "camera": "absent",
-        "gpu": "described",
-        "vdec": "described",
-        "venc": "absent",
-        "npu": "absent",
-        "ethernet": "described",
-        "pcie3": "absent",
-        "pcie2": "described",
-        "sata": "disabled",
-        "usb3": "absent",
-        "usb2": "described",
-        "usbc_pd": "absent",
-        "emmc": "described",
-        "sd": "described",
-        "spi_flash": "disabled",
-        "sdio_wifi": "disabled",
-        "rtc": "absent",
-        "thermal": "described",
-        "adc": "described"
-       }
-      },
-      "current": {
-       "package": "linux-image-current-rockchip64",
-       "kernel": "6.18.65",
-       "armbian_version": "26.11.4",
-       "kernel_major_minor": "6.18",
-       "mainline_tag": "v6.18",
-       "vendor_kernel": false,
-       "dtb": "rk3588s-orangepi-5b.dtb",
-       "features": {
-        "hdmi": "described",
-        "hdmi1": "absent",
-        "hdmi_audio": "described",
-        "hdmi_rx": "absent",
-        "dp": "disabled",
-        "edp": "disabled",
-        "dsi": "disabled",
-        "camera": "absent",
-        "gpu": "described",
-        "vdec": "described",
-        "venc": "described",
-        "npu": "described",
-        "ethernet": "described",
-        "pcie3": "absent",
-        "pcie2": "described",
-        "sata": "disabled",
-        "usb3": "described",
-        "usb2": "described",
-        "usbc_pd": "described",
-        "emmc": "described",
-        "sd": "described",
-        "spi_flash": "disabled",
-        "sdio_wifi": "disabled",
-        "rtc": "described",
-        "thermal": "described",
-        "adc": "described"
-       }
-      },
-      "edge": {
-       "package": "linux-image-edge-rockchip64",
-       "kernel": "7.3.6",
-       "armbian_version": "26.11.4",
-       "kernel_major_minor": "7.3",
-       "mainline_tag": "v7.3",
-       "vendor_kernel": false,
-       "dtb": "rk3588s-orangepi-5b.dtb",
-       "features": {
-        "hdmi": "described",
-        "hdmi1": "absent",
-        "hdmi_audio": "described",
-        "hdmi_rx": "absent",
-        "dp": "disabled",
-        "edp": "disabled",
-        "dsi": "disabled",
-        "camera": "disabled",
-        "gpu": "described",
-        "vdec": "described",
-        "venc": "described",
-        "npu": "described",
-        "ethernet": "described",
-        "pcie3": "absent",
-        "pcie2": "disabled",
-        "sata": "disabled",
-        "usb3": "described",
-        "usb2": "described",
-        "usbc_pd": "described",
-        "emmc": "described",
-        "sd": "described",
-        "spi_flash": "disabled",
-        "sdio_wifi": "disabled",
-        "rtc": "described",
-        "thermal": "described",
-        "adc": "described"
-       }
-      }
-     },
-     "link": {
-      "tier": "2",
-      "boot_fdt_file": null
-     }
-    },
-    {
      "id": "orangepi5b",
      "name": "Orange Pi 5B",
      "vendor": "xunlong",
@@ -87572,7 +87432,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "described",
         "pcie3": "absent",
         "pcie2": "described",
@@ -87584,7 +87444,7 @@
         "sd": "described",
         "spi_flash": "disabled",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -88529,7 +88389,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "described",
         "pcie3": "absent",
         "pcie2": "described",
@@ -88541,7 +88401,7 @@
         "sd": "described",
         "spi_flash": "disabled",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -88618,7 +88478,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "described",
         "pcie3": "absent",
         "pcie2": "described",
@@ -88630,7 +88490,7 @@
         "sd": "described",
         "spi_flash": "disabled",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -89140,7 +89000,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "described",
         "pcie3": "absent",
         "pcie2": "described",
@@ -89152,7 +89012,7 @@
         "sd": "described",
         "spi_flash": "disabled",
         "sdio_wifi": "disabled",
-        "rtc": "absent",
+        "rtc": "described",
         "thermal": "described",
         "adc": "described"
        }
@@ -89867,7 +89727,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "described",
         "pcie3": "absent",
         "pcie2": "described",
@@ -90417,7 +90277,7 @@
         "gpu": "described",
         "vdec": "described",
         "venc": "absent",
-        "npu": "absent",
+        "npu": "described",
         "ethernet": "described",
         "pcie3": "absent",
         "pcie2": "described",
@@ -92338,6 +92198,78 @@
    },
    "link": {
     "tier": "none",
+    "boot_fdt_file": null
+   }
+  },
+  {
+   "id": "orangepi3b",
+   "name": "Orange Pi 3B",
+   "vendor": "xunlong",
+   "support": "community",
+   "maintainers": [],
+   "page": "https://armbian.com/boards/orangepi3b",
+   "image": "https://cache.armbian.com/images/272/orangepi3b.png",
+   "branches": {
+    "vendor": {
+     "package": "linux-image-vendor-rk35xx",
+     "kernel": "6.1.172",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.1",
+     "mainline_tag": null,
+     "vendor_kernel": true
+    },
+    "current": {
+     "package": "linux-image-current-rockchip64",
+     "kernel": "6.18.65",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.18",
+     "mainline_tag": "v6.18",
+     "vendor_kernel": false
+    },
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
+    }
+   },
+   "link": {
+    "tier": "override",
+    "boot_fdt_file": null
+   }
+  },
+  {
+   "id": "orangepi4",
+   "name": "Orange Pi 4",
+   "vendor": "xunlong",
+   "support": "community",
+   "maintainers": [
+    "paolosabatino"
+   ],
+   "page": "https://armbian.com/boards/orangepi4",
+   "image": "https://cache.armbian.com/images/272/orangepi4.png",
+   "branches": {
+    "current": {
+     "package": "linux-image-current-rockchip64",
+     "kernel": "6.18.65",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.18",
+     "mainline_tag": "v6.18",
+     "vendor_kernel": false
+    },
+    "edge": {
+     "package": "linux-image-edge-rockchip64",
+     "kernel": "7.3.6",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false
+    }
+   },
+   "link": {
+    "tier": "override",
     "boot_fdt_file": null
    }
   },
