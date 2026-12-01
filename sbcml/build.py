@@ -401,6 +401,9 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
     for w in warnings:
         warn(w)
 
+    from .history import first_seen, load as load_history
+    history, history_complete = load_history(cache / "dts-history.json")
+    seen = first_seen(history)
     boards = []
     for soc, res in judged.items():
         fm = feature_maps[soc]
@@ -409,6 +412,12 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
             if dts not in latest["boards"]:
                 continue  # removed upstream; keep the site about current boards
             b = latest["boards"][dts]
+            # in mainline since: the first release with this file, older ones
+            # from the listing of each release (history.py); without it, the
+            # first scanned tag is only "this or earlier"
+            first, exact = present[0], present[0] != tags[0]
+            if present[0] == tags[0] and history_complete:
+                first, exact = seen.get(Path(dts).name, tags[0]), True
             # the SoC compatible, not a Rockchip EVB's own (rockchip,rk3588-evb1-v10)
             soc_exact = next((c.split(",", 1)[1] for c in b["root_compatible"] if re.fullmatch(r"rockchip,(rk\d{4}[a-z]*|px\d+)", c)), soc)
             feats = {}
@@ -422,7 +431,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
                 "vendor": b["root_compatible"][0].split(",", 1)[0] if b["root_compatible"] else None,
                 "compatible": b["root_compatible"],
                 "dts": f"arch/arm64/boot/dts/{dts}", "dts_url": KERNEL_ORG.format(dts=dts, tag=tags[-1]),
-                "first_tag": present[0], "features": feats,
+                "first_tag": first, "first_tag_exact": exact, "features": feats,
                 "peripherals": peripherals(dts, present, data),
                 "armbian": sorted(armbian_by_dts.get(dts, []), key=lambda r: r["id"]),
             })

@@ -80,6 +80,9 @@ jobs:
             || echo "::warning::armbian/build could not be cloned; keeping the previous Armbian data"
 
       - name: Scan new kernel releases
+        env:
+          # lists older releases' trees through the GitHub API (history.py)
+          GITHUB_TOKEN: ${{ github.token }}
         run: python -m sbcml scan --since v6.1 $([ "$FULL" = true ] && echo --force)
 
       - name: Check feature maps

@@ -135,7 +135,7 @@ T = {
         "yes": "Yes", "no": "No", "drv_since": "Since {tag}", "drv_id": "Matched by chip ID", "drv_none": "No driver in mainline", "drv_bus": "Bound by its bus ID (USB, PCI, SDIO)",
         "soc_support_note": "For each feature: the first release whose SoC device tree has its node, the first release in which a driver claims that node (counted from when the node exists), and how many boards describe it in {tag}.",
         "col_soc_dt": "In SoC device tree", "col_driver": "Driver matches", "col_boards_desc": "Boards describing it",
-        "col_first_board": "First board", "not_yet": "Not yet", "board_level": "Board level",
+        "col_first_board": "First board", "not_yet": "Not yet", "or_earlier": "{tag} or earlier", "board_level": "Board level",
         "matrix_cells_note": "A cell gives the release in which that board's feature was first described; Partial and Not enabled are as of {tag}.",
         "soc_note": "Every board with this SoC, at mainline {tag}. Described means the device tree enables the feature and a driver claims it, not that it works.",
         "on_this_page": "On this page", "toggle_jump": "On this page",
@@ -265,7 +265,7 @@ T = {
         "yes": "是", "no": "否", "drv_since": "{tag} 起", "drv_id": "按芯片 ID 匹配", "drv_none": "主线里没有驱动", "drv_bus": "靠总线 ID 匹配（USB、PCI、SDIO）",
         "soc_support_note": "每个功能：SoC 设备树从哪个版本开始有它的节点，驱动从哪个版本开始匹配这个节点（从节点出现时算起），以及 {tag} 里有多少块板子描述了它。",
         "col_soc_dt": "进入 SoC 设备树", "col_driver": "驱动匹配", "col_boards_desc": "描述了它的板子",
-        "col_first_board": "最早的板子", "not_yet": "还没有", "board_level": "板级",
+        "col_first_board": "最早的板子", "not_yet": "还没有", "or_earlier": "{tag} 或更早", "board_level": "板级",
         "matrix_cells_note": "格子里是这块板子的这个功能从哪个版本开始已描述；部分和未启用指 {tag} 的状态。",
         "soc_note": "这个 SoC 的所有板子在主线 {tag} 的状态。已描述指设备树启用了这个功能且有驱动匹配，不代表能用。",
         "on_this_page": "本页内容", "toggle_jump": "本页内容",
@@ -915,7 +915,7 @@ class Site:
                 f' data-k-armbian="{max([_vkey(v.get("kernel")) for a in b["armbian"] for v in a["branches"].values()] or [-1])}">'
                 f'<td class="pf-v6-c-table__td" data-label="{e(t["col_board"])}"><a href="{e(link)}">{e(b["model"] or b["id"])}</a></td>'
                 f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_soc"])}">{e(b["soc"].upper())}</td>'
-                f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_since"])}">{e(b["first_tag"])}</td>'
+                f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_since"])}">{e(self.since(lang, b["first_tag"], b.get("first_tag_exact")))}</td>'
                 f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_described"])}">{e(t["of"].format(a=described, b=relevant))}</td>'
                 f'<td class="pf-v6-c-table__td" data-label="{e(t["col_armbian"])}">{self.armbian_summary(lang, b["armbian"])}</td></tr>')
         def sort_th(col, key, first=False):
@@ -972,13 +972,24 @@ class Site:
         li = "".join(f'<li><span class="swatch cell-{k}" aria-hidden="true"></span>{e(v)}</li>' for k, v in items)
         return f'<ul class="legend" aria-label="{e(t["legend"])}">{li}</ul>'
 
+    def since(self, lang: str, tag: str | None, exact: bool | None = None, short: bool = False) -> str:
+        """A release as a "since": the scan starts at the first tag, so that
+        tag means "this or earlier" unless something older says it exactly
+        (a board's first tree, from history.py)."""
+        if not tag:
+            return ""
+        first = self.d["sources"]["kernel_tags"][0]
+        if tag == first and not exact:
+            return ("≤ " + tag) if short else T[lang]["or_earlier"].format(tag=tag)
+        return tag
+
     def level_cell(self, lang: str, level: str | None, since_tag: str | None = None) -> str:
         """Matrix cell: the release it was first described in (green), Partial
         (orange), Not enabled (grey words), or blank. The words or the release
         are always there; the colour only helps a reader scan."""
         if level is None or level == "absent":
             return '<td class="pf-v6-c-table__td"></td>'
-        text = since_tag if level == "described" and since_tag else T[lang]["levels"][level]
+        text = self.since(lang, since_tag, short=True) if level == "described" and since_tag else T[lang]["levels"][level]
         title = f' title="{e(T[lang]["levels"][level])}"' if level == "described" else ""
         return f'<td class="pf-v6-c-table__td cell-{e(level)}"{title}>{e(text)}</td>'
 
@@ -1003,7 +1014,7 @@ class Site:
                 f'<th class="pf-v6-c-table__th feature-name" scope="row">{e(fname(f, lang))}{hint_html}</th>'
                 f'<td class="pf-v6-c-table__td nowrap-md level-{e(lvl)}" data-label="{e(self.tag)}">'
                 f'{f"""<span class="status-icon">{LEVEL_ICON[lvl]}</span>""" if lvl in LEVEL_ICON else ""}{e(t["levels"][lvl])}</td>'
-                f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_from"])}">{e(st["since"] or "")}</td>'
+                f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_from"])}">{e(self.since(lang, st["since"]))}</td>'
                 f'<td class="pf-v6-c-table__td history" data-label="{e(t["col_history"])}">{e(history)}</td></tr>')
             if lvl == "partial":
                 notes.append((f'why-mainline-{f["id"]}', fname(f, lang),
@@ -1022,7 +1033,7 @@ class Site:
             (t["soc"], e(b["soc"].upper())),
             (t["vendor"], e(b["vendor"])),
             (t["dts"], f'<a href="{e(b["dts_url"])}"><code>{e(b["dts"])}</code></a>'),
-            (t["since"], e(b["first_tag"])),
+            (t["since"], e(self.since(lang, b["first_tag"], b.get("first_tag_exact")))),
             (t["compatible"], "<br>".join(f"<code>{e(c)}</code>" for c in b["compatible"])),
         ])
 
@@ -1059,7 +1070,7 @@ class Site:
         query = urllib.parse.quote_plus(f'{b["model"] or b["id"]} {b["soc"].upper()}')
         search = (f'<a class="pf-v6-c-button pf-m-secondary" href="https://www.google.com/search?q={query}" rel="noopener" target="_blank">'
                   f'<span class="pf-v6-c-button__icon pf-m-start">{ICON_SEARCH}</span><span class="pf-v6-c-button__text">{e(t["search_web"])}</span></a>')
-        body = self.head(title, t["board_sub"].format(soc=b["soc"].upper(), since=b["first_tag"]), action=search) + self.card("summary", t["summary"], summary) \
+        body = self.head(title, t["board_sub"].format(soc=b["soc"].upper(), since=self.since(lang, b["first_tag"], b.get("first_tag_exact"))), action=search) + self.card("summary", t["summary"], summary) \
             + self.card("armbian", t["armbian"], armbian) + self.card("features", t["features"], matrix)
         # Mainline and Armbian, side by side
         arm = max(b["armbian"], key=lambda a: sum(1 for v in a["branches"].values() if v.get("features")), default=None)
@@ -1182,7 +1193,7 @@ class Site:
             body += self.card("notes", t["notes"], f'<p class="card-note">{e(t["partial_notes"].format(tag=self.tag))}</p>{self.kv_targets(notes)}')
             rail_items.append(("notes", t["notes"]))
         feats = b["features"]
-        desc = t["meta_board"].format(model=title, soc=b["soc"].upper(), tag=self.tag, since=b["first_tag"],
+        desc = t["meta_board"].format(model=title, soc=b["soc"].upper(), tag=self.tag, since=self.since(lang, b["first_tag"], b.get("first_tag_exact")),
                                       n=sum(1 for v in feats.values() if v["level"] == "described"), total=len(feats))
         branches = {br: (v.get("kernel") or "") for r in b.get("armbian") or [] for br, v in r.get("branches", {}).items()}
         if branches:
@@ -1255,7 +1266,7 @@ class Site:
                 return f'<td class="pf-v6-c-table__td cell-na">{e(t["board_level"])}</td>'
             if not v:
                 return f'<td class="pf-v6-c-table__td cell-disabled">{e(t["not_yet"])}</td>'
-            return f'<td class="pf-v6-c-table__td cell-described">{e(v)}</td>'
+            return f'<td class="pf-v6-c-table__td cell-described">{e(self.since(lang, v))}</td>'
         srows = []
         for f in feats:
             r = sup.get(f["id"], {})
@@ -1386,7 +1397,8 @@ class Site:
             bs = [b for b in self.d["boards"] if b["soc_family"] == soc]
             total += len(bs)
             arm = sum(1 for b in bs if b["armbian"])
-            first = min((b["first_tag"] for b in bs), key=tags.index) if bs else ""
+            fb = min(bs, key=lambda b: _vkey(b["first_tag"])) if bs else None
+            first = self.since(lang, fb["first_tag"], fb.get("first_tag_exact")) if fb else ""
             link = self.href(lang, rel, f"soc/{soc}/")
             rows.append(f'<tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" data-label="{e(t["col_soc"])}"><a href="{e(link)}">{e(self.soc_name(soc))}</a></td>'
                         f'<td class="pf-v6-c-table__td" data-label="{e(t["col_boards_n"])}">{len(bs)}</td>'

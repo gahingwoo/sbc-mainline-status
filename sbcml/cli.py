@@ -30,6 +30,14 @@ def cmd_scan(a: argparse.Namespace) -> int:
     from . import kernel as K
     from .scan import scan_tag
 
+    if not a.tag:
+        # older releases: only which .dts files each has, for "in mainline since"
+        from .history import update
+        try:
+            older = [t for t in K.remote_release_tags("v4.0") if K.tag_key(t) < K.tag_key(a.since)]
+            update(CACHE / "dts-history.json", older)
+        except Exception as ex:  # noqa: BLE001 - boards read "or earlier" meanwhile
+            warn(f"dts history not updated ({type(ex).__name__}: {ex})")
     tags = a.tag or K.remote_release_tags(a.since)
     for tag in tags:
         for vendor, socs in SCOPES:
