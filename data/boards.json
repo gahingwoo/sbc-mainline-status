@@ -238,7 +238,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-01T16:34:56+00:00",
+ "generated": "2026-12-01T19:30:13+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -266,7 +266,7 @@
    "v7.3"
   ],
   "latest_tag": "v7.3",
-  "armbian_build": "1a302c0 2026-12-01",
+  "armbian_build": "cce80b4 2026-12-01",
   "armbian_apt": "apt.armbian.com apt-noble-Packages.gz"
  },
  "levels": {
@@ -5976,6 +5976,547 @@
     "first_board": null
    }
   }
+ },
+ "lts": [
+  {
+   "branch": "6.18",
+   "version": "6.18.66",
+   "date": "2026-11-30"
+  },
+  {
+   "branch": "6.12",
+   "version": "6.12.120",
+   "date": "2026-11-30"
+  },
+  {
+   "branch": "6.6",
+   "version": "6.6.163",
+   "date": "2026-11-23"
+  },
+  {
+   "branch": "6.1",
+   "version": "6.1.193",
+   "date": "2026-11-23"
+  }
+ ],
+ "accel": {
+  "other": {},
+  "a1": {},
+  "a100": {},
+  "a4": {},
+  "a5": {},
+  "a523": {
+   "gpu": [
+    {
+     "node": "/soc/gpu@1800000",
+     "compatible": "arm,mali-valhall-jm",
+     "files": [
+      "drivers/gpu/drm/panfrost/panfrost_drv.c"
+     ],
+     "driver": "panfrost"
+    }
+   ],
+   "npu": [
+    {
+     "node": "/soc/npu@7122000",
+     "compatible": "vivante,gc",
+     "files": [
+      "drivers/gpu/drm/etnaviv/etnaviv_gpu.c"
+     ],
+     "driver": "etnaviv"
+    }
+   ]
+  },
+  "a64": {
+   "gpu": [
+    {
+     "node": "/soc/gpu@1c40000",
+     "compatible": "arm,mali-400",
+     "files": [
+      "drivers/gpu/drm/lima/lima_drv.c"
+     ],
+     "driver": "lima"
+    }
+   ]
+  },
+  "a9": {},
+  "axg": {},
+  "c3": {},
+  "g12a": {
+   "gpu": [
+    {
+     "node": "/soc/gpu@ffe40000",
+     "compatible": "amlogic,meson-g12a-mali",
+     "files": [
+      "drivers/gpu/drm/panfrost/panfrost_drv.c"
+     ],
+     "driver": "panfrost"
+    }
+   ],
+   "vdec": [
+    {
+     "node": "/soc/video-decoder@ff620000",
+     "compatible": "amlogic,g12a-vdec",
+     "files": [
+      "drivers/staging/media/meson/vdec/vdec.c"
+     ],
+     "driver": "meson"
+    }
+   ],
+   "npu": [
+    {
+     "node": "/npu@ff100000",
+     "compatible": "vivante,gc",
+     "files": [
+      "drivers/gpu/drm/etnaviv/etnaviv_gpu.c"
+     ],
+     "driver": "etnaviv"
+    }
+   ]
+  },
+  "g12b": {
+   "gpu": [
+    {
+     "node": "/soc/gpu@ffe40000",
+     "compatible": "amlogic,meson-g12a-mali",
+     "files": [
+      "drivers/gpu/drm/panfrost/panfrost_drv.c"
+     ],
+     "driver": "panfrost"
+    }
+   ],
+   "vdec": [
+    {
+     "node": "/soc/video-decoder@ff620000",
+     "compatible": "amlogic,g12a-vdec",
+     "files": [
+      "drivers/staging/media/meson/vdec/vdec.c"
+     ],
+     "driver": "meson"
+    }
+   ],
+   "npu": [
+    {
+     "node": "/npu@ff100000",
+     "compatible": "vivante,gc",
+     "files": [
+      "drivers/gpu/drm/etnaviv/etnaviv_gpu.c"
+     ],
+     "driver": "etnaviv"
+    }
+   ]
+  },
+  "gxbb": {
+   "gpu": [
+    {
+     "node": "/soc/apb@d0000000/gpu@c0000",
+     "compatible": "arm,mali-450",
+     "files": [
+      "drivers/gpu/drm/lima/lima_drv.c"
+     ],
+     "driver": "lima"
+    }
+   ],
+   "vdec": [
+    {
+     "node": "/soc/video-codec@c8820000",
+     "compatible": "amlogic,gxbb-vdec",
+     "files": [
+      "drivers/staging/media/meson/vdec/vdec.c"
+     ],
+     "driver": "meson"
+    }
+   ]
+  },
+  "gxl": {
+   "gpu": [
+    {
+     "node": "/soc/apb@d0000000/gpu@c0000",
+     "compatible": "arm,mali-450",
+     "files": [
+      "drivers/gpu/drm/lima/lima_drv.c"
+     ],
+     "driver": "lima"
+    }
+   ],
+   "vdec": [
+    {
+     "node": "/soc/video-codec@c8820000",
+     "compatible": "amlogic,gxl-vdec",
+     "files": [
+      "drivers/staging/media/meson/vdec/vdec.c"
+     ],
+     "driver": "meson"
+    }
+   ]
+  },
+  "gxlx": {
+   "gpu": [
+    {
+     "node": "/soc/apb@d0000000/gpu@c0000",
+     "compatible": "arm,mali-450",
+     "files": [
+      "drivers/gpu/drm/lima/lima_drv.c"
+     ],
+     "driver": "lima"
+    }
+   ],
+   "vdec": [
+    {
+     "node": "/soc/video-codec@c8820000",
+     "compatible": "amlogic,gxlx-vdec",
+     "files": [
+      "drivers/staging/media/meson/vdec/vdec.c"
+     ],
+     "driver": "meson"
+    }
+   ]
+  },
+  "gxm": {
+   "gpu": [
+    {
+     "node": "/soc/apb@d0000000/gpu@c0000",
+     "compatible": "amlogic,meson-gxm-mali",
+     "files": [
+      "drivers/gpu/drm/panfrost/panfrost_drv.c"
+     ],
+     "driver": "panfrost"
+    }
+   ],
+   "vdec": [
+    {
+     "node": "/soc/video-codec@c8820000",
+     "compatible": "amlogic,gxm-vdec",
+     "files": [
+      "drivers/staging/media/meson/vdec/vdec.c"
+     ],
+     "driver": "meson"
+    }
+   ]
+  },
+  "h5": {
+   "gpu": [
+    {
+     "node": "/soc/gpu@1e80000",
+     "compatible": "arm,mali-450",
+     "files": [
+      "drivers/gpu/drm/lima/lima_drv.c"
+     ],
+     "driver": "lima"
+    }
+   ]
+  },
+  "h6": {
+   "gpu": [
+    {
+     "node": "/soc/gpu@1800000",
+     "compatible": "arm,mali-t720",
+     "files": [
+      "drivers/gpu/drm/panfrost/panfrost_drv.c"
+     ],
+     "driver": "panfrost"
+    }
+   ]
+  },
+  "h616": {
+   "gpu": [
+    {
+     "node": "/soc/gpu@1800000",
+     "compatible": "allwinner,sun50i-h616-mali",
+     "files": [
+      "drivers/gpu/drm/panfrost/panfrost_drv.c"
+     ],
+     "driver": "panfrost"
+    }
+   ]
+  },
+  "px30": {
+   "gpu": [
+    {
+     "node": "/gpu@ff400000",
+     "compatible": "arm,mali-bifrost",
+     "files": [
+      "drivers/gpu/drm/panfrost/panfrost_drv.c"
+     ],
+     "driver": "panfrost"
+    }
+   ],
+   "vdec": [
+    {
+     "node": "/video-codec@ff442000",
+     "compatible": "rockchip,px30-vpu",
+     "files": [
+      "drivers/media/platform/verisilicon/hantro_drv.c"
+     ],
+     "driver": "hantro"
+    }
+   ]
+  },
+  "rk3308": {},
+  "rk3328": {
+   "gpu": [
+    {
+     "node": "/gpu@ff300000",
+     "compatible": "arm,mali-450",
+     "files": [
+      "drivers/gpu/drm/lima/lima_drv.c"
+     ],
+     "driver": "lima"
+    }
+   ],
+   "vdec": [
+    {
+     "node": "/video-codec@ff360000",
+     "compatible": "rockchip,rk3328-vdec",
+     "files": [
+      "drivers/media/platform/rockchip/rkvdec/rkvdec.c"
+     ],
+     "driver": "rkvdec"
+    },
+    {
+     "node": "/video-codec@ff350000",
+     "compatible": "rockchip,rk3328-vpu",
+     "files": [
+      "drivers/media/platform/verisilicon/hantro_drv.c"
+     ],
+     "driver": "hantro"
+    }
+   ]
+  },
+  "rk3368": {},
+  "rk3399": {
+   "gpu": [
+    {
+     "node": "/gpu@ff9a0000",
+     "compatible": "arm,mali-t860",
+     "files": [
+      "drivers/gpu/drm/panfrost/panfrost_drv.c"
+     ],
+     "driver": "panfrost"
+    }
+   ],
+   "vdec": [
+    {
+     "node": "/video-codec@ff660000",
+     "compatible": "rockchip,rk3399-vdec",
+     "files": [
+      "drivers/media/platform/rockchip/rkvdec/rkvdec.c"
+     ],
+     "driver": "rkvdec"
+    },
+    {
+     "node": "/video-codec@ff650000",
+     "compatible": "rockchip,rk3399-vpu",
+     "files": [
+      "drivers/media/platform/verisilicon/hantro_drv.c"
+     ],
+     "driver": "hantro"
+    }
+   ]
+  },
+  "rk3528": {
+   "gpu": [
+    {
+     "node": "/soc/gpu@ff700000",
+     "compatible": "arm,mali-450",
+     "files": [
+      "drivers/gpu/drm/lima/lima_drv.c"
+     ],
+     "driver": "lima"
+    }
+   ]
+  },
+  "rk3562": {
+   "gpu": [
+    {
+     "node": "/soc/gpu@ff320000",
+     "compatible": "arm,mali-bifrost",
+     "files": [
+      "drivers/gpu/drm/panfrost/panfrost_drv.c"
+     ],
+     "driver": "panfrost"
+    }
+   ]
+  },
+  "rk356x": {
+   "gpu": [
+    {
+     "node": "/gpu@fde60000",
+     "compatible": "arm,mali-bifrost",
+     "files": [
+      "drivers/gpu/drm/panfrost/panfrost_drv.c"
+     ],
+     "driver": "panfrost"
+    }
+   ],
+   "vdec": [
+    {
+     "node": "/video-codec@fdea0400",
+     "compatible": "rockchip,rk3568-vpu",
+     "files": [
+      "drivers/media/platform/verisilicon/hantro_drv.c"
+     ],
+     "driver": "hantro"
+    }
+   ],
+   "venc": [
+    {
+     "node": "/video-codec@fdee0000",
+     "compatible": "rockchip,rk3568-vepu",
+     "files": [
+      "drivers/media/platform/verisilicon/hantro_drv.c"
+     ],
+     "driver": "hantro"
+    }
+   ]
+  },
+  "rk3576": {
+   "gpu": [
+    {
+     "node": "/soc/gpu@27800000",
+     "compatible": "arm,mali-bifrost",
+     "files": [
+      "drivers/gpu/drm/panfrost/panfrost_drv.c"
+     ],
+     "driver": "panfrost"
+    }
+   ],
+   "vdec": [
+    {
+     "node": "/soc/video-codec@27b00000",
+     "compatible": "rockchip,rk3576-vdec",
+     "files": [
+      "drivers/media/platform/rockchip/rkvdec/rkvdec.c"
+     ],
+     "driver": "rkvdec"
+    }
+   ]
+  },
+  "rk3588": {
+   "gpu": [
+    {
+     "node": "/gpu@fb000000",
+     "compatible": "rockchip,rk3588-mali",
+     "files": [
+      "drivers/gpu/drm/panthor/panthor_drv.c"
+     ],
+     "driver": "panthor"
+    }
+   ],
+   "vdec": [
+    {
+     "node": "/video-codec@fdc38000",
+     "compatible": "rockchip,rk3588-vdec",
+     "files": [
+      "drivers/media/platform/rockchip/rkvdec/rkvdec.c"
+     ],
+     "driver": "rkvdec"
+    },
+    {
+     "node": "/video-codec@fdc40000",
+     "compatible": "rockchip,rk3588-vdec",
+     "files": [
+      "drivers/media/platform/rockchip/rkvdec/rkvdec.c"
+     ],
+     "driver": "rkvdec"
+    },
+    {
+     "node": "/video-codec@fdc70000",
+     "compatible": "rockchip,rk3588-av1-vpu",
+     "files": [
+      "drivers/media/platform/verisilicon/hantro_drv.c"
+     ],
+     "driver": "hantro"
+    }
+   ],
+   "venc": [
+    {
+     "node": "/video-codec@fdba0000",
+     "compatible": "rockchip,rk3588-vepu121",
+     "files": [
+      "drivers/media/platform/verisilicon/hantro_drv.c"
+     ],
+     "driver": "hantro"
+    }
+   ],
+   "npu": [
+    {
+     "node": "/npu@fdab0000",
+     "compatible": "rockchip,rk3588-rknn-core",
+     "files": [
+      "drivers/accel/rocket/rocket_drv.c"
+     ],
+     "driver": "rocket"
+    }
+   ]
+  },
+  "s4": {},
+  "s6": {},
+  "s7": {},
+  "s7d": {},
+  "sm1": {
+   "gpu": [
+    {
+     "node": "/soc/gpu@ffe40000",
+     "compatible": "amlogic,meson-g12a-mali",
+     "files": [
+      "drivers/gpu/drm/panfrost/panfrost_drv.c"
+     ],
+     "driver": "panfrost"
+    }
+   ],
+   "vdec": [
+    {
+     "node": "/soc/video-decoder@ff620000",
+     "compatible": "amlogic,sm1-vdec",
+     "files": [
+      "drivers/staging/media/meson/vdec/vdec.c"
+     ],
+     "driver": "meson"
+    }
+   ],
+   "npu": [
+    {
+     "node": "/npu@ff100000",
+     "compatible": "vivante,gc",
+     "files": [
+      "drivers/gpu/drm/etnaviv/etnaviv_gpu.c"
+     ],
+     "driver": "etnaviv"
+    }
+   ]
+  },
+  "t7": {}
+ },
+ "mesa": {
+  "Mali-G31": "mesa-22.0.0",
+  "Mali-G51": "mesa-22.0.0",
+  "Mali-G52": "mesa-22.0.0",
+  "Mali-G71": "mesa-22.0.0",
+  "Mali-G72": "mesa-22.0.0",
+  "Mali-G76": "mesa-22.0.0",
+  "Mali-T720": "mesa-22.0.0",
+  "Mali-T760": "mesa-22.0.0",
+  "Mali-T820": "mesa-22.0.0",
+  "Mali-T830": "mesa-22.0.0",
+  "Mali-T860": "mesa-22.0.0",
+  "Mali-T880": "mesa-22.0.0",
+  "lima": "mesa-22.0.0",
+  "etnaviv": "mesa-22.0.0",
+  "Mali-G57": "mesa-22.2.0",
+  "Mali-T620": "mesa-22.3.0",
+  "Mali-G310": "mesa-24.1.0",
+  "Mali-G610": "mesa-24.1.0",
+  "Mali-T600": "mesa-24.1.0",
+  "teflon": "mesa-24.1.0",
+  "Mali-G720": "mesa-25.1.0",
+  "Mali-G725": "mesa-25.1.0",
+  "rocket": "mesa-25.3.0",
+  "Mali-G1": "mesa-26.2.0",
+  "Mali-G615": "mesa-26.3.0",
+  "Mali-G68": "mesa-26.3.0",
+  "Mali-G715": "mesa-26.3.0",
+  "Mali-G925": "mesa-26.3.0"
  },
  "soc_spec": {
   "code": "b37fe5193e45",
@@ -18429,14 +18970,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-a64-pine64-plus",
     "boot": {
-     "PASS": 842,
+     "PASS": 848,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 96079,
-     "FAIL": 2585,
-     "INCONCLUSIVE": 57851
+     "PASS": 96693,
+     "FAIL": 2596,
+     "INCONCLUSIVE": 58256
     }
    }
   },
@@ -22948,14 +23489,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12b-a311d-khadas-vim3",
     "boot": {
-     "PASS": 208,
+     "PASS": 209,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 6385,
+     "PASS": 6451,
      "FAIL": 189,
-     "INCONCLUSIVE": 566
+     "INCONCLUSIVE": 572
     }
    }
   },
@@ -41791,14 +42332,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-h5-libretech-all-h3-cc",
     "boot": {
-     "PASS": 821,
+     "PASS": 828,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 36743,
-     "FAIL": 1822,
-     "INCONCLUSIVE": 56060
+     "PASS": 36984,
+     "FAIL": 1831,
+     "INCONCLUSIVE": 56465
     }
    }
   },
@@ -72977,14 +73518,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
     "boot": {
-     "PASS": 433,
+     "PASS": 437,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 24817,
+     "PASS": 24992,
      "FAIL": 5,
-     "INCONCLUSIVE": 2037
+     "INCONCLUSIVE": 2051
     }
    }
   },
@@ -100637,7 +101178,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3568-rock3a",
     "boot": {
-     "PASS": 798,
+     "PASS": 806,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -107900,14 +108441,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1687,
+     "PASS": 1702,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 25141,
+     "PASS": 25352,
      "FAIL": 2,
-     "INCONCLUSIVE": 1679
+     "INCONCLUSIVE": 1695
     }
    }
   },
@@ -124233,14 +124774,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
     "boot": {
-     "PASS": 1909,
+     "PASS": 1927,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 28960,
+     "PASS": 29230,
      "FAIL": 0,
-     "INCONCLUSIVE": 1941
+     "INCONCLUSIVE": 1960
     }
    }
   },
