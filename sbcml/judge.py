@@ -54,7 +54,7 @@ PROBLEM_TEXT = {
 
 
 def describe(problem: dict, lang: str = "zh") -> str:
-    return PROBLEM_TEXT[lang][problem["kind"]].format(compatible="", **problem)
+    return PROBLEM_TEXT[lang][problem["kind"]].format(**{"compatible": "", **problem})
 
 
 def _node_state(label: str, board: dict, drivers: dict) -> tuple[str, dict | None]:

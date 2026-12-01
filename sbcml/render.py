@@ -117,6 +117,7 @@ T = {
         "vs_note": "Each feature judged the same way on mainline's device tree and on the device tree each Armbian branch ships for this board ({dtb}), with that kernel's own drivers. A marked cell differs from mainline: Armbian's patches, or the vendor kernel, change it.",
         "vs_only_diff": "Only show rows that differ from mainline", "vs_differs": "Differs from mainline",
         "vs_vendor_note": "approximate: a different device tree",
+        "vs_partial": "Why these are Partial", "vs_partial_note": "For each Armbian cell marked Partial: the node the feature needs that this branch's device tree leaves out or disables, or that no driver in its kernel claims.",
         "view_source": "Show", "src_mainline": "Mainline {tag}", "src_branch": "Armbian {branch}",
         "armbian_view_note": "What Armbian's {branch} kernel package ships for each board: its own device tree, judged by the same rules, with the drivers that package builds. Boards Armbian does not build on {branch} are left out.",
         "armbian_view_none": "No board with this SoC has an Armbian {branch} kernel to check.", "col_kernel": "Kernel",
@@ -244,6 +245,7 @@ T = {
         "vs_note": "每个功能用同样的方法分别判定：主线的设备树，以及 Armbian 每个分支为这块板子打包的设备树（{dtb}），驱动按那个内核实际编译的算。标记的格子和主线不同，来自 Armbian 的补丁或厂商内核。",
         "vs_only_diff": "只显示和主线不一样的行", "vs_differs": "和主线不同",
         "vs_vendor_note": "近似：设备树是另一套",
+        "vs_partial": "为什么是部分", "vs_partial_note": "Armbian 每个标为部分的格子：这个功能需要的节点，在这个分支的设备树里没有或没启用，或者它的内核里没有驱动匹配。",
         "view_source": "查看", "src_mainline": "主线 {tag}", "src_branch": "Armbian {branch}",
         "armbian_view_note": "Armbian {branch} 内核包给每块板子带的东西：它自己的设备树，用同样的规则判断，驱动看这个包实际编进去的。Armbian 没有 {branch} 内核的板子不列出。",
         "armbian_view_none": "这个 SoC 的板子都没有可以检查的 Armbian {branch} 内核。", "col_kernel": "内核",
@@ -1015,6 +1017,14 @@ class Site:
                   f'<table class="pf-v6-c-table pf-m-compact matrix vs-table" id="vs-table" aria-label="{e(t["vs_armbian"])}">'
                   f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr"><th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="col">{e(t["col_feature"])}</th>{vhead}</tr></thead>'
                   f'<tbody class="pf-v6-c-table__tbody">{"".join(vrows)}</tbody></table></div></div>')
+            # the reason under each Armbian Partial, as the Notes card gives mainline's
+            colon = "：" if lang == "zh" else ": "
+            why = [f'<li><strong>Armbian {e(br)} · {e(fname(f, lang))}</strong>{colon}'
+                   f'{e(t["list_sep"].join(describe(p, lang) for p in v["problems"][f["id"]]))}</li>'
+                   for br, v in cols for f in feats if f["id"] in v.get("problems", {})]
+            if why:
+                vs += (f'<h3 class="vs-why-title">{e(t["vs_partial"])}</h3>'
+                       f'<p class="card-note">{e(t["vs_partial_note"])}</p><ul class="vs-why">{"".join(why)}</ul>')
             body += self.card("vs-armbian", t["vs_armbian"], vs)
 
         prow = []

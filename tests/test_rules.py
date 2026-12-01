@@ -93,3 +93,12 @@ class MatchRules(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Describe(unittest.TestCase):
+    def test_every_kind(self):
+        from sbcml.judge import describe
+        self.assertEqual(describe({"kind": "disabled", "node": "hdptxphy0"}, "en"), "hdptxphy0: not enabled")
+        self.assertEqual(describe({"kind": "missing", "node": "combphy2"}, "zh"), "combphy2: 节点不存在")
+        self.assertEqual(describe({"kind": "nodriver", "node": "vpu", "compatible": "rockchip,rk3568-vpu"}, "en"),
+                         "vpu: no driver claims rockchip,rk3568-vpu")

@@ -591,3 +591,6 @@ th[aria-sort="descending"] .sort-desc { display: inline-block; }
 
 /* ---- source switch ------------------------------------------------------------- */
 .view-switch > .pf-v6-c-toggle-group { margin-block-end: var(--pf-t--global--spacer--md); flex-wrap: wrap; }
+.vs-why-title { margin-block: var(--pf-t--global--spacer--lg) var(--pf-t--global--spacer--xs); font-size: var(--pf-t--global--font--size--heading--h4, 1.125rem); font-weight: 400; font-family: var(--pf-t--global--font--family--heading); }
+.vs-why { margin: 0; padding-inline-start: var(--pf-t--global--spacer--lg); }
+.vs-why li + li { margin-block-start: var(--pf-t--global--spacer--xs); }
