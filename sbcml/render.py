@@ -65,6 +65,19 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "Vendor", "filter_armbian": "Armbian support", "filter_search": "Search",
         "filter_cover": "Mainline covers Armbian", "cover_opts": {"covers": "Covers", "missing": "Missing features", "unknown": "Cannot say"},
         "cov_term": "Mainline covers Armbian",
+        "use": "Data and badges", "use_sub": "Using these results somewhere else: a badge for a README, a feed per board, the data files.",
+        "use_badge": "Badges",
+        "use_badge_body": "Each board has a badge at {url}. It says whether mainline describes every feature Armbian describes for the board (covers Armbian), or how many it still lacks; where Armbian has no vendor kernel to compare with, the release the board arrived in. It updates with each release. Each board page has its own Markdown to copy.",
+        "use_badge_ex": "Examples",
+        "use_feed": "Feeds", "use_feed_body": "Each board has an RSS feed at {url}: one item per release that changed one of its features, and one when it arrived. A Chinese feed is under zh/feed/.",
+        "use_files": "Data files",
+        "use_files_rows": [["boards.json", "every board, feature, Armbian branch and source the site is built from (schema {s}), {size}"],
+                           ["compare-en.json, compare-zh.json", "what the compare page shows, written out per language"],
+                           ["changelog.json", "what changed between data updates"]],
+        "use_files_note": "Regenerated twice a day from the kernel, armbian/build, Armbian's apt index and KernelCI; nothing in them is entered by hand. The code is GPL-2.0, in {repo}.",
+        "use_report": "Reporting a problem",
+        "use_report_body": "Two forms, each with a board page filled in when opened from that page:",
+        "start_use": ["use/", "Data and badges", "a badge for a README, feeds, the data files"],
         "io": "Interfaces",
         "io_note": "Read from this board's device tree as mainline {tag} compiles it: only what the board enables. Ethernet speed is the PHY's max-speed, or else follows from the PHY mode (RGMII 1 Gbit/s, RMII 100 Mbit/s). A network card on PCIe (an RTL8125, say) is not in the device tree, so not here.",
         "io_rows": {"pcie": "PCIe", "ethernet": "Ethernet", "usb3": "USB 3 controllers", "usb2": "USB 2 controllers (EHCI)"},
@@ -284,6 +297,19 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "厂商", "filter_armbian": "Armbian 支持", "filter_search": "搜索",
         "filter_cover": "主线覆盖 Armbian", "cover_opts": {"covers": "已覆盖", "missing": "还差功能", "unknown": "无法判断"},
         "cov_term": "主线覆盖 Armbian",
+        "use": "数据和徽章", "use_sub": "在别处用这些结果：README 里的徽章、每块板子的订阅、数据文件。",
+        "use_badge": "徽章",
+        "use_badge_body": "每块板子都有一个徽章，地址是 {url}。它显示主线是否描述了 Armbian 为这块板描述的全部功能（covers Armbian），或者还差几项；Armbian 没有 vendor 内核可以对照时，显示板子从哪个版本进入主线。随每个版本自动更新。每块板子的页面上都有它自己的 Markdown 代码可以复制。",
+        "use_badge_ex": "例子",
+        "use_feed": "订阅", "use_feed_body": "每块板子都有一个 RSS 订阅，地址是 {url}：每当一个版本改变了它的某个功能就有一条，进入主线时也有一条。中文订阅在 zh/feed/ 下。",
+        "use_files": "数据文件",
+        "use_files_rows": [["boards.json", "网站用到的每块板子、每个功能、每个 Armbian 分支和数据来源（格式版本 {s}），{size}"],
+                           ["compare-en.json、compare-zh.json", "对比页显示的内容，按语言写好"],
+                           ["changelog.json", "每次数据更新改了什么"]],
+        "use_files_note": "每天两次从内核、armbian/build、Armbian 的 apt 索引和 KernelCI 重新生成，里面没有手工填写的内容。代码以 GPL-2.0 发布，在 {repo}。",
+        "use_report": "报告问题",
+        "use_report_body": "两种表单；从板子页面打开时会自动填好那块板子的链接：",
+        "start_use": ["use/", "数据和徽章", "README 徽章、订阅、数据文件"],
         "io": "接口",
         "io_note": "从主线 {tag} 编译出的这块板子的设备树读出，只算板子启用了的。以太网速率取 PHY 的 max-speed，没有就按 PHY 模式推算（RGMII 1 Gbit/s，RMII 100 Mbit/s）。接在 PCIe 上的网卡（比如 RTL8125）不在设备树里，所以这里没有。",
         "io_rows": {"pcie": "PCIe", "ethernet": "以太网", "usb3": "USB 3 控制器", "usb2": "USB 2 控制器（EHCI）"},
@@ -1240,7 +1266,7 @@ class Site:
 
         vendors = t["list_sep"].join(VENDOR_NAMES.get(v, v.title()) for v in self.vendors())
         # where to go from here: a sentence on what the site is, then the ways in
-        rows = [(f'<a href="{e(u if u.startswith("#") else self.href(lang, rel, u))}">{e(name)}</a>', e(desc)) for u, name, desc in t["start_links"]]
+        rows = [(f'<a href="{e(u if u.startswith("#") else self.href(lang, rel, u))}">{e(name)}</a>', e(desc)) for u, name, desc in t["start_links"] + [t["start_use"]]]
         rows.insert(3, (e(t["start_socs"]), t["list_sep"].join(f'<a href="{e(self.href(lang, rel, f"vendor/{v}/"))}">{e(VENDOR_NAMES.get(v, v.title()))}</a>'
                                                                for v in self.vendors())))
         # terms are links here, so not self.kv (which escapes its terms)
@@ -1713,6 +1739,45 @@ class Site:
             rows.append((t["io_rows"][k], f'<span title="{e(nodes)}">{v}</span>' if nodes else v))
         return f'<p class="card-note">{e(t["io_note"].format(tag=self.tag))}</p>' + self.kv(rows)
 
+    def badge_md(self, lang: str, b: dict) -> str:
+        """The Markdown a README pastes: the badge, linking to the board's page."""
+        alt = T[lang]["badge_alt"].format(model=b["model"] or b["id"])
+        return f"[![{alt}]({SITE_URL}badge/{b['id']}.svg)]({SITE_URL}{self.page_path(lang, 'board/' + b['id'] + '/')})"
+
+    def use(self, lang: str) -> None:
+        """Data and badges: the badge, the feeds, the data files, the forms."""
+        t, rel, root = T[lang], "use/", self.up(lang, "use/")
+        boards = self.d["boards"]
+        pick = [next((b for b in boards if (b.get("coverage") or {}).get("state") == st), None) for st in ("covers", "missing", "unknown")]
+        ex = "".join(
+            f'<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">'
+            f'<a href="{e(self.href(lang, rel, f"board/{b["id"]}/"))}">{e(b["model"] or b["id"])}</a></span></dt>'
+            f'<dd class="pf-v6-c-description-list__description"><div class="pf-v6-c-description-list__text">'
+            f'<img src="{e(root)}badge/{e(b["id"])}.svg" alt="{e(t["badge_alt"].format(model=b["model"] or b["id"]))}">'
+            f'<pre class="badge-code"><code>{e(self.badge_md(lang, b))}</code></pre>'
+            f'</div></dd></div>' for b in pick if b)
+        badge = (f'<p>{e(t["use_badge_body"].format(url=SITE_URL + "badge/<board>.svg"))}</p>'
+                 f'<h3 class="dt-shared">{e(t["use_badge_ex"])}</h3><dl class="pf-v6-c-description-list pf-m-horizontal kv">{ex}</dl>')
+        feed_ex = next((b for b in boards if b["id"] == "rk3588-rock-5b"), boards[0])
+        feed = (f'<p>{e(t["use_feed_body"].format(url=SITE_URL + "feed/<board>.xml"))}</p>'
+                f'<p><a href="{e(root)}{self.page_path(lang, "feed/")}{e(feed_ex["id"])}.xml">{e(t["feed_title"].format(model=feed_ex["model"] or feed_ex["id"]))}</a></p>')
+        size = (self.out / "data/boards.json").stat().st_size if (self.out / "data/boards.json").exists() else 0
+        files = {"boards.json": "data/boards.json", "compare-en.json, compare-zh.json": f"data/compare-{lang}.json",
+                 "compare-en.json、compare-zh.json": f"data/compare-{lang}.json", "changelog.json": "data/changelog.json"}
+        frows = [(f'<a href="{e(root)}{files[n]}"><code>{e(n)}</code></a>', e(d.format(s=self.d["schema"], size=f"{size / 1048576:.1f} MB")))
+                 for n, d in t["use_files_rows"]]
+        dl = lambda rows: ('<dl class="pf-v6-c-description-list pf-m-horizontal kv">' + "".join(
+            f'<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">{k}</span></dt>'
+            f'<dd class="pf-v6-c-description-list__description"><div class="pf-v6-c-description-list__text">{v}</div></dd></div>' for k, v in rows) + "</dl>")
+        data = dl(frows) + f'<p class="card-note">{e(t["use_files_note"]).replace("{repo}", f"""<a href="{e(REPO)}">{e(REPO.removeprefix("https://"))}</a>""")}</p>'
+        report = (f'<p>{e(t["use_report_body"])}</p><div class="report-actions">'
+                  f'<a class="pf-v6-c-button pf-m-secondary" href="{e(REPO)}/issues/new?template=wrong-data.yml"><span class="pf-v6-c-button__text">{e(t["report_data"])}</span></a>'
+                  f'<a class="pf-v6-c-button pf-m-secondary" href="{e(REPO)}/issues/new?template=hardware-report.yml"><span class="pf-v6-c-button__text">{e(t["report_hw"])}</span></a></div>'
+                  f'<p class="card-note">{e(t["report_note"])}</p>')
+        cards = [("badges", t["use_badge"], badge), ("feeds", t["use_feed"], feed), ("files", t["use_files"], data), ("report", t["use_report"], report)]
+        body = self.head(t["use"], "", t["use_sub"]) + "".join(self.card(i, n, c) for i, n, c in cards)
+        self.write(lang, rel, self.shell(lang, rel, t["use"], body, rail=self.rail(lang, [(i, n) for i, n, _ in cards]), description=t["use_sub"]))
+
     def board_spec(self, b: dict) -> dict:
         return ((self.d.get("soc_spec") or {}).get("socs", {}).get(b["soc_family"]) or {}).get(b["soc"]) or {}
 
@@ -2151,10 +2216,11 @@ class Site:
             self.releases(lang)
             self.finder(lang)
             self.compare(lang)
+            self.use(lang)
             (self.out / f"data/compare-{lang}.json").write_text(json.dumps(self.compare_data(lang), ensure_ascii=False, separators=(",", ":")))
             for b in self.d["boards"]:
                 self.board(lang, b)
-            n += 5 + len(self.socs()) + len(self.d["boards"]) + len(self.vendors())
+            n += 6 + len(self.socs()) + len(self.d["boards"]) + len(self.vendors())
         self.badges()
         self.feeds()
         self.sitemap()
