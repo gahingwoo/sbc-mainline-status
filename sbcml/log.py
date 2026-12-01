@@ -13,7 +13,8 @@ import sys
 
 def warn(msg: str) -> None:
     msg = " ".join(str(msg).split())  # one line: an annotation ends at the newline
-    if os.environ.get("GITHUB_ACTIONS") == "true":
+    # unit tests make warnings on purpose; they must not land on the run's page
+    if os.environ.get("GITHUB_ACTIONS") == "true" and "unittest" not in sys.modules:
         print(f"::warning::{msg}", flush=True)
     else:
         print(f"warning: {msg}", file=sys.stderr, flush=True)
