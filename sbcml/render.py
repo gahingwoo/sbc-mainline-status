@@ -1277,7 +1277,8 @@ class Site:
                 f' data-k-name="{e((b["model"] or b["id"]).lower())}" data-k-soc="{e(b["soc"])}" data-k-since="{_vkey(b["first_tag"])}"'
                 f' data-k-described="{described / relevant if relevant else 0:.4f}"'
                 f' data-k-armbian="{max([_vkey(v.get("kernel")) for a in b["armbian"] for v in a["branches"].values()] or [-1])}">'
-                f'<td class="pf-v6-c-table__td" data-label="{e(t["col_board"])}"><a href="{e(link)}">{e(b["model"] or b["id"])}</a></td>'
+                f'<td class="pf-v6-c-table__td" data-label="{e(t["col_board"])}"><a href="{e(link)}">{e(b["model"] or b["id"])}</a>'
+                + (f'<span class="hint">{e(b["id"])}</span>' if self.shared_name(b) else "") + '</td>'
                 f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_soc"])}">{e(b["soc"].upper())}</td>'
                 f'<td class="pf-v6-c-table__td" data-label="{e(t["col_since"])}">{e(self.since(lang, b["first_tag"], b.get("first_tag_exact")))}</td>'
                 f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_described"])}">{e(t["of"].format(a=described, b=relevant))}</td>'
@@ -1665,7 +1666,7 @@ class Site:
             link = self.href(lang, rel, f"board/{b['id']}/")
             cells = "".join(self.level_cell(lang, v["features"].get(f["id"])) for f in feats)
             rows.append(f'<tr class="pf-v6-c-table__tr"><th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="row">'
-                        f'<a href="{e(link)}">{e(b["model"] or b["id"])}</a><span class="hint">{e(b["soc"].upper())}</span></th>'
+                        f'<a href="{e(link)}">{e(b["model"] or b["id"])}</a><span class="hint">{e(self.name_hint(b))}</span></th>'
                         f'<td class="pf-v6-c-table__td">{e(v.get("kernel") or "")}</td>{cells}</tr>')
         if not rows:
             return f'<p class="card-note">{e(t["armbian_view_none"].format(branch=branch))}</p>'
@@ -1927,6 +1928,17 @@ class Site:
                      if b["armbian"] else e(t["life_no_armbian"])))
         return f'<p class="card-note">{e(t["life_note"])}</p>' + self.kv(rows)
 
+    def shared_name(self, b: dict) -> bool:
+        """Several trees with this model name (Raspberry Pi 5 and its D0 tree)."""
+        if not hasattr(self, "_names"):
+            from collections import Counter
+            self._names = Counter(x["model"] or x["id"] for x in self.d["boards"])
+        return self._names[b["model"] or b["id"]] > 1
+
+    def name_hint(self, b: dict) -> str:
+        """The line under a board's name: its tree where the name is shared, else its SoC."""
+        return b["id"] if self.shared_name(b) else b["soc"].upper()
+
     def board_spec(self, b: dict) -> dict:
         return ((self.d.get("soc_spec") or {}).get("socs", {}).get(b["soc_family"]) or {}).get(b["soc"]) or {}
 
@@ -2001,7 +2013,7 @@ class Site:
                        "pcie2": "pcie", "pcie3": "pcie"}
             nc = sorted("f:" + k for k in fnames if k not in lv and present and kind_of.get(k, k) not in present
                         and kind_of.get(k, k) in KIND_NAMES)
-            out[b["id"]] = {"nc": nc, "arm": arm, "armv": armv, "name": b["model"] or b["id"], "soc": b["soc"].upper(), "maker": VENDOR_NAMES.get(self.soc_vendor(b["soc_family"]), ""),
+            out[b["id"]] = {"nc": nc, "arm": arm, "armv": armv, "name": b["model"] or b["id"], "soc": self.name_hint(b) if self.shared_name(b) else b["soc"].upper(), "maker": VENDOR_NAMES.get(self.soc_vendor(b["soc_family"]), ""),
                             "url": self.page_path(lang, f"board/{b['id']}/"), "cells": cells, "levels": levels}
         secs = [{"key": k, "title": t["compare_sec"][k].format(tag=self.tag), "rows": [[rk, rl] for rk, rl in v]} for k, v in rows.items()]
         return {"sections": secs, "boards": out, "icons": LEVEL_ICON,
@@ -2015,7 +2027,7 @@ class Site:
         groups: dict[str, list] = {}
         for b in boards:
             groups.setdefault(f'{VENDOR_NAMES.get(self.soc_vendor(b["soc_family"]), "")} {b["soc"].upper()}', []).append(b)
-        opts = "".join(f'<optgroup label="{e(g)}">' + "".join(f'<option value="{e(b["id"])}">{e(b["model"] or b["id"])}</option>' for b in bs) + "</optgroup>"
+        opts = "".join(f'<optgroup label="{e(g)}">' + "".join(f'<option value="{e(b["id"])}">{e(b["model"] or b["id"])}{" (" + e(b["id"]) + ")" if self.shared_name(b) else ""}</option>' for b in bs) + "</optgroup>"
                        for g, bs in groups.items())
         slots = "".join(
             f'<div class="pf-v6-c-toolbar__item compare-slot"><span class="pf-v6-c-form-control">'
@@ -2135,7 +2147,7 @@ class Site:
             link = self.href(lang, rel, f"board/{b['id']}/")
             cells = "".join(self.level_cell(lang, b["features"][f["id"]]["level"], b["features"][f["id"]]["since"]) for f in feats)
             rows.append(f'<tr class="pf-v6-c-table__tr"><th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="row">'
-                        f'<a href="{e(link)}">{e(b["model"] or b["id"])}</a><span class="hint">{e(b["soc"].upper())}</span></th>{cells}</tr>')
+                        f'<a href="{e(link)}">{e(b["model"] or b["id"])}</a><span class="hint">{e(self.name_hint(b))}</span></th>{cells}</tr>')
         mainline = (f'<p class="card-note">{e(t["soc_note"].format(tag=self.tag))} {e(t["matrix_cells_note"].format(tag=self.tag))}</p>{self.legend(lang)}'
                     f'<div class="pf-v6-c-scroll-outer-wrapper matrix-wrap"><div class="pf-v6-c-scroll-inner-wrapper">'
                     f'<table class="pf-v6-c-table pf-m-compact matrix" aria-label="{e(self.soc_name(soc))}">'
