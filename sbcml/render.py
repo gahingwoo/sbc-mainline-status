@@ -108,7 +108,9 @@ T = {
         "compare_pick": "Boards", "compare_slot": "Board {n}", "compare_none": "Choose a board",
         "compare_only_diff": "Only show rows that differ", "compare_empty": "Choose at least two boards to compare.",
         "compare_this": "Compare with other boards", "compare_sec": {"summary": "Summary", "chip": "SoC", "features": "Features in mainline {tag}", "armbian": "Armbian"},
-        "compare_since": "since {tag}", "compare_branches": "Branches", "compare_not_listed": "not listed for this SoC",
+        "cl_add": "Add to compare", "cl_added": "In the compare list", "cl_col": "Compare",
+        "cl_tray": "{n} of 3 boards to compare: {names}", "cl_go": "Compare", "cl_clear": "Clear", "cl_full": "The compare list holds three boards.",
+        "compare_since": "since {tag}", "compare_branches": "Branches", "compare_not_listed": "not listed for this SoC", "compare_no_branch": "Armbian {branch}: no device tree for this board", "compare_sec_branch": "Features on Armbian {branch}",
         "meta_compare": "Compare single-board computers side by side: SoC, mainline Linux support per feature, Armbian.",
         "spec": "SoC spec",
         "spec_note": "Read from the device trees in mainline {tag}: CPU and caches from the cpu nodes and their OPP tables (from {board} and the others of each SoC); the rest counts controllers that at least one board with that SoC enables. A dash means the trees have no such node: the chip may have it, the kernel does not describe it yet. Hover a value for the nodes it came from. Process, memory and power are not in the kernel, so not here.",
@@ -350,7 +352,9 @@ T = {
         "compare_pick": "板子", "compare_slot": "板子 {n}", "compare_none": "选择板子",
         "compare_only_diff": "只显示不一样的行", "compare_empty": "至少选两块板子才能对比。",
         "compare_this": "和其他板子对比", "compare_sec": {"summary": "概要", "chip": "芯片", "features": "主线 {tag} 的功能", "armbian": "Armbian"},
-        "compare_since": "{tag} 起", "compare_branches": "分支", "compare_not_listed": "这颗芯片的功能表里没有这项",
+        "cl_add": "加入对比", "cl_added": "已在对比清单", "cl_col": "对比",
+        "cl_tray": "对比清单 {n}/3：{names}", "cl_go": "对比", "cl_clear": "清空", "cl_full": "对比清单最多放三块板子。",
+        "compare_since": "{tag} 起", "compare_branches": "分支", "compare_not_listed": "这颗芯片的功能表里没有这项", "compare_no_branch": "Armbian {branch} 没有这块板子的设备树", "compare_sec_branch": "Armbian {branch} 的功能",
         "meta_compare": "把单板电脑并排对比：芯片、每个功能的主线 Linux 支持、Armbian。",
         "spec": "芯片规格",
         "spec_note": "从主线 {tag} 的设备树读出：CPU 和缓存来自 cpu 节点和它们的 OPP 表（每颗芯片取 {board} 等板子的设备树），其余是至少一块用这颗芯片的板子启用了的控制器个数。“—”表示设备树里没有这样的节点：芯片可能有，只是内核还没描述。鼠标停在数值上可以看到它来自哪些节点。制程、内存、功耗不在内核里，所以这里没有。",
@@ -915,7 +919,7 @@ class Site:
 </div>
 """
 
-    def about_dialog(self, lang: str) -> str:
+    def about_dialog(self, lang: str, rel: str = "") -> str:
         t = T[lang]
         pf_version = (self.web / "patternfly/VERSION").read_text().split()[1]
         rows = [(t["ab_design"], e(f"PatternFly {pf_version}")), (t["ab_analytics"], e(t["ab_analytics_v"])),
@@ -940,6 +944,11 @@ class Site:
     </div>
   </div>
   </div>
+</div>
+<div class="compare-tray" id="compare-tray" hidden data-href="{e(self.up(lang, rel) + self.page_path(lang, 'compare/'))}" data-text="{e(t['cl_tray'])}" data-full="{e(t['cl_full'])}" data-sep="{e(t['list_sep'])}" role="region" aria-label="{e(t['compare'])}">
+  <span class="compare-tray__text" aria-live="polite"></span>
+  <a class="pf-v6-c-button pf-m-primary pf-m-small" href="#"><span class="pf-v6-c-button__text">{e(t['cl_go'])}</span></a>
+  <button class="pf-v6-c-button pf-m-link pf-m-small" type="button" data-compare-clear><span class="pf-v6-c-button__text">{e(t['cl_clear'])}</span></button>
 </div>
 <div class="pf-v6-c-back-to-top pf-m-hidden" id="back-to-top">
   <a class="pf-v6-c-button pf-m-primary" href="#main-content"><span class="pf-v6-c-button__text">{e(t['back_to_top'])}</span><span class="pf-v6-c-button__icon pf-m-end">{ICON_UP}</span></a>
@@ -1055,7 +1064,7 @@ class Site:
 {self.footer(lang, rel)}    </main>
   </div>
 </div>
-{self.about_dialog(lang)}{self.lang_dialog(lang, rel)}<script src="{e(self.asset(lang, rel, 'site.js'))}"></script>
+{self.about_dialog(lang, rel)}{self.lang_dialog(lang, rel)}<script src="{e(self.asset(lang, rel, 'site.js'))}"></script>
 </body>
 </html>
 """
@@ -1241,7 +1250,9 @@ class Site:
                 f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_soc"])}">{e(b["soc"].upper())}</td>'
                 f'<td class="pf-v6-c-table__td" data-label="{e(t["col_since"])}">{e(self.since(lang, b["first_tag"], b.get("first_tag_exact")))}</td>'
                 f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_described"])}">{e(t["of"].format(a=described, b=relevant))}</td>'
-                f'<td class="pf-v6-c-table__td" data-label="{e(t["col_armbian"])}">{self.armbian_summary(lang, b["armbian"])}</td></tr>')
+                f'<td class="pf-v6-c-table__td" data-label="{e(t["col_armbian"])}">{self.armbian_summary(lang, b["armbian"])}</td>'
+                f'<td class="pf-v6-c-table__td pf-m-fit-content compare-cell" data-label="{e(t["cl_col"])}"><span class="pf-v6-c-check pf-m-standalone">'
+                f'<input class="pf-v6-c-check__input" type="checkbox" data-compare-add="{e(b["id"])}" data-name="{e(b["model"] or b["id"])}" aria-label="{e(t["cl_add"])}: {e(b["model"] or b["id"])}" title="{e(t["cl_add"])}"></span></td></tr>')
         def sort_th(col, key, first=False):
             cls = ""
             sel = " pf-m-selected" if first else ""
@@ -1250,7 +1261,8 @@ class Site:
                     f'<span class="pf-v6-c-table__text">{e(t[col])}</span>'
                     f'<span class="pf-v6-c-table__sort-indicator">{SORT_INDICATOR}</span></div></button></th>')
         th = (sort_th("col_board", "name", True) + sort_th("col_soc", "soc") + sort_th("col_since", "since")
-              + sort_th("col_described", "described") + sort_th("col_armbian", "armbian"))
+              + sort_th("col_described", "described") + sort_th("col_armbian", "armbian")
+              + f'<th class="pf-v6-c-table__th pf-m-fit-content" scope="col">{e(t["cl_col"])}</th>')
         empty = f"""<div class="pf-v6-c-empty-state" id="board-empty" hidden><div class="pf-v6-c-empty-state__content"><div class="pf-v6-c-empty-state__header">
 <div class="pf-v6-c-empty-state__title"><h2 class="pf-v6-c-empty-state__title-text">{e(t['no_match'])}</h2></div></div>
 <div class="pf-v6-c-empty-state__body">{e(t['no_match_body'])}</div></div></div>"""
@@ -1421,8 +1433,9 @@ class Site:
                   f'<span class="pf-v6-c-button__icon pf-m-start">{ICON_SEARCH}</span><span class="pf-v6-c-button__text">{e(t["search_web"])}</span></a>')
         feed = (f'<a class="pf-v6-c-button pf-m-secondary" href="{e(self.up(lang, rel))}{self.page_path(lang, "feed/")}{e(b["id"])}.xml">'
                 f'<span class="pf-v6-c-button__icon pf-m-start">{ICON_RSS}</span><span class="pf-v6-c-button__text">{e(t["subscribe"])}</span></a>')
-        compare = (f'<a class="pf-v6-c-button pf-m-secondary" href="{e(self.href(lang, rel, "compare/"))}?b={e(b["id"])}">'
-                   f'<span class="pf-v6-c-button__text">{e(t["compare_this"])}</span></a>')
+        compare = (f'<button class="pf-v6-c-button pf-m-secondary" type="button" data-compare-add="{e(b["id"])}" data-name="{e(b["model"] or b["id"])}"'
+                   f' data-on="{e(t["cl_added"])}" data-off="{e(t["cl_add"])}" aria-pressed="false">'
+                   f'<span class="pf-v6-c-button__text">{e(t["cl_add"])}</span></button>')
         self.feed_link = (f'{self.up(lang, rel)}{self.page_path(lang, "feed/")}{b["id"]}.xml', t["feed_title"].format(model=b["model"] or b["id"]))
         body = self.head(title, t["board_sub"].format(soc=b["soc"].upper(), since=self.since(lang, b["first_tag"], b.get("first_tag_exact"))), action=compare + search + feed) + self.card("summary", t["summary"], summary) \
             + self.card("profile", t["prof"], self.profile(lang, b)) \
@@ -1927,12 +1940,17 @@ class Site:
             # features: [level, since]; site.js writes the word and icon
             levels = {"f:" + fid: [st["level"], self.since(lang, st["since"]) if st["level"] == "described" and st.get("since") else ""]
                       for fid, st in b["features"].items()}
-            out[b["id"]] = {"name": b["model"] or b["id"], "soc": b["soc"].upper(), "maker": VENDOR_NAMES.get(self.soc_vendor(b["soc_family"]), ""),
+            # each Armbian branch's levels, from the record that ships the most trees
+            rec = max(b["armbian"], key=lambda a: sum(1 for v in a["branches"].values() if v.get("features")), default=None)
+            arm = {br: {"f:" + k: v for k, v in bv["features"].items()} for br, bv in (rec or {}).get("branches", {}).items() if bv.get("features")}
+            armv = {br: bool(bv.get("vendor_kernel")) for br, bv in (rec or {}).get("branches", {}).items() if bv.get("features")}
+            out[b["id"]] = {"arm": arm, "armv": armv, "name": b["model"] or b["id"], "soc": b["soc"].upper(), "maker": VENDOR_NAMES.get(self.soc_vendor(b["soc_family"]), ""),
                             "url": self.page_path(lang, f"board/{b['id']}/"), "cells": cells, "levels": levels}
-        secs = [{"title": t["compare_sec"][k].format(tag=self.tag), "rows": [[rk, rl] for rk, rl in v]} for k, v in rows.items()]
+        secs = [{"key": k, "title": t["compare_sec"][k].format(tag=self.tag), "rows": [[rk, rl] for rk, rl in v]} for k, v in rows.items()]
         return {"sections": secs, "boards": out, "icons": LEVEL_ICON,
                 "levels": {k: v or t["no_node"] for k, v in t["levels"].items()}, "since": t["compare_since"],
-                "not_listed": t["compare_not_listed"]}
+                "not_listed": t["compare_not_listed"], "no_branch": t["compare_no_branch"], "na": t["vs_na"],
+                "sec_branch": t["compare_sec_branch"]}
 
     def compare(self, lang: str) -> None:
         t, rel = T[lang], "compare/"
@@ -1951,6 +1969,11 @@ class Site:
                 + f'<section class="section"><div class="pf-v6-c-card"><div class="pf-v6-c-card__body">'
                 f'<div class="compare" id="compare" data-root="{e(self.up(lang, rel))}" data-src="{e(self.up(lang, rel))}data/compare-{lang}.json">'
                 f'<div class="pf-v6-c-toolbar"><div class="pf-v6-c-toolbar__content"><div class="pf-v6-c-toolbar__content-section">{slots}</div></div></div>'
+                + '<div class="pf-v6-c-toggle-group pf-m-compact compare-source" role="group" aria-label="' + e(t["view_source"]) + '">'
+                + "".join(f'<div class="pf-v6-c-toggle-group__item"><button class="pf-v6-c-toggle-group__button{" pf-m-selected" if i == 0 else ""}" type="button"'
+                          f' aria-pressed="{"true" if i == 0 else "false"}" data-source="{k}"><span class="pf-v6-c-toggle-group__text">{e(n)}</span></button></div>'
+                          for i, (k, n) in enumerate([("mainline", t["src_mainline"].format(tag=self.tag))] + [(br, t["src_branch"].format(branch=br)) for br in BRANCH_ORDER[:3]]))
+                + '</div>'
                 f'<div class="pf-v6-c-check vs-filter"><input class="pf-v6-c-check__input" type="checkbox" id="compare-only-diff">'
                 f'<label class="pf-v6-c-check__label" for="compare-only-diff">{e(t["compare_only_diff"])}</label></div>'
                 f'<p class="card-note" id="compare-empty">{e(t["compare_empty"])}</p>'

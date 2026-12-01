@@ -967,14 +967,38 @@
   var empty = document.getElementById('compare-empty'), only = document.getElementById('compare-only-diff');
   var data = null;
   var params = new URLSearchParams(location.search);
-  (params.get('b') || '').split(',').filter(Boolean).slice(0, 3).forEach(function (id, i) { slots[i].value = id; });
+  var start = (params.get('b') || '').split(',').filter(Boolean);
+  if (!start.length && window.compareList) start = window.compareList.load().map(function (x) { return x.id; });
+  start.slice(0, 3).forEach(function (id, i) { slots[i].value = id; });
 
+  // which kernel the feature rows show: mainline, or an Armbian branch
+  var source = 'mainline';
+  var srcBtns = Array.prototype.slice.call(root.querySelectorAll('[data-source]'));
+  srcBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      source = btn.dataset.source;
+      srcBtns.forEach(function (o) { var on = o === btn; o.classList.toggle('pf-m-selected', on); o.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      draw();
+    });
+  });
+  function level(b, key) {
+    if (source === 'mainline') return b.levels[key] ? b.levels[key][0] : '';
+    var br = b.arm[source];
+    return br ? (br[key] || 'absent') : null;
+  }
   function has(b, key) { return key.indexOf('f:') === 0 ? !!b.levels[key] : !!b.cells[key]; }
   // a feature cell: the level's icon and word (constants from render.py), and since when
   function cell(b, key) {
     if (key.indexOf('f:') !== 0) return b.cells[key];
     var v = b.levels[key];
     if (!v) return '<span class="hint">' + data.not_listed + '</span>';
+    if (source !== 'mainline') {
+      var l = level(b, key);
+      if (l === null) return '<span class="hint">' + data.no_branch.replace('{branch}', source) + '</span>';
+      // a vendor tree with no node where mainline has one is written another way
+      if (l === 'absent' && b.armv[source] && v[0] !== 'absent') return '<span class="hint">' + data.na + '</span>';
+      v = [l, ''];
+    }
     var lvl = v[0], icon = data.icons[lvl] ? '<span class="status-icon">' + data.icons[lvl] + '</span>' : '';
     var since = v[1] ? '<span class="hint">' + data.since.replace('{tag}', v[1]) + '</span>' : '';
     return '<span class="level-text level-' + lvl + '">' + icon + data.levels[lvl] + '</span>' + since;
@@ -983,6 +1007,7 @@
     if (!data) return;
     var ids = slots.map(function (s) { return s.value; }).filter(function (v) { return v && data.boards[v]; });
     ids = ids.filter(function (v, i) { return ids.indexOf(v) === i; });
+    if (window.compareList) window.compareList.save(ids.map(function (id) { return { id: id, name: data.boards[id].name }; }));
     var q = ids.length ? '?b=' + ids.join(',') : location.pathname;
     history.replaceState(null, '', ids.length ? q : location.pathname);
     var show = ids.length >= 2;
@@ -1001,7 +1026,7 @@
       if (!rows.length) return;
       body += '<tbody class="pf-v6-c-table__tbody"><tr class="pf-v6-c-table__tr compare-sec"><th class="pf-v6-c-table__th" scope="colgroup" colspan="' + (bs.length + 1) + '"></th></tr>';
       rows.forEach(function (r) {
-        var vals = bs.map(function (b) { return r[0].indexOf('f:') === 0 ? (b.levels[r[0]] || [''])[0] : (b.cells[r[0]] || ''); });
+        var vals = bs.map(function (b) { return r[0].indexOf('f:') === 0 ? (b.levels[r[0]] ? level(b, r[0]) : '') : (b.cells[r[0]] || ''); });
         var differs = vals.some(function (v) { return v !== vals[0]; });
         body += '<tr class="pf-v6-c-table__tr"' + (differs ? ' data-differs' : '') + '><th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="row"></th>' +
           bs.map(function (b) { return '<td class="pf-v6-c-table__td">' + (cell(b, r[0]) || '—') + '</td>'; }).join('') + '</tr>';
@@ -1016,7 +1041,7 @@
     data.sections.forEach(function (sec) {
       var rows = sec.rows.filter(function (r) { return bs.some(function (b) { return has(b, r[0]); }); });
       if (!rows.length) return;
-      secHeads[k++].textContent = sec.title;
+      secHeads[k++].textContent = sec.key === 'features' && source !== 'mainline' ? data.sec_branch.replace('{branch}', source) : sec.title;
       rows.forEach(function (r) { rowHeads[j++].textContent = r[1]; });
     });
     table.classList.toggle('only-diff', only.checked);
@@ -1042,4 +1067,51 @@
     var top = box === main ? main.getBoundingClientRect().top : 0;
     box.scrollTop += sec.getBoundingClientRect().top - top + pos.off;
   });
+})();
+
+/* ---- compare list: boards picked on their pages or in the table ----------------- */
+// Kept in this browser only (localStorage); without it the buttons still work
+// for the page being looked at.
+(function () {
+  var tray = document.getElementById('compare-tray');
+  if (!tray) return;
+  var MAX = 3, mem = [];
+  function load() { try { return JSON.parse(localStorage.getItem('compare') || '[]').slice(0, MAX); } catch (e) { return mem; } }
+  function save(list) { mem = list; try { localStorage.setItem('compare', JSON.stringify(list)); } catch (e) { /* memory only */ } }
+  var adders = Array.prototype.slice.call(document.querySelectorAll('[data-compare-add]'));
+  var text = tray.querySelector('.compare-tray__text'), go = tray.querySelector('a');
+  var onCompare = !!document.getElementById('compare');
+  function sync() {
+    var list = load(), ids = list.map(function (x) { return x.id; }), full = list.length >= MAX;
+    adders.forEach(function (el) {
+      var on = ids.indexOf(el.dataset.compareAdd) !== -1;
+      if (el.type === 'checkbox') {
+        el.checked = on;
+        el.disabled = full && !on;
+      } else {
+        el.setAttribute('aria-pressed', on ? 'true' : 'false');
+        el.querySelector('.pf-v6-c-button__text').textContent = on ? el.dataset.on : el.dataset.off;
+        el.disabled = full && !on;
+        el.title = full && !on ? tray.dataset.full : '';
+      }
+    });
+    tray.hidden = onCompare || !list.length;
+    text.textContent = tray.dataset.text.replace('{n}', list.length)
+      .replace('{names}', list.map(function (x) { return x.name; }).join(tray.dataset.sep));
+    go.href = tray.dataset.href + (ids.length ? '?b=' + ids.join(',') : '');
+    document.body.classList.toggle('has-compare-tray', !tray.hidden);
+  }
+  adders.forEach(function (el) {
+    el.addEventListener(el.type === 'checkbox' ? 'change' : 'click', function () {
+      var list = load(), i = list.map(function (x) { return x.id; }).indexOf(el.dataset.compareAdd);
+      if (i !== -1) list.splice(i, 1);
+      else if (list.length < MAX) list.push({ id: el.dataset.compareAdd, name: el.dataset.name });
+      save(list);
+      sync();
+    });
+  });
+  tray.querySelector('[data-compare-clear]').addEventListener('click', function () { save([]); sync(); });
+  window.addEventListener('storage', sync);  // another tab changed it
+  window.compareList = { load: load, save: save };
+  sync();
 })();
