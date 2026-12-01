@@ -636,7 +636,9 @@
 (function () {
   var box = document.getElementById('vs-only-diff'), table = document.getElementById('vs-table');
   if (!box || !table) return;
-  box.addEventListener('change', function () { table.classList.toggle('only-diff', box.checked); });
+  function apply() { table.classList.toggle('only-diff', box.checked); }
+  box.addEventListener('change', apply);
+  apply();  // a checked box the browser restored on reload
 })();
 
 /* ---- source switch (mainline / Armbian branches) on SoC pages ------------------ */

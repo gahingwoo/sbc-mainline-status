@@ -120,6 +120,7 @@ T = {
         "vs_armbian": "Mainline and Armbian", "mainline_col": "Mainline {tag}",
         "vs_note": "Each feature judged the same way on mainline's device tree and on the device tree each Armbian branch ships for this board ({dtb}), with that kernel's own drivers. A marked cell differs from mainline. Edge and current are compared with mainline at the release their kernel is based on (current 6.18 with v6.18), so a mark there is Armbian's patches, not a later mainline change; on a vendor kernel it is often only that its tree is written another way, and where it has no node that mainline has the cell says not comparable.",
         "vs_only_diff": "Only show rows that differ from mainline", "vs_differs": "Differs from mainline",
+        "vs_no_diff": "On this board every feature gets the same result on each Armbian branch as on mainline.",
         "vs_vendor_note": "approximate: a different device tree", "vs_against": "against mainline {tag}", "badge": "Badge",
         "report_row": "Report", "report_row_title": "This row does not match the source: open a report with it filled in",
         "report_title": "Report a problem", "report_data": "The page does not match the source", "report_hw": "The board behaves differently",
@@ -295,6 +296,7 @@ T = {
         "vs_armbian": "主线与 Armbian", "mainline_col": "主线 {tag}",
         "vs_note": "每个功能用同样的方法分别判定：主线的设备树，以及 Armbian 每个分支为这块板子打包的设备树（{dtb}），驱动按那个内核实际编译的算。标记的格子和主线不同。edge 和 current 是和它们内核所基于的主线版本比的（current 6.18 对照 v6.18），所以那里的标记是 Armbian 的补丁，不是主线后来的改动；vendor 内核上往往只是设备树写法不同，主线有、vendor 设备树里没有的节点，格子里写“无法对比”。",
         "vs_only_diff": "只显示和主线不一样的行", "vs_differs": "和主线不同",
+        "vs_no_diff": "这块板上每个功能在 Armbian 各分支的判定都和主线相同。",
         "vs_vendor_note": "近似：设备树是另一套", "vs_against": "对照主线 {tag}", "badge": "徽章",
         "report_row": "报告", "report_row_title": "这一行和源码对不上：打开一份已填好的报告",
         "report_title": "报告问题", "report_data": "页面和源码对不上", "report_hw": "板子实际表现不一样",
@@ -1331,9 +1333,10 @@ class Site:
                      + "".join(branch_head(br, v) for br, v in cols))
             dtb = ", ".join(sorted({v["dtb"] for _, v in cols if v.get("dtb")}))
             vs = (f'<p class="card-note">{e(t["vs_note"].format(dtb=dtb))}</p>'
-                  f'<div class="pf-v6-c-check vs-filter"><input class="pf-v6-c-check__input" type="checkbox" id="vs-only-diff">'
-                  f'<label class="pf-v6-c-check__label" for="vs-only-diff">{e(t["vs_only_diff"])}</label></div>'
-                  f'<div class="pf-v6-c-scroll-outer-wrapper matrix-wrap"><div class="pf-v6-c-scroll-inner-wrapper">'
+                  + (f'<div class="pf-v6-c-check vs-filter"><input class="pf-v6-c-check__input" type="checkbox" id="vs-only-diff">'
+                     f'<label class="pf-v6-c-check__label" for="vs-only-diff">{e(t["vs_only_diff"])}</label></div>'
+                     if any(" data-differs" in r for r in vrows) else f'<p class="card-note">{e(t["vs_no_diff"])}</p>')
+                  + f'<div class="pf-v6-c-scroll-outer-wrapper matrix-wrap"><div class="pf-v6-c-scroll-inner-wrapper">'
                   f'<table class="pf-v6-c-table pf-m-compact matrix vs-table" id="vs-table" aria-label="{e(t["vs_armbian"])}">'
                   f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr"><th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="col">{e(t["col_feature"])}</th>{vhead}</tr></thead>'
                   f'<tbody class="pf-v6-c-table__tbody">{"".join(vrows)}</tbody></table></div></div>')
