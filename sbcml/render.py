@@ -121,6 +121,9 @@ T = {
         "vs_note": "Each feature judged the same way on mainline's device tree and on the device tree each Armbian branch ships for this board ({dtb}), with that kernel's own drivers. A marked cell differs from mainline. Edge and current are compared with mainline at the release their kernel is based on (current 6.18 with v6.18), so a mark there is Armbian's patches, not a later mainline change; on a vendor kernel it is often only that its tree is written another way, and where it has no node that mainline has the cell says not comparable.",
         "vs_only_diff": "Only show rows that differ from mainline", "vs_differs": "Differs from mainline",
         "vs_vendor_note": "approximate: a different device tree", "vs_against": "against mainline {tag}", "badge": "Badge",
+        "feed_title": "{model}: mainline Linux and Armbian", "feed_desc": "Changes to what mainline Linux describes for this board, release by release, and to Armbian's kernels for it.",
+        "feed_level": "{feature}: {level}", "feed_kernel": "Armbian {branch}: Linux {kernel}", "feed_kernel_gone": "Armbian {branch}: no longer built", "feed_day": "Changes on {date}",
+        "feed_release": "Linux {tag}", "feed_added": "In mainline from {tag}", "subscribe": "Follow (RSS)",
         "badge_note": "For the board's README or wiki: it shows what mainline describes for this board and updates with each release.",
         "badge_alt": "{model} in mainline Linux", "vs_no_tree": "Armbian {branches}: its kernel package has no device tree for this board, so there is nothing to compare.", "vs_na": "not comparable", "vs_na_title": "The vendor tree has no node where mainline has one: it is written another way, so this says nothing either way", "why_link": "Why: go to the reason",
         "vs_partial": "Why Partial or not comparable", "vs_partial_note": "For each Armbian cell marked Partial, the node the feature needs that this branch's device tree leaves out or disables, or that no driver in its kernel claims. On edge and current, mainline-based kernels, that is a real gap in the tree. On a vendor kernel it only says the mainline description does not fit: vendor trees are written another way, so the hardware may well work there. Not comparable: mainline has the feature's node and the vendor tree has nothing at that place; the reason names the node and where mainline has it, so it can be looked for.",
@@ -286,6 +289,9 @@ T = {
         "vs_note": "每个功能用同样的方法分别判定：主线的设备树，以及 Armbian 每个分支为这块板子打包的设备树（{dtb}），驱动按那个内核实际编译的算。标记的格子和主线不同。edge 和 current 是和它们内核所基于的主线版本比的（current 6.18 对照 v6.18），所以那里的标记是 Armbian 的补丁，不是主线后来的改动；vendor 内核上往往只是设备树写法不同，主线有、vendor 设备树里没有的节点，格子里写“无法对比”。",
         "vs_only_diff": "只显示和主线不一样的行", "vs_differs": "和主线不同",
         "vs_vendor_note": "近似：设备树是另一套", "vs_against": "对照主线 {tag}", "badge": "徽章",
+        "feed_title": "{model}：主线 Linux 和 Armbian", "feed_desc": "主线 Linux 对这块板子的描述按版本的变化，以及 Armbian 内核的变化。",
+        "feed_level": "{feature}：{level}", "feed_kernel": "Armbian {branch}：Linux {kernel}", "feed_kernel_gone": "Armbian {branch}：不再构建", "feed_day": "{date} 的变化",
+        "feed_release": "Linux {tag}", "feed_added": "{tag} 起进入主线", "subscribe": "订阅更新 (RSS)",
         "badge_note": "可以贴到板子的 README 或 wiki 里：显示主线对这块板子描述了多少功能，随每个版本自动更新。",
         "badge_alt": "{model} 的主线 Linux 支持", "vs_no_tree": "Armbian {branches}：内核包里没有这块板子的设备树，所以没有可对比的。", "vs_na": "无法对比", "vs_na_title": "主线有这个节点，vendor 设备树里没有：它的写法不同，所以说明不了有没有这个功能", "why_link": "原因：跳到下面的说明",
         "vs_partial": "为什么是部分或无法对比", "vs_partial_note": "Armbian 每个标为部分的格子：这个功能需要的节点，在这个分支的设备树里没有或没启用，或者它的内核里没有驱动匹配。edge 和 current 是基于主线的内核，这是设备树里真实的缺口；vendor 内核只说明主线的描述方式对不上，vendor 设备树的写法不同，硬件在那边很可能是能用的。无法对比：主线有这个功能的节点，vendor 设备树在对应位置什么也没有；原因里写出缺的节点和它在主线里的路径，可以自己去找。",
@@ -812,6 +818,13 @@ class Site:
                 f'<meta name="twitter:card" content="{card}">\n'
                 f'<meta name="theme-color" content="#0066cc">')
 
+    feed_link: tuple | None = None
+
+    def feed_head(self) -> str:
+        """A board page names its feed, so a reader finds it from the page."""
+        link, self.feed_link = self.feed_link, None
+        return f'\n<link rel="alternate" type="application/rss+xml" href="{e(link[0])}" title="{e(link[1])}">' if link else ""
+
     def shell(self, lang: str, rel: str, title: str, body: str, rail: str = "", doc: bool = True, description: str = "",
               image: tuple | None = None) -> str:
         t = T[lang]
@@ -826,7 +839,7 @@ class Site:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full_title)}</title>
-{self.meta(lang, rel, title, description or t['home_lead'], image)}
+{self.meta(lang, rel, title, description or t['home_lead'], image)}{self.feed_head()}
 <link rel="icon" href="{e(self.asset(lang, rel, 'avatar.png'))}" type="image/png">
 <link rel="apple-touch-icon" href="{e(self.asset(lang, rel, 'apple-touch-icon.png'))}">
 <script>
@@ -1187,7 +1200,10 @@ class Site:
         query = urllib.parse.quote_plus(f'{b["model"] or b["id"]} {b["soc"].upper()}')
         search = (f'<a class="pf-v6-c-button pf-m-secondary" href="https://www.google.com/search?q={query}" rel="noopener" target="_blank">'
                   f'<span class="pf-v6-c-button__icon pf-m-start">{ICON_SEARCH}</span><span class="pf-v6-c-button__text">{e(t["search_web"])}</span></a>')
-        body = self.head(title, t["board_sub"].format(soc=b["soc"].upper(), since=self.since(lang, b["first_tag"], b.get("first_tag_exact"))), action=search) + self.card("summary", t["summary"], summary) \
+        feed = (f'<a class="pf-v6-c-button pf-m-link" href="{e(self.up(lang, rel))}{self.page_path(lang, "feed/")}{e(b["id"])}.xml">'
+                f'<span class="pf-v6-c-button__text">{e(t["subscribe"])}</span></a>')
+        self.feed_link = (f'{self.up(lang, rel)}{self.page_path(lang, "feed/")}{b["id"]}.xml', t["feed_title"].format(model=b["model"] or b["id"]))
+        body = self.head(title, t["board_sub"].format(soc=b["soc"].upper(), since=self.since(lang, b["first_tag"], b.get("first_tag_exact"))), action=search + feed) + self.card("summary", t["summary"], summary) \
             + self.card("armbian", t["armbian"], armbian) + self.card("features", t["features"], matrix)
         # Mainline and Armbian, side by side
         arm = max(b["armbian"], key=lambda a: sum(1 for v in a["branches"].values() if v.get("features")), default=None)
@@ -1662,6 +1678,7 @@ class Site:
                 self.board(lang, b)
             n += 4 + len(self.socs()) + len(self.d["boards"]) + len(self.vendors())
         self.badges()
+        self.feeds()
         self.sitemap()
         (self.out / ".nojekyll").write_text("")
         return n
@@ -1669,6 +1686,61 @@ class Site:
     def badge_counts(self, b: dict) -> tuple[int, int]:
         levels = [f["level"] for f in b["features"].values()]
         return sum(1 for l in levels if l == "described"), sum(1 for l in levels if l != "absent")
+
+    def feeds(self) -> None:
+        """feed/<board>.xml (and zh/feed/...) for every board: RSS 2.0, one
+        item per kernel release that changed a feature, from the board's own
+        history, and one per dated change since (changelog.json): a level that
+        moved, an Armbian kernel that moved."""
+        import email.utils, datetime as _dt
+        log_path = self.root_data / "changelog.json"
+        log = json.loads(log_path.read_text()) if log_path.exists() else []
+        arm_of = {a["id"]: b["id"] for b in self.d["boards"] for a in b.get("armbian") or []}
+        try:
+            dates = json.loads((self.root_data.parent / "cache/release-dates.json").read_text())
+        except (OSError, ValueError):
+            dates = {}
+
+        def date_of(tag: str) -> str | None:
+            d = dates.get(tag)
+            return email.utils.format_datetime(_dt.datetime.fromisoformat(d.replace("Z", "+00:00"))) if d else None
+        for lang in LANGS:
+            t = T[lang]
+            out = self.out / self.page_path(lang, "feed/")
+            out.mkdir(parents=True, exist_ok=True)
+            for b in self.d["boards"]:
+                feats = {f["id"]: f for f in self.d["features"][b["soc_family"]]}
+                page = SITE_URL + self.page_path(lang, f"board/{b['id']}/")
+                items = []
+                # dated changes, newest first
+                for entry in log:
+                    lines = [t["feed_level"].format(feature=fname(feats[c["feature"]], lang) if c["feature"] in feats else c["feature"],
+                                                    level=t["levels"][c["to"]] or t["no_node"])
+                             for c in entry.get("features", []) if c["board"] == b["id"]]
+                    lines += [t["feed_kernel"].format(branch=c["branch"], kernel=c["to"]) if c["to"] else t["feed_kernel_gone"].format(branch=c["branch"])
+                              for c in entry.get("armbian_kernels", []) if arm_of.get(c["board"]) == b["id"]]
+                    if lines:
+                        when = _dt.datetime.fromisoformat(entry["date"]).replace(tzinfo=_dt.timezone.utc)
+                        items.append((f"{b['id']}/{entry['date']}/{len(items)}", t["feed_day"].format(date=entry["date"]), "; ".join(lines),
+                                      email.utils.format_datetime(when)))
+                # each release that changed something, newest first
+                by_tag: dict[str, list[str]] = {}
+                for fid, f in b["features"].items():
+                    for tag, lvl in f.get("changes", [])[1:] if f.get("changes") and f["changes"][0][0] == b.get("first_tag") else f.get("changes", []):
+                        by_tag.setdefault(tag, []).append(t["feed_level"].format(
+                            feature=fname(feats[fid], lang) if fid in feats else fid, level=t["levels"][lvl] or t["no_node"]))
+                tags = self.d["sources"]["kernel_tags"]
+                for tag in sorted(by_tag, key=lambda x: tags.index(x) if x in tags else -1, reverse=True):
+                    items.append((f"{b['id']}/{tag}", t["feed_release"].format(tag=tag), "; ".join(by_tag[tag]), date_of(tag)))
+                items.append((f"{b['id']}/{b['first_tag']}-added", t["feed_added"].format(tag=b["first_tag"]), "", date_of(b["first_tag"])))
+                xi = "".join(f"<item><title>{e(ti)}</title><link>{e(page)}</link><guid isPermaLink=\"false\">{e(g)}</guid>"
+                             + (f"<description>{e(de)}</description>" if de else "") + (f"<pubDate>{pd}</pubDate>" if pd else "") + "</item>"
+                             for g, ti, de, pd in items)
+                title = t["feed_title"].format(model=b["model"] or b["id"])
+                (out / f"{b['id']}.xml").write_text(
+                    '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+                    f"<title>{e(title)}</title><link>{e(page)}</link><description>{e(t['feed_desc'])}</description>"
+                    f"<language>{'zh-cn' if lang == 'zh' else 'en'}</language>{xi}</channel></rss>\n")
 
     def badges(self) -> None:
         """badge/<board>.svg for every board: what mainline describes, at the

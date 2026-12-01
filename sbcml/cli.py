@@ -43,6 +43,13 @@ def cmd_scan(a: argparse.Namespace) -> int:
         except Exception as ex:  # noqa: BLE001 - boards read "or earlier" meanwhile
             warn(f"dts history not updated ({type(ex).__name__}: {ex})")
     tags = a.tag or K.remote_release_tags(a.since)
+    # each release's date, for the boards' feeds: from the tag's commit,
+    # once per tag, kept in cache/release-dates.json (not part of the scan)
+    try:
+        from .history import release_dates
+        release_dates(CACHE / "release-dates.json", tags)
+    except Exception as ex:  # noqa: BLE001 - feeds carry no date for it meanwhile
+        warn(f"release dates not updated ({type(ex).__name__}: {ex})")
     for tag in tags:
         for vendor, socs in SCOPES:
             try:
