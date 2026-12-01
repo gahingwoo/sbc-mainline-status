@@ -450,6 +450,14 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
         h, complete = load_history(f)
         seen.update({f"{vendor}/{n}": t for n, t in first_seen(h).items()})
         history_complete[vendor] = complete
+    # KernelCI boot results for the boards its labs run; kept from last time
+    # if the dashboard does not answer
+    from . import kernelci
+    try:
+        kci = kernelci.pair(kernelci.fetch(), [Path(d).stem for d in latest["boards"]])
+    except Exception as ex:  # noqa: BLE001
+        warn(f"KernelCI not read ({type(ex).__name__}); keeping the last results")
+        kci = {b["id"]: b["kernelci"] for b in (prev or {}).get("boards", []) if b.get("kernelci")}
     boards = []
     for soc, res in judged.items():
         fm = feature_maps[soc]
@@ -482,6 +490,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
                 "first_tag": first, "first_tag_exact": exact, "features": feats,
                 "peripherals": peripherals(dts, present, data),
                 "armbian": sorted(armbian_by_dts.get(dts, []), key=lambda r: r["id"]),
+                **({"kernelci": kci[Path(dts).stem]} if Path(dts).stem in kci else {}),
             })
 
     return {

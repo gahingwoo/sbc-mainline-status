@@ -43,3 +43,15 @@ class Releases(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class KernelCI(unittest.TestCase):
+    def test_pairs_by_name_and_separators(self):
+        from sbcml.kernelci import pair
+        hw = [{"platform": "rk3568-rock3a", "boot_status_summary": {"PASS": 5, "FAIL": 1, "INCONCLUSIVE": 0}, "test_status_summary": {}},
+              {"platform": "rk3588-rock-5b", "boot_status_summary": {"PASS": 9}, "test_status_summary": {"PASS": 3}},
+              {"platform": "x86-something", "boot_status_summary": {"PASS": 1}}]
+        out = pair(hw, ["rk3568-rock-3a", "rk3588-rock-5b", "rk3399-rock-pi-4b"])
+        self.assertEqual(sorted(out), ["rk3568-rock-3a", "rk3588-rock-5b"])
+        self.assertEqual(out["rk3568-rock-3a"]["boot"], {"PASS": 5, "FAIL": 1, "INCONCLUSIVE": 0})
+        self.assertEqual(out["rk3588-rock-5b"]["platform"], "rk3588-rock-5b")

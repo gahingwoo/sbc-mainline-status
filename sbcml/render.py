@@ -121,6 +121,7 @@ T = {
         "vs_note": "Each feature judged the same way on mainline's device tree and on the device tree each Armbian branch ships for this board ({dtb}), with that kernel's own drivers. A marked cell differs from mainline. Edge and current are compared with mainline at the release their kernel is based on (current 6.18 with v6.18), so a mark there is Armbian's patches, not a later mainline change; on a vendor kernel it is often only that its tree is written another way, and where it has no node that mainline has the cell says not comparable.",
         "vs_only_diff": "Only show rows that differ from mainline", "vs_differs": "Differs from mainline",
         "vs_vendor_note": "approximate: a different device tree", "vs_against": "against mainline {tag}", "badge": "Badge",
+        "kci": "KernelCI", "kci_v": "booted {n} times in its labs in the last {days} days, {fail} failed",
         "feed_title": "{model}: mainline Linux and Armbian", "feed_desc": "Changes to what mainline Linux describes for this board, release by release, and to Armbian's kernels for it.",
         "feed_level": "{feature}: {level}", "feed_kernel": "Armbian {branch}: Linux {kernel}", "feed_kernel_gone": "Armbian {branch}: no longer built", "feed_day": "Changes on {date}",
         "feed_release": "Linux {tag}", "feed_added": "In mainline from {tag}", "subscribe": "Follow (RSS)",
@@ -176,6 +177,7 @@ T = {
         "m_accuracy": "How it is checked", "m_accuracy_body": [
             "Unit tests cover the judging rules, the matching tiers (with the cases that went wrong before: sibling U-Boots, other makers' boards of the same name), the kernel image reader and the cache.",
             "Every cache file carries a fingerprint of the code that made it; other code re-extracts it. Once a week everything is extracted again from nothing and compared with the cache; a difference is a warning on the run.",
+            "Where KernelCI boots a board in its labs (ROCK 5B, ROCK 4D, ROCK 3A, ROCK Pi 4B, Pine64+ and a few more), the board's summary gives its boots over the last 30 days: the one sign on this site that a board actually runs. It comes from KernelCI's dashboard, paired by the .dts name.",
             "There is no hand-checked accuracy figure. Each board page links the device tree it was judged on; a reader can check any cell against it, and the report link is for what is wrong.",
         ],
         "rules": "How a feature is judged", "sources": "Sources", "data": "Data",
@@ -289,6 +291,7 @@ T = {
         "vs_note": "每个功能用同样的方法分别判定：主线的设备树，以及 Armbian 每个分支为这块板子打包的设备树（{dtb}），驱动按那个内核实际编译的算。标记的格子和主线不同。edge 和 current 是和它们内核所基于的主线版本比的（current 6.18 对照 v6.18），所以那里的标记是 Armbian 的补丁，不是主线后来的改动；vendor 内核上往往只是设备树写法不同，主线有、vendor 设备树里没有的节点，格子里写“无法对比”。",
         "vs_only_diff": "只显示和主线不一样的行", "vs_differs": "和主线不同",
         "vs_vendor_note": "近似：设备树是另一套", "vs_against": "对照主线 {tag}", "badge": "徽章",
+        "kci": "KernelCI", "kci_v": "最近 {days} 天在 KernelCI 实验室启动 {n} 次，失败 {fail} 次",
         "feed_title": "{model}：主线 Linux 和 Armbian", "feed_desc": "主线 Linux 对这块板子的描述按版本的变化，以及 Armbian 内核的变化。",
         "feed_level": "{feature}：{level}", "feed_kernel": "Armbian {branch}：Linux {kernel}", "feed_kernel_gone": "Armbian {branch}：不再构建", "feed_day": "{date} 的变化",
         "feed_release": "Linux {tag}", "feed_added": "{tag} 起进入主线", "subscribe": "订阅更新 (RSS)",
@@ -344,6 +347,7 @@ T = {
         "m_accuracy": "怎么检查", "m_accuracy_body": [
             "单元测试覆盖判定规则、配对规则（包括以前出过错的情况：借用相近板子的 U-Boot、不同厂商的同名板子）、内核镜像的读取和缓存。",
             "每份缓存都记录生成它的代码的指纹，代码一变就重新提取。每周一次从零重新提取全部数据并和缓存对比，有差异就在运行记录里报警告。",
+            "KernelCI 在实验室里实际启动的板子（ROCK 5B、ROCK 4D、ROCK 3A、ROCK Pi 4B、Pine64+ 等几块），概要里会写最近 30 天的启动次数：这是本站唯一能说明板子真能跑起来的数据。来自 KernelCI 的 dashboard，按 .dts 文件名配对。",
             "没有人工抽检得出的准确率数字。每个板子页都链接了判定所依据的设备树，任何一个格子都可以对照它检查；发现错误请用报告链接。",
         ],
         "rules": "判定规则", "sources": "数据来源", "data": "数据",
@@ -925,6 +929,13 @@ class Site:
                 f'<div class="pf-v6-c-card__title"><h2 class="pf-v6-c-card__title-text" id="{e(cid)}-title">{e(title)}{c}</h2></div>'
                 f'<div class="pf-v6-c-card__body">{body}</div></div></section>')
 
+    def kci_line(self, lang: str, k: dict) -> str:
+        """Boots in KernelCI's labs: the one sign here that a board runs."""
+        t, boot = T[lang], k["boot"]
+        n = boot["PASS"] + boot["FAIL"] + boot["INCONCLUSIVE"]
+        text = t["kci_v"].format(days=k["days"], n=n, fail=boot["FAIL"])
+        return f'<a href="{e(k["url"])}">{e(text)}</a>'
+
     @staticmethod
     def kv_targets(rows: list[tuple[str, str, str]]) -> str:
         """rows of (id, term text, description text): a description list whose
@@ -1161,6 +1172,7 @@ class Site:
             (t["vendor"], e(b["vendor"])),
             (t["dts"], f'<a href="{e(b["dts_url"])}"><code>{e(b["dts"])}</code></a>'),
             (t["since"], e(self.since(lang, b["first_tag"], b.get("first_tag_exact")))),
+        ] + ([(t["kci"], self.kci_line(lang, b["kernelci"]))] if b.get("kernelci") else []) + [
             (t["compatible"], "<br>".join(f"<code>{e(c)}</code>" for c in b["compatible"])),
         ])
 
