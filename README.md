@@ -4,13 +4,16 @@
 
 For each single-board computer, which features the mainline Linux kernel
 describes, from which kernel release, and what Armbian ships for it. Every
-page is generated from the kernel source tree and armbian/build; nothing on it
-is maintained by hand except the list of which device tree nodes make up each
-feature.
+page is generated from the kernel source tree, armbian/build and a few public
+services; nothing on it is maintained by hand except the list of which device
+tree nodes make up each feature (`features/`).
 
-Boards covered: every arm64 Rockchip board in mainline (PX30, RK3308, RK3326,
-RK3328, RK3368, RK3399, RK3528, RK3562, RK3566, RK3568, RK3576, RK3588 and
-their variants).
+Boards covered: every arm64 board in mainline's `rockchip/` and `allwinner/`
+device tree directories (Rockchip PX30, RK3308, RK3326, RK3328, RK3368,
+RK3399, RK3528, RK3562, RK3566, RK3568, RK3576, RK3588; Allwinner A64, H5,
+H6, H616/H618/H700, A100/A133, A523/A527/T527/H728). Phones, tablets, laptops
+and handheld consoles are left out where their own tree says so
+(`chassis-type`).
 
 ## What "described" means
 
@@ -22,52 +25,70 @@ enabled** means the SoC has the node and this board leaves it off.
 
 Described is not the same as works. Firmware, userspace libraries and bugs are
 outside what the source can show, and the site says so wherever it matters.
+For the boards KernelCI boots in its labs, the board page gives their boots
+over the last 30 days: the one sign on the site that a board runs.
 
 ## What each page shows
 
 - **Boards**: every board with a mainline device tree, the release it arrived
-  in, how many of its features are described, and its Armbian branches.
-  Search, filter by SoC, vendor and Armbian support, sort by any column.
-- **A board**: its device tree, photo (from Armbian) and Armbian branches;
-  every feature with its state in the latest release, the release it was
-  first described in, and each change; **mainline beside Armbian**: the same
-  judgement on the device tree each Armbian branch (edge, current, vendor)
-  ships, marking where Armbian differs; and the chips on its buses with their
-  driver status.
+  in, the share of its SoC's features it describes, and its Armbian branches.
+  Search, filter by SoC, vendor and Armbian support, sort by any column. Below
+  it, the Armbian boards that could not be paired with a mainline tree, each
+  with the reason.
+- **A board**: its device tree, photo (from Armbian), Armbian branches and,
+  where there are any, KernelCI boots; every feature with its state in the
+  latest release, the release it was first described in, and each change;
+  **mainline beside Armbian**: the same judgement on the device tree each
+  Armbian branch (edge, current, vendor) ships, edge and current held against
+  mainline at the release their kernel is based on, every Partial, no-node or
+  not-comparable cell linked to its reason; the chips on its buses with their
+  driver status; a **linux-next preview** when the next release is likely to
+  change something; a **badge** for the board's README; an **RSS feed**.
 - **A SoC**: when each feature's node entered the SoC device tree and when a
-  driver first claimed it, then all its boards against all its features.
-- **A vendor (Rockchip)**: its SoCs, and a comparison of every feature across
-  them.
+  driver first claimed it, then all its boards against all its features, on
+  mainline or on any Armbian branch.
+- **A vendor** (Rockchip, Allwinner): its SoCs, and every feature compared
+  across them.
 - **Find a board**: a few questions (kernel, Armbian, features, SoC), then the
-  boards that fit. The answers stay in the page address, so a result can be
-  shared.
+  boards that fit. With an Armbian kernel asked for, features are checked on
+  that kernel's own tree. The answers stay in the page address.
 - **Kernel releases**: per release, the boards that arrived and the features
-  that became described.
-- **Method**: the rules above and where the data comes from.
+  that became described; first, a preview of the next release from
+  linux-next, marked unreleased.
+- **Method**: the rules, how "in mainline since" is reckoned, what the counts
+  are out of, how Armbian boards are paired, and what is checked.
+- **Search** (masthead): boards (also by their Armbian names), SoCs, releases
+  and pages.
 
 The site is in English and Chinese.
 
 ## Data
 
 `data/boards.json` is what the pages are built from, and it is meant to be
-used by others: one record per board with its features per release and its
-Armbian branches, plus the Armbian boards that have no mainline device tree.
-It carries a `schema` number that changes on any incompatible change.
-`data/changelog.json` lists what changed each time the data moved: a new
-kernel release, boards added or removed, feature states, Armbian kernel
-versions.
+used by others: one record per board with its features per release, its
+Armbian branches (each judged on its own tree, with the reasons), its KernelCI
+boots, plus the unpaired Armbian boards and the linux-next preview. It carries
+a `schema` number that changes on any incompatible change.
+`data/changelog.json` lists what changed each time the data moved.
 
-Both are published with the site under `/data/`.
+Also published: `data/search-<lang>.json` (the search index),
+`badge/<board>.svg` (a README badge, e.g. `mainline v7.3 | 19/26 described`),
+`feed/<board>.xml` and `zh/feed/<board>.xml` (RSS per board),
+`sitemap.xml`.
 
 ## Where the data comes from
 
 | Source | What is read |
 |---|---|
-| torvalds/linux release tags | Each board `.dts` compiled with `cc -E` and `dtc` as `make dtbs` does; every `compatible` claimed by a driver under `drivers/` and `sound/` |
+| torvalds/linux release tags | Each board `.dts` compiled with `cc -E` and `dtc` as `make dtbs` does; every `compatible` claimed by a driver under `drivers/` and `sound/` (`.c` and `.h`) |
+| GitHub API (torvalds/linux) | Which `.dts` files releases v4.0 to v6.0 have, for "in mainline since"; each release's date, for the feeds. Listed once per release |
+| linux-next | The newest `next-YYYYMMDD` tag, scanned the same way each run, for the preview (not committed) |
 | armbian/build | Boards, branches and maintainers through Armbian's own `board-inventory.py`; which kernel package each branch uses from the family files |
-| apt.armbian.com | The kernel version each branch ships today, and that kernel's own packages: its device trees and the drivers it builds |
+| apt.armbian.com | The kernel version each branch ships today, and that kernel's own packages: its device trees and the drivers it builds (from its module lists and its kernel image) |
+| U-Boot (u-boot/u-boot) | `CONFIG_DEFAULT_DEVICE_TREE` of an Armbian board's `BOOTCONFIG`, to pair boards whose file names no tree |
+| KernelCI dashboard | Boots and tests per hardware platform over 30 days |
 | `features/<soc>.yaml` | Which device tree nodes make up each feature (the hand-written part) |
-| `overrides.yaml` | Armbian boards that cannot be linked to their mainline device tree by name |
+| `overrides.yaml` | The few pairings Armbian's and U-Boot's data cannot give (a board sold under two names) |
 
 ## Running it
 
@@ -75,22 +96,24 @@ Needs Python 3, `git`, a C compiler (for `cc -E`) and `dtc`.
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m sbcml scan --since v6.1          # kernel releases -> cache/
+.venv/bin/python -m sbcml scan --since v6.1          # kernel releases (and linux-next) -> cache/, work/next
 .venv/bin/python -m sbcml build --armbian PATH       # armbian/build checkout -> data/boards.json
 .venv/bin/python -m sbcml render                     # -> site/
 ```
 
 Other commands: `judge` prints one board's feature table in the terminal,
-`match` shows how Armbian boards were linked, `lint` checks the feature maps
-against renamed device tree labels, and `kcheck` checks the result against an
-unpacked distribution kernel package (which drivers are really built, and how
-its device trees differ from mainline).
+`match` shows how Armbian boards were paired, `lint` checks the feature maps
+against renamed device tree labels, `kcheck` checks the result against an
+unpacked distribution kernel package, and `derive` derives feature maps from
+the kernel's bindings and device tree links and compares them with
+`features/`.
 
 ## How it stays current
 
-`.github/workflows/update.yml` runs twice a day and needs nobody. It scans any
-kernel release not yet in `cache/` (released tags never change, so each is
-scanned once), reads armbian/build and the Armbian apt index again, rebuilds
+`.github/workflows/update.yml` runs twice a day (04:17 and 16:17 UTC) and
+needs nobody. It scans any kernel release not yet in `cache/` (released tags
+never change, so each is scanned once) and linux-next's newest tag, reads
+armbian/build, the Armbian apt index, U-Boot and KernelCI again, rebuilds
 `boards.json`, commits what changed and publishes the site to GitHub Pages.
 
 The conclusions (described, partial, since which release) are judged afresh
@@ -100,31 +123,37 @@ file records a fingerprint of the code that extracted it
 (`sbcml/fingerprint.py`); when that code changes, the next run extracts
 everything again. Once a week (Sunday 01:47 UTC), and whenever the workflow
 is started by hand with **full rescan** ticked, everything is extracted again
-from nothing and compared with the cache; a difference shows as a warning and
-the fresh result replaces it.
+from nothing and compared with the cache; an existing file that comes out
+different is a warning, and the fresh result replaces it.
 
 What would otherwise need a person is handled in code:
 
 - a kernel tag that cannot be fetched today stays uncached and is retried the
-  next day;
-- a device tree label renamed upstream is resolved by its node path;
-- a SoC without a feature map of its own (one new to mainline) is judged by
+  next day; a board that fails to compile in one release keeps the previous
+  release's tree there;
+- a device tree label renamed upstream is resolved by its node path, in
+  mainline and in Armbian's trees;
+- Armbian boards are paired with mainline trees from Armbian's and U-Boot's
+  own data, by rules listed on the Method page; one that cannot be paired is
+  listed with its reason, never as a bare "not in mainline";
+- a SoC without a feature map of its own is judged by
   `features/_generic.yaml`, and its page says so;
-- if armbian/build or the apt index cannot be read, the previous Armbian data
-  is kept and dated while the kernel side keeps updating.
+- if armbian/build, the apt index, a kernel package, U-Boot, KernelCI or a
+  photo cannot be read, the last good data is kept while the rest updates.
 
-Problems appear as warnings in the run log. Only a failing unit test, a bug in
-this code, stops a run before it commits or publishes.
+Problems appear as warnings on the run's page. Only a failing unit test, a bug
+in this code, stops a run before it commits or publishes.
 
 ## Layout
 
 | Path | |
 |---|---|
-| `sbcml/` | The generator: kernel fetch, device tree compile and read, driver index, judging, Armbian, `boards.json`, pages |
-| `features/` | Feature maps, one per SoC |
-| `cache/` | One file per kernel release, scanned once; `cache/armbian/` one per Armbian kernel package version |
+| `sbcml/` | The generator: kernel fetch, device tree compile and read, driver index, judging, Armbian, U-Boot, KernelCI, linux-next, `boards.json`, pages |
+| `features/` | Feature maps, one per SoC family |
+| `cache/` | One file per kernel release, scanned once; `cache/armbian/` one per Armbian kernel package; release history, release dates and U-Boot answers |
 | `data/` | `boards.json` and `changelog.json` |
 | `web/` | Stylesheet, script and the PatternFly CSS the pages use (`tools/patternfly/build.sh` rebuilds it) |
+| `tools/og-card/` | Source of the link preview card |
 | `tests/` | Unit tests |
 
 ## Licence
