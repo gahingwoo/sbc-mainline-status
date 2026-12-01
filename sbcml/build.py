@@ -347,6 +347,39 @@ def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str
     return warnings
 
 
+def next_preview(root: Path, latest: dict, boards: list[dict], feature_maps: dict) -> dict | None:
+    """What the newest linux-next tag (scan_next, work/next) changes against
+    the latest release: features whose level would move on boards already
+    here, and boards that only next has. A preview: next drops things too."""
+    import gzip
+    from .judge import covers, judge_feature, specific_roots
+    files = sorted((root / "work/next").glob("next-*.json.gz"))
+    if not files:
+        return None
+    nxt = json.loads(gzip.decompress(files[-1].read_bytes()))
+    claimed = specific_roots(root / "features")
+    changes: dict[str, list[dict]] = {}
+    for b in boards:
+        dts = b["dts"].removeprefix("arch/arm64/boot/dts/")
+        nb = nxt["boards"].get(dts)
+        if not nb:
+            continue
+        nb = {**nb, "labels": {**latest["boards"].get(dts, {}).get("labels", {}), **nb["labels"]}}
+        paths = latest["boards"].get(dts, {}).get("labels", {})
+        for f in feature_maps[b["soc_family"]]["features"]:
+            lvl = judge_feature(f, nb, nxt["drivers"], paths)["level"]
+            if lvl != b["features"][f["id"]]["level"]:
+                changes.setdefault(b["id"], []).append({"feature": f["id"], "from": b["features"][f["id"]]["level"], "to": lvl})
+    new = []
+    for dts, nb in sorted(nxt["boards"].items()):
+        if dts in latest["boards"] or not is_sbc(nb):
+            continue
+        soc = next((s for s, fm in feature_maps.items() if fm["soc"] != "other" and covers(
+            fm["root_compatible"] if isinstance(fm["root_compatible"], list) else [fm["root_compatible"]], nb, claimed)), None)
+        new.append({"id": Path(dts).stem, "model": nb.get("model"), "soc_family": soc, "dts": dts})
+    return {"tag": nxt["tag"], "boards": changes, "new_boards": new}
+
+
 def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: list[str],
                  force_armbian: bool = False) -> dict:
     tags, data = load_cache(cache)
@@ -493,7 +526,13 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
                 **({"kernelci": kci[Path(dts).stem]} if Path(dts).stem in kci else {}),
             })
 
+    try:
+        preview = next_preview(root, latest, boards, feature_maps)
+    except Exception as ex:  # noqa: BLE001 - the preview is extra; the rest stands
+        warn(f"linux-next preview not built ({type(ex).__name__}: {ex})")
+        preview = None
     return {
+        "next": preview,
         "schema": SCHEMA,
         "generated": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
         "sources": {"kernel_tags": tags, "latest_tag": tags[-1], "armbian_build": armbian_source,

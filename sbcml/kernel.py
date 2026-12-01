@@ -14,6 +14,8 @@ import sys
 from pathlib import Path
 
 REMOTE = "https://github.com/torvalds/linux"
+# linux-next: what the next release is likely to bring (a preview, nothing more)
+NEXT_REMOTE = "https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git"
 
 SPARSE = [
     "/arch/arm64/boot/dts/",
@@ -60,6 +62,12 @@ def ensure_repo(repo: Path) -> None:
         git(repo, "config", "extensions.partialClone", "origin")
         git(repo, "config", "remote.origin.promisor", "true")
         git(repo, "config", "remote.origin.partialclonefilter", "blob:none")
+    # linux-next's commits are not in torvalds/linux: blobs for a next tag
+    # must come lazily from linux-next itself, so it is a promisor remote too
+    if "next" not in git(repo, "remote", capture=True).split():
+        git(repo, "remote", "add", "next", NEXT_REMOTE)
+        git(repo, "config", "remote.next.promisor", "true")
+        git(repo, "config", "remote.next.partialclonefilter", "blob:none")
     # Always re-apply so SPARSE edits take effect on existing checkouts.
     git(repo, "sparse-checkout", "set", "--no-cone", *SPARSE)
 
@@ -80,7 +88,15 @@ def remote_release_tags(since: str) -> list[str]:
     return sorted(rel, key=tag_key)
 
 
-def checkout(repo: Path, tag: str, attempts: int = 3, timeout: int = 300) -> None:
+def latest_next_tag() -> str:
+    """The newest next-YYYYMMDD tag of linux-next."""
+    out = subprocess.run(["git", "ls-remote", "--tags", "--refs", NEXT_REMOTE, "next-*"],
+                         check=True, text=True, stdout=subprocess.PIPE, timeout=120).stdout
+    tags = [line.split("refs/tags/")[1] for line in out.splitlines() if re.search(r"refs/tags/next-\d{8}$", line)]
+    return max(tags)
+
+
+def checkout(repo: Path, tag: str, attempts: int = 3, timeout: int = 300, remote: str = "origin") -> None:
     """Shallow-fetch one tag and check it out. A fetch that stalls (it has, on
     a quiet connection, with no CPU and no socket for minutes) is killed after
     `timeout` seconds and tried again."""
@@ -90,7 +106,7 @@ def checkout(repo: Path, tag: str, attempts: int = 3, timeout: int = 300) -> Non
     for n in range(1, 0 if have else attempts + 1):  # a tag fetched before needs no network
         try:
             subprocess.run(["git", "-C", str(repo), "fetch", "-q", "--depth=1", "--filter=blob:none", "--no-tags",
-                            "origin", f"refs/tags/{tag}:refs/tags/{tag}"], check=True, timeout=timeout)
+                            remote, f"refs/tags/{tag}:refs/tags/{tag}"], check=True, timeout=timeout)
             break
         except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as e:
             if n == attempts:

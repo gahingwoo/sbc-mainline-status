@@ -56,7 +56,28 @@ def cmd_scan(a: argparse.Namespace) -> int:
                 scan_tag(WORK / "linux", tag, vendor, socs, CACHE, force=a.force)
             except Exception as ex:  # noqa: BLE001 - a tag that cannot be fetched today is tried again tomorrow
                 warn(f"{tag} not scanned ({type(ex).__name__}: {ex}); it is retried next run")
+    if not a.tag:
+        scan_next()
     return 0
+
+
+def scan_next() -> None:
+    """linux-next's newest tag, scanned the same way into work/next (not
+    committed: it changes every day). Build compares it with the latest
+    release for the next-release preview."""
+    from . import kernel as K
+    from .scan import scan_tag
+    out = WORK / "next"
+    try:
+        tag = K.latest_next_tag()
+        K.checkout(WORK / "linux", tag, remote="next")
+        for old in out.glob("next-*.json.gz"):
+            if old.name != f"{tag}.json.gz":
+                old.unlink()
+        for vendor, socs in SCOPES:
+            scan_tag(WORK / "linux", tag, vendor, socs, out)
+    except Exception as ex:  # noqa: BLE001 - the preview is left out this run
+        warn(f"linux-next not scanned ({type(ex).__name__}: {ex}); no preview this run")
 
 
 def cmd_judge(a: argparse.Namespace) -> int:

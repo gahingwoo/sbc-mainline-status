@@ -121,6 +121,8 @@ T = {
         "vs_note": "Each feature judged the same way on mainline's device tree and on the device tree each Armbian branch ships for this board ({dtb}), with that kernel's own drivers. A marked cell differs from mainline. Edge and current are compared with mainline at the release their kernel is based on (current 6.18 with v6.18), so a mark there is Armbian's patches, not a later mainline change; on a vendor kernel it is often only that its tree is written another way, and where it has no node that mainline has the cell says not comparable.",
         "vs_only_diff": "Only show rows that differ from mainline", "vs_differs": "Differs from mainline",
         "vs_vendor_note": "approximate: a different device tree", "vs_against": "against mainline {tag}", "badge": "Badge",
+        "next_title": "linux-next preview", "next_rel_title": "Next release, preview ({tag})", "next_rel_rail": "Next (preview)",
+        "next_note": "From linux-next {tag}, against {latest}: not released, and linux-next sometimes drops what it carries. It shows what the next release is likely to bring.",
         "kci": "KernelCI", "kci_v": "booted {n} times in its labs in the last {days} days, {fail} failed",
         "feed_title": "{model}: mainline Linux and Armbian", "feed_desc": "Changes to what mainline Linux describes for this board, release by release, and to Armbian's kernels for it.",
         "feed_level": "{feature}: {level}", "feed_kernel": "Armbian {branch}: Linux {kernel}", "feed_kernel_gone": "Armbian {branch}: no longer built", "feed_day": "Changes on {date}",
@@ -291,6 +293,8 @@ T = {
         "vs_note": "每个功能用同样的方法分别判定：主线的设备树，以及 Armbian 每个分支为这块板子打包的设备树（{dtb}），驱动按那个内核实际编译的算。标记的格子和主线不同。edge 和 current 是和它们内核所基于的主线版本比的（current 6.18 对照 v6.18），所以那里的标记是 Armbian 的补丁，不是主线后来的改动；vendor 内核上往往只是设备树写法不同，主线有、vendor 设备树里没有的节点，格子里写“无法对比”。",
         "vs_only_diff": "只显示和主线不一样的行", "vs_differs": "和主线不同",
         "vs_vendor_note": "近似：设备树是另一套", "vs_against": "对照主线 {tag}", "badge": "徽章",
+        "next_title": "linux-next 预告", "next_rel_title": "下个版本预告（{tag}）", "next_rel_rail": "下个版本（预告）",
+        "next_note": "来自 linux-next {tag}，和 {latest} 对比：还没发布，linux-next 里的东西有时会被撤掉。这里只是下个版本可能带来的变化。",
         "kci": "KernelCI", "kci_v": "最近 {days} 天在 KernelCI 实验室启动 {n} 次，失败 {fail} 次",
         "feed_title": "{model}：主线 Linux 和 Armbian", "feed_desc": "主线 Linux 对这块板子的描述按版本的变化，以及 Armbian 内核的变化。",
         "feed_level": "{feature}：{level}", "feed_kernel": "Armbian {branch}：Linux {kernel}", "feed_kernel_gone": "Armbian {branch}：不再构建", "feed_day": "{date} 的变化",
@@ -1204,6 +1208,7 @@ class Site:
             summary = (f'<div class="summary-with-photo">{summary}<figure class="board-photo">'
                        f'<img src="{e(photo)}" alt="{e(b["model"] or b["id"])}" width="272" height="153" decoding="async">'
                        f'<figcaption>{e(T[lang]["photo_credit"])}</figcaption></figure></div>')
+        feats_all = self.d["features"][b["soc_family"]]
         title = b["model"] or b["id"]
         # a model name several trees share (Google Scarlet x3) takes its tree's name
         if sum(1 for x in self.d["boards"] if (x["model"] or x["id"]) == title) > 1:
@@ -1360,6 +1365,16 @@ class Site:
         if notes:
             body += self.card("notes", t["notes"], f'<p class="card-note">{e(t["partial_notes"].format(tag=self.tag))}</p>{self.kv_targets(notes)}')
             rail_items.append(("notes", t["notes"]))
+        # what linux-next changes for this board: a preview, marked as one
+        nx = (self.d.get("next") or {})
+        nxc = nx.get("boards", {}).get(b["id"])
+        if nxc:
+            fmap = {f["id"]: f for f in feats_all}
+            rows = [(fname(fmap[c["feature"]], lang) if c["feature"] in fmap else c["feature"],
+                     f'{t["levels"][c["from"]] or t["no_node"]} → {t["levels"][c["to"]] or t["no_node"]}') for c in nxc]
+            body += self.card("next", t["next_title"], f'<p class="card-note">{e(t["next_note"].format(tag=nx["tag"], latest=self.tag))}</p>'
+                              + self.kv([(k, e(v)) for k, v in rows]))
+            rail_items.append(("next", t["next_title"]))
         body += self.card("badge", t["badge"], badge)
         rail_items.append(("badge", t["badge"]))
         feats = b["features"]
@@ -1555,7 +1570,20 @@ class Site:
             cid = "r-" + r["tag"].replace(".", "-")
             cards.append(self.card(cid, r["tag"], "".join(parts) or f'<p>{e(t["rel_none"])}</p>'))
             rail.append((cid, r["tag"]))
-        body = (self.head(t["releases"], t["releases_sub"].format(n=len(cards), tag=self.tag), t["releases_note"])
+        n_releases = len(cards)  # the preview is not a release
+        nx = self.d.get("next")
+        if nx and (nx.get("boards") or nx.get("new_boards")):
+            parts = []
+            if nx.get("new_boards"):
+                parts.append(f'<h3 class="rel-head">{e(t["rel_added"])} <span class="count">{len(nx["new_boards"])}</span></h3><ul class="rel-list">'
+                             + "".join(f'<li>{e(n["model"] or n["id"])} <span class="hint">{e(n["id"])}</span></li>' for n in nx["new_boards"]) + "</ul>")
+            gained = [{"board": bid, "feature": c["feature"]} for bid, cs in nx.get("boards", {}).items() for c in cs if c["to"] == "described"]
+            if gained:
+                parts.append(f'<h3 class="rel-head">{e(t["rel_gained"])} <span class="count">{len(gained)}</span></h3><ul class="rel-list">{grouped(gained)}</ul>')
+            cards.insert(0, self.card("next", t["next_rel_title"].format(tag=nx["tag"]),
+                                      f'<p class="card-note">{e(t["next_note"].format(tag=nx["tag"], latest=self.tag))}</p>' + "".join(parts)))
+            rail.insert(0, ("next", t["next_rel_rail"]))
+        body = (self.head(t["releases"], t["releases_sub"].format(n=n_releases, tag=self.tag), t["releases_note"])
                 + "".join(cards))
         self.write(lang, rel, self.shell(lang, rel, t["releases"], body, rail=self.rail(lang, rail),
                                          description=t["meta_releases"].format(tag=self.tag)))
