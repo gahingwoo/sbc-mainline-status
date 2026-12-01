@@ -591,10 +591,13 @@ th[aria-sort="descending"] .sort-desc { display: inline-block; }
 
 /* ---- source switch ------------------------------------------------------------- */
 .view-switch > .pf-v6-c-toggle-group { margin-block-end: var(--pf-t--global--spacer--md); flex-wrap: wrap; }
-/* A Partial cell links to its reason; the reason reached takes PatternFly's
-   highlight background, as a search match does. */
+/* A Partial cell links to its reason; the reason reached is marked. */
 .vs-table .why-link { color: inherit; text-decoration: underline dotted; text-underline-offset: 0.2em; }
 .vs-table .why-link:hover { text-decoration-style: solid; }
 .why-list .pf-v6-c-description-list__group { scroll-margin-block: 6rem; border-radius: var(--pf-t--global--border--radius--small); }
-.why-list .pf-v6-c-description-list__group:target { background: var(--pf-t--global--background--color--highlight--default); }
+/* as gahingwoo.com marks the entry a link lands on: a faint brand wash */
+.why-list .pf-v6-c-description-list__group:target {
+  background: color-mix(in srgb, var(--pf-t--global--color--brand--default) 7%, transparent);
+  margin-inline: calc(-1 * var(--pf-t--global--spacer--md)); padding-inline: var(--pf-t--global--spacer--md);
+}
 .vs-table td.level-na { color: var(--pf-t--global--text--color--subtle); font-style: italic; }
