@@ -415,7 +415,14 @@
           if (i !== -1) { ev.preventDefault(); boxes[Math.max(0, Math.min(boxes.length - 1, i + (ev.key === 'ArrowDown' ? 1 : -1)))].focus(); }
         }
       });
-      f.addEventListener('focusout', function (ev) { if (!f.contains(ev.relatedTarget) && ev.relatedTarget) close(f); });
+      // Tab out of the menu closes it. A click on an item's text moves focus to
+      // the page's scroll container (an ancestor), which is not leaving: the
+      // label's click still has to land on the item
+      f.addEventListener('focusout', function (ev) {
+        var to = ev.relatedTarget;
+        if (to && !f.contains(to) && !to.contains(f)) close(f);
+      });
+      m.addEventListener('mousedown', function (ev) { if (ev.target.tagName !== 'INPUT') ev.preventDefault(); });
     });
     document.addEventListener('click', function (ev) {
       selects.forEach(function (f) { if (!f.contains(ev.target)) close(f); });
