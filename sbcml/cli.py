@@ -20,8 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 WORK = ROOT / "work"
 CACHE = ROOT / "cache"
 
-# M0 scope.  Later milestones widen this list.
-SCOPES = [("rockchip", ["rk3576", "rk3582", "rk3588", "rk3588s"])]
+# What is scanned: every board .dts under these vendor directories.
+SCOPES = [("rockchip", ["*"])]
 
 
 def cmd_scan(a: argparse.Namespace) -> int:
@@ -31,7 +31,11 @@ def cmd_scan(a: argparse.Namespace) -> int:
     tags = a.tag or K.remote_release_tags(a.since)
     for tag in tags:
         for vendor, socs in SCOPES:
-            scan_tag(WORK / "linux", tag, vendor, socs, CACHE, force=a.force)
+            try:
+                scan_tag(WORK / "linux", tag, vendor, socs, CACHE, force=a.force)
+            except Exception as ex:  # noqa: BLE001 - a tag that cannot be fetched today is tried again tomorrow
+                print(f"warning: {tag} not scanned ({type(ex).__name__}: {ex}); it stays uncached and is retried next run",
+                      file=sys.stderr)
     return 0
 
 
@@ -78,7 +82,10 @@ def cmd_build(a: argparse.Namespace) -> int:
     apt = Path(a.apt_index) if a.apt_index else WORK / f"apt-{a.dist}-Packages.gz"
     if not a.apt_index and (a.refresh or not apt.exists()):
         WORK.mkdir(exist_ok=True)
-        fetch_apt_index(apt, a.dist)
+        try:
+            fetch_apt_index(apt, a.dist)
+        except Exception as ex:  # noqa: BLE001 - build keeps the previous kernel versions
+            print(f"warning: could not fetch the Armbian apt index ({ex})", file=sys.stderr)
     socs = [s for _, ss in SCOPES for s in ss]
     data = build_boards(ROOT, CACHE, Path(a.armbian) if a.armbian else WORK / "armbian-build", apt, socs)
     out = ROOT / "data/boards.json"

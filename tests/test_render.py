@@ -1,6 +1,6 @@
 import unittest
 
-from sbcml.render import email_off
+from sbcml.render import T, email_off
 
 
 class EmailOff(unittest.TestCase):
@@ -11,6 +11,11 @@ class EmailOff(unittest.TestCase):
         self.assertEqual(out.count("<!--email_off-->"), 2)
         self.assertIn('<!--email_off--><a href="mailto:a@b.c">a@b.c</a><!--/email_off-->', out)
         self.assertIn('<a href="https://x">x</a> <!--email_off--><a class=', out)
+
+
+class Strings(unittest.TestCase):
+    def test_every_string_in_both_languages(self):
+        self.assertEqual(sorted(set(T["en"]) ^ set(T["zh"])), [])
 
 
 if __name__ == "__main__":

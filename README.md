@@ -8,7 +8,9 @@ page is generated from the kernel source tree and armbian/build; nothing on it
 is maintained by hand except the list of which device tree nodes make up each
 feature.
 
-Boards covered: Rockchip RK3576, RK3588, RK3588S and RK3582.
+Boards covered: every arm64 Rockchip board in mainline (PX30, RK3308, RK3326,
+RK3328, RK3368, RK3399, RK3528, RK3562, RK3566, RK3568, RK3576, RK3588 and
+their variants).
 
 ## What "described" means
 
@@ -25,12 +27,22 @@ outside what the source can show, and the site says so wherever it matters.
 
 - **Boards**: every board with a mainline device tree, the release it arrived
   in, how many of its features are described, and its Armbian branches.
-  Search and filter by SoC, vendor and Armbian support.
-- **A board**: its device tree and compatible strings; each Armbian branch
-  with the kernel version Armbian currently ships and whether that is mainline
-  plus patches or a vendor kernel; and every feature with its state in the
-  latest release, the release it was first described in, and each change.
-- **A SoC**: all its boards against all its features in the latest release.
+  Search, filter by SoC, vendor and Armbian support, sort by any column.
+- **A board**: its device tree, photo (from Armbian) and Armbian branches;
+  every feature with its state in the latest release, the release it was
+  first described in, and each change; **mainline beside Armbian**: the same
+  judgement on the device tree each Armbian branch (edge, current, vendor)
+  ships, marking where Armbian differs; and the chips on its buses with their
+  driver status.
+- **A SoC**: when each feature's node entered the SoC device tree and when a
+  driver first claimed it, then all its boards against all its features.
+- **A vendor (Rockchip)**: its SoCs, and a comparison of every feature across
+  them.
+- **Find a board**: a few questions (kernel, Armbian, features, SoC), then the
+  boards that fit. The answers stay in the page address, so a result can be
+  shared.
+- **Kernel releases**: per release, the boards that arrived and the features
+  that became described.
 - **Method**: the rules above and where the data comes from.
 
 The site is in English and Chinese.
@@ -53,7 +65,7 @@ Both are published with the site under `/data/`.
 |---|---|
 | torvalds/linux release tags | Each board `.dts` compiled with `cc -E` and `dtc` as `make dtbs` does; every `compatible` claimed by a driver under `drivers/` and `sound/` |
 | armbian/build | Boards, branches and maintainers through Armbian's own `board-inventory.py`; which kernel package each branch uses from the family files |
-| apt.armbian.com | The kernel version each branch ships today |
+| apt.armbian.com | The kernel version each branch ships today, and that kernel's own packages: its device trees and the drivers it builds |
 | `features/<soc>.yaml` | Which device tree nodes make up each feature (the hand-written part) |
 | `overrides.yaml` | Armbian boards that cannot be linked to their mainline device tree by name |
 
@@ -76,12 +88,23 @@ its device trees differ from mainline).
 
 ## How it stays current
 
-`.github/workflows/update.yml` runs every day. It scans any kernel release not
-yet in `cache/` (released tags never change, so each is scanned once), reads
-armbian/build and the Armbian apt index again, rebuilds `boards.json`,
-commits what changed and publishes the site to GitHub Pages. If any step
-fails, for example because Armbian changed its configuration format, nothing
-is committed or published and the site keeps its last good data.
+`.github/workflows/update.yml` runs every day and needs nobody. It scans any
+kernel release not yet in `cache/` (released tags never change, so each is
+scanned once), reads armbian/build and the Armbian apt index again, rebuilds
+`boards.json`, commits what changed and publishes the site to GitHub Pages.
+
+What would otherwise need a person is handled in code:
+
+- a kernel tag that cannot be fetched today stays uncached and is retried the
+  next day;
+- a device tree label renamed upstream is resolved by its node path;
+- a SoC without a feature map of its own (one new to mainline) is judged by
+  `features/_generic.yaml`, and its page says so;
+- if armbian/build or the apt index cannot be read, the previous Armbian data
+  is kept and dated while the kernel side keeps updating.
+
+Problems appear as warnings in the run log. Only a failing unit test, a bug in
+this code, stops a run before it commits or publishes.
 
 ## Layout
 
@@ -89,7 +112,7 @@ is committed or published and the site keeps its last good data.
 |---|---|
 | `sbcml/` | The generator: kernel fetch, device tree compile and read, driver index, judging, Armbian, `boards.json`, pages |
 | `features/` | Feature maps, one per SoC |
-| `cache/` | One file per kernel release, scanned once |
+| `cache/` | One file per kernel release, scanned once; `cache/armbian/` one per Armbian kernel package version |
 | `data/` | `boards.json` and `changelog.json` |
 | `web/` | Stylesheet, script and the PatternFly CSS the pages use (`tools/patternfly/build.sh` rebuilds it) |
 | `tests/` | Unit tests |

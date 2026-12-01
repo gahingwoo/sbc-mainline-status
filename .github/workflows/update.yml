@@ -1,11 +1,13 @@
 # Daily: scan any new kernel release, re-read Armbian, rebuild boards.json,
 # commit what changed, and publish the site to GitHub Pages.
 #
-# A step that fails (Armbian changed its board file format, a feature map
-# label was renamed upstream, a test broke) stops the run before anything
-# is committed or published: the site keeps the last good data and the
-# failed run is the alarm. Released kernel tags never change, so each is
-# scanned once; a run with no new tag only re-reads Armbian.
+# Meant to run with nobody watching: a tag that cannot be fetched is retried
+# the next day, a renamed DT label is resolved by node path, a SoC with no
+# feature map of its own is judged by the generic one, and if Armbian cannot
+# be read its previous data is kept (dated) while the kernel side updates.
+# Problems show as warnings in the run log. Only a failing unit test (a bug
+# in this code) stops a run before it commits or publishes. Released kernel
+# tags never change, so each is scanned once.
 name: Update
 
 on:
@@ -55,9 +57,11 @@ jobs:
         run: python -m unittest discover -s tests -t .
 
       - name: armbian/build
+        # if this fails, build keeps the previous Armbian data
         run: |
-          git clone -q --depth=1 --filter=blob:none --sparse https://github.com/armbian/build work/armbian-build
-          git -C work/armbian-build sparse-checkout set config lib/tools
+          git clone -q --depth=1 --filter=blob:none --sparse https://github.com/armbian/build work/armbian-build \
+            && git -C work/armbian-build sparse-checkout set config lib/tools \
+            || echo "::warning::armbian/build could not be cloned; keeping the previous Armbian data"
 
       - name: Scan new kernel releases
         run: python -m sbcml scan --since v6.1

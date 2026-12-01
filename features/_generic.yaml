@@ -1,0 +1,30 @@
+# Generic feature map: used for any board whose SoC has no map of its own
+# (a new SoC that reaches mainline before anyone writes one), so every board
+# in the scan gets a result with nobody touching this repository.
+#
+# Each feature is any enabled node whose compatible matches, claimed by an
+# in-tree driver. Coarser than a SoC's own map: it cannot see the PHYs or
+# display controller a feature also needs, so it never reports Partial for
+# those, and the pages say which boards were judged this way.
+
+soc: other
+title: Other SoCs
+root_compatible: ["*"]
+features:
+- {id: hdmi, name: HDMI output, name_zh: HDMI 显示, board_node: {compatible_re: '-(dw-)?hdmi(-qp)?$'}, scope: soc}
+- {id: dsi, name: MIPI DSI, name_zh: MIPI DSI, board_node: {compatible_re: '-mipi-dsi2?$|-dsi$'}, scope: soc}
+- {id: gpu, name: GPU, name_zh: GPU, board_node: {compatible_re: '^arm,mali-'}, scope: soc}
+- {id: vdec, name: Video decode, name_zh: 视频解码, board_node: {compatible_re: '-(vdec|vpu|rkvdec|av1-vpu)$'}, flags: [needs_userspace], scope: soc}
+- {id: npu, name: NPU, name_zh: NPU, board_node: {compatible_re: '-rknn-core$'}, flags: [needs_userspace], scope: soc}
+- {id: ethernet, name: Ethernet (SoC GMAC), name_zh: 以太网 (SoC GMAC), board_node: {compatible_re: '-gmac$'}, scope: soc}
+- {id: pcie, name: PCIe, name_zh: PCIe, board_node: {compatible_re: '-pcie$'}, scope: soc}
+- {id: sata, name: SATA, name_zh: SATA, board_node: {compatible_re: '-dwc-ahci$'}, scope: soc}
+- {id: usb3, name: USB 3, name_zh: USB 3, board_node: {compatible_re: '-dwc3$|-xhci$|generic-xhci'}, scope: soc}
+- {id: usb2, name: USB 2 host, name_zh: USB 2 主机, board_node: {compatible_re: '-ehci$|generic-ehci'}, scope: soc}
+- {id: emmc, name: eMMC, name_zh: eMMC, board_node: {compatible_re: '-dwcmshc$'}, scope: soc}
+- {id: sd_sdio, name: SD or SDIO, name_zh: SD 或 SDIO, board_node: {compatible_re: '-dw-mshc$'}, scope: soc}
+- {id: spi_flash, name: SPI flash, name_zh: SPI Flash, board_node: {compatible_re: '-sfc$'}, scope: soc}
+- {id: usbc_pd, name: USB-C power delivery, name_zh: USB-C 供电协商, board_node: {name_re: '^(usb-typec|typec|tcpc)@'}}
+- {id: rtc, name: RTC, name_zh: RTC, board_node: {name_re: '^rtc@'}}
+- {id: thermal, name: Thermal sensor, name_zh: 温度传感, board_node: {compatible_re: '-tsadc$'}, scope: soc}
+- {id: adc, name: ADC, name_zh: ADC, board_node: {compatible_re: '-saradc$'}, scope: soc}

@@ -39,8 +39,15 @@ def _norm(s: str) -> str:
     return re.sub(r"[^a-z0-9]", "", s.lower())
 
 
+# Armbian's arm64 Rockchip families; "rockchip" and "rockchip-rv1106" are 32-bit.
+ARM64_ROCKCHIP_FAMILIES = {"rockchip64", "rk35xx", "rockchip-rk3588"}
+
+
 def _in_scope(info: dict, socs: list[str]) -> bool:
     v = info["BOARD_TOP_LEVEL_VARS"]
+    if "*" in socs:  # every arm64 Rockchip board
+        fdt = str(v.get("BOOT_FDT_FILE", "") or "")
+        return fdt.startswith("rockchip/") or str(v.get("BOARDFAMILY", "")) in ARM64_ROCKCHIP_FAMILIES
     hay = (str(v.get("BOOT_FDT_FILE", "")) + " " + str(info.get("BOARD_FILE_HARDWARE_DESC") or "")).lower()
     return any(s in hay for s in socs)
 
@@ -66,7 +73,10 @@ def _tier2(info: dict, mainline: dict[str, list[str]]) -> tuple[str | None, floa
 
 def match_boards(inv: dict, mainline: dict[str, list[str]], overrides: dict, socs: list[str]) -> dict[str, dict]:
     by_stem = {_stem(d): d for d in mainline}
-    soc_re = re.compile(r"^(%s)-" % "|".join(sorted(map(re.escape, socs), key=len, reverse=True)))
+    prefixes = socs
+    if "*" in socs:  # the SoC prefixes the mainline file names actually use
+        prefixes = sorted({m.group(1) for d in mainline if (m := re.match(r"(rk\d{4}[a-z]*|px\d+)-", _stem(d)))})
+    soc_re = re.compile(r"^(%s)-" % "|".join(sorted(map(re.escape, prefixes), key=len, reverse=True)))
     by_model: dict[str, list[str]] = {}
     for d in mainline:
         if soc_re.match(_stem(d)):

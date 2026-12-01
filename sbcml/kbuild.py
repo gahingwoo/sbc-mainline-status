@@ -83,8 +83,12 @@ def kconfig_symbols(kernel: Path, src: str) -> list[str] | None:
 
 
 def read_config(path: Path) -> dict[str, str]:
+    return parse_config(path.read_text())
+
+
+def parse_config(text: str) -> dict[str, str]:
     cfg = {}
-    for line in path.read_text().splitlines():
+    for line in text.splitlines():
         if line.startswith("CONFIG_") and "=" in line:
             k, v = line.split("=", 1)
             cfg[k[len("CONFIG_"):]] = v

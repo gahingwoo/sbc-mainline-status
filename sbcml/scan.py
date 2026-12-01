@@ -26,9 +26,17 @@ def scan_tag(repo: Path, tag: str, vendor: str, socs: list[str], cache_dir: Path
     if existing and existing.get("schema") != SCHEMA:
         existing = None  # never merge boards scanned under an older format
     wanted_key = f"{vendor}:{','.join(sorted(socs))}"
+    retry_only: set[str] | None = None
     if existing and existing.get("schema") == SCHEMA and wanted_key in existing.get("scopes", []):
-        print(f"[{tag}] cached", file=sys.stderr)
-        return out
+        if not existing.get("errors") or existing.get("sparse") == K.sparse_key():
+            # nothing failed, or it failed with the checkout we still use:
+            # retrying would fail the same way, every run
+            print(f"[{tag}] cached", file=sys.stderr)
+            return out
+        # Cached, but some boards failed to compile (e.g. a header the sparse
+        # checkout lacked at the time): retry just those.
+        retry_only = set(existing["errors"])
+        print(f"[{tag}] cached, retrying {len(retry_only)} failed boards", file=sys.stderr)
 
     print(f"[{tag}] fetching tree", file=sys.stderr)
     K.checkout(repo, tag)
@@ -37,6 +45,8 @@ def scan_tag(repo: Path, tag: str, vendor: str, socs: list[str], cache_dir: Path
     errors: dict[str, str] = dict(existing.get("errors", {})) if existing else {}
     for dts in board_dts_files(repo, vendor, socs):
         rel = str(dts.relative_to(repo / "arch/arm64/boot/dts"))
+        if retry_only is not None and rel not in retry_only:
+            continue
         try:
             tree = compile_dts(repo, dts)
         except Exception as e:  # keep going; a broken board must not hide the others
@@ -58,7 +68,8 @@ def scan_tag(repo: Path, tag: str, vendor: str, socs: list[str], cache_dir: Path
     drivers = {c: full[c] for c in sorted(used) if c in full}
 
     scopes = sorted(set((existing or {}).get("scopes", [])) | {wanted_key})
-    data = {"schema": SCHEMA, "tag": tag, "scopes": scopes, "drivers": drivers, "boards": boards, "errors": errors}
+    data = {"schema": SCHEMA, "tag": tag, "scopes": scopes, "drivers": drivers, "boards": boards, "errors": errors,
+            "sparse": K.sparse_key()}
     cache_dir.mkdir(parents=True, exist_ok=True)
     # mtime=0: identical scans give byte-identical files, so git sees no change
     out.write_bytes(gzip.compress(json.dumps(data, sort_keys=True, separators=(",", ":")).encode(), mtime=0))

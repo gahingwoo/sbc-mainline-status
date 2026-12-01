@@ -1,0 +1,67 @@
+# RK3562 feature map.  Same rules as rk3576.yaml:
+#   requires: first label is the feature's own node, the rest may be shared.
+#   any_of: best of several alternative instances.
+#   board_node: any enabled board-level node matching.
+#   "new|old" in a label list = aliases for a label renamed between releases
+#   (run `python -m sbcml lint` to find renames).
+# Labels from the SoC dtsi in arch/arm64/boot/dts/rockchip at v7.3.
+
+# NPU: the hardware has one, mainline has no node for it yet (v7.3). The
+# label is guessed from RK3588 (rknn_core_0); the row stays blank until a
+# node lands, and lint reports the label until then.
+
+soc: rk3562
+title: RK3562
+root_compatible:
+- rockchip,rk3562
+features:
+- id: gpu
+  name: GPU (Mali-G52)
+  name_zh: GPU (Mali-G52)
+  requires:
+  - gpu
+- id: npu
+  name: NPU
+  name_zh: NPU
+  requires:
+  - rknn_core_0
+  flags:
+  - needs_userspace
+- id: pcie
+  name: PCIe
+  name_zh: PCIe
+  requires:
+  - pcie2x1
+  - combphy
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - sdhci
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - sdmmc0
+- id: sdio_wifi
+  name: SDIO (Wi-Fi)
+  name_zh: SDIO (Wi-Fi 接口)
+  requires:
+  - sdmmc1
+  flags:
+  - needs_firmware
+- id: spi_flash
+  name: SPI flash
+  name_zh: SPI Flash
+  requires:
+  - sfc
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+- id: adc
+  name: ADC
+  name_zh: ADC
+  requires:
+  - saradc0

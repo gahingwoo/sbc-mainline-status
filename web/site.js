@@ -138,6 +138,18 @@
     }, true);
   }
 
+  // Expandable nav groups (one per SoC vendor): PatternFly's markup, toggled
+  // here. Without script the group holding the page is rendered open.
+  Array.prototype.forEach.call(document.querySelectorAll('.pf-v6-c-nav__item.pf-m-expandable > .pf-v6-c-nav__link'), function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.parentElement, sub = item.querySelector('.pf-v6-c-nav__subnav');
+      var open = !item.classList.contains('pf-m-expanded');
+      item.classList.toggle('pf-m-expanded', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (sub) sub.hidden = !open;
+    });
+  });
+
   // On this page: the toggle below xl, and the section in view lit on the rail.
   var jumpNav = document.getElementById('jump-nav');
   var jumpToggle = document.getElementById('jump-toggle');
@@ -203,16 +215,62 @@
   }
 
   // Board list: search and filters work on the rows already in the page, so
-  // the table is complete without script and this only hides rows.
+  // the table is complete without script and this only hides rows. What is
+  // applied is written out under the toolbar as PatternFly filter labels, one
+  // group per category, each removable, with "Clear all filters" after them.
   var table = document.getElementById('board-table');
   if (table) {
-    root.classList.remove('no-js');
     var rows = Array.prototype.slice.call(table.tBodies[0].rows);
     var q = document.getElementById('board-search');
     var selects = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
     var count = document.getElementById('result-count');
     var empty = document.getElementById('board-empty');
+    var active = document.getElementById('active-filters');
+    var labels = document.getElementById('filter-labels');
+    var clearAll = document.getElementById('clear-filters');
     var total = rows.length;
+    var closeIcon = '<svg class="pf-v6-svg" viewBox="0 0 352 512" fill="currentColor" aria-hidden="true" role="img" width="1em" height="1em"><path d="M242.72 256l100.07-100.07c12.28-12.28 12.28-32.19 0-44.48l-22.24-22.24c-12.28-12.28-32.19-12.28-44.48 0L176 189.28 75.93 89.21c-12.28-12.28-32.19-12.28-44.48 0L9.21 111.45c-12.28 12.28-12.28 32.19 0 44.48L109.28 256 9.21 356.07c-12.28 12.28-12.28 32.19 0 44.48l22.24 22.24c12.28 12.28 32.2 12.28 44.48 0L176 322.72l100.07 100.07c12.28 12.28 32.2 12.28 44.48 0l22.24-22.24c12.28-12.28 12.28-32.19 0-44.48L242.72 256z"/></svg>';
+
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+    // One category group: <category name> [value x]
+    function group(category, value, onRemove) {
+      var g = el('div', 'pf-v6-c-label-group pf-m-category');
+      var main = el('div', 'pf-v6-c-label-group__main');
+      var id = 'lg-' + Math.random().toString(36).slice(2, 8);
+      var name = el('span', 'pf-v6-c-label-group__label', category);
+      name.id = id;
+      name.setAttribute('aria-hidden', 'true');
+      var list = el('ul', 'pf-v6-c-label-group__list');
+      list.setAttribute('role', 'list');
+      list.setAttribute('aria-labelledby', id);
+      var item = el('li', 'pf-v6-c-label-group__list-item');
+      var label = el('span', 'pf-v6-c-label');
+      var content = el('span', 'pf-v6-c-label__content');
+      content.appendChild(el('span', 'pf-v6-c-label__text', value));
+      var actions = el('span', 'pf-v6-c-label__actions');
+      var btn = el('button', 'pf-v6-c-button pf-m-plain pf-m-no-padding');
+      btn.type = 'button';
+      btn.setAttribute('aria-label', labels.dataset.remove + ': ' + category + ' ' + value);
+      var icon = el('span', 'pf-v6-c-button__icon');
+      icon.innerHTML = closeIcon;   // a constant, not page data
+      btn.appendChild(icon);
+      btn.addEventListener('click', onRemove);
+      actions.appendChild(btn);
+      label.appendChild(content);
+      label.appendChild(actions);
+      item.appendChild(label);
+      list.appendChild(item);
+      main.appendChild(name);
+      main.appendChild(list);
+      g.appendChild(main);
+      return g;
+    }
+
     function apply() {
       var words = (q.value || '').toLowerCase().split(/\s+/).filter(Boolean);
       var shown = 0;
@@ -226,9 +284,68 @@
                                           : count.dataset.some.replace('{n}', shown).replace('{total}', total);
       empty.hidden = shown !== 0;
       table.hidden = shown === 0;
+
+      labels.textContent = '';
+      var any = false;
+      if (q.value.trim()) {
+        any = true;
+        labels.appendChild(group(q.dataset.category, q.value.trim(), function () { q.value = ''; apply(); q.focus(); }));
+      }
+      selects.forEach(function (s) {
+        if (!s.value) return;
+        any = true;
+        var opt = s.options[s.selectedIndex];
+        labels.appendChild(group(s.dataset.category, opt.dataset.text || opt.textContent, function () { s.value = ''; apply(); s.focus(); }));
+      });
+      active.hidden = !any;
     }
+    // Sorting: PatternFly's sortable headers, and the Sort select that stands
+    // in for them on a phone. Ties fall back to the board name.
+    var heads = Array.prototype.slice.call(table.querySelectorAll('th[data-sort]'));
+    var sortSelect = document.getElementById('board-sort');
+    var numeric = { since: 1, described: 1, armbian: 1 };
+    var sortKey = 'name', sortDir = 'asc';
+    function sortRows(key, dir) {
+      sortKey = key; sortDir = dir;
+      var sign = dir === 'desc' ? -1 : 1;
+      rows.sort(function (a, b) {
+        var x = a.dataset['k' + key[0].toUpperCase() + key.slice(1)];
+        var y = b.dataset['k' + key[0].toUpperCase() + key.slice(1)];
+        var c = numeric[key] ? (parseFloat(x) - parseFloat(y)) : x.localeCompare(y);
+        if (c === 0) return a.dataset.kName.localeCompare(b.dataset.kName);
+        return sign * c;
+      });
+      var body = table.tBodies[0];
+      rows.forEach(function (tr) { body.appendChild(tr); });
+      heads.forEach(function (th) {
+        var on = th.dataset.sort === key;
+        th.classList.toggle('pf-m-selected', on);
+        th.setAttribute('aria-sort', on ? (dir === 'desc' ? 'descending' : 'ascending') : 'none');
+      });
+      if (sortSelect) {
+        var v = key + ':' + dir;
+        if (Array.prototype.some.call(sortSelect.options, function (o) { return o.value === v; })) sortSelect.value = v;
+      }
+    }
+    heads.forEach(function (th) {
+      th.querySelector('button').addEventListener('click', function () {
+        var key = th.dataset.sort;
+        sortRows(key, key === sortKey && sortDir === 'asc' ? 'desc' : 'asc');
+      });
+    });
+    if (sortSelect) sortSelect.addEventListener('change', function () {
+      var p = sortSelect.value.split(':');
+      sortRows(p[0], p[1]);
+    });
+
     q.addEventListener('input', apply);
     selects.forEach(function (s) { s.addEventListener('change', apply); });
+    clearAll.addEventListener('click', function () {
+      q.value = '';
+      selects.forEach(function (s) { s.value = ''; });
+      apply();
+      q.focus();
+    });
     apply();
   }
 
@@ -321,4 +438,237 @@
       scroller().scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
     });
   }
+})();
+
+// Find a board: a PatternFly wizard over data/boards.json. The answers live in
+// the address (#kernel=..&armbian=..&need=..&soc=..&step=..) so a result can
+// be shared; nothing is sent anywhere.
+(function () {
+  var root = document.getElementById('finder');
+  if (!root) return;
+  var steps = Array.prototype.map.call(root.querySelectorAll('.finder-step'), function (el) { return el.dataset.step; });
+  var navs = Array.prototype.slice.call(root.querySelectorAll('.pf-v6-c-wizard__nav-link'));
+  var next = document.getElementById('finder-next'), back = document.getElementById('finder-back');
+  var needMap = JSON.parse(root.dataset.needs), tx = JSON.parse(root.dataset.t);
+  var data = null, current = 0;
+  var toggle = document.getElementById('finder-toggle'), navEl = document.getElementById('finder-nav');
+  var ORDER = ['edge', 'current', 'vendor', 'legacy'];
+  function byBranch(a, b) { var x = ORDER.indexOf(a), y = ORDER.indexOf(b); return (x < 0 ? 9 : x) - (y < 0 ? 9 : y) || a.localeCompare(b); }
+  // Below md PatternFly folds the step list into a toggle naming the step.
+  toggle.addEventListener('click', function () {
+    var open = !navEl.classList.contains('pf-m-expanded');
+    navEl.classList.toggle('pf-m-expanded', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  function vals(name) {
+    return Array.prototype.filter.call(root.querySelectorAll('input[name="' + name + '"]'), function (i) { return i.checked; })
+      .map(function (i) { return i.value; });
+  }
+  function state() {
+    return { kernel: vals('kernel')[0] || 'mainline', armbian: vals('armbian')[0] || 'any', need: vals('need'), soc: vals('soc') };
+  }
+  function save() {
+    var s = state(), parts = ['kernel=' + s.kernel, 'armbian=' + s.armbian, 'step=' + steps[current]];
+    if (s.need.length) parts.push('need=' + s.need.join(','));
+    if (s.soc.length) parts.push('soc=' + s.soc.join(','));
+    try { history.replaceState(null, '', '#' + parts.join('&')); } catch (e) {}
+  }
+  function load() {
+    var h = {};
+    location.hash.slice(1).split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) h[p[0]] = decodeURIComponent(p[1] || ''); });
+    ['kernel', 'armbian'].forEach(function (n) {
+      if (h[n]) Array.prototype.forEach.call(root.querySelectorAll('input[name="' + n + '"]'), function (i) { i.checked = i.value === h[n]; });
+    });
+    ['need', 'soc'].forEach(function (n) {
+      var want = (h[n] || '').split(',');
+      Array.prototype.forEach.call(root.querySelectorAll('input[name="' + n + '"]'), function (i) { i.checked = want.indexOf(i.value) !== -1; });
+    });
+    var i = steps.indexOf(h.step);
+    return i < 0 ? 0 : i;
+  }
+
+  function matches() {
+    var s = state(), out = [];
+    data.boards.forEach(function (b) {
+      if (s.soc.length && s.soc.indexOf(b.soc_family) === -1) return;
+      var branches = {};
+      b.armbian.forEach(function (a) { Object.keys(a.branches).forEach(function (k) { branches[k] = 1; }); });
+      if (s.armbian === 'yes' && !b.armbian.length) return;
+      if (s.armbian === 'mainline' && !(branches.current || branches.edge)) return;
+      var ok = s.need.every(function (n) {
+        return (needMap[n] || []).some(function (id) { return b.features[id] && b.features[id].level === 'described'; });
+      });
+      if (!ok) return;
+      var fs = Object.keys(b.features).map(function (k) { return b.features[k].level; });
+      out.push({ b: b, described: fs.filter(function (l) { return l === 'described'; }).length,
+                 relevant: fs.filter(function (l) { return l !== 'absent'; }).length, branches: Object.keys(branches).sort(byBranch) });
+    });
+    if (s.kernel === 'any' && !s.need.length && !s.soc.length && s.armbian !== 'mainline') {
+      data.armbian_only.forEach(function (a) { out.push({ only: a, described: -1, branches: Object.keys(a.branches).sort(byBranch) }); });
+    }
+    out.sort(function (x, y) {
+      return (y.described - x.described) || ((x.b ? x.b.model : x.only.name) || '').localeCompare((y.b ? y.b.model : y.only.name) || '');
+    });
+    return out;
+  }
+
+  function showResults() {
+    var list = document.getElementById('finder-results'), count = document.getElementById('finder-count');
+    list.textContent = '';
+    var rows = matches();
+    count.textContent = rows.length ? count.dataset.some.replace('{n}', rows.length) : count.dataset.none;
+    rows.forEach(function (r) {
+      var li = document.createElement('li'), a = document.createElement('a'), meta = document.createElement('span');
+      meta.className = 'meta';
+      if (r.b) {
+        a.href = root.dataset.boards + encodeURIComponent(r.b.id) + '/';
+        a.textContent = r.b.model || r.b.id;
+        meta.textContent = r.b.soc.toUpperCase() + ', ' + tx.desc.replace('{a}', r.described).replace('{b}', r.relevant)
+          + ', ' + (r.branches.length ? tx.arm.replace('{b}', r.branches.join(', ')) : tx.noarm);
+      } else {
+        a.href = r.only.page;
+        a.textContent = r.only.name || r.only.id;
+        meta.textContent = tx.armonly + ', ' + tx.arm.replace('{b}', r.branches.join(', '));
+      }
+      li.appendChild(a); li.appendChild(meta); list.appendChild(li);
+    });
+  }
+
+  function go(i) {
+    current = Math.max(0, Math.min(steps.length - 1, i));
+    Array.prototype.forEach.call(root.querySelectorAll('.finder-step'), function (el, j) { el.hidden = j !== current; });
+    navs.forEach(function (n, j) {
+      n.classList.toggle('pf-m-current', j === current);
+      if (j === current) n.setAttribute('aria-current', 'step'); else n.removeAttribute('aria-current');
+    });
+    back.disabled = current === 0;
+    document.getElementById('finder-toggle-num').textContent = String(current + 1);
+    document.getElementById('finder-toggle-title').textContent = navs[current].textContent.trim();
+    navEl.classList.remove('pf-m-expanded');
+    toggle.setAttribute('aria-expanded', 'false');
+    next.hidden = current === steps.length - 1;
+    if (steps[current] === 'result') {
+      if (data) showResults();
+      else fetch(root.dataset.src).then(function (r) { return r.json(); }).then(function (d) { data = d; showResults(); });
+    }
+    save();
+  }
+
+  navs.forEach(function (n, j) { n.addEventListener('click', function () { go(j); }); });
+  next.addEventListener('click', function () { go(current + 1); });
+  back.addEventListener('click', function () { go(current - 1); });
+  document.getElementById('finder-restart').addEventListener('click', function () {
+    Array.prototype.forEach.call(root.querySelectorAll('input[type=checkbox]'), function (i) { i.checked = false; });
+    root.querySelector('input[name=kernel][value=mainline]').checked = true;
+    root.querySelector('input[name=armbian][value=any]').checked = true;
+    go(0);
+  });
+  root.addEventListener('change', save);
+  go(load());
+})();
+
+// Mainline and Armbian: show only the rows where a branch differs.
+(function () {
+  var box = document.getElementById('vs-only-diff'), table = document.getElementById('vs-table');
+  if (!box || !table) return;
+  box.addEventListener('change', function () { table.classList.toggle('only-diff', box.checked); });
+})();
+
+/* ---- source switch (mainline / Armbian branches) on SoC pages ------------------ */
+(function () {
+  document.querySelectorAll('.view-switch').forEach(function (box) {
+    var key = 'view:' + box.getAttribute('data-views');
+    function show(v) {
+      var btn = box.querySelector('[data-view="' + v + '"]');
+      if (!btn) return;
+      box.querySelectorAll('[data-view]').forEach(function (b) {
+        var on = b === btn; b.classList.toggle('pf-m-selected', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      box.querySelectorAll('.view-panel').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== v; });
+    }
+    box.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-view]'); if (!b) return;
+      show(b.getAttribute('data-view'));
+      try { localStorage.setItem(key, b.getAttribute('data-view')); } catch (e) {}
+    });
+    try { var saved = localStorage.getItem(key); if (saved) show(saved); } catch (e) {}
+  });
+})();
+
+/* ---- display language dialog ---------------------------------------------------- */
+// The masthead button is a link to this page in the other language, so it
+// works without script; with script it opens Cockpit's display language
+// dialog: pick a language from the menu, then Select.
+(function () {
+  var dlg = document.getElementById('lang-dialog');
+  var open = document.getElementById('lang-open');
+  if (!dlg || !open) return;
+  var items = Array.prototype.slice.call(dlg.querySelectorAll('.pf-v6-c-menu__item'));
+  var chosen = null, opener = null;
+  var siblings = Array.prototype.filter.call(document.body.children, function (el) {
+    return el !== dlg && el.tagName !== 'SCRIPT';
+  });
+  function background(off) {
+    siblings.forEach(function (el) {
+      if ('inert' in HTMLElement.prototype) el.inert = off;
+      if (off) el.setAttribute('aria-hidden', 'true'); else el.removeAttribute('aria-hidden');
+    });
+  }
+  function pick(item) {
+    chosen = item;
+    items.forEach(function (b) {
+      var on = b === item;
+      b.classList.toggle('pf-m-selected', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function focusable() {
+    return Array.prototype.filter.call(dlg.querySelectorAll('button:not([disabled])'),
+      function (el) { return el.offsetParent !== null; });
+  }
+  function close() {
+    if (!dlg.classList.contains('is-open')) return;
+    dlg.classList.remove('is-open');
+    window.setTimeout(function () { if (!dlg.classList.contains('is-open')) dlg.hidden = true; }, 250);
+    background(false);
+    if (opener && opener.focus) opener.focus();
+  }
+  open.addEventListener('click', function (ev) {
+    ev.preventDefault();
+    opener = open;
+    pick(dlg.querySelector('.pf-v6-c-menu__item[aria-selected="true"]') || items[0]);
+    dlg.hidden = false;
+    void dlg.offsetHeight;
+    dlg.classList.add('is-open');
+    background(true);
+    if (chosen) chosen.focus();
+  });
+  items.forEach(function (b) {
+    b.addEventListener('click', function () { pick(b); });
+    b.addEventListener('dblclick', function () { window.location.href = b.getAttribute('data-href'); });
+  });
+  document.getElementById('lang-select').addEventListener('click', function () {
+    if (!chosen || chosen.hasAttribute('data-current')) { close(); return; }
+    window.location.href = chosen.getAttribute('data-href');
+  });
+  dlg.addEventListener('click', function (e) {
+    if (e.target === dlg || e.target.classList.contains('pf-v6-l-bullseye')) close();
+  });
+  Array.prototype.forEach.call(dlg.querySelectorAll('[data-dialog-close]'), function (b) {
+    b.addEventListener('click', close);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!dlg.classList.contains('is-open')) return;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      var i = items.indexOf(document.activeElement);
+      if (i >= 0) { e.preventDefault(); var n = items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length]; pick(n); n.focus(); }
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    var f = focusable(); if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
 })();

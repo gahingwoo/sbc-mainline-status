@@ -15,7 +15,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from . import kernel as K
-from .judge import describe, judge_feature, load_features
+from .judge import covers, describe, judge_feature, load_features, specific_roots
 from .kbuild import built_index
 
 
@@ -33,7 +33,7 @@ def dtb_diff(root: Path, d: dict, built: dict, dtb_dir: Path, armbian: dict[str,
         roots = fm["root_compatible"]
         roots = [roots] if isinstance(roots, str) else roots
         for name, mb in sorted(d["boards"].items()):
-            if not any(r in mb["root_compatible"] for r in roots):
+            if not covers(roots, mb, specific_roots(root / "features")):
                 continue
             f = dtb_dir / (Path(name).stem + ".dtb")
             if not f.exists():
@@ -68,7 +68,7 @@ def run_kcheck(root: Path, cache: Path, work: Path, image: Path, tag: str, dtb_d
         roots = fm["root_compatible"]
         roots = [roots] if isinstance(roots, str) else roots
         for name, board in d["boards"].items():
-            if not any(r in board["root_compatible"] for r in roots):
+            if not covers(roots, board, specific_roots(root / "features")):
                 continue
             for feat in fm["features"]:
                 src = judge_feature(feat, board, d["drivers"])

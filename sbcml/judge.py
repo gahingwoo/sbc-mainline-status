@@ -121,20 +121,49 @@ def judge_feature(feat: dict, board: dict, drivers: dict) -> dict:
     raise ValueError(f"feature {feat['id']}: needs requires, any_of or board_node")
 
 
+def specific_roots(features_dir: Path) -> set[str]:
+    """Root compatibles claimed by every SoC's own map (not the generic one)."""
+    out: set[str] = set()
+    for f in features_dir.glob("*.yaml"):
+        r = load_features(f)["root_compatible"]
+        out |= set([r] if isinstance(r, str) else r) - {"*"}
+    return out
+
+
+def covers(roots: list[str], board: dict, claimed: set[str]) -> bool:
+    """A map covers a board if the board's root compatible names one of its
+    SoCs; the generic map ("*") covers the boards no SoC map does."""
+    if "*" in roots:
+        return not any(c in claimed for c in board["root_compatible"])
+    return any(r in board["root_compatible"] for r in roots)
+
+
 def judge_soc(cache: Path, features_path: Path) -> dict:
     fm = load_features(features_path)
     roots = fm["root_compatible"]
     roots = [roots] if isinstance(roots, str) else roots
+    claimed = specific_roots(features_path.parent)
     tags, data = load_cache(cache)
+    # Labels get renamed upstream (hdptxphy_hdmi0 -> hdptxphy0 in v6.15) while
+    # the node path stays. Every label a board's DT has carried in any release,
+    # newest first, is known for every release, so a rename needs no hand-made
+    # alias and the feature maps need no maintenance when it happens.
+    known: dict[str, dict[str, str]] = {}
+    for tag in reversed(tags):
+        for name, board in data[tag]["boards"].items():
+            k = known.setdefault(name, {})
+            for label, path in board["labels"].items():
+                k.setdefault(label, path)
     boards: dict[str, dict] = {}
     for tag in tags:
         d = data[tag]
         for name, board in d["boards"].items():
-            if not any(r in board["root_compatible"] for r in roots):
+            if not covers(roots, board, claimed):
                 continue
+            b = {**board, "labels": {**known[name], **board["labels"]}}
             m = boards.setdefault(name, {})
             for feat in fm["features"]:
-                m.setdefault(feat["id"], {})[tag] = judge_feature(feat, board, d["drivers"])
+                m.setdefault(feat["id"], {})[tag] = judge_feature(feat, b, d["drivers"])
     return {"tags": tags, "features": fm["features"], "boards": boards}
 
 

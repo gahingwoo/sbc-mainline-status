@@ -10,7 +10,11 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
+import sys
+import urllib.request
 from pathlib import Path
+
+from .net import urlopen
 
 import yaml
 
@@ -21,6 +25,20 @@ from .match import match_boards
 SCHEMA = 1
 KERNEL_ORG = "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/{dts}?h={tag}"
 ARMBIAN_PAGE = "https://armbian.com/boards/{board}"
+# Armbian's board photos, the ones its own board pages show. Linked, not
+# copied: they are mostly the vendors' pictures.
+ARMBIAN_IMAGE = "https://cache.armbian.com/images/272/{board}.png"
+
+
+def armbian_image(board: str) -> str | None:
+    """The photo URL if Armbian has one for this board, else None."""
+    url = ARMBIAN_IMAGE.format(board=board)
+    req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "sbc-mainline/0.1"})
+    try:
+        with urlopen(req, timeout=15) as r:
+            return url if r.status == 200 and r.headers.get("Content-Type", "").startswith("image/") else None
+    except Exception:
+        return None
 SUPPORT = {"conf": "standard", "csc": "community", "wip": "work in progress", "eos": "end of support",
            "tvb": "tv box", "md": "unknown"}
 
@@ -38,7 +56,7 @@ def _changes(cells: dict, tags: list[str]) -> list[list[str]]:
     return out
 
 
-def _armbian_record(board: str, info: dict, armbian: Path, kv: dict, tags: list[str]) -> dict:
+def _armbian_record(board: str, info: dict, armbian: Path, kv: dict, tags: list[str], images: bool = True) -> dict:
     v = info["BOARD_TOP_LEVEL_VARS"]
     branches = {}
     for br in info["BOARD_POSSIBLE_BRANCHES"]:
@@ -61,7 +79,188 @@ def _armbian_record(board: str, info: dict, armbian: Path, kv: dict, tags: list[
     return {"id": board, "name": v.get("BOARD_NAME"), "vendor": v.get("BOARD_VENDOR"),
             "support": SUPPORT.get(info["BOARD_SUPPORT_LEVEL"], info["BOARD_SUPPORT_LEVEL"]),
             "maintainers": info.get("BOARD_MAINTAINERS", []), "page": ARMBIAN_PAGE.format(board=board),
+            "image": armbian_image(board) if images else None,
             "branches": branches}
+
+
+def _primaries(feat: dict) -> list[list[str]] | None:
+    """The feature's own node in each alternative, as alias lists; None for a
+    board-level feature (RTC, USB-C controller), which has no SoC node."""
+    if "requires" in feat:
+        return [feat["requires"][0].split("|")]
+    if "any_of" in feat:
+        return [alt[0].split("|") for alt in feat["any_of"]]
+    return None
+
+
+# Buses whose children are separate chips on the board (PMIC, RTC, codec,
+# Type-C controller, Wi-Fi/Bluetooth written into the DT, Ethernet PHY).
+_BUS_RE = re.compile(r"^(i2c|spi|mmc|pcie|serial|usb)@|^mdio(@|$)")
+# Ethernet PHYs bind by the ID read from the chip, not by compatible.
+_PHY_ID_RE = re.compile(r"^ethernet-phy-(id[0-9a-f]{4}\.[0-9a-f]{4}|ieee802\.3-c2[22])$")
+
+
+def peripherals(dts: str, present: list[str], data: dict) -> list[dict]:
+    """Chips on the board's buses, as its device tree in the latest release
+    has them: whether they are enabled, whether an in-tree driver claims
+    them, and since when. Only what the DT describes; a Wi-Fi module found by
+    USB or PCIe enumeration, not written into the DT, is not here."""
+    latest = data[present[-1]]["boards"][dts]
+    out = []
+    for path, node in sorted(latest["nodes"].items()):
+        parent = path.rsplit("/", 1)[0]
+        if not _BUS_RE.match(parent.rsplit("/", 1)[-1]) or not node["compatible"]:
+            continue
+        compat = node["compatible"]
+        by_id = any(_PHY_ID_RE.match(c) for c in compat)
+        first = driver_since = None
+        for t in present:
+            n = data[t]["boards"][dts]["nodes"].get(path)
+            if n is None:
+                continue
+            first = first or t
+            if driver_since is None and any(c in data[t]["drivers"] for c in n["compatible"]):
+                driver_since = t
+        out.append({"path": path, "name": path.rsplit("/", 1)[-1], "compatible": compat[0],
+                    "bus": parent.rsplit("/", 1)[-1].split("@")[0], "enabled": node["status"] == "okay",
+                    "match": "id" if by_id else ("driver" if driver_since else "none"),
+                    "driver_since": driver_since, "since": first})
+    return out
+
+
+def releases(boards: list[dict], tags: list[str]) -> list[dict]:
+    """Per release, newest first: boards that arrived, features that became
+    described on boards already there, and features that stopped being."""
+    out = []
+    for i, t in enumerate(tags):
+        added = sorted(b["id"] for b in boards if b["first_tag"] == t)
+        gained, lost = [], []
+        prev = tags[i - 1] if i else None
+        for b in boards:
+            if b["first_tag"] == t or prev is None:
+                continue
+            for fid, f in b["features"].items():
+                before = after = None
+                for ct, lvl in f["changes"]:
+                    if tags.index(ct) <= tags.index(prev):
+                        before = lvl
+                    if tags.index(ct) <= i:
+                        after = lvl
+                if after == "described" and before != "described":
+                    gained.append({"board": b["id"], "feature": fid})
+                elif before == "described" and after != "described":
+                    lost.append({"board": b["id"], "feature": fid, "to": after})
+        if added or gained or lost:
+            out.append({"tag": t, "boards_added": added, "described": gained, "no_longer_described": lost})
+    return list(reversed(out))
+
+
+def soc_support(fm: dict, tags: list[str], data: dict, judged: dict) -> dict:
+    """Per feature, Collabora-style columns derived from the scans:
+    soc_dt  first release whose SoC device tree has the feature's node,
+    driver  first release in which an in-tree driver claims that node, counted
+            from when the node exists (the cached driver index only holds
+            compatibles some board uses, so an older driver shows as the
+            release the node arrived in),
+    and how many boards describe it in the latest release."""
+    roots = fm["root_compatible"]
+    roots = [roots] if isinstance(roots, str) else roots
+    out = {}
+    for feat in fm["features"]:
+        prim = _primaries(feat)
+        rec: dict = {"soc_dt": None, "driver": None}
+        if prim is not None:
+            for t in tags:
+                d = data[t]
+                for b in d["boards"].values():
+                    if not any(r in b["root_compatible"] for r in roots):
+                        continue
+                    for names in prim:
+                        path = next((b["labels"][n] for n in names if n in b["labels"]), None)
+                        node = b["nodes"].get(path) if path else None
+                        if node is None:
+                            continue
+                        rec["soc_dt"] = rec["soc_dt"] or t
+                        if rec["driver"] is None and any(c in d["drivers"] for c in node["compatible"]):
+                            rec["driver"] = t
+                if rec["soc_dt"] and rec["driver"]:
+                    break
+        latest = tags[-1]
+        cells = [m[feat["id"]] for m in judged["boards"].values() if latest in m[feat["id"]]]
+        rec["boards"] = len(cells)
+        rec["described"] = sum(1 for c in cells if c[latest]["level"] == "described")
+        firsts = [since(c, tags) for c in cells]
+        firsts = [f for f in firsts if f]
+        rec["first_board"] = min(firsts, key=tags.index) if firsts else None
+        out[feat["id"]] = rec
+    return out
+
+
+def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str], data: dict,
+                        armbian_by_dts: dict, feature_maps: dict, judged: dict) -> list[str]:
+    """Judge each Armbian branch's own device tree, as its kernel package ships
+    it, with the same feature maps, so a board page can set mainline beside
+    Armbian current, edge and vendor. Packages are fetched only when a version
+    is not cached yet; any failure leaves that branch without the comparison."""
+    from . import kernel as K
+    from .armbian_kernels import build_package_cache, load, packages_index
+    from .judge import covers, judge_feature, specific_roots
+
+    warnings: list[str] = []
+    try:
+        pkgs = packages_index(apt_index)
+    except Exception as ex:  # noqa: BLE001
+        return [f"apt index unreadable for Armbian kernels ({type(ex).__name__})"]
+    kcache = cache / "armbian"
+    tree = {"ready": False}
+    source_drivers = data[tags[-1]]["drivers"]
+
+    def kernel_tree():
+        # the latest release's Makefiles, for drivers without a device table
+        if not tree["ready"]:
+            try:
+                K.checkout(root / "work/linux", tags[-1])
+                tree["ready"] = True
+            except Exception as ex:  # noqa: BLE001
+                warnings.append(f"kernel tree unavailable for Kconfig lookups ({type(ex).__name__})")
+                tree["ready"] = None
+        return root / "work/linux" if tree["ready"] else None
+
+    loaded: dict[str, dict | None] = {}
+    claimed = specific_roots(root / "features")
+    for dts, recs in armbian_by_dts.items():
+        soc = next((s for s, fm in feature_maps.items()
+                    if covers(fm["root_compatible"] if isinstance(fm["root_compatible"], list) else [fm["root_compatible"]],
+                              data[tags[-1]]["boards"].get(dts, {"root_compatible": []}), claimed)), None)
+        if soc is None:
+            continue
+        for rec in recs:
+            for br, v in rec["branches"].items():
+                image = v.get("package")
+                if not image:
+                    continue
+                if image not in loaded:
+                    info = pkgs.get(image)
+                    try:
+                        cached = kcache / f"{image}_{info['version']}.json.gz" if info else None
+                        if info and not (cached and cached.exists()):
+                            build_package_cache(kcache, image, pkgs, kernel_tree(), source_drivers)
+                        loaded[image] = load(kcache, image, info["version"]) if info else None
+                    except Exception as ex:  # noqa: BLE001
+                        warnings.append(f"{image}: {type(ex).__name__}: {ex}")
+                        loaded[image] = None
+                pk = loaded[image]
+                if not pk:
+                    continue
+                fdt = (rec.get("link") or {}).get("boot_fdt_file") or ""
+                names = [Path(fdt).stem, Path(dts).stem] if fdt else [Path(dts).stem]
+                name = next((n for n in names if n in pk["boards"]), None)
+                if name is None:
+                    continue
+                board = pk["boards"][name]
+                v["dtb"] = name + ".dtb"
+                v["features"] = {f["id"]: judge_feature(f, board, pk["drivers"])["level"] for f in feature_maps[soc]["features"]}
+    return warnings
 
 
 def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: list[str]) -> dict:
@@ -77,22 +276,57 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
         feature_maps[fm["soc"]] = fm
         judged[fm["soc"]] = judge_soc(cache, fpath)
 
-    # Armbian side.
-    inv = board_inventory(armbian)
-    kv = kernel_versions(apt_index)
-    ov_path = root / "overrides.yaml"
-    overrides = (yaml.safe_load(ov_path.read_text()) or {}) if ov_path.exists() else {}
-    mainline_roots = {d: b["root_compatible"] for d, b in latest["boards"].items()}
-    links = match_boards(inv, mainline_roots, overrides, socs)
+    # Armbian side. Nothing here may stop the run: if armbian/build cannot be
+    # read (Armbian changed its format) the previous Armbian data is kept and
+    # dated, and if the apt index is missing the previous kernel versions are;
+    # the kernel side still updates. Warnings go to stderr for the CI log.
+    prev_path = root / "data/boards.json"
+    prev = json.loads(prev_path.read_text()) if prev_path.exists() else None
+    warnings: list[str] = []
     armbian_by_dts: dict[str, list[dict]] = {}
-    armbian_only = []
-    for board, link in links.items():
-        rec = _armbian_record(board, inv[board], armbian, kv, tags)
-        rec["link"] = {"tier": link["tier"], "boot_fdt_file": link["boot_fdt_file"]}
-        if link.get("dts"):
-            armbian_by_dts.setdefault(link["dts"], []).append(rec)
-        else:
-            armbian_only.append(rec)
+    armbian_only: list[dict] = []
+    armbian_source = None
+    try:
+        inv = board_inventory(armbian)
+        armbian_source = armbian_commit(armbian)
+    except Exception as ex:  # noqa: BLE001 - any failure here is "Armbian unreadable"
+        inv = None
+        warnings.append(f"armbian/build could not be read ({type(ex).__name__}: {ex}); keeping the previous Armbian data")
+    try:
+        kv = kernel_versions(apt_index)
+    except Exception as ex:  # noqa: BLE001
+        kv = {}
+        warnings.append(f"Armbian apt index unreadable ({type(ex).__name__}); keeping previous kernel versions")
+    if inv is not None:
+        ov_path = root / "overrides.yaml"
+        overrides = (yaml.safe_load(ov_path.read_text()) or {}) if ov_path.exists() else {}
+        mainline_roots = {d: b["root_compatible"] for d, b in latest["boards"].items()}
+        links = match_boards(inv, mainline_roots, overrides, socs)
+        for board, link in links.items():
+            rec = _armbian_record(board, inv[board], armbian, kv, tags)
+            rec["link"] = {"tier": link["tier"], "boot_fdt_file": link["boot_fdt_file"]}
+            if link.get("dts"):
+                armbian_by_dts.setdefault(link["dts"], []).append(rec)
+            else:
+                armbian_only.append(rec)
+    elif prev:
+        for b in prev.get("boards", []):
+            if b.get("armbian"):
+                armbian_by_dts[b["dts"].removeprefix("arch/arm64/boot/dts/")] = b["armbian"]
+        armbian_only = prev.get("armbian_only", [])
+        armbian_source = prev.get("sources", {}).get("armbian_build", "") + " (kept from the last successful read)"
+    if not kv and prev:  # keep the last known kernel per Armbian board and branch
+        old = {(a["id"], br): v for b in prev.get("boards", []) for a in b.get("armbian", []) for br, v in a["branches"].items()}
+        old.update({(a["id"], br): v for a in prev.get("armbian_only", []) for br, v in a["branches"].items()})
+        for recs in list(armbian_by_dts.values()) + [armbian_only]:
+            for a in recs:
+                for br, v in a["branches"].items():
+                    o = old.get((a["id"], br))
+                    if o and not v.get("kernel"):
+                        a["branches"][br] = o
+    warnings += armbian_dt_features(root, cache, apt_index, tags, data, armbian_by_dts, feature_maps, judged)
+    for w in warnings:
+        print(f"warning: {w}", file=sys.stderr)
 
     boards = []
     for soc, res in judged.items():
@@ -103,7 +337,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
                 continue  # removed upstream; keep the site about current boards
             b = latest["boards"][dts]
             # the SoC compatible, not a Rockchip EVB's own (rockchip,rk3588-evb1-v10)
-            soc_exact = next((c.split(",", 1)[1] for c in b["root_compatible"] if re.fullmatch(r"rockchip,rk\d{4}[a-z]?", c)), soc)
+            soc_exact = next((c.split(",", 1)[1] for c in b["root_compatible"] if re.fullmatch(r"rockchip,(rk\d{4}[a-z]*|px\d+)", c)), soc)
             feats = {}
             for f in fm["features"]:
                 cells = matrix[f["id"]]
@@ -116,20 +350,25 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
                 "compatible": b["root_compatible"],
                 "dts": f"arch/arm64/boot/dts/{dts}", "dts_url": KERNEL_ORG.format(dts=dts, tag=tags[-1]),
                 "first_tag": present[0], "features": feats,
+                "peripherals": peripherals(dts, present, data),
                 "armbian": sorted(armbian_by_dts.get(dts, []), key=lambda r: r["id"]),
             })
 
     return {
         "schema": SCHEMA,
         "generated": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
-        "sources": {"kernel_tags": tags, "latest_tag": tags[-1], "armbian_build": armbian_commit(armbian),
+        "sources": {"kernel_tags": tags, "latest_tag": tags[-1], "armbian_build": armbian_source,
                     "armbian_apt": "apt.armbian.com " + apt_index.name},
         "levels": {l: {"described": "every node the feature needs is enabled and claimed by an in-tree driver",
                        "partial": "the feature's own node is enabled, but a node it needs is disabled or has no driver",
                        "disabled": "the SoC node exists but this board does not enable it",
                        "absent": "no such node in this release"}[l] for l in LEVELS},
-        "features": {soc: [{k: f[k] for k in ("id", "name", "name_zh", "flags") if k in f} for f in fm["features"]]
+        "features": {soc: [{**{k: f[k] for k in ("id", "name", "name_zh", "flags") if k in f},
+                            "scope": f.get("scope") or ("board" if "board_node" in f else "soc")} for f in fm["features"]]
                      for soc, fm in feature_maps.items()},
+        "socs": {soc: fm.get("title", soc.upper()) for soc, fm in feature_maps.items()},
+        "soc_support": {soc: soc_support(fm, tags, data, judged[soc]) for soc, fm in feature_maps.items()},
+        "releases": releases(boards, tags),
         "boards": sorted(boards, key=lambda r: (r["soc_family"], r["id"])),
         "armbian_only": sorted(armbian_only, key=lambda r: r["id"]),
     }

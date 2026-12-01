@@ -16,14 +16,11 @@
 /* ---- shell: PatternFly's own, as Cockpit runs it -------------------------- */
 html, body { height: 100%; overflow: hidden; }
 
-.brand { display: flex; align-items: center; gap: var(--pf-t--global--spacer--sm); text-decoration: none; }
+/* Name over address, as gahingwoo.com's masthead. */
+.brand { display: block; text-decoration: none; line-height: 1.25; }
+.brand .brand-name { display: block; font-weight: 600; color: var(--pf-t--global--text--color--regular); white-space: nowrap; }
+.brand .brand-sub { display: block; font-size: var(--pf-t--global--font--size--body--sm); color: var(--pf-t--global--text--color--subtle); }
 .brand:hover { text-decoration: none; }
-.brand-name {
-  font-family: var(--pf-t--global--font--family--heading);
-  font-size: var(--pf-t--global--font--size--heading--sm);
-  color: var(--pf-t--global--text--color--regular);
-  white-space: nowrap;
-}
 .brand:hover .brand-name { color: var(--pf-t--global--text--color--link--hover); }
 .pf-v6-c-masthead__content { display: flex; align-items: center; justify-content: flex-end; gap: var(--pf-t--global--spacer--sm); flex-wrap: nowrap; }
 /* The logo slot is sized for an image (11.8rem); the brand here is a word. */
@@ -45,6 +42,10 @@ html.pf-v6-theme-dark .theme-toggle .icon-moon { display: none; }
 
 /* A page that is read stops short of the screen; the board list is scanned
    like a dashboard and fills it. */
+/* As on gahingwoo.com: a page that is read (a board, Method, releases) is a
+   76rem column, rail included, centred in the sheet; a page that is scanned
+   (the board list, a SoC's matrix) fills it. The footer takes the same width
+   as its page, so the two line up. */
 .doc-page { --pf-v6-c-page--section--m-limit-width--MaxWidth: 76rem; }
 .doc-page .pf-v6-c-page__main-body { margin-inline: auto; }
 
@@ -106,6 +107,7 @@ html.pf-v6-theme-dark .theme-toggle .icon-moon { display: none; }
 .pf-v6-c-card__title-text { font-size: 1.375rem; font-weight: 400; line-height: 1.3; }
 .pf-v6-c-card__title-text .count { margin-inline-start: var(--pf-t--global--spacer--sm); font-size: 1rem; color: var(--pf-t--global--text--color--subtle); }
 .pf-v6-c-card__body { font-size: 1rem; line-height: 1.5; }
+.pf-v6-c-card__body > p { max-width: 789px; }
 .card-note { margin: 0 0 var(--pf-t--global--spacer--md); max-width: 789px; color: var(--pf-t--global--text--color--subtle); }
 
 /* Key and value rows with hairlines, as Cockpit lays out system information. */
@@ -137,7 +139,8 @@ code { font-family: var(--pf-t--global--font--family--mono); font-size: 0.875em;
   .page-rail .pf-v6-c-jump-links:not(.pf-m-expanded) .pf-v6-c-jump-links__list { display: none; }
 }
 @media (min-width: 75rem) {
-  .with-rail .pf-v6-c-page__main-body {
+  /* Only the content section has the rail; the footer below it does not. */
+  .with-rail .page-section > .pf-v6-c-page__main-body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 15rem;
     column-gap: var(--pf-t--global--spacer--xl);
@@ -178,6 +181,10 @@ code { font-family: var(--pf-t--global--font--family--mono); font-size: 0.875em;
 .card-toolbar .result-count { margin-inline-start: auto; color: var(--pf-t--global--text--color--subtle); align-self: center; }
 .no-js .card-toolbar { display: none; }
 tr[hidden], .pf-v6-c-empty-state[hidden] { display: none; }
+/* Below md PatternFly lays each row out as a grid with a stacked class chain
+   (.pf-m-grid-md.pf-v6-c-table tr), which beats a bare [hidden]: filtered-out
+   boards stayed on screen on phones. Same chain, plus [hidden]. */
+.pf-m-grid-md.pf-v6-c-table .pf-v6-c-table__tr[hidden] { display: none; }
 
 @media (min-width: 48rem) {
   .board-table td.nowrap-md, .board-table th.nowrap-md { white-space: nowrap; }
@@ -444,3 +451,140 @@ html.pf-v6-theme-dark .credit-badge__label { fill: var(--pf-t--global--text--col
 a.foot-brand { text-decoration: none; }
 a.foot-brand:hover .foot-name { color: var(--pf-t--global--text--color--link--hover); }
 @media print { .site-footer, .foot-legal, .pf-v6-c-back-to-top { display: none !important; } }
+
+
+/* ---- page head action and active filters ----------------------------------- */
+/* One outlined action under the title, as gahingwoo.com's "View CV". */
+.page-action { margin-block-start: var(--pf-t--global--spacer--md); }
+.page-head:has(.page-action) .page-title { margin-block-end: 0; }
+
+/* The filters that are on, as removable labels under the toolbar: what is
+   applied is written out, and each part comes off with one click. */
+.card-toolbar .active-filters {
+  padding-inline: 0;
+  margin-block-start: var(--pf-t--global--spacer--sm);
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: var(--pf-t--global--spacer--sm);
+}
+.card-toolbar .active-filters[hidden] { display: none; }
+.card-toolbar .pf-m-label-group { display: flex; flex-wrap: wrap; gap: var(--pf-t--global--spacer--sm); }
+
+/* ---- board photo ------------------------------------------------------------ */
+/* Beside the summary rows from md, above them on a phone. Armbian's photos are
+   cut out on white or transparent; a quiet frame keeps them off the card edge. */
+.summary-with-photo { display: grid; gap: var(--pf-t--global--spacer--lg); }
+@media (min-width: 48rem) {
+  .summary-with-photo { grid-template-columns: minmax(0, 1fr) 13rem; align-items: start; }
+}
+@media (max-width: 47.99rem) { .board-photo { order: -1; } }
+.board-photo { margin: 0; }
+.board-photo img {
+  display: block; width: 100%; height: auto; max-width: 17rem;
+  padding: var(--pf-t--global--spacer--sm);
+  border-radius: var(--pf-t--global--border--radius--small);
+  background: #fff;
+}
+.board-photo figcaption { margin-block-start: var(--pf-t--global--spacer--xs); font-size: var(--pf-t--global--font--size--body--sm); color: var(--pf-t--global--text--color--subtle); }
+
+/* ---- sorting ---------------------------------------------------------------- */
+/* Each sortable header carries PatternFly's three indicators; the one that
+   matches its aria-sort shows. The phone layout hides the headers, so a Sort
+   select in the toolbar does the same job there, as PatternFly suggests. */
+.pf-v6-c-table__sort-indicator .pf-v6-svg { display: none; }
+th[aria-sort="none"] .sort-none,
+th[aria-sort="ascending"] .sort-asc,
+th[aria-sort="descending"] .sort-desc { display: inline-block; }
+@media (min-width: 48rem) { .card-toolbar .sort-item { display: none; } }
+.no-js .pf-v6-c-table__sort .pf-v6-c-table__sort-indicator { display: none; }
+.no-js .pf-v6-c-table__sort .pf-v6-c-table__button { pointer-events: none; }
+
+/* ---- status colour ---------------------------------------------------------- */
+/* Colour helps scanning a grid of many cells (Collabora's mainline-status
+   tables use the same green and red); it never carries the meaning alone:
+   every cell has its release or its word, every board-page status its icon
+   and word. PatternFly's own label tokens, so dark mode follows. */
+.matrix td.cell-described {
+  background: var(--pf-t--global--color--nonstatus--green--default);
+  color: var(--pf-t--global--text--color--nonstatus--on-green--default);
+}
+.matrix td.cell-partial {
+  background: var(--pf-t--global--color--nonstatus--orange--default);
+  color: var(--pf-t--global--text--color--nonstatus--on-orange--default);
+}
+.matrix td.cell-disabled, .matrix td.cell-na { color: var(--pf-t--global--text--color--subtle); }
+.support-table td { white-space: nowrap; }
+
+.feature-table .status-icon { display: inline-flex; vertical-align: -0.125em; margin-inline-end: var(--pf-t--global--spacer--xs); }
+.feature-table td.level-described .status-icon { color: var(--pf-t--global--icon--color--status--success--default); }
+.feature-table td.level-partial .status-icon { color: var(--pf-t--global--icon--color--status--warning--default); }
+.feature-table td.level-disabled .status-icon { color: var(--pf-t--global--icon--color--subtle); }
+
+/* ---- releases and peripherals ---------------------------------------------- */
+.rel-head { margin: var(--pf-t--global--spacer--md) 0 var(--pf-t--global--spacer--xs); font-family: var(--pf-t--global--font--family--heading); font-size: 1rem; font-weight: 500; }
+.rel-head:first-child { margin-block-start: 0; }
+.rel-head .count { margin-inline-start: var(--pf-t--global--spacer--xs); color: var(--pf-t--global--text--color--subtle); font-weight: 400; }
+.rel-list { margin: 0; padding-inline-start: var(--pf-t--global--spacer--lg); }
+.rel-list li + li { margin-block-start: 2px; }
+.status-icon.ok { color: var(--pf-t--global--icon--color--status--success--default); }
+.status-icon.warn { color: var(--pf-t--global--icon--color--status--warning--default); }
+.feature-table .status-icon, td .status-icon { display: inline-flex; vertical-align: -0.125em; margin-inline-end: var(--pf-t--global--spacer--xs); }
+
+/* ---- find a board ------------------------------------------------------------ */
+/* PatternFly's wizard is a page-height component; in a card it takes the
+   height its steps need. */
+.finder-card { overflow: hidden; }
+.finder { --pf-v6-c-wizard--Height: auto; }
+.finder .pf-v6-c-wizard__main { min-height: 22rem; }
+.finder-q { margin: 0 0 var(--pf-t--global--spacer--md); font-family: var(--pf-t--global--font--family--heading); font-size: 1.25rem; }
+.finder-d { margin: 0 0 var(--pf-t--global--spacer--md); max-width: 789px; color: var(--pf-t--global--text--color--subtle); }
+.finder .pf-v6-c-radio + .pf-v6-c-radio { margin-block-start: var(--pf-t--global--spacer--md); }
+.finder-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--pf-t--global--spacer--sm) var(--pf-t--global--spacer--lg); }
+.finder-results { margin: 0 0 var(--pf-t--global--spacer--md); padding: 0; list-style: none; columns: 2 22rem; column-gap: var(--pf-t--global--spacer--xl); }
+.finder-results li { break-inside: avoid; padding-block: var(--pf-t--global--spacer--xs); }
+.finder-step[hidden], .finder [hidden] { display: none; }
+
+/* ---- mainline and Armbian ---------------------------------------------------- */
+.vs-filter { margin-block-end: var(--pf-t--global--spacer--md); }
+.vs-table td .status-icon { display: inline-flex; vertical-align: -0.125em; margin-inline-end: var(--pf-t--global--spacer--xs); }
+.vs-table td.level-described .status-icon { color: var(--pf-t--global--icon--color--status--success--default); }
+.vs-table td.level-partial .status-icon { color: var(--pf-t--global--icon--color--status--warning--default); }
+.vs-table td.level-disabled { color: var(--pf-t--global--text--color--subtle); }
+.vs-table td.level-disabled .status-icon { color: var(--pf-t--global--icon--color--subtle); }
+/* A cell that differs from mainline carries the brand colour's bar at its
+   start, so a reader scanning down a column sees where Armbian departs. */
+.vs-table td.differs { box-shadow: inset var(--pf-t--global--border--width--extra-strong) 0 0 var(--pf-t--global--border--color--brand--default); font-weight: var(--pf-t--global--font--weight--body--bold); }
+.vs-table th .hint { display: block; font-weight: 400; font-size: var(--pf-t--global--font--size--body--sm); color: var(--pf-t--global--text--color--subtle); }
+.vs-table.only-diff tbody tr:not([data-differs]) { display: none; }
+
+/* ---- legend ----------------------------------------------------------------- */
+.legend { display: flex; flex-wrap: wrap; gap: var(--pf-t--global--spacer--xs) var(--pf-t--global--spacer--lg); margin: 0 0 var(--pf-t--global--spacer--md); padding: 0; list-style: none; font-size: var(--pf-t--global--font--size--body--sm); color: var(--pf-t--global--text--color--subtle); }
+.legend li { display: inline-flex; align-items: center; gap: var(--pf-t--global--spacer--xs); }
+.legend .swatch { display: inline-block; width: 1.25rem; height: 0.875rem; border-radius: var(--pf-t--global--border--radius--small); border: var(--pf-t--global--border--width--divider--default) solid var(--pf-t--global--border--color--default); }
+.legend .swatch.cell-described { background: var(--pf-t--global--color--nonstatus--green--default); }
+.legend .swatch.cell-partial { background: var(--pf-t--global--color--nonstatus--orange--default); }
+.legend .swatch.cell-disabled, .legend .swatch.cell-absent { background: transparent; }
+.legend .swatch.cell-disabled::after { content: "–"; display: block; text-align: center; line-height: 0.8rem; font-size: 0.75rem; }
+
+/* With the rail beside it the board list can be narrower than its columns:
+   headers wrap, and if that is still not enough the table scrolls in place
+   rather than being cut off at the card edge. */
+@media (min-width: 48rem) {
+  .table-scroll { overflow-x: auto; }
+  .board-table .pf-v6-c-table__sort .pf-v6-c-table__text { white-space: normal; }
+}
+
+/* ---- display language ----------------------------------------------------------- */
+/* The dialog fades in like About this site; only the chosen language shows
+   its tick. */
+.site-dialog { --pf-v6-c-backdrop--ZIndex: var(--pf-t--global--z-index--2xl, 600); opacity: 0;
+  transition: opacity var(--pf-t--global--motion--duration--fade--default, 0.2s) var(--pf-t--global--motion--timing-function--accelerate, ease-in); }
+.site-dialog.is-open { opacity: 1; transition-timing-function: var(--pf-t--global--motion--timing-function--decelerate, ease-out); }
+.site-dialog .pf-v6-c-modal-box { translate: 0 -0.75rem;
+  transition: translate var(--pf-t--global--motion--duration--fade--default, 0.2s) var(--pf-t--global--motion--timing-function--decelerate, ease-out); }
+.site-dialog.is-open .pf-v6-c-modal-box { translate: 0 0; }
+#lang-dialog .pf-v6-c-menu__item:not(.pf-m-selected) .pf-v6-c-menu__item-select-icon { visibility: hidden; }
+#lang-dialog .pf-v6-c-modal-box__footer { gap: var(--pf-t--global--spacer--sm); }
+@media (max-width: 35.99rem) { .lang-button .pf-v6-c-button__text { display: none; } }
+
+/* ---- source switch ------------------------------------------------------------- */
+.view-switch > .pf-v6-c-toggle-group { margin-block-end: var(--pf-t--global--spacer--md); flex-wrap: wrap; }

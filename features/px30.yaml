@@ -1,0 +1,95 @@
+# PX30 / RK3326 feature map.  Same rules as rk3576.yaml:
+#   requires: first label is the feature's own node, the rest may be shared.
+#   any_of: best of several alternative instances.
+#   board_node: any enabled board-level node matching.
+#   "new|old" in a label list = aliases for a label renamed between releases
+#   (run `python -m sbcml lint` to find renames).
+# Labels from the SoC dtsi in arch/arm64/boot/dts/rockchip at v7.3.
+
+soc: px30
+title: PX30 / RK3326
+root_compatible:
+- rockchip,px30
+- rockchip,rk3326
+features:
+- id: dsi
+  name: MIPI DSI
+  name_zh: MIPI DSI
+  any_of:
+  - - dsi
+    - vopb
+    - dsi_dphy
+  - - dsi
+    - vopl
+    - dsi_dphy
+- id: gpu
+  name: GPU (Mali-G31)
+  name_zh: GPU (Mali-G31)
+  requires:
+  - gpu
+- id: vdec
+  name: Video decode
+  name_zh: 视频解码
+  requires:
+  - vpu
+  flags:
+  - needs_userspace
+- id: ethernet
+  name: Ethernet (SoC GMAC)
+  name_zh: 以太网 (SoC GMAC)
+  requires:
+  - gmac
+- id: usb2
+  name: USB 2 host
+  name_zh: USB 2 主机
+  requires:
+  - usb_host0_ehci
+  - u2phy
+- id: usb_otg
+  name: USB OTG
+  name_zh: USB OTG
+  requires:
+  - usb20_otg
+  - u2phy
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - emmc
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - sdmmc
+- id: sdio_wifi
+  name: SDIO (Wi-Fi)
+  name_zh: SDIO (Wi-Fi 接口)
+  requires:
+  - sdio
+  flags:
+  - needs_firmware
+- id: spi_flash
+  name: SPI flash
+  name_zh: SPI Flash
+  requires:
+  - sfc
+- id: usbc_pd
+  name: USB-C power delivery
+  name_zh: USB-C 供电协商
+  board_node:
+    name_re: ^(usb-typec|typec|tcpc)@
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+- id: thermal
+  name: Thermal sensor
+  name_zh: 温度传感
+  requires:
+  - tsadc
+- id: adc
+  name: ADC
+  name_zh: ADC
+  requires:
+  - saradc

@@ -35,5 +35,8 @@ def compile_dts(kernel: Path, dts: Path) -> dict:
 
 
 def board_dts_files(kernel: Path, vendor: str, soc_prefixes: list[str]) -> list[Path]:
+    """Board .dts files of a vendor directory; "*" in soc_prefixes means all of them."""
     d = kernel / "arch/arm64/boot/dts" / vendor
+    if "*" in soc_prefixes:
+        return sorted(d.glob("*.dts"))
     return sorted(p for p in d.glob("*.dts") if any(p.name.startswith(s + "-") for s in soc_prefixes))

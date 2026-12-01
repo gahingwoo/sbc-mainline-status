@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 REMOTE = "https://github.com/torvalds/linux"
@@ -19,11 +20,22 @@ SPARSE = [
     "/include/dt-bindings/",
     "/include/uapi/linux/input-event-codes.h",  # dt-bindings/input/linux-event-codes.h symlinks here
     "/scripts/dtc/include-prefixes/",
+    # the two 32-bit dtsi arm64 boards include (Chromebook gru, rk3399pro Dalang
+    # carrier); all of arch/arm took minutes per tag to fetch
+    "/arch/arm/boot/dts/cros-ec-*.dtsi",
+    "/arch/arm/boot/dts/**/cros-ec-*.dtsi",
+    "/arch/arm/boot/dts/**/rockchip-radxa-dalang-carrier.dtsi",
     "/drivers/**/*.c",
     "/sound/**/*.c",
     "/drivers/**/Makefile",  # driver file -> Kconfig symbol (sbcml/kbuild.py)
     "/sound/**/Makefile",
 ]
+
+def sparse_key() -> str:
+    """Identifies the checkout a scan used, so failures are retried only after it changes."""
+    import hashlib
+    return hashlib.sha256("\n".join(SPARSE).encode()).hexdigest()[:12]
+
 
 RELEASE_RE = re.compile(r"^v(\d+)\.(\d+)$")
 
@@ -62,7 +74,20 @@ def remote_release_tags(since: str) -> list[str]:
     return sorted(rel, key=tag_key)
 
 
-def checkout(repo: Path, tag: str) -> None:
+def checkout(repo: Path, tag: str, attempts: int = 3, timeout: int = 300) -> None:
+    """Shallow-fetch one tag and check it out. A fetch that stalls (it has, on
+    a quiet connection, with no CPU and no socket for minutes) is killed after
+    `timeout` seconds and tried again."""
     ensure_repo(repo)
-    git(repo, "fetch", "-q", "--depth=1", "--filter=blob:none", "--no-tags", "origin", f"refs/tags/{tag}:refs/tags/{tag}")
-    git(repo, "checkout", "-q", "-f", tag)
+    have = subprocess.run(["git", "-C", str(repo), "rev-parse", "-q", "--verify", f"refs/tags/{tag}^{{commit}}"],
+                          capture_output=True).returncode == 0
+    for n in range(1, 0 if have else attempts + 1):  # a tag fetched before needs no network
+        try:
+            subprocess.run(["git", "-C", str(repo), "fetch", "-q", "--depth=1", "--filter=blob:none", "--no-tags",
+                            "origin", f"refs/tags/{tag}:refs/tags/{tag}"], check=True, timeout=timeout)
+            break
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError) as e:
+            if n == attempts:
+                raise
+            print(f"[{tag}] fetch failed ({type(e).__name__}), retrying {n}/{attempts - 1}", file=sys.stderr)
+    subprocess.run(["git", "-C", str(repo), "checkout", "-q", "-f", tag], check=True, timeout=3 * timeout)

@@ -1,0 +1,160 @@
+# RK3566 / RK3568 feature map.  Same rules as rk3576.yaml:
+#   requires: first label is the feature's own node, the rest may be shared.
+#   any_of: best of several alternative instances.
+#   board_node: any enabled board-level node matching.
+#   "new|old" in a label list = aliases for a label renamed between releases
+#   (run `python -m sbcml lint` to find renames).
+# Labels from the SoC dtsi in arch/arm64/boot/dts/rockchip at v7.3.
+
+# NPU: the hardware has one, mainline has no node for it yet (v7.3). The
+# label is guessed from RK3588 (rknn_core_0); the row stays blank until a
+# node lands, and lint reports the label until then.
+
+soc: rk356x
+title: RK3566 / RK3568
+root_compatible:
+- rockchip,rk3566
+- rockchip,rk3568
+features:
+- id: hdmi
+  name: HDMI output
+  name_zh: HDMI 显示
+  requires:
+  - hdmi
+  - vop
+- id: hdmi_audio
+  name: HDMI audio
+  name_zh: HDMI 音频
+  requires:
+  - hdmi_sound
+  - hdmi
+- id: dsi
+  name: MIPI DSI
+  name_zh: MIPI DSI
+  any_of:
+  - - dsi0
+    - vop
+    - dsi_dphy0
+  - - dsi1
+    - vop
+    - dsi_dphy1
+- id: gpu
+  name: GPU (Mali-G52)
+  name_zh: GPU (Mali-G52)
+  requires:
+  - gpu
+- id: vdec
+  name: Video decode
+  name_zh: 视频解码
+  requires:
+  - vpu
+  flags:
+  - needs_userspace
+- id: venc
+  name: Video encode
+  name_zh: 视频编码
+  requires:
+  - vepu
+  flags:
+  - needs_userspace
+- id: npu
+  name: NPU
+  name_zh: NPU
+  requires:
+  - rknn_core_0
+  flags:
+  - needs_userspace
+- id: ethernet
+  name: Ethernet (SoC GMAC)
+  name_zh: 以太网 (SoC GMAC)
+  any_of:
+  - - gmac0
+  - - gmac1
+- id: pcie3
+  name: PCIe 3.0 (RK3568)
+  name_zh: PCIe 3.0 (RK3568)
+  any_of:
+  - - pcie3x1
+    - pcie30phy
+  - - pcie3x2
+    - pcie30phy
+- id: pcie2
+  name: PCIe 2.0
+  name_zh: PCIe 2.0
+  requires:
+  - pcie2x1
+  - combphy2
+- id: sata
+  name: SATA
+  name_zh: SATA
+  any_of:
+  - - sata0
+    - combphy0
+  - - sata1
+    - combphy1
+  - - sata2
+    - combphy2
+- id: usb3
+  name: USB 3
+  name_zh: USB 3
+  any_of:
+  - - usb_host0_xhci
+    - combphy0
+  - - usb_host1_xhci
+    - combphy1
+- id: usb2
+  name: USB 2 host
+  name_zh: USB 2 主机
+  any_of:
+  - - usb_host0_ehci
+    - usb2phy1
+  - - usb_host1_ehci
+    - usb2phy1
+- id: usbc_pd
+  name: USB-C power delivery
+  name_zh: USB-C 供电协商
+  board_node:
+    name_re: ^(usb-typec|typec|tcpc)@
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - sdhci
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - sdmmc0
+- id: sdio_wifi
+  name: SDIO (Wi-Fi)
+  name_zh: SDIO (Wi-Fi 接口)
+  any_of:
+  - - sdmmc1
+  - - sdmmc2
+  flags:
+  - needs_firmware
+- id: spi_flash
+  name: SPI flash
+  name_zh: SPI Flash
+  requires:
+  - sfc
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+- id: thermal
+  name: Thermal sensor
+  name_zh: 温度传感
+  requires:
+  - tsadc
+- id: adc
+  name: ADC
+  name_zh: ADC
+  requires:
+  - saradc
+- id: rng
+  name: Hardware RNG
+  name_zh: 硬件随机数
+  requires:
+  - rng

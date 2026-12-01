@@ -18,6 +18,8 @@ import sys
 import urllib.request
 from pathlib import Path
 
+from .net import urlopen
+
 
 def board_inventory(armbian: Path) -> dict[str, dict]:
     script = armbian / "lib/tools/info/board-inventory.py"
@@ -129,7 +131,7 @@ def _vkey(v: str) -> tuple:
 
 def fetch_apt_index(dest: Path, dist: str = "noble") -> Path:
     url = APT_PACKAGES.format(dist=dist)
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "sbc-mainline/0.1"}), timeout=60) as r:
+    with urlopen(urllib.request.Request(url, headers={"User-Agent": "sbc-mainline/0.1"}), timeout=60) as r:
         dest.write_bytes(r.read())
     return dest
 

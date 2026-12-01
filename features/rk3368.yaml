@@ -1,0 +1,73 @@
+# RK3368 feature map.  Same rules as rk3576.yaml:
+#   requires: first label is the feature's own node, the rest may be shared.
+#   any_of: best of several alternative instances.
+#   board_node: any enabled board-level node matching.
+#   "new|old" in a label list = aliases for a label renamed between releases
+#   (run `python -m sbcml lint` to find renames).
+# Labels from the SoC dtsi in arch/arm64/boot/dts/rockchip at v7.3.
+
+soc: rk3368
+title: RK3368
+root_compatible:
+- rockchip,rk3368
+features:
+- id: hdmi
+  name: HDMI output
+  name_zh: HDMI 显示
+  requires:
+  - hdmi
+  - vop
+- id: dsi
+  name: MIPI DSI
+  name_zh: MIPI DSI
+  requires:
+  - mipi_dsi
+  - vop
+  - dphy
+- id: ethernet
+  name: Ethernet (SoC GMAC)
+  name_zh: 以太网 (SoC GMAC)
+  requires:
+  - gmac
+- id: usb2
+  name: USB 2 host
+  name_zh: USB 2 主机
+  requires:
+  - usb_host0_ehci
+- id: usb_otg
+  name: USB OTG
+  name_zh: USB OTG
+  requires:
+  - usb_otg
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - emmc
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - sdmmc
+- id: sdio_wifi
+  name: SDIO (Wi-Fi)
+  name_zh: SDIO (Wi-Fi 接口)
+  requires:
+  - sdio0
+  flags:
+  - needs_firmware
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+- id: thermal
+  name: Thermal sensor
+  name_zh: 温度传感
+  requires:
+  - tsadc
+- id: adc
+  name: ADC
+  name_zh: ADC
+  requires:
+  - saradc

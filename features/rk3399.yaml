@@ -1,0 +1,143 @@
+# RK3399 feature map.  Same rules as rk3576.yaml:
+#   requires: first label is the feature's own node, the rest may be shared.
+#   any_of: best of several alternative instances.
+#   board_node: any enabled board-level node matching.
+#   "new|old" in a label list = aliases for a label renamed between releases
+#   (run `python -m sbcml lint` to find renames).
+# Labels from the SoC dtsi in arch/arm64/boot/dts/rockchip at v7.3.
+
+soc: rk3399
+title: RK3399
+root_compatible:
+- rockchip,rk3399
+- rockchip,rk3399pro
+features:
+- id: hdmi
+  name: HDMI output
+  name_zh: HDMI 显示
+  any_of:
+  - - hdmi
+    - vopb
+  - - hdmi
+    - vopl
+- id: hdmi_audio
+  name: HDMI audio
+  name_zh: HDMI 音频
+  requires:
+  - hdmi_sound
+  - hdmi
+- id: dp
+  name: DisplayPort (USB-C)
+  name_zh: DisplayPort (USB-C)
+  any_of:
+  - - cdn_dp
+    - vopb
+    - tcphy0
+  - - cdn_dp
+    - vopb
+    - tcphy1
+  - - cdn_dp
+    - vopl
+    - tcphy0
+  - - cdn_dp
+    - vopl
+    - tcphy1
+  flags:
+  - needs_firmware
+- id: edp
+  name: eDP
+  name_zh: eDP
+  any_of:
+  - - edp
+    - vopb
+  - - edp
+    - vopl
+- id: dsi
+  name: MIPI DSI
+  name_zh: MIPI DSI
+  any_of:
+  - - mipi_dsi
+    - vopb
+  - - mipi_dsi
+    - vopl
+  - - mipi_dsi1
+    - vopb
+  - - mipi_dsi1
+    - vopl
+- id: gpu
+  name: GPU (Mali-T860)
+  name_zh: GPU (Mali-T860)
+  requires:
+  - gpu
+- id: vdec
+  name: Video decode
+  name_zh: 视频解码
+  any_of:
+  - - vdec
+  - - vpu
+  flags:
+  - needs_userspace
+- id: ethernet
+  name: Ethernet (SoC GMAC)
+  name_zh: 以太网 (SoC GMAC)
+  requires:
+  - gmac
+- id: pcie
+  name: PCIe
+  name_zh: PCIe
+  requires:
+  - pcie0
+  - pcie_phy
+- id: usb3
+  name: USB 3
+  name_zh: USB 3
+  any_of:
+  - - usbdrd_dwc3_0
+    - tcphy0
+  - - usbdrd_dwc3_1
+    - tcphy1
+- id: usb2
+  name: USB 2 host
+  name_zh: USB 2 主机
+  any_of:
+  - - usb_host0_ehci
+    - u2phy0
+  - - usb_host1_ehci
+    - u2phy1
+- id: usbc_pd
+  name: USB-C power delivery
+  name_zh: USB-C 供电协商
+  board_node:
+    name_re: ^(usb-typec|typec|tcpc)@
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - sdhci
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - sdmmc
+- id: sdio_wifi
+  name: SDIO (Wi-Fi)
+  name_zh: SDIO (Wi-Fi 接口)
+  requires:
+  - sdio0
+  flags:
+  - needs_firmware
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+- id: thermal
+  name: Thermal sensor
+  name_zh: 温度传感
+  requires:
+  - tsadc
+- id: adc
+  name: ADC
+  name_zh: ADC
+  requires:
+  - saradc

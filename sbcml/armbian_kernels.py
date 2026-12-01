@@ -1,0 +1,151 @@
+"""Armbian's kernels as built: each branch's device trees and drivers.
+
+For every linux-image-<branch>-<family> package the in-scope boards use, the
+newest version in the apt index is fetched once (its linux-dtb package too),
+reduced to what judging needs, and kept in cache/armbian/<package>_<version>
+.json.gz. A version already cached is never fetched again, so a daily run
+usually downloads nothing; when Armbian publishes a new kernel, one run pays
+for it.
+
+Per package the cache holds:
+  boards   every rockchip/*.dtb: labels and compatible nodes, as the kernel
+           cache does for mainline;
+  drivers  compatibles this build supports, from modules.alias,
+           modules.builtin.modinfo, and for drivers without a device table
+           (builtin_platform_driver: Rockchip PCIe, IOMMU) the Kconfig symbol
+           of their source file checked against the package's config.
+"""
+
+from __future__ import annotations
+
+import gzip
+import io
+import json
+import lzma
+import re
+import sys
+import tarfile
+import urllib.request
+from pathlib import Path
+
+from .net import urlopen
+
+from .fdt import parse_dtb
+from .kbuild import ALIAS_RE, kconfig_symbols, parse_config
+
+APT_POOL = "https://apt.armbian.com/"
+SCHEMA = 1
+
+
+def _deb_data(blob: bytes) -> tarfile.TarFile:
+    """The data.tar.* member of a .deb (an ar archive), opened."""
+    if not blob.startswith(b"!<arch>\n"):
+        raise ValueError("not a .deb")
+    off = 8
+    while off < len(blob):
+        name = blob[off:off + 16].decode().strip().rstrip("/")
+        size = int(blob[off + 48:off + 58].decode().strip())
+        body = blob[off + 60:off + 60 + size]
+        off += 60 + size + (size & 1)
+        if name.startswith("data.tar"):
+            if name.endswith(".xz"):
+                return tarfile.open(fileobj=io.BytesIO(lzma.decompress(body)))
+            if name.endswith(".gz"):
+                return tarfile.open(fileobj=io.BytesIO(gzip.decompress(body)))
+            return tarfile.open(fileobj=io.BytesIO(body))  # plain or let tarfile sniff
+    raise ValueError("no data.tar in .deb")
+
+
+def _fetch(url: str, timeout: int = 300) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": "sbc-mainline/0.1"})
+    with urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def packages_index(packages_gz: Path) -> dict[str, dict]:
+    """Package -> newest {"version", "filename"} for linux-image-* and linux-dtb-*."""
+    best: dict[str, dict] = {}
+    for stanza in gzip.decompress(packages_gz.read_bytes()).decode("utf-8", "replace").split("\n\n"):
+        f = dict(l.split(": ", 1) for l in stanza.splitlines() if ": " in l and not l.startswith(" "))
+        name = f.get("Package", "")
+        if not name.startswith(("linux-image-", "linux-dtb-")):
+            continue
+        key = tuple(int(x) if x.isdigit() else -1 for x in re.split(r"[.\-]", f.get("Version", "0")))
+        if name not in best or key > best[name]["_key"]:
+            best[name] = {"version": f["Version"], "filename": f["Filename"], "_key": key}
+    return best
+
+
+def _built(tar: tarfile.TarFile) -> tuple[dict[str, str], dict[str, str]]:
+    """(compatible -> module or builtin, kernel config) from the image package."""
+    files = {m.name.lstrip("./"): m for m in tar.getmembers() if m.isfile()}
+    idx: dict[str, str] = {}
+    for name, m in files.items():
+        if name.endswith("/modules.alias"):
+            for line in tar.extractfile(m).read().decode("utf-8", "replace").splitlines():
+                parts = line.split()
+                if len(parts) == 3 and parts[0] == "alias" and (a := ALIAS_RE.match(parts[1])):
+                    idx.setdefault(a.group(1), parts[2])
+        elif name.endswith("/modules.builtin.modinfo"):
+            for rec in tar.extractfile(m).read().split(b"\0"):
+                mod, _, rest = rec.decode("utf-8", "replace").partition(".alias=")
+                if rest and (a := ALIAS_RE.match(rest)):
+                    idx.setdefault(a.group(1), "builtin:" + mod)
+    config = next((m for n, m in files.items() if re.match(r"boot/config-", n)), None)
+    cfg = parse_config(tar.extractfile(config).read().decode("utf-8", "replace")) if config is not None else {}
+    return idx, cfg
+
+
+def _boards(tar: tarfile.TarFile, vendor: str) -> dict[str, dict]:
+    out = {}
+    for m in tar.getmembers():
+        n = m.name
+        if m.isfile() and f"/{vendor}/" in n and n.endswith(".dtb"):
+            try:
+                t = parse_dtb(tar.extractfile(m).read())
+            except Exception:  # noqa: BLE001 - one odd dtb must not stop the rest
+                continue
+            out[Path(n).stem] = {"model": t["model"], "root_compatible": t["nodes"].get("/", {}).get("compatible", []),
+                                 "labels": t["labels"],
+                                 "nodes": {p: x for p, x in t["nodes"].items() if x["compatible"]}}
+    return out
+
+
+def build_package_cache(cache_dir: Path, image: str, pkgs: dict, kernel_tree: Path | None,
+                        source_drivers: dict[str, list[str]], vendor: str = "rockchip") -> Path | None:
+    """Fetch and reduce one linux-image package (and its linux-dtb), unless cached."""
+    info = pkgs.get(image)
+    dtb_name = image.replace("linux-image-", "linux-dtb-", 1)
+    dtb = pkgs.get(dtb_name)
+    if info is None or dtb is None:
+        return None
+    out = cache_dir / f"{image}_{info['version']}.json.gz"
+    if out.exists():
+        return out
+    print(f"[armbian] fetching {image} {info['version']}", file=sys.stderr)
+    img_tar = _deb_data(_fetch(APT_POOL + info["filename"]))
+    raw, cfg = _built(img_tar)
+    boards = _boards(_deb_data(_fetch(APT_POOL + dtb["filename"])), vendor)
+    used = {c for b in boards.values() for n in b["nodes"].values() for c in n["compatible"]}
+    drivers = {c: raw[c] for c in used if c in raw}
+    # drivers with no device table: their Kconfig symbol, from the mainline
+    # tree's Makefiles, checked against this kernel's own config
+    if cfg and kernel_tree is not None:
+        for c in used - set(drivers):
+            for f in source_drivers.get(c, []):
+                syms = kconfig_symbols(kernel_tree, f)
+                if syms and all(cfg.get(s) in ("y", "m") for s in syms):
+                    drivers[c] = "config:" + "+".join(syms)
+                    break
+    m = re.search(r"__(\d+\.\d+(?:\.\d+)?(?:-rc\d+)?)-", info["filename"])
+    data = {"schema": SCHEMA, "package": image, "version": info["version"], "kernel": m.group(1) if m else None,
+            "drivers": dict(sorted(drivers.items())), "boards": boards}
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(gzip.compress(json.dumps(data, sort_keys=True, separators=(",", ":")).encode(), mtime=0))
+    print(f"[armbian] wrote {out.name}: {len(boards)} dtbs, {len(drivers)} compatibles built", file=sys.stderr)
+    return out
+
+
+def load(cache_dir: Path, image: str, version: str) -> dict | None:
+    p = cache_dir / f"{image}_{version}.json.gz"
+    return json.loads(gzip.decompress(p.read_bytes())) if p.exists() else None

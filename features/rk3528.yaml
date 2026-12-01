@@ -1,0 +1,70 @@
+# RK3528 feature map.  Same rules as rk3576.yaml:
+#   requires: first label is the feature's own node, the rest may be shared.
+#   any_of: best of several alternative instances.
+#   board_node: any enabled board-level node matching.
+#   "new|old" in a label list = aliases for a label renamed between releases
+#   (run `python -m sbcml lint` to find renames).
+# Labels from the SoC dtsi in arch/arm64/boot/dts/rockchip at v7.3.
+
+soc: rk3528
+title: RK3528
+root_compatible:
+- rockchip,rk3528
+features:
+- id: gpu
+  name: GPU (Mali-450)
+  name_zh: GPU (Mali-450)
+  requires:
+  - gpu
+- id: ethernet
+  name: Ethernet (SoC GMAC)
+  name_zh: 以太网 (SoC GMAC)
+  any_of:
+  - - gmac0
+  - - gmac1
+- id: pcie
+  name: PCIe
+  name_zh: PCIe
+  requires:
+  - pcie
+  - combphy
+- id: usb3
+  name: USB 3
+  name_zh: USB 3
+  requires:
+  - usb_host0_xhci
+  - combphy
+- id: usb2
+  name: USB 2 host
+  name_zh: USB 2 主机
+  requires:
+  - usb_host0_ehci
+  - usb2phy
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - sdhci
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - sdmmc
+- id: sdio_wifi
+  name: SDIO (Wi-Fi)
+  name_zh: SDIO (Wi-Fi 接口)
+  any_of:
+  - - sdio0
+  - - sdio1
+  flags:
+  - needs_firmware
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+- id: adc
+  name: ADC
+  name_zh: ADC
+  requires:
+  - saradc
