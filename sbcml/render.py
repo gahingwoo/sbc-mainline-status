@@ -65,6 +65,9 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "Vendor", "filter_armbian": "Armbian support", "filter_search": "Search",
         "filter_cover": "Mainline covers Armbian", "cover_opts": {"covers": "Covers", "missing": "Missing features", "unknown": "Cannot say"},
         "cov_term": "Mainline covers Armbian",
+        "dt_files": "Device tree files",
+        "dt_files_note": "The files this board's device tree is made of in mainline {tag}, as they #include each other. The number is how many boards on this site use the file; a change to it reaches all of them.",
+        "dt_users": "{n} boards", "dt_shared": "Boards sharing a file", "dt_all_family": "every {soc} board here", "dt_all_family_more": "{n} boards, every {soc} board here among them",
         "compare": "Compare boards", "compare_sub": "Two or three boards side by side, from the same data as their pages.",
         "compare_pick": "Boards", "compare_slot": "Board {n}", "compare_none": "Choose a board",
         "compare_only_diff": "Only show rows that differ", "compare_empty": "Choose at least two boards to compare.",
@@ -268,6 +271,9 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "厂商", "filter_armbian": "Armbian 支持", "filter_search": "搜索",
         "filter_cover": "主线覆盖 Armbian", "cover_opts": {"covers": "已覆盖", "missing": "还差功能", "unknown": "无法判断"},
         "cov_term": "主线覆盖 Armbian",
+        "dt_files": "设备树文件",
+        "dt_files_note": "主线 {tag} 里这块板子的设备树由下面这些文件组成，按 #include 的层次排列。数字是本站有多少块板子用了这个文件；改这个文件，这些板子都会受影响。",
+        "dt_users": "{n} 块板子", "dt_shared": "共用文件的板子", "dt_all_family": "本站所有 {soc} 板子", "dt_all_family_more": "{n} 块板子，包括本站所有 {soc} 板子",
         "compare": "对比板子", "compare_sub": "两三块板子并排看，数据和各板子页面相同。",
         "compare_pick": "板子", "compare_slot": "板子 {n}", "compare_none": "选择板子",
         "compare_only_diff": "只显示不一样的行", "compare_empty": "至少选两块板子才能对比。",
@@ -1501,6 +1507,10 @@ class Site:
             body += self.card("next", t["next_title"], f'<p class="card-note">{e(t["next_note"].format(tag=nx["tag"], latest=self.tag))}</p>'
                               + self.kv([(k, e(v)) for k, v in rows]))
             rail_items.append(("next", t["next_title"]))
+        dtf = self.dt_files(lang, rel, b)
+        if dtf:
+            body += self.card("dt-files", t["dt_files"], dtf)
+            rail_items.append(("dt-files", t["dt_files"]))
         body += self.card("badge", t["badge"], badge)
         # report a problem with this board: each issue form, its board filled in
         def issue(template: str, kind: str) -> str:
@@ -1557,6 +1567,52 @@ class Site:
                          for i, (k, _, html) in enumerate(views))
         return (f'<div class="view-switch" data-views="{e(key)}"><div class="pf-v6-c-toggle-group pf-m-compact" role="group" aria-label="{e(t["view_source"])}">{btns}</div>'
                 f'{panels}</div>')
+
+    def dt_files(self, lang: str, rel: str, b: dict) -> str:
+        """The #include tree (includes.py) and the boards each .dtsi is shared with."""
+        t, users = T[lang], self.d.get("dtsi_users") or {}
+        tree = b.get("includes")
+        if not tree:
+            return ""
+        base = b["dts_url"].replace(b["dts"].removeprefix("arch/arm64/boot/dts/"), "{}")
+        names = {x["id"]: x["model"] or x["id"] for x in self.d["boards"]}
+        family = {x["id"] for x in self.d["boards"] if x["soc_family"] == b["soc_family"]}
+
+        def item(node, top=False):
+            f, kids = node
+            n = len(users.get(f, []))
+            hint = "" if top else f'<span class="meta">{e(t["dt_users"].format(n=n))}</span>'
+            sub = f'<ul class="dt-tree">{"".join(item(k) for k in kids)}</ul>' if kids else ""
+            return f'<li><a href="{e(base.format(f))}"><code>{e(f.rsplit("/", 1)[-1])}</code></a>{hint}{sub}</li>'
+
+        out = (f'<p class="card-note">{e(t["dt_files_note"].format(tag=self.tag))}</p>'
+               f'<ul class="dt-tree dt-root">{item(tree, True)}</ul>')
+        # the boards behind each shared file: those that are not simply every
+        # board of the SoC family (that is what the SoC's own .dtsi is)
+        rows = []
+        seen = set()
+
+        def walk(node):
+            for k in node[1]:
+                f = k[0]
+                u = users.get(f, [])
+                if f not in seen and len(u) > 1:
+                    seen.add(f)
+                    if set(u) == family:
+                        v = e(t["dt_all_family"].format(soc=self.soc_name(b["soc_family"])))
+                    elif set(u) > family:
+                        v = e(t["dt_all_family_more"].format(n=len(u), soc=self.soc_name(b["soc_family"])))
+                    else:
+                        others = [x for x in u if x != b["id"]]
+                        v = t["list_sep"].join(f'<a href="{e(self.href(lang, rel, f"board/{x}/"))}">{e(names.get(x, x))}</a>' for x in others)
+                        if len(others) > 8:  # a long list stays folded until asked for
+                            v = f'<details class="dt-more"><summary>{e(t["dt_users"].format(n=len(others)))}</summary>{v}</details>'
+                    rows.append((f.rsplit("/", 1)[-1], v))
+                walk(k)
+        walk(tree)
+        if rows:
+            out += f'<h3 class="dt-shared">{e(t["dt_shared"])}</h3>' + self.kv(rows)
+        return out
 
     def board_spec(self, b: dict) -> dict:
         return ((self.d.get("soc_spec") or {}).get("socs", {}).get(b["soc_family"]) or {}).get(b["soc"]) or {}

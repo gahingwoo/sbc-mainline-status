@@ -507,6 +507,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
     except Exception as ex:  # noqa: BLE001
         warn(f"KernelCI not read ({type(ex).__name__}); keeping the last results")
         kci = {b["id"]: b["kernelci"] for b in (prev or {}).get("boards", []) if b.get("kernelci")}
+    includes = _includes(cache)  # includes.py, kept apart from the scan
     boards = []
     for soc, res in judged.items():
         fm = feature_maps[soc]
@@ -542,6 +543,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
                 "peripherals": peripherals(dts, present, data),
                 "armbian": sorted(armbian_by_dts.get(dts, []), key=lambda r: r["id"]),
                 "coverage": coverage(feats, armbian_by_dts.get(dts, [])),
+                **({"includes": includes[dts]} if dts in includes else {}),
                 **({"kernelci": kci[Path(dts).stem]} if Path(dts).stem in kci else {}),
             })
 
@@ -566,6 +568,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
         "socs": {soc: fm.get("title", soc.upper()) for soc, fm in feature_maps.items()},
         "soc_support": {soc: soc_support(fm, tags, data, judged[soc]) for soc, fm in feature_maps.items()},
         "soc_spec": _soc_spec(cache),
+        "dtsi_users": _dtsi_users(cache, boards),
         "releases": releases(boards, tags),
         "boards": sorted(boards, key=lambda r: (r["soc_family"], r["id"])),
         "armbian_only": sorted(armbian_only, key=lambda r: r["id"]),
@@ -594,6 +597,26 @@ def coverage(feats: dict, records: list) -> dict:
     return {"state": "missing" if missing else "covers",
             "branches": sorted({br for br, _ in branches}),
             "missing": [{"feature": f, "branches": sorted(b)} for f, b in sorted(missing.items())]}
+
+
+def _includes(cache: Path) -> dict:
+    try:
+        return json.loads((cache / "dts-includes.json").read_text()).get("boards", {})
+    except (OSError, ValueError):
+        return {}
+
+
+def _files(tree: list) -> set:
+    return {tree[0]}.union(*(_files(k) for k in tree[1]))
+
+
+def _dtsi_users(cache: Path, boards: list) -> dict:
+    """Each .dtsi -> the boards on the site whose tree includes it, directly or not."""
+    out: dict[str, list] = {}
+    for b in boards:
+        for f in _files(b["includes"]) - {b["includes"][0]} if b.get("includes") else ():
+            out.setdefault(f, []).append(b["id"])
+    return {f: sorted(v) for f, v in sorted(out.items())}
 
 
 def _soc_spec(cache: Path) -> dict:

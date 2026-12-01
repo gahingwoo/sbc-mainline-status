@@ -64,6 +64,12 @@ def cmd_scan(a: argparse.Namespace) -> int:
             spec_update(ROOT, CACHE)
         except Exception as ex:  # noqa: BLE001 - SoC pages keep the previous spec meanwhile
             warn(f"SoC spec not updated ({type(ex).__name__}: {ex})")
+        # each board's #include tree at the newest release, also apart
+        try:
+            from .includes import update as includes_update
+            includes_update(ROOT, CACHE)
+        except Exception as ex:  # noqa: BLE001 - board pages keep the previous tree meanwhile
+            warn(f"device tree includes not updated ({type(ex).__name__}: {ex})")
     return 0
 
 
