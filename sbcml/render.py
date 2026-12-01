@@ -985,7 +985,7 @@ class Site:
                 f' data-k-armbian="{max([_vkey(v.get("kernel")) for a in b["armbian"] for v in a["branches"].values()] or [-1])}">'
                 f'<td class="pf-v6-c-table__td" data-label="{e(t["col_board"])}"><a href="{e(link)}">{e(b["model"] or b["id"])}</a></td>'
                 f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_soc"])}">{e(b["soc"].upper())}</td>'
-                f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_since"])}">{e(self.since(lang, b["first_tag"], b.get("first_tag_exact")))}</td>'
+                f'<td class="pf-v6-c-table__td" data-label="{e(t["col_since"])}">{e(self.since(lang, b["first_tag"], b.get("first_tag_exact")))}</td>'
                 f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_described"])}">{e(t["of"].format(a=described, b=relevant))}</td>'
                 f'<td class="pf-v6-c-table__td" data-label="{e(t["col_armbian"])}">{self.armbian_summary(lang, b["armbian"])}</td></tr>')
         def sort_th(col, key, first=False):
@@ -1083,7 +1083,9 @@ class Site:
                 f'<tr class="pf-v6-c-table__tr">'
                 f'<th class="pf-v6-c-table__th feature-name" scope="row">{e(fname(f, lang))}{hint_html}</th>'
                 f'<td class="pf-v6-c-table__td nowrap-md level-{e(lvl)}" data-label="{e(self.tag)}">'
-                f'{f"""<span class="status-icon">{LEVEL_ICON[lvl]}</span>""" if lvl in LEVEL_ICON else ""}{e(t["levels"][lvl])}</td>'
+                # icon and word in one box: a stacked (phone) table cell lays
+                # out each child separately and split them apart
+                f'<span class="level-text">{f"""<span class="status-icon">{LEVEL_ICON[lvl]}</span>""" if lvl in LEVEL_ICON else ""}{e(t["levels"][lvl])}</span></td>'
                 f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_from"])}">{e(self.since(lang, st["since"]))}</td>'
                 f'<td class="pf-v6-c-table__td history" data-label="{e(t["col_history"])}">{e(history)}</td></tr>')
             if lvl == "partial":

@@ -192,8 +192,26 @@
       marker.classList.add('is-on');
     }
     var spyTicking = false;
+    // a click lights its item at once and holds it while the page scrolls
+    // there, instead of the spy walking through every section on the way
+    var pinned = -1, pinnedUntil = 0;
+    jumpList.addEventListener('click', function (ev) {
+      var li = ev.target.closest('.pf-v6-c-jump-links__item');
+      if (!li) return;
+      pinned = items.indexOf(li); pinnedUntil = Date.now() + 1200;
+      spy();
+    });
     function spy() {
       spyTicking = false;
+      if (pinned >= 0 && Date.now() < pinnedUntil) {
+        items.forEach(function (li, i) {
+          li.classList.toggle('pf-m-current', i === pinned);
+          if (i === pinned) li.setAttribute('aria-current', 'location'); else li.removeAttribute('aria-current');
+        });
+        placeMarker(items[pinned]);
+        keepInView(items[pinned]);
+        return;
+      }
       var mark = viewportTop() + 96, current = -1;
       for (var i = 0; i < targets.length; i++) {
         if (targets[i] && targets[i].getBoundingClientRect().top <= mark) current = i;
