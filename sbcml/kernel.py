@@ -30,6 +30,11 @@ SPARSE = [
     # Allwinner H5 boards share their tree with H3 ones under arch/arm
     "/arch/arm/boot/dts/sunxi-*.dtsi",
     "/arch/arm/boot/dts/**/sunxi-*.dtsi",
+    # Raspberry Pi 3 and 4: the arm64 tree includes the whole 32-bit one
+    "/arch/arm/boot/dts/bcm2*",
+    "/arch/arm/boot/dts/**/bcm2*",
+    "/arch/arm/boot/dts/bcm283x*",
+    "/arch/arm/boot/dts/**/bcm283x*",
     "/drivers/**/*.c",
     "/sound/**/*.c",
     # some match tables live in headers (onboard_usb_dev.h: the USB hubs)

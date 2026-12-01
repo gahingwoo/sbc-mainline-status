@@ -8,12 +8,15 @@ page is generated from the kernel source tree, armbian/build and a few public
 services; nothing on it is maintained by hand except the list of which device
 tree nodes make up each feature (`features/`).
 
-Boards covered: every arm64 board in mainline's `rockchip/` and `allwinner/`
-device tree directories (Rockchip PX30, RK3308, RK3326, RK3328, RK3368,
-RK3399, RK3528, RK3562, RK3566, RK3568, RK3576, RK3588; Allwinner A64, H5,
-H6, H616/H618/H700, A100/A133, A523/A527/T527/H728). Phones, tablets, laptops
-and handheld consoles are left out where their own tree says so
-(`chassis-type`).
+Boards covered: every arm64 board in mainline's `rockchip/`, `allwinner/`,
+`amlogic/` and `broadcom/` device tree directories (Rockchip PX30, RK3308,
+RK3326, RK3328, RK3368, RK3399, RK3528, RK3562, RK3566, RK3568, RK3576,
+RK3588; Allwinner A64, H5, H6, H616/H618/H700, A100/A133,
+A523/A527/T527/H728; Amlogic, 18 SoC families; Broadcom BCM2837, BCM2711,
+BCM2712, the Raspberry Pi 3, 4 and 5). Phones, tablets, laptops and handheld
+consoles are left out: by their own `chassis-type`, or, in older trees that do
+not set it, because the tree describes a battery, a game controller or a
+screen made for the device.
 
 ## What "described" means
 
@@ -47,8 +50,12 @@ over the last 30 days: the one sign on the site that a board runs.
 - **A SoC**: when each feature's node entered the SoC device tree and when a
   driver first claimed it, then all its boards against all its features, on
   mainline or on any Armbian branch.
-- **A vendor** (Rockchip, Allwinner): its SoCs, and every feature compared
-  across them.
+- **A vendor** (Rockchip, Allwinner, Amlogic, Broadcom): its SoCs, and every
+  feature compared across them. Most Raspberry Pi users run the Raspberry Pi
+  kernel; the Broadcom page says so, and covers mainline only.
+- **Compare boards**: two or three side by side, on mainline or an Armbian
+  branch, from a compare list kept in the browser.
+- **Data and badges**: the README badge, feeds and data files.
 - **Find a board**: a few questions (kernel, Armbian, features, SoC), then the
   boards that fit. With an Armbian kernel asked for, features are checked on
   that kernel's own tree. The answers stay in the page address.

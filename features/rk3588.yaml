@@ -178,3 +178,8 @@ features:
     name: ADC
     name_zh: ADC
     requires: [saradc]
+
+  - id: rng
+    name: Hardware RNG
+    name_zh: 硬件随机数
+    requires: ["/rng@fe378000"]

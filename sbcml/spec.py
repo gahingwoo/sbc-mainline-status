@@ -103,6 +103,9 @@ def soc_spec(tree: dict, fm: dict, idx: dict, soc_paths: set, enabled: set | Non
                 caches.setdefault(nxt, {"level": lvl, "size": _u32(c["cache-size"]), "count": 1, "node": nxt, "core": None})
             nxt = by_ph.get(_u32(c["next-level-cache"])) if "next-level-cache" in c else None
 
+    # every kind of controller the SoC's tree has, enabled anywhere or not
+    present = sorted({k for p in soc_paths if (n := nodes.get(p)) and "@" in p.rsplit("/", 1)[-1]
+                      and "syscon" not in n["compatible"] and (k := classify(n["compatible"], idx, p))})
     # controllers of the SoC, by what their binding says they are
     kinds: dict[str, list[str]] = {}
     for p in sorted(soc_paths):
@@ -128,7 +131,7 @@ def soc_spec(tree: dict, fm: dict, idx: dict, soc_paths: set, enabled: set | Non
             "cache": _group(caches.values()),
             "gpu": gpu, "npu": {"cores": len(npu), "node": npu[0]} if npu else None,
             "count": {k: {"count": len(v), "nodes": v} for k, v in kinds.items() if k not in ("npu", "pcie")},
-            "pcie": pcie}
+            "pcie": pcie, "present": present}
 
 
 MODE_MBPS = [(r"^(rgmii|gmii|sgmii|1000base)", 1000), (r"^(rmii|mii)$", 100), (r"^2500base|^2500", 2500),

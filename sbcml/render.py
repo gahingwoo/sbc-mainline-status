@@ -110,7 +110,7 @@ T = {
         "compare_this": "Compare with other boards", "compare_sec": {"summary": "Summary", "chip": "SoC", "features": "Features in mainline {tag}", "armbian": "Armbian"},
         "cl_add": "Add to compare", "cl_added": "In the compare list", "cl_col": "Compare",
         "cl_tray": "{n} of 3 boards to compare: {names}", "cl_go": "Compare", "cl_clear": "Clear", "cl_full": "The compare list holds three boards.",
-        "compare_since": "since {tag}", "compare_branches": "Branches", "compare_not_listed": "not listed for this SoC", "compare_no_branch": "Armbian {branch}: no device tree for this board", "compare_sec_branch": "Features on Armbian {branch}",
+        "compare_since": "since {tag}", "compare_branches": "Branches", "compare_not_listed": "not listed for this SoC", "compare_no_controller": "no such controller in this SoC's device tree", "compare_no_branch": "Armbian {branch}: no device tree for this board", "compare_sec_branch": "Features on Armbian {branch}",
         "meta_compare": "Compare single-board computers side by side: SoC, mainline Linux support per feature, Armbian.",
         "spec": "SoC spec",
         "spec_note": "Read from the device trees in mainline {tag}: CPU and caches from the cpu nodes and their OPP tables (from {board} and the others of each SoC); the rest counts controllers that at least one board with that SoC enables. A dash means the trees have no such node: the chip may have it, the kernel does not describe it yet. Hover a value for the nodes it came from. Process, memory and power are not in the kernel, so not here.",
@@ -356,7 +356,7 @@ T = {
         "compare_this": "和其他板子对比", "compare_sec": {"summary": "概要", "chip": "芯片", "features": "主线 {tag} 的功能", "armbian": "Armbian"},
         "cl_add": "加入对比", "cl_added": "已在对比清单", "cl_col": "对比",
         "cl_tray": "对比清单 {n}/3：{names}", "cl_go": "对比", "cl_clear": "清空", "cl_full": "对比清单最多放三块板子。",
-        "compare_since": "{tag} 起", "compare_branches": "分支", "compare_not_listed": "这颗芯片的功能表里没有这项", "compare_no_branch": "Armbian {branch} 没有这块板子的设备树", "compare_sec_branch": "Armbian {branch} 的功能",
+        "compare_since": "{tag} 起", "compare_branches": "分支", "compare_not_listed": "这颗芯片的功能表里没有这项", "compare_no_controller": "这颗芯片的设备树里没有这种控制器", "compare_no_branch": "Armbian {branch} 没有这块板子的设备树", "compare_sec_branch": "Armbian {branch} 的功能",
         "meta_compare": "把单板电脑并排对比：芯片、每个功能的主线 Linux 支持、Armbian。",
         "spec": "芯片规格",
         "spec_note": "从主线 {tag} 的设备树读出：CPU 和缓存来自 cpu 节点和它们的 OPP 表（每颗芯片取 {board} 等板子的设备树），其余是至少一块用这颗芯片的板子启用了的控制器个数。“—”表示设备树里没有这样的节点：芯片可能有，只是内核还没描述。鼠标停在数值上可以看到它来自哪些节点。制程、内存、功耗不在内核里，所以这里没有。",
@@ -615,7 +615,8 @@ FINDER_NEEDS = [
 # Allwinner's and Amlogic's names do not sort by age: newest first by year.
 AW_YEAR = {"a523": 2023, "h616": 2020, "a100": 2020, "h6": 2017, "h5": 2016, "a64": 2015,
            "a9": 2025, "s7d": 2025, "s7": 2025, "s6": 2025, "a5": 2024, "a4": 2024, "c3": 2023, "t7": 2022, "s4": 2022,
-           "a1": 2020, "sm1": 2019, "g12b": 2019, "g12a": 2018, "axg": 2017, "gxm": 2016, "gxlx": 2016, "gxl": 2016, "gxbb": 2015}
+           "a1": 2020, "sm1": 2019, "g12b": 2019, "g12a": 2018, "axg": 2017, "gxm": 2016, "gxlx": 2016, "gxl": 2016, "gxbb": 2015,
+           "bcm2712": 2023, "bcm2711": 2019, "bcm2837": 2016}
 
 
 def _text_w(text: str) -> int:
@@ -623,6 +624,12 @@ def _text_w(text: str) -> int:
     widths, rounded): narrow letters, wide ones, the rest."""
     narrow, wide = set("fijlrtI.,:;!|()[]/ 1"), set("mwMW@%")
     return int(sum(4 if c in narrow else 10 if c in wide else 7 for c in text)) + 10
+
+
+# controller kinds spec.py tells apart (derive.classify); a feature of another
+# kind (rtc, thermal) is never said to be missing from a tree
+KIND_NAMES = {"hdmi", "hdmi_rx", "dp", "dsi", "gpu", "npu", "vdec", "venc", "camera", "ethernet", "pcie", "sata",
+              "usb3", "usb2", "usb_otg", "mmc", "ufs", "adc", "rng", "thermal"}
 
 
 def badge_svg(label: str, value: str, title: str) -> str:
@@ -1968,12 +1975,18 @@ class Site:
             rec = max(b["armbian"], key=lambda a: sum(1 for v in a["branches"].values() if v.get("features")), default=None)
             arm = {br: {"f:" + k: v for k, v in merged(bv["features"]).items()} for br, bv in (rec or {}).get("branches", {}).items() if bv.get("features")}
             armv = {br: bool(bv.get("vendor_kernel")) for br, bv in (rec or {}).get("branches", {}).items() if bv.get("features")}
-            out[b["id"]] = {"arm": arm, "armv": armv, "name": b["model"] or b["id"], "soc": b["soc"].upper(), "maker": VENDOR_NAMES.get(self.soc_vendor(b["soc_family"]), ""),
+            # features this SoC's map lacks because its tree has no such controller
+            present = set(self.board_spec(b).get("present") or [])
+            kind_of = {"emmc": "mmc", "sd": "mmc", "sd_sdio": "mmc", "sdio_wifi": "mmc", "edp": "dp", "hdmi1": "hdmi",
+                       "pcie2": "pcie", "pcie3": "pcie"}
+            nc = sorted("f:" + k for k in fnames if k not in lv and present and kind_of.get(k, k) not in present
+                        and kind_of.get(k, k) in KIND_NAMES)
+            out[b["id"]] = {"nc": nc, "arm": arm, "armv": armv, "name": b["model"] or b["id"], "soc": b["soc"].upper(), "maker": VENDOR_NAMES.get(self.soc_vendor(b["soc_family"]), ""),
                             "url": self.page_path(lang, f"board/{b['id']}/"), "cells": cells, "levels": levels}
         secs = [{"key": k, "title": t["compare_sec"][k].format(tag=self.tag), "rows": [[rk, rl] for rk, rl in v]} for k, v in rows.items()]
         return {"sections": secs, "boards": out, "icons": LEVEL_ICON,
                 "levels": {k: v or t["no_node"] for k, v in t["levels"].items()}, "since": t["compare_since"],
-                "not_listed": t["compare_not_listed"], "no_branch": t["compare_no_branch"], "na": t["vs_na"],
+                "not_listed": t["compare_not_listed"], "no_controller": t["compare_no_controller"], "no_branch": t["compare_no_branch"], "na": t["vs_na"],
                 "sec_branch": t["compare_sec_branch"]}
 
     def compare(self, lang: str) -> None:

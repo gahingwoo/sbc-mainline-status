@@ -197,6 +197,8 @@ def classify(compatibles: list[str], idx: dict[str, str], path: str = "") -> str
         return "ufs"
     if top == "spi" and any(k in c for k in ("sfc", "qspi", "fspi")):
         return "spi_flash"
+    if "v3d" in b.rsplit("/", 1)[-1]:
+        return "gpu"  # Broadcom's V3D: Pi 3's binding sits under display/
     if top == "display":
         if "hdmi" in b or "hdmi" in c:
             return "hdmi_rx" if ("receiver" in c or "hdmirx" in c or "hdmi-rx" in c or "/media/" in b) else "hdmi"
@@ -220,7 +222,8 @@ def classify(compatibles: list[str], idx: dict[str, str], path: str = "") -> str
             return "usb3"
         if any(k in c for k in ("ehci", "ohci")):
             return "usb2"
-        return "usb_otg" if any(k in c for k in ("musb", "dwc2", "otg")) else None
+        # DWC2 by its binding too: Pi 3's brcm,bcm2835-usb says nothing itself
+        return "usb_otg" if any(k in c for k in ("musb", "dwc2", "otg")) or "dwc2" in b else None
     if top == "pci":
         return None if c.endswith("-ep") or "-ep " in c or name.endswith("-ep") else "pcie"
     if top == "ata":
@@ -504,7 +507,9 @@ def soc_nodes(boards: list[dict]) -> set[str]:
     return {p for p, c in n.items() if c * 2 > len(boards)}
 
 
-FAMILY_RE = re.compile(r"^(meson|amlogic)-([a-z0-9]+)-")
+FAMILY_RE = re.compile(r"^(?:(?:meson|amlogic)-([a-z0-9]+)|(bcm\d{4}))-")
+# a vendor directory's compatible prefix where it differs from the directory
+COMPAT_PREFIX = {"broadcom": "brcm"}
 
 
 def run_emit(root: Path, cache: Path, vendor: str) -> int:
@@ -523,8 +528,9 @@ def run_emit(root: Path, cache: Path, vendor: str) -> int:
     for dts, b in latest["boards"].items():
         m = FAMILY_RE.match(Path(dts).stem)
         if dts.startswith(vendor + "/") and m and is_sbc(b):
-            fams.setdefault(m.group(2), []).append(dts)
-    vend = {f: {c for d in ds for c in latest["boards"][d]["root_compatible"] if c.startswith(vendor + ",")} for f, ds in fams.items()}
+            fams.setdefault(m.group(1) or m.group(2), []).append(dts)
+    prefix = COMPAT_PREFIX.get(vendor, vendor)
+    vend = {f: {c for d in ds for c in latest["boards"][d]["root_compatible"] if c.startswith(prefix + ",")} for f, ds in fams.items()}
     for fam, dtss in sorted(fams.items()):
         others = set().union(*(v for f, v in vend.items() if f != fam))
         roots = sorted(vend[fam] - others)

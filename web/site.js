@@ -991,7 +991,7 @@
   function cell(b, key) {
     if (key.indexOf('f:') !== 0) return b.cells[key];
     var v = b.levels[key];
-    if (!v) return '<span class="hint">' + data.not_listed + '</span>';
+    if (!v) return '<span class="hint">' + ((b.nc || []).indexOf(key) !== -1 ? data.no_controller : data.not_listed) + '</span>';
     if (source !== 'mainline') {
       var l = level(b, key);
       if (l === null) return '<span class="hint">' + data.no_branch.replace('{branch}', source) + '</span>';
