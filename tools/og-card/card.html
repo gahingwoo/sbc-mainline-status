@@ -1,0 +1,21 @@
+<!-- Source of web/og-card.png, the 1200x630 link preview card. Static on purpose: no counts that go stale. Open it from this folder and screenshot at 1200x630 to regenerate. -->
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: "RHD"; src: url("../../web/patternfly/assets/fonts/RedHatDisplay/RedHatDisplayVF.woff2"); font-weight: 300 900; }
+@font-face { font-family: "RHT"; src: url("../../web/patternfly/assets/fonts/RedHatText/RedHatTextVF.woff2"); font-weight: 300 700; }
+html, body { margin: 0; }
+body { width: 1200px; height: 630px; background: #f2f2f2; display: flex; align-items: center; justify-content: center; font-family: "RHT", "PingFang SC", sans-serif; color: #151515; }
+.card { box-sizing: border-box; width: 1104px; height: 534px; background: #fff; border: 1px solid #c7c7c7; border-radius: 24px; padding: 56px 72px 52px; display: flex; flex-direction: column; }
+.brand { display: flex; align-items: center; gap: 18px; font-size: 26px; color: #4d4d4d; }
+.brand img { width: 52px; height: 52px; border-radius: 50%; }
+h1 { font-family: "RHD", sans-serif; font-weight: 400; font-size: 84px; letter-spacing: -0.5px; margin: 40px 0 18px; }
+p { margin: 0; font-size: 32px; line-height: 1.4; color: #292929; }
+p.zh { white-space: nowrap; font-size: 27px; color: #4d4d4d; margin-top: 12px; }
+.foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 24px; color: #4d4d4d; }
+.bar { height: 6px; width: 120px; border-radius: 3px; background: #0066cc; }
+</style></head><body><div class="card">
+<div class="brand"><img src="../../web/avatar.png" alt="">gahingwoo.com</div>
+<h1>SBC Mainline</h1>
+<p>Which features mainline Linux describes for each board, since which release, and what Armbian ships.</p>
+<p class="zh">每块板子在主线 Linux 里有哪些功能、从哪个版本起，Armbian 又提供什么。</p>
+<div class="foot"><span>sbc-mainline.gahingwoo.com</span><span class="bar"></span></div>
+</div></body></html>

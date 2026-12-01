@@ -33,7 +33,14 @@ T = {
         "compare_note": "Each feature across every {vendor} SoC: the release whose SoC device tree first has its node, Not yet if the SoC has the hardware but mainline has no node, blank if the feature does not apply.",
         "vendor_sub": "{n} SoCs, {b} boards, mainline {tag}",
         "vendor_note": "Every {vendor} SoC with boards in mainline Linux. Open one for the support table and every board against every feature.",
-        "col_boards_n": "Boards in mainline", "col_armbian_n": "Supported by Armbian", "col_first": "First board in mainline", "nav_elsewhere": "Elsewhere", "author": "Author", "lang_dialog": "Display language", "search_web": "Search the web", "select": "Select", "cancel": "Cancel", "close": "Close", "github_repo": "Source on GitHub", "contact": "Contact", "source": "Source",
+        "col_boards_n": "Boards in mainline", "col_armbian_n": "Supported by Armbian", "col_first": "First board in mainline", "nav_elsewhere": "Elsewhere", "author": "Author", "meta_board": "{model} ({soc}): {n} of {total} features described in mainline {tag}, in mainline since {since}.",
+        "meta_armbian": " Armbian: {branches}.",
+        "meta_soc": "{name}: {n} boards in mainline {tag}. Which features each one describes and since which release, beside what Armbian's kernels ship.",
+        "meta_vendor": "{name}: {n} SoCs and {b} boards in mainline {tag}, compared feature by feature.",
+        "meta_releases": "What each mainline kernel release from v6.1 to {tag} added for these boards: new boards, and features newly described.",
+        "meta_finder": "Find a single-board computer by the features mainline Linux describes for it.",
+        "meta_about": "How SBC Mainline judges a feature: the board's device tree compiled as the kernel builds it, and an in-tree driver for every node.",
+        "lang_dialog": "Display language", "search_web": "Search the web", "select": "Select", "cancel": "Cancel", "close": "Close", "github_repo": "Source on GitHub", "contact": "Contact", "source": "Source",
         "foot_pages": "Pages", "foot_data": "Data", "foot_about": "Which features the mainline kernel describes, board by board, generated from the kernel source and armbian/build.",
         "foot_write": "Write about any of it, including to say that something here is wrong.",
         "copyright": "Copyright", "view_source": "View page source", "about_site": "About this site",
@@ -152,7 +159,14 @@ T = {
         "compare_note": "每个功能在每款 {vendor} SoC 上的情况：SoC 设备树从哪个版本开始有它的节点；硬件有但主线还没有节点的写还没有；不适用的留空。",
         "vendor_sub": "{n} 款 SoC，{b} 块板子，主线 {tag}",
         "vendor_note": "主线 Linux 里有板子的每一款 {vendor} SoC。点开一款可以看到它的支持表，以及每块板子的每个功能。",
-        "col_boards_n": "主线里的板子", "col_armbian_n": "Armbian 支持的", "col_first": "最早进入主线的板子", "nav_elsewhere": "其他", "author": "作者主页", "lang_dialog": "显示语言", "search_web": "在网上搜索", "select": "选择", "cancel": "取消", "close": "关闭", "github_repo": "GitHub 上的源代码", "contact": "联系", "source": "源代码",
+        "col_boards_n": "主线里的板子", "col_armbian_n": "Armbian 支持的", "col_first": "最早进入主线的板子", "nav_elsewhere": "其他", "author": "作者主页", "meta_board": "{model}（{soc}）：主线 {tag} 描述了 {total} 项功能里的 {n} 项，{since} 起进入主线。",
+        "meta_armbian": "Armbian：{branches}。",
+        "meta_soc": "{name}：主线 {tag} 里有 {n} 块板子。每块板子描述了哪些功能、从哪个版本开始，以及 Armbian 内核带的情况。",
+        "meta_vendor": "{name}：主线 {tag} 里有 {n} 款 SoC、{b} 块板子，按功能逐项对比。",
+        "meta_releases": "从 v6.1 到 {tag}，每个主线内核版本给这些板子带来了什么：新板子，以及新描述的功能。",
+        "meta_finder": "按主线 Linux 描述的功能找单板电脑。",
+        "meta_about": "SBC Mainline 怎么判断一个功能：像内核构建那样编译板子的设备树，并且每个节点都有内核里的驱动匹配。",
+        "lang_dialog": "显示语言", "search_web": "在网上搜索", "select": "选择", "cancel": "取消", "close": "关闭", "github_repo": "GitHub 上的源代码", "contact": "联系", "source": "源代码",
         "foot_pages": "页面", "foot_data": "数据", "foot_about": "按板子列出主线内核描述了哪些功能，由内核源码和 armbian/build 自动生成。",
         "foot_write": "关于这里的任何内容都欢迎来信，包括指出哪里写错了。",
         "copyright": "版权所有", "view_source": "查看页面源代码", "about_site": "关于本站",
@@ -322,6 +336,10 @@ ICON_GLOBE = _SORT["globe"]
 ICON_CHECK = _SORT["check"]
 # Each language named in itself, as Cockpit's display language dialog does.
 LANG_NAMES = {"en": "English", "zh": "简体中文"}
+# Where the site is published: link previews, canonical links and the sitemap
+# need absolute addresses.
+SITE_URL = "https://sbc-mainline.gahingwoo.com/"
+OG_CARD = ("assets/og-card.png", 1200, 630)
 # PatternFly 6 expandable nav: a down chevron, turned -180deg when open.
 ICON_NAV_TOGGLE = _SORT["angle-down"]
 VENDOR_NAMES = {"rockchip": "Rockchip", "allwinner": "Allwinner", "amlogic": "Amlogic"}
@@ -599,7 +617,35 @@ class Site:
 </div>
 """
 
-    def shell(self, lang: str, rel: str, title: str, body: str, rail: str = "", doc: bool = True, description: str = "") -> str:
+    def meta(self, lang: str, rel: str, title: str, description: str, image: tuple | None) -> str:
+        """Search engines and link previews (Discord, Telegram, X, Slack...):
+        absolute addresses, this page in each language, and a card image."""
+        url = SITE_URL + self.page_path(lang, rel)
+        alts = "".join(f'<link rel="alternate" hreflang="{"zh-Hans" if l == "zh" else "en"}" href="{e(SITE_URL + self.page_path(l, rel))}">\n'
+                       for l in LANGS)
+        alts += f'<link rel="alternate" hreflang="x-default" href="{e(SITE_URL + self.page_path("en", rel))}">\n'
+        if image is None:  # the site's own card, wide
+            image = (SITE_URL + OG_CARD[0], OG_CARD[1], OG_CARD[2], T[lang]["site"])
+        src, w, h, alt = image
+        card = "summary_large_image" if w >= 600 else "summary"
+        loc = {"en": "en_US", "zh": "zh_CN"}
+        return (f'<meta name="description" content="{e(description)}">\n'
+                f'<link rel="canonical" href="{e(url)}">\n{alts}'
+                f'<meta property="og:type" content="website">\n'
+                f'<meta property="og:site_name" content="{e(T[lang]["site"])}">\n'
+                f'<meta property="og:title" content="{e(title)}">\n'
+                f'<meta property="og:description" content="{e(description)}">\n'
+                f'<meta property="og:url" content="{e(url)}">\n'
+                f'<meta property="og:locale" content="{loc[lang]}">\n'
+                f'<meta property="og:locale:alternate" content="{loc["zh" if lang == "en" else "en"]}">\n'
+                f'<meta property="og:image" content="{e(src)}">\n'
+                f'<meta property="og:image:width" content="{w}">\n<meta property="og:image:height" content="{h}">\n'
+                f'<meta property="og:image:alt" content="{e(alt)}">\n'
+                f'<meta name="twitter:card" content="{card}">\n'
+                f'<meta name="theme-color" content="#0066cc">')
+
+    def shell(self, lang: str, rel: str, title: str, body: str, rail: str = "", doc: bool = True, description: str = "",
+              image: tuple | None = None) -> str:
         t = T[lang]
         other = "zh" if lang == "en" else "en"
         other_href = self.up(lang, rel) + self.page_path(other, rel)
@@ -612,8 +658,7 @@ class Site:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full_title)}</title>
-<meta name="description" content="{e(description or t['home_lead'])}">
-<link rel="alternate" hreflang="{other}" href="{e(other_href)}">
+{self.meta(lang, rel, title, description or t['home_lead'], image)}
 <link rel="icon" href="{e(self.asset(lang, rel, 'avatar.png'))}" type="image/png">
 <link rel="apple-touch-icon" href="{e(self.asset(lang, rel, 'apple-touch-icon.png'))}">
 <script>
@@ -992,8 +1037,17 @@ class Site:
         if notes:
             body += self.card("notes", t["notes"], f'<p class="card-note">{e(t["partial_notes"].format(tag=self.tag))}</p><ul>{"".join(notes)}</ul>')
             rail_items.append(("notes", t["notes"]))
+        feats = b["features"]
+        desc = t["meta_board"].format(model=title, soc=b["soc"].upper(), tag=self.tag, since=b["first_tag"],
+                                      n=sum(1 for v in feats.values() if v["level"] == "described"), total=len(feats))
+        branches = {br: (v.get("kernel") or "") for r in b.get("armbian") or [] for br, v in r.get("branches", {}).items()}
+        if branches:
+            bl = branch_list(branches)
+            desc += t["meta_armbian"].format(branches=bl.replace(", ", "，") if lang == "zh" else bl)
+        # Armbian's photo of the board makes the card when there is one.
+        image = (photo, 272, 153, title) if photo else None
         self.write(lang, rel, self.shell(lang, rel, title, body, rail=self.rail(lang, rail_items),
-                                         description=f"{title}: mainline Linux and Armbian feature status"))
+                                         description=desc, image=image))
 
     def armbian_matrix(self, lang: str, rel: str, branch: str, boards: list, feats: list, head_cells: str) -> str:
         """The SoC matrix again, from one Armbian branch's own kernel package."""
@@ -1081,7 +1135,8 @@ class Site:
                     + self.card("soc-support", t["soc_support"], support)
                     + self.card("boards", t["boards"], table, str(len(boards))))
         items = ([] if soc == "other" else [("soc-support", t["soc_support"])]) + [("boards", t["boards"])]
-        self.write(lang, rel, self.shell(lang, rel, name, body, rail=self.rail(lang, items)))
+        self.write(lang, rel, self.shell(lang, rel, name, body, rail=self.rail(lang, items),
+                                         description=t["meta_soc"].format(name=name, n=len(boards), tag=self.tag)))
 
     def finder(self, lang: str) -> None:
         """A PatternFly wizard that narrows the board list. Everything is
@@ -1140,7 +1195,7 @@ class Site:
 </div>
 <noscript><p>{e(t['finder_nojs'])}</p></noscript>"""
         body = self.head(t["finder"], "", t["finder_sub"]) + f'<section class="section"><div class="pf-v6-c-card finder-card">{wizard}</div></section>'
-        self.write(lang, rel, self.shell(lang, rel, t["finder"], body))
+        self.write(lang, rel, self.shell(lang, rel, t["finder"], body, description=t["meta_finder"]))
 
     def releases(self, lang: str) -> None:
         t, rel = T[lang], "releases/"
@@ -1175,7 +1230,8 @@ class Site:
             rail.append((cid, r["tag"]))
         body = (self.head(t["releases"], t["releases_sub"].format(n=len(cards), tag=self.tag), t["releases_note"])
                 + "".join(cards))
-        self.write(lang, rel, self.shell(lang, rel, t["releases"], body, rail=self.rail(lang, rail)))
+        self.write(lang, rel, self.shell(lang, rel, t["releases"], body, rail=self.rail(lang, rail),
+                                         description=t["meta_releases"].format(tag=self.tag)))
 
     def vendor(self, lang: str, vendor: str, socs: list[str]) -> None:
         t, rel = T[lang], f"vendor/{vendor}/"
@@ -1228,7 +1284,8 @@ class Site:
                 + self.card("socs", t["nav_socs"], table, str(len(socs)))
                 + self.card("compare", t["compare_socs"], compare))
         self.write(lang, rel, self.shell(lang, rel, vname, body,
-                                         rail=self.rail(lang, [("socs", t["nav_socs"]), ("compare", t["compare_socs"])])))
+                                         rail=self.rail(lang, [("socs", t["nav_socs"]), ("compare", t["compare_socs"])]),
+                                         description=t["meta_vendor"].format(name=vname, n=len(socs), b=total, tag=self.tag)))
 
     def about(self, lang: str) -> None:
         t, rel, d = T[lang], "about/", self.d
@@ -1252,7 +1309,8 @@ class Site:
         body = self.head(t["about_title"]) + self.card("rules", t["rules"], rules) \
             + self.card("sources", t["sources"], sources) + self.card("data", t["data"], self.kv(data_rows))
         self.write(lang, rel, self.shell(lang, rel, t["about_title"], body,
-                                         rail=self.rail(lang, [("rules", t["rules"]), ("sources", t["sources"]), ("data", t["data"])])))
+                                         rail=self.rail(lang, [("rules", t["rules"]), ("sources", t["sources"]), ("data", t["data"])]),
+                                         description=t["meta_about"]))
 
     def build(self) -> int:
         if self.out.exists():
@@ -1275,8 +1333,25 @@ class Site:
             for b in self.d["boards"]:
                 self.board(lang, b)
             n += 4 + len(self.d["features"]) + len(self.d["boards"]) + len(self.vendors())
+        self.sitemap()
         (self.out / ".nojekyll").write_text("")
         return n
+
+    def sitemap(self) -> None:
+        """sitemap.xml lists every page with its other-language twin; robots.txt points to it."""
+        rels = [p.parent.relative_to(self.out).as_posix() for p in sorted(self.out.glob("**/index.html"))]
+        rels = sorted({r[3:] if r.startswith("zh/") else ("" if r in (".", "zh") else r) for r in rels})
+        urls = []
+        for r in rels:
+            rel = r + "/" if r else ""
+            alts = "".join(f'<xhtml:link rel="alternate" hreflang="{"zh-Hans" if l == "zh" else "en"}" href="{e(SITE_URL + self.page_path(l, rel))}"/>'
+                           for l in LANGS)
+            for l in LANGS:
+                urls.append(f"<url><loc>{e(SITE_URL + self.page_path(l, rel))}</loc>{alts}</url>")
+        (self.out / "sitemap.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
+        (self.out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n")
 
 
 def render(root: Path, out: Path, report_url: str | None = None) -> int:
