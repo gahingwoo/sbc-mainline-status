@@ -69,7 +69,7 @@ def _changes(cells: dict, tags: list[str]) -> list[list[str]]:
 def soc_of(root_compatible: list, family: str) -> str:
     """The SoC from the root compatibles: the last match, as they go board ->
     chip -> family, and a reference board's own name can look like a chip's."""
-    return next((m.group(1) or m.group(2) or m.group(3) for c in reversed(root_compatible)
+    return next((m.group(1) or m.group(2) or m.group(3) or m.group(4) for c in reversed(root_compatible)
                  if (m := SOC_COMPAT.fullmatch(c))), family)
 
 
@@ -231,15 +231,37 @@ def soc_support(fm: dict, tags: list[str], data: dict, judged: dict) -> dict:
 # the SoC in a root compatible, not an EVB's own (rockchip,rk3588-evb1-v10):
 # rockchip,rk3588 -> rk3588; allwinner,sun50i-h616 -> h616
 # amlogic,s922x -> s922x (the chip; a family-only board keeps its family)
-SOC_COMPAT = re.compile(r"(?:rockchip,(rk\d{4}[a-z]*|px\d+)|allwinner,sun\d+i-([a-z]\d+[a-z]?)|amlogic,([sat]\d{3,4}[a-z]*\d*))")
+SOC_COMPAT = re.compile(r"(?:rockchip,(rk\d{4}[a-z]*|px\d+)|allwinner,sun\d+i-([a-z]\d+[a-z]?)|amlogic,([sat]\d{3,4}[a-z]*\d*)|brcm,(bcm\d{4}))")
 # Not single-board computers, as the tree itself says (chassis-type); a
 # tree without one counts as a board. Chromebooks, PinePhone, Pinebook,
 # handheld consoles and the like.
 NOT_SBC = {"handset", "tablet", "laptop", "convertible", "watch"}
 
 
+def device_kind(board: dict) -> str | None:
+    """Why a tree is a device, not a board, or None for a board. Its own
+    chassis-type first; then, for older trees that do not set it, what every
+    tree marked handset, tablet or laptop describes: a battery (simple-battery),
+    a game controller (adc-joystick), or a screen made for it (a panel
+    compatible under the device maker's own prefix). A dev board's generic
+    edp-panel is not that."""
+    if board.get("chassis") in NOT_SBC:
+        return board["chassis"]
+    roots = board.get("root_compatible") or []
+    maker = roots[0].split(",", 1)[0] if roots and "," in roots[0] else None
+    comps = {c for n in (board.get("nodes") or {}).values() if n.get("status", "okay") in ("okay", "ok")
+             for c in n.get("compatible", [])}
+    if "simple-battery" in comps:
+        return "battery"
+    if "adc-joystick" in comps:
+        return "gamepad"
+    if maker and any(c.startswith(maker + ",") and "panel" in c for c in comps):
+        return "screen"
+    return None
+
+
 def is_sbc(board: dict) -> bool:
-    return board.get("chassis") not in NOT_SBC
+    return device_kind(board) is None
 
 
 TRUSTED_TIERS = {"1", "1s", "1p", "u", "c", "2", "override"}
@@ -256,7 +278,7 @@ def _unlinked_why(link: dict, uboot: dict, mainline: dict, boards: dict | None =
     d = next((d for d in mainline if Path(d).stem == Path(tree).stem), None) if tree else None
     if d and not is_sbc((boards or {}).get(d, {})):
         # boots a mainline tree that is a laptop or phone (Pinebook, TERES-I)
-        return {"kind": "not_sbc", "tree": d, "chassis": boards[d].get("chassis")}
+        return {"kind": "not_sbc", "tree": d, "chassis": device_kind(boards[d])}
     if d:
         return {"kind": "uboot_tree", "tree": tree}
     return {"kind": "none"}
@@ -454,7 +476,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
             if trees and not sbc_trees and link["tier"] in TRUSTED_TIERS:
                 # paired, but mainline says it is a laptop, phone or tablet:
                 # outside this site, and the table says so
-                chassis = latest["boards"].get(trees[0], {}).get("chassis")
+                chassis = device_kind(latest["boards"].get(trees[0], {}))
                 rec["link"]["why"] = {"kind": "not_sbc", "tree": trees[0], "chassis": chassis}
                 armbian_only.append(rec)
             elif sbc_trees and link["tier"] in TRUSTED_TIERS:
@@ -518,7 +540,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
                 continue  # removed upstream; keep the site about current boards
             b = latest["boards"][dts]
             if not is_sbc(b):
-                continue  # a phone, laptop or tablet by its own chassis-type
+                continue  # a phone, laptop, tablet or handheld (device_kind)
             # in mainline since: the first release with this file, older ones
             # from the listing of each release (history.py); without it, the
             # first scanned tag is only "this or earlier"

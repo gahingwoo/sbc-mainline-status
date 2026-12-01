@@ -147,7 +147,9 @@ T = {
         "not_in_armbian": "Not in Armbian",
         "armbian_only": "In Armbian, not paired with mainline",
         "armbian_only_note": "Armbian builds these, and no mainline device tree could be paired with them. The last column says why: most have a tree of Armbian's own that mainline does not carry; a few boot a mainline tree whose name is not plainly theirs, so they are not paired on a guess.",
-        "col_why": "Why", "chassis": {"handset": "phone or handheld", "tablet": "tablet", "laptop": "laptop", "convertible": "convertible", "watch": "watch"}, "why_own_tree": "Armbian's tree {tree} is not in mainline",
+        "col_why": "Why", "chassis": {"handset": "phone or handheld", "tablet": "tablet", "laptop": "laptop", "convertible": "convertible", "watch": "watch",
+                    "battery": "battery-powered device (its tree describes the battery)", "gamepad": "handheld console (its tree describes a game controller)",
+                    "screen": "device with its own screen (its tree describes a panel made for it)"}, "why_own_tree": "Armbian's tree {tree} is not in mainline",
         "why_uboot_tree": "boots mainline's {tree}, under another name: not paired", "why_none": "no tree named for it",
         "why_not_sbc": "mainline's {tree} is a {chassis}, not a board: outside this site",
         "col_support": "Support", "col_branches": "Branches",
@@ -391,9 +393,11 @@ T = {
         "not_in_armbian": "Armbian 不支持",
         "armbian_only": "Armbian 支持但没有配上主线",
         "armbian_only_note": "Armbian 为这些板子构建镜像，但没有能配上的主线设备树。最后一列写原因：多数是 Armbian 用自己的设备树，主线里没有；少数启动时用的是主线的某个设备树，但名字对不上，不靠猜来配对。",
-        "col_why": "原因", "chassis": {"handset": "手机或掌机", "tablet": "平板", "laptop": "笔记本", "convertible": "二合一", "watch": "手表"}, "why_own_tree": "Armbian 自己的设备树 {tree} 主线里没有",
+        "col_why": "原因", "chassis": {"handset": "手机或掌机", "tablet": "平板", "laptop": "笔记本", "convertible": "二合一", "watch": "手表",
+                    "battery": "带电池的整机（设备树描述了电池）", "gamepad": "游戏掌机（设备树描述了摇杆）",
+                    "screen": "自带屏幕的整机（设备树描述了专为它做的屏）"}, "why_own_tree": "Armbian 自己的设备树 {tree} 主线里没有",
         "why_uboot_tree": "启动用主线的 {tree}，但名字对不上，未配对", "why_none": "没有指定设备树",
-        "why_not_sbc": "主线的 {tree} 标为{chassis}，不是开发板，不在本站范围",
+        "why_not_sbc": "主线的 {tree} 是{chassis}，不是开发板，不在本站范围",
         "col_support": "支持等级", "col_branches": "分支",
         "summary": "概要", "features": "功能", "notes": "备注", "armbian": "Armbian",
         "soc": "SoC", "vendor": "厂商", "dts": "设备树", "since": "进入主线",
@@ -1911,8 +1915,27 @@ class Site:
         page (site.js) only lays them out."""
         t, boards = T[lang], self.d["boards"]
         fnames: dict[str, str] = {}
+        # one row for what maps split differently: RK3588's map has PCIe 3.0
+        # and 2.0 apart, RK3576's one PCIe; side by side they are one row,
+        # the best level among a board's parts (each board page has them apart)
+        merge = {"pcie3": "pcie", "pcie2": "pcie"}
+        rank = {"described": 3, "partial": 2, "disabled": 1, "absent": 0}
+
+        def merged(levels: dict, since: dict | None = None) -> dict:
+            out = {k: v for k, v in levels.items() if k not in merge}
+            parts = [k for k in levels if k in merge or k == "pcie"]
+            if parts:
+                best = max(parts, key=lambda k: rank.get(levels[k], 0))
+                out["pcie"] = levels[best]
+                if since is not None:
+                    since["pcie"] = min((since.get(k) or "" for k in parts if levels[k] == "described" and since.get(k)),
+                                        key=lambda v: _vkey(v), default=since.get(best, ""))
+            return out
         for soc in sorted(self.d["features"], key=soc_order):
             for f in self.d["features"][soc]:
+                if f["id"] in merge:
+                    fnames.setdefault("pcie", "PCIe")
+                    continue
                 # the generic part of a name: "GPU (Mali-G610)" -> "GPU"
                 fnames.setdefault(f["id"], re.sub(r"\s*[（(][^)）]*[)）]$", "", fname(f, lang)) if f["id"] == "gpu" else fname(f, lang))
         rows = {"summary": [("soc", t["soc"]), ("vendor", t["vendor"]), ("since", t["since"]), ("cover", t["cov_term"]), ("kci", t["kci"])],
@@ -1938,11 +1961,12 @@ class Site:
             }
             cells["arm_branches"] = self.armbian_summary(lang, b["armbian"]) if b["armbian"] else ""
             # features: [level, since]; site.js writes the word and icon
-            levels = {"f:" + fid: [st["level"], self.since(lang, st["since"]) if st["level"] == "described" and st.get("since") else ""]
-                      for fid, st in b["features"].items()}
+            since = {fid: st.get("since") for fid, st in b["features"].items() if st["level"] == "described"}
+            lv = merged({fid: st["level"] for fid, st in b["features"].items()}, since)
+            levels = {"f:" + fid: [l, self.since(lang, since[fid]) if l == "described" and since.get(fid) else ""] for fid, l in lv.items()}
             # each Armbian branch's levels, from the record that ships the most trees
             rec = max(b["armbian"], key=lambda a: sum(1 for v in a["branches"].values() if v.get("features")), default=None)
-            arm = {br: {"f:" + k: v for k, v in bv["features"].items()} for br, bv in (rec or {}).get("branches", {}).items() if bv.get("features")}
+            arm = {br: {"f:" + k: v for k, v in merged(bv["features"]).items()} for br, bv in (rec or {}).get("branches", {}).items() if bv.get("features")}
             armv = {br: bool(bv.get("vendor_kernel")) for br, bv in (rec or {}).get("branches", {}).items() if bv.get("features")}
             out[b["id"]] = {"arm": arm, "armv": armv, "name": b["model"] or b["id"], "soc": b["soc"].upper(), "maker": VENDOR_NAMES.get(self.soc_vendor(b["soc_family"]), ""),
                             "url": self.page_path(lang, f"board/{b['id']}/"), "cells": cells, "levels": levels}
