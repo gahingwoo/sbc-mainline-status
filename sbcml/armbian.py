@@ -15,6 +15,7 @@ import json
 import re
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -151,3 +152,49 @@ def kernel_versions(packages_gz: Path) -> dict[str, dict]:
         if cur is None or _vkey(f["Version"]) > _vkey(cur["armbian"]):
             best[name] = {"armbian": f["Version"], "kernel": m.group(1)}
     return best
+
+
+# ------------------------------------------------------------------ u-boot --
+#
+# Boards whose file sets no BOOT_FDT_FILE (Armbian's rockchip64 family lets
+# U-Boot pick the dtb) still name their U-Boot defconfig in BOOTCONFIG, and
+# mainline U-Boot's defconfig names the board's tree in
+# CONFIG_DEFAULT_DEVICE_TREE, by its mainline kernel name since U-Boot builds
+# from the kernel's trees (OF_UPSTREAM). That links the board with no person
+# deciding. A defconfig mainline U-Boot lacks (Armbian carries its own) gives
+# no link.
+
+UBOOT_RAW = "https://raw.githubusercontent.com/u-boot/u-boot/master/configs/{}"
+_DEFCONFIG_RE = re.compile(r"^[A-Za-z0-9_.+-]+_defconfig$")
+
+
+def uboot_default_trees(defconfigs: set[str], cache_file: Path) -> tuple[dict[str, str | None], list[str]]:
+    """defconfig -> its CONFIG_DEFAULT_DEVICE_TREE ("rockchip/rk3399-rock64"),
+    or None when mainline U-Boot has no such defconfig. Looked up again every
+    run; a lookup that fails keeps the answer from cache_file (committed, so
+    a network problem never drops a link)."""
+    try:
+        cached = json.loads(cache_file.read_text())
+    except (OSError, ValueError):
+        cached = {}
+    out, warnings = {}, []
+    for cfg in sorted(defconfigs):
+        if not _DEFCONFIG_RE.match(cfg):
+            continue
+        req = urllib.request.Request(UBOOT_RAW.format(cfg), headers={"User-Agent": "sbc-mainline/0.1"})
+        try:
+            text = urlopen(req, timeout=30).read().decode("utf-8", "replace")
+            m = re.search(r'^CONFIG_DEFAULT_DEVICE_TREE="([^"]+)"', text, re.M)
+            out[cfg] = m.group(1) if m else None
+        except urllib.error.HTTPError as ex:
+            if ex.code == 404:
+                out[cfg] = None  # not in mainline U-Boot: Armbian's own
+            else:
+                out[cfg] = cached.get(cfg)
+                warnings.append(f"U-Boot {cfg}: HTTP {ex.code}; kept the last answer")
+        except Exception as ex:  # noqa: BLE001
+            out[cfg] = cached.get(cfg)
+            warnings.append(f"U-Boot {cfg}: {type(ex).__name__}; kept the last answer")
+    cache_file.parent.mkdir(parents=True, exist_ok=True)
+    cache_file.write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
+    return out, warnings

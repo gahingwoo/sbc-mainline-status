@@ -6,10 +6,17 @@
            Armbian often points at a U-Boot-variant dtb, e.g. rock-4d-spi
   tier 1p  same board name under another SoC prefix of the same family,
            e.g. rk3588s-radxa-e52c vs rk3582-radxa-e52c (unique match only)
-  tier 2   fuzzy: Armbian vendor+board name vs the dts root compatible, only
-           for boards with no BOOT_FDT_FILE.  Written to the pending list;
-           never trusted silently
-  override overrides.yaml, confirmed by a human once (null = not in mainline)
+  tier u   U-Boot: the board's BOOTCONFIG defconfig in mainline U-Boot names
+           its tree in CONFIG_DEFAULT_DEVICE_TREE (armbian.uboot_default_trees),
+           and that tree's name is plainly the board's (names_agree): Armbian
+           often reuses another board's U-Boot
+  tier 2   name: Armbian vendor+board name vs the dts root compatible, only
+           for boards with no BOOT_FDT_FILE, and only when the board's SoC is
+           known and the same, every number in the board's name is in the
+           tree's (orangepi4 is not rk3399-orangepi), and the best candidate
+           is clearly ahead of the next (orangepi3b's v1.1 and v2.1 trees tie,
+           so it links neither)
+  override overrides.yaml, a fact a person stated (null = not in mainline)
 
 Coverage is measured against calibration/armbian-match.yaml (hand-labelled
 truth), and only over boards that really have a mainline dts — a board that
@@ -52,26 +59,78 @@ def _in_scope(info: dict, socs: list[str]) -> bool:
     return any(s in hay for s in socs)
 
 
+SOC_RE = re.compile(r"(rk\d{4}[a-z]?|px\d+)")
+
+
+def board_soc(v: dict) -> str | None:
+    """The board's SoC as Armbian states it: BOOT_SOC, else the SoC suffix of
+    its U-Boot defconfig (rock64-rk3328_defconfig)."""
+    if v.get("BOOT_SOC"):
+        return str(v["BOOT_SOC"]).lower()
+    m = re.search(r"-(rk\d{4}[a-z]?|px\d+)_defconfig$", str(v.get("BOOTCONFIG") or ""))
+    return m.group(1) if m else None
+
+
+def names_agree(board: str, tree_stem: str) -> bool:
+    """The board's own name and a tree's, SoC prefixes aside: every number in
+    the board's name is in the tree's, and the two read alike. Armbian often
+    builds a board with another board's U-Boot (Sige7S with CoolPi 4B's,
+    Panther X2 with ROCK 3C's), so a U-Boot tree only counts when it is
+    plainly this board's."""
+    a = _norm(SOC_RE.sub("", board))
+    b = _norm(SOC_RE.sub("", tree_stem, count=1))
+    return (set(re.findall(r"\d+", a)) <= set(re.findall(r"\d+", b))
+            and SequenceMatcher(None, a, b).ratio() >= 0.8)
+
+
+def _uboot_tree(board: str, v: dict, uboot: dict | None, by_stem: dict[str, str]) -> str | None:
+    tree = (uboot or {}).get(str(v.get("BOOTCONFIG") or ""))
+    if not tree or _stem(tree) not in by_stem or not names_agree(board, _stem(tree)):
+        return None
+    return by_stem[_stem(tree)]
+
+
+def same_soc(a: str, b: str) -> bool:
+    """rk3588s is an rk3588; rk3566 and rk3568 share board files and families."""
+    a, b = a.lower().rstrip("s"), b.lower().rstrip("s")
+    return a == b or {a, b} == {"rk3566", "rk3568"}
+
+
 def _tier2(info: dict, mainline: dict[str, list[str]]) -> tuple[str | None, float]:
     v = info["BOARD_TOP_LEVEL_VARS"]
+    soc = board_soc(v)
+    if not soc:
+        return None, 0.0
     vendor = _norm(str(v.get("BOARD_VENDOR", "")))
     cands = {_norm(info["BOARD"]), _norm(str(v.get("BOARD_NAME", "")))}
     cands |= {c[len(vendor):] for c in list(cands) if vendor and c.startswith(vendor)}
-    best, score = None, 0.0
+    digits = set(re.findall(r"\d+", _norm(info["BOARD"])))
+    scored = []
     for dts, root in mainline.items():
-        if not root:
+        stem = _stem(dts)
+        m = SOC_RE.match(stem)
+        if not root or not m or not same_soc(m.group(1), soc):
+            continue
+        name = SOC_RE.sub("", stem, count=1)
+        if not digits <= set(re.findall(r"\d+", name)):
             continue
         cvendor, _, model = root[0].partition(",")
         targets = {_norm(model), _norm(cvendor + model)}
-        s = max(SequenceMatcher(None, a, b).ratio() for a in cands if a for b in targets)
+        sc = max(SequenceMatcher(None, a, b).ratio() for a in cands if a for b in targets)
         if vendor and _norm(cvendor) != vendor:
-            s -= 0.2
-        if s > score:
-            best, score = dts, s
-    return (best, score) if score >= 0.8 else (None, score)
+            sc -= 0.2
+        scored.append((sc, dts))
+    scored.sort(reverse=True)
+    if not scored:
+        return None, 0.0
+    best, runner = scored[0], (scored[1] if len(scored) > 1 else (0.0, None))
+    if best[0] >= 0.8 and best[0] - runner[0] >= 0.05:
+        return best[1], best[0]
+    return None, best[0]
 
 
-def match_boards(inv: dict, mainline: dict[str, list[str]], overrides: dict, socs: list[str]) -> dict[str, dict]:
+def match_boards(inv: dict, mainline: dict[str, list[str]], overrides: dict, socs: list[str],
+                 uboot: dict[str, str | None] | None = None) -> dict[str, dict]:
     by_stem = {_stem(d): d for d in mainline}
     prefixes = socs
     if "*" in socs:  # the SoC prefixes the mainline file names actually use
@@ -109,6 +168,8 @@ def match_boards(inv: dict, mainline: dict[str, list[str]], overrides: dict, soc
             # Same board, other SoC name within the scope family, e.g. Armbian
             # rk3588s-radxa-e52c vs mainline rk3582-radxa-e52c.  Unique only.
             rec.update(dts=by_model[model][0], tier="1p")
+        elif (u := _uboot_tree(board, v, uboot, by_stem)):
+            rec.update(dts=u, tier="u", bootconfig=v["BOOTCONFIG"])
         elif fdt:
             # Armbian names a dtb that mainline does not have: the board is not
             # upstream (or was renamed -> overrides.yaml).  Fuzzy matching here
@@ -127,7 +188,7 @@ def match_boards(inv: dict, mainline: dict[str, list[str]], overrides: dict, soc
 
 def coverage(result: dict[str, dict], truth: dict) -> dict:
     """Auto (tier 1/1s/2) matching scored against hand-labelled truth."""
-    auto = {b: r["dts"] if r["tier"] in ("1", "1s", "1p", "2") else None for b, r in result.items()}
+    auto = {b: r["dts"] if r["tier"] in ("1", "1s", "1p", "u", "2") else None for b, r in result.items()}
     has_dts = [b for b, d in truth.items() if d]
     hit = [b for b in has_dts if auto.get(b) == truth[b]]
     wrong = [b for b in truth if auto.get(b) and auto[b] != truth[b]]
@@ -151,7 +212,10 @@ def run_match(root: Path, cache: Path, armbian: Path) -> int:
     ov_path = root / "overrides.yaml"
     overrides = (yaml.safe_load(ov_path.read_text()) or {}) if ov_path.exists() else {}
     inv = board_inventory(armbian)
-    result = match_boards(inv, mainline, overrides, socs)
+    from .armbian import uboot_default_trees
+    defconfigs = {str(i["BOARD_TOP_LEVEL_VARS"].get("BOOTCONFIG") or "") for i in inv.values()} - {""}
+    uboot, _ = uboot_default_trees(defconfigs, cache / "uboot-defconfigs.json")
+    result = match_boards(inv, mainline, overrides, socs, uboot)
 
     truth_path = root / "calibration/armbian-match.yaml"
     truth = (yaml.safe_load(truth_path.read_text()) or {}) if truth_path.exists() else {}

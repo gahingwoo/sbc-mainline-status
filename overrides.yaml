@@ -1,6 +1,8 @@
 # Armbian board id -> mainline dts (relative to arch/arm64/boot/dts), or null = not in mainline.
-# Confirmed by a human once; overrides automatic matching.  A target newer than
-# the latest scanned release stays unlinked until that release is scanned.
+# Only facts that Armbian's and U-Boot's own data cannot give (match.py finds
+# the rest): a board sold under two names, or a tree newer than the latest
+# release. A target newer than the latest scanned release stays unlinked until
+# that release is scanned.
 
 # NanoPi M6 V1.  Mainline names it m6v1 because a later M6V2 board revision
 # will get its own dts (cover letter, 20260903-nanopi-m6-v6-0 on
@@ -17,25 +19,3 @@ bananapim7: rockchip/rk3588-armsom-sige7.dts
 # Banana Pi BPI-M5 Pro (RK3576) is the same board as ArmSoM Sige5.  Not the
 # Amlogic BPI-M5.  Confirmed by Woo 2026-12-01.
 bananapim5pro: rockchip/rk3576-armsom-sige5.dts
-
-# These have no BOOT_FDT_FILE (Armbian's rockchip64 family picks the dtb
-# itself), so only a fuzzy name match found them, and fuzzy matches are not
-# used. Each checked 2026-12-01 against the board's Armbian config (BOARD_NAME,
-# BOOTCONFIG) and the mainline dts model; Woo to confirm.
-rockpi-e: rockchip/rk3328-rock-pi-e.dts
-rock64: rockchip/rk3328-rock64.dts
-khadas-edge: rockchip/rk3399-khadas-edge.dts
-helios64: rockchip/rk3399-kobol-helios64.dts
-nanopim4: rockchip/rk3399-nanopi-m4.dts
-nanopineo4: rockchip/rk3399-nanopi-neo4.dts
-nanopi-r4s: rockchip/rk3399-nanopi-r4s.dts
-# BOOTCONFIG rock-4c-plus-rk3399_defconfig: the 4C+, not the 4C the fuzzy match chose.
-rockpi-4cplus: rockchip/rk3399-rock-4c-plus.dts
-# One Armbian image for both; mainline's rk3399-rockpro64.dts is v2.1, the
-# revision sold since 2019 (rk3399-rockpro64-v2.dts is v2.0).
-rockpro64: rockchip/rk3399-rockpro64.dts
-# Not in mainline: rk3399-orangepi.dts is the older "Orange Pi RK3399" board.
-orangepi4: null
-# Mainline has v1.1 and v2.1 as separate trees; Armbian's one image does not
-# say which, so it stays unlinked rather than guessed.
-orangepi3b: null

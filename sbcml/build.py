@@ -18,7 +18,7 @@ from .net import urlopen
 
 import yaml
 
-from .armbian import armbian_commit, board_inventory, family_branch, kernel_versions
+from .armbian import armbian_commit, board_inventory, family_branch, kernel_versions, uboot_default_trees
 from .log import warn
 from .judge import LEVELS, judge_soc, load_cache, since
 from .match import match_boards
@@ -203,7 +203,7 @@ def soc_support(fm: dict, tags: list[str], data: dict, judged: dict) -> dict:
     return out
 
 
-TRUSTED_TIERS = {"1", "1s", "1p", "override"}
+TRUSTED_TIERS = {"1", "1s", "1p", "u", "2", "override"}
 
 
 def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str], data: dict,
@@ -319,19 +319,23 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
         ov_path = root / "overrides.yaml"
         overrides = (yaml.safe_load(ov_path.read_text()) or {}) if ov_path.exists() else {}
         mainline_roots = {d: b["root_compatible"] for d, b in latest["boards"].items()}
-        links = match_boards(inv, mainline_roots, overrides, socs)
+        # U-Boot names the tree for boards whose file does not (tier u)
+        defconfigs = {str(i["BOARD_TOP_LEVEL_VARS"].get("BOOTCONFIG") or "") for i in inv.values()} - {""}
+        uboot, uw = uboot_default_trees(defconfigs, cache / "uboot-defconfigs.json")
+        warnings += uw
+        links = match_boards(inv, mainline_roots, overrides, socs, uboot)
         for board, link in links.items():
             rec = _armbian_record(board, inv[board], armbian, kv, tags)
             rec["link"] = {"tier": link["tier"], "boot_fdt_file": link["boot_fdt_file"]}
-            # Only links that name the file (tiers 1, 1s, 1p) or were confirmed
-            # (overrides.yaml). A fuzzy name match (tier 2) once put RK3399 and
-            # RK3566 boards on Orange Pi 5 trees; it stays a suggestion.
+            # Every tier match.py makes is decided from Armbian's and U-Boot's
+            # own data (see its docstring); the loose name match that once put
+            # RK3399 and RK3566 boards on Orange Pi 5 trees is gone.
             if link.get("dts") and link["tier"] in TRUSTED_TIERS:
                 armbian_by_dts.setdefault(link["dts"], []).append(rec)
             elif link.get("dts"):
                 rec["link"]["suggested"] = link["dts"]
                 armbian_only.append(rec)
-                warnings.append(f"{board}: only a fuzzy match ({link['dts']}); confirm it in overrides.yaml")
+                warnings.append(f"{board}: match tier {link['tier']} not used ({link['dts']})")
             else:
                 armbian_only.append(rec)
     elif prev:
