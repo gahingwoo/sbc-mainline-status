@@ -186,6 +186,9 @@ def build_package_cache(cache_dir: Path, image: str, pkgs: dict, kernel_tree: Pa
             "drivers": dict(sorted(drivers.items())), "boards": boards}
     cache_dir.mkdir(parents=True, exist_ok=True)
     out.write_bytes(gzip.compress(json.dumps(data, sort_keys=True, separators=(",", ":")).encode(), mtime=0))
+    for old in cache_dir.glob(f"{image}_*.json.gz"):  # only the current version is kept
+        if old != out:
+            old.unlink()
     print(f"[armbian] wrote {out.name}: {len(boards)} dtbs, {len(drivers)} compatibles built", file=sys.stderr)
     return out
 

@@ -12,6 +12,7 @@ import datetime as dt
 import json
 import re
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -32,6 +33,11 @@ ARMBIAN_PAGE = "https://armbian.com/boards/{board}"
 ARMBIAN_IMAGE = "https://cache.armbian.com/images/272/{board}.png"
 
 
+# last run's photos: a check that fails for any reason but "not there" keeps
+# the photo, so a network hiccup does not change the data and redeploy
+PREV_IMAGES: dict[str, str] = {}
+
+
 def armbian_image(board: str) -> str | None:
     """The photo URL if Armbian has one for this board, else None."""
     url = ARMBIAN_IMAGE.format(board=board)
@@ -39,8 +45,10 @@ def armbian_image(board: str) -> str | None:
     try:
         with urlopen(req, timeout=15) as r:
             return url if r.status == 200 and r.headers.get("Content-Type", "").startswith("image/") else None
-    except Exception:
-        return None
+    except urllib.error.HTTPError as ex:
+        return None if ex.code in (403, 404, 410) else PREV_IMAGES.get(board)
+    except Exception:  # noqa: BLE001 - timeout, DNS, reset: keep what we had
+        return PREV_IMAGES.get(board)
 SUPPORT = {"conf": "standard", "csc": "community", "wip": "work in progress", "eos": "end of support",
            "tvb": "tv box", "md": "unknown"}
 
@@ -120,7 +128,7 @@ def peripherals(dts: str, present: list[str], data: dict) -> list[dict]:
         compat = node["compatible"]
         by_id = any(_PHY_ID_RE.match(c) for c in compat)
         bus = parent.rsplit("/", 1)[-1].split("@")[0]
-        by_bus = bus == "mmc" or any(_ENUM_RE.match(c) for c in compat)
+        by_bus = bus in ("mmc", "pcie", "usb") or any(_ENUM_RE.match(c) for c in compat)
         first = driver_since = None
         for t in present:
             n = data[t]["boards"][dts]["nodes"].get(path)
@@ -271,8 +279,10 @@ def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str
                             build_package_cache(kcache, image, pkgs, kernel_tree(), source_drivers, force=True)
                         loaded[image] = load(kcache, image, info["version"]) if info else None
                     except Exception as ex:  # noqa: BLE001
-                        warnings.append(f"{image}: {type(ex).__name__}: {ex}")
-                        loaded[image] = None
+                        # a re-fetch that fails keeps the comparison on the copy we have
+                        stale = load(kcache, image, info["version"]) if info else None
+                        warnings.append(f"{image}: {type(ex).__name__}: {ex}" + ("; using the cached copy" if stale else ""))
+                        loaded[image] = stale
                 pk = loaded[image]
                 if not pk:
                     continue
@@ -305,11 +315,13 @@ def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str
                         m = ml.get(fid, {}).get(base, {})
                         if m.get("level", "absent") == "absent":
                             continue  # mainline lacks it too: nothing to explain
-                        if m.get("node"):  # a board-level rule matched this node in mainline
-                            problems[fid] = [{"kind": "nomatch", "node": m["node"]}]
+                        node = m.get("node") or next((p["node"] for p in m.get("problems", []) if p["node"].startswith("/")), None)
+                        if node:  # a board-level rule matched this node in mainline
+                            problems[fid] = [{"kind": "nomatch", "node": node}]
                         else:
-                            problems[fid] = [dict(p, path=paths[p["node"]]) if p["node"] in paths else p
-                                             for p in r["problems"] if p["kind"] == "missing"]
+                            # only nodes mainline has: one it lacks too explains nothing
+                            problems[fid] = [dict(p, path=paths[p["node"]]) for p in r["problems"]
+                                             if p["kind"] == "missing" and p["node"] in paths]
                 problems = {fid: ps for fid, ps in problems.items() if ps}
                 if problems:
                     v["problems"] = problems
@@ -336,6 +348,9 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
     # the kernel side still updates. Warnings go to stderr for the CI log.
     prev_path = root / "data/boards.json"
     prev = json.loads(prev_path.read_text()) if prev_path.exists() else None
+    if prev:
+        PREV_IMAGES.update({a["id"]: a["image"] for b in prev.get("boards", []) for a in b.get("armbian") or [] if a.get("image")})
+        PREV_IMAGES.update({a["id"]: a["image"] for a in prev.get("armbian_only", []) if a.get("image")})
     warnings: list[str] = []
     armbian_by_dts: dict[str, list[dict]] = {}
     armbian_only: list[dict] = []
