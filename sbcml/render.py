@@ -54,11 +54,13 @@ T = {
         "ab_strapline": "Rebuilt twice a day by the workflow that publishes it: new kernel releases are scanned once, Armbian is read again, and the pages are regenerated from the result.",
         "nav": "Site", "skip": "Skip to content", "theme": "Toggle light and dark theme", "menu": "Site navigation",
         "home_sub": "{n} boards, mainline {tag}, updated {date}",
-        "about_page": "About this page",
-        "about_page_body": [
-            "Every board with a device tree in the mainline Linux kernel, from {vendors}, arm64. Phones, tablets, laptops and handheld consoles are left out where their own tree says so (chassis-type). Features described counts the features whose device tree nodes are enabled and claimed by an in-tree driver in {tag}. It does not mean they work.",
-            "The Armbian column shows the kernel branches Armbian builds for the board. Open a board for each feature and the release it arrived in; {method} says how a feature is judged.",
-        ],
+        "about_page": "Start here",
+        "start_body": "Every arm64 board with a device tree in mainline Linux, from {vendors}: which features {tag} describes, since which release, and what Armbian ships. Described means the device tree enables the nodes and an in-tree driver claims them; it does not mean they work.",
+        "start_links": [["finder/", "Find a board", "a few questions, then the boards that have what you need"],
+                        ["compare/", "Compare boards", "two or three side by side"],
+                        ["#boards", "All boards", "the table below, with search and filters"],
+                        ["about/", "How it is decided", "what each result means, and where it comes from"]],
+        "start_socs": "By SoC",
         "json_button": "Download boards.json",
         "filter_soc": "SoC", "filter_vendor": "Vendor", "filter_armbian": "Armbian support", "filter_search": "Search",
         "filter_cover": "Mainline covers Armbian", "cover_opts": {"covers": "Covers", "missing": "Missing features", "unknown": "Cannot say"},
@@ -255,11 +257,13 @@ T = {
         "ab_strapline": "发布它的工作流每天重建两次：新的内核版本只扫描一次，Armbian 每次重新读取，页面根据结果重新生成。",
         "nav": "站点", "skip": "跳到正文", "theme": "切换亮色和暗色", "menu": "站点导航",
         "home_sub": "{n} 块板子，主线 {tag}，{date} 更新",
-        "about_page": "关于本页",
-        "about_page_body": [
-            "主线 Linux 内核里有设备树的每一块板子，包括 {vendors} 的 arm64 板子。设备树自己标明是手机、平板、笔记本或掌机的（chassis-type）不收。已描述的功能，指在 {tag} 里设备树节点已启用、并且有内核驱动匹配的功能，不代表这些功能能用。",
-            "Armbian 一列是 Armbian 为这块板子构建的内核分支。点开一块板子可以看到每个功能和它从哪个版本开始有；{method}说明每个功能怎么判定。",
-        ],
+        "about_page": "从这里开始",
+        "start_body": "主线 Linux 里有设备树的每一块 arm64 板子，包括 {vendors}：{tag} 描述了哪些功能、从哪个版本开始，以及 Armbian 提供什么。“已描述”指设备树启用了节点、并且有内核驱动匹配，不代表功能能用。",
+        "start_links": [["finder/", "找板子", "回答几个问题，列出有你要的功能的板子"],
+                        ["compare/", "对比板子", "两三块板子并排看"],
+                        ["#boards", "全部板子", "下面的表格，可以搜索和筛选"],
+                        ["about/", "判定方法", "每个结果是什么意思、从哪里来"]],
+        "start_socs": "按芯片看",
         "json_button": "下载 boards.json",
         "filter_soc": "SoC", "filter_vendor": "厂商", "filter_armbian": "Armbian 支持", "filter_search": "搜索",
         "filter_cover": "主线覆盖 Armbian", "cover_opts": {"covers": "已覆盖", "missing": "还差功能", "unknown": "无法判断"},
@@ -1202,10 +1206,15 @@ class Site:
                 f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr">{only_th}</tr></thead>'
                 f'<tbody class="pf-v6-c-table__tbody">{"".join(only_rows)}</tbody></table>')
 
-        method = f'<a href="{e(self.href(lang, rel, "about/"))}">{e(t["about"])}</a>'
         vendors = t["list_sep"].join(VENDOR_NAMES.get(v, v.title()) for v in self.vendors())
-        about = "".join(f"<p>{e(p).replace('{method}', method).replace('{tag}', e(self.tag)).replace('{vendors}', e(vendors))}</p>"
-                        for p in t["about_page_body"])
+        # where to go from here: a sentence on what the site is, then the ways in
+        rows = [(f'<a href="{e(u if u.startswith("#") else self.href(lang, rel, u))}">{e(name)}</a>', e(desc)) for u, name, desc in t["start_links"]]
+        rows.insert(3, (e(t["start_socs"]), t["list_sep"].join(f'<a href="{e(self.href(lang, rel, f"vendor/{v}/"))}">{e(VENDOR_NAMES.get(v, v.title()))}</a>'
+                                                               for v in self.vendors())))
+        # terms are links here, so not self.kv (which escapes its terms)
+        about = (f'<p>{e(t["start_body"].format(vendors=vendors, tag=self.tag))}</p><dl class="pf-v6-c-description-list pf-m-horizontal kv">'
+                 + "".join(f'<div class="pf-v6-c-description-list__group"><dt class="pf-v6-c-description-list__term"><span class="pf-v6-c-description-list__text">{k}</span></dt>'
+                           f'<dd class="pf-v6-c-description-list__description"><div class="pf-v6-c-description-list__text">{v}</div></dd></div>' for k, v in rows) + "</dl>")
         action = f'<a class="pf-v6-c-button pf-m-secondary" href="{e(self.up(lang, rel))}data/boards.json"><span class="pf-v6-c-button__text">{e(t["json_button"])}</span></a>'
         body = (self.head(t["boards"], t["home_sub"].format(n=len(boards), tag=self.tag, date=self.date(lang)), action=action)
                 + self.card("intro", t["about_page"], about)
