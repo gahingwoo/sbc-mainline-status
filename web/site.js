@@ -679,10 +679,29 @@
     Array.prototype.forEach.call(root.querySelectorAll('input[type=checkbox]'), function (i) { i.checked = false; });
     root.querySelector('input[name=kernel][value=mainline]').checked = true;
     root.querySelector('input[name=armbian][value=any]').checked = true;
+    syncMakers();
     go(0);
+  });
+  // A maker's box ticks or clears all its SoCs; it shows whether all, some
+  // or none of them are ticked (before save, so the link has the SoCs)
+  function syncMakers() {
+    Array.prototype.forEach.call(root.querySelectorAll('.finder-group'), function (g) {
+      var boxes = g.querySelectorAll('input[name="soc"]'), all = g.querySelector('.finder-all');
+      var n = Array.prototype.filter.call(boxes, function (b) { return b.checked; }).length;
+      all.checked = n === boxes.length;
+      all.indeterminate = n > 0 && n < boxes.length;
+    });
+  }
+  root.addEventListener('change', function (e) {
+    if (e.target.classList.contains('finder-all')) {
+      Array.prototype.forEach.call(e.target.closest('.finder-group').querySelectorAll('input[name="soc"]'),
+        function (b) { b.checked = e.target.checked; });
+    }
+    syncMakers();
   });
   root.addEventListener('change', save);
   go(load());
+  syncMakers();
 })();
 
 // Mainline and Armbian: show only the rows where a branch differs.

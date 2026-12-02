@@ -176,7 +176,7 @@ T = {
         "summary": "Summary", "features": "Features", "notes": "Notes", "armbian": "Armbian",
         "soc": "SoC", "vendor": "Vendor", "dts": "Device tree", "since": "In mainline since",
         "compatible": "Compatible",
-        "armbian_board": "Board", "support": "Support", "maintainers": "Maintainers", "none": "None listed",
+        "armbian_board": "Board", "arm_vendor": "maker in Armbian", "support": "Support", "maintainers": "Maintainers", "none": "None listed",
         "branches": "Branches", "page": "Armbian page",
         "kernel": "Linux {v}", "vendor_kernel": "vendor kernel, not comparable with mainline",
         "mainline_plus": "mainline {tag} with Armbian patches",
@@ -444,7 +444,7 @@ T = {
         "summary": "概要", "features": "功能", "notes": "备注", "armbian": "Armbian",
         "soc": "SoC", "vendor": "厂商", "dts": "设备树", "since": "进入主线",
         "compatible": "Compatible",
-        "armbian_board": "板子", "support": "支持等级", "maintainers": "维护者", "none": "未列出",
+        "armbian_board": "板子", "arm_vendor": "Armbian 里的厂商", "support": "支持等级", "maintainers": "维护者", "none": "未列出",
         "branches": "分支", "page": "Armbian 页面",
         "kernel": "Linux {v}", "vendor_kernel": "厂商内核，不能和主线对照",
         "mainline_plus": "主线 {tag} 加 Armbian 补丁",
@@ -971,7 +971,7 @@ class Site:
             arm = [a.get("name") or a["id"] for a in b.get("armbian") or []]
             out.append({"t": b["model"] or b["id"], "u": url(f"board/{b['id']}/"), "p": f"{t['col_board']} · {b['soc'].upper()}",
                         "s": ("Armbian: " + ", ".join(arm)) if arm else "",
-                        "x": f"{b['id']} {b.get('vendor') or ''} {' '.join(b['compatible'])} {' '.join(a['id'] for a in b.get('armbian') or [])}"})
+                        "x": f"{b['id']} {b.get('vendor') or ''} {' '.join(b['compatible'])} {' '.join(a['id'] + ' ' + (a.get('vendor') or '') for a in b.get('armbian') or [])}"})
         for a in d.get("armbian_only", []):
             out.append({"t": a.get("name") or a["id"], "u": a.get("page") or "", "p": t["search_armbian_only"],
                         "x": f"{a['id']} {a.get('vendor') or ''}", "o": 1})
@@ -1508,7 +1508,8 @@ class Site:
                     br_lines.append(f"<li>{line}</li>")
                 maint = ", ".join(a["maintainers"]) or t["none"]
                 blocks.append(self.kv([
-                    (t["armbian_board"], f'<a href="{e(a["page"])}">{e(a["name"] or a["id"])}</a><span class="meta"><code>{e(a["id"])}</code></span>'),
+                    (t["armbian_board"], f'<a href="{e(a["page"])}">{e(a["name"] or a["id"])}</a><span class="meta"><code>{e(a["id"])}</code>'
+                     + (f' · {e(t["arm_vendor"])} <code>{e(a["vendor"])}</code>' if a.get("vendor") and a["vendor"] != b.get("vendor") else "") + '</span>'),
                     (t["support"], e(support(a["support"], lang))),
                     (t["maintainers"], e(maint)),
                     (t["branches"], f'<ul class="plain-list">{"".join(br_lines)}</ul>'),
@@ -2396,14 +2397,29 @@ class Site:
 
         needs = [(k, zh if lang == "zh" else en) for k, en, zh, _ in FINDER_NEEDS]
         need_map = {k: ids for k, _, _, ids in FINDER_NEEDS}
-        socs = [(s, self.soc_name(s)) for v, ss in self.vendors().items() for s in ss]
+        # by maker, each its own heading (NXP's three lines apart: i.MX,
+        # Layerscape and S32 share nothing but the name)
+        groups: dict[str, list] = {}
+        for v, ss in self.vendors().items():
+            for soc in ss:
+                name = VENDOR_NAMES.get(v, v)
+                if v == "freescale":
+                    name += " " + ("i.MX" if soc.startswith("imx") else "S32" if soc.startswith("s32") else "Layerscape")
+                groups.setdefault(name, []).append((soc, self.soc_name(soc)))
+        soc_groups = "".join(
+            # the maker's own box ticks all its SoCs (no name: not an answer)
+            f'<fieldset class="finder-group"><legend class="finder-vendor"><span class="pf-v6-c-check">'
+            f'<input class="pf-v6-c-check__input finder-all" type="checkbox" id="f-all-{i}">'
+            f'<label class="pf-v6-c-check__label" for="f-all-{i}">{e(n)}</label></span></legend>'
+            f'<div class="finder-grid">{checks("soc", opts)}</div></fieldset>'
+            for i, (n, opts) in enumerate(sorted(groups.items(), key=lambda g: g[0].replace("i.MX", "a").lower())))
         bodies = {
             "kernel": f'<p class="finder-q">{e(t["f_kernel_q"])}</p>' + radios("kernel", [("mainline", "f_kernel_mainline", "f_kernel_mainline_d"), ("any", "f_kernel_any", "f_kernel_any_d")], "mainline"),
             "armbian": f'<p class="finder-q">{e(t["f_armbian_q"])}</p>' + radios("armbian", [("any", "f_armbian_any", "f_armbian_any_d"), ("yes", "f_armbian_yes", "f_armbian_yes_d"), ("mainline", "f_armbian_mainline", "f_armbian_mainline_d")], "any"),
             # the question follows the Armbian answer (site.js): with an Armbian
             # kernel asked for, that kernel's own tree and drivers are checked
             "needs": f'<p class="finder-q" id="finder-needs-q" data-mainline="{e(t["f_needs_q"])}" data-armbian="{e(t["f_needs_q_armbian"])}">{e(t["f_needs_q"])}</p><p class="finder-d">{e(t["f_needs_d"])}</p><div class="finder-grid">{checks("need", needs)}</div>',
-            "soc": f'<p class="finder-q">{e(t["f_soc_q"])}</p><p class="finder-d">{e(t["f_soc_d"])}</p><div class="finder-grid">{checks("soc", socs)}</div>',
+            "soc": f'<p class="finder-q">{e(t["f_soc_q"])}</p><p class="finder-d">{e(t["f_soc_d"])}</p>{soc_groups}',
             "result": f'<p class="finder-q" id="finder-count" data-some="{e(t["f_result_q"])}" data-none="{e(t["f_result_none"])}"></p><ul class="finder-results" id="finder-results"></ul><p class="finder-d">{e(t["f_share"])}</p>',
         }
         main = "".join(f'<div class="pf-v6-c-wizard__main-body finder-step" data-step="{k}"{"" if i == 0 else " hidden"}>{bodies[k]}</div>'
