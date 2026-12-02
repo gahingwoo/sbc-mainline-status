@@ -65,6 +65,13 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "Vendor", "filter_armbian": "Armbian support", "filter_search": "Search",
         "filter_cover": "Mainline covers Armbian", "cover_opts": {"covers": "Covers", "missing": "Missing features", "unknown": "Cannot say"},
         "cov_term": "Mainline covers Armbian",
+        "pt": "Armbian's device tree patches",
+        "pt_note": "Patches Armbian's mainline-based kernels apply to the device tree files this board uses (armbian/build {rev}), and where each stands, as each source states it: in a mainline release when its change is already in that release's files, in linux-next likewise, on a mailing list when patchwork.kernel.org has a patch of the same subject, otherwise only in Armbian. Nothing here says whether a patch will be merged.",
+        "pt_cols": ["Patch", "Armbian", "Where it stands"],
+        "pt_release": "In mainline {tag}", "pt_release_file": "Mainline {tag} has this file, in another form",
+        "pt_next": "In linux-next ({tag})", "pt_next_file": "linux-next ({tag}) has this file, in another form",
+        "pt_list": "On the list: v{v}, patchwork state {state}, last activity {date}", "pt_none": "Only in Armbian",
+        "pt_branch": "{branches} ({kernel})", "pt_count": "{n} patches",
         "vendor_notes": {"broadcom": "Most Raspberry Pi users run the Raspberry Pi kernel (github.com/raspberrypi/linux), not mainline; so does Armbian's Raspberry Pi image. This page is about mainline: what runs without that kernel. In the Raspberry Pi kernel's own trees display and GPU are off until the firmware applies the overlays config.txt names; Armbian's branches are judged with the overlays Armbian's config.txt loads on every model (vc4-kms-v3d, in the variant the firmware's overlay map picks for the chip)."},
         "drv_line": "Drivers: {items}.", "drv_item": "{what} {driver}", "drv_mesa": "Mesa {v} on for {model}", "drv_mesa_first": "Mesa {v} or earlier for {model}",
         "drv_mesa_npu": "Mesa {v} on, through Teflon", "drv_video": "video is V4L2: players use it through GStreamer or FFmpeg, not Mesa",
@@ -83,6 +90,7 @@ T = {
         "use_files": "Data files",
         "use_files_rows": [["boards.json", "every board, feature, Armbian branch and source the site is built from (schema {s}), {size}"],
                            ["compare-en.json, compare-zh.json", "what the compare page shows, written out per language"],
+                           ["board/<board>.json", "one board as boards.json has it, with its SoC's feature list; the compare page downloads the chosen boards together"],
                            ["changelog.json", "what changed between data updates"]],
         "use_files_note": "Regenerated twice a day from the kernel, armbian/build, Armbian's apt index and KernelCI; nothing in them is entered by hand. The code is GPL-2.0, in {repo}.",
         "use_report": "Reporting a problem",
@@ -106,7 +114,7 @@ T = {
         "dt_users": "{n} boards", "dt_shared": "Boards sharing a file", "dt_all_family": "every {soc} board here", "dt_all_family_more": "{n} boards, every {soc} board here among them",
         "compare": "Compare boards", "compare_sub": "Two or three boards side by side, from the same data as their pages.",
         "compare_pick": "Boards", "compare_slot": "Board {n}", "compare_none": "Choose a board",
-        "compare_only_diff": "Only show rows that differ", "compare_empty": "Choose at least two boards to compare.",
+        "compare_only_diff": "Only show rows that differ", "compare_json": "Download as JSON", "compare_empty": "Choose at least two boards to compare.",
         "compare_this": "Compare with other boards", "compare_sec": {"summary": "Summary", "chip": "SoC", "features": "Features in mainline {tag}", "armbian": "Armbian"},
         "cl_add": "Add to compare", "cl_added": "In the compare list", "cl_col": "Compare",
         "cl_tray": "{n} of 3 boards to compare: {names}", "cl_go": "Compare", "cl_clear": "Clear", "cl_full": "The compare list holds three boards.",
@@ -313,6 +321,13 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "厂商", "filter_armbian": "Armbian 支持", "filter_search": "搜索",
         "filter_cover": "主线覆盖 Armbian", "cover_opts": {"covers": "已覆盖", "missing": "还差功能", "unknown": "无法判断"},
         "cov_term": "主线覆盖 Armbian",
+        "pt": "Armbian 的设备树补丁",
+        "pt_note": "Armbian 基于主线的内核给这块板子用到的设备树文件打的补丁（armbian/build {rev}），以及每个补丁现在在哪里，照各来源的说法：改动已经在某个正式版的文件里，就写在主线那个版本；在 linux-next 里同理；patchwork.kernel.org 上有同标题的补丁，就写在邮件列表上；都没有就是只在 Armbian 里。这里不判断补丁会不会被合并。",
+        "pt_cols": ["补丁", "Armbian", "现在在哪里"],
+        "pt_release": "已在主线 {tag}", "pt_release_file": "主线 {tag} 有这个文件，内容不同",
+        "pt_next": "已在 linux-next（{tag}）", "pt_next_file": "linux-next（{tag}）有这个文件，内容不同",
+        "pt_list": "在邮件列表上：v{v}，patchwork 状态 {state}，最后活动 {date}", "pt_none": "只在 Armbian 里",
+        "pt_branch": "{branches}（{kernel}）", "pt_count": "{n} 个补丁",
         "vendor_notes": {"broadcom": "大多数树莓派用户用的是树莓派自己的内核（github.com/raspberrypi/linux），不是主线；Armbian 的树莓派镜像也用它。本页只看主线：不用那个内核时能用什么。树莓派内核自己的设备树里，显示和 GPU 默认是关的，要等固件叠加 config.txt 里写的 overlay 才打开；Armbian 各分支是叠上 Armbian 的 config.txt 对所有型号默认加载的 overlay 之后判定的（vc4-kms-v3d，按固件的 overlay 映射表选该芯片用的版本）。"},
         "drv_line": "驱动：{items}。", "drv_item": "{what} {driver}", "drv_mesa": "Mesa {v} 起支持 {model}", "drv_mesa_first": "Mesa {v} 或更早就支持 {model}",
         "drv_mesa_npu": "Mesa {v} 起，经由 Teflon", "drv_video": "视频走 V4L2，播放器经由 GStreamer 或 FFmpeg 使用，和 Mesa 无关",
@@ -331,6 +346,7 @@ T = {
         "use_files": "数据文件",
         "use_files_rows": [["boards.json", "网站用到的每块板子、每个功能、每个 Armbian 分支和数据来源（格式版本 {s}），{size}"],
                            ["compare-en.json、compare-zh.json", "对比页显示的内容，按语言写好"],
+                           ["board/<板子>.json", "单独一块板子，内容和 boards.json 里的一样，附带它那颗芯片的功能列表；对比页可以把选中的几块一起下载"],
                            ["changelog.json", "每次数据更新改了什么"]],
         "use_files_note": "每天两次从内核、armbian/build、Armbian 的 apt 索引和 KernelCI 重新生成，里面没有手工填写的内容。代码以 GPL-2.0 发布，在 {repo}。",
         "use_report": "报告问题",
@@ -354,7 +370,7 @@ T = {
         "dt_users": "{n} 块板子", "dt_shared": "共用文件的板子", "dt_all_family": "本站所有 {soc} 板子", "dt_all_family_more": "{n} 块板子，包括本站所有 {soc} 板子",
         "compare": "对比板子", "compare_sub": "两三块板子并排看，数据和各板子页面相同。",
         "compare_pick": "板子", "compare_slot": "板子 {n}", "compare_none": "选择板子",
-        "compare_only_diff": "只显示不一样的行", "compare_empty": "至少选两块板子才能对比。",
+        "compare_only_diff": "只显示不一样的行", "compare_json": "下载 JSON", "compare_empty": "至少选两块板子才能对比。",
         "compare_this": "和其他板子对比", "compare_sec": {"summary": "概要", "chip": "芯片", "features": "主线 {tag} 的功能", "armbian": "Armbian"},
         "cl_add": "加入对比", "cl_added": "已在对比清单", "cl_col": "对比",
         "cl_tray": "对比清单 {n}/3：{names}", "cl_go": "对比", "cl_clear": "清空", "cl_full": "对比清单最多放三块板子。",
@@ -1644,6 +1660,10 @@ class Site:
         if dtf:
             body += self.card("dt-files", t["dt_files"], dtf)
             rail_items.append(("dt-files", t["dt_files"]))
+        pc = self.patch_card(lang, b)
+        if pc:
+            body += self.card("patches", t["pt"], pc, str(len(b["patches"])))
+            rail_items.append(("patches", t["pt"]))
         body += self.card("badge", t["badge"], badge)
         # report a problem with this board: each issue form, its board filled in
         def issue(template: str, kind: str) -> str:
@@ -1894,7 +1914,8 @@ class Site:
                 f'<p><a href="{e(root)}{self.page_path(lang, "feed/")}{e(feed_ex["id"])}.xml">{e(t["feed_title"].format(model=feed_ex["model"] or feed_ex["id"]))}</a></p>')
         size = (self.out / "data/boards.json").stat().st_size if (self.out / "data/boards.json").exists() else 0
         files = {"boards.json": "data/boards.json", "compare-en.json, compare-zh.json": f"data/compare-{lang}.json",
-                 "compare-en.json、compare-zh.json": f"data/compare-{lang}.json", "changelog.json": "data/changelog.json"}
+                 "compare-en.json、compare-zh.json": f"data/compare-{lang}.json", "changelog.json": "data/changelog.json",
+                 "board/<board>.json": "data/board/rk3588-rock-5b.json", "board/<板子>.json": "data/board/rk3588-rock-5b.json"}
         frows = [(f'<a href="{e(root)}{files[n]}"><code>{e(n)}</code></a>', e(d.format(s=self.d["schema"], size=f"{size / 1048576:.1f} MB")))
                  for n, d in t["use_files_rows"]]
         dl = lambda rows: ('<dl class="pf-v6-c-description-list pf-m-horizontal kv">' + "".join(
@@ -1952,6 +1973,35 @@ class Site:
     def name_hint(self, b: dict) -> str:
         """The line under a board's name: its tree where the name is shared, else its SoC."""
         return b["id"] if self.shared_name(b) else b["soc"].upper()
+
+    def patch_card(self, lang: str, b: dict) -> str:
+        """Armbian's device tree patches for this board's files and where each stands (patches.py)."""
+        t, ps = T[lang], b.get("patches") or []
+        if not ps:
+            return ""
+        order = {"release": 0, "next": 1, "list": 2, "none": 3}
+
+        def status(st):
+            w = st.get("where")
+            if w == "release":
+                return e(t["pt_release_file" if st.get("how") == "file" else "pt_release"].format(tag=st["tag"]))
+            if w == "next":
+                return e(t["pt_next_file" if st.get("how") == "file" else "pt_next"].format(tag=st["tag"]))
+            if w == "list":
+                text = e(t["pt_list"].format(v=st.get("version") or 1, state=st.get("state") or "", date=st.get("date") or ""))
+                return f'<a href="{e(st["url"])}">{text}</a>' if st.get("url") else text
+            return e(t["pt_none"])
+        rows = "".join(
+            f'<tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" data-label="{e(t["pt_cols"][0])}">{e(p["subject"])}</td>'
+            f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["pt_cols"][1])}">{"<br>".join(e(x) for x in p["branches"])}</td>'
+            f'<td class="pf-v6-c-table__td" data-label="{e(t["pt_cols"][2])}">{status(p["status"])}</td></tr>'
+            for p in sorted(ps, key=lambda p: (order.get(p["status"].get("where"), 9), p["subject"].lower())))
+        th = "".join(f'<th class="pf-v6-c-table__th" scope="col">{e(c)}</th>' for c in t["pt_cols"])
+        rev = (self.d.get("patches_meta") or {}).get("armbian") or ""
+        return (f'<p class="card-note">{e(t["pt_note"].format(rev=rev))}</p>'
+                f'<table class="pf-v6-c-table pf-m-compact pf-m-grid-md" aria-label="{e(t["pt"])}">'
+                f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr">{th}</tr></thead>'
+                f'<tbody class="pf-v6-c-table__tbody">{rows}</tbody></table>')
 
     def board_spec(self, b: dict) -> dict:
         return ((self.d.get("soc_spec") or {}).get("socs", {}).get(b["soc_family"]) or {}).get(b["soc"]) or {}
@@ -2059,6 +2109,7 @@ class Site:
                 + '</div>'
                 f'<div class="pf-v6-c-check vs-filter"><input class="pf-v6-c-check__input" type="checkbox" id="compare-only-diff">'
                 f'<label class="pf-v6-c-check__label" for="compare-only-diff">{e(t["compare_only_diff"])}</label></div>'
+                f'<button class="pf-v6-c-button pf-m-secondary pf-m-small" type="button" id="compare-json" hidden><span class="pf-v6-c-button__text">{e(t["compare_json"])}</span></button>'
                 f'<p class="card-note" id="compare-empty">{e(t["compare_empty"])}</p>'
                 f'<div class="pf-v6-c-scroll-outer-wrapper matrix-wrap" id="compare-wrap" hidden><div class="pf-v6-c-scroll-inner-wrapper">'
                 f'<table class="pf-v6-c-table pf-m-compact matrix compare-table" id="compare-table" aria-label="{e(t["compare"])}"></table></div></div>'
@@ -2430,6 +2481,13 @@ class Site:
         self.out.mkdir(parents=True)
         self.copy_assets()
         (self.out / "data/boards.json").write_text(json.dumps(self.d, ensure_ascii=False))
+        # each board on its own, as boards.json has it, with its SoC's feature
+        # list: a program comparing a few boards fetches only those
+        (self.out / "data/board").mkdir(parents=True, exist_ok=True)
+        for b in self.d["boards"]:
+            one = {"schema": self.d["schema"], "generated": self.d["generated"], "sources": self.d["sources"],
+                   "levels": self.d["levels"], "features": self.d["features"].get(b["soc_family"], []), "board": b}
+            (self.out / f"data/board/{b['id']}.json").write_text(json.dumps(one, ensure_ascii=False))
         log = self.root_data / "changelog.json"
         (self.out / "data/changelog.json").write_text(log.read_text() if log.exists() else "[]\n")
         # search indexes first: every page's masthead names their version

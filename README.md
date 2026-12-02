@@ -65,7 +65,13 @@ over the last 30 days: the one sign on the site that a board runs.
   kernel; the Broadcom page says so, and covers mainline only.
 - **Compare boards**: two or three side by side, on mainline or an Armbian
   branch, from a compare list kept in the browser.
-- **Data and badges**: the README badge, feeds and data files.
+- **Data and badges**: the README badge, feeds and data files, among them one
+  JSON file per board (data/board/<board>.json); the compare page downloads
+  the chosen boards together.
+- **Armbian's patches** (on each board page): the device tree patches
+  Armbian's mainline-based kernels apply to the board's files, and where each
+  stands: already in mainline, in linux-next, on a mailing list (patchwork's
+  state, with the lore link), or only in Armbian.
 - **Find a board**: a few questions (kernel, Armbian, features, SoC), then the
   boards that fit. With an Armbian kernel asked for, features are checked on
   that kernel's own tree. The answers stay in the page address.

@@ -54,7 +54,7 @@ _SOURCE_RE = re.compile(r'^\s*source\s+"\$\{BASH_SOURCE%/\*\}/([^"]+)"', re.M)
 _CASE_RE = re.compile(r'^\s*case\s+"?\$\{?BRANCH\}?"?\s+in\s*$')
 # A case label is a list of glob patterns: `current)`, `legacy | oldlts)`, `vendor*)`.
 _LABEL_RE = re.compile(r"""^\s*([\w*?\[\].\-|\s"']+)\)\s*(?:#.*)?$""")
-_ASSIGN_RE = re.compile(r'''^\s*(?:declare\s+-g\s+)?(LINUXFAMILY|KERNEL_MAJOR_MINOR|KERNELSOURCE)=["']?([^"'\s]+)["']?''')
+_ASSIGN_RE = re.compile(r'''^\s*(?:declare\s+-g\s+)?(LINUXFAMILY|KERNEL_MAJOR_MINOR|KERNELSOURCE|KERNELPATCHDIR|KERNEL_PATCH_ARCHIVE_BASE)=["']?([^"'\s]+)["']?''')
 
 
 def _parse_family_file(path: Path, entries: list, top: dict) -> None:
@@ -107,6 +107,25 @@ _OVERLAY_RE = re.compile(r"^\s*dtoverlay=([\w.-]+)\s*$")
 _SECTION_RE = re.compile(r"^\s*\[(\w+)\]\s*$")
 
 
+def patch_dir(armbian: Path, boardfamily: str, branch: str) -> str | None:
+    """Where a branch's kernel patches live, as armbian/build works it out
+    (config/sources/common.conf): KERNELPATCHDIR where the family sets it,
+    else archive/<KERNEL_PATCH_ARCHIVE_BASE or LINUXFAMILY>-<KERNEL_MAJOR_MINOR>."""
+    parsed = _family_entries(armbian, boardfamily)
+    if parsed is None:
+        return None
+    entries, top = parsed
+    vals = dict(top)
+    for patterns, key, value in entries:
+        if any(fnmatch.fnmatchcase(branch, p) for p in patterns):
+            vals[key] = value
+    mm, fam = vals.get("KERNEL_MAJOR_MINOR"), vals.get("LINUXFAMILY", boardfamily)
+    if not mm:
+        return None
+    d = vals.get("KERNELPATCHDIR") or f"archive/{vals.get('KERNEL_PATCH_ARCHIVE_BASE') or fam}-{mm}"
+    return d.replace("${KERNEL_MAJOR_MINOR}", mm).replace("${LINUXFAMILY}", fam).replace("${BRANCH}", branch)
+
+
 def default_overlays(armbian: Path, boardfamily: str) -> list[str]:
     """Overlays the family's config.txt loads on every model (Raspberry Pi:
     vc4-kms-v3d, which turns display and GPU on): `dtoverlay=` lines outside
@@ -145,6 +164,10 @@ def family_branch(armbian: Path, boardfamily: str, branch: str) -> dict:
             out[key] = value
     if out:
         out.setdefault("LINUXFAMILY", top.get("LINUXFAMILY", boardfamily))
+        # set for every branch outside the case (ls1046a's KERNELSOURCE)
+        for k in ("KERNELSOURCE", "KERNEL_MAJOR_MINOR"):
+            if k in top:
+                out.setdefault(k, top[k])
     return out
 
 

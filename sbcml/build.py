@@ -546,6 +546,17 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
         warn(f"KernelCI not read ({type(ex).__name__}); keeping the last results")
         kci = {b["id"]: b["kernelci"] for b in (prev or {}).get("boards", []) if b.get("kernelci")}
     includes = _includes(cache)  # includes.py, kept apart from the scan
+    # Armbian's device tree patches and where each stands (patches.py); the
+    # last result stands if this run cannot read them
+    if inv is not None:
+        try:
+            from .match import ARMBIAN_FAMILIES
+            from .cli import VENDORS
+            from .patches import update as patches_update
+            patches_update(root, cache, armbian, {v: f for v, f in ARMBIAN_FAMILIES.items() if v in VENDORS}, tags)
+        except Exception as ex:  # noqa: BLE001
+            warn(f"Armbian patches not followed ({type(ex).__name__}: {ex}); keeping the last result")
+    patch_index = _patch_index(cache)
     io = _soc_spec(cache).get("boards", {})  # spec.py: each board's interfaces
     boards = []
     for soc, res in judged.items():
@@ -583,6 +594,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
                 "armbian": sorted(armbian_by_dts.get(dts, []), key=lambda r: r["id"]),
                 "coverage": coverage(feats, armbian_by_dts.get(dts, [])),
                 **({"includes": includes[dts]} if dts in includes else {}),
+                **({"patches": ps} if (ps := _board_patches(patch_index, includes.get(dts))) else {}),
                 **({"io": io[dts]} if dts in io else {}),
                 **({"kernelci": kci[Path(dts).stem]} if Path(dts).stem in kci else {}),
             })
@@ -613,6 +625,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
         "mesa": _mesa(cache),
         "soc_spec": {k: v for k, v in _soc_spec(cache).items() if k != "boards"},
         "dtsi_users": _dtsi_users(cache, boards),
+        "patches_meta": _patches_meta(cache),
         "releases": releases(boards, tags),
         "boards": sorted(boards, key=lambda r: (r["soc_family"], r["id"])),
         "armbian_only": sorted(armbian_only, key=lambda r: r["id"]),
@@ -737,6 +750,50 @@ def lts_branches(cache: Path) -> list[dict]:
 def _mesa(cache: Path) -> dict:
     from .mesa import first_support, update
     return first_support(update(cache))
+
+
+def _patches_meta(cache: Path) -> dict:
+    try:
+        d = json.loads((cache / "armbian-patches.json").read_text())
+        return {k: d.get(k) for k in ("armbian", "release", "next")}
+    except (OSError, ValueError):
+        return {}
+
+
+def _patch_index(cache: Path) -> dict[str, list]:
+    """Each device tree file -> the Armbian patches (patches.py) touching it."""
+    try:
+        data = json.loads((cache / "armbian-patches.json").read_text())
+    except (OSError, ValueError):
+        return {}
+    idx: dict[str, list] = {}
+    for d, info in data.get("dirs", {}).items():
+        for p in info["patches"]:
+            rec = {"subject": p["subject"], "dir": d, "branches": info["branches"], "kernel": info["kernel"],
+                   "status": p["status"], "files": p["files"]}
+            for f in p["files"]:
+                idx.setdefault(f, []).append(rec)
+    return idx
+
+
+def _board_patches(idx: dict, tree: list | None) -> list:
+    """The patches touching any file of a board's device tree."""
+    if not tree or not idx:
+        return []
+    # one row per patch and standing: the same patch in current and edge,
+    # standing the same, is one row naming both branches
+    rows: dict[tuple, dict] = {}
+    for f in sorted(_files(tree)):
+        for rec in idx.get(f, []):
+            st = rec["status"]
+            k = (rec["subject"], st.get("where"), st.get("tag"), st.get("url"))
+            row = rows.setdefault(k, {"subject": rec["subject"], "status": st, "branches": [], "files": []})
+            for br in rec["branches"]:
+                label = f"{br} {rec['kernel']}"
+                if label not in row["branches"]:
+                    row["branches"].append(label)
+            row["files"] = sorted(set(row["files"]) | set(rec["files"]))
+    return list(rows.values())
 
 
 def _soc_spec(cache: Path) -> dict:

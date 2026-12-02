@@ -1012,6 +1012,8 @@
     history.replaceState(null, '', ids.length ? q : location.pathname);
     var show = ids.length >= 2;
     wrap.hidden = !show; empty.hidden = show;
+    if (jsonBtn) jsonBtn.hidden = !show;
+    current = ids;
     table.textContent = '';
     if (!show) return;
     var bs = ids.map(function (id) { return data.boards[id]; });
@@ -1046,6 +1048,23 @@
     });
     table.classList.toggle('only-diff', only.checked);
   }
+  // the chosen boards as data: each board's own file (data/board/<id>.json),
+  // put together in one document as boards.json shapes them
+  var jsonBtn = document.getElementById('compare-json'), current = [];
+  if (jsonBtn) jsonBtn.addEventListener('click', function () {
+    Promise.all(current.map(function (id) {
+      return fetch(root.dataset.root + 'data/board/' + encodeURIComponent(id) + '.json').then(function (r) { return r.json(); });
+    })).then(function (all) {
+      var out = { schema: all[0].schema, generated: all[0].generated, sources: all[0].sources, levels: all[0].levels,
+                  features: {}, boards: all.map(function (x) { return x.board; }) };
+      all.forEach(function (x) { out.features[x.board.soc_family] = x.features; });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }));
+      a.download = 'compare-' + current.join('-') + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    });
+  });
   slots.forEach(function (s) { s.addEventListener('change', draw); });
   only.addEventListener('change', function () { table.classList.toggle('only-diff', only.checked); });
   fetch(root.dataset.src).then(function (r) { return r.json(); }).then(function (d) { data = d; draw(); });
