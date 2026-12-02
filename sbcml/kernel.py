@@ -101,6 +101,23 @@ def latest_next_tag() -> str:
     return max(tags)
 
 
+def fetch_tag(repo: Path, tag: str, attempts: int = 3, timeout: int = 300, remote: str = "origin") -> None:
+    """Shallow-fetch one tag (its commit and trees; blobs on demand), unless
+    it is here: `git show tag:path` then reads any file at that release."""
+    ensure_repo(repo)
+    if subprocess.run(["git", "-C", str(repo), "rev-parse", "-q", "--verify", f"refs/tags/{tag}^{{commit}}"],
+                      capture_output=True).returncode == 0:
+        return
+    for n in range(1, attempts + 1):
+        try:
+            subprocess.run(["git", "-C", str(repo), "fetch", "-q", "--depth=1", "--filter=blob:none", "--no-tags",
+                            remote, f"refs/tags/{tag}:refs/tags/{tag}"], check=True, timeout=timeout)
+            return
+        except (subprocess.TimeoutExpired, subprocess.CalledProcessError):
+            if n == attempts:
+                raise
+
+
 def checkout(repo: Path, tag: str, attempts: int = 3, timeout: int = 300, remote: str = "origin") -> None:
     """Shallow-fetch one tag and check it out. A fetch that stalls (it has, on
     a quiet connection, with no CPU and no socket for minutes) is killed after

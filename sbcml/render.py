@@ -75,7 +75,8 @@ T = {
         "pt": "Armbian's device tree patches",
         "pt_note": "Patches Armbian's mainline-based kernels apply to the device tree files this board uses (armbian/build {rev}), and where each stands, as each source states it: in a mainline release when its change is already in that release's files, in linux-next likewise, on a mailing list when patchwork.kernel.org has the same patch (same content, else same subject), shown at the series' newest version, and merged when the list's version is in mainline or linux-next; otherwise only in Armbian. Nothing here says whether a patch will be merged.",
         "pt_cols": ["Patch", "Armbian", "Where it stands"],
-        "pt_release": "Merged in mainline {tag}", "pt_release_list": "Merged in mainline {tag} (as posted in v{v})", "pt_next_list": "Merged in linux-next ({tag}, as posted in v{v})", "pt_release_file": "Mainline {tag} has this file, in another form",
+        "pt_release": "Merged in mainline {tag}", "pt_release_list": "Merged in mainline {tag} (as posted in v{v})",
+        "pt_since": "since {tag}", "pt_since_earlier": "{tag} or earlier", "pt_next_list": "Merged in linux-next ({tag}, as posted in v{v})", "pt_release_file": "Mainline {tag} has this file, in another form",
         "pt_next": "Merged in linux-next ({tag})", "pt_next_file": "linux-next ({tag}) has this file, in another form",
         "pt_list": "On the list: v{v}, patchwork state {state}, last activity {date}", "pt_none": "Only in Armbian", "opt_none": "Only in OpenWrt",
         "pt_reworded": "posted under the subject “{s}”", "pt_carried": "the copy carried here {mine}",
@@ -343,7 +344,8 @@ T = {
         "pt": "Armbian 的设备树补丁",
         "pt_note": "Armbian 基于主线的内核给这块板子用到的设备树文件打的补丁（armbian/build {rev}），以及每个补丁现在在哪里，照各来源的说法：改动已经在某个正式版的文件里，就写在主线那个版本；在 linux-next 里同理；patchwork.kernel.org 上有这个补丁（先按内容，再按标题），就写在邮件列表上，显示系列最新一版；列表上的版本已经进了主线或 linux-next，就写已合入；都没有就是只在 Armbian 里。这里不判断补丁会不会被合并。",
         "pt_cols": ["补丁", "Armbian", "现在在哪里"],
-        "pt_release": "已合入主线 {tag}", "pt_release_list": "已合入主线 {tag}（列表上 v{v} 的版本）", "pt_next_list": "已合入 linux-next（{tag}，列表上 v{v} 的版本）", "pt_release_file": "主线 {tag} 有这个文件，内容不同",
+        "pt_release": "已合入主线 {tag}", "pt_release_list": "已合入主线 {tag}（列表上 v{v} 的版本）",
+        "pt_since": "{tag} 起", "pt_since_earlier": "{tag} 或更早", "pt_next_list": "已合入 linux-next（{tag}，列表上 v{v} 的版本）", "pt_release_file": "主线 {tag} 有这个文件，内容不同",
         "pt_next": "已合入 linux-next（{tag}）", "pt_next_file": "linux-next（{tag}）有这个文件，内容不同",
         "pt_list": "在邮件列表上：v{v}，patchwork 状态 {state}，最后活动 {date}", "pt_none": "只在 Armbian 里", "opt_none": "只在 OpenWrt 里",
         "pt_reworded": "列表上的标题是“{s}”", "pt_carried": "这里带的{mine}",
@@ -2087,16 +2089,20 @@ class Site:
             def link(text, url):
                 return f'<a href="{e(url)}">{e(text)}</a>' if url else e(text)
             if w in ("release", "next"):
+                if st.get("since"):  # the release it arrived in, not just the newest one it is in
+                    st = {**st, "tag": t["pt_since_earlier" if st.get("since_or_earlier") else "pt_since"].format(tag=st["since"]),
+                          "_ref": st["since"]}
                 if st.get("how") == "list":  # the list's version is in, Armbian's copy no longer applies as is
                     return link(t["pt_" + w + "_list"].format(tag=st["tag"], v=st.get("version") or 1), st.get("url"))
                 repo = NEXT_GIT if w == "next" else MAINLINE_GIT
+                ref = st.get("_ref") or st["tag"]
                 if st.get("how") == "file":  # the file as that tree has it
-                    url = f'{repo}/tree/arch/arm64/boot/dts/{p_files[0]}?h={st["tag"]}' if p_files else None
+                    url = f'{repo}/tree/arch/arm64/boot/dts/{p_files[0]}?h={ref}' if p_files else None
                     return link(t[f"pt_{w}_file"].format(tag=st["tag"]), url)
                 # the commits to the patch's file up to that tag, this one near
                 # the top (a search of the whole log by title takes git.kernel.org
                 # most of a minute: browsers give up)
-                url = f'{repo}/log/arch/arm64/boot/dts/{p_files[0]}?h={st["tag"]}' if p_files else None
+                url = f'{repo}/log/arch/arm64/boot/dts/{p_files[0]}?h={ref}' if p_files else None
                 return link(t[f"pt_{w}"].format(tag=st["tag"]), url)
             if w == "list":
                 # first line: where the patch stands now, in the series' newest

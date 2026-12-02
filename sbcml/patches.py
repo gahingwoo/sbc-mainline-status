@@ -154,6 +154,29 @@ def in_tree(repo: Path, ref: str, p: dict) -> str | None:
     return None
 
 
+def arrived(repo: Path, tags: list[str], p: dict, known: dict) -> tuple[str, bool]:
+    """The release a change merged in mainline arrived in: the oldest of the
+    unbroken run of releases, back from the newest, it applies in reverse
+    to (no history needed: each release's files are read on their own).
+    (tag, True) when it is in the oldest release followed, so arrived then
+    or before. Releases do not change, so the answer is kept by content."""
+    from . import kernel as K
+    key = hashlib.sha256(p["diff"].encode()).hexdigest()[:16]
+    if key in known and known[key][0] in tags:
+        return tuple(known[key])
+    first = tags[-1]
+    for t in reversed(tags[:-1]):
+        try:
+            K.fetch_tag(repo, t)
+        except Exception:  # noqa: BLE001 - a release that cannot be fetched today: stop there
+            break
+        if in_tree(repo, t, p) != "same":
+            break
+        first = t
+    known[key] = [first, first == tags[0]]
+    return first, first == tags[0]
+
+
 def _get(url: str):
     with urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
         return json.load(r)
@@ -315,12 +338,19 @@ def follow(root: Path, cache: Path, base: Path, dirs: dict[str, dict], tags: lis
         pw = json.loads(pw_path.read_text())
     except (OSError, ValueError):
         pw = {}
+    arr_path = cache / "patch-arrival.json"
+    try:
+        arr = json.loads(arr_path.read_text())
+    except (OSError, ValueError):
+        arr = {}
     out, total = {}, 0
     for d, info in sorted(dirs.items()):
         items = []
         for f, p in ((f, p) for f in sorted((base / d).rglob("*.patch")) for p in read_patches(f)):
             if (how := in_tree(repo, tags[-1], p)):
                 st = {"where": "release", "tag": tags[-1], "how": how}
+                if how == "same":
+                    st["since"], st["since_or_earlier"] = arrived(repo, tags, p, arr)
             elif nxt and (how := in_tree(repo, nxt, p)):
                 st = {"where": "next", "tag": nxt, "how": how}
             else:
@@ -337,6 +367,8 @@ def follow(root: Path, cache: Path, base: Path, dirs: dict[str, dict], tags: lis
                         continue
                     if (how := in_tree(repo, tags[-1], c["dts"])):
                         st = {"where": "release", "tag": tags[-1], "how": "list", "version": c["version"], "url": c["url"]}
+                        if how == "same":
+                            st["since"], st["since_or_earlier"] = arrived(repo, tags, c["dts"], arr)
                     elif nxt and (how := in_tree(repo, nxt, c["dts"])):
                         st = {"where": "next", "tag": nxt, "how": "list", "version": c["version"], "url": c["url"]}
                     else:
@@ -351,4 +383,5 @@ def follow(root: Path, cache: Path, base: Path, dirs: dict[str, dict], tags: lis
         total += len(items)
         out[d] = {"vendor": info["vendor"], "branches": sorted(info["branches"]), "kernel": info["kernel"], "patches": items}
     pw_path.write_text(json.dumps(pw, indent=1, sort_keys=True) + "\n")
+    arr_path.write_text(json.dumps(arr, indent=1, sort_keys=True) + "\n")
     return out, total, nxt
