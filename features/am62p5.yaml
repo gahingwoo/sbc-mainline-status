@@ -28,6 +28,23 @@ features:
   any_of:
   - - usb0
   - - usb1
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - sdhci0
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - sdhci1
+- id: sdio_wifi
+  name: SDIO
+  name_zh: SDIO
+  requires:
+  - sdhci2
+  flags:
+  - needs_firmware
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

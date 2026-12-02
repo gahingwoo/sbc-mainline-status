@@ -51,6 +51,18 @@ features:
   name_zh: USB 3
   requires:
   - usb_host
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - mmc0
+- id: sdio_wifi
+  name: SDIO
+  name_zh: SDIO
+  requires:
+  - mmc1
+  flags:
+  - needs_firmware
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

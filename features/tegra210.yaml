@@ -48,6 +48,23 @@ features:
   any_of:
   - - /usb@7d000000
   - - /usb@7d004000
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - /mmc@700b0600
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - /mmc@700b0000
+- id: sdio_wifi
+  name: SDIO
+  name_zh: SDIO
+  requires:
+  - /mmc@700b0400
+  flags:
+  - needs_firmware
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

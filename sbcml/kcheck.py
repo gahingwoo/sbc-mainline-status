@@ -15,7 +15,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from . import kernel as K
-from .judge import covers, describe, judge_feature, load_features, specific_roots
+from .judge import covers, describe, judge_feature, load_features, map_files, specific_roots
 from .kbuild import built_index
 
 
@@ -28,7 +28,7 @@ def dtb_diff(root: Path, d: dict, built: dict, dtb_dir: Path, armbian: dict[str,
     from .judge import LEVELS
 
     out = []
-    for fpath in sorted((root / "features").glob("*.yaml")):
+    for fpath in map_files(root):
         fm = load_features(fpath)
         roots = fm["root_compatible"]
         roots = [roots] if isinstance(roots, str) else roots
@@ -63,7 +63,7 @@ def run_kcheck(root: Path, cache: Path, work: Path, image: Path, tag: str, dtb_d
 
     gaps: dict[tuple, list[str]] = defaultdict(list)
     checked = 0
-    for fpath in sorted((root / "features").glob("*.yaml")):
+    for fpath in map_files(root):
         fm = load_features(fpath)
         roots = fm["root_compatible"]
         roots = [roots] if isinstance(roots, str) else roots

@@ -95,6 +95,10 @@ def bindings_index(root: Path) -> dict[str, str]:
 # properties the SoC spec reads (spec.py): raw bytes, decoded there
 SPEC_PROPS = {"device_type", "operating-points-v2", "opp-hz", "cache-size", "cache-level", "next-level-cache",
               "d-cache-size", "i-cache-size", "num-lanes", "max-link-speed", "phy-mode", "max-speed", "phandle", "phy-handle", "maximum-speed", "dr_mode"}
+# what an MMC controller is used for, as the boards' trees say (mmc-controller-common.yaml)
+MMC_PROPS = {"non-removable", "no-sd", "no-sdio", "no-mmc", "cd-gpios", "broken-cd", "cap-sdio-irq", "mmc-pwrseq",
+             "keep-power-in-suspend", "cap-mmc-highspeed", "cap-sd-highspeed", "mmc-hs200-1_8v", "mmc-hs400-1_8v",
+             "mmc-ddr-1_8v", "sd-uhs-sdr50", "sd-uhs-sdr104"}
 
 
 def tree_links(blob: bytes) -> dict:
@@ -138,7 +142,7 @@ def tree_links(blob: bytes) -> dict:
                 by_phandle[struct.unpack(">I", raw)[0]] = cur
             elif pname in ("phys", "remote-endpoint", "iommus") and length >= 4:
                 raw_links.append((cur, pname, raw))
-            if pname in SPEC_PROPS:
+            if pname in SPEC_PROPS or pname in MMC_PROPS:
                 nodes[cur]["props"][pname] = raw
         elif tok == 9:
             break
@@ -176,7 +180,13 @@ def links_of(path: str, nodes: dict) -> set[str]:
 def classify(compatibles: list[str], idx: dict[str, str], path: str = "") -> str | None:
     """What a node is, from its binding's directory and its compatible: a
     feature (hdmi, gpu, ethernet, mmc, ...), a support node a feature needs
-    ("display", "phy", "i2s"), or None."""
+    ("display", "phy", "i2s"), or None. A syscon is a block of registers
+    others use, never a feature itself (RK3576's npu_grf is not the NPU)."""
+    kind = _classify(compatibles, idx, path)
+    return None if "syscon" in compatibles and kind not in SUPPORT else kind
+
+
+def _classify(compatibles: list[str], idx: dict[str, str], path: str = "") -> str | None:
     binding = next((idx[c] for c in compatibles if c in idx), None)
     if binding is None:
         return None
@@ -308,8 +318,47 @@ def derive_soc(soc_paths: set[str], trees: list[dict], idx: dict[str, str]) -> l
                             todo.append(d)
         if kind == "usb3" and usb2_only(p, trees):
             kind = "usb2"  # a DWC3 wired to USB 2 PHYs only (S905X, S912)
-        out.append({"kind": kind, "node": p, "needs": sorted(need)})
+        d = {"kind": kind, "node": p, "needs": sorted(need)}
+        if kind == "mmc" and (role := mmc_role(p, trees)):
+            d["role"] = role
+        out.append(d)
     return out
+
+
+def mmc_role(path: str, trees: list[dict]) -> str | None:
+    """eMMC, SD card or SDIO: what the boards that enable this controller
+    use it for, by the properties their trees give it (no-sd and no-sdio is
+    eMMC; a card-detect GPIO is an SD slot; an SDIO IRQ or a power sequence
+    is a Wi-Fi module). Boards that use it differently, a quarter of them or
+    more each (Pi 4B's SD slot is CM4's eMMC), give both roles: "sd_emmc", "sd_sdio", or "mmc" for all
+    three. None if no board says."""
+    from collections import Counter
+    votes = Counter()
+    for t in trees:
+        n = t["nodes"].get(path)
+        if not n or n["status"] != "okay":
+            continue
+        pr = n["props"]
+        # mmc-pwrseq is a Wi-Fi module's power (mmc-pwrseq-simple) or an
+        # eMMC's reset line (mmc-pwrseq-emmc): the node it points to says
+        seq = ""
+        if len(pr.get("mmc-pwrseq", b"")) >= 4:
+            ph = pr["mmc-pwrseq"][:4]
+            seq = " ".join(next((m["compatible"] for m in t["nodes"].values() if m["props"].get("phandle") == ph), []))
+        if "mmc-pwrseq-emmc" in seq:
+            votes["emmc"] += 1
+        elif "no-sd" in pr and "no-sdio" in pr or "mmc-hs200-1_8v" in pr or "mmc-hs400-1_8v" in pr or "mmc-ddr-1_8v" in pr:
+            votes["emmc"] += 1
+        elif "no-sd" in pr and "no-mmc" in pr or "mmc-pwrseq-simple" in seq or "cap-sdio-irq" in pr and "non-removable" in pr:
+            votes["sdio_wifi"] += 1  # cap-sdio-irq alone is a dtsi default on SD slots (Allwinner's mmc0)
+        elif "no-mmc" in pr and "no-sdio" in pr or "cd-gpios" in pr or "broken-cd" in pr and "non-removable" not in pr or "sd-uhs-sdr104" in pr or "sd-uhs-sdr50" in pr \
+                or "cap-sd-highspeed" in pr and "non-removable" not in pr:
+            votes["sd"] += 1
+    # a role a quarter of the boards give counts; one odd board does not
+    roles = {r for r, n in votes.items() if n * 4 >= sum(votes.values())}
+    if len(roles) <= 1:
+        return next(iter(roles), None)
+    return {frozenset({"sd", "emmc"}): "sd_emmc", frozenset({"sd", "sdio_wifi"}): "sd_sdio"}.get(frozenset(roles), "mmc")
 
 
 def usb2_only(path: str, trees: list[dict]) -> bool:
@@ -437,12 +486,13 @@ NAMES = {
     "venc": ("Video encode", "视频编码"), "npu": ("NPU", "NPU"), "ethernet": ("Ethernet (SoC MAC)", "以太网 (SoC MAC)"),
     "pcie": ("PCIe", "PCIe"), "sata": ("SATA", "SATA"), "usb3": ("USB 3", "USB 3"), "usb2": ("USB 2 host", "USB 2 主机"),
     "usb_otg": ("USB OTG", "USB OTG"), "emmc": ("eMMC", "eMMC"), "sd": ("SD card", "SD 卡"), "sdio_wifi": ("SDIO", "SDIO"),
+    "sd_emmc": ("SD or eMMC", "SD 或 eMMC"), "sd_sdio": ("SD or SDIO", "SD 或 SDIO"), "mmc": ("SD, eMMC or SDIO", "SD、eMMC 或 SDIO"),
     "ufs": ("UFS", "UFS"), "spi_flash": ("SPI flash", "SPI Flash"), "thermal": ("Thermal sensor", "温度传感"),
     "adc": ("ADC", "ADC"), "audio_codec": ("Audio codec (SoC)", "音频编解码 (SoC)"), "camera": ("Camera", "摄像头"),
     "rng": ("Hardware RNG", "硬件随机数"), "usbc_pd": ("USB-C power delivery", "USB-C 供电协商"), "rtc": ("RTC", "RTC"),
 }
 ORDER = ["hdmi", "hdmi_audio", "hdmi_rx", "dp", "dsi", "gpu", "vdec", "venc", "npu", "camera", "ethernet", "pcie", "sata",
-         "usb3", "usb2", "usb_otg", "emmc", "sd", "sdio_wifi", "ufs", "spi_flash", "usbc_pd", "rtc", "thermal", "adc",
+         "usb3", "usb2", "usb_otg", "emmc", "sd", "sd_emmc", "sd_sdio", "mmc", "sdio_wifi", "ufs", "spi_flash", "usbc_pd", "rtc", "thermal", "adc",
          "audio_codec", "rng"]
 FLAGS = {"vdec": ["needs_userspace"], "venc": ["needs_userspace"], "npu": ["needs_userspace"], "sdio_wifi": ["needs_firmware"]}
 # Which MMC controller is SD, eMMC or SDIO cannot be told from the SoC; each
@@ -470,7 +520,7 @@ def emit_map(soc: str, title: str, roots: list[str], derived: list[dict], tree: 
     for d in derived:
         kind = d["kind"]
         if kind == "mmc":
-            kind = MMC_ROLE.get(inv.get(d["node"], ""))
+            kind = d.get("role") or MMC_ROLE.get(inv.get(d["node"], ""))
             if not kind:
                 continue
         if kind == "gpu":
@@ -572,3 +622,79 @@ def run_emit(root: Path, cache: Path, vendor: str) -> int:
         print(f"{fam:6} {len(dtss):3} boards  roots {roots}  -> {out.name}: "
               f"{', '.join(sorted({d['kind'] for d in derived}))}")
     return 0
+
+
+# ---------------------------------------------------------------- in CI --
+
+def _group(rc: list[str]) -> tuple[str, str] | None:
+    """A board's SoC as a map groups it: (family name, SoC compatible). The
+    chip a known vendor pattern names; else the last vendor,chip compatible
+    (they go board -> chip), so a SoC no pattern knows yet still groups."""
+    from .build import SOC_COMPAT
+    for c in reversed(rc):
+        if (m := SOC_COMPAT.fullmatch(c)):
+            return next(g for g in m.groups() if g), c
+    plain = [c for c in rc if re.fullmatch(r"[a-z0-9-]+,[a-z0-9-]+", c)]
+    if len(plain) < 2:
+        return None  # only the board's own name: nothing says the SoC
+    return re.sub(r"[^a-z0-9]+", "-", plain[-1].split(",", 1)[1]), plain[-1]
+
+
+def update(root: Path, cache: Path) -> None:
+    """cache/derived-maps/: a derived map for each SoC whose boards no map
+    covers, at the newest release, unless they are current. A map written
+    into features/ takes the SoC over (its boards are then covered) and the
+    derived one goes."""
+    import hashlib
+    import json
+    from .build import is_sbc
+    from .judge import DERIVED_MAPS, load_cache
+    out = root / DERIVED_MAPS
+    tags, data = load_cache(cache)
+    tag = tags[-1]
+    latest = data[tag]
+    claimed: set[str] = set()
+    for f in sorted((root / "features").glob("*.yaml")):
+        r = yaml.safe_load(f.read_text())["root_compatible"]
+        claimed |= set([r] if isinstance(r, str) else r) - {"*"}
+    groups: dict[str, dict] = {}
+    for dts, b in sorted(latest["boards"].items()):
+        if not is_sbc(b) or any(c in claimed for c in b["root_compatible"]):
+            continue
+        g = _group(b["root_compatible"])
+        if g:
+            e = groups.setdefault(g[0], {"roots": set(), "boards": []})
+            e["roots"].add(g[1])
+            e["boards"].append(dts)
+    hand = {p.stem for p in (root / "features").glob("*.yaml")}
+    h = hashlib.sha256(Path(__file__).read_bytes())
+    for f in sorted((root / "features").glob("*.yaml")):
+        h.update(f.name.encode() + f.read_bytes())
+    key = {"tag": tag, "code": h.hexdigest()[:12], "groups": {k: v["boards"] for k, v in sorted(groups.items())}}
+    index = out / "index.json"
+    try:
+        if json.loads(index.read_text()) == key:
+            return
+    except (OSError, ValueError):
+        pass
+    out.mkdir(parents=True, exist_ok=True)
+    for old in out.glob("*.yaml"):
+        old.unlink()
+    if groups:
+        K.checkout(root / "work/linux", tag)
+        idx = bindings_index(bindings_checkout(root / "work/bindings", tag))
+    for fam, g in sorted(groups.items()):
+        trees = []
+        for dts in g["boards"]:
+            try:
+                trees.append(tree_links(compile_blob(root / "work/linux", root / "work/linux/arch/arm64/boot/dts" / dts)))
+            except subprocess.CalledProcessError:
+                continue
+        if not trees:
+            continue  # the generic map judges these boards meanwhile
+        derived = derive_soc(soc_nodes([latest["boards"][d]["nodes"] for d in g["boards"]]), trees, idx)
+        soc = fam if fam not in hand else f"{fam}-derived"
+        text = emit_map(soc, fam.upper(), sorted(g["roots"]), derived, trees[0], tag)
+        text = text.replace("by `python -m sbcml derive --emit`", "in CI, as no map in features/ covers it")
+        (out / f"{soc}.yaml").write_text(text)
+    index.write_text(json.dumps(key, indent=1, sort_keys=True) + "\n")

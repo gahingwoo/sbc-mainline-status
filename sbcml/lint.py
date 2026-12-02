@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .judge import covers, load_cache, load_features, specific_roots
+from .judge import covers, load_cache, load_features, map_path, specific_roots
 
 
 def _label_sets(feat: dict) -> list[list[str]]:
@@ -23,7 +23,7 @@ def _label_sets(feat: dict) -> list[list[str]]:
 
 
 def run_lint(root: Path, cache: Path, soc: str) -> int:
-    fm = load_features(root / "features" / f"{soc}.yaml")
+    fm = load_features(map_path(root, soc))
     roots = fm["root_compatible"]
     roots = [roots] if isinstance(roots, str) else roots
     tags, data = load_cache(cache)

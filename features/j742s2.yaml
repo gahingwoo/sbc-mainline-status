@@ -51,6 +51,11 @@ features:
     - serdes1
   - - pcie1_rc
     - serdes0
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - main_sdhci0
 - id: ufs
   name: UFS
   name_zh: UFS

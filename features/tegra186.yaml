@@ -43,6 +43,18 @@ features:
   - /usb@3530000
   - smmu
   - padctl
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - sdmmc4
+  - smmu
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - sdmmc1
+  - smmu
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

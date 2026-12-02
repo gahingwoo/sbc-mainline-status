@@ -58,6 +58,12 @@ def cmd_scan(a: argparse.Namespace) -> int:
                 warn(f"{tag} not scanned ({type(ex).__name__}: {ex}); it is retried next run")
     if not a.tag:
         scan_next()
+        # a feature map for each SoC no map in features/ covers yet
+        try:
+            from .derive import update as derive_update
+            derive_update(ROOT, CACHE)
+        except Exception as ex:  # noqa: BLE001 - the generic map judges those boards meanwhile
+            warn(f"derived feature maps not updated ({type(ex).__name__}: {ex})")
         # each SoC's spec at the newest release, kept apart from the scan
         try:
             from .spec import update as spec_update
@@ -93,9 +99,9 @@ def scan_next() -> None:
 
 
 def cmd_judge(a: argparse.Namespace) -> int:
-    from .judge import judge_soc, print_matrix
+    from .judge import judge_soc, map_path, print_matrix
 
-    res = judge_soc(CACHE, ROOT / "features" / f"{a.soc}.yaml")
+    res = judge_soc(CACHE, map_path(ROOT, a.soc))
     for board, matrix in res["boards"].items():
         if a.board and board != a.board:
             continue
@@ -116,9 +122,10 @@ def cmd_calibrate(a: argparse.Namespace) -> int:
 
 
 def cmd_lint(a: argparse.Namespace) -> int:
+    from .judge import map_files
     from .lint import run_lint
 
-    socs = [a.soc] if a.soc else sorted(p.stem for p in (ROOT / "features").glob("*.yaml"))
+    socs = [a.soc] if a.soc else sorted(p.stem for p in map_files(ROOT))
     return max(run_lint(ROOT, CACHE, s) for s in socs)
 
 

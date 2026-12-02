@@ -46,6 +46,11 @@ features:
   - - pcie2_rc
     - serdes2
   - - pcie3_rc
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - main_sdhci0
 - id: ufs
   name: UFS
   name_zh: UFS

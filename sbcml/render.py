@@ -77,7 +77,7 @@ T = {
         "pt_cols": ["Patch", "Armbian", "Where it stands"],
         "pt_release": "Merged in mainline {tag}", "pt_release_list": "Merged in mainline {tag} (as posted in v{v})", "pt_next_list": "Merged in linux-next ({tag}, as posted in v{v})", "pt_release_file": "Mainline {tag} has this file, in another form",
         "pt_next": "Merged in linux-next ({tag})", "pt_next_file": "linux-next ({tag}) has this file, in another form",
-        "pt_list": "On the list: v{v}, patchwork state {state}, last activity {date}", "pt_none": "Only in Armbian",
+        "pt_list": "On the list: v{v}, patchwork state {state}, last activity {date}", "pt_none": "Only in Armbian", "opt_none": "Only in OpenWrt",
         "pt_reworded": "posted under the subject “{s}”", "pt_carried": "the copy carried here is v{mine}'s",
         "pt_files": "in v{v} the patch touching the same files is “{s}”; the copy carried here is v{mine}'s",
         "pt_gone": "the series is at v{v} ({date}) without this patch; the copy carried here is v{mine}'s",
@@ -344,7 +344,7 @@ T = {
         "pt_cols": ["补丁", "Armbian", "现在在哪里"],
         "pt_release": "已合入主线 {tag}", "pt_release_list": "已合入主线 {tag}（列表上 v{v} 的版本）", "pt_next_list": "已合入 linux-next（{tag}，列表上 v{v} 的版本）", "pt_release_file": "主线 {tag} 有这个文件，内容不同",
         "pt_next": "已合入 linux-next（{tag}）", "pt_next_file": "linux-next（{tag}）有这个文件，内容不同",
-        "pt_list": "在邮件列表上：v{v}，patchwork 状态 {state}，最后活动 {date}", "pt_none": "只在 Armbian 里",
+        "pt_list": "在邮件列表上：v{v}，patchwork 状态 {state}，最后活动 {date}", "pt_none": "只在 Armbian 里", "opt_none": "只在 OpenWrt 里",
         "pt_reworded": "列表上的标题是“{s}”", "pt_carried": "这里带的是 v{mine} 的版本",
         "pt_files": "v{v} 里改动同样文件的是“{s}”；这里带的是 v{mine} 的版本",
         "pt_gone": "系列已到 v{v}（{date}），其中没有这个补丁；这里带的是 v{mine} 的版本",
@@ -646,13 +646,27 @@ FINDER_NEEDS = [
     ("sata", "SATA", "SATA", ["sata"]),
     ("usb3", "USB 3", "USB 3", ["usb3"]),
     ("emmc", "eMMC", "eMMC", ["emmc"]),
-    ("sd", "SD card", "SD 卡", ["sd", "sd_sdio"]),
+    ("sd", "SD card", "SD 卡", ["sd", "sd_sdio", "sd_emmc", "mmc"]),
     # by bus, not by what is on it: Wi-Fi may sit on USB or PCIe instead
     ("wifi", "SDIO", "SDIO", ["sdio_wifi"]),
     ("spi_flash", "SPI flash", "SPI Flash", ["spi_flash"]),
     ("usbc_pd", "USB-C power delivery", "USB-C 供电协商", ["usbc_pd"]),
     ("rtc", "RTC", "RTC", ["rtc"]),
 ]
+
+
+# Armbian's photo cache has gone down whole (502 on every path, 2026-12-03):
+# the same photo from the repository it is made from, full size, and if that
+# fails too the photo is left out rather than shown broken
+ARMBIAN_BLOB = "https://github.com/armbian/build/blob/{rev}/patch/kernel/{path}"
+OPENWRT_BLOB = "https://github.com/openwrt/openwrt/blob/{rev}/target/linux/{path}"
+PHOTO_SOURCE = "https://raw.githubusercontent.com/armbian/armbian.github.io/main/board-images/{name}"
+PHOTO_ONERROR = ("if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=''}"
+                 "else{this.closest('figure').remove()}")
+
+
+def photo_alt(url: str) -> str:
+    return PHOTO_SOURCE.format(name=url.rsplit("/", 1)[-1])
 
 
 # Allwinner's and Amlogic's names do not sort by age: newest first by year.
@@ -1503,7 +1517,8 @@ class Site:
 
         if photo:
             summary = (f'<div class="summary-with-photo">{summary}<figure class="board-photo">'
-                       f'<img src="{e(photo)}" alt="{e(b["model"] or b["id"])}" width="272" height="153" decoding="async">'
+                       f'<img src="{e(photo)}" data-alt="{e(photo_alt(photo))}" alt="{e(b["model"] or b["id"])}" width="272" height="153" decoding="async" '
+                       f'onerror="{e(PHOTO_ONERROR)}">'
                        f'<figcaption>{e(T[lang]["photo_credit"])}</figcaption></figure></div>')
         feats_all = self.d["features"][b["soc_family"]]
         title = b["model"] or b["id"]
@@ -1810,7 +1825,7 @@ class Site:
         return out
 
     PROFILE = {"display": ["hdmi", "hdmi1", "hdmi_audio", "dp", "edp", "dsi", "hdmi_rx"], "graphics": ["gpu", "npu"],
-               "video": ["vdec", "venc", "camera"], "storage": ["emmc", "sd", "sd_sdio", "ufs", "sata", "spi_flash"],
+               "video": ["vdec", "venc", "camera"], "storage": ["emmc", "sd", "sd_sdio", "sd_emmc", "mmc", "ufs", "sata", "spi_flash"],
                "network": ["ethernet", "sdio_wifi"], "io": ["usb3", "usb2", "usb_otg", "usbc_pd", "pcie", "pcie2", "pcie3"],
                "board": ["rtc", "thermal", "adc", "rng", "audio_codec"]}
 
@@ -2070,16 +2085,27 @@ class Site:
                 if note and url is None and now and st.get("url") and now.get("version") != mine_v:
                     url = st["url"]  # the copy carried here, on the list
                 return out + (f'<span class="meta">{link(note, url)}</span>' if note else "")
-            return e(t["pt_none"])
-        rows = "".join(
-            f'<tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" data-label="{e(t["pt_cols"][0])}">{e(p["subject"])}</td>'
-            f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["pt_cols"][1])}">{"<br>".join(f'<span class="nowrap">{e(x)}</span>' for x in p["branches"])}</td>'
-            f'<td class="pf-v6-c-table__td" data-label="{e(t["pt_cols"][2])}">{status(p["status"], p["subject"])}</td></tr>'
-            for p in sorted(ps, key=lambda p: (order.get(p["status"].get("where"), 9), p["subject"].lower())))
-        cols = t["opt_cols"] if ow else t["pt_cols"]
-        th = "".join(f'<th class="pf-v6-c-table__th" scope="col">{e(c)}</th>' for c in cols)
+            return e(t["opt_none" if ow else "pt_none"])
+
         meta = self.d.get("openwrt_patches_meta" if ow else "patches_meta") or {}
         rev = meta.get("openwrt" if ow else "armbian") or ""
+
+        def name(p):
+            # the patch file at the commit read, so which patch it is can be
+            # looked up; a file of a whole series names the patch's place in it
+            text = e(p["subject"]) if p["subject"] else f'<code>{e(p.get("file") or "")}</code>'
+            f = re.sub(r" \(\d+/\d+\)$", "", p.get("file") or "")
+            if not (rev and f and p.get("dir")):
+                return text
+            url = (OPENWRT_BLOB if ow else ARMBIAN_BLOB).format(rev=rev, path=f'{p["dir"]}/{f}')
+            return f'<a href="{e(url)}">{text}</a>'
+        rows = "".join(
+            f'<tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" data-label="{e(t["pt_cols"][0])}">{name(p)}</td>'
+            f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["pt_cols"][1])}">{"<br>".join(f'<span class="nowrap">{e(x)}</span>' for x in p["branches"])}</td>'
+            f'<td class="pf-v6-c-table__td" data-label="{e(t["pt_cols"][2])}">{status(p["status"], p["subject"])}</td></tr>'
+            for p in sorted(ps, key=lambda p: (order.get(p["status"].get("where"), 9), (p["subject"] or p.get("file") or "").lower())))
+        cols = t["opt_cols"] if ow else t["pt_cols"]
+        th = "".join(f'<th class="pf-v6-c-table__th" scope="col">{e(c)}</th>' for c in cols)
         return (f'<p class="card-note">{e(t["opt_note" if ow else "pt_note"].format(rev=rev))}</p>'
                 f'<table class="pf-v6-c-table pf-m-compact pf-m-grid-md" aria-label="{e(t["opt" if ow else "pt"])}">'
                 f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr">{th}</tr></thead>'
@@ -2155,7 +2181,7 @@ class Site:
             armv = {br: bool(bv.get("vendor_kernel")) for br, bv in (rec or {}).get("branches", {}).items() if bv.get("features")}
             # features this SoC's map lacks because its tree has no such controller
             present = set(self.board_spec(b).get("present") or [])
-            kind_of = {"emmc": "mmc", "sd": "mmc", "sd_sdio": "mmc", "sdio_wifi": "mmc", "edp": "dp", "hdmi1": "hdmi",
+            kind_of = {"emmc": "mmc", "sd": "mmc", "sd_sdio": "mmc", "sd_emmc": "mmc", "sdio_wifi": "mmc", "edp": "dp", "hdmi1": "hdmi",
                        "pcie2": "pcie", "pcie3": "pcie"}
             nc = sorted("f:" + k for k in fnames if k not in lv and present and kind_of.get(k, k) not in present
                         and kind_of.get(k, k) in KIND_NAMES)

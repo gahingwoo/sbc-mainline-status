@@ -65,6 +65,11 @@ features:
   - - usb0
   - - usb1
   - - usb2
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - esdhc
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

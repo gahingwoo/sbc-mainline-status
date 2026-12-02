@@ -29,6 +29,11 @@ features:
   - - dwc_1
     - ssphy_1
     - qusb_phy_1
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - sdhc_1
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

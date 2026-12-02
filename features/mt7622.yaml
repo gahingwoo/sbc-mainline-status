@@ -12,16 +12,14 @@ features:
 - id: ethernet
   name: Ethernet (SoC MAC)
   name_zh: 以太网 (SoC MAC)
-  any_of:
-  - - eth
-  - - sgmiisys
+  requires:
+  - eth
 - id: pcie
   name: PCIe
   name_zh: PCIe
   any_of:
   - - pcie0
   - - pcie1
-  - - pciecfg
 - id: sata
   name: SATA
   name_zh: SATA
@@ -34,6 +32,16 @@ features:
   requires:
   - ssusb
   - u3phy
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - mmc0
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - mmc1
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

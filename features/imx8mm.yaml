@@ -54,6 +54,21 @@ features:
   any_of:
   - - usbotg1
   - - usbotg2
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - usdhc3
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - usdhc2
+- id: sd_sdio
+  name: SD or SDIO
+  name_zh: SD 或 SDIO
+  requires:
+  - usdhc1
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

@@ -37,6 +37,11 @@ features:
   requires:
   - /soc@0/usb@79b8800/usb@78c0000
   - usb2_phy_sec
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - sdcc1
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

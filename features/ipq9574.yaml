@@ -31,6 +31,11 @@ features:
   - - usb_0_dwc3
     - usb_0_qusbphy
     - usb_0_qmpphy
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - sdhc_1
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

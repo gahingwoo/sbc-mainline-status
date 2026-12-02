@@ -70,6 +70,11 @@ features:
   - - xhci1
   - - xhci2
   - - xhci0
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - mmc0
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

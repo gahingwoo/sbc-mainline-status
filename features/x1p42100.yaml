@@ -73,6 +73,12 @@ features:
     - apps_smmu
     - usb_1_ss1_hsphy
     - usb_1_ss1_qmpphy
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - sdhc_2
+  - apps_smmu
 - id: ufs
   name: UFS
   name_zh: UFS

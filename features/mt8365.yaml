@@ -39,6 +39,16 @@ features:
   name_zh: USB 3
   requires:
   - usb_host
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - mmc0
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - mmc1
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

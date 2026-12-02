@@ -20,6 +20,16 @@ features:
   any_of:
   - - usb1
   - - usb2
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - usdhc1
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - usdhc2
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

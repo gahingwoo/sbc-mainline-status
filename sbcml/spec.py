@@ -23,7 +23,7 @@ from pathlib import Path
 import yaml
 
 from . import kernel as K
-from .derive import bindings_checkout, bindings_index, classify, compile_blob, tree_links
+from .derive import SUPPORT, bindings_checkout, bindings_index, classify, compile_blob, tree_links
 
 HERE = Path(__file__).parent
 
@@ -175,11 +175,40 @@ def board_io(tree: dict, idx: dict) -> dict:
     return io
 
 
+def not_covered(fm: dict, trees: list, idx: dict, common: set, enabled: set) -> list[str]:
+    """The SoC's own nodes of a feature kind (a GPU, an NPU, a PCIe or MMC
+    controller...) that some board enables and that no feature of its map
+    names, as "label (kind)": what a map has yet to say."""
+    named: set[str] = set()
+    for f in fm["features"]:
+        for s in [f["requires"]] if "requires" in f else f.get("any_of", []):
+            for e in s:
+                for lab in e.split("|"):
+                    named |= {lab} if lab.startswith("/") else {t["labels"][lab] for _, t in trees if lab in t["labels"]}
+    # a kind the map judges by a board-level rule (SPI flash by its chip)
+    by_rule = {f["id"] for f in fm["features"] if "board_node" in f}
+    nodes = trees[0][1]["nodes"]
+    inv = {}
+    for lab, p in trees[0][1]["labels"].items():
+        inv.setdefault(p, lab)
+    out = []
+    for p in sorted(common & enabled):
+        n = nodes.get(p)
+        if not n or not n["compatible"] or "/" not in p.strip("/"):
+            continue  # top-level nodes (cpus, psci, timers) are not features
+        kind = classify(n["compatible"], idx, p)
+        # a map may name the glue node or the controller inside it (DWC3)
+        if kind and kind not in SUPPORT and kind not in by_rule and not any(p == q or p.startswith(q + "/") or q.startswith(p + "/") for q in named):
+            out.append(f"{inv.get(p, p)} ({kind})")
+    return out
+
+
 def code() -> str:
     """This code, the reader it uses, and the feature maps it groups boards by:
     a map added or changed is a reason to read again."""
     h = hashlib.sha256((HERE / "spec.py").read_bytes() + (HERE / "derive.py").read_bytes())
-    for f in sorted((HERE.parent / "features").glob("*.yaml")):
+    from .judge import map_files
+    for f in map_files(HERE.parent):
         h.update(f.name.encode() + f.read_bytes())
     return h.hexdigest()[:12]
 
@@ -187,7 +216,7 @@ def code() -> str:
 def update(root: Path, cache: Path) -> None:
     """cache/soc-spec.json for the newest release, unless it is current."""
     from .build import is_sbc, soc_of
-    from .judge import covers, load_cache, specific_roots
+    from .judge import covers, load_cache, map_files, specific_roots
     out = cache / "soc-spec.json"
     tags, data = load_cache(cache)
     tag = tags[-1]
@@ -202,7 +231,8 @@ def update(root: Path, cache: Path) -> None:
     claimed = specific_roots(root / "features")
     socs: dict[str, dict] = {}
     io_all: dict[str, dict] = {}
-    for f in sorted((root / "features").glob("*.yaml")):
+    uncovered: dict[str, list] = {}
+    for f in map_files(root):
         fm = yaml.safe_load(f.read_text())
         if fm["soc"] == "other":
             continue
@@ -229,4 +259,6 @@ def update(root: Path, cache: Path) -> None:
                 out_f[soc] = {"board": trees[0][0], "boards": len(trees), **soc_spec(trees[0][1], fm, idx, common, enabled)}
                 for dts, tr in trees:
                     io_all[dts] = board_io(tr, idx)
-    out.write_text(json.dumps({"tag": tag, "code": code(), "socs": socs, "boards": io_all}, indent=1, sort_keys=True) + "\n")
+                if (u := not_covered(fm, trees, idx, common, enabled)):
+                    uncovered.setdefault(fm["soc"], []).extend(x for x in u if x not in uncovered.get(fm["soc"], []))
+    out.write_text(json.dumps({"tag": tag, "code": code(), "socs": socs, "boards": io_all, "uncovered": uncovered}, indent=1, sort_keys=True) + "\n")

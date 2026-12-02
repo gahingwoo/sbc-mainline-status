@@ -47,6 +47,18 @@ features:
     - apps_smmu
     - usb_hsphy
     - usb_qmpphy
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - sdhc_1
+  - apps_smmu
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - sdhc_2
+  - apps_smmu
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

@@ -51,6 +51,11 @@ features:
   any_of:
   - - usb0
   - - usb1
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - esdhc
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

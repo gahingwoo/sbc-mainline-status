@@ -18,6 +18,12 @@ features:
     - apps_smmu
     - usb_1_hsphy
     - usb_1_qmpphy
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - sdhc
+  - apps_smmu
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

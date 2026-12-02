@@ -19,7 +19,7 @@ from pathlib import Path
 
 import yaml
 
-from .judge import LEVEL_ZH, describe, judge_soc
+from .judge import LEVEL_ZH, describe, judge_soc, map_path
 
 
 def _agrees(level: str, observed: str) -> bool:
@@ -35,7 +35,7 @@ def _agrees(level: str, observed: str) -> bool:
 def run_calibrate(root: Path, cache: Path, soc: str) -> int:
     path = root / "calibration" / f"{soc}.yaml"
     truth = yaml.safe_load(path.read_text()) or {}
-    res = judge_soc(cache, root / "features" / f"{soc}.yaml")
+    res = judge_soc(cache, map_path(root, soc))
     names = {f["id"]: f["name"] for f in res["features"]}
 
     total = agree = 0

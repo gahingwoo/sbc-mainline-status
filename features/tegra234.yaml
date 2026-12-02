@@ -77,6 +77,12 @@ features:
   - /bus@0/usb@3610000
   - smmu_niso1
   - xusb_padctl
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - /bus@0/mmc@3400000
+  - smmu_niso1
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

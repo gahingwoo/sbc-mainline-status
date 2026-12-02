@@ -39,11 +39,13 @@ features:
   name_zh: eMMC
   requires:
   - sd_emmc_c
-- id: sd
-  name: SD card
-  name_zh: SD 卡
+- id: sdio_wifi
+  name: SDIO
+  name_zh: SDIO
   requires:
   - sd_emmc_b
+  flags:
+  - needs_firmware
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

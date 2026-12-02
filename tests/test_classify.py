@@ -32,3 +32,73 @@ class Classify(unittest.TestCase):
         idx = {"nvidia,tegra210-xusb": "usb/nvidia,tegra210-xusb.yaml", "nvidia,tegra210-xusb-padctl": "phy/nvidia,tegra210-xusb-padctl.yaml"}
         self.assertEqual(classify(["nvidia,tegra210-xusb"], idx, "/usb@70090000"), "usb3")
         self.assertNotEqual(classify(["nvidia,tegra210-xusb-padctl"], idx, "/padctl@7009f000"), "usb3")
+
+
+class Syscon(unittest.TestCase):
+    def test_grf_named_npu_is_not_the_npu(self):
+        idx = {"rockchip,rk3576-npu-grf": "soc/rockchip/grf.yaml"}
+        self.assertIsNone(classify(["rockchip,rk3576-npu-grf", "syscon"], idx, "/syscon@26018000"))
+
+
+def _tree(path, props, status="okay"):
+    return {"nodes": {path: {"compatible": ["x,mmc"], "status": status, "phys": [], "remote": [],
+                             "props": {k: b"" for k in props}}}, "labels": {}}
+
+
+def _seq(tree, compatible):
+    """Point the controller's mmc-pwrseq at a pwrseq node of this compatible."""
+    ph = b"\0\0\0\x07"
+    for n in tree["nodes"].values():
+        if "mmc-pwrseq" in n["props"]:
+            n["props"]["mmc-pwrseq"] = ph
+    tree["nodes"]["/pwrseq"] = {"compatible": [compatible], "status": "okay", "phys": [], "remote": [], "props": {"phandle": ph}}
+    return tree
+
+
+class MmcRole(unittest.TestCase):
+    def test_roles_from_board_properties(self):
+        from sbcml.derive import mmc_role
+        p = "/soc/mmc@1"
+        self.assertEqual(mmc_role(p, [_tree(p, ["non-removable", "no-sd", "no-sdio"])]), "emmc")
+        self.assertEqual(mmc_role(p, [_seq(_tree(p, ["non-removable", "mmc-pwrseq"]), "mmc-pwrseq-simple")]), "sdio_wifi")
+        # the same property on an eMMC: its reset line (Amlogic's emmc_pwrseq)
+        self.assertEqual(mmc_role(p, [_seq(_tree(p, ["cap-mmc-highspeed", "mmc-pwrseq"]), "mmc-pwrseq-emmc")]), "emmc")
+        self.assertEqual(mmc_role(p, [_tree(p, ["cd-gpios", "cap-sd-highspeed"])]), "sd")
+
+    def test_sdio_irq_alone_is_an_sd_slot(self):
+        # Allwinner's dtsi gives mmc0, the SD slot, cap-sdio-irq
+        from sbcml.derive import mmc_role
+        p = "/soc/mmc@4020000"
+        self.assertEqual(mmc_role(p, [_tree(p, ["cap-sdio-irq", "cap-sd-highspeed", "broken-cd"])]), "sd")
+
+    def test_disabled_says_nothing(self):
+        from sbcml.derive import mmc_role
+        p = "/soc/mmc@1"
+        self.assertIsNone(mmc_role(p, [_tree(p, ["cd-gpios"], status="disabled")]))
+
+    def test_boards_that_differ_give_both(self):
+        # BCM2711's emmc2: Pi 4B's SD slot (broken-cd), CM4's eMMC
+        from sbcml.derive import mmc_role
+        p = "/emmc2bus/mmc@7e340000"
+        self.assertEqual(mmc_role(p, [_tree(p, ["broken-cd"]), _tree(p, ["broken-cd", "mmc-hs200-1_8v"])]), "sd_emmc")
+
+
+class Group(unittest.TestCase):
+    def test_soc_compatible_groups(self):
+        from sbcml.derive import _group
+        self.assertEqual(_group(["radxa,rock-4d", "rockchip,rk3576"]), ("rk3576", "rockchip,rk3576"))
+        self.assertEqual(_group(["fsl,s32v234-evb", "fsl,s32v234"]), ("s32v234", "fsl,s32v234"))
+        # a vendor no pattern knows yet still groups by its SoC compatible
+        self.assertEqual(_group(["acme,board", "acme,zx9000"]), ("zx9000", "acme,zx9000"))
+        self.assertIsNone(_group(["acme,board"]))
+
+
+class NotCovered(unittest.TestCase):
+    def test_glue_or_inner_controller_counts_as_named(self):
+        from sbcml.spec import not_covered
+        idx = {"x,dwc3": "usb/snps,dwc3.yaml", "x,gpu": "gpu/arm,mali-bifrost.yaml"}
+        nodes = {"/soc/usb@1": {"compatible": ["x,glue"], "props": {}}, "/soc/usb@1/usb@2": {"compatible": ["x,dwc3"], "props": {}},
+                 "/soc/gpu@3": {"compatible": ["x,gpu"], "props": {}}}
+        tree = {"nodes": nodes, "labels": {"usb0": "/soc/usb@1", "gpu": "/soc/gpu@3"}}
+        fm = {"features": [{"id": "usb3", "requires": ["usb0"]}]}
+        self.assertEqual(not_covered(fm, [("b.dts", tree)], idx, set(nodes), set(nodes)), ["gpu (gpu)"])

@@ -59,6 +59,21 @@ features:
   - /bus@0/usb@3610000
   - smmu
   - xusb_padctl
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - sdmmc4
+  - dpaux3
+  - smmu
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  any_of:
+  - - sdmmc1
+    - smmu
+  - - sdmmc3
+    - smmu
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

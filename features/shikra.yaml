@@ -14,6 +14,12 @@ root_compatible:
 - qcom,shikra-iqs-som
 derived: true
 features:
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - sdhc_1
+  - apps_smmu
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

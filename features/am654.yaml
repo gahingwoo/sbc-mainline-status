@@ -48,6 +48,11 @@ features:
   - - dwc3_1
   - - usb1
     - usb1_phy
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - sdhci0
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

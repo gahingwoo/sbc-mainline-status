@@ -62,6 +62,12 @@ features:
     - apps_smmu
     - usb_1_hsphy
     - usb_qmpphy
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - sdhc_1
+  - apps_smmu
 - id: ufs
   name: UFS
   name_zh: UFS

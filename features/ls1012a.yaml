@@ -27,6 +27,12 @@ features:
   name_zh: USB 3
   requires:
   - usb0
+- id: sd_emmc
+  name: SD or eMMC
+  name_zh: SD 或 eMMC
+  any_of:
+  - - esdhc0
+  - - esdhc1
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

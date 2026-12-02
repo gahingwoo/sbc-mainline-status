@@ -55,6 +55,16 @@ features:
     - serdes1
   - - pcie3_rc
     - serdes0
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - main_sdhci0
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - main_sdhci1
 - id: ufs
   name: UFS
   name_zh: UFS

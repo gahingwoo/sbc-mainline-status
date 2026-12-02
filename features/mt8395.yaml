@@ -90,6 +90,16 @@ features:
     - u3phy1
   - - xhci2
   - - xhci3
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - mmc0
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - mmc1
 - id: ufs
   name: UFS
   name_zh: UFS

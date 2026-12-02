@@ -22,7 +22,7 @@ import yaml
 
 from .armbian import armbian_commit, board_inventory, family_branch, kernel_versions, uboot_default_trees
 from .log import warn
-from .judge import LEVELS, judge_soc, load_cache, since
+from .judge import LEVELS, judge_soc, load_cache, map_files, since
 from .match import match_boards
 
 SCHEMA = 1
@@ -443,7 +443,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
 
     # Mainline side: judge every SoC feature map.
     feature_maps, judged = {}, {}
-    for fpath in sorted((root / "features").glob("*.yaml")):
+    for fpath in map_files(root):
         fm = yaml.safe_load(fpath.read_text())
         feature_maps[fm["soc"]] = fm
         judged[fm["soc"]] = judge_soc(cache, fpath)
@@ -527,6 +527,14 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
                         a["branches"][br] = o
     warnings += armbian_dt_features(root, cache, apt_index, tags, data, armbian_by_dts, feature_maps, judged,
                                     force=force_armbian)
+    # SoC nodes of a feature kind that no map names (spec.py): one line for
+    # the run's page, each SoC's nodes in the log
+    uncovered = _soc_spec(cache).get("uncovered") or {}
+    if uncovered:
+        warnings.append(f"{sum(map(len, uncovered.values()))} SoC nodes of a feature kind that no feature map names, "
+                        f"in {len(uncovered)} maps ({', '.join(sorted(uncovered))}); see the build log")
+        for soc, nodes in sorted(uncovered.items()):
+            print(f"not in the {soc} map: {', '.join(nodes)}", file=sys.stderr)
     for w in warnings:
         warn(w)
 
@@ -656,7 +664,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
         "accel": {soc: accel_drivers(fm, data[tags[-1]], [b["dts"].removeprefix("arch/arm64/boot/dts/") for b in boards if b["soc_family"] == soc])
                   for soc, fm in feature_maps.items()},
         "mesa": _mesa(cache),
-        "soc_spec": {k: v for k, v in _soc_spec(cache).items() if k != "boards"},
+        "soc_spec": {k: v for k, v in _soc_spec(cache).items() if k not in ("boards", "uncovered")},
         "dtsi_users": _dtsi_users(cache, boards),
         "patches_meta": _patches_meta(cache),
         "openwrt_patches_meta": _patches_meta(cache, "openwrt-patches.json"),
@@ -804,7 +812,7 @@ def _patch_index(cache: Path, name: str = "armbian-patches.json") -> dict[str, l
     idx: dict[str, list] = {}
     for d, info in data.get("dirs", {}).items():
         for p in info["patches"]:
-            rec = {"subject": p["subject"], "dir": d, "branches": info["branches"], "kernel": info["kernel"],
+            rec = {"subject": p["subject"], "file": p.get("file") or "", "dir": d, "branches": info["branches"], "kernel": info["kernel"],
                    "status": p["status"], "files": p["files"]}
             for f in p["files"]:
                 idx.setdefault(f, []).append(rec)
@@ -821,8 +829,10 @@ def _board_patches(idx: dict, tree: list | None) -> list:
     for f in sorted(_files(tree)):
         for rec in idx.get(f, []):
             st = rec["status"]
-            k = (rec["subject"], st.get("where"), st.get("tag"), st.get("url"))
-            row = rows.setdefault(k, {"subject": rec["subject"], "status": st, "branches": [], "files": []})
+            k = (rec["subject"] or rec.get("file"), st.get("where"), st.get("tag"), st.get("url"))
+            # a patch with no mail header (OpenWrt's plain diffs) is known by its file name
+            row = rows.setdefault(k, {"subject": rec["subject"], "file": rec.get("file", ""), "dir": rec["dir"],
+                                      "status": st, "branches": [], "files": []})
             for br in rec["branches"]:
                 label = f"{br} {rec['kernel']}"
                 if label not in row["branches"]:

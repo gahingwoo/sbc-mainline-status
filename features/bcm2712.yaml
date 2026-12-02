@@ -42,6 +42,11 @@ features:
   any_of:
   - - rp1_usb0
   - - rp1_usb1
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - sdio1
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

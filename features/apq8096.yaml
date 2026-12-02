@@ -73,6 +73,11 @@ features:
   - - usb2
   - - usb2_dwc3
     - hsusb_phy2
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - sdhc2
 - id: ufs
   name: UFS
   name_zh: UFS

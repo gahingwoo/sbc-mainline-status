@@ -26,6 +26,22 @@ def load_features(path: Path) -> dict:
     return yaml.safe_load(path.read_text())
 
 
+# Maps derived in CI for SoCs no map in features/ covers yet (derive.update):
+# kept with the cache, so a new SoC gets its features with nobody writing one
+DERIVED_MAPS = "cache/derived-maps"
+
+
+def map_files(root: Path) -> list[Path]:
+    """Every feature map: the repository's, then the ones derived in CI."""
+    return sorted((root / "features").glob("*.yaml")) + sorted((root / DERIVED_MAPS).glob("*.yaml"))
+
+
+def map_path(root: Path, soc: str) -> Path:
+    """A SoC's map file, wherever it lives."""
+    p = root / "features" / f"{soc}.yaml"
+    return p if p.exists() else root / DERIVED_MAPS / f"{soc}.yaml"
+
+
 def load_cache(cache: Path) -> tuple[list[str], dict[str, dict]]:
     """Every scanned tag. A file made by other scan code is used, since
     dropping the tag would shift every "since" by a release, but it is a
@@ -178,7 +194,7 @@ def judge_feature(feat: dict, board: dict, drivers: dict, paths: dict | None = N
 def specific_roots(features_dir: Path) -> set[str]:
     """Root compatibles claimed by every SoC's own map (not the generic one)."""
     out: set[str] = set()
-    for f in features_dir.glob("*.yaml"):
+    for f in map_files(features_dir.parent):
         r = load_features(f)["root_compatible"]
         out |= set([r] if isinstance(r, str) else r) - {"*"}
     return out
