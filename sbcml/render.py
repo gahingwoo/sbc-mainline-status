@@ -76,7 +76,7 @@ T = {
         "pt_cols": ["Patch", "Armbian", "Where it stands"],
         "pt_release": "In mainline {tag}", "pt_release_file": "Mainline {tag} has this file, in another form",
         "pt_next": "In linux-next ({tag})", "pt_next_file": "linux-next ({tag}) has this file, in another form",
-        "pt_list": "On the list: v{v}, patchwork state {state}, last activity {date}", "pt_none": "Only in Armbian",
+        "pt_list": "On the list: v{v}, patchwork state {state}, last activity {date}", "pt_none": "Only in Armbian", "pt_latest": "the series is at v{v} ({date}), this patch not in it under this subject",
         "pt_branch": "{branches} ({kernel})", "pt_count": "{n} patches",
         "vendor_notes": {"broadcom": "Most Raspberry Pi users run the Raspberry Pi kernel (github.com/raspberrypi/linux), not mainline; so does Armbian's Raspberry Pi image. This page is about mainline: what runs without that kernel. In the Raspberry Pi kernel's own trees display and GPU are off until the firmware applies the overlays config.txt names; Armbian's branches are judged with the overlays Armbian's config.txt loads on every model (vc4-kms-v3d, in the variant the firmware's overlay map picks for the chip)."},
         "drv_line": "Drivers: {items}.", "drv_item": "{what} {driver}", "drv_mesa": "Mesa {v} on for {model}", "drv_mesa_first": "Mesa {v} or earlier for {model}",
@@ -205,7 +205,9 @@ T = {
         "vs_armbian": "Mainline and Armbian", "mainline_col": "Mainline {tag}",
         "vs_note": "Each feature judged the same way on mainline's device tree and on the device tree each Armbian branch ships for this board ({dtb}), with that kernel's own drivers. A marked cell differs from mainline. Edge and current are compared with mainline at the release their kernel is based on (current 6.18 with v6.18), so a mark there is Armbian's patches, not a later mainline change; on a vendor kernel it is often only that its tree is written another way, and where it has no node that mainline has the cell says not comparable.",
         "vs_only_diff": "Only show rows that differ from mainline", "vs_differs": "Differs from mainline",
-        "vs_no_diff": "On this board every feature gets the same result on each Armbian branch as on mainline.",
+        "vs_no_diff": "On this board every feature gets the same result on each distribution kernel as on mainline.",
+        "vs_both": "Mainline, Armbian and OpenWrt", "vs_openwrt": "Mainline and OpenWrt",
+        "vs_note_ow": "An OpenWrt column is the tree as that target builds it: mainline at the target's kernel release with the target's device tree patches and its own trees over it, judged the same way, a driver counted unless the target's kernel config turns it off. A marked cell differs from mainline at that release.",
         "vs_vendor_note": "approximate: a different device tree", "vs_overlays": "with overlay {o}", "vs_against": "against mainline {tag}", "badge": "Badge",
         "report_row": "Report", "report_row_title": "This row does not match the source: open a report with it filled in",
         "report_title": "Report a problem", "report_data": "The page does not match the source", "report_hw": "The board behaves differently",
@@ -338,7 +340,7 @@ T = {
         "pt_cols": ["补丁", "Armbian", "现在在哪里"],
         "pt_release": "已在主线 {tag}", "pt_release_file": "主线 {tag} 有这个文件，内容不同",
         "pt_next": "已在 linux-next（{tag}）", "pt_next_file": "linux-next（{tag}）有这个文件，内容不同",
-        "pt_list": "在邮件列表上：v{v}，patchwork 状态 {state}，最后活动 {date}", "pt_none": "只在 Armbian 里",
+        "pt_list": "在邮件列表上：v{v}，patchwork 状态 {state}，最后活动 {date}", "pt_none": "只在 Armbian 里", "pt_latest": "系列最新为 v{v}（{date}），其中没有同标题的这个补丁",
         "pt_branch": "{branches}（{kernel}）", "pt_count": "{n} 个补丁",
         "vendor_notes": {"broadcom": "大多数树莓派用户用的是树莓派自己的内核（github.com/raspberrypi/linux），不是主线；Armbian 的树莓派镜像也用它。本页只看主线：不用那个内核时能用什么。树莓派内核自己的设备树里，显示和 GPU 默认是关的，要等固件叠加 config.txt 里写的 overlay 才打开；Armbian 各分支是叠上 Armbian 的 config.txt 对所有型号默认加载的 overlay 之后判定的（vc4-kms-v3d，按固件的 overlay 映射表选该芯片用的版本）。"},
         "drv_line": "驱动：{items}。", "drv_item": "{what} {driver}", "drv_mesa": "Mesa {v} 起支持 {model}", "drv_mesa_first": "Mesa {v} 或更早就支持 {model}",
@@ -467,7 +469,9 @@ T = {
         "vs_armbian": "主线与 Armbian", "mainline_col": "主线 {tag}",
         "vs_note": "每个功能用同样的方法分别判定：主线的设备树，以及 Armbian 每个分支为这块板子打包的设备树（{dtb}），驱动按那个内核实际编译的算。标记的格子和主线不同。edge 和 current 是和它们内核所基于的主线版本比的（current 6.18 对照 v6.18），所以那里的标记是 Armbian 的补丁，不是主线后来的改动；vendor 内核上往往只是设备树写法不同，主线有、vendor 设备树里没有的节点，格子里写“无法对比”。",
         "vs_only_diff": "只显示和主线不一样的行", "vs_differs": "和主线不同",
-        "vs_no_diff": "这块板上每个功能在 Armbian 各分支的判定都和主线相同。",
+        "vs_no_diff": "这块板上每个功能在各发行版内核上的判定都和主线相同。",
+        "vs_both": "主线、Armbian 与 OpenWrt", "vs_openwrt": "主线与 OpenWrt",
+        "vs_note_ow": "OpenWrt 一列是那个 target 编出来的设备树：target 内核版本的主线源码，打上它的设备树补丁、换上它自带的设备树，再用同样的方法判定；驱动只要那个 target 的内核配置没有关掉就算。标记的格子和那个版本的主线不同。",
         "vs_vendor_note": "近似：设备树是另一套", "vs_overlays": "叠加了 overlay：{o}", "vs_against": "对照主线 {tag}", "badge": "徽章",
         "report_row": "报告", "report_row_title": "这一行和源码对不上：打开一份已填好的报告",
         "report_title": "报告问题", "report_data": "页面和源码对不上", "report_hw": "板子实际表现不一样",
@@ -1530,6 +1534,16 @@ class Site:
                 extra = rec is not arm
                 cols.append((f"{br}-{rec['id']}" if extra else br,
                              {**v, "_label": f"Armbian {br}" + (f" · {rec.get('name') or rec['id']}" if extra else "")}))
+        # each OpenWrt target that builds this tree, judged the same way
+        # (openwrt.judge): mainline at the target's kernel, its patches and
+        # own trees over it, drivers its kernel config does not turn off
+        ow_cols = [(f"openwrt-{tg.replace('/', '-')}",
+                    {"features": r["features"], "mainline_tag": r["base"], "kernel": r["base"].removeprefix("v"),
+                     "_label": f"OpenWrt {tg}", "_openwrt": True})
+                   for tg, r in sorted((b.get("openwrt_judged") or {}).items())]
+        has_arm = bool(cols)
+        cols += ow_cols
+        vs_title = t["vs_both"] if has_arm and ow_cols else t["vs_openwrt"] if ow_cols else t["vs_armbian"]
         vs = ""
         if cols:
             def vcell(lvl, differs, why=None, na=False, gap=False):
@@ -1600,12 +1614,13 @@ class Site:
             vhead = (f'<th class="pf-v6-c-table__th pf-m-wrap" scope="col">{e(t["mainline_col"].format(tag=self.tag))}</th>'
                      + "".join(branch_head(br, v) for br, v in cols))
             dtb = ", ".join(sorted({v["dtb"] for _, v in cols if v.get("dtb")}))
-            vs = (f'<p class="card-note">{e(t["vs_note"].format(dtb=dtb))}</p>'
+            vs = ((f'<p class="card-note">{e(t["vs_note"].format(dtb=dtb))}</p>' if has_arm else "")
+                  + (f'<p class="card-note">{e(t["vs_note_ow"])}</p>' if ow_cols else "")
                   + (f'<div class="pf-v6-c-check vs-filter"><input class="pf-v6-c-check__input" type="checkbox" id="vs-only-diff">'
                      f'<label class="pf-v6-c-check__label" for="vs-only-diff">{e(t["vs_only_diff"])}</label></div>'
                      if any(" data-differs" in r for r in vrows) else f'<p class="card-note">{e(t["vs_no_diff"])}</p>')
                   + f'<div class="pf-v6-c-scroll-outer-wrapper matrix-wrap"><div class="pf-v6-c-scroll-inner-wrapper">'
-                  f'<table class="pf-v6-c-table pf-m-compact matrix vs-table" id="vs-table" aria-label="{e(t["vs_armbian"])}">'
+                  f'<table class="pf-v6-c-table pf-m-compact matrix vs-table" id="vs-table" aria-label="{e(vs_title)}">'
                   f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr"><th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="col">{e(t["col_feature"])}</th>{vhead}</tr></thead>'
                   f'<tbody class="pf-v6-c-table__tbody">{"".join(vrows)}</tbody></table></div></div>')
             # the reason behind each Armbian Partial, in a card of its own as
@@ -1620,7 +1635,7 @@ class Site:
                            if v.get("package") and not v.get("features")} - {br for br, _ in cols}, key=branch_key)
             if nodt:
                 vs += f'<p class="card-note">{e(t["vs_no_tree"].format(branches=t["list_sep"].join(nodt)))}</p>'
-            body += self.card("vs-armbian", t["vs_armbian"], vs)
+            body += self.card("vs-armbian", vs_title, vs)
             if why:
                 body += self.card("vs-why", t["vs_partial"], f'<p class="card-note">{e(t["vs_partial_note"])}</p>{self.kv_targets(why)}')
 
@@ -1647,7 +1662,7 @@ class Site:
             body += self.card("peripherals", t["peripherals"], periph, str(len(prow)))
         rail_items = [("summary", t["summary"]), ("profile", t["prof"])] + ([("io", t["io"])] if b.get("io") else []) + [("life", t["life"]), ("armbian", t["armbian"])] + ([("openwrt", t["ow"])] if b.get("openwrt") else []) + [ ("features", t["features"])]
         if vs:
-            rail_items.append(("vs-armbian", t["vs_armbian"]))
+            rail_items.append(("vs-armbian", vs_title))
             if 'id="vs-why"' in body:
                 rail_items.append(("vs-why", t["vs_partial"]))
         if periph:
@@ -2027,7 +2042,12 @@ class Site:
                 return e(t["pt_next_file" if st.get("how") == "file" else "pt_next"].format(tag=st["tag"]))
             if w == "list":
                 text = e(t["pt_list"].format(v=st.get("version") or 1, state=st.get("state") or "", date=st.get("date") or ""))
-                return f'<a href="{e(st["url"])}">{text}</a>' if st.get("url") else text
+                out = f'<a href="{e(st["url"])}">{text}</a>' if st.get("url") else text
+                lt = st.get("latest") or {}
+                if lt.get("version") and lt["version"] > (st.get("version") or 1):
+                    note = e(t["pt_latest"].format(v=lt["version"], date=lt.get("date") or ""))
+                    out += f'<span class="hint">{f"""<a href="{e(lt["url"])}">{note}</a>""" if lt.get("url") else note}</span>'
+                return out
             return e(t["pt_none"])
         rows = "".join(
             f'<tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" data-label="{e(t["pt_cols"][0])}">{e(p["subject"])}</td>'

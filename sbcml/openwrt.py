@@ -22,7 +22,11 @@ from pathlib import Path
 
 REPO = "https://github.com/openwrt/openwrt"
 SPARSE = ["/target/linux/*/Makefile", "/target/linux/*/image/*.mk", "/target/linux/*/image/Makefile",
-          "/target/linux/*/dts/", "/target/linux/*/files*/arch/arm64/boot/dts/", "/target/linux/*/patches-*/"]
+          "/target/linux/*/dts/", "/target/linux/*/files*/arch/arm64/boot/dts/", "/target/linux/*/patches-*/",
+          # what its kernels build: the config of each target and subtarget,
+          # and the kernel module packages (kernel_symbols)
+          "/target/linux/*/config-*", "/target/linux/*/*/config-*", "/target/linux/generic/config-*",
+          "/package/kernel/linux/modules/"]
 # a target's kernel directory -> the vendor directory whose patchwork project
 # its patches go to (patches.PROJECTS)
 TARGET_VENDOR = {"rockchip": "rockchip", "sunxi": "allwinner", "mediatek": "mediatek", "bcm27xx": "broadcom",
@@ -174,3 +178,182 @@ def update_patches(root: Path, cache: Path, tags: list[str]) -> dict:
     res = {"openwrt": data.get("openwrt"), "release": tags[-1], "next": nxt, "dirs": out}
     (cache / "openwrt-patches.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
     return res
+
+
+SOURCES = ["arch/arm64/boot/dts", "include/dt-bindings", "scripts/dtc/include-prefixes",
+           "include/uapi/linux/input-event-codes.h", "arch/arm/boot/dts"]
+
+
+def kernel_symbols(repo: Path, target: str, kver: str) -> set[str]:
+    """The CONFIG symbols OpenWrt's kernel for a target sets (generic, the
+    target's, its subtarget's config-<kernel>), and those its kernel module
+    packages build (package/kernel/linux/modules/*.mk, KCONFIG): what a user of
+    that target can have, built in or as a package."""
+    t, _, sub = target.partition("/")
+    base = repo / "target/linux"
+    syms: set[str] = set()
+    for f in (base / "generic" / f"config-{kver}", base / t / f"config-{kver}", base / t / sub / f"config-{kver}"):
+        if f.exists():
+            syms |= set(re.findall(r"(?m)^(CONFIG_\w+)=[ym]", f.read_text(errors="replace")))
+    for mk in (repo / "package/kernel/linux/modules").glob("*.mk"):
+        for block in re.findall(r"KCONFIG\s*[:+]?=\s*((?:.*\\\n)*.*)", _join_lines(mk.read_text(errors="replace"))):
+            syms |= {s for s in re.findall(r"CONFIG_\w+(?:=[ym])?", block) if not s.endswith("=n")}
+    return {s.split("=")[0] for s in syms}
+
+
+def kernel_off(repo: Path, target: str, kver: str, on: set[str]) -> set[str]:
+    """The CONFIG symbols OpenWrt's kernel for a target turns off
+    (`# CONFIG_X is not set` in its config files) and no module package of
+    it builds. Its config files list only what differs from the kernel's
+    defaults, so a driver is counted unless OpenWrt turns it off."""
+    t, _, sub = target.partition("/")
+    base = repo / "target/linux"
+    off: dict[str, bool] = {}
+    for f in (base / "generic" / f"config-{kver}", base / t / f"config-{kver}", base / t / sub / f"config-{kver}"):
+        if f.exists():
+            text = f.read_text(errors="replace")
+            for s in re.findall(r"(?m)^# (CONFIG_\w+) is not set", text):
+                off[s] = True
+            for s in re.findall(r"(?m)^(CONFIG_\w+)=[ym]", text):
+                off[s] = False  # a later file turns it back on
+    return {s for s, v in off.items() if v} - on
+
+
+def _parts(text: str, prefix: str) -> str:
+    """The parts of a patch (git or quilt format) touching files under prefix."""
+    if re.search(r"(?m)^diff --git ", text):
+        return "".join(x for x in re.split(r"(?m)^(?=diff --git )", text)[1:] if x.startswith(f"diff --git a/{prefix}"))
+    return "".join(x for x in re.split(r"(?m)^(?=--- (?:a/|/dev/null))", text)[1:]
+                   if re.search(rf"(?m)^\+\+\+ b/{re.escape(prefix)}", x))
+
+
+def _deps(src: Path, dts: Path) -> set[str]:
+    """The files a tree includes, relative to the sources (cc -M)."""
+    r = subprocess.run(["cc", "-M", "-nostdinc", "-undef", "-D__DTS__", "-x", "assembler-with-cpp",
+                        "-I", str(src / "scripts/dtc/include-prefixes"), "-I", str(dts.parent), str(dts)],
+                       capture_output=True, text=True)
+    out = set()
+    for f in r.stdout.replace("\\\n", " ").split()[1:]:
+        try:
+            out.add(str(Path(f).resolve().relative_to(src.resolve())))
+        except ValueError:
+            pass
+    return out
+
+
+def judge(root: Path, cache: Path, pairs: dict, maps: dict[str, dict], kernel_tree: Path) -> dict:
+    """Each paired board's tree as an OpenWrt target builds it, judged with
+    its SoC's feature map: mainline's sources at the target's kernel release,
+    the target's device tree patches applied in order, its own trees over
+    them; a node's driver counted when OpenWrt's kernel or one of its module
+    packages builds it (kernel_symbols, kbuild). maps: board stem -> feature
+    map. Returns {stem: {target: {"features": {id: level}, "base": tag,
+    "failed": [patches that did not apply]}}}."""
+    import gzip
+    import json
+    import tempfile
+    from .derive import compile_blob
+    from .fdt import parse_dtb
+    from .judge import judge_feature
+    from .kbuild import kconfig_symbols
+    from .patches import DTS
+    repo = root / "work/openwrt"
+    linux = root / "work/linux"
+    out: dict[str, dict] = {}
+    by_target: dict[tuple, list] = {}
+    for stem, ds in pairs.items():
+        for d in ds:
+            if d.get("kernel") and stem in maps:
+                by_target.setdefault((d["target"], d["kernel"]), []).append((stem, d))
+    for (target, kver), items in sorted(by_target.items()):
+        tag = f"v{kver}"
+        try:
+            drivers_src = json.loads(gzip.decompress((cache / f"{tag}.json.gz").read_bytes()))["drivers"]
+        except (OSError, ValueError, KeyError):
+            continue  # a release the scan does not cover
+        off = kernel_off(repo, target, kver, kernel_symbols(repo, target, kver))
+        tname = target.split("/")[0]
+        with tempfile.TemporaryDirectory() as td:
+            src = Path(td)
+            tar = subprocess.run(["git", "-C", str(linux), "archive", tag, *SOURCES], capture_output=True, timeout=1800)
+            if tar.returncode:
+                continue
+            subprocess.run(["tar", "-x", "-C", str(src)], input=tar.stdout, check=True)
+            failed, failed_files = [], set()
+            for f in sorted((repo / "target/linux" / tname / f"patches-{kver}").glob("*.patch")):
+                # the device tree parts and the binding headers they use (a
+                # clock id added by a driver patch); one already in this
+                # release (-N) is left as it is
+                text = f.read_text(errors="replace")
+                diff = _parts(text, DTS) + _parts(text, "include/dt-bindings/")
+                if diff and subprocess.run(["patch", "-p1", "-s", "-N", "-t", "--no-backup-if-mismatch", "-r", "-", "-d", str(src)],
+                                           input=diff.encode(), capture_output=True).returncode:
+                    failed.append(f.name)
+                    failed_files |= set(re.findall(r"(?m)^\+\+\+ b/(\S+)", diff))
+            # the target's own trees, over mainline's of the same name
+            # the vendor directory each board's tree is in, found in the sources
+            # (rockchip's DEVICE_DTS names no directory)
+            where = {stem: next(iter((src / "arch/arm64/boot/dts").glob(f"*/{stem}.dts")), None) for stem, _ in items}
+            vendors = {p.parent.name for p in where.values() if p}
+            for own in (repo / "target/linux" / tname / "dts").glob("*.dts*"):
+                for v in vendors:
+                    (src / "arch/arm64/boot/dts" / v / own.name).write_bytes(own.read_bytes())
+            for own in (repo / "target/linux" / tname).glob("files*/arch/arm64/boot/dts/*/*"):
+                dest = src / "arch/arm64/boot/dts" / own.parent.name / own.name
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(own.read_bytes())
+            built: dict[str, bool] = {}
+
+            def has(c: str) -> bool:
+                if c not in built:
+                    files = drivers_src.get(c, [])
+                    ok = False
+                    for f in files:
+                        need = kconfig_symbols(kernel_tree, f)
+                        if need is None or not any(s in off for s in need):
+                            ok = True
+                            break
+                    built[c] = ok
+                return built[c]
+            for stem, d in items:
+                path = where.get(stem) or next(iter((src / "arch/arm64/boot/dts").glob(f"*/{stem}.dts")), None)
+                if path is None:
+                    continue
+                # a patch that did not apply to a file this tree includes
+                # leaves it as OpenWrt does not build it: not judged
+                if failed_files and failed_files & _deps(src, path):
+                    continue
+                try:
+                    board = parse_dtb(compile_blob(src, path))
+                except Exception:  # noqa: BLE001 - a tree that does not compile is left out
+                    continue
+                comps = {c for n in board["nodes"].values() for c in n.get("compatible", [])}
+                drivers = {c: "openwrt" for c in comps if has(c)}
+                res = {f["id"]: judge_feature(f, board, drivers)["level"] for f in maps[stem]["features"]}
+                out.setdefault(stem, {})[target] = {"features": res, "base": tag, "failed": failed}
+    return out
+
+
+def update_judged(root: Path, cache: Path, pairs: dict, maps: dict[str, dict]) -> dict:
+    """cache/openwrt-judged.json: judge()'s result, worked out again only when
+    OpenWrt, the pairs, the feature maps or this code changed."""
+    import hashlib
+    import json
+    repo = root / "work/openwrt"
+    head = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    if not head:
+        raise RuntimeError("OpenWrt is not checked out")
+    pairs = {k: v for k, v in pairs.items() if k in maps}
+    key = hashlib.sha256(json.dumps([head, pairs, maps, Path(__file__).read_text()], sort_keys=True, default=str).encode()).hexdigest()[:16]
+    path = cache / "openwrt-judged.json"
+    try:
+        old = json.loads(path.read_text())
+        if old.get("key") == key:
+            return old
+    except (OSError, ValueError):
+        pass
+    data = {"key": key, "openwrt": head[:12], "boards": judge(root, cache, pairs, maps, root / "work/linux")}
+    if pairs and not data["boards"]:
+        raise RuntimeError("no OpenWrt tree judged")
+    path.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n")
+    return data

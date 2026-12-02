@@ -1,0 +1,2324 @@
+{
+ "boards": {
+  "bcm2711-rpi-4-b": {
+   "bcm27xx/bcm2709": {
+    "base": "v6.18",
+    "failed": [
+     "950-0016-BCM2708-Add-core-Device-Tree-support.patch",
+     "950-0561-arm64-dts-Remove-the-Pi5-FIRMWARE_UPDATED-guards.patch",
+     "950-0629-ARM-dts-bcm2712-re-enable-EEE-on-Pi5-and-CM5-PHY.patch",
+     "950-0630-ARM-dts-bcm2712-add-eee-dtparam-for-Pi5-and-CM5.patch",
+     "950-0637-fixup-ARM-dts-Select-the-PL011-platform-driver.patch",
+     "950-0656-DTS-set-default-nvme-Host-Memory-Buffer-size-to-32MB.patch",
+     "950-0693-of-Improve-compatibility-with-old-Pi-5-firmware.patch",
+     "950-0701-arm64-dts-Revert-to-upstream.patch",
+     "950-0702-Revert-arm64-dts-Revert-to-upstream.patch",
+     "950-0776-arm64-dts-rp1-Declare-the-PIO-interrupts.patch",
+     "950-0792-arm64-dts-rp1-Mux-SPI-chip-select-pins-as-GPIO.patch",
+     "950-0824-arm64-dts-broadcom-bcm2712-rpi.dtsi-add-light-DMAs.patch",
+     "950-0833-DT-rp1-remove-dwc3-parkmode-disable-hs-quirk.patch",
+     "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch"
+    ],
+    "features": {
+     "dsi": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "pcie": "described",
+     "rng": "described",
+     "rtc": "absent",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb3": "disabled",
+     "usb_otg": "described",
+     "usbc_pd": "absent"
+    }
+   },
+   "bcm27xx/bcm2711": {
+    "base": "v6.18",
+    "failed": [
+     "950-0016-BCM2708-Add-core-Device-Tree-support.patch",
+     "950-0561-arm64-dts-Remove-the-Pi5-FIRMWARE_UPDATED-guards.patch",
+     "950-0629-ARM-dts-bcm2712-re-enable-EEE-on-Pi5-and-CM5-PHY.patch",
+     "950-0630-ARM-dts-bcm2712-add-eee-dtparam-for-Pi5-and-CM5.patch",
+     "950-0637-fixup-ARM-dts-Select-the-PL011-platform-driver.patch",
+     "950-0656-DTS-set-default-nvme-Host-Memory-Buffer-size-to-32MB.patch",
+     "950-0693-of-Improve-compatibility-with-old-Pi-5-firmware.patch",
+     "950-0701-arm64-dts-Revert-to-upstream.patch",
+     "950-0702-Revert-arm64-dts-Revert-to-upstream.patch",
+     "950-0776-arm64-dts-rp1-Declare-the-PIO-interrupts.patch",
+     "950-0792-arm64-dts-rp1-Mux-SPI-chip-select-pins-as-GPIO.patch",
+     "950-0824-arm64-dts-broadcom-bcm2712-rpi.dtsi-add-light-DMAs.patch",
+     "950-0833-DT-rp1-remove-dwc3-parkmode-disable-hs-quirk.patch",
+     "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch"
+    ],
+    "features": {
+     "dsi": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "pcie": "described",
+     "rng": "described",
+     "rtc": "absent",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb3": "disabled",
+     "usb_otg": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "bcm2711-rpi-400": {
+   "bcm27xx/bcm2709": {
+    "base": "v6.18",
+    "failed": [
+     "950-0016-BCM2708-Add-core-Device-Tree-support.patch",
+     "950-0561-arm64-dts-Remove-the-Pi5-FIRMWARE_UPDATED-guards.patch",
+     "950-0629-ARM-dts-bcm2712-re-enable-EEE-on-Pi5-and-CM5-PHY.patch",
+     "950-0630-ARM-dts-bcm2712-add-eee-dtparam-for-Pi5-and-CM5.patch",
+     "950-0637-fixup-ARM-dts-Select-the-PL011-platform-driver.patch",
+     "950-0656-DTS-set-default-nvme-Host-Memory-Buffer-size-to-32MB.patch",
+     "950-0693-of-Improve-compatibility-with-old-Pi-5-firmware.patch",
+     "950-0701-arm64-dts-Revert-to-upstream.patch",
+     "950-0702-Revert-arm64-dts-Revert-to-upstream.patch",
+     "950-0776-arm64-dts-rp1-Declare-the-PIO-interrupts.patch",
+     "950-0792-arm64-dts-rp1-Mux-SPI-chip-select-pins-as-GPIO.patch",
+     "950-0824-arm64-dts-broadcom-bcm2712-rpi.dtsi-add-light-DMAs.patch",
+     "950-0833-DT-rp1-remove-dwc3-parkmode-disable-hs-quirk.patch",
+     "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch"
+    ],
+    "features": {
+     "dsi": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "pcie": "described",
+     "rng": "described",
+     "rtc": "absent",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb3": "disabled",
+     "usb_otg": "described",
+     "usbc_pd": "absent"
+    }
+   },
+   "bcm27xx/bcm2711": {
+    "base": "v6.18",
+    "failed": [
+     "950-0016-BCM2708-Add-core-Device-Tree-support.patch",
+     "950-0561-arm64-dts-Remove-the-Pi5-FIRMWARE_UPDATED-guards.patch",
+     "950-0629-ARM-dts-bcm2712-re-enable-EEE-on-Pi5-and-CM5-PHY.patch",
+     "950-0630-ARM-dts-bcm2712-add-eee-dtparam-for-Pi5-and-CM5.patch",
+     "950-0637-fixup-ARM-dts-Select-the-PL011-platform-driver.patch",
+     "950-0656-DTS-set-default-nvme-Host-Memory-Buffer-size-to-32MB.patch",
+     "950-0693-of-Improve-compatibility-with-old-Pi-5-firmware.patch",
+     "950-0701-arm64-dts-Revert-to-upstream.patch",
+     "950-0702-Revert-arm64-dts-Revert-to-upstream.patch",
+     "950-0776-arm64-dts-rp1-Declare-the-PIO-interrupts.patch",
+     "950-0792-arm64-dts-rp1-Mux-SPI-chip-select-pins-as-GPIO.patch",
+     "950-0824-arm64-dts-broadcom-bcm2712-rpi.dtsi-add-light-DMAs.patch",
+     "950-0833-DT-rp1-remove-dwc3-parkmode-disable-hs-quirk.patch",
+     "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch"
+    ],
+    "features": {
+     "dsi": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "pcie": "described",
+     "rng": "described",
+     "rtc": "absent",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb3": "disabled",
+     "usb_otg": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "bcm2711-rpi-cm4-io": {
+   "bcm27xx/bcm2709": {
+    "base": "v6.18",
+    "failed": [
+     "950-0016-BCM2708-Add-core-Device-Tree-support.patch",
+     "950-0561-arm64-dts-Remove-the-Pi5-FIRMWARE_UPDATED-guards.patch",
+     "950-0629-ARM-dts-bcm2712-re-enable-EEE-on-Pi5-and-CM5-PHY.patch",
+     "950-0630-ARM-dts-bcm2712-add-eee-dtparam-for-Pi5-and-CM5.patch",
+     "950-0637-fixup-ARM-dts-Select-the-PL011-platform-driver.patch",
+     "950-0656-DTS-set-default-nvme-Host-Memory-Buffer-size-to-32MB.patch",
+     "950-0693-of-Improve-compatibility-with-old-Pi-5-firmware.patch",
+     "950-0701-arm64-dts-Revert-to-upstream.patch",
+     "950-0702-Revert-arm64-dts-Revert-to-upstream.patch",
+     "950-0776-arm64-dts-rp1-Declare-the-PIO-interrupts.patch",
+     "950-0792-arm64-dts-rp1-Mux-SPI-chip-select-pins-as-GPIO.patch",
+     "950-0824-arm64-dts-broadcom-bcm2712-rpi.dtsi-add-light-DMAs.patch",
+     "950-0833-DT-rp1-remove-dwc3-parkmode-disable-hs-quirk.patch",
+     "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch"
+    ],
+    "features": {
+     "dsi": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "pcie": "described",
+     "rng": "described",
+     "rtc": "described",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb3": "disabled",
+     "usb_otg": "described",
+     "usbc_pd": "absent"
+    }
+   },
+   "bcm27xx/bcm2711": {
+    "base": "v6.18",
+    "failed": [
+     "950-0016-BCM2708-Add-core-Device-Tree-support.patch",
+     "950-0561-arm64-dts-Remove-the-Pi5-FIRMWARE_UPDATED-guards.patch",
+     "950-0629-ARM-dts-bcm2712-re-enable-EEE-on-Pi5-and-CM5-PHY.patch",
+     "950-0630-ARM-dts-bcm2712-add-eee-dtparam-for-Pi5-and-CM5.patch",
+     "950-0637-fixup-ARM-dts-Select-the-PL011-platform-driver.patch",
+     "950-0656-DTS-set-default-nvme-Host-Memory-Buffer-size-to-32MB.patch",
+     "950-0693-of-Improve-compatibility-with-old-Pi-5-firmware.patch",
+     "950-0701-arm64-dts-Revert-to-upstream.patch",
+     "950-0702-Revert-arm64-dts-Revert-to-upstream.patch",
+     "950-0776-arm64-dts-rp1-Declare-the-PIO-interrupts.patch",
+     "950-0792-arm64-dts-rp1-Mux-SPI-chip-select-pins-as-GPIO.patch",
+     "950-0824-arm64-dts-broadcom-bcm2712-rpi.dtsi-add-light-DMAs.patch",
+     "950-0833-DT-rp1-remove-dwc3-parkmode-disable-hs-quirk.patch",
+     "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch"
+    ],
+    "features": {
+     "dsi": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "pcie": "described",
+     "rng": "described",
+     "rtc": "described",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb3": "disabled",
+     "usb_otg": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "fsl-ls1012a-frwy": {
+   "layerscape/armv8_64b": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "pcie": "described",
+     "rtc": "described",
+     "sata": "disabled",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb3": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "fsl-ls1028a-rdb": {
+   "layerscape/armv8_64b": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "ethernet": "described",
+     "gpu": "described",
+     "pcie": "disabled",
+     "rtc": "described",
+     "sata": "described",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb3": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "fsl-ls1043a-rdb": {
+   "layerscape/armv8_64b": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "ethernet": "described",
+     "pcie": "disabled",
+     "rtc": "described",
+     "sata": "described",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb3": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "fsl-ls1046a-frwy": {
+   "layerscape/armv8_64b": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "ethernet": "described",
+     "pcie": "disabled",
+     "rtc": "described",
+     "sata": "described",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb3": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "fsl-ls1046a-rdb": {
+   "layerscape/armv8_64b": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "ethernet": "described",
+     "pcie": "disabled",
+     "rtc": "described",
+     "sata": "described",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb3": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "fsl-ls1088a-rdb": {
+   "layerscape/armv8_64b": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "ethernet": "partial",
+     "pcie": "disabled",
+     "rtc": "described",
+     "sata": "described",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb3": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "fsl-ls1088a-ten64": {
+   "layerscape/armv8_64b": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "ethernet": "partial",
+     "pcie": "disabled",
+     "rtc": "described",
+     "sata": "disabled",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb3": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "fsl-lx2160a-rdb": {
+   "layerscape/armv8_64b": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "ethernet": "partial",
+     "pcie": "disabled",
+     "rtc": "described",
+     "sata": "described",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb3": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "imx8mp-kontron-bl-osm-s": {
+   "imx/cortexa53": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "camera": "disabled",
+     "dsi": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "npu": "described",
+     "pcie": "disabled",
+     "rtc": "described",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "ipq9574-rdp433": {
+   "qualcommbe/ipq95xx": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "pcie": "described",
+     "rtc": "absent",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb3": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "mt7622-bananapi-bpi-r64": {
+   "mediatek/mt7622": {
+    "base": "v6.18",
+    "failed": [
+     "863-arm64-dts-mt7986-add-sound-wm8960.patch"
+    ],
+    "features": {
+     "adc": "described",
+     "ethernet": "described",
+     "pcie": "described",
+     "rng": "described",
+     "rtc": "disabled",
+     "sata": "disabled",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb3": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "mt7622-rfb1": {
+   "mediatek/mt7622": {
+    "base": "v6.18",
+    "failed": [
+     "863-arm64-dts-mt7986-add-sound-wm8960.patch"
+    ],
+    "features": {
+     "adc": "described",
+     "ethernet": "described",
+     "pcie": "described",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "disabled",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb3": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "mt7981b-cudy-wr3000-v1": {
+   "mediatek/filogic": {
+    "base": "v6.18",
+    "failed": [
+     "863-arm64-dts-mt7986-add-sound-wm8960.patch"
+    ],
+    "features": {
+     "adc": "described",
+     "ethernet": "described",
+     "pcie": "disabled",
+     "rtc": "absent",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb3": "disabled",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "mt7981b-openwrt-one": {
+   "mediatek/filogic": {
+    "base": "v6.18",
+    "failed": [
+     "863-arm64-dts-mt7986-add-sound-wm8960.patch"
+    ],
+    "features": {
+     "adc": "described",
+     "ethernet": "described",
+     "pcie": "described",
+     "rtc": "described",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb3": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "mt7986a-acelink-ew-7886cax": {
+   "mediatek/filogic": {
+    "base": "v6.18",
+    "failed": [
+     "863-arm64-dts-mt7986-add-sound-wm8960.patch"
+    ],
+    "features": {
+     "adc": "disabled",
+     "ethernet": "described",
+     "pcie": "disabled",
+     "rng": "described",
+     "rtc": "absent",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb3": "disabled",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "mt7986a-bananapi-bpi-r3": {
+   "mediatek/filogic": {
+    "base": "v6.18",
+    "failed": [
+     "863-arm64-dts-mt7986-add-sound-wm8960.patch"
+    ],
+    "features": {
+     "adc": "disabled",
+     "ethernet": "described",
+     "pcie": "described",
+     "rng": "described",
+     "rtc": "absent",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb3": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "mt7986a-bananapi-bpi-r3-mini": {
+   "mediatek/filogic": {
+    "base": "v6.18",
+    "failed": [
+     "863-arm64-dts-mt7986-add-sound-wm8960.patch"
+    ],
+    "features": {
+     "adc": "partial",
+     "ethernet": "described",
+     "pcie": "described",
+     "rng": "described",
+     "rtc": "absent",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb3": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "mt7986b-rfb": {
+   "mediatek/filogic": {
+    "base": "v6.18",
+    "failed": [
+     "863-arm64-dts-mt7986-add-sound-wm8960.patch"
+    ],
+    "features": {
+     "adc": "disabled",
+     "ethernet": "described",
+     "pcie": "disabled",
+     "rng": "disabled",
+     "rtc": "absent",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb3": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "mt7988a-bananapi-bpi-r4": {
+   "mediatek/filogic": {
+    "base": "v6.18",
+    "failed": [
+     "863-arm64-dts-mt7986-add-sound-wm8960.patch"
+    ],
+    "features": {
+     "ethernet": "described",
+     "pcie": "described",
+     "rtc": "described",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb3": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "mt7988a-bananapi-bpi-r4-2g5": {
+   "mediatek/filogic": {
+    "base": "v6.18",
+    "failed": [
+     "863-arm64-dts-mt7986-add-sound-wm8960.patch"
+    ],
+    "features": {
+     "ethernet": "described",
+     "pcie": "described",
+     "rtc": "described",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb3": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "mt7988a-bananapi-bpi-r4-pro-4e": {
+   "mediatek/filogic": {
+    "base": "v6.18",
+    "failed": [
+     "863-arm64-dts-mt7986-add-sound-wm8960.patch"
+    ],
+    "features": {
+     "ethernet": "described",
+     "pcie": "described",
+     "rtc": "described",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb3": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "mt7988a-bananapi-bpi-r4-pro-8x": {
+   "mediatek/filogic": {
+    "base": "v6.18",
+    "failed": [
+     "863-arm64-dts-mt7986-add-sound-wm8960.patch"
+    ],
+    "features": {
+     "ethernet": "described",
+     "pcie": "described",
+     "rtc": "described",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb3": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "rk3308-rock-pi-s": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "audio_codec": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "rtc": "absent",
+     "sd": "described",
+     "sdio_wifi": "described",
+     "spi_flash": "disabled",
+     "usb2": "described",
+     "usb_otg": "described"
+    }
+   }
+  },
+  "rk3328-nanopi-r2c": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "disabled",
+     "emmc": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "disabled",
+     "hdmi_audio": "disabled",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "rk3328-nanopi-r2c-plus": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "disabled",
+     "hdmi_audio": "disabled",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "rk3328-nanopi-r2s": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "disabled",
+     "emmc": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "disabled",
+     "hdmi_audio": "disabled",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "rk3328-nanopi-r2s-plus": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "disabled",
+     "hdmi_audio": "disabled",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "rk3328-orangepi-r1-plus": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "disabled",
+     "emmc": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "disabled",
+     "hdmi_audio": "disabled",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "rk3328-orangepi-r1-plus-lts": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "disabled",
+     "emmc": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "disabled",
+     "hdmi_audio": "disabled",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "rk3328-roc-cc": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "described",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "rk3328-rock-pi-e": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "disabled",
+     "hdmi_audio": "disabled",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "rk3328-rock64": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "described",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "rk3399-nanopc-t4": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "dp": "disabled",
+     "dsi": "disabled",
+     "edp": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "described",
+     "pcie": "described",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "described",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "rk3399-nanopi-r4s": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "dp": "disabled",
+     "dsi": "disabled",
+     "edp": "disabled",
+     "emmc": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "described",
+     "pcie": "described",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "rk3399-nanopi-r4s-enterprise": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "dp": "disabled",
+     "dsi": "disabled",
+     "edp": "disabled",
+     "emmc": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "described",
+     "pcie": "described",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "rk3399-rock-4c-plus": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "dp": "disabled",
+     "dsi": "disabled",
+     "edp": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "described",
+     "pcie": "disabled",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "described",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "rk3399-rock-4se": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "dp": "disabled",
+     "dsi": "disabled",
+     "edp": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "described",
+     "pcie": "described",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "described",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "rk3399-rock-pi-4a": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "dp": "disabled",
+     "dsi": "disabled",
+     "edp": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "described",
+     "pcie": "described",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "rk3399-rockpro64": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "dp": "disabled",
+     "dsi": "disabled",
+     "edp": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "described",
+     "pcie": "described",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "described",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "rk3528-hinlink-h28k": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "pcie": "described",
+     "rtc": "absent",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "usb2": "partial",
+     "usb3": "disabled"
+    }
+   }
+  },
+  "rk3528-radxa-e20c": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "pcie": "described",
+     "rtc": "absent",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "usb2": "partial",
+     "usb3": "described"
+    }
+   }
+  },
+  "rk3528-rock-2a": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "pcie": "disabled",
+     "rtc": "absent",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "usb2": "disabled",
+     "usb3": "disabled"
+    }
+   }
+  },
+  "rk3528-rock-2f": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "emmc": "described",
+     "ethernet": "disabled",
+     "gpu": "described",
+     "pcie": "disabled",
+     "rtc": "absent",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "usb2": "disabled",
+     "usb3": "disabled"
+    }
+   }
+  },
+  "rk3566-nanopi-r3s": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "disabled",
+     "dsi": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "disabled",
+     "hdmi_audio": "disabled",
+     "npu": "absent",
+     "pcie2": "described",
+     "pcie3": "absent",
+     "rng": "disabled",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "disabled",
+     "thermal": "described",
+     "usb2": "disabled",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3566-radxa-cm3-io": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "dsi": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "described",
+     "npu": "absent",
+     "pcie2": "disabled",
+     "pcie3": "absent",
+     "rng": "disabled",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "described",
+     "spi_flash": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3566-radxa-zero-3e": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "dsi": "disabled",
+     "emmc": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "described",
+     "npu": "absent",
+     "pcie2": "disabled",
+     "pcie3": "absent",
+     "rng": "disabled",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "disabled",
+     "thermal": "described",
+     "usb2": "disabled",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3566-radxa-zero-3w": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "dsi": "disabled",
+     "emmc": "described",
+     "ethernet": "disabled",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "described",
+     "npu": "absent",
+     "pcie2": "disabled",
+     "pcie3": "absent",
+     "rng": "disabled",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "described",
+     "spi_flash": "disabled",
+     "thermal": "described",
+     "usb2": "disabled",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3566-rock-3c": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "dsi": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "described",
+     "npu": "absent",
+     "pcie2": "described",
+     "pcie3": "absent",
+     "rng": "disabled",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "described",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3568-bpi-r2-pro": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "dsi": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "described",
+     "npu": "absent",
+     "pcie2": "disabled",
+     "pcie3": "described",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3568-easepi-r1": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "dsi": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "described",
+     "npu": "absent",
+     "pcie2": "described",
+     "pcie3": "described",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "disabled",
+     "sdio_wifi": "disabled",
+     "spi_flash": "disabled",
+     "thermal": "described",
+     "usb2": "disabled",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3568-fastrhino-r66s": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "dsi": "disabled",
+     "emmc": "disabled",
+     "ethernet": "disabled",
+     "gpu": "described",
+     "hdmi": "disabled",
+     "hdmi_audio": "disabled",
+     "npu": "absent",
+     "pcie2": "disabled",
+     "pcie3": "described",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "disabled",
+     "thermal": "described",
+     "usb2": "disabled",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3568-hinlink-h66k": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "dsi": "disabled",
+     "emmc": "described",
+     "ethernet": "disabled",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "described",
+     "npu": "absent",
+     "pcie2": "described",
+     "pcie3": "described",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3568-hinlink-h68k": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "dsi": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "described",
+     "npu": "absent",
+     "pcie2": "described",
+     "pcie3": "described",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3568-nanopi-r5c": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "dsi": "disabled",
+     "emmc": "described",
+     "ethernet": "disabled",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "described",
+     "npu": "absent",
+     "pcie2": "described",
+     "pcie3": "described",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3568-nanopi-r5s": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "dsi": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "described",
+     "npu": "absent",
+     "pcie2": "described",
+     "pcie3": "described",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3568-radxa-e25": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "dsi": "disabled",
+     "emmc": "described",
+     "ethernet": "disabled",
+     "gpu": "described",
+     "hdmi": "disabled",
+     "hdmi_audio": "disabled",
+     "npu": "absent",
+     "pcie2": "described",
+     "pcie3": "described",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3568-rock-3a": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "dsi": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "described",
+     "npu": "absent",
+     "pcie2": "described",
+     "pcie3": "described",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "described",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3568-rock-3b": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "dsi": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "described",
+     "npu": "absent",
+     "pcie2": "described",
+     "pcie3": "described",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3576-nanopi-m5": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "dp": "absent",
+     "dsi": "disabled",
+     "edp": "absent",
+     "emmc": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "disabled",
+     "npu": "absent",
+     "pcie": "described",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "described",
+     "thermal": "described",
+     "ufs": "disabled",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "absent"
+    }
+   }
+  },
+  "rk3576-nanopi-r76s": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "dp": "absent",
+     "dsi": "disabled",
+     "edp": "absent",
+     "emmc": "described",
+     "ethernet": "disabled",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "described",
+     "npu": "absent",
+     "pcie": "described",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "described",
+     "spi_flash": "disabled",
+     "thermal": "described",
+     "ufs": "disabled",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "absent"
+    }
+   }
+  },
+  "rk3576-rock-4d": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "disabled",
+     "dp": "absent",
+     "dsi": "disabled",
+     "edp": "absent",
+     "emmc": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi_audio": "described",
+     "npu": "absent",
+     "pcie": "described",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "described",
+     "thermal": "described",
+     "ufs": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "absent"
+    }
+   }
+  },
+  "rk3582-radxa-e52c": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "camera": "disabled",
+     "dp": "disabled",
+     "dsi": "disabled",
+     "edp": "disabled",
+     "emmc": "described",
+     "ethernet": "disabled",
+     "gpu": "disabled",
+     "hdmi": "disabled",
+     "hdmi1": "absent",
+     "hdmi_audio": "disabled",
+     "hdmi_rx": "absent",
+     "npu": "disabled",
+     "pcie2": "described",
+     "pcie3": "absent",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "disabled",
+     "thermal": "described",
+     "usb2": "disabled",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3588-armsom-sige7": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "camera": "disabled",
+     "dp": "disabled",
+     "dsi": "disabled",
+     "edp": "disabled",
+     "emmc": "described",
+     "ethernet": "disabled",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi1": "disabled",
+     "hdmi_audio": "described",
+     "hdmi_rx": "disabled",
+     "npu": "disabled",
+     "pcie2": "described",
+     "pcie3": "described",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3588-nanopc-t6": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "camera": "disabled",
+     "dp": "disabled",
+     "dsi": "disabled",
+     "edp": "disabled",
+     "emmc": "described",
+     "ethernet": "disabled",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi1": "described",
+     "hdmi_audio": "described",
+     "hdmi_rx": "described",
+     "npu": "disabled",
+     "pcie2": "described",
+     "pcie3": "described",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "described",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3588-rock-5-itx": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "camera": "disabled",
+     "dp": "described",
+     "dsi": "disabled",
+     "edp": "disabled",
+     "emmc": "described",
+     "ethernet": "disabled",
+     "gpu": "described",
+     "hdmi": "disabled",
+     "hdmi1": "described",
+     "hdmi_audio": "disabled",
+     "hdmi_rx": "disabled",
+     "npu": "disabled",
+     "pcie2": "described",
+     "pcie3": "described",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "described",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "described",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3588-rock-5b": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "camera": "disabled",
+     "dp": "disabled",
+     "dsi": "disabled",
+     "edp": "disabled",
+     "emmc": "described",
+     "ethernet": "disabled",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi1": "described",
+     "hdmi_audio": "described",
+     "hdmi_rx": "described",
+     "npu": "described",
+     "pcie2": "described",
+     "pcie3": "described",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "described",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "disabled",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3588-rock-5b-plus": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "camera": "disabled",
+     "dp": "disabled",
+     "dsi": "disabled",
+     "edp": "disabled",
+     "emmc": "described",
+     "ethernet": "disabled",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi1": "described",
+     "hdmi_audio": "described",
+     "hdmi_rx": "described",
+     "npu": "described",
+     "pcie2": "described",
+     "pcie3": "described",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "disabled",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3588-rock-5t": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "camera": "disabled",
+     "dp": "disabled",
+     "dsi": "disabled",
+     "edp": "disabled",
+     "emmc": "described",
+     "ethernet": "disabled",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi1": "described",
+     "hdmi_audio": "described",
+     "hdmi_rx": "described",
+     "npu": "described",
+     "pcie2": "described",
+     "pcie3": "described",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "disabled",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3588s-nanopi-r6c": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "camera": "disabled",
+     "dp": "disabled",
+     "dsi": "disabled",
+     "edp": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi1": "absent",
+     "hdmi_audio": "described",
+     "hdmi_rx": "absent",
+     "npu": "described",
+     "pcie2": "described",
+     "pcie3": "absent",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3588s-nanopi-r6s": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "camera": "disabled",
+     "dp": "disabled",
+     "dsi": "disabled",
+     "edp": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi1": "absent",
+     "hdmi_audio": "described",
+     "hdmi_rx": "absent",
+     "npu": "described",
+     "pcie2": "described",
+     "pcie3": "absent",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3588s-rock-5a": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "camera": "disabled",
+     "dp": "disabled",
+     "dsi": "disabled",
+     "edp": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi1": "absent",
+     "hdmi_audio": "disabled",
+     "hdmi_rx": "absent",
+     "npu": "disabled",
+     "pcie2": "described",
+     "pcie3": "absent",
+     "rng": "described",
+     "rtc": "absent",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "rk3588s-rock-5c": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "described",
+     "camera": "disabled",
+     "dp": "disabled",
+     "dsi": "disabled",
+     "edp": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "hdmi1": "absent",
+     "hdmi_audio": "disabled",
+     "hdmi_rx": "absent",
+     "npu": "disabled",
+     "pcie2": "described",
+     "pcie3": "absent",
+     "rng": "described",
+     "rtc": "described",
+     "sata": "disabled",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "disabled",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "described",
+     "usbc_pd": "absent",
+     "vdec": "described",
+     "venc": "described"
+    }
+   }
+  },
+  "sun50i-a64-olinuxino": {
+   "sunxi/cortexa53": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "audio_codec": "described",
+     "dsi": "disabled",
+     "emmc": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "described",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb2": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "sun50i-a64-olinuxino-emmc": {
+   "sunxi/cortexa53": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "audio_codec": "described",
+     "dsi": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "described",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb2": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "sun50i-a64-pine64-plus": {
+   "sunxi/cortexa53": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "audio_codec": "described",
+     "dsi": "disabled",
+     "emmc": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "described",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb2": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "sun50i-a64-sopine-baseboard": {
+   "sunxi/cortexa53": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "audio_codec": "described",
+     "dsi": "disabled",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb2": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "sun50i-h5-libretech-all-h3-cc": {
+   "sunxi/cortexa53": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "audio_codec": "described",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb2": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "sun50i-h5-nanopi-neo-plus2": {
+   "sunxi/cortexa53": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "audio_codec": "described",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "disabled",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "described",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb2": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "sun50i-h5-nanopi-neo2": {
+   "sunxi/cortexa53": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "audio_codec": "disabled",
+     "emmc": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "disabled",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb2": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "sun50i-h5-nanopi-r1s-h5": {
+   "sunxi/cortexa53": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "audio_codec": "disabled",
+     "emmc": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "disabled",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "described",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb2": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "sun50i-h5-orangepi-pc2": {
+   "sunxi/cortexa53": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "audio_codec": "described",
+     "emmc": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb2": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "sun50i-h5-orangepi-zero-plus": {
+   "sunxi/cortexa53": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "audio_codec": "disabled",
+     "emmc": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "disabled",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "described",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb2": "described",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "sun50i-h6-orangepi-one-plus": {
+   "sunxi/cortexa53": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "emmc": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "hdmi": "described",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "absent",
+     "thermal": "described",
+     "usb2": "described",
+     "usb3": "disabled",
+     "usbc_pd": "absent",
+     "vdec": "described"
+    }
+   }
+  },
+  "sun50i-h616-orangepi-zero2": {
+   "sunxi/cortexa53": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "disabled",
+     "audio_codec": "described",
+     "emmc": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb2": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "sun50i-h618-orangepi-zero2w": {
+   "sunxi/cortexa53": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "disabled",
+     "audio_codec": "described",
+     "emmc": "disabled",
+     "ethernet": "disabled",
+     "gpu": "described",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb2": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "sun50i-h618-orangepi-zero3": {
+   "sunxi/cortexa53": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "disabled",
+     "audio_codec": "described",
+     "emmc": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "described",
+     "thermal": "described",
+     "usb2": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "sun55i-a527-cubie-a5e": {
+   "sunxi/cortexa53": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "absent",
+     "emmc": "disabled",
+     "ethernet": "described",
+     "gpu": "described",
+     "npu": "described",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "described",
+     "spi_flash": "absent",
+     "usb2": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
+  "sun55i-t527-avaota-a1": {
+   "sunxi/cortexa53": {
+    "base": "v6.18",
+    "failed": [],
+    "features": {
+     "adc": "absent",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "npu": "described",
+     "rtc": "described",
+     "sd": "described",
+     "sdio_wifi": "disabled",
+     "spi_flash": "absent",
+     "usb2": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  }
+ },
+ "key": "8dc5318fad85b8a8",
+ "openwrt": "04be44075562"
+}

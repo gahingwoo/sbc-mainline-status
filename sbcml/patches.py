@@ -109,7 +109,10 @@ def on_patchwork(project: int, p: dict, cache: dict) -> dict | None:
     key = f"{project}:{p['key']}"
     got = cache.get(key)
     today = dt.date.today()
-    if got and dt.date.fromisoformat(got["asked"]) > today - dt.timedelta(days=7):
+    # kept a week; an answer from before the series' newest version was asked
+    # for is asked again
+    if got and dt.date.fromisoformat(got["asked"]) > today - dt.timedelta(days=7) \
+            and (not got.get("hit") or "latest" in got["hit"]):
         return got.get("hit")
     words = re.sub(r"^[\w\s-]*?:\s*", "", p["key"])[:120]  # the part after "arm64: dts: rockchip:"
     url = PATCHWORK.format(project=project, q=urllib.parse.quote(words))
@@ -122,9 +125,27 @@ def on_patchwork(project: int, p: dict, cache: dict) -> dict | None:
             msgid = (it.get("msgid") or "").strip("<>")
             hit = {"state": it.get("state"), "date": (it.get("date") or "")[:10], "version": series.get("version"),
                    "series": series.get("name"), "url": f"https://lore.kernel.org/r/{msgid}" if msgid else it.get("web_url")}
+            # the series may have moved on with this patch reworded or dropped
+            # (rocket v18 has no "request the core clocks by name"): its newest
+            # version under the same name, as patchwork lists it
+            hit["latest"] = latest_series(project, series.get("name")) if series.get("name") else None
             break
     cache[key] = {"asked": today.isoformat(), "hit": hit}
     return hit
+
+
+SERIES = "https://patchwork.kernel.org/api/1.3/series/?project={project}&q={q}&order=-date&per_page=30"
+
+
+def latest_series(project: int, name: str) -> dict | None:
+    """The newest version of a series of this name in the project."""
+    url = SERIES.format(project=project, q=urllib.parse.quote(name[:120]))
+    with urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+        items = [s for s in json.load(r) if (s.get("name") or "").strip() == name.strip()]
+    if not items:
+        return None
+    s = max(items, key=lambda s: (s.get("version") or 0, s.get("date") or ""))
+    return {"version": s.get("version"), "date": (s.get("date") or "")[:10], "url": s.get("web_url")}
 
 
 def update(root: Path, cache: Path, armbian: Path, families: dict[str, set], tags: list[str]) -> dict:

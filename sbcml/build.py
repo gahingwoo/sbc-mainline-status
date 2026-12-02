@@ -575,6 +575,18 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
     except Exception as ex:  # noqa: BLE001
         warn(f"OpenWrt patches not followed ({type(ex).__name__}: {ex}); keeping the last result")
     owrt_index = _patch_index(cache, "openwrt-patches.json")
+    # and each of those trees as OpenWrt's kernel builds it, judged as
+    # mainline's is (openwrt.judge)
+    try:
+        from .openwrt import update_judged
+        stems = {Path(dts).stem: feature_maps[soc] for soc, res in judged.items() for dts in res["boards"]}
+        update_judged(root, cache, owrt.get("boards", {}), {s: m for s, m in stems.items() if s in owrt.get("boards", {})})
+    except Exception as ex:  # noqa: BLE001
+        warn(f"OpenWrt trees not judged ({type(ex).__name__}: {ex}); keeping the last result")
+    try:
+        owrt_judged = json.loads((cache / "openwrt-judged.json").read_text())["boards"]
+    except (OSError, ValueError, KeyError):
+        owrt_judged = {}
     io = _soc_spec(cache).get("boards", {})  # spec.py: each board's interfaces
     boards = []
     for soc, res in judged.items():
@@ -615,6 +627,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
                 **({"patches": ps} if (ps := _board_patches(patch_index, includes.get(dts))) else {}),
                 **({"openwrt_patches": ops} if (ops := _board_patches(owrt_index, includes.get(dts))) else {}),
                 **({"openwrt": owrt["boards"][Path(dts).stem]} if Path(dts).stem in owrt.get("boards", {}) else {}),
+                **({"openwrt_judged": owrt_judged[Path(dts).stem]} if Path(dts).stem in owrt_judged else {}),
                 **({"io": io[dts]} if dts in io else {}),
                 **({"kernelci": kci[Path(dts).stem]} if Path(dts).stem in kci else {}),
             })
