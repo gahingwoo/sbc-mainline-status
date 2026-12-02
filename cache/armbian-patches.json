@@ -1,5 +1,5 @@
 {
- "armbian": "8467dc2",
+ "armbian": "908ba57",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -65,8 +65,8 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH] arm64: dts: mediatek: mt7988: Disable 2.5G phy and enable at board layer"
     },
@@ -1200,8 +1200,8 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "Eliminate Odroid HC4 power glitches during boot."
     },
@@ -1386,8 +1386,8 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: amlogic: Enable the npu node for Radxa Zero 2"
     },
@@ -1879,8 +1879,8 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: amlogic: Enable the npu node for Radxa Zero 2"
     },
@@ -2480,8 +2480,8 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: rockchip: Enable HDMI sound on FriendlyElec NanoPi M5"
     },
@@ -3660,8 +3660,8 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: rockchip: Enable the NPU on NanoPC T6(-LTS)"
     },
@@ -3672,8 +3672,8 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: rockchip: Enable the NPU on CM3588"
     },
@@ -3684,8 +3684,8 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: rockchip: Enable the NPU on Turing RK1"
     },
@@ -4746,6 +4746,99 @@
       "where": "none"
      },
      "subject": "[ARCHEOLOGY] fix rk3568-roc-pc"
+    },
+    {
+     "file": "board-youyeetoo-yy3588-01-led-colors.patch",
+     "files": [
+      "rockchip/rk3588-youyeetoo-yy3588.dts"
+     ],
+     "status": {
+      "date": "2026-12-02",
+      "latest": {
+       "date": "2026-12-02",
+       "id": 1229185,
+       "url": "https://patchwork.kernel.org/series/1229185/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-02",
+       "match": "same",
+       "name": "arm64: dts: rockchip: fix LED colors on yy3588",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261202-yy3588-dts-fixes-v1-1-3a6316af5df3@superkali.me",
+       "version": 1
+      },
+      "series": "arm64: dts: rockchip: yy3588: LED colors, power domain supplies, codec MCLK",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: fix LED colors on yy3588",
+      "url": "https://lore.kernel.org/r/20261202-yy3588-dts-fixes-v1-1-3a6316af5df3@superkali.me",
+      "version": 1,
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: fix LED colors on yy3588"
+    },
+    {
+     "file": "board-youyeetoo-yy3588-02-pd-supplies.patch",
+     "files": [
+      "rockchip/rk3588-youyeetoo-yy3588.dts"
+     ],
+     "status": {
+      "date": "2026-12-02",
+      "latest": {
+       "date": "2026-12-02",
+       "id": 1229185,
+       "url": "https://patchwork.kernel.org/series/1229185/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-02",
+       "match": "same",
+       "name": "arm64: dts: rockchip: add GPU and NPU power domain supplies on yy3588",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261202-yy3588-dts-fixes-v1-2-3a6316af5df3@superkali.me",
+       "version": 1
+      },
+      "series": "arm64: dts: rockchip: yy3588: LED colors, power domain supplies, codec MCLK",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add GPU and NPU power domain supplies on yy3588",
+      "url": "https://lore.kernel.org/r/20261202-yy3588-dts-fixes-v1-2-3a6316af5df3@superkali.me",
+      "version": 1,
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: add GPU and NPU power domain supplies on yy3588"
+    },
+    {
+     "file": "board-youyeetoo-yy3588-03-codec-mclk-gate.patch",
+     "files": [
+      "rockchip/rk3588-youyeetoo-yy3588.dts"
+     ],
+     "status": {
+      "date": "2026-12-02",
+      "latest": {
+       "date": "2026-12-02",
+       "id": 1229185,
+       "url": "https://patchwork.kernel.org/series/1229185/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-02",
+       "match": "same",
+       "name": "arm64: dts: rockchip: use the I2S0 MCLK output gate for the yy3588 codec",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261202-yy3588-dts-fixes-v1-3-3a6316af5df3@superkali.me",
+       "version": 1
+      },
+      "series": "arm64: dts: rockchip: yy3588: LED colors, power domain supplies, codec MCLK",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: use the I2S0 MCLK output gate for the yy3588 codec",
+      "url": "https://lore.kernel.org/r/20261202-yy3588-dts-fixes-v1-3-3a6316af5df3@superkali.me",
+      "version": 1,
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: use the I2S0 MCLK output gate for the yy3588 codec"
     },
     {
      "file": "general-rk3328-dtsi-trb-ent-quirk.patch",
@@ -5912,8 +6005,8 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH 45/62] arm64: dts: qcom: sm8250: add refgen regulator and use it for DSI"
     },
@@ -5924,8 +6017,8 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH 46/62] arm64: dts: qcom: sm8250: Add MDSS_CORE reset to mdss"
     },
@@ -6503,8 +6596,8 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": ""
     },
@@ -6566,10 +6659,10 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "tag": "v7.3",
       "url": "https://lore.kernel.org/r/20260212-sm8550-uart15-v3-1-b90405f94bec@gmail.com",
       "version": 3,
-      "where": "next"
+      "where": "release"
      },
      "subject": "[PATCH] arm64: dts: qcom: sm8550: add UART15"
     },
@@ -6985,10 +7078,10 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "tag": "v7.3",
       "url": "https://lore.kernel.org/r/20260728024916.993224-3-utilityemal77@gmail.com",
       "version": 4,
-      "where": "next"
+      "where": "release"
      },
      "subject": "arm64: dts: allwinner: a523: add IR receiver nodes"
     },
@@ -7000,10 +7093,10 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "tag": "v7.3",
       "url": "https://lore.kernel.org/r/20260728024916.993224-5-utilityemal77@gmail.com",
       "version": 4,
-      "where": "next"
+      "where": "release"
      },
      "subject": "arm64: dts: allwinner: a523: enable IR on the Avaota A1"
     },
@@ -7910,8 +8003,8 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: allwinner: a523: Add device nodes for I2S controllers"
     },
@@ -7922,8 +8015,8 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: allwinner: a527: cubie-a5e: Enable second Ethernet port"
     },
@@ -7958,8 +8051,8 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: allwinner: t527: orangepi-4a: Enable Ethernet port"
     },

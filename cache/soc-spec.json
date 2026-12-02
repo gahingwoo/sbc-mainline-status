@@ -10361,6 +10361,12 @@
    "usb2": [],
    "usb3": []
   },
+  "freescale/s32v234-evb.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
   "mediatek/mt2712-evb.dts": {
    "ethernet": [
     {
@@ -13204,6 +13210,12 @@
    "usb3": []
   },
   "qcom/shikra-iqs-evk.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "qcom/sm4450-qrd.dts": {
    "ethernet": [],
    "pcie": [],
    "usb2": [],
@@ -21512,7 +21524,7 @@
    "usb3": []
   }
  },
- "code": "9b66f707a4f1",
+ "code": "8709d4caedd5",
  "socs": {
   "a1": {
    "a1": {
@@ -31999,6 +32011,26 @@
     ]
    }
   },
+  "s32v234": {
+   "s32v234": {
+    "board": "freescale/s32v234-evb.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {},
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": []
+   }
+  },
   "s4": {
    "s805x2": {
     "board": "amlogic/meson-s4-s805x2-aq222.dts",
@@ -33231,6 +33263,32 @@
      "usb3",
      "vdec"
     ]
+   }
+  },
+  "sm4450": {
+   "sm4450": {
+    "board": "qcom/sm4450-qrd.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {},
+    "cpu": [
+     {
+      "core": "Cortex-A55",
+      "count": 6,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     },
+     {
+      "core": "Cortex-A78",
+      "count": 2,
+      "max_mhz": null,
+      "node": "/cpus/cpu@600"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": []
    }
   },
   "sm6150": {
@@ -34907,5 +34965,108 @@
    }
   }
  },
- "tag": "v7.3"
+ "tag": "v7.3",
+ "uncovered": {
+  "a100": [
+   "axp_adc (adc)",
+   "usb_otg (usb_otg)",
+   "ohci0 (usb2)",
+   "ohci1 (usb2)"
+  ],
+  "a523": [
+   "axp717_adc (adc)",
+   "usb_otg (usb_otg)",
+   "ohci0 (usb2)",
+   "ohci1 (usb2)"
+  ],
+  "a64": [
+   "csi (camera)",
+   "axp_adc (adc)",
+   "usb_otg (usb_otg)",
+   "ohci0 (usb2)",
+   "ohci1 (usb2)"
+  ],
+  "am62a7": [
+   "sdhci1 (mmc)"
+  ],
+  "am62d2": [
+   "sdhci1 (mmc)"
+  ],
+  "am62l3": [
+   "sdhci0 (mmc)"
+  ],
+  "am642": [
+   "sdhci1 (mmc)"
+  ],
+  "am654": [
+   "sdhci1 (mmc)"
+  ],
+  "bcm2712": [
+   "sdio2 (mmc)"
+  ],
+  "bcm2837": [
+   "sdhost (mmc)"
+  ],
+  "h5": [
+   "usb_otg (usb_otg)",
+   "ohci0 (usb2)",
+   "ohci1 (usb2)",
+   "ohci2 (usb2)",
+   "ohci3 (usb2)"
+  ],
+  "h6": [
+   "usb2otg (usb_otg)",
+   "ohci0 (usb2)",
+   "ohci3 (usb2)"
+  ],
+  "h616": [
+   "usbotg (usb_otg)",
+   "ohci0 (usb2)",
+   "ohci1 (usb2)",
+   "ohci2 (usb2)",
+   "ohci3 (usb2)"
+  ],
+  "imx8qp": [
+   "usdhc1 (mmc)"
+  ],
+  "imx8ulp": [
+   "usdhc0 (mmc)"
+  ],
+  "j7200": [
+   "main_sdhci1 (mmc)"
+  ],
+  "j721e": [
+   "main_sdhci1 (mmc)"
+  ],
+  "j721s2": [
+   "main_sdhci1 (mmc)"
+  ],
+  "j742s2": [
+   "main_sdhci1 (mmc)"
+  ],
+  "ls2081a": [
+   "esdhc (mmc)"
+  ],
+  "mt8173": [
+   "mmc0 (mmc)"
+  ],
+  "rk3528": [
+   "usb_host0_ohci (usb2)"
+  ],
+  "s32g2": [
+   "usdhc0 (mmc)"
+  ],
+  "s32g3": [
+   "usdhc0 (mmc)"
+  ],
+  "s32n79": [
+   "usdhc0 (mmc)"
+  ],
+  "sm4250": [
+   "sdhc_1 (mmc)"
+  ],
+  "tegra234": [
+   "/bus@0/mmc@3460000 (mmc)"
+  ]
+ }
 }

@@ -241,6 +241,47 @@
    "version": 1
   }
  },
+ "131:arm64: dts: rockchip: add gpu and npu power domain supplies on yy3588": {
+  "asked": "2026-12-02",
+  "hash": "01af79c74415c3ed4142eb30d28afa9f2bced452",
+  "hit": {
+   "date": "2026-12-02",
+   "dts": {
+    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts\nindex dd1f78a4a3e7..dcb913cbc280 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts\n@@ -603,6 +603,14 @@ &pcie3x4 {\n \tstatus = \"okay\";\n };\n \n+&pd_gpu {\n+\tdomain-supply = <&vdd_gpu_s0>;\n+};\n+\n+&pd_npu {\n+\tdomain-supply = <&vdd_npu_s0>;\n+};\n+\n &pinctrl {\n \thdmirx {\n \t\thdmirx_5v_det: hdmirx-5v-det {\n",
+    "files": [
+     "arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts"
+    ],
+    "new": []
+   },
+   "latest": {
+    "date": "2026-12-02",
+    "id": 1229185,
+    "url": "https://patchwork.kernel.org/series/1229185/",
+    "version": 1
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-02",
+    "dts": {
+     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts\nindex dd1f78a4a3e7..dcb913cbc280 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts\n@@ -603,6 +603,14 @@ &pcie3x4 {\n \tstatus = \"okay\";\n };\n \n+&pd_gpu {\n+\tdomain-supply = <&vdd_gpu_s0>;\n+};\n+\n+&pd_npu {\n+\tdomain-supply = <&vdd_npu_s0>;\n+};\n+\n &pinctrl {\n \thdmirx {\n \t\thdmirx_5v_det: hdmirx-5v-det {\n",
+     "files": [
+      "arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts"
+     ],
+     "new": []
+    },
+    "match": "same",
+    "name": "arm64: dts: rockchip: add GPU and NPU power domain supplies on yy3588",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261202-yy3588-dts-fixes-v1-2-3a6316af5df3@superkali.me",
+    "version": 1
+   },
+   "series": "arm64: dts: rockchip: yy3588: LED colors, power domain supplies, codec MCLK",
+   "state": "new",
+   "subject": "arm64: dts: rockchip: add GPU and NPU power domain supplies on yy3588",
+   "url": "https://lore.kernel.org/r/20261202-yy3588-dts-fixes-v1-2-3a6316af5df3@superkali.me",
+   "version": 1
+  }
+ },
  "131:arm64: dts: rockchip: add isp nodes to rk3588": {
   "asked": "2026-12-02",
   "hash": "4e1067374bfa0234d409c508786525e70f28fd07",
@@ -1114,6 +1155,47 @@
    "version": 2
   }
  },
+ "131:arm64: dts: rockchip: fix led colors on yy3588": {
+  "asked": "2026-12-02",
+  "hash": "fb3a0dca9504562f0e16142e9baae7667aa691d7",
+  "hit": {
+   "date": "2026-12-02",
+   "dts": {
+    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts\nindex 3f20fa08e1bd..dd1f78a4a3e7 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts\n@@ -97,12 +97,13 @@ leds {\n \t\tpinctrl-0 = <&led_pins>;\n \n \t\tled-0 {\n-\t\t\tcolor = <LED_COLOR_ID_BLUE>;\n+\t\t\tcolor = <LED_COLOR_ID_GREEN>;\n \t\t\tfunction = LED_FUNCTION_STATUS;\n \t\t\tgpios = <&gpio1 RK_PD6 GPIO_ACTIVE_HIGH>;\n \t\t};\n \n \t\tled-1 {\n+\t\t\tcolor = <LED_COLOR_ID_RED>;\n \t\t\tfunction = LED_FUNCTION_HEARTBEAT;\n \t\t\tgpios = <&gpio1 RK_PD7 GPIO_ACTIVE_HIGH>;\n \t\t\tlinux,default-trigger = \"heartbeat\";\n",
+    "files": [
+     "arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts"
+    ],
+    "new": []
+   },
+   "latest": {
+    "date": "2026-12-02",
+    "id": 1229185,
+    "url": "https://patchwork.kernel.org/series/1229185/",
+    "version": 1
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-02",
+    "dts": {
+     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts\nindex 3f20fa08e1bd..dd1f78a4a3e7 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts\n@@ -97,12 +97,13 @@ leds {\n \t\tpinctrl-0 = <&led_pins>;\n \n \t\tled-0 {\n-\t\t\tcolor = <LED_COLOR_ID_BLUE>;\n+\t\t\tcolor = <LED_COLOR_ID_GREEN>;\n \t\t\tfunction = LED_FUNCTION_STATUS;\n \t\t\tgpios = <&gpio1 RK_PD6 GPIO_ACTIVE_HIGH>;\n \t\t};\n \n \t\tled-1 {\n+\t\t\tcolor = <LED_COLOR_ID_RED>;\n \t\t\tfunction = LED_FUNCTION_HEARTBEAT;\n \t\t\tgpios = <&gpio1 RK_PD7 GPIO_ACTIVE_HIGH>;\n \t\t\tlinux,default-trigger = \"heartbeat\";\n",
+     "files": [
+      "arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts"
+     ],
+     "new": []
+    },
+    "match": "same",
+    "name": "arm64: dts: rockchip: fix LED colors on yy3588",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261202-yy3588-dts-fixes-v1-1-3a6316af5df3@superkali.me",
+    "version": 1
+   },
+   "series": "arm64: dts: rockchip: yy3588: LED colors, power domain supplies, codec MCLK",
+   "state": "new",
+   "subject": "arm64: dts: rockchip: fix LED colors on yy3588",
+   "url": "https://lore.kernel.org/r/20261202-yy3588-dts-fixes-v1-1-3a6316af5df3@superkali.me",
+   "version": 1
+  }
+ },
  "131:arm64: dts: rockchip: fix regulators, gmac and naming on nanopi r6c/r6s": {
   "asked": "2026-12-02",
   "hash": "e5a1ba71e1c7778577c5f8bad53a43faa9860588",
@@ -1593,6 +1675,47 @@
   "asked": "2026-12-02",
   "hash": "aa752508098404e3f4de02ad9eca21621001bf56",
   "hit": null
+ },
+ "131:arm64: dts: rockchip: use the i2s0 mclk output gate for the yy3588 codec": {
+  "asked": "2026-12-02",
+  "hash": "8ba7f5567970b5ea0db5ef47aebe450d4267c342",
+  "hit": {
+   "date": "2026-12-02",
+   "dts": {
+    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts\nindex dcb913cbc280..f5f048236f94 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts\n@@ -485,7 +485,7 @@ es8388: audio-codec@11 {\n \t\treg = <0x11>;\n \t\tassigned-clocks = <&cru I2S0_8CH_MCLKOUT>;\n \t\tassigned-clock-rates = <12288000>;\n-\t\tclocks = <&cru I2S0_8CH_MCLKOUT>;\n+\t\tclocks = <&cru I2S0_8CH_MCLKOUT_TO_IO>;\n \t\tAVDD-supply = <&vcc3v3_sys>;\n \t\tDVDD-supply = <&vcc_1v8_s3>;\n \t\tHPVDD-supply = <&vcc3v3_sys>;\n",
+    "files": [
+     "arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts"
+    ],
+    "new": []
+   },
+   "latest": {
+    "date": "2026-12-02",
+    "id": 1229185,
+    "url": "https://patchwork.kernel.org/series/1229185/",
+    "version": 1
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-02",
+    "dts": {
+     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts\nindex dcb913cbc280..f5f048236f94 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts\n@@ -485,7 +485,7 @@ es8388: audio-codec@11 {\n \t\treg = <0x11>;\n \t\tassigned-clocks = <&cru I2S0_8CH_MCLKOUT>;\n \t\tassigned-clock-rates = <12288000>;\n-\t\tclocks = <&cru I2S0_8CH_MCLKOUT>;\n+\t\tclocks = <&cru I2S0_8CH_MCLKOUT_TO_IO>;\n \t\tAVDD-supply = <&vcc3v3_sys>;\n \t\tDVDD-supply = <&vcc_1v8_s3>;\n \t\tHPVDD-supply = <&vcc3v3_sys>;\n",
+     "files": [
+      "arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts"
+     ],
+     "new": []
+    },
+    "match": "same",
+    "name": "arm64: dts: rockchip: use the I2S0 MCLK output gate for the yy3588 codec",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261202-yy3588-dts-fixes-v1-3-3a6316af5df3@superkali.me",
+    "version": 1
+   },
+   "series": "arm64: dts: rockchip: yy3588: LED colors, power domain supplies, codec MCLK",
+   "state": "new",
+   "subject": "arm64: dts: rockchip: use the I2S0 MCLK output gate for the yy3588 codec",
+   "url": "https://lore.kernel.org/r/20261202-yy3588-dts-fixes-v1-3-3a6316af5df3@superkali.me",
+   "version": 1
+  }
  },
  "131:arm64: rockchip: add of node for usb eth on nanopi r2s": {
   "asked": "2026-12-02",
