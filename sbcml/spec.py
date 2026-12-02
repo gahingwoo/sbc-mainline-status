@@ -194,8 +194,8 @@ def not_covered(fm: dict, trees: list, idx: dict, common: set, enabled: set) -> 
     out = []
     for p in sorted(common & enabled):
         n = nodes.get(p)
-        if not n or not n["compatible"] or "/" not in p.strip("/"):
-            continue  # top-level nodes (cpus, psci, timers) are not features
+        if not n or not n["compatible"] or "@" not in p.rsplit("/", 1)[-1]:
+            continue  # nodes with no address (cpus, psci, timer, sound cards) are not SoC blocks
         if re.search(r"/(i2c|rsb|spi)@[^/]*/", p):
             continue  # a chip on a bus (the AXP PMIC's ADC): the board's, not the SoC's
         kind = classify(n["compatible"], idx, p)

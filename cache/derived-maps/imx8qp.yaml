@@ -61,6 +61,12 @@ features:
     - smmu
   - - usdhc3
     - smmu
+- id: mmc
+  name: SD, eMMC or SDIO
+  name_zh: SD、eMMC 或 SDIO
+  requires:
+  - usdhc1
+  - smmu
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

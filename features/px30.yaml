@@ -34,6 +34,12 @@ features:
   - vpu
   flags:
   - needs_userspace
+- id: camera
+  name: Camera (MIPI CSI)
+  name_zh: 摄像头 (MIPI CSI)
+  requires:
+  - isp
+  - csi_dphy
 - id: ethernet
   name: Ethernet (SoC GMAC)
   name_zh: 以太网 (SoC GMAC)
@@ -44,6 +50,7 @@ features:
   name_zh: USB 2 主机
   requires:
   - usb_host0_ehci
+  - usb_host0_ohci
   - u2phy
 - id: usb_otg
   name: USB OTG

@@ -54,6 +54,13 @@ features:
   name_zh: USB 2 主机
   requires:
   - usb_host0_ehci
+  - usb_host0_ohci
+  - u2phy
+- id: usb_otg
+  name: USB OTG
+  name_zh: USB OTG
+  requires:
+  - usb20_otg
   - u2phy
 - id: emmc
   name: eMMC
@@ -94,3 +101,8 @@ features:
   name_zh: ADC
   requires:
   - saradc
+- id: audio_codec
+  name: Audio codec (SoC)
+  name_zh: 音频编解码 (SoC)
+  requires:
+  - codec

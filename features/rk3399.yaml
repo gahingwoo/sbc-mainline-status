@@ -101,8 +101,10 @@ features:
   name_zh: USB 2 主机
   any_of:
   - - usb_host0_ehci
+    - usb_host0_ohci
     - u2phy0
   - - usb_host1_ehci
+    - usb_host1_ohci
     - u2phy1
 - id: usbc_pd
   name: USB-C power delivery

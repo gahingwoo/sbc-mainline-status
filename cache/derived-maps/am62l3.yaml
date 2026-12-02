@@ -20,6 +20,11 @@ features:
   name_zh: SD 卡
   requires:
   - sdhci1
+- id: mmc
+  name: SD, eMMC or SDIO
+  name_zh: SD、eMMC 或 SDIO
+  requires:
+  - sdhci0
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

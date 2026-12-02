@@ -33,6 +33,11 @@ features:
   name_zh: eMMC
   requires:
   - sdhci0
+- id: mmc
+  name: SD, eMMC or SDIO
+  name_zh: SD、eMMC 或 SDIO
+  requires:
+  - sdhci1
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

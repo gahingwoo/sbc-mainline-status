@@ -58,6 +58,11 @@ features:
   name_zh: SD 卡
   requires:
   - /mmc@700b0000
+- id: mmc
+  name: SD, eMMC or SDIO
+  name_zh: SD、eMMC 或 SDIO
+  requires:
+  - /mmc@700b0200
 - id: sdio_wifi
   name: SDIO
   name_zh: SDIO

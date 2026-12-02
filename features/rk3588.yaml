@@ -79,18 +79,23 @@ features:
       - [vdec0]
       - [vdec1]
       - [av1d]
+      - [vpu121]
     flags: [needs_userspace]
 
   - id: venc
     name: Video encode
     name_zh: 视频编码
-    requires: [vepu121_0]
+    any_of:
+      - [vepu121_0]
+      - [vepu121_1]
+      - [vepu121_2]
+      - [vepu121_3]
     flags: [needs_userspace]
 
   - id: npu
     name: NPU
     name_zh: NPU
-    requires: [rknn_core_0]
+    requires: [rknn_core_0, rknn_core_1, rknn_core_2]
     flags: [needs_userspace]
 
   - id: ethernet
@@ -135,8 +140,8 @@ features:
     name: USB 2
     name_zh: USB 2
     any_of:
-      - [usb_host0_ehci, u2phy2]
-      - [usb_host1_ehci, u2phy3]
+      - [usb_host0_ehci, usb_host0_ohci, u2phy2]
+      - [usb_host1_ehci, usb_host1_ohci, u2phy3]
 
   - id: usbc_pd
     name: USB-C power delivery

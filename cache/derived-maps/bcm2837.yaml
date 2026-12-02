@@ -29,6 +29,11 @@ features:
   name_zh: USB OTG
   requires:
   - usb
+- id: mmc
+  name: SD, eMMC or SDIO
+  name_zh: SD、eMMC 或 SDIO
+  requires:
+  - sdhost
 - id: sdio_wifi
   name: SDIO
   name_zh: SDIO

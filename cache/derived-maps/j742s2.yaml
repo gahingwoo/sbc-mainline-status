@@ -56,6 +56,11 @@ features:
   name_zh: eMMC
   requires:
   - main_sdhci0
+- id: mmc
+  name: SD, eMMC or SDIO
+  name_zh: SD、eMMC 或 SDIO
+  requires:
+  - main_sdhci1
 - id: ufs
   name: UFS
   name_zh: UFS

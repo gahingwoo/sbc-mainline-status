@@ -48,6 +48,13 @@ features:
   requires:
   - sdhc_2
   - apps_smmu
+- id: mmc
+  name: SD, eMMC or SDIO
+  name_zh: SD、eMMC 或 SDIO
+  requires:
+  - sdhc_1
+  - apps_smmu
+  - q6afedai
 - id: ufs
   name: UFS
   name_zh: UFS

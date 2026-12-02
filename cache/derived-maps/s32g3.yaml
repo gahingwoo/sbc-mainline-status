@@ -19,6 +19,11 @@ features:
   name_zh: USB OTG
   requires:
   - usbotg
+- id: mmc
+  name: SD, eMMC or SDIO
+  name_zh: SD、eMMC 或 SDIO
+  requires:
+  - usdhc0
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

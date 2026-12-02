@@ -321,6 +321,7 @@ def derive_soc(soc_paths: set[str], trees: list[dict], idx: dict[str, str]) -> l
         d = {"kind": kind, "node": p, "needs": sorted(need)}
         if kind == "mmc" and (role := mmc_role(p, trees)):
             d["role"] = role
+        d["enabled"] = any(t["nodes"].get(p, {}).get("status") == "okay" for t in trees)
         out.append(d)
     return out
 
@@ -520,7 +521,9 @@ def emit_map(soc: str, title: str, roots: list[str], derived: list[dict], tree: 
     for d in derived:
         kind = d["kind"]
         if kind == "mmc":
-            kind = d.get("role") or MMC_ROLE.get(inv.get(d["node"], ""))
+            # one no board's tree says the use of is still a controller,
+            # when some board enables it (Pi 4's sdhost none does)
+            kind = d.get("role") or MMC_ROLE.get(inv.get(d["node"], "")) or ("mmc" if d.get("enabled") else None)
             if not kind:
                 continue
         if kind == "gpu":
