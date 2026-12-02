@@ -509,7 +509,7 @@ def soc_nodes(boards: list[dict]) -> set[str]:
     return {p for p, c in n.items() if c * 2 > len(boards)}
 
 
-FAMILY_RE = re.compile(r"^(?:(?:meson|amlogic)-([a-z0-9]+)|(bcm\d{4})|(mt\d{4}[a-z]?)|k3-([a-z]+\d+[a-z0-9]*)|(imx\d+[a-z0-9]*)|fsl-(l[sx]\d+[a-z]?)|(s32[a-z]\d+[a-z0-9]*))-")
+FAMILY_RE = re.compile(r"^(?:(?:meson|amlogic)-([a-z0-9]+)|(bcm\d{4})|(mt\d{4}[a-z]?)|k3-([a-z]+\d+[a-z0-9]*)|(imx\d+[a-z0-9]*)|fsl-(l[sx]\d+[a-z]?)|(s32[a-z]\d+[a-z0-9]*)|(sky\d+))-")
 # vendors whose tree names do not say the chip plainly: group by SoC compatible
 BY_SOC_COMPAT = {"ti", "freescale"}
 # a vendor directory's compatible prefix where it differs from the directory

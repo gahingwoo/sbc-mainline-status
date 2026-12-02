@@ -25,7 +25,7 @@ CACHE = ROOT / "cache"
 # What is scanned: every board .dts under these vendor directories.
 # The kernel's arch/arm64/boot/dts directories this site covers, every board
 # in each (phones, laptops and tablets are left out by their chassis-type).
-VENDORS = ["rockchip", "allwinner", "amlogic", "broadcom", "mediatek", "ti", "freescale"]
+VENDORS = ["rockchip", "allwinner", "amlogic", "broadcom", "mediatek", "ti", "freescale", "cix"]
 SCOPES = [(v, ["*"]) for v in VENDORS]
 
 

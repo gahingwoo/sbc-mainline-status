@@ -2852,6 +2852,60 @@
    "usb2": [],
    "usb3": []
   },
+  "cix/sky1-orion-o6.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc@0/pcie@a010000"
+    },
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc@0/pcie@a070000"
+    },
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc@0/pcie@a0c0000"
+    },
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc@0/pcie@a0d0000"
+    },
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc@0/pcie@a0e0000"
+    }
+   ],
+   "usb2": [],
+   "usb3": []
+  },
+  "cix/sky1-xcp.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc@0/pcie@a010000"
+    },
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc@0/pcie@a0c0000"
+    },
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/soc@0/pcie@a0e0000"
+    }
+   ],
+   "usb2": [],
+   "usb3": []
+  },
   "freescale/fsl-ls1012a-frdm.dts": {
    "ethernet": [],
    "pcie": [],
@@ -19240,7 +19294,7 @@
    "usb3": []
   }
  },
- "code": "7cb753ae7911",
+ "code": "38f47a95a330",
  "socs": {
   "a1": {
    "a1": {
@@ -28687,6 +28741,60 @@
     "npu": null,
     "pcie": [],
     "present": []
+   }
+  },
+  "sky1": {
+   "sky1": {
+    "board": "cix/sky1-orion-o6.dts",
+    "boards": 2,
+    "cache": [],
+    "count": {},
+    "cpu": [
+     {
+      "core": "Cortex-A520",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     },
+     {
+      "core": "Cortex-A720",
+      "count": 8,
+      "max_mhz": null,
+      "node": "/cpus/cpu@400"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc@0/pcie@a010000"
+     },
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc@0/pcie@a070000"
+     },
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc@0/pcie@a0c0000"
+     },
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc@0/pcie@a0d0000"
+     },
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc@0/pcie@a0e0000"
+     }
+    ],
+    "present": [
+     "pcie"
+    ]
    }
   },
   "sm1": {
