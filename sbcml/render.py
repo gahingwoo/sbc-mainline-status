@@ -163,7 +163,7 @@ T = {
         "count_all": "{n} boards", "count_some": "Showing {n} of {total} boards",
         "no_match": "No matching boards", "no_match_body": "Try a shorter search or clear a filter.",
         "col_board": "Board", "col_soc": "SoC", "col_vendor": "Vendor", "col_since": "In mainline since",
-        "col_described": "Features described", "col_armbian": "Armbian",
+        "col_described": "Features described", "col_armbian": "Armbian", "col_openwrt": "OpenWrt", "not_in_openwrt": "Not in OpenWrt",
         "not_in_armbian": "Not in Armbian",
         "armbian_only": "In Armbian, not paired with mainline",
         "armbian_only_note": "Armbian builds these, and no mainline device tree could be paired with them. The last column says why: most have a tree of Armbian's own that mainline does not carry; a few boot a mainline tree whose name is not plainly theirs, so they are not paired on a guess.",
@@ -431,7 +431,7 @@ T = {
         "count_all": "{n} 块板子", "count_some": "显示 {total} 块中的 {n} 块",
         "no_match": "没有匹配的板子", "no_match_body": "试试更短的关键词，或清除一个筛选条件。",
         "col_board": "板子", "col_soc": "SoC", "col_vendor": "厂商", "col_since": "进入主线",
-        "col_described": "已描述的功能", "col_armbian": "Armbian",
+        "col_described": "已描述的功能", "col_armbian": "Armbian", "col_openwrt": "OpenWrt", "not_in_openwrt": "OpenWrt 不支持",
         "not_in_armbian": "Armbian 不支持",
         "armbian_only": "Armbian 支持但没有配上主线",
         "armbian_only_note": "Armbian 为这些板子构建镜像，但没有能配上的主线设备树。最后一列写原因：多数是 Armbian 用自己的设备树，主线里没有；少数启动时用的是主线的某个设备树，但名字对不上，不靠猜来配对。",
@@ -1272,6 +1272,13 @@ class Site:
                 merged.setdefault(b, v["kernel_major_minor"] or "")
         return e(branch_list(merged))
 
+    def openwrt_summary(self, lang: str, ow: list[dict] | None) -> str:
+        """Each OpenWrt target that builds the board, with its kernel."""
+        if not ow:
+            return f'<span class="pf-v6-u-text-color-subtle">{e(T[lang]["not_in_openwrt"])}</span>'
+        seen = sorted({(o["target"], o.get("kernel") or "") for o in ow})
+        return "<br>".join(f'<span class="nowrap">{e(tg)} {e(k)}</span>' for tg, k in seen)
+
     # ---- pages -------------------------------------------------------------
     def home(self, lang: str) -> None:
         t, d, rel = T[lang], self.d, ""
@@ -1343,13 +1350,15 @@ class Site:
                 f'<tr class="pf-v6-c-table__tr" data-search="{e(search)}" data-soc="{e(b["soc"])}" data-vendor="{e(b["vendor"])}" data-armbian="{"yes" if b["armbian"] else "no"}" data-openwrt="{"yes" if b.get("openwrt") else "no"}" data-cover="{e((b.get("coverage") or {}).get("state", "unknown"))}"'
                 f' data-k-name="{e((b["model"] or b["id"]).lower())}" data-k-soc="{e(b["soc"])}" data-k-since="{_vkey(b["first_tag"])}"'
                 f' data-k-described="{described / relevant if relevant else 0:.4f}"'
-                f' data-k-armbian="{max([_vkey(v.get("kernel")) for a in b["armbian"] for v in a["branches"].values()] or [-1])}">'
+                f' data-k-armbian="{max([_vkey(v.get("kernel")) for a in b["armbian"] for v in a["branches"].values()] or [-1])}"'
+                f' data-k-openwrt="{max([_vkey(o.get("kernel")) for o in b.get("openwrt") or []] or [-1])}">'
                 f'<td class="pf-v6-c-table__td" data-label="{e(t["col_board"])}"><a href="{e(link)}">{e(b["model"] or b["id"])}</a>'
                 + (f'<span class="hint">{e(b["id"])}</span>' if self.shared_name(b) else "") + '</td>'
                 f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_soc"])}">{e(b["soc"].upper())}</td>'
                 f'<td class="pf-v6-c-table__td" data-label="{e(t["col_since"])}">{e(self.since(lang, b["first_tag"], b.get("first_tag_exact")))}</td>'
                 f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_described"])}">{e(t["of"].format(a=described, b=relevant))}</td>'
                 f'<td class="pf-v6-c-table__td" data-label="{e(t["col_armbian"])}">{self.armbian_summary(lang, b["armbian"])}</td>'
+                f'<td class="pf-v6-c-table__td" data-label="{e(t["col_openwrt"])}">{self.openwrt_summary(lang, b.get("openwrt"))}</td>'
                 f'<td class="pf-v6-c-table__td pf-m-fit-content compare-cell" data-label="{e(t["cl_col"])}"><span class="pf-v6-c-check pf-m-standalone">'
                 f'<input class="pf-v6-c-check__input" type="checkbox" data-compare-add="{e(b["id"])}" data-name="{e(b["model"] or b["id"])}" aria-label="{e(t["cl_add"])}: {e(b["model"] or b["id"])}" title="{e(t["cl_add"])}"></span></td></tr>')
         def sort_th(col, key, first=False):
@@ -1360,7 +1369,7 @@ class Site:
                     f'<span class="pf-v6-c-table__text">{e(t[col])}</span>'
                     f'<span class="pf-v6-c-table__sort-indicator">{SORT_INDICATOR}</span></div></button></th>')
         th = (sort_th("col_board", "name", True) + sort_th("col_soc", "soc") + sort_th("col_since", "since")
-              + sort_th("col_described", "described") + sort_th("col_armbian", "armbian")
+              + sort_th("col_described", "described") + sort_th("col_armbian", "armbian") + sort_th("col_openwrt", "openwrt")
               + f'<th class="pf-v6-c-table__th pf-m-fit-content" scope="col">{e(t["cl_col"])}</th>')
         empty = f"""<div class="pf-v6-c-empty-state" id="board-empty" hidden><div class="pf-v6-c-empty-state__content"><div class="pf-v6-c-empty-state__header">
 <div class="pf-v6-c-empty-state__title"><h2 class="pf-v6-c-empty-state__title-text">{e(t['no_match'])}</h2></div></div>

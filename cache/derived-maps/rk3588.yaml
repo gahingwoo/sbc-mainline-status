@@ -1,0 +1,217 @@
+# RK3588 / RK3588S / RK3582 feature map: derived from the kernel at v7.3 in CI, with the
+# overrides in features/rk3588.yaml on top (derive.merge_map). Do not edit.
+
+soc: rk3588
+title: RK3588 / RK3588S / RK3582
+root_compatible:
+- rockchip,rk3588
+- rockchip,rk3588s
+- rockchip,rk3582
+derived: true
+features:
+- id: hdmi
+  name: HDMI output (HDMI0)
+  name_zh: HDMI 显示 (HDMI0)
+  requires:
+  - hdmi0
+  - vop
+  - hdptxphy0|hdptxphy_hdmi0
+- id: hdmi1
+  name: HDMI output (HDMI1)
+  name_zh: HDMI 显示 (HDMI1)
+  requires:
+  - hdmi1
+  - vop
+  - hdptxphy1
+- id: hdmi_audio
+  name: HDMI audio
+  name_zh: HDMI 音频
+  any_of:
+  - - hdmi0_sound
+    - hdmi0
+  - - hdmi1_sound
+    - hdmi1
+- id: hdmi_rx
+  name: HDMI input
+  name_zh: HDMI 输入
+  requires:
+  - hdmi_receiver
+- id: dp
+  name: DisplayPort (USB-C)
+  name_zh: DisplayPort (USB-C)
+  any_of:
+  - - dp0
+    - vop
+    - usbdp_phy0
+  - - dp1
+    - vop
+    - usbdp_phy1
+- id: edp
+  name: eDP
+  name_zh: eDP
+  any_of:
+  - - edp0
+    - vop
+    - hdptxphy0|hdptxphy_hdmi0
+  - - edp1
+    - vop
+    - hdptxphy1
+- id: dsi
+  name: MIPI DSI
+  name_zh: MIPI DSI
+  any_of:
+  - - dsi0
+    - vop
+    - mipidcphy0
+  - - dsi1
+    - vop
+    - mipidcphy1
+- id: gpu
+  name: GPU (Mali-G610)
+  name_zh: GPU (Mali-G610)
+  requires:
+  - gpu
+  flags:
+  - needs_firmware
+- id: vdec
+  name: Video decode
+  name_zh: 视频解码
+  flags:
+  - needs_userspace
+  any_of:
+  - - vdec0
+  - - vdec1
+  - - av1d
+  - - vpu121
+- id: venc
+  name: Video encode
+  name_zh: 视频编码
+  flags:
+  - needs_userspace
+  any_of:
+  - - vepu121_0
+  - - vepu121_1
+  - - vepu121_2
+  - - vepu121_3
+- id: npu
+  name: NPU
+  name_zh: NPU
+  flags:
+  - needs_userspace
+  requires:
+  - rknn_core_0
+  - rknn_core_1
+  - rknn_core_2
+- id: camera
+  name: MIPI CSI camera
+  name_zh: MIPI CSI 摄像头
+  flags:
+  - needs_userspace
+  any_of:
+  - - csi2
+    - vicap
+  - - csi4
+    - vicap
+- id: ethernet
+  name: Ethernet (SoC GMAC)
+  name_zh: 以太网 (SoC GMAC)
+  any_of:
+  - - gmac0
+  - - gmac1
+- id: pcie3
+  name: PCIe 3.0
+  name_zh: PCIe 3.0
+  any_of:
+  - - pcie3x4
+    - pcie30phy
+  - - pcie3x2
+    - pcie30phy
+- id: pcie2
+  name: PCIe 2.0
+  name_zh: PCIe 2.0
+  any_of:
+  - - pcie2x1l0
+    - combphy1_ps
+  - - pcie2x1l1
+    - combphy2_psu
+  - - pcie2x1l2
+    - combphy0_ps
+- id: sata
+  name: SATA
+  name_zh: SATA
+  any_of:
+  - - sata0
+    - combphy0_ps
+  - - sata1
+    - combphy1_ps
+  - - sata2
+    - combphy2_psu
+- id: usb3
+  name: USB 3
+  name_zh: USB 3
+  any_of:
+  - - usb_host0_xhci
+    - usbdp_phy0
+  - - usb_host1_xhci
+    - usbdp_phy1
+  - - usb_host2_xhci
+    - combphy2_psu
+- id: usb2
+  name: USB 2
+  name_zh: USB 2
+  any_of:
+  - - usb_host0_ehci
+    - usb_host0_ohci
+    - u2phy2
+  - - usb_host1_ehci
+    - usb_host1_ohci
+    - u2phy3
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - sdhci
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - sdmmc
+- id: sdio_wifi
+  name: SDIO
+  name_zh: SDIO
+  flags:
+  - needs_firmware
+  requires:
+  - sdio
+- id: spi_flash
+  name: SPI flash
+  name_zh: SPI Flash
+  requires:
+  - sfc
+- id: usbc_pd
+  name: USB-C power delivery
+  name_zh: USB-C 供电协商
+  board_node:
+    name_re: ^(usb-typec|typec|tcpc)@
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+    match: any
+    compatible_re: ^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$
+- id: thermal
+  name: Thermal sensor
+  name_zh: 温度传感
+  requires:
+  - tsadc
+- id: adc
+  name: ADC
+  name_zh: ADC
+  requires:
+  - saradc
+- id: rng
+  name: Hardware RNG
+  name_zh: 硬件随机数
+  requires:
+  - /rng@fe378000

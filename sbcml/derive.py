@@ -298,6 +298,8 @@ def derive_soc(soc_paths: set[str], trees: list[dict], idx: dict[str, str]) -> l
     for p in sorted(soc_paths):
         if p not in nodes or not nodes[p]["compatible"]:
             continue
+        if re.search(r"/(i2c|rsb|spi)@[^/]*/", p):
+            continue  # a chip on a bus (the AXP PMIC's ADC): the board's, not the SoC's
         kind = classify(nodes[p]["compatible"], idx, p)
         if not kind or kind in SUPPORT:
             continue
@@ -435,7 +437,7 @@ def run_derive(root: Path, cache: Path) -> int:
     report, totals = {}, {"found": 0, "kind": 0, "missed": 0, "deps_hand": 0, "deps_found": 0, "extra": 0}
     for fpath in sorted((root / "features").glob("*.yaml")):
         fm = yaml.safe_load(fpath.read_text())
-        if fm["soc"] == "other" or fm.get("derived"):
+        if fm["soc"] == "other" or fm.get("derived") or fm.get("base"):
             continue  # only hand maps are the measure
         roots = fm["root_compatible"] if isinstance(fm["root_compatible"], list) else [fm["root_compatible"]]
         boards = {k: b for k, b in latest["boards"].items() if covers(roots, b, claimed) and is_sbc(b)}
@@ -611,6 +613,57 @@ def families(latest: dict, vendor: str, skip: set[str]) -> list[dict]:
     return out
 
 
+RULES = ("requires", "any_of", "board_node")
+
+
+def _sets(f: dict) -> list[list[str]]:
+    return [f["requires"]] if "requires" in f else f.get("any_of", [])
+
+
+def merge_map(derived: dict, override: dict, labels: dict[str, str]) -> dict:
+    """A map in features/ written as overrides (base: derived) on the map
+    derived for its SoC:
+      * a feature of the same id is the derived one with the override's keys
+        on top (a name alone renames; a rule replaces the derived rule);
+      * a feature the override gives a rule takes its nodes: a derived
+        feature drops the alternatives on those nodes, and goes when none is
+        left (the derived "pcie" where the override has pcie3 and pcie2);
+      * other override features are added, drop: [ids] removes derived ones.
+    Features come in the derived maps' order (ORDER), so every SoC's page
+    lists them alike."""
+    def path(entry: str) -> str | None:
+        return next((n if n.startswith("/") else labels[n] for n in entry.split("|")
+                     if n.startswith("/") or n in labels), None)
+    over = {f["id"]: f for f in override.get("features", [])}
+    taken = {path(s[0]) for f in over.values() if any(k in f for k in RULES) for s in _sets(f)} - {None}
+    out = []
+    for f in derived["features"]:
+        if f["id"] in override.get("drop", []):
+            continue
+        if f["id"] in over:
+            o = over[f["id"]]
+            out.append({k: v for k, v in f.items() if not (k in RULES and any(r in o for r in RULES))} | o)
+            continue
+        if "board_node" in f:
+            out.append(f)
+            continue
+        keep = [s for s in _sets(f) if path(s[0]) not in taken]
+        if not keep:
+            continue
+        g = {k: v for k, v in f.items() if k not in RULES}
+        g.update({"requires": keep[0]} if len(keep) == 1 else {"any_of": keep})
+        out.append(g)
+    have = {f["id"] for f in out}
+    out += [f for f in override.get("features", []) if f["id"] not in have]
+
+    def rank(f):
+        k = f["id"] if f["id"] in ORDER else (_kind_of(f["id"]) or f["id"])
+        return ORDER.index(k) if k in ORDER else len(ORDER)
+    out.sort(key=rank)  # stable: an override's own order kept within a kind
+    keys = {k: v for k, v in override.items() if k not in ("features", "drop", "base")}
+    return {**keys, "derived": True, "features": out}
+
+
 def run_emit(root: Path, cache: Path, vendor: str) -> int:
     """`python -m sbcml derive --emit`: derive the maps now, as CI does."""
     update(root, cache, force=True)
@@ -649,6 +702,7 @@ def update(root: Path, cache: Path, force: bool = False) -> None:
     latest = data[tag]
     claimed: set[str] = set()
     hand = set()
+    based = []  # maps in features/ written as overrides on the derived one
     h = hashlib.sha256(Path(__file__).read_bytes())
     for f in sorted((root / "features").glob("*.yaml")):
         fm = yaml.safe_load(f.read_text())
@@ -656,8 +710,13 @@ def update(root: Path, cache: Path, force: bool = False) -> None:
             continue  # an old derived map left in features/: derived here now
         hand.add(fm["soc"])
         r = fm["root_compatible"]
-        claimed |= set([r] if isinstance(r, str) else r) - {"*"}
+        r = [r] if isinstance(r, str) else r
+        claimed |= set(r) - {"*"}
         h.update(f.name.encode() + f.read_bytes())
+        if fm.get("base") == "derived":
+            based.append({"soc": fm["soc"], "title": fm.get("title", fm["soc"].upper()), "roots": r, "override": fm,
+                          "boards": sorted(d for d, b in latest["boards"].items()
+                                           if is_sbc(b) and any(c in r for c in b["root_compatible"]))})
     skip = {d for d, b in latest["boards"].items() if any(c in claimed for c in b["root_compatible"])}
     groups = [g for v in VENDORS for g in families(latest, v, skip)]
     # a SoC no vendor's naming knows yet: by its SoC compatible
@@ -671,6 +730,7 @@ def update(root: Path, cache: Path, force: bool = False) -> None:
     groups += [{**g, "roots": sorted(g["roots"])} for g in left.values()]
     for g in groups:
         g["soc"] = g["fam"] if g["fam"] not in hand else f"{g['fam']}-derived"
+    groups += based
     key = {"tag": tag, "code": h.hexdigest()[:12], "maps": {g["soc"]: g["boards"] for g in sorted(groups, key=lambda g: g["soc"])}}
     index = out / "index.json"
     try:
@@ -694,5 +754,15 @@ def update(root: Path, cache: Path, force: bool = False) -> None:
         if not trees:
             continue  # the generic map judges these boards meanwhile
         derived = derive_soc(soc_nodes([latest["boards"][d]["nodes"] for d in g["boards"]]), trees, idx)
-        (out / f"{g['soc']}.yaml").write_text(emit_map(g["soc"], g["title"], g["roots"], derived, trees[0], tag))
+        text = emit_map(g["soc"], g["title"], g["roots"], derived, trees[0], tag)
+        if g.get("override"):
+            labels = {}
+            for t in trees:
+                for k, p in t["labels"].items():
+                    labels.setdefault(k, p)
+            merged = merge_map(yaml.safe_load(text), g["override"], labels)
+            text = (f"# {g['title']} feature map: derived from the kernel at {tag} in CI, with the\n"
+                    f"# overrides in features/{g['soc']}.yaml on top (derive.merge_map). Do not edit.\n\n"
+                    + yaml.safe_dump(merged, sort_keys=False, allow_unicode=True, width=200))
+        (out / f"{g['soc']}.yaml").write_text(text)
     index.write_text(json.dumps(key, indent=1, sort_keys=True) + "\n")

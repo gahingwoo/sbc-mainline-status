@@ -1,54 +1,38 @@
-# A64 / R18 feature map. Same rules as rk3576.yaml. Labels from the SoC dtsi
-# in arch/arm64/boot/dts/allwinner at v7.3 (H5: arch/arm sunxi-h3-h5.dtsi).
-# A feature whose node the SoC dtsi does not have yet is not listed.
-# Allwinner boards: mmc0 SD card, mmc1 SDIO, mmc2 eMMC.
+# A64 / R18: overrides on the feature map CI derives from the kernel
+# (sbcml/derive.py; merged by derive.merge_map into cache/derived-maps/a64.yaml).
+# A feature here with the derived one's id replaces the keys it gives (a rule:
+# its requires/any_of/board_node); one with a rule takes its nodes from the
+# derived features; the rest are added. Only what derivation gets wrong or
+# cannot know (NPU nodes mainline lacks, names, split rows) belongs here.
 
 soc: a64
 title: A64 / R18
 root_compatible:
 - allwinner,sun50i-a64
 - allwinner,sun50i-r18
+base: derived
 features:
 - id: hdmi
-  name: HDMI output
-  name_zh: HDMI 显示
   requires:
   - hdmi
   - tcon1
   - mixer1
   - hdmi_phy
 - id: dsi
-  name: MIPI DSI
-  name_zh: MIPI DSI
   requires:
   - dsi
   - tcon0
   - dphy
-- id: gpu
-  name: GPU (Mali-400)
-  name_zh: GPU (Mali-400)
-  requires:
-  - mali
 - id: vdec
-  name: Video decode
-  name_zh: 视频解码
   board_node:
     compatible_re: -video-engine$
-  flags:
-  - needs_userspace
 - id: camera
   name: Camera (MIPI CSI)
   name_zh: 摄像头 (MIPI CSI)
-  requires:
-  - csi
 - id: ethernet
   name: Ethernet (SoC EMAC)
   name_zh: 以太网 (SoC EMAC)
-  requires:
-  - emac
 - id: usb2
-  name: USB 2 host
-  name_zh: USB 2 主机
   any_of:
   - - ehci1
     - ohci1
@@ -56,54 +40,7 @@ features:
   - - ehci0
     - ohci0
     - usbphy
-- id: usb_otg
-  name: USB OTG
-  name_zh: USB OTG
-  requires:
-  - usb_otg
-  - usbphy
-- id: emmc
-  name: eMMC
-  name_zh: eMMC
-  requires:
-  - mmc2
-- id: sd
-  name: SD card
-  name_zh: SD 卡
-  requires:
-  - mmc0
-- id: sdio_wifi
-  name: SDIO
-  name_zh: SDIO
-  requires:
-  - mmc1
-  flags:
-  - needs_firmware
-- id: spi_flash
-  name: SPI flash
-  name_zh: SPI Flash
-  board_node:
-    compatible_re: ^jedec,spi-nor$
-- id: usbc_pd
-  name: USB-C power delivery
-  name_zh: USB-C 供电协商
-  board_node:
-    name_re: ^(usb-typec|typec|tcpc)@
-- id: rtc
-  name: RTC
-  name_zh: RTC
-  board_node:
-    name_re: ^rtc@
-    compatible_re: ^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$
-    match: any
-- id: thermal
-  name: Thermal sensor
-  name_zh: 温度传感
-  requires:
-  - ths
 - id: audio_codec
-  name: Audio codec (SoC)
-  name_zh: 音频编解码 (SoC)
   requires:
   - codec
   - codec_analog

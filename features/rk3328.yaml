@@ -1,108 +1,35 @@
-# RK3328 / RK3318 feature map.  Same rules as rk3576.yaml:
-#   requires: first label is the feature's own node, the rest may be shared.
-#   any_of: best of several alternative instances.
-#   board_node: any enabled board-level node matching.
-#   "new|old" in a label list = aliases for a label renamed between releases
-#   (run `python -m sbcml lint` to find renames).
-# Labels from the SoC dtsi in arch/arm64/boot/dts/rockchip at v7.3.
+# RK3328 / RK3318: overrides on the feature map CI derives from the kernel
+# (sbcml/derive.py; merged by derive.merge_map into cache/derived-maps/rk3328.yaml).
+# A feature here with the derived one's id replaces the keys it gives (a rule:
+# its requires/any_of/board_node); one with a rule takes its nodes from the
+# derived features; the rest are added. Only what derivation gets wrong or
+# cannot know (NPU nodes mainline lacks, names, split rows) belongs here.
 
 soc: rk3328
 title: RK3328 / RK3318
 root_compatible:
 - rockchip,rk3328
 - rockchip,rk3318
+base: derived
 features:
 - id: hdmi
-  name: HDMI output
-  name_zh: HDMI 显示
   requires:
   - hdmi
   - vop
   - hdmiphy
 - id: hdmi_audio
-  name: HDMI audio
-  name_zh: HDMI 音频
   requires:
   - hdmi_sound
   - hdmi
-- id: gpu
-  name: GPU (Mali-450)
-  name_zh: GPU (Mali-450)
-  requires:
-  - gpu
 - id: vdec
-  name: Video decode
-  name_zh: 视频解码
   any_of:
   - - vdec
   - - vpu
-  flags:
-  - needs_userspace
 - id: ethernet
   name: Ethernet (SoC GMAC)
   name_zh: 以太网 (SoC GMAC)
-  any_of:
-  - - gmac2io
-  - - gmac2phy
-- id: usb3
-  name: USB 3
-  name_zh: USB 3
-  requires:
-  - usbdrd3
 - id: usb2
-  name: USB 2 host
-  name_zh: USB 2 主机
   requires:
   - usb_host0_ehci
   - usb_host0_ohci
   - u2phy
-- id: usb_otg
-  name: USB OTG
-  name_zh: USB OTG
-  requires:
-  - usb20_otg
-  - u2phy
-- id: emmc
-  name: eMMC
-  name_zh: eMMC
-  requires:
-  - emmc
-- id: sd
-  name: SD card
-  name_zh: SD 卡
-  requires:
-  - sdmmc
-- id: sdio_wifi
-  name: SDIO
-  name_zh: SDIO
-  requires:
-  - sdio
-  flags:
-  - needs_firmware
-- id: usbc_pd
-  name: USB-C power delivery
-  name_zh: USB-C 供电协商
-  board_node:
-    name_re: ^(usb-typec|typec|tcpc)@
-- id: rtc
-  name: RTC
-  name_zh: RTC
-  board_node:
-    name_re: ^rtc@
-    compatible_re: '^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$'
-    match: any
-- id: thermal
-  name: Thermal sensor
-  name_zh: 温度传感
-  requires:
-  - tsadc
-- id: adc
-  name: ADC
-  name_zh: ADC
-  requires:
-  - saradc
-- id: audio_codec
-  name: Audio codec (SoC)
-  name_zh: 音频编解码 (SoC)
-  requires:
-  - codec

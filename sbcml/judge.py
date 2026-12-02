@@ -31,15 +31,25 @@ def load_features(path: Path) -> dict:
 DERIVED_MAPS = "cache/derived-maps"
 
 
+def _based(f: Path) -> bool:
+    """A map in features/ written as overrides on the derived one."""
+    return re.search(r"(?m)^base: derived\s*$", f.read_text()) is not None
+
+
 def map_files(root: Path) -> list[Path]:
-    """Every feature map: the repository's, then the ones derived in CI."""
-    return sorted((root / "features").glob("*.yaml")) + sorted((root / DERIVED_MAPS).glob("*.yaml"))
+    """Every feature map: the repository's, then the ones derived in CI. A
+    map of overrides (base: derived) is used merged, as CI writes it; until
+    CI has, its overrides alone."""
+    derived = root / DERIVED_MAPS
+    own = [f for f in sorted((root / "features").glob("*.yaml")) if not (_based(f) and (derived / f.name).exists())]
+    return own + sorted(derived.glob("*.yaml"))
 
 
 def map_path(root: Path, soc: str) -> Path:
-    """A SoC's map file, wherever it lives."""
+    """A SoC's map file, wherever it lives (merged, for a map of overrides)."""
     p = root / "features" / f"{soc}.yaml"
-    return p if p.exists() else root / DERIVED_MAPS / f"{soc}.yaml"
+    d = root / DERIVED_MAPS / f"{soc}.yaml"
+    return p if p.exists() and not (_based(p) and d.exists()) else d
 
 
 def load_cache(cache: Path) -> tuple[list[str], dict[str, dict]]:

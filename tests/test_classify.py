@@ -102,3 +102,28 @@ class NotCovered(unittest.TestCase):
         tree = {"nodes": nodes, "labels": {"usb0": "/soc/usb@1", "gpu": "/soc/gpu@3"}}
         fm = {"features": [{"id": "usb3", "requires": ["usb0"]}]}
         self.assertEqual(not_covered(fm, [("b.dts", tree)], idx, set(nodes), set(nodes)), ["gpu (gpu)"])
+
+
+class MergeMap(unittest.TestCase):
+    def test_overrides_on_derived(self):
+        from sbcml.derive import merge_map
+        derived = {"soc": "x", "features": [
+            {"id": "hdmi", "name": "HDMI output", "requires": ["hdmi", "vop"]},
+            {"id": "pcie", "name": "PCIe", "any_of": [["pcie3x4"], ["pcie2x1"]]},
+            {"id": "mmc", "name": "SD, eMMC or SDIO", "requires": ["sdhci"]},
+            {"id": "adc", "name": "ADC", "requires": ["saradc"]}]}
+        override = {"soc": "x", "title": "X", "base": "derived", "drop": ["adc"], "features": [
+            {"id": "hdmi", "name": "HDMI output (HDMI0)"},
+            {"id": "pcie3", "name": "PCIe 3.0", "requires": ["pcie3x4"]},
+            {"id": "emmc", "name": "eMMC", "requires": ["sdhci"]},
+            {"id": "npu", "name": "NPU", "requires": ["rknn_core_0"]}]}
+        labels = {"hdmi": "/hdmi@1", "vop": "/vop@2", "pcie3x4": "/pcie@3", "pcie2x1": "/pcie@4", "sdhci": "/mmc@5"}
+        m = merge_map(derived, override, labels)
+        by = {f["id"]: f for f in m["features"]}
+        self.assertEqual(by["hdmi"], {"id": "hdmi", "name": "HDMI output (HDMI0)", "requires": ["hdmi", "vop"]})  # renamed only
+        self.assertEqual(by["pcie"]["requires"], ["pcie2x1"])  # pcie3x4 taken by pcie3
+        self.assertNotIn("mmc", by)  # its only node taken by emmc
+        self.assertNotIn("adc", by)  # dropped
+        self.assertIn("npu", by)  # added
+        self.assertEqual(m["title"], "X")
+        self.assertNotIn("base", m)

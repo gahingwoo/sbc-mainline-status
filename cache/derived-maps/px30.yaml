@@ -1,0 +1,100 @@
+# PX30 / RK3326 feature map: derived from the kernel at v7.3 in CI, with the
+# overrides in features/px30.yaml on top (derive.merge_map). Do not edit.
+
+soc: px30
+title: PX30 / RK3326
+root_compatible:
+- rockchip,px30
+- rockchip,rk3326
+derived: true
+features:
+- id: dsi
+  name: MIPI DSI
+  name_zh: MIPI DSI
+  any_of:
+  - - dsi
+    - vopb
+    - dsi_dphy
+  - - dsi
+    - vopl
+    - dsi_dphy
+- id: gpu
+  name: GPU (Mali-G31)
+  name_zh: GPU (Mali-G31)
+  requires:
+  - gpu
+- id: vdec
+  name: Video decode
+  name_zh: 视频解码
+  flags:
+  - needs_userspace
+  requires:
+  - vpu
+- id: camera
+  name: Camera (MIPI CSI)
+  name_zh: 摄像头 (MIPI CSI)
+  requires:
+  - isp
+  - csi_dphy
+- id: ethernet
+  name: Ethernet (SoC GMAC)
+  name_zh: 以太网 (SoC GMAC)
+  requires:
+  - gmac
+- id: usb2
+  name: USB 2 host
+  name_zh: USB 2 主机
+  requires:
+  - usb_host0_ehci
+  - usb_host0_ohci
+  - u2phy
+- id: usb_otg
+  name: USB OTG
+  name_zh: USB OTG
+  requires:
+  - usb20_otg
+  - u2phy
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - emmc
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - sdmmc
+- id: sdio_wifi
+  name: SDIO
+  name_zh: SDIO
+  flags:
+  - needs_firmware
+  requires:
+  - sdio
+- id: spi_flash
+  name: SPI flash
+  name_zh: SPI Flash
+  requires:
+  - sfc
+- id: usbc_pd
+  name: USB-C power delivery
+  name_zh: USB-C 供电协商
+  board_node:
+    name_re: ^(usb-typec|typec|tcpc)@
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+    match: any
+    compatible_re: ^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$
+- id: thermal
+  name: Thermal sensor
+  name_zh: 温度传感
+  requires:
+  - tsadc
+- id: adc
+  name: ADC
+  name_zh: ADC
+  requires:
+  - saradc

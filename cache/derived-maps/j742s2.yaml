@@ -12,13 +12,12 @@ features:
 - id: dsi
   name: MIPI DSI
   name_zh: MIPI DSI
-  any_of:
-  - - dsi0
-    - mhdp
-    - dss
-    - dphy_tx0
-    - serdes4
-  - - bridge_dsi_edp
+  requires:
+  - dsi0
+  - mhdp
+  - dss
+  - dphy_tx0
+  - serdes4
 - id: camera
   name: Camera
   name_zh: 摄像头

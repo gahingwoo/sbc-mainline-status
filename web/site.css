@@ -710,6 +710,7 @@ th[aria-sort="descending"] .sort-desc { display: inline-block; }
 /* home filters: checkbox menus under their toggles */
 .filter-select { position: relative; }
 .filter-menu { position: absolute; inset-block-start: calc(100% + var(--pf-t--global--spacer--xs)); inset-inline-start: 0; z-index: var(--pf-t--global--z-index--sm, 200); width: max-content; min-width: max(100%, 12rem); max-width: calc(100vw - 2rem); max-height: 22rem; overflow-y: auto; white-space: nowrap; }
+.filter-menu.pf-m-align-right { inset-inline-start: auto; inset-inline-end: 0; }
 .filter-menu .filter-n { color: var(--pf-t--global--text--color--subtle); margin-inline-start: auto; padding-inline-start: var(--pf-t--global--spacer--lg); }
 .filter-menu .pf-v6-c-menu__item { cursor: pointer; }
 

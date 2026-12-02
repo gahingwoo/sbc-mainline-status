@@ -1,153 +1,72 @@
-# RK3576 feature map — the only hand-maintained part of SBC Mainline.
-#
-# Each feature is judged per board per kernel tag from the compiled DTB:
-#   requires: [label, ...]          all of these SoC nodes (by dtsi label);
-#                                   the FIRST label is the feature's own node,
-#                                   the rest may be shared (VOP, PHYs)
-#   any_of:   [[label, ...], ...]   best of several alternative instances
-#   board_node: {compatible_re|name_re}  any enabled board-level node matching
-#
-# A node counts when it exists, has status "okay", and at least one of its
-# compatibles is claimed by an in-tree driver (drivers/ or sound/).
-# flags are shown as hints only, never change the level.
-#
-# Labels are from arch/arm64/boot/dts/rockchip/rk3576.dtsi.  Labels marked
-# "not yet in mainline" are the names used on RK3588 and are a guess: if the
-# node lands under another label the feature stays blank until fixed here.
+# RK3576: overrides on the feature map CI derives from the kernel
+# (sbcml/derive.py; merged by derive.merge_map into cache/derived-maps/rk3576.yaml).
+# A feature here with the derived one's id replaces the keys it gives (a rule:
+# its requires/any_of/board_node); one with a rule takes its nodes from the
+# derived features; the rest are added. Only what derivation gets wrong or
+# cannot know (NPU nodes mainline lacks, names, split rows) belongs here.
 
 soc: rk3576
 title: RK3576
 root_compatible: rockchip,rk3576
-
+base: derived
 features:
-  - id: hdmi
-    name: HDMI output
-    name_zh: HDMI 显示
-    requires: [hdmi, vop, hdptxphy]
-
-  - id: hdmi_audio
-    name: HDMI audio
-    name_zh: HDMI 音频
-    requires: [hdmi_sound, hdmi]
-
-  - id: dp
-    name: DisplayPort (USB-C)
-    name_zh: DisplayPort (USB-C)
-    requires: [dp, vop, usbdp_phy]
-
-  - id: edp
-    name: eDP
-    name_zh: eDP
-    requires: [edp, vop, hdptxphy]
-
-  - id: dsi
-    name: MIPI DSI
-    name_zh: MIPI DSI
-    requires: [dsi, vop, mipidcphy]
-
-  - id: gpu
-    name: GPU (Mali-G52)
-    name_zh: GPU (Mali-G52)
-    requires: [gpu]
-
-  - id: vdec
-    name: Video decode
-    name_zh: 视频解码
-    requires: [vdec, vdec_mmu]
-    flags: [needs_userspace]
-
-  - id: npu
-    name: NPU
-    name_zh: NPU
-    requires: [rknn_core_0, rknn_core_1]   # not yet in mainline; label guessed from RK3588
-    flags: [needs_userspace]
-
-  - id: ethernet
-    name: Ethernet (SoC GMAC)   # a PCIe NIC (e.g. Rock 5B RTL8125) is not this
-    name_zh: 以太网 (SoC GMAC)
-    any_of:
-      - [gmac0]
-      - [gmac1]
-
-  - id: pcie
-    name: PCIe
-    name_zh: PCIe
-    any_of:
-      - [pcie0, combphy0_ps]
-      - [pcie1, combphy1_psu]
-
-  - id: sata
-    name: SATA
-    name_zh: SATA
-    any_of:
-      - [sata0, combphy0_ps]
-      - [sata1, combphy1_psu]
-
-  - id: usb3
-    name: USB 3
-    name_zh: USB 3
-    any_of:
-      - [usb_drd0_dwc3, usbdp_phy]
-      - [usb_drd1_dwc3, combphy1_psu]
-
-  - id: usb2
-    name: USB 2
-    name_zh: USB 2
-    any_of:
-      - [usb_drd0_dwc3, u2phy0]
-      - [usb_drd1_dwc3, u2phy1]
-
-  - id: usbc_pd
-    name: USB-C power delivery
-    name_zh: USB-C 供电协商
-    # usb-c-connector is a binding with no driver of its own; the Type-C
-    # controller (fusb302, husb311, ...) is the node a driver binds to.
-    board_node: {name_re: '^(usb-typec|typec|tcpc)@'}
-
-  - id: emmc
-    name: eMMC
-    name_zh: eMMC
-    requires: [sdhci]
-
-  - id: sd
-    name: SD card
-    name_zh: SD 卡
-    requires: [sdmmc]
-
-  - id: ufs
-    name: UFS
-    name_zh: UFS
-    requires: [ufshc]
-
-  - id: spi_flash
-    name: SPI flash
-    name_zh: SPI Flash
-    any_of:
-      - [sfc0]
-      - [sfc1]
-
-  - id: sdio_wifi
-    name: SDIO
-    name_zh: SDIO
-    requires: [sdio]
-    flags: [needs_firmware]
-
-  - id: rtc
-    name: RTC
-    name_zh: RTC
-    board_node: {name_re: '^rtc@', compatible_re: '^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$', match: any}
-
-  - id: thermal
-    name: Thermal sensor
-    name_zh: 温度传感
-    requires: [tsadc]
-
-  - id: adc
-    name: ADC
-    name_zh: ADC
-    requires: [saradc]
-
-  - id: rng
-    name: Hardware RNG
-    name_zh: 硬件随机数
-    requires: [rng]
+- id: hdmi
+  requires:
+  - hdmi
+  - vop
+  - hdptxphy
+- id: hdmi_audio
+  requires:
+  - hdmi_sound
+  - hdmi
+- id: dp
+  name: DisplayPort (USB-C)
+  name_zh: DisplayPort (USB-C)
+  requires:
+  - dp
+  - vop
+  - usbdp_phy
+- id: edp
+  name: eDP
+  name_zh: eDP
+  requires:
+  - edp
+  - vop
+  - hdptxphy
+- id: dsi
+  requires:
+  - dsi
+  - vop
+  - mipidcphy
+- id: gpu
+  name: GPU (Mali-G52)
+  name_zh: GPU (Mali-G52)
+- id: npu
+  name: NPU
+  name_zh: NPU
+  requires:
+  - rknn_core_0
+  - rknn_core_1
+  flags:
+  - needs_userspace
+- id: ethernet
+  name: Ethernet (SoC GMAC)
+  name_zh: 以太网 (SoC GMAC)
+- id: usb3
+  any_of:
+  - - usb_drd0_dwc3
+    - usbdp_phy
+  - - usb_drd1_dwc3
+    - combphy1_psu
+- id: usb2
+  name: USB 2
+  name_zh: USB 2
+  any_of:
+  - - usb_drd0_dwc3
+    - u2phy0
+  - - usb_drd1_dwc3
+    - u2phy1
+- id: spi_flash
+  any_of:
+  - - sfc0
+  - - sfc1

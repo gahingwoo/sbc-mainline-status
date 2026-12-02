@@ -351,7 +351,7 @@
     // in for them on a phone. Ties fall back to the board name.
     var heads = Array.prototype.slice.call(table.querySelectorAll('th[data-sort]'));
     var sortSelect = document.getElementById('board-sort');
-    var numeric = { since: 1, described: 1, armbian: 1 };
+    var numeric = { since: 1, described: 1, armbian: 1, openwrt: 1 };
     var sortKey = 'name', sortDir = 'asc';
     function sortRows(key, dir) {
       sortKey = key; sortDir = dir;
@@ -405,7 +405,14 @@
         b.setAttribute('aria-expanded', open ? 'true' : 'false');
         b.classList.toggle('pf-m-expanded', open);
         m.hidden = !open;
-        if (open) { var c = m.querySelector('input'); if (c) c.focus({ preventScroll: true }); }
+        if (open) {
+          // a menu that would run past the card's right edge (the card scrolls,
+          // so it would be cut off) opens leftward from the toggle's right edge
+          m.classList.remove('pf-m-align-right');
+          var card = f.closest('.pf-v6-c-card');
+          if (card && m.getBoundingClientRect().right > card.getBoundingClientRect().right) m.classList.add('pf-m-align-right');
+          var c = m.querySelector('input'); if (c) c.focus({ preventScroll: true });
+        }
       });
       m.addEventListener('change', apply);
       f.addEventListener('keydown', function (ev) {

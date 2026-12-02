@@ -1,7 +1,9 @@
-# A523 / A527 / T527 feature map. Same rules as rk3576.yaml. Labels from the SoC dtsi
-# in arch/arm64/boot/dts/allwinner at v7.3 (H5: arch/arm sunxi-h3-h5.dtsi).
-# A feature whose node the SoC dtsi does not have yet is not listed.
-# Allwinner boards: mmc0 SD card, mmc1 SDIO, mmc2 eMMC.
+# A523 / A527 / T527 / H728: overrides on the feature map CI derives from the kernel
+# (sbcml/derive.py; merged by derive.merge_map into cache/derived-maps/a523.yaml).
+# A feature here with the derived one's id replaces the keys it gives (a rule:
+# its requires/any_of/board_node); one with a rule takes its nodes from the
+# derived features; the rest are added. Only what derivation gets wrong or
+# cannot know (NPU nodes mainline lacks, names, split rows) belongs here.
 
 soc: a523
 title: A523 / A527 / T527 / H728
@@ -10,28 +12,15 @@ root_compatible:
 - allwinner,sun55i-a527
 - allwinner,sun55i-t527
 - allwinner,sun55i-h728
+base: derived
 features:
 - id: gpu
   name: GPU (Mali-G57)
   name_zh: GPU (Mali-G57)
-  requires:
-  - gpu
-- id: npu
-  name: NPU
-  name_zh: NPU
-  requires:
-  - npu
-  flags:
-  - needs_userspace
 - id: ethernet
   name: Ethernet (SoC EMAC)
   name_zh: 以太网 (SoC EMAC)
-  any_of:
-  - - gmac0
-  - - gmac1
 - id: usb2
-  name: USB 2 host
-  name_zh: USB 2 主机
   any_of:
   - - ehci1
     - ohci1
@@ -39,48 +28,3 @@ features:
   - - ehci0
     - ohci0
     - usbphy
-- id: usb_otg
-  name: USB OTG
-  name_zh: USB OTG
-  requires:
-  - usb_otg
-  - usbphy
-- id: emmc
-  name: eMMC
-  name_zh: eMMC
-  requires:
-  - mmc2
-- id: sd
-  name: SD card
-  name_zh: SD 卡
-  requires:
-  - mmc0
-- id: sdio_wifi
-  name: SDIO
-  name_zh: SDIO
-  requires:
-  - mmc1
-  flags:
-  - needs_firmware
-- id: spi_flash
-  name: SPI flash
-  name_zh: SPI Flash
-  board_node:
-    compatible_re: ^jedec,spi-nor$
-- id: usbc_pd
-  name: USB-C power delivery
-  name_zh: USB-C 供电协商
-  board_node:
-    name_re: ^(usb-typec|typec|tcpc)@
-- id: rtc
-  name: RTC
-  name_zh: RTC
-  board_node:
-    name_re: ^rtc@
-    compatible_re: ^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$
-    match: any
-- id: adc
-  name: ADC
-  name_zh: ADC
-  requires:
-  - gpadc
