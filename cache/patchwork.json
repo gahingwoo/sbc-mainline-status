@@ -192,7 +192,10 @@
    "state": "new",
    "subject": "arm64: dts: rockchip: Add Bluetooth to ArmSoM CM5",
    "url": "https://lore.kernel.org/r/20261127082340.644739-1-gahing@gahingwoo.com",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "131:arm64: dts: rockchip: add cpu's thermal config for rk3308": {
@@ -238,7 +241,10 @@
    "state": "new",
    "subject": "arm64: dts: rockchip: add dma-coherent for pcie and gmac of RK3576",
    "url": "https://lore.kernel.org/r/1764313762-78063-1-git-send-email-shawn.lin@rock-chips.com",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "131:arm64: dts: rockchip: add gpu and npu power domain supplies on yy3588": {
@@ -279,16 +285,19 @@
    "state": "new",
    "subject": "arm64: dts: rockchip: add GPU and NPU power domain supplies on yy3588",
    "url": "https://lore.kernel.org/r/20261202-yy3588-dts-fixes-v1-2-3a6316af5df3@superkali.me",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "131:arm64: dts: rockchip: add isp nodes to rk3588": {
   "asked": "2026-12-02",
   "hash": "4e1067374bfa0234d409c508786525e70f28fd07",
   "hit": {
-   "date": "2026-08-27",
+   "date": "2026-08-24",
    "dts": {
-    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\nindex fc1fdbfd316223f8fbddfcf6cb3f1863cd8957d4..22b78465a82356361cd00ba363ee0163c7500667 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\n@@ -3590,6 +3590,63 @@ gpio4: gpio@fec50000 {\n \t\t\t#interrupt-cells = <2>;\n \t\t};\n \t};\n+\n+\tisp0: isp@fdcb0000 {\n+\t\tcompatible = \"rockchip,rk3588-isp\";\n+\t\treg = <0x0 0xfdcb0000 0x0 0x7f00>;\n+\t\tinterrupts = <GIC_SPI 131 IRQ_TYPE_LEVEL_HIGH 0>,\n+\t\t\t     <GIC_SPI 133 IRQ_TYPE_LEVEL_HIGH 0>,\n+\t\t\t     <GIC_SPI 134 IRQ_TYPE_LEVEL_HIGH 0>;\n+\t\tinterrupt-names = \"isp_irq\", \"mi_irq\";\n+\t\tclocks = <&cru ACLK_ISP0>, <&cru HCLK_ISP0>,\n+\t\t\t <&cru CLK_ISP0_CORE>, <&cru CLK_ISP0_CORE_MARVIN>,\n+\t\t\t <&cru CLK_ISP0_CORE_VICAP>;\n+\t\tclock-names = \"aclk\", \"hclk\", \"clk_core\",\n+\t\t\t      \"clk_core_marvin\", \"clk_core_vicap\";\n+\t\tpower-domains = <&power RK3588_PD_VI>;\n+\t\tiommus = <&isp0_mmu>;\n+\t\tstatus = \"disabled\";\n+\t};\n+\n+\tisp0_mmu: iommu@fdcb7f00 {\n+\t\tcompatible = \"rockchip,rk3588-iommu\", \"rockchip,rk3568-iommu\";\n+\t\treg = <0x0 0xfdcb7f00 0x0 0x100>;\n+\t\tinterrupts = <GIC_SPI 132 IRQ_TYPE_LEVEL_HIGH 0>;\n+\t\tclocks = <&cru ACLK_ISP0>, <&cru HCLK_ISP0>;\n+\t\tclock-names = \"aclk\", \"iface\";\n+\t\tpower-domains = <&power RK3588_PD_VI>;\n+\t\t#iommu-cells = <0>;\n+\t\trockchip,disable-mmu-reset;\n+\t\tstatus = \"disabled\";\n+\t};\n+\n+\tisp1: isp@fdcc0000 {\n+\t\tcompatible = \"rockchip,rk3588-isp\";\n+\t\treg = <0x0 0xfdcc0000 0x0 0x7f00>;\n+\t\tinterrupts = <GIC_SPI 135 IRQ_TYPE_LEVEL_HIGH 0>,\n+\t\t\t     <GIC_SPI 137 IRQ_TYPE_LEVEL_HIGH 0>;\n+\t\tinterrupt-names = \"isp_irq\", \"mi_irq\";\n+\t\tclocks = <&cru ACLK_ISP1>, <&cru HCLK_ISP1>,\n+\t\t\t <&cru CLK_ISP1_CORE>, <&cru CLK_ISP1_CORE_MARVIN>,\n+\t\t\t <&cru CLK_ISP1_CORE_VICAP>;\n+\t\tclock-names = \"aclk\", \"hclk\", \"clk_core\",\n+\t\t\t      \"clk_core_marvin\", \"clk_core_vicap\";\n+\t\tpower-domains = <&power RK3588_PD_ISP1>;\n+\t\tiommus = <&isp1_mmu>;\n+\t\tstatus = \"disabled\";\n+\t};\n+\n+\tisp1_mmu: iommu@fdcc7f00 {\n+\t\tcompatible = \"rockchip,rk3588-iommu\", \"rockchip,rk3568-iommu\";\n+\t\treg = <0x0 0xfdcc7f00 0x0 0x100>;\n+\t\tinterrupts = <GIC_SPI 136 IRQ_TYPE_LEVEL_HIGH 0>;\n+\t\tclocks = <&cru ACLK_ISP1>, <&cru HCLK_ISP1>;\n+\t\tclock-names = \"aclk\", \"iface\";\n+\t\tpower-domains = <&power RK3588_PD_ISP1>;\n+\t\t#iommu-cells = <0>;\n+\t\trockchip,disable-mmu-reset;\n+\t\tstatus = \"disabled\";\n+\t};\n };\n \n #include \"rk3588-base-pinctrl.dtsi\"\n",
+    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\nindex fc1fdbfd3162..22b78465a823 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\n@@ -3590,6 +3590,63 @@ gpio4: gpio@fec50000 {\n \t\t\t#interrupt-cells = <2>;\n \t\t};\n \t};\n+\n+\tisp0: isp@fdcb0000 {\n+\t\tcompatible = \"rockchip,rk3588-isp\";\n+\t\treg = <0x0 0xfdcb0000 0x0 0x7f00>;\n+\t\tinterrupts = <GIC_SPI 131 IRQ_TYPE_LEVEL_HIGH 0>,\n+\t\t\t     <GIC_SPI 133 IRQ_TYPE_LEVEL_HIGH 0>,\n+\t\t\t     <GIC_SPI 134 IRQ_TYPE_LEVEL_HIGH 0>;\n+\t\tinterrupt-names = \"isp_irq\", \"mi_irq\";\n+\t\tclocks = <&cru ACLK_ISP0>, <&cru HCLK_ISP0>,\n+\t\t\t <&cru CLK_ISP0_CORE>, <&cru CLK_ISP0_CORE_MARVIN>,\n+\t\t\t <&cru CLK_ISP0_CORE_VICAP>;\n+\t\tclock-names = \"aclk\", \"hclk\", \"clk_core\",\n+\t\t\t      \"clk_core_marvin\", \"clk_core_vicap\";\n+\t\tpower-domains = <&power RK3588_PD_VI>;\n+\t\tiommus = <&isp0_mmu>;\n+\t\tstatus = \"disabled\";\n+\t};\n+\n+\tisp0_mmu: iommu@fdcb7f00 {\n+\t\tcompatible = \"rockchip,rk3588-iommu\", \"rockchip,rk3568-iommu\";\n+\t\treg = <0x0 0xfdcb7f00 0x0 0x100>;\n+\t\tinterrupts = <GIC_SPI 132 IRQ_TYPE_LEVEL_HIGH 0>;\n+\t\tclocks = <&cru ACLK_ISP0>, <&cru HCLK_ISP0>;\n+\t\tclock-names = \"aclk\", \"iface\";\n+\t\tpower-domains = <&power RK3588_PD_VI>;\n+\t\t#iommu-cells = <0>;\n+\t\trockchip,disable-mmu-reset;\n+\t\tstatus = \"disabled\";\n+\t};\n+\n+\tisp1: isp@fdcc0000 {\n+\t\tcompatible = \"rockchip,rk3588-isp\";\n+\t\treg = <0x0 0xfdcc0000 0x0 0x7f00>;\n+\t\tinterrupts = <GIC_SPI 135 IRQ_TYPE_LEVEL_HIGH 0>,\n+\t\t\t     <GIC_SPI 137 IRQ_TYPE_LEVEL_HIGH 0>;\n+\t\tinterrupt-names = \"isp_irq\", \"mi_irq\";\n+\t\tclocks = <&cru ACLK_ISP1>, <&cru HCLK_ISP1>,\n+\t\t\t <&cru CLK_ISP1_CORE>, <&cru CLK_ISP1_CORE_MARVIN>,\n+\t\t\t <&cru CLK_ISP1_CORE_VICAP>;\n+\t\tclock-names = \"aclk\", \"hclk\", \"clk_core\",\n+\t\t\t      \"clk_core_marvin\", \"clk_core_vicap\";\n+\t\tpower-domains = <&power RK3588_PD_ISP1>;\n+\t\tiommus = <&isp1_mmu>;\n+\t\tstatus = \"disabled\";\n+\t};\n+\n+\tisp1_mmu: iommu@fdcc7f00 {\n+\t\tcompatible = \"rockchip,rk3588-iommu\", \"rockchip,rk3568-iommu\";\n+\t\treg = <0x0 0xfdcc7f00 0x0 0x100>;\n+\t\tinterrupts = <GIC_SPI 136 IRQ_TYPE_LEVEL_HIGH 0>;\n+\t\tclocks = <&cru ACLK_ISP1>, <&cru HCLK_ISP1>;\n+\t\tclock-names = \"aclk\", \"iface\";\n+\t\tpower-domains = <&power RK3588_PD_ISP1>;\n+\t\t#iommu-cells = <0>;\n+\t\trockchip,disable-mmu-reset;\n+\t\tstatus = \"disabled\";\n+\t};\n };\n \n #include \"rk3588-base-pinctrl.dtsi\"\n",
     "files": [
      "arch/arm64/boot/dts/rockchip/rk3588-base.dtsi"
     ],
@@ -304,7 +313,7 @@
    "now": {
     "date": "2026-08-27",
     "dts": {
-     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\nindex fc1fdbfd316223f8fbddfcf6cb3f1863cd8957d4..22b78465a82356361cd00ba363ee0163c7500667 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\n@@ -3590,6 +3590,63 @@ gpio4: gpio@fec50000 {\n \t\t\t#interrupt-cells = <2>;\n \t\t};\n \t};\n+\n+\tisp0: isp@fdcb0000 {\n+\t\tcompatible = \"rockchip,rk3588-isp\";\n+\t\treg = <0x0 0xfdcb0000 0x0 0x7f00>;\n+\t\tinterrupts = <GIC_SPI 131 IRQ_TYPE_LEVEL_HIGH 0>,\n+\t\t\t     <GIC_SPI 133 IRQ_TYPE_LEVEL_HIGH 0>,\n+\t\t\t     <GIC_SPI 134 IRQ_TYPE_LEVEL_HIGH 0>;\n+\t\tinterrupt-names = \"isp_irq\", \"mi_irq\";\n+\t\tclocks = <&cru ACLK_ISP0>, <&cru HCLK_ISP0>,\n+\t\t\t <&cru CLK_ISP0_CORE>, <&cru CLK_ISP0_CORE_MARVIN>,\n+\t\t\t <&cru CLK_ISP0_CORE_VICAP>;\n+\t\tclock-names = \"aclk\", \"hclk\", \"clk_core\",\n+\t\t\t      \"clk_core_marvin\", \"clk_core_vicap\";\n+\t\tpower-domains = <&power RK3588_PD_VI>;\n+\t\tiommus = <&isp0_mmu>;\n+\t\tstatus = \"disabled\";\n+\t};\n+\n+\tisp0_mmu: iommu@fdcb7f00 {\n+\t\tcompatible = \"rockchip,rk3588-iommu\", \"rockchip,rk3568-iommu\";\n+\t\treg = <0x0 0xfdcb7f00 0x0 0x100>;\n+\t\tinterrupts = <GIC_SPI 132 IRQ_TYPE_LEVEL_HIGH 0>;\n+\t\tclocks = <&cru ACLK_ISP0>, <&cru HCLK_ISP0>;\n+\t\tclock-names = \"aclk\", \"iface\";\n+\t\tpower-domains = <&power RK3588_PD_VI>;\n+\t\t#iommu-cells = <0>;\n+\t\trockchip,disable-mmu-reset;\n+\t\tstatus = \"disabled\";\n+\t};\n+\n+\tisp1: isp@fdcc0000 {\n+\t\tcompatible = \"rockchip,rk3588-isp\";\n+\t\treg = <0x0 0xfdcc0000 0x0 0x7f00>;\n+\t\tinterrupts = <GIC_SPI 135 IRQ_TYPE_LEVEL_HIGH 0>,\n+\t\t\t     <GIC_SPI 137 IRQ_TYPE_LEVEL_HIGH 0>;\n+\t\tinterrupt-names = \"isp_irq\", \"mi_irq\";\n+\t\tclocks = <&cru ACLK_ISP1>, <&cru HCLK_ISP1>,\n+\t\t\t <&cru CLK_ISP1_CORE>, <&cru CLK_ISP1_CORE_MARVIN>,\n+\t\t\t <&cru CLK_ISP1_CORE_VICAP>;\n+\t\tclock-names = \"aclk\", \"hclk\", \"clk_core\",\n+\t\t\t      \"clk_core_marvin\", \"clk_core_vicap\";\n+\t\tpower-domains = <&power RK3588_PD_ISP1>;\n+\t\tiommus = <&isp1_mmu>;\n+\t\tstatus = \"disabled\";\n+\t};\n+\n+\tisp1_mmu: iommu@fdcc7f00 {\n+\t\tcompatible = \"rockchip,rk3588-iommu\", \"rockchip,rk3568-iommu\";\n+\t\treg = <0x0 0xfdcc7f00 0x0 0x100>;\n+\t\tinterrupts = <GIC_SPI 136 IRQ_TYPE_LEVEL_HIGH 0>;\n+\t\tclocks = <&cru ACLK_ISP1>, <&cru HCLK_ISP1>;\n+\t\tclock-names = \"aclk\", \"iface\";\n+\t\tpower-domains = <&power RK3588_PD_ISP1>;\n+\t\t#iommu-cells = <0>;\n+\t\trockchip,disable-mmu-reset;\n+\t\tstatus = \"disabled\";\n+\t};\n };\n \n #include \"rk3588-base-pinctrl.dtsi\"\n",
+     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\nindex fc1fdbfd3162..22b78465a823 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\n@@ -3590,6 +3590,63 @@ gpio4: gpio@fec50000 {\n \t\t\t#interrupt-cells = <2>;\n \t\t};\n \t};\n+\n+\tisp0: isp@fdcb0000 {\n+\t\tcompatible = \"rockchip,rk3588-isp\";\n+\t\treg = <0x0 0xfdcb0000 0x0 0x7f00>;\n+\t\tinterrupts = <GIC_SPI 131 IRQ_TYPE_LEVEL_HIGH 0>,\n+\t\t\t     <GIC_SPI 133 IRQ_TYPE_LEVEL_HIGH 0>,\n+\t\t\t     <GIC_SPI 134 IRQ_TYPE_LEVEL_HIGH 0>;\n+\t\tinterrupt-names = \"isp_irq\", \"mi_irq\";\n+\t\tclocks = <&cru ACLK_ISP0>, <&cru HCLK_ISP0>,\n+\t\t\t <&cru CLK_ISP0_CORE>, <&cru CLK_ISP0_CORE_MARVIN>,\n+\t\t\t <&cru CLK_ISP0_CORE_VICAP>;\n+\t\tclock-names = \"aclk\", \"hclk\", \"clk_core\",\n+\t\t\t      \"clk_core_marvin\", \"clk_core_vicap\";\n+\t\tpower-domains = <&power RK3588_PD_VI>;\n+\t\tiommus = <&isp0_mmu>;\n+\t\tstatus = \"disabled\";\n+\t};\n+\n+\tisp0_mmu: iommu@fdcb7f00 {\n+\t\tcompatible = \"rockchip,rk3588-iommu\", \"rockchip,rk3568-iommu\";\n+\t\treg = <0x0 0xfdcb7f00 0x0 0x100>;\n+\t\tinterrupts = <GIC_SPI 132 IRQ_TYPE_LEVEL_HIGH 0>;\n+\t\tclocks = <&cru ACLK_ISP0>, <&cru HCLK_ISP0>;\n+\t\tclock-names = \"aclk\", \"iface\";\n+\t\tpower-domains = <&power RK3588_PD_VI>;\n+\t\t#iommu-cells = <0>;\n+\t\trockchip,disable-mmu-reset;\n+\t\tstatus = \"disabled\";\n+\t};\n+\n+\tisp1: isp@fdcc0000 {\n+\t\tcompatible = \"rockchip,rk3588-isp\";\n+\t\treg = <0x0 0xfdcc0000 0x0 0x7f00>;\n+\t\tinterrupts = <GIC_SPI 135 IRQ_TYPE_LEVEL_HIGH 0>,\n+\t\t\t     <GIC_SPI 137 IRQ_TYPE_LEVEL_HIGH 0>;\n+\t\tinterrupt-names = \"isp_irq\", \"mi_irq\";\n+\t\tclocks = <&cru ACLK_ISP1>, <&cru HCLK_ISP1>,\n+\t\t\t <&cru CLK_ISP1_CORE>, <&cru CLK_ISP1_CORE_MARVIN>,\n+\t\t\t <&cru CLK_ISP1_CORE_VICAP>;\n+\t\tclock-names = \"aclk\", \"hclk\", \"clk_core\",\n+\t\t\t      \"clk_core_marvin\", \"clk_core_vicap\";\n+\t\tpower-domains = <&power RK3588_PD_ISP1>;\n+\t\tiommus = <&isp1_mmu>;\n+\t\tstatus = \"disabled\";\n+\t};\n+\n+\tisp1_mmu: iommu@fdcc7f00 {\n+\t\tcompatible = \"rockchip,rk3588-iommu\", \"rockchip,rk3568-iommu\";\n+\t\treg = <0x0 0xfdcc7f00 0x0 0x100>;\n+\t\tinterrupts = <GIC_SPI 136 IRQ_TYPE_LEVEL_HIGH 0>;\n+\t\tclocks = <&cru ACLK_ISP1>, <&cru HCLK_ISP1>;\n+\t\tclock-names = \"aclk\", \"iface\";\n+\t\tpower-domains = <&power RK3588_PD_ISP1>;\n+\t\t#iommu-cells = <0>;\n+\t\trockchip,disable-mmu-reset;\n+\t\tstatus = \"disabled\";\n+\t};\n };\n \n #include \"rk3588-base-pinctrl.dtsi\"\n",
      "files": [
       "arch/arm64/boot/dts/rockchip/rk3588-base.dtsi"
      ],
@@ -319,8 +328,12 @@
    "series": "media: rockchip: rkisp2: Add driver for ISP on Rk3588",
    "state": "new",
    "subject": "arm64: dts: rockchip: add ISP nodes to rk3588",
-   "url": "https://lore.kernel.org/r/20260827-rkisp2-v3-5-e91ff0a604d6@ideasonboard.com",
-   "version": 3
+   "url": "https://lore.kernel.org/r/20260824090406.3695880-3-paul.elder@ideasonboard.com",
+   "version": 2,
+   "versions": [
+    2,
+    3
+   ]
   }
  },
  "131:arm64: dts: rockchip: add led configuration to orange pi r1 plus": {
@@ -371,7 +384,10 @@
    "state": "new",
    "subject": "arm64: dts: rockchip: add mipi csi-2 receiver nodes to rk3588",
    "url": "https://lore.kernel.org/r/20260522-rk3588-vicap-v5-4-d1d1f5265c56@collabora.com",
-   "version": 5
+   "version": 5,
+   "versions": [
+    5
+   ]
   }
  },
  "131:arm64: dts: rockchip: add missing hym8563 clock-frequency for turing rk1": {
@@ -383,9 +399,9 @@
   "asked": "2026-12-02",
   "hash": "69aac8d1a6fa590f29e324686f5cf88a7f59e2aa",
   "hit": {
-   "date": "2026-11-01",
+   "date": "2026-09-24",
    "dts": {
-    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\nindex ea9229b6e6f5..80943d748bfa 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n@@ -1057,7 +1057,7 @@ power: power-controller {\n \t\t\t\t#address-cells = <1>;\n \t\t\t\t#size-cells = <0>;\n \n-\t\t\t\tpower-domain@RK3576_PD_NPU {\n+\t\t\t\tpd_npu: power-domain@RK3576_PD_NPU {\n \t\t\t\t\treg = <RK3576_PD_NPU>;\n \t\t\t\t\t#power-domain-cells = <1>;\n \t\t\t\t\t#address-cells = <1>;\n@@ -1284,6 +1284,78 @@ power-domain@RK3576_PD_VO1 {\n \t\t\t};\n \t\t};\n \n+\t\trknn_core_0: npu@27700000 {\n+\t\t\tcompatible = \"rockchip,rk3576-rknn-core\";\n+\t\t\treg = <0x0 0x27700000 0x0 0x1000>,\n+\t\t\t      <0x0 0x27701000 0x0 0x1000>,\n+\t\t\t      <0x0 0x27703000 0x0 0x1000>;\n+\t\t\treg-names = \"pc\", \"cna\", \"core\";\n+\t\t\tinterrupts = <GIC_SPI 247 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN0>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru CLK_RKNN_DSU0>, <&cru PCLK_NPUTOP_ROOT>,\n+\t\t\t\t <&cru ACLK_RKNN_CBUF>, <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"hclk\", \"npu\", \"pclk\",\n+\t\t\t\t      \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\tassigned-clocks = <&cru CLK_RKNN_DSU0>;\n+\t\t\tassigned-clock-rates = <594000000>;\n+\t\t\tresets = <&cru SRST_A_RKNN0>;\n+\t\t\treset-names = \"srst_a\";\n+\t\t\tpower-domains = <&power RK3576_PD_NPU0>, <&power RK3576_PD_NPU1>;\n+\t\t\tiommus = <&rknn_mmu_0>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\trknn_mmu_0: iommu@27702000 {\n+\t\t\tcompatible = \"rockchip,rk3576-npu-iommu\", \"rockchip,rk3568-iommu\";\n+\t\t\treg = <0x0 0x27702000 0x0 0x100>,\n+\t\t\t      <0x0 0x27702100 0x0 0x100>;\n+\t\t\tinterrupts = <GIC_SPI 247 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN0>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru CLK_RKNN_DSU0>, <&cru ACLK_RKNN_CBUF>,\n+\t\t\t\t <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"iface\", \"npu\",\n+\t\t\t\t      \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\t#iommu-cells = <0>;\n+\t\t\tpower-domains = <&power RK3576_PD_NPU0>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\trknn_core_1: npu@27708000 {\n+\t\t\tcompatible = \"rockchip,rk3576-rknn-core\";\n+\t\t\treg = <0x0 0x27708000 0x0 0x1000>,\n+\t\t\t      <0x0 0x27709000 0x0 0x1000>,\n+\t\t\t      <0x0 0x2770b000 0x0 0x1000>;\n+\t\t\treg-names = \"pc\", \"cna\", \"core\";\n+\t\t\tinterrupts = <GIC_SPI 248 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN1>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru CLK_RKNN_DSU0>, <&cru PCLK_NPUTOP_ROOT>,\n+\t\t\t\t <&cru ACLK_RKNN_CBUF>, <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"hclk\", \"npu\", \"pclk\",\n+\t\t\t\t      \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\tassigned-clocks = <&cru CLK_RKNN_DSU0>;\n+\t\t\tassigned-clock-rates = <594000000>;\n+\t\t\tresets = <&cru SRST_A_RKNN1>;\n+\t\t\treset-names = \"srst_a\";\n+\t\t\tpower-domains = <&power RK3576_PD_NPU1>, <&power RK3576_PD_NPU0>;\n+\t\t\tiommus = <&rknn_mmu_1>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\trknn_mmu_1: iommu@2770a000 {\n+\t\t\tcompatible = \"rockchip,rk3576-npu-iommu\", \"rockchip,rk3568-iommu\";\n+\t\t\treg = <0x0 0x2770a000 0x0 0x100>,\n+\t\t\t      <0x0 0x2770a100 0x0 0x100>;\n+\t\t\tinterrupts = <GIC_SPI 248 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN1>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru CLK_RKNN_DSU0>, <&cru ACLK_RKNN_CBUF>,\n+\t\t\t\t <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"iface\", \"npu\",\n+\t\t\t\t      \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\t#iommu-cells = <0>;\n+\t\t\tpower-domains = <&power RK3576_PD_NPU1>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n \t\tgpu: gpu@27800000 {\n \t\t\tcompatible = \"rockchip,rk3576-mali\", \"arm,mali-bifrost\";\n \t\t\treg = <0x0 0x27800000 0x0 0x20000>;\n",
+    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\nindex 26aaf4320..e9cd11b58 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n@@ -1042,7 +1042,7 @@ power: power-controller {\n \t\t\t\t#address-cells = <1>;\n \t\t\t\t#size-cells = <0>;\n \n-\t\t\t\tpower-domain@RK3576_PD_NPU {\n+\t\t\t\tpd_npu: power-domain@RK3576_PD_NPU {\n \t\t\t\t\treg = <RK3576_PD_NPU>;\n \t\t\t\t\t#power-domain-cells = <1>;\n \t\t\t\t\t#address-cells = <1>;\n@@ -1269,6 +1269,78 @@ power-domain@RK3576_PD_VO1 {\n \t\t\t};\n \t\t};\n \n+\t\trknn_core_0: npu@27700000 {\n+\t\t\tcompatible = \"rockchip,rk3576-rknn-core\";\n+\t\t\treg = <0x0 0x27700000 0x0 0x1000>,\n+\t\t\t      <0x0 0x27701000 0x0 0x1000>,\n+\t\t\t      <0x0 0x27703000 0x0 0x1000>;\n+\t\t\treg-names = \"pc\", \"cna\", \"core\";\n+\t\t\tinterrupts = <GIC_SPI 247 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN0>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru CLK_RKNN_DSU0>, <&cru PCLK_NPUTOP_ROOT>,\n+\t\t\t\t <&cru ACLK_RKNN_CBUF>, <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"hclk\", \"npu\", \"pclk\",\n+\t\t\t\t      \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\tassigned-clocks = <&cru CLK_RKNN_DSU0>;\n+\t\t\tassigned-clock-rates = <594000000>;\n+\t\t\tresets = <&cru SRST_A_RKNN0>;\n+\t\t\treset-names = \"srst_a\";\n+\t\t\tpower-domains = <&power RK3576_PD_NPU0>, <&power RK3576_PD_NPU1>;\n+\t\t\tiommus = <&rknn_mmu_0>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\trknn_mmu_0: iommu@27702000 {\n+\t\t\tcompatible = \"rockchip,rk3576-npu-iommu\", \"rockchip,rk3568-iommu\";\n+\t\t\treg = <0x0 0x27702000 0x0 0x100>,\n+\t\t\t      <0x0 0x27702100 0x0 0x100>;\n+\t\t\tinterrupts = <GIC_SPI 247 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN0>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru CLK_RKNN_DSU0>, <&cru ACLK_RKNN_CBUF>,\n+\t\t\t\t <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"iface\", \"npu\",\n+\t\t\t\t      \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\t#iommu-cells = <0>;\n+\t\t\tpower-domains = <&power RK3576_PD_NPU0>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\trknn_core_1: npu@27708000 {\n+\t\t\tcompatible = \"rockchip,rk3576-rknn-core\";\n+\t\t\treg = <0x0 0x27708000 0x0 0x1000>,\n+\t\t\t      <0x0 0x27709000 0x0 0x1000>,\n+\t\t\t      <0x0 0x2770b000 0x0 0x1000>;\n+\t\t\treg-names = \"pc\", \"cna\", \"core\";\n+\t\t\tinterrupts = <GIC_SPI 248 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN1>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru CLK_RKNN_DSU0>, <&cru PCLK_NPUTOP_ROOT>,\n+\t\t\t\t <&cru ACLK_RKNN_CBUF>, <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"hclk\", \"npu\", \"pclk\",\n+\t\t\t\t      \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\tassigned-clocks = <&cru CLK_RKNN_DSU0>;\n+\t\t\tassigned-clock-rates = <594000000>;\n+\t\t\tresets = <&cru SRST_A_RKNN1>;\n+\t\t\treset-names = \"srst_a\";\n+\t\t\tpower-domains = <&power RK3576_PD_NPU1>, <&power RK3576_PD_NPU0>;\n+\t\t\tiommus = <&rknn_mmu_1>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\trknn_mmu_1: iommu@2770a000 {\n+\t\t\tcompatible = \"rockchip,rk3576-npu-iommu\", \"rockchip,rk3568-iommu\";\n+\t\t\treg = <0x0 0x2770a000 0x0 0x100>,\n+\t\t\t      <0x0 0x2770a100 0x0 0x100>;\n+\t\t\tinterrupts = <GIC_SPI 248 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN1>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru CLK_RKNN_DSU0>, <&cru ACLK_RKNN_CBUF>,\n+\t\t\t\t <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"iface\", \"npu\",\n+\t\t\t\t      \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\t#iommu-cells = <0>;\n+\t\t\tpower-domains = <&power RK3576_PD_NPU1>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n \t\tgpu: gpu@27800000 {\n \t\t\tcompatible = \"rockchip,rk3576-mali\", \"arm,mali-bifrost\";\n \t\t\treg = <0x0 0x27800000 0x0 0x20000>;\n",
     "files": [
      "arch/arm64/boot/dts/rockchip/rk3576.dtsi"
     ],
@@ -416,17 +432,21 @@
    "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
    "state": "new",
    "subject": "arm64: dts: rockchip: add NPU (RKNN) nodes to rk3576",
-   "url": "https://lore.kernel.org/r/20261101082307.151957-15-gahing@gahingwoo.com",
-   "version": 15
+   "url": "https://lore.kernel.org/r/20260924102135.92217-15-gahing@gahingwoo.com",
+   "version": 14,
+   "versions": [
+    14,
+    15
+   ]
   }
  },
  "131:arm64: dts: rockchip: add npu core domain clocks and resets to rk3576": {
   "asked": "2026-12-02",
   "hash": "049a1e42002b4f0f1e5f698f72f6c06c45b5da5f",
   "hit": {
-   "date": "2026-11-08",
+   "date": "2026-09-24",
    "dts": {
-    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\nindex 7828736bf9ac..508ed48b7bee 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n@@ -1159,14 +1159,22 @@ power-domain@RK3576_PD_NPUTOP {\n \t\t\t\t\t\tpower-domain@RK3576_PD_NPU0 {\n \t\t\t\t\t\t\treg = <RK3576_PD_NPU0>;\n \t\t\t\t\t\t\tclocks = <&cru HCLK_RKNN_ROOT>,\n-\t\t\t\t\t\t\t\t <&cru ACLK_RKNN0>;\n+\t\t\t\t\t\t\t\t <&cru ACLK_RKNN0>,\n+\t\t\t\t\t\t\t\t <&cru CLK_RKNN_DSU0>,\n+\t\t\t\t\t\t\t\t <&cru ACLK_RKNN_CBUF>,\n+\t\t\t\t\t\t\t\t <&cru HCLK_RKNN_CBUF>;\n+\t\t\t\t\t\t\tresets = <&cru SRST_A_RKNN0_BIU>;\n \t\t\t\t\t\t\tpm_qos = <&qos_npu_m0>;\n \t\t\t\t\t\t\t#power-domain-cells = <0>;\n \t\t\t\t\t\t};\n \t\t\t\t\t\tpower-domain@RK3576_PD_NPU1 {\n \t\t\t\t\t\t\treg = <RK3576_PD_NPU1>;\n \t\t\t\t\t\t\tclocks = <&cru HCLK_RKNN_ROOT>,\n-\t\t\t\t\t\t\t\t <&cru ACLK_RKNN1>;\n+\t\t\t\t\t\t\t\t <&cru ACLK_RKNN1>,\n+\t\t\t\t\t\t\t\t <&cru CLK_RKNN_DSU0>,\n+\t\t\t\t\t\t\t\t <&cru ACLK_RKNN_CBUF>,\n+\t\t\t\t\t\t\t\t <&cru HCLK_RKNN_CBUF>;\n+\t\t\t\t\t\t\tresets = <&cru SRST_A_RKNN1_BIU>;\n \t\t\t\t\t\t\tpm_qos = <&qos_npu_m1>;\n \t\t\t\t\t\t\t#power-domain-cells = <0>;\n \t\t\t\t\t\t};\n",
+    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\nindex d418bfc04..26aaf4320 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n@@ -1070,14 +1070,22 @@ power-domain@RK3576_PD_NPUTOP {\n \t\t\t\t\t\tpower-domain@RK3576_PD_NPU0 {\n \t\t\t\t\t\t\treg = <RK3576_PD_NPU0>;\n \t\t\t\t\t\t\tclocks = <&cru HCLK_RKNN_ROOT>,\n-\t\t\t\t\t\t\t\t <&cru ACLK_RKNN0>;\n+\t\t\t\t\t\t\t\t <&cru ACLK_RKNN0>,\n+\t\t\t\t\t\t\t\t <&cru CLK_RKNN_DSU0>,\n+\t\t\t\t\t\t\t\t <&cru ACLK_RKNN_CBUF>,\n+\t\t\t\t\t\t\t\t <&cru HCLK_RKNN_CBUF>;\n+\t\t\t\t\t\t\tresets = <&cru SRST_A_RKNN0_BIU>;\n \t\t\t\t\t\t\tpm_qos = <&qos_npu_m0>;\n \t\t\t\t\t\t\t#power-domain-cells = <0>;\n \t\t\t\t\t\t};\n \t\t\t\t\t\tpower-domain@RK3576_PD_NPU1 {\n \t\t\t\t\t\t\treg = <RK3576_PD_NPU1>;\n \t\t\t\t\t\t\tclocks = <&cru HCLK_RKNN_ROOT>,\n-\t\t\t\t\t\t\t\t <&cru ACLK_RKNN1>;\n+\t\t\t\t\t\t\t\t <&cru ACLK_RKNN1>,\n+\t\t\t\t\t\t\t\t <&cru CLK_RKNN_DSU0>,\n+\t\t\t\t\t\t\t\t <&cru ACLK_RKNN_CBUF>,\n+\t\t\t\t\t\t\t\t <&cru HCLK_RKNN_CBUF>;\n+\t\t\t\t\t\t\tresets = <&cru SRST_A_RKNN1_BIU>;\n \t\t\t\t\t\t\tpm_qos = <&qos_npu_m1>;\n \t\t\t\t\t\t\t#power-domain-cells = <0>;\n \t\t\t\t\t\t};\n",
     "files": [
      "arch/arm64/boot/dts/rockchip/rk3576.dtsi"
     ],
@@ -457,8 +477,13 @@
    "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
    "state": "new",
    "subject": "arm64: dts: rockchip: add NPU core domain clocks and resets to rk3576",
-   "url": "https://lore.kernel.org/r/20261108065917.135194-15-gahing@gahingwoo.com",
-   "version": 16
+   "url": "https://lore.kernel.org/r/20260924102135.92217-14-gahing@gahingwoo.com",
+   "version": 14,
+   "versions": [
+    14,
+    15,
+    16
+   ]
   }
  },
  "131:arm64: dts: rockchip: add pcie gen2x1 controller for rk3528": {
@@ -499,7 +524,10 @@
    "state": "new",
    "subject": "arm64: dts: rockchip: Add PCIe Gen2x1 controller for RK3528",
    "url": "https://lore.kernel.org/r/20250918153057.56023-3-ziyao@disroot.org",
-   "version": 2
+   "version": 2,
+   "versions": [
+    2
+   ]
   }
  },
  "131:arm64: dts: rockchip: add pcie support to orangepi rk3399 board": {
@@ -511,9 +539,9 @@
   "asked": "2026-12-02",
   "hash": "4ea6e4217da04efea81c8c34d44a4b7178fe9a5d",
   "hit": {
-   "date": "2026-04-20",
+   "date": "2025-06-02",
    "dts": {
-    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\nindex e12a2a0cfb89..55d6b103c329 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n@@ -1032,6 +1032,32 @@ uart1: serial@27310000 {\n \t\t\tstatus = \"disabled\";\n \t\t};\n \n+\t\tpwm0_2ch_0: pwm@27330000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x27330000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,\n+\t\t\t\t <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 100 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm0m0_ch0>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm0_2ch_1: pwm@27331000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x27331000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,\n+\t\t\t\t <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 101 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm0m0_ch1>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n \t\tpmu: power-management@27380000 {\n \t\t\tcompatible = \"rockchip,rk3576-pmu\", \"syscon\", \"simple-mfd\";\n \t\t\treg = <0x0 0x27380000 0x0 0x800>;\n@@ -2630,6 +2656,188 @@ uart9: serial@2adc0000 {\n \t\t\tstatus = \"disabled\";\n \t\t};\n \n+\t\tpwm1_6ch_0: pwm@2add0000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add0000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch0>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm1_6ch_1: pwm@2add1000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add1000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 103 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch1>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm1_6ch_2: pwm@2add2000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add2000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 104 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch2>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm1_6ch_3: pwm@2add3000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add3000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 105 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch3>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm1_6ch_4: pwm@2add4000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add4000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 106 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch4>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm1_6ch_5: pwm@2add5000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add5000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 107 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch5>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_0: pwm@2ade0000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade0000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 108 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch0>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_1: pwm@2ade1000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade1000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch1>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_2: pwm@2ade2000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade2000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 110 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch2>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_3: pwm@2ade3000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade3000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 111 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch3>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_4: pwm@2ade4000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade4000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 112 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch4>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_5: pwm@2ade5000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade5000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 113 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch5>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_6: pwm@2ade6000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade6000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 114 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch6>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_7: pwm@2ade7000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade7000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 115 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch7>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n \t\tsaradc: adc@2ae00000 {\n \t\t\tcompatible = \"rockchip,rk3576-saradc\", \"rockchip,rk3588-saradc\";\n \t\t\treg = <0x0 0x2ae00000 0x0 0x10000>;\n",
+    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\nindex 1086482f04792325dc4c22fb8ceeb27eef59afe4..9e7a41d721d29842dc9bde39170b8127584b0b2c 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n@@ -892,6 +892,32 @@ uart1: serial@27310000 {\n \t\t\tstatus = \"disabled\";\n \t\t};\n \n+\t\tpwm0_2ch_0: pwm@27330000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x27330000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,\n+\t\t\t\t <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 100 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm0m0_ch0>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm0_2ch_1: pwm@27331000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x27331000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,\n+\t\t\t\t <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 101 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm0m0_ch1>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n \t\tpmu: power-management@27380000 {\n \t\t\tcompatible = \"rockchip,rk3576-pmu\", \"syscon\", \"simple-mfd\";\n \t\t\treg = <0x0 0x27380000 0x0 0x800>;\n@@ -2273,6 +2299,188 @@ uart9: serial@2adc0000 {\n \t\t\tstatus = \"disabled\";\n \t\t};\n \n+\t\tpwm1_6ch_0: pwm@2add0000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add0000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch0>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm1_6ch_1: pwm@2add1000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add1000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 103 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch1>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm1_6ch_2: pwm@2add2000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add2000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 104 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch2>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm1_6ch_3: pwm@2add3000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add3000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 105 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch3>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm1_6ch_4: pwm@2add4000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add4000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 106 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch4>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm1_6ch_5: pwm@2add5000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add5000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 107 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch5>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_0: pwm@2ade0000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade0000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 108 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch0>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_1: pwm@2ade1000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade1000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch1>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_2: pwm@2ade2000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade2000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 110 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch2>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_3: pwm@2ade3000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade3000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 111 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch3>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_4: pwm@2ade4000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade4000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 112 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch4>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_5: pwm@2ade5000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade5000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 113 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch5>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_6: pwm@2ade6000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade6000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 114 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch6>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_7: pwm@2ade7000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade7000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 115 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch7>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n \t\tsaradc: adc@2ae00000 {\n \t\t\tcompatible = \"rockchip,rk3576-saradc\", \"rockchip,rk3588-saradc\";\n \t\t\treg = <0x0 0x2ae00000 0x0 0x10000>;\n",
     "files": [
      "arch/arm64/boot/dts/rockchip/rk3576.dtsi"
     ],
@@ -529,7 +557,7 @@
    "now": {
     "date": "2026-04-20",
     "dts": {
-     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\nindex e12a2a0cfb89..55d6b103c329 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n@@ -1032,6 +1032,32 @@ uart1: serial@27310000 {\n \t\t\tstatus = \"disabled\";\n \t\t};\n \n+\t\tpwm0_2ch_0: pwm@27330000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x27330000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,\n+\t\t\t\t <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 100 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm0m0_ch0>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm0_2ch_1: pwm@27331000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x27331000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,\n+\t\t\t\t <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 101 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm0m0_ch1>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n \t\tpmu: power-management@27380000 {\n \t\t\tcompatible = \"rockchip,rk3576-pmu\", \"syscon\", \"simple-mfd\";\n \t\t\treg = <0x0 0x27380000 0x0 0x800>;\n@@ -2630,6 +2656,188 @@ uart9: serial@2adc0000 {\n \t\t\tstatus = \"disabled\";\n \t\t};\n \n+\t\tpwm1_6ch_0: pwm@2add0000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add0000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch0>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm1_6ch_1: pwm@2add1000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add1000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 103 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch1>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm1_6ch_2: pwm@2add2000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add2000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 104 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch2>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm1_6ch_3: pwm@2add3000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add3000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 105 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch3>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm1_6ch_4: pwm@2add4000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add4000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 106 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch4>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm1_6ch_5: pwm@2add5000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add5000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 107 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch5>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_0: pwm@2ade0000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade0000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 108 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch0>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_1: pwm@2ade1000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade1000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch1>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_2: pwm@2ade2000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade2000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 110 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch2>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_3: pwm@2ade3000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade3000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 111 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch3>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_4: pwm@2ade4000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade4000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 112 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch4>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_5: pwm@2ade5000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade5000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 113 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch5>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_6: pwm@2ade6000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade6000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 114 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch6>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_7: pwm@2ade7000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade7000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 115 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch7>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n \t\tsaradc: adc@2ae00000 {\n \t\t\tcompatible = \"rockchip,rk3576-saradc\", \"rockchip,rk3588-saradc\";\n \t\t\treg = <0x0 0x2ae00000 0x0 0x10000>;\n",
+     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\nindex 1086482f04792325dc4c22fb8ceeb27eef59afe4..9e7a41d721d29842dc9bde39170b8127584b0b2c 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n@@ -892,6 +892,32 @@ uart1: serial@27310000 {\n \t\t\tstatus = \"disabled\";\n \t\t};\n \n+\t\tpwm0_2ch_0: pwm@27330000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x27330000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,\n+\t\t\t\t <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 100 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm0m0_ch0>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm0_2ch_1: pwm@27331000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x27331000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,\n+\t\t\t\t <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 101 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm0m0_ch1>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n \t\tpmu: power-management@27380000 {\n \t\t\tcompatible = \"rockchip,rk3576-pmu\", \"syscon\", \"simple-mfd\";\n \t\t\treg = <0x0 0x27380000 0x0 0x800>;\n@@ -2273,6 +2299,188 @@ uart9: serial@2adc0000 {\n \t\t\tstatus = \"disabled\";\n \t\t};\n \n+\t\tpwm1_6ch_0: pwm@2add0000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add0000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch0>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm1_6ch_1: pwm@2add1000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add1000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 103 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch1>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm1_6ch_2: pwm@2add2000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add2000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 104 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch2>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm1_6ch_3: pwm@2add3000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add3000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 105 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch3>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm1_6ch_4: pwm@2add4000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add4000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 106 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch4>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm1_6ch_5: pwm@2add5000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2add5000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,\n+\t\t\t\t <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 107 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm1m0_ch5>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_0: pwm@2ade0000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade0000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 108 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch0>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_1: pwm@2ade1000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade1000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch1>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_2: pwm@2ade2000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade2000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 110 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch2>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_3: pwm@2ade3000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade3000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 111 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch3>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_4: pwm@2ade4000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade4000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 112 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch4>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_5: pwm@2ade5000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade5000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 113 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch5>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_6: pwm@2ade6000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade6000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 114 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch6>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\tpwm2_8ch_7: pwm@2ade7000 {\n+\t\t\tcompatible = \"rockchip,rk3576-pwm\";\n+\t\t\treg = <0x0 0x2ade7000 0x0 0x1000>;\n+\t\t\tclocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,\n+\t\t\t\t <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;\n+\t\t\tclock-names = \"pwm\", \"pclk\", \"osc\", \"rc\";\n+\t\t\tinterrupts = <GIC_SPI 115 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&pwm2m0_ch7>;\n+\t\t\t#pwm-cells = <3>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n \t\tsaradc: adc@2ae00000 {\n \t\t\tcompatible = \"rockchip,rk3576-saradc\", \"rockchip,rk3588-saradc\";\n \t\t\treg = <0x0 0x2ae00000 0x0 0x10000>;\n",
      "files": [
       "arch/arm64/boot/dts/rockchip/rk3576.dtsi"
      ],
@@ -544,8 +572,14 @@
    "series": "Add Rockchip RK3576 PWM Support Through MFPWM",
    "state": "new",
    "subject": "arm64: dts: rockchip: add PWM nodes to RK3576 SoC dtsi",
-   "url": "https://lore.kernel.org/r/20260420-rk3576-pwm-v5-5-ae7cfbbe5427@collabora.com",
-   "version": 5
+   "url": "https://lore.kernel.org/r/20250602-rk3576-pwm-v2-7-a6434b0ce60c@collabora.com",
+   "version": 2,
+   "versions": [
+    2,
+    3,
+    4,
+    5
+   ]
   }
  },
  "131:arm64: dts: rockchip: add rk3562 csu node": {
@@ -636,7 +670,10 @@
    "state": "new",
    "subject": "arm64: dts: rockchip: Add SFC node for RK3528",
    "url": "https://lore.kernel.org/r/20250727144409.327740-2-jonas@kwiboo.se",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "131:arm64: dts: rockchip: add the reset line of the rk3399 watchdog": {
@@ -677,7 +714,10 @@
    "state": "new",
    "subject": "arm64: dts: rockchip: Add the watchdog reset to RK3399",
    "url": "https://lore.kernel.org/r/20261027-rk3399-wdt-reset-v1-1-de9615abb0ec@iav.lv",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "131:arm64: dts: rockchip: add the rk3562 jpeg decoder": {
@@ -728,7 +768,10 @@
    "state": "new",
    "subject": "arm64: dts: rockchip: Add the vdpu346 Video Decoders on RK356X",
    "url": "https://lore.kernel.org/r/20251206082809.2040679-5-christianshewitt@gmail.com",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "131:arm64: dts: rockchip: add the vdpu381 video decoders on rk3588": {
@@ -769,32 +812,35 @@
    "state": "new",
    "subject": "arm64: dts: rockchip: Add the vdpu381 Video Decoders on RK3588",
    "url": "https://lore.kernel.org/r/20251020212009.8852-2-detlev.casanova@collabora.com",
-   "version": 3
+   "version": 3,
+   "versions": [
+    3
+   ]
   }
  },
  "131:arm64: dts: rockchip: add the vdpu383 video decoder on rk3576": {
   "asked": "2026-12-02",
   "hash": "a05d473fe71f1a99564383023eaf66ee2ead8982",
   "hit": {
-   "date": "2025-10-20",
+   "date": "2025-06-23",
    "dts": {
-    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\nindex fc4e9e07f1cf..00999823746f 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n@@ -1289,6 +1289,41 @@ gpu: gpu@27800000 {\n \t\t\tstatus = \"disabled\";\n \t\t};\n \n+\t\tvdec: video-codec@27b00000 {\n+\t\t\tcompatible = \"rockchip,rk3576-vdec\";\n+\t\t\treg = <0x0 0x27b00100 0x0 0x500>,\n+\t\t\t      <0x0 0x27b00000 0x0 0x100>,\n+\t\t\t      <0x0 0x27b00600 0x0 0x100>;\n+\t\t\treg-names = \"function\", \"link\", \"cache\";\n+\t\t\tinterrupts = <GIC_SPI 308 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKVDEC_ROOT>, <&cru HCLK_RKVDEC>,\n+\t\t\t\t <&cru ACLK_RKVDEC_ROOT_BAK>, <&cru CLK_RKVDEC_CORE>,\n+\t\t\t\t <&cru CLK_RKVDEC_HEVC_CA>;\n+\t\t\tclock-names = \"axi\", \"ahb\", \"cabac\", \"core\", \"hevc_cabac\";\n+\t\t\tassigned-clocks = <&cru ACLK_RKVDEC_ROOT>, <&cru CLK_RKVDEC_CORE>,\n+\t\t\t\t\t  <&cru ACLK_RKVDEC_ROOT_BAK>, <&cru CLK_RKVDEC_HEVC_CA>;\n+\t\t\tassigned-clock-rates = <600000000>, <600000000>,\n+\t\t\t\t\t       <500000000>, <1000000000>;\n+\t\t\tiommus = <&vdec_mmu>;\n+\t\t\tpower-domains = <&power RK3576_PD_VDEC>;\n+\t\t\tresets = <&cru SRST_A_RKVDEC_BIU>, <&cru SRST_H_RKVDEC_BIU>,\n+\t\t\t\t <&cru SRST_H_RKVDEC>, <&cru SRST_RKVDEC_CORE>,\n+\t\t\t\t <&cru SRST_RKVDEC_HEVC_CA>;\n+\t\t\treset-names = \"axi\", \"ahb\", \"cabac\", \"core\", \"hevc_cabac\";\n+\t\t\tsram = <&rkvdec_sram>;\n+\t\t};\n+\n+\t\tvdec_mmu: iommu@27b00800 {\n+\t\t\tcompatible = \"rockchip,rk3576-iommu\", \"rockchip,rk3568-iommu\";\n+\t\t\treg = <0x0 0x27b00800 0x0 0x40>, <0x0 0x27b00900 0x0 0x40>;\n+\t\t\tinterrupts = <GIC_SPI 309 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru CLK_RKVDEC_CORE>, <&cru HCLK_RKVDEC>;\n+\t\t\tclock-names = \"aclk\", \"iface\";\n+\t\t\tpower-domains = <&power RK3576_PD_VDEC>;\n+\t\t\trockchip,disable-mmu-reset;\n+\t\t\t#iommu-cells = <0>;\n+\t\t};\n+\n \t\tvop: vop@27d00000 {\n \t\t\tcompatible = \"rockchip,rk3576-vop\";\n \t\t\treg = <0x0 0x27d00000 0x0 0x3000>, <0x0 0x27d05000 0x0 0x1000>;\n@@ -2694,6 +2729,7 @@ sram: sram@3ff88000 {\n \t\t\t/* start address and size should be 4k align */\n \t\t\trkvdec_sram: rkvdec-sram@0 {\n \t\t\t\treg = <0x0 0x78000>;\n+\t\t\t\tpool;\n \t\t\t};\n \t\t};\n \n",
+    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\nindex b1ac23035dd78..26896ac22cedf 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n@@ -1139,6 +1139,41 @@ gpu: gpu@27800000 {\n \t\t\tstatus = \"disabled\";\n \t\t};\n \n+\t\tvdec: video-codec@27b00000 {\n+\t\t\tcompatible = \"rockchip,rk3576-vdec\";\n+\t\t\treg = <0x0 0x27b00100 0x0 0x500>,\n+\t\t\t      <0x0 0x27b00000 0x0 0x100>,\n+\t\t\t      <0x0 0x27b00600 0x0 0x100>;\n+\t\t\treg-names = \"function\", \"link\", \"cache\";\n+\t\t\tinterrupts = <GIC_SPI 308 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKVDEC_ROOT>, <&cru HCLK_RKVDEC>,\n+\t\t\t\t <&cru ACLK_RKVDEC_ROOT_BAK>, <&cru CLK_RKVDEC_CORE>,\n+\t\t\t\t <&cru CLK_RKVDEC_HEVC_CA>;\n+\t\t\tclock-names = \"axi\", \"ahb\", \"cabac\", \"core\", \"hevc_cabac\";\n+\t\t\tassigned-clocks = <&cru ACLK_RKVDEC_ROOT>, <&cru CLK_RKVDEC_CORE>,\n+\t\t\t\t\t  <&cru ACLK_RKVDEC_ROOT_BAK>, <&cru CLK_RKVDEC_HEVC_CA>;\n+\t\t\tassigned-clock-rates = <600000000>, <600000000>,\n+\t\t\t\t\t       <500000000>, <1000000000>;\n+\t\t\tiommus = <&vdec_mmu>;\n+\t\t\tpower-domains = <&power RK3576_PD_VDEC>;\n+\t\t\tresets = <&cru SRST_A_RKVDEC_BIU>, <&cru SRST_H_RKVDEC_BIU>,\n+\t\t\t\t <&cru SRST_H_RKVDEC>, <&cru SRST_RKVDEC_CORE>,\n+\t\t\t\t <&cru SRST_RKVDEC_HEVC_CA>;\n+\t\t\treset-names = \"axi\", \"ahb\", \"cabac\", \"core\", \"hevc_cabac\";\n+\t\t\tsram = <&rkvdec_sram>;\n+\t\t};\n+\n+\t\tvdec_mmu: iommu@27b00800 {\n+\t\t\tcompatible = \"rockchip,rk3576-iommu\", \"rockchip,rk3568-iommu\";\n+\t\t\treg = <0x0 0x27b00800 0x0 0x40>, <0x0 0x27b00900 0x0 0x40>;\n+\t\t\tinterrupts = <GIC_SPI 309 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru CLK_RKVDEC_CORE>, <&cru HCLK_RKVDEC>;\n+\t\t\tclock-names = \"aclk\", \"iface\";\n+\t\t\tpower-domains = <&power RK3576_PD_VDEC>;\n+\t\t\trockchip,disable-mmu-reset;\n+\t\t\t#iommu-cells = <0>;\n+\t\t};\n+\n \t\tvop: vop@27d00000 {\n \t\t\tcompatible = \"rockchip,rk3576-vop\";\n \t\t\treg = <0x0 0x27d00000 0x0 0x3000>, <0x0 0x27d05000 0x0 0x1000>;\n@@ -2412,6 +2447,7 @@ sram: sram@3ff88000 {\n \t\t\t/* start address and size should be 4k align */\n \t\t\trkvdec_sram: rkvdec-sram@0 {\n \t\t\t\treg = <0x0 0x78000>;\n+\t\t\t\tpool;\n \t\t\t};\n \t\t};\n \n",
     "files": [
      "arch/arm64/boot/dts/rockchip/rk3576.dtsi"
     ],
     "new": []
    },
    "latest": {
-    "date": "2025-10-20",
-    "id": 1013761,
-    "url": "https://patchwork.kernel.org/series/1013761/",
-    "version": 3
+    "date": "2025-06-23",
+    "id": 975005,
+    "url": "https://patchwork.kernel.org/series/975005/",
+    "version": 1
    },
    "match": "content",
    "now": {
     "date": "2025-10-20",
     "dts": {
-     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\nindex fc4e9e07f1cf..00999823746f 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n@@ -1289,6 +1289,41 @@ gpu: gpu@27800000 {\n \t\t\tstatus = \"disabled\";\n \t\t};\n \n+\t\tvdec: video-codec@27b00000 {\n+\t\t\tcompatible = \"rockchip,rk3576-vdec\";\n+\t\t\treg = <0x0 0x27b00100 0x0 0x500>,\n+\t\t\t      <0x0 0x27b00000 0x0 0x100>,\n+\t\t\t      <0x0 0x27b00600 0x0 0x100>;\n+\t\t\treg-names = \"function\", \"link\", \"cache\";\n+\t\t\tinterrupts = <GIC_SPI 308 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKVDEC_ROOT>, <&cru HCLK_RKVDEC>,\n+\t\t\t\t <&cru ACLK_RKVDEC_ROOT_BAK>, <&cru CLK_RKVDEC_CORE>,\n+\t\t\t\t <&cru CLK_RKVDEC_HEVC_CA>;\n+\t\t\tclock-names = \"axi\", \"ahb\", \"cabac\", \"core\", \"hevc_cabac\";\n+\t\t\tassigned-clocks = <&cru ACLK_RKVDEC_ROOT>, <&cru CLK_RKVDEC_CORE>,\n+\t\t\t\t\t  <&cru ACLK_RKVDEC_ROOT_BAK>, <&cru CLK_RKVDEC_HEVC_CA>;\n+\t\t\tassigned-clock-rates = <600000000>, <600000000>,\n+\t\t\t\t\t       <500000000>, <1000000000>;\n+\t\t\tiommus = <&vdec_mmu>;\n+\t\t\tpower-domains = <&power RK3576_PD_VDEC>;\n+\t\t\tresets = <&cru SRST_A_RKVDEC_BIU>, <&cru SRST_H_RKVDEC_BIU>,\n+\t\t\t\t <&cru SRST_H_RKVDEC>, <&cru SRST_RKVDEC_CORE>,\n+\t\t\t\t <&cru SRST_RKVDEC_HEVC_CA>;\n+\t\t\treset-names = \"axi\", \"ahb\", \"cabac\", \"core\", \"hevc_cabac\";\n+\t\t\tsram = <&rkvdec_sram>;\n+\t\t};\n+\n+\t\tvdec_mmu: iommu@27b00800 {\n+\t\t\tcompatible = \"rockchip,rk3576-iommu\", \"rockchip,rk3568-iommu\";\n+\t\t\treg = <0x0 0x27b00800 0x0 0x40>, <0x0 0x27b00900 0x0 0x40>;\n+\t\t\tinterrupts = <GIC_SPI 309 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru CLK_RKVDEC_CORE>, <&cru HCLK_RKVDEC>;\n+\t\t\tclock-names = \"aclk\", \"iface\";\n+\t\t\tpower-domains = <&power RK3576_PD_VDEC>;\n+\t\t\trockchip,disable-mmu-reset;\n+\t\t\t#iommu-cells = <0>;\n+\t\t};\n+\n \t\tvop: vop@27d00000 {\n \t\t\tcompatible = \"rockchip,rk3576-vop\";\n \t\t\treg = <0x0 0x27d00000 0x0 0x3000>, <0x0 0x27d05000 0x0 0x1000>;\n@@ -2694,6 +2729,7 @@ sram: sram@3ff88000 {\n \t\t\t/* start address and size should be 4k align */\n \t\t\trkvdec_sram: rkvdec-sram@0 {\n \t\t\t\treg = <0x0 0x78000>;\n+\t\t\t\tpool;\n \t\t\t};\n \t\t};\n \n",
+     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\nindex b1ac23035dd78..26896ac22cedf 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n@@ -1139,6 +1139,41 @@ gpu: gpu@27800000 {\n \t\t\tstatus = \"disabled\";\n \t\t};\n \n+\t\tvdec: video-codec@27b00000 {\n+\t\t\tcompatible = \"rockchip,rk3576-vdec\";\n+\t\t\treg = <0x0 0x27b00100 0x0 0x500>,\n+\t\t\t      <0x0 0x27b00000 0x0 0x100>,\n+\t\t\t      <0x0 0x27b00600 0x0 0x100>;\n+\t\t\treg-names = \"function\", \"link\", \"cache\";\n+\t\t\tinterrupts = <GIC_SPI 308 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKVDEC_ROOT>, <&cru HCLK_RKVDEC>,\n+\t\t\t\t <&cru ACLK_RKVDEC_ROOT_BAK>, <&cru CLK_RKVDEC_CORE>,\n+\t\t\t\t <&cru CLK_RKVDEC_HEVC_CA>;\n+\t\t\tclock-names = \"axi\", \"ahb\", \"cabac\", \"core\", \"hevc_cabac\";\n+\t\t\tassigned-clocks = <&cru ACLK_RKVDEC_ROOT>, <&cru CLK_RKVDEC_CORE>,\n+\t\t\t\t\t  <&cru ACLK_RKVDEC_ROOT_BAK>, <&cru CLK_RKVDEC_HEVC_CA>;\n+\t\t\tassigned-clock-rates = <600000000>, <600000000>,\n+\t\t\t\t\t       <500000000>, <1000000000>;\n+\t\t\tiommus = <&vdec_mmu>;\n+\t\t\tpower-domains = <&power RK3576_PD_VDEC>;\n+\t\t\tresets = <&cru SRST_A_RKVDEC_BIU>, <&cru SRST_H_RKVDEC_BIU>,\n+\t\t\t\t <&cru SRST_H_RKVDEC>, <&cru SRST_RKVDEC_CORE>,\n+\t\t\t\t <&cru SRST_RKVDEC_HEVC_CA>;\n+\t\t\treset-names = \"axi\", \"ahb\", \"cabac\", \"core\", \"hevc_cabac\";\n+\t\t\tsram = <&rkvdec_sram>;\n+\t\t};\n+\n+\t\tvdec_mmu: iommu@27b00800 {\n+\t\t\tcompatible = \"rockchip,rk3576-iommu\", \"rockchip,rk3568-iommu\";\n+\t\t\treg = <0x0 0x27b00800 0x0 0x40>, <0x0 0x27b00900 0x0 0x40>;\n+\t\t\tinterrupts = <GIC_SPI 309 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru CLK_RKVDEC_CORE>, <&cru HCLK_RKVDEC>;\n+\t\t\tclock-names = \"aclk\", \"iface\";\n+\t\t\tpower-domains = <&power RK3576_PD_VDEC>;\n+\t\t\trockchip,disable-mmu-reset;\n+\t\t\t#iommu-cells = <0>;\n+\t\t};\n+\n \t\tvop: vop@27d00000 {\n \t\t\tcompatible = \"rockchip,rk3576-vop\";\n \t\t\treg = <0x0 0x27d00000 0x0 0x3000>, <0x0 0x27d05000 0x0 0x1000>;\n@@ -2412,6 +2447,7 @@ sram: sram@3ff88000 {\n \t\t\t/* start address and size should be 4k align */\n \t\t\trkvdec_sram: rkvdec-sram@0 {\n \t\t\t\treg = <0x0 0x78000>;\n+\t\t\t\tpool;\n \t\t\t};\n \t\t};\n \n",
      "files": [
       "arch/arm64/boot/dts/rockchip/rk3576.dtsi"
      ],
@@ -806,11 +852,15 @@
     "url": "https://lore.kernel.org/r/20251020212009.8852-3-detlev.casanova@collabora.com",
     "version": 3
    },
-   "series": "arm64: dts: rockchip: Add vdpu 381 and 383 nodes",
+   "series": "Prepare for new rkvdec variants",
    "state": "new",
    "subject": "arm64: dts: rockchip: Add the vdpu383 Video Decoder on rk3576",
-   "url": "https://lore.kernel.org/r/20251020212009.8852-3-detlev.casanova@collabora.com",
-   "version": 3
+   "url": "https://lore.kernel.org/r/20250623160722.55938-5-detlev.casanova@collabora.com",
+   "version": 1,
+   "versions": [
+    1,
+    3
+   ]
   }
  },
  "131:arm64: dts: rockchip: add tsadc controller for rk3528": {
@@ -861,7 +911,10 @@
    "state": "new",
    "subject": "arm64: dts: rockchip: Add USB-C to Khadas Edge 2",
    "url": "https://lore.kernel.org/r/20240624083236.1401673-2-jacobe.zang@wesion.com",
-   "version": 4
+   "version": 4,
+   "versions": [
+    4
+   ]
   }
  },
  "131:arm64: dts: rockchip: add usb3.0 and usb2.0 nodes for rk3562": {
@@ -873,9 +926,9 @@
   "asked": "2026-12-02",
   "hash": "26c19b453f03af960faf0d1154c99e196e3e857d",
   "hit": {
-   "date": "2026-04-15",
+   "date": "2025-06-23",
    "dts": {
-    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\nindex 7fe9593d8c19..7fde18feeaf8 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\n@@ -1428,6 +1428,17 @@ av1d: video-codec@fdc70000 {\n \t\tclock-names = \"aclk\", \"hclk\";\n \t\tpower-domains = <&power RK3588_PD_AV1>;\n \t\tresets = <&cru SRST_A_AV1>, <&cru SRST_P_AV1>, <&cru SRST_A_AV1_BIU>, <&cru SRST_P_AV1_BIU>;\n+\t\tiommus = <&av1d_mmu>;\n+\t};\n+\n+\tav1d_mmu: iommu@fdca0000 {\n+\t\tcompatible = \"rockchip,rk3588-av1-iommu\", \"verisilicon,iommu-1.2\";\n+\t\treg = <0x0 0xfdca0000 0x0 0x600>;\n+\t\tinterrupts = <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH 0>;\n+\t\tclocks = <&cru ACLK_AV1>, <&cru PCLK_AV1>;\n+\t\tclock-names = \"core\", \"iface\";\n+\t\t#iommu-cells = <0>;\n+\t\tpower-domains = <&power RK3588_PD_AV1>;\n \t};\n \n \tvop: vop@fdd90000 {\n",
+    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\nindex 70f03e68ba55..8656e46ad288 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\n@@ -1263,6 +1263,17 @@ av1d: video-codec@fdc70000 {\n \t\tclock-names = \"aclk\", \"hclk\";\n \t\tpower-domains = <&power RK3588_PD_AV1>;\n \t\tresets = <&cru SRST_A_AV1>, <&cru SRST_P_AV1>, <&cru SRST_A_AV1_BIU>, <&cru SRST_P_AV1_BIU>;\n+\t\tiommus = <&av1d_mmu>;\n+\t};\n+\n+\tav1d_mmu: iommu@fdca0000 {\n+\t\tcompatible = \"rockchip,rk3588-av1-iommu\", \"verisilicon,iommu-1.2\";\n+\t\treg = <0x0 0xfdca0000 0x0 0x600>;\n+\t\tinterrupts = <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH 0>;\n+\t\tclocks = <&cru ACLK_AV1>, <&cru PCLK_AV1>;\n+\t\tclock-names = \"core\", \"iface\";\n+\t\t#iommu-cells = <0>;\n+\t\tpower-domains = <&power RK3588_PD_AV1>;\n \t};\n \n \tvop: vop@fdd90000 {\n",
     "files": [
      "arch/arm64/boot/dts/rockchip/rk3588-base.dtsi"
     ],
@@ -891,7 +944,7 @@
    "now": {
     "date": "2026-04-15",
     "dts": {
-     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\nindex 7fe9593d8c19..7fde18feeaf8 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\n@@ -1428,6 +1428,17 @@ av1d: video-codec@fdc70000 {\n \t\tclock-names = \"aclk\", \"hclk\";\n \t\tpower-domains = <&power RK3588_PD_AV1>;\n \t\tresets = <&cru SRST_A_AV1>, <&cru SRST_P_AV1>, <&cru SRST_A_AV1_BIU>, <&cru SRST_P_AV1_BIU>;\n+\t\tiommus = <&av1d_mmu>;\n+\t};\n+\n+\tav1d_mmu: iommu@fdca0000 {\n+\t\tcompatible = \"rockchip,rk3588-av1-iommu\", \"verisilicon,iommu-1.2\";\n+\t\treg = <0x0 0xfdca0000 0x0 0x600>;\n+\t\tinterrupts = <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH 0>;\n+\t\tclocks = <&cru ACLK_AV1>, <&cru PCLK_AV1>;\n+\t\tclock-names = \"core\", \"iface\";\n+\t\t#iommu-cells = <0>;\n+\t\tpower-domains = <&power RK3588_PD_AV1>;\n \t};\n \n \tvop: vop@fdd90000 {\n",
+     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\nindex 70f03e68ba55..8656e46ad288 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi\n@@ -1263,6 +1263,17 @@ av1d: video-codec@fdc70000 {\n \t\tclock-names = \"aclk\", \"hclk\";\n \t\tpower-domains = <&power RK3588_PD_AV1>;\n \t\tresets = <&cru SRST_A_AV1>, <&cru SRST_P_AV1>, <&cru SRST_A_AV1_BIU>, <&cru SRST_P_AV1_BIU>;\n+\t\tiommus = <&av1d_mmu>;\n+\t};\n+\n+\tav1d_mmu: iommu@fdca0000 {\n+\t\tcompatible = \"rockchip,rk3588-av1-iommu\", \"verisilicon,iommu-1.2\";\n+\t\treg = <0x0 0xfdca0000 0x0 0x600>;\n+\t\tinterrupts = <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH 0>;\n+\t\tclocks = <&cru ACLK_AV1>, <&cru PCLK_AV1>;\n+\t\tclock-names = \"core\", \"iface\";\n+\t\t#iommu-cells = <0>;\n+\t\tpower-domains = <&power RK3588_PD_AV1>;\n \t};\n \n \tvop: vop@fdd90000 {\n",
      "files": [
       "arch/arm64/boot/dts/rockchip/rk3588-base.dtsi"
      ],
@@ -906,8 +959,21 @@
    "series": "Add support for Verisilicon IOMMU used by media codec blocks",
    "state": "new",
    "subject": "arm64: dts: rockchip: Add verisilicon IOMMU node on RK3588",
-   "url": "https://lore.kernel.org/r/20260415072349.44237-5-benjamin.gaignard@collabora.com",
-   "version": 14
+   "url": "https://lore.kernel.org/r/20250623153931.158765-5-benjamin.gaignard@collabora.com",
+   "version": 4,
+   "versions": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ]
   }
  },
  "131:arm64: dts: rockchip: cap spi nor frequency on rock pi 4a": {
@@ -939,9 +1005,9 @@
    },
    "latest": {
     "date": "2025-08-19",
-    "id": 992918,
-    "url": "https://patchwork.kernel.org/series/992918/",
-    "version": 2
+    "id": 992850,
+    "url": "https://patchwork.kernel.org/series/992850/",
+    "version": 1
    },
    "match": "content",
    "now": {
@@ -959,11 +1025,15 @@
     "url": "https://lore.kernel.org/r/20250819075522.2238643-1-tobetter@gmail.com",
     "version": 2
    },
-   "series": "[v2] arm64: dts: rockchip: Change ethernet TXD timing delay value",
+   "series": "arm64: dts: rockchip: Change ethernet TXD timing delay value",
    "state": "new",
    "subject": "arm64: dts: rockchip: Change ethernet TXD timing delay value",
-   "url": "https://lore.kernel.org/r/20250819075522.2238643-1-tobetter@gmail.com",
-   "version": 2
+   "url": "https://lore.kernel.org/r/20250819045018.2094282-1-tobetter@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
   }
  },
  "131:arm64: dts: rockchip: complete nanopi m5 board description": {
@@ -1014,7 +1084,10 @@
    "state": "new",
    "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPC-T6",
    "url": "https://lore.kernel.org/r/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-1-91f1efefba0b@pardini.net",
-   "version": 6
+   "version": 6,
+   "versions": [
+    6
+   ]
   }
  },
  "131:arm64: dts: rockchip: disable uhs modes for nanopi r4s": {
@@ -1070,16 +1143,19 @@
    "state": "new",
    "subject": "arm64: dts: rockchip: Enable SDR104 on the ODROID-M1 SD card",
    "url": "https://lore.kernel.org/r/20261110-odroid-m1-sdr104-v1-1-8edc6d5c1bf6@iav.lv",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "131:arm64: dts: rockchip: enable the npu on rk3576-rock-4d": {
   "asked": "2026-12-02",
   "hash": "f4d994794eb1aa3277858b9c2adade0aefd1103e",
   "hit": {
-   "date": "2026-11-24",
+   "date": "2026-09-12",
    "dts": {
-    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts b/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts\nindex f068794e48d4..72b251d396fe 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts\n@@ -722,6 +722,10 @@ &pcie0 {\n \tstatus = \"okay\";\n };\n \n+&pd_npu {\n+\tdomain-supply = <&vdd_npu_s0>;\n+};\n+\n &pinctrl {\n \thdmi {\n \t\thdmi_tx_on_h: hdmi-tx-on-h {\n@@ -779,6 +783,24 @@ wifi_en_h: wifi-en-h {\n \t};\n };\n \n+&rknn_core_0 {\n+\tnpu-supply = <&vdd_npu_s0>;\n+\tstatus = \"okay\";\n+};\n+\n+&rknn_mmu_0 {\n+\tstatus = \"okay\";\n+};\n+\n+&rknn_core_1 {\n+\tnpu-supply = <&vdd_npu_s0>;\n+\tstatus = \"okay\";\n+};\n+\n+&rknn_mmu_1 {\n+\tstatus = \"okay\";\n+};\n+\n &sai6 {\n \tstatus = \"okay\";\n };\n",
+    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts b/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts\nindex 272af1012..93d59c0a9 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts\n@@ -722,6 +722,10 @@ &pcie0 {\n \tstatus = \"okay\";\n };\n \n+&pd_npu {\n+\tdomain-supply = <&vdd_npu_s0>;\n+};\n+\n &pinctrl {\n \thdmi {\n \t\thdmi_tx_on_h: hdmi-tx-on-h {\n@@ -779,6 +783,24 @@ wifi_en_h: wifi-en-h {\n \t};\n };\n \n+&rknn_core_0 {\n+\tnpu-supply = <&vdd_npu_s0>;\n+\tstatus = \"okay\";\n+};\n+\n+&rknn_mmu_0 {\n+\tstatus = \"okay\";\n+};\n+\n+&rknn_core_1 {\n+\tnpu-supply = <&vdd_npu_s0>;\n+\tstatus = \"okay\";\n+};\n+\n+&rknn_mmu_1 {\n+\tstatus = \"okay\";\n+};\n+\n &sai6 {\n \tstatus = \"okay\";\n };\n",
     "files": [
      "arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts"
     ],
@@ -1095,7 +1171,7 @@
    "now": {
     "date": "2026-11-24",
     "dts": {
-     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts b/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts\nindex f068794e48d4..72b251d396fe 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts\n@@ -722,6 +722,10 @@ &pcie0 {\n \tstatus = \"okay\";\n };\n \n+&pd_npu {\n+\tdomain-supply = <&vdd_npu_s0>;\n+};\n+\n &pinctrl {\n \thdmi {\n \t\thdmi_tx_on_h: hdmi-tx-on-h {\n@@ -779,6 +783,24 @@ wifi_en_h: wifi-en-h {\n \t};\n };\n \n+&rknn_core_0 {\n+\tnpu-supply = <&vdd_npu_s0>;\n+\tstatus = \"okay\";\n+};\n+\n+&rknn_mmu_0 {\n+\tstatus = \"okay\";\n+};\n+\n+&rknn_core_1 {\n+\tnpu-supply = <&vdd_npu_s0>;\n+\tstatus = \"okay\";\n+};\n+\n+&rknn_mmu_1 {\n+\tstatus = \"okay\";\n+};\n+\n &sai6 {\n \tstatus = \"okay\";\n };\n",
+     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts b/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts\nindex 272af1012..93d59c0a9 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts\n@@ -722,6 +722,10 @@ &pcie0 {\n \tstatus = \"okay\";\n };\n \n+&pd_npu {\n+\tdomain-supply = <&vdd_npu_s0>;\n+};\n+\n &pinctrl {\n \thdmi {\n \t\thdmi_tx_on_h: hdmi-tx-on-h {\n@@ -779,6 +783,24 @@ wifi_en_h: wifi-en-h {\n \t};\n };\n \n+&rknn_core_0 {\n+\tnpu-supply = <&vdd_npu_s0>;\n+\tstatus = \"okay\";\n+};\n+\n+&rknn_mmu_0 {\n+\tstatus = \"okay\";\n+};\n+\n+&rknn_core_1 {\n+\tnpu-supply = <&vdd_npu_s0>;\n+\tstatus = \"okay\";\n+};\n+\n+&rknn_mmu_1 {\n+\tstatus = \"okay\";\n+};\n+\n &sai6 {\n \tstatus = \"okay\";\n };\n",
      "files": [
       "arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts"
      ],
@@ -1110,15 +1186,24 @@
    "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
    "state": "new",
    "subject": "arm64: dts: rockchip: enable the NPU on rk3576-rock-4d",
-   "url": "https://lore.kernel.org/r/0bcd73278a4c7a0cb2e1b8bdb9aba306355384cb.1795478392.git.gahing@gahingwoo.com",
-   "version": 18
+   "url": "https://lore.kernel.org/r/20260912065053.1519165-15-gahing@gahingwoo.com",
+   "version": 12,
+   "versions": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ]
   }
  },
  "131:arm64: dts: rockchip: fix devices suspend freeze on rk3568/rk3566": {
   "asked": "2026-12-02",
   "hash": "3cd7201a29a3c42b9dbe3fecdb4c3e9ebeb269b0",
   "hit": {
-   "date": "2026-06-24",
+   "date": "2026-06-09",
    "dts": {
     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\nindex a5832895bd39..c930a6fd6ea0 100644\n--- a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\n@@ -321,44 +321,44 @@ its: msi-controller@fd440000 {\n \t};\n \n \tusb_host0_ehci: usb@fd800000 {\n-\t\tcompatible = \"generic-ehci\";\n+\t\tcompatible = \"rockchip,rk3568-ehci\", \"generic-ehci\";\n \t\treg = <0x0 0xfd800000 0x0 0x40000>;\n \t\tinterrupts = <GIC_SPI 130 IRQ_TYPE_LEVEL_HIGH>;\n \t\tclocks = <&cru HCLK_USB2HOST0>, <&cru HCLK_USB2HOST0_ARB>,\n-\t\t\t <&cru PCLK_USB>;\n+\t\t\t <&cru PCLK_USB>, <&usb2phy1>;\n \t\tphys = <&usb2phy1_otg>;\n \t\tphy-names = \"usb\";\n \t\tstatus = \"disabled\";\n \t};\n \n \tusb_host0_ohci: usb@fd840000 {\n-\t\tcompatible = \"generic-ohci\";\n+\t\tcompatible = \"rockchip,rk3568-ohci\", \"generic-ohci\";\n \t\treg = <0x0 0xfd840000 0x0 0x40000>;\n \t\tinterrupts = <GIC_SPI 131 IRQ_TYPE_LEVEL_HIGH>;\n \t\tclocks = <&cru HCLK_USB2HOST0>, <&cru HCLK_USB2HOST0_ARB>,\n-\t\t\t <&cru PCLK_USB>;\n+\t\t\t <&cru PCLK_USB>, <&usb2phy1>;\n \t\tphys = <&usb2phy1_otg>;\n \t\tphy-names = \"usb\";\n \t\tstatus = \"disabled\";\n \t};\n \n \tusb_host1_ehci: usb@fd880000 {\n-\t\tcompatible = \"generic-ehci\";\n+\t\tcompatible = \"rockchip,rk3568-ehci\", \"generic-ehci\";\n \t\treg = <0x0 0xfd880000 0x0 0x40000>;\n \t\tinterrupts = <GIC_SPI 133 IRQ_TYPE_LEVEL_HIGH>;\n \t\tclocks = <&cru HCLK_USB2HOST1>, <&cru HCLK_USB2HOST1_ARB>,\n-\t\t\t <&cru PCLK_USB>;\n+\t\t\t <&cru PCLK_USB>, <&usb2phy1>;\n \t\tphys = <&usb2phy1_host>;\n \t\tphy-names = \"usb\";\n \t\tstatus = \"disabled\";\n \t};\n \n \tusb_host1_ohci: usb@fd8c0000 {\n-\t\tcompatible = \"generic-ohci\";\n+\t\tcompatible = \"rockchip,rk3568-ohci\", \"generic-ohci\";\n \t\treg = <0x0 0xfd8c0000 0x0 0x40000>;\n \t\tinterrupts = <GIC_SPI 134 IRQ_TYPE_LEVEL_HIGH>;\n \t\tclocks = <&cru HCLK_USB2HOST1>, <&cru HCLK_USB2HOST1_ARB>,\n-\t\t\t <&cru PCLK_USB>;\n+\t\t\t <&cru PCLK_USB>, <&usb2phy1>;\n \t\tphys = <&usb2phy1_host>;\n \t\tphy-names = \"usb\";\n \t\tstatus = \"disabled\";\n",
     "files": [
@@ -1149,10 +1234,14 @@
     "version": 2
    },
    "series": "rockchip: Fix devices suspend freeze on RK3568/RK3566",
-   "state": "new",
+   "state": "superseded",
    "subject": "arm64: dts: rockchip: Fix devices suspend freeze on RK3568/RK3566",
-   "url": "https://lore.kernel.org/r/20260624192726.781864-3-jonas@kwiboo.se",
-   "version": 2
+   "url": "https://lore.kernel.org/r/20260609154124.445182-3-jonas@kwiboo.se",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
   }
  },
  "131:arm64: dts: rockchip: fix led colors on yy3588": {
@@ -1193,7 +1282,10 @@
    "state": "new",
    "subject": "arm64: dts: rockchip: fix LED colors on yy3588",
    "url": "https://lore.kernel.org/r/20261202-yy3588-dts-fixes-v1-1-3a6316af5df3@superkali.me",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "131:arm64: dts: rockchip: fix regulators, gmac and naming on nanopi r6c/r6s": {
@@ -1238,7 +1330,10 @@
    "state": "new",
    "subject": "arm64: dts: rockchip: Fix regulators, gmac and naming on NanoPi R6C/R6S",
    "url": "https://lore.kernel.org/r/20240612205056.397204-3-seb-dev@mail.de",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "131:arm64: dts: rockchip: fix sd card support for rk3576 nanopi r76s": {
@@ -1320,7 +1415,10 @@
    "state": "new",
    "subject": "arm64: dts: rockchip: Fix VCCIO4/VCCIO6 supplies on NanoPi R2S Plus",
    "url": "https://lore.kernel.org/r/20261031104714.3271017-2-rojer@rojer.me",
-   "version": 2
+   "version": 2,
+   "versions": [
+    2
+   ]
   }
  },
  "131:arm64: dts: rockchip: helios64: add buttons": {
@@ -1490,7 +1588,10 @@
    "state": "new",
    "subject": "arm64: dts: rockchip: Improve LEDs on NanoPi R6C/R6S",
    "url": "https://lore.kernel.org/r/20240612205056.397204-4-seb-dev@mail.de",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "131:arm64: dts: rockchip: lckfb-tspi-3m: enable gpu, npu, fan, audio, usb-a power, dp and the mini-pcie slot": {
@@ -1532,9 +1633,9 @@
   "asked": "2026-12-02",
   "hash": "7dd420a74f95986f9ad87484b458160b2e83d4ce",
   "hit": {
-   "date": "2026-11-21",
+   "date": "2026-11-14",
    "dts": {
-    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\nindex 411c9ed62d4ac..6305a57258b4c 100644\n--- a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\n@@ -666,8 +666,8 @@ vdec: video-codec@fdf80100 {\n \t\t\t\t  <&cru CLK_RKVDEC_CORE>,\n \t\t\t\t  <&cru CLK_RKVDEC_CA>,\n \t\t\t\t  <&cru CLK_RKVDEC_HEVC_CA>;\n-\t\tassigned-clock-rates = <297000000>, <297000000>,\n-\t\t\t\t       <297000000>, <600000000>;\n+\t\tassigned-clock-rates = <400000000>, <400000000>,\n+\t\t\t\t       <400000000>, <600000000>;\n \t\tiommus = <&vdec_mmu>;\n \t\tpower-domains = <&power RK3568_PD_RKVDEC>;\n \t\tresets = <&cru SRST_A_RKVDEC>, <&cru SRST_H_RKVDEC>,\n",
+    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\nindex eefcaa2c26ffe..bb30c2939a269 100644\n--- a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\n@@ -666,8 +666,8 @@ vdec: video-codec@fdf80100 {\n \t\t\t\t  <&cru CLK_RKVDEC_CORE>,\n \t\t\t\t  <&cru CLK_RKVDEC_CA>,\n \t\t\t\t  <&cru CLK_RKVDEC_HEVC_CA>;\n-\t\tassigned-clock-rates = <297000000>, <297000000>,\n-\t\t\t\t       <297000000>, <600000000>;\n+\t\tassigned-clock-rates = <400000000>, <400000000>,\n+\t\t\t\t       <400000000>, <600000000>;\n \t\tiommus = <&vdec_mmu>;\n \t\tpower-domains = <&power RK3568_PD_RKVDEC>;\n \t\tresets = <&cru SRST_A_RKVDEC>, <&cru SRST_H_RKVDEC>,\n",
     "files": [
      "arch/arm64/boot/dts/rockchip/rk356x-base.dtsi"
     ],
@@ -1550,7 +1651,7 @@
    "now": {
     "date": "2026-11-21",
     "dts": {
-     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\nindex 411c9ed62d4ac..6305a57258b4c 100644\n--- a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\n@@ -666,8 +666,8 @@ vdec: video-codec@fdf80100 {\n \t\t\t\t  <&cru CLK_RKVDEC_CORE>,\n \t\t\t\t  <&cru CLK_RKVDEC_CA>,\n \t\t\t\t  <&cru CLK_RKVDEC_HEVC_CA>;\n-\t\tassigned-clock-rates = <297000000>, <297000000>,\n-\t\t\t\t       <297000000>, <600000000>;\n+\t\tassigned-clock-rates = <400000000>, <400000000>,\n+\t\t\t\t       <400000000>, <600000000>;\n \t\tiommus = <&vdec_mmu>;\n \t\tpower-domains = <&power RK3568_PD_RKVDEC>;\n \t\tresets = <&cru SRST_A_RKVDEC>, <&cru SRST_H_RKVDEC>,\n",
+     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\nindex eefcaa2c26ffe..bb30c2939a269 100644\n--- a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\n@@ -666,8 +666,8 @@ vdec: video-codec@fdf80100 {\n \t\t\t\t  <&cru CLK_RKVDEC_CORE>,\n \t\t\t\t  <&cru CLK_RKVDEC_CA>,\n \t\t\t\t  <&cru CLK_RKVDEC_HEVC_CA>;\n-\t\tassigned-clock-rates = <297000000>, <297000000>,\n-\t\t\t\t       <297000000>, <600000000>;\n+\t\tassigned-clock-rates = <400000000>, <400000000>,\n+\t\t\t\t       <400000000>, <600000000>;\n \t\tiommus = <&vdec_mmu>;\n \t\tpower-domains = <&power RK3568_PD_RKVDEC>;\n \t\tresets = <&cru SRST_A_RKVDEC>, <&cru SRST_H_RKVDEC>,\n",
      "files": [
       "arch/arm64/boot/dts/rockchip/rk356x-base.dtsi"
      ],
@@ -1565,8 +1666,13 @@
    "series": "media: rockchip: rkvdec: add support for the VDPU346 variant",
    "state": "new",
    "subject": "arm64: dts: rockchip: rk356x: Clock the vdec at 400 MHz",
-   "url": "https://lore.kernel.org/r/11b23bbdd9b1e2e351978ed87ed87bfbb7a00076.1795279680.git.daniel@makrotopia.org",
-   "version": 6
+   "url": "https://lore.kernel.org/r/64aa864c176a6ca898535c12ceb85ee69b89028a.1794654074.git.daniel@makrotopia.org",
+   "version": 1,
+   "versions": [
+    1,
+    5,
+    6
+   ]
   }
  },
  "131:arm64: dts: rockchip: rk356x: order vdec regs by address": {
@@ -1593,7 +1699,10 @@
    "state": "new",
    "subject": "arm64: dts: rockchip: rk356x: Order vdec regs by address",
    "url": "https://lore.kernel.org/r/9f72ce4790da9658a62171ca5ca91b44ce922b62.1794654074.git.daniel@makrotopia.org",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "131:arm64: dts: rockchip: rk356x: use gpu 200mhz opp as opp-suspend": {
@@ -1714,7 +1823,10 @@
    "state": "new",
    "subject": "arm64: dts: rockchip: use the I2S0 MCLK output gate for the yy3588 codec",
    "url": "https://lore.kernel.org/r/20261202-yy3588-dts-fixes-v1-3-3a6316af5df3@superkali.me",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "131:arm64: rockchip: add of node for usb eth on nanopi r2s": {
@@ -2068,7 +2180,10 @@
    "state": "new",
    "subject": "rockchip: dts: rk3588: add missing OPP nodes for lower frequencies",
    "url": "https://lore.kernel.org/r/20250403091840.3349637-1-hello@superkali.me",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "131:rockchip64-7.3: rk3528: add thermal driver": {
@@ -2264,7 +2379,10 @@
    "state": "new",
    "subject": "arm64: dts: mediatek: mt7622: fix GICv2 range",
    "url": "https://lore.kernel.org/r/YmhNSLgp/yg8Vr1F@makrotopia.org",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "221:arm64: dts: mediatek: mt7622: readd syscon to pciesys node": {
@@ -2287,7 +2405,7 @@
    },
    "match": "content",
    "now": {
-    "date": "2025-02-01",
+    "date": "2024-06-28",
     "dts": {
      "diff": "diff --git a/arch/arm64/boot/dts/mediatek/mt7622.dtsi b/arch/arm64/boot/dts/mediatek/mt7622.dtsi\nindex e3421fd2c0ef..0710b8959ae8 100644\n--- a/arch/arm64/boot/dts/mediatek/mt7622.dtsi\n+++ b/arch/arm64/boot/dts/mediatek/mt7622.dtsi\n@@ -790,7 +790,7 @@ u2port1: usb-phy@1a0c5000 {\n \t};\n \n \tpciesys: clock-controller@1a100800 {\n-\t\tcompatible = \"mediatek,mt7622-pciesys\";\n+\t\tcompatible = \"mediatek,mt7622-pciesys\", \"syscon\";\n \t\treg = <0 0x1a100800 0 0x1000>;\n \t\t#clock-cells = <1>;\n \t\t#reset-cells = <1>;\n",
      "files": [
@@ -2298,14 +2416,18 @@
     "match": "same",
     "name": "arm64: dts: mediatek: mt7622: readd syscon to pciesys node",
     "state": "new",
-    "url": "https://lore.kernel.org/r/98bc223d174c7f544e8f6c4f0caa8fa144f2f4dc.1738384400.git.daniel@makrotopia.org",
-    "version": 1
+    "url": "https://lore.kernel.org/r/20240628105542.5456-1-ansuelsmth@gmail.com",
+    "version": 2
    },
    "series": "[RESEND] arm64: dts: mediatek: mt7622: readd syscon to pciesys node",
    "state": "new",
    "subject": "arm64: dts: mediatek: mt7622: readd syscon to pciesys node",
    "url": "https://lore.kernel.org/r/98bc223d174c7f544e8f6c4f0caa8fa144f2f4dc.1738384400.git.daniel@makrotopia.org",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
   }
  },
  "221:arm64: dts: mediatek: mt7622: reserve memory for ramoops/pstore": {
@@ -2361,7 +2483,10 @@
    "state": "new",
    "subject": "arm64: dts: mediatek: mt7986: increase ATF reserved memory to 256 kiB",
    "url": "https://lore.kernel.org/r/OSBPR01MB16701BDF64C43EF07390C830BC29A@OSBPR01MB1670.jpnprd01.prod.outlook.com",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "221:arm64: dts: mediatek: mt7986a-bpi-r3: add fitblk rootdisk for emmc and nand overlays": {
@@ -2422,7 +2547,10 @@
    "state": "new",
    "subject": "arm64: dts: mediatek: mt7988: add dtbs with applied overlays for bpi-r4 (pro)",
    "url": "https://lore.kernel.org/r/20251119175124.48947-3-linux@fw-web.de",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "221:arm64: dts: mediatek: mt7988: add trng node": {
@@ -2478,7 +2606,10 @@
    "state": "new",
    "subject": "arm64: dts: mediatek: mt7988a-bpi-r4: configure switch phys and leds",
    "url": "https://lore.kernel.org/r/20250709111147.11843-14-linux@fw-web.de",
-   "version": 9
+   "version": 9,
+   "versions": [
+    9
+   ]
   }
  },
  "221:arm64: dts: mediatek: mt7988a-bpi-r4: enable gmac1+2": {
@@ -2534,7 +2665,10 @@
    "state": "new",
    "subject": "arm64: dts: mediatek: mt8395-radxa-nio-12l: Drop redundant i2c2 drive-strength",
    "url": "https://lore.kernel.org/r/20260624-nio-12l-add-i2c-40-pin-v2-1-cf3707a6aaf1@pardini.net",
-   "version": 2
+   "version": 2,
+   "versions": [
+    2
+   ]
   }
  },
  "221:arm64: dts: mediatek: mt8395-radxa-nio-12l: enable hdmi cec": {
@@ -2580,7 +2714,10 @@
    "state": "new",
    "subject": "arm64: dts: mediatek: mt8395-radxa-nio-12l: Enable i2c3 on 40-pin header",
    "url": "https://lore.kernel.org/r/20260624-nio-12l-add-i2c-40-pin-v2-2-cf3707a6aaf1@pardini.net",
-   "version": 2
+   "version": 2,
+   "versions": [
+    2
+   ]
   }
  },
  "221:arm64: dts: mediatek: mt8395-radxa-nio-12l: set ufs lanes-per-direction": {
@@ -2651,7 +2788,10 @@
    "state": "new",
    "subject": "arm64: dts: mt7986: move cpuboot in a dedicated node",
    "url": "https://lore.kernel.org/r/56608130babe671e5dd354900480abbe43bec362.1680268101.git.lorenzo@kernel.org",
-   "version": 2
+   "version": 2,
+   "versions": [
+    2
+   ]
   }
  },
  "221:arm64: dts: mt7986: move dlm in a dedicated node": {
@@ -2692,14 +2832,17 @@
    "state": "new",
    "subject": "arm64: dts: mt7986: move dlm in a dedicated node",
    "url": "https://lore.kernel.org/r/7787ec209a3c79cd83ed4660ad4189a163dac734.1680268101.git.lorenzo@kernel.org",
-   "version": 2
+   "version": 2,
+   "versions": [
+    2
+   ]
   }
  },
  "221:arm64: dts: mt7986: move ilm in a dedicated node": {
   "asked": "2026-12-02",
   "hash": "c83be02b2a5d05fef9a3cc9b201071c404fcce54",
   "hit": {
-   "date": "2023-03-31",
+   "date": "2023-03-20",
    "dts": {
     "diff": "diff --git a/arch/arm64/boot/dts/mediatek/mt7986a.dtsi b/arch/arm64/boot/dts/mediatek/mt7986a.dtsi\nindex 668b6cfa6a3d..a0d96d232ee5 100644\n--- a/arch/arm64/boot/dts/mediatek/mt7986a.dtsi\n+++ b/arch/arm64/boot/dts/mediatek/mt7986a.dtsi\n@@ -89,16 +89,6 @@ wo_emi1: wo-emi@4fd40000 {\n \t\t\tno-map;\n \t\t};\n \n-\t\two_ilm0: wo-ilm@151e0000 {\n-\t\t\treg = <0 0x151e0000 0 0x8000>;\n-\t\t\tno-map;\n-\t\t};\n-\n-\t\two_ilm1: wo-ilm@151f0000 {\n-\t\t\treg = <0 0x151f0000 0 0x8000>;\n-\t\t\tno-map;\n-\t\t};\n-\n \t\two_data: wo-data@4fd80000 {\n \t\t\treg = <0 0x4fd80000 0 0x240000>;\n \t\t\tno-map;\n@@ -454,11 +444,10 @@ wed0: wed@15010000 {\n \t\t\treg = <0 0x15010000 0 0x1000>;\n \t\t\tinterrupt-parent = <&gic>;\n \t\t\tinterrupts = <GIC_SPI 205 IRQ_TYPE_LEVEL_HIGH>;\n-\t\t\tmemory-region = <&wo_emi0>, <&wo_ilm0>, <&wo_dlm0>,\n-\t\t\t\t\t<&wo_data>;\n-\t\t\tmemory-region-names = \"wo-emi\", \"wo-ilm\", \"wo-dlm\",\n-\t\t\t\t\t      \"wo-data\";\n+\t\t\tmemory-region = <&wo_emi0>, <&wo_dlm0>, <&wo_data>;\n+\t\t\tmemory-region-names = \"wo-emi\", \"wo-dlm\", \"wo-data\";\n \t\t\tmediatek,wo-ccif = <&wo_ccif0>;\n+\t\t\tmediatek,wo-ilm = <&wo_ilm0>;\n \t\t\tmediatek,wo-cpuboot = <&wo_cpuboot>;\n \t\t};\n \n@@ -468,11 +457,10 @@ wed1: wed@15011000 {\n \t\t\treg = <0 0x15011000 0 0x1000>;\n \t\t\tinterrupt-parent = <&gic>;\n \t\t\tinterrupts = <GIC_SPI 206 IRQ_TYPE_LEVEL_HIGH>;\n-\t\t\tmemory-region = <&wo_emi1>, <&wo_ilm1>, <&wo_dlm1>,\n-\t\t\t\t\t<&wo_data>;\n-\t\t\tmemory-region-names = \"wo-emi\", \"wo-ilm\", \"wo-dlm\",\n-\t\t\t\t\t      \"wo-data\";\n+\t\t\tmemory-region = <&wo_emi1>, <&wo_dlm1>, <&wo_data>;\n+\t\t\tmemory-region-names = \"wo-emi\", \"wo-dlm\", \"wo-data\";\n \t\t\tmediatek,wo-ccif = <&wo_ccif1>;\n+\t\t\tmediatek,wo-ilm = <&wo_ilm1>;\n \t\t\tmediatek,wo-cpuboot = <&wo_cpuboot>;\n \t\t};\n \n@@ -490,6 +478,16 @@ wo_ccif1: syscon@151ad000 {\n \t\t\tinterrupts = <GIC_SPI 212 IRQ_TYPE_LEVEL_HIGH>;\n \t\t};\n \n+\t\two_ilm0: syscon@151e0000 {\n+\t\t\tcompatible = \"mediatek,mt7986-wo-ilm\", \"syscon\";\n+\t\t\treg = <0 0x151e0000 0 0x8000>;\n+\t\t};\n+\n+\t\two_ilm1: syscon@151f0000 {\n+\t\t\tcompatible = \"mediatek,mt7986-wo-ilm\", \"syscon\";\n+\t\t\treg = <0 0x151f0000 0 0x8000>;\n+\t\t};\n+\n \t\two_cpuboot: syscon@15194000 {\n \t\t\tcompatible = \"mediatek,mt7986-wo-cpuboot\", \"syscon\";\n \t\t\treg = <0 0x15194000 0 0x1000>;\n",
     "files": [
@@ -2732,8 +2875,12 @@
    "series": "mtk: wed: move cpuboot, ilm and dlm in dedicated dts nodes",
    "state": "new",
    "subject": "arm64: dts: mt7986: move ilm in a dedicated node",
-   "url": "https://lore.kernel.org/r/b58a1517a81d1d0d591936832a07e5a723934fde.1680268101.git.lorenzo@kernel.org",
-   "version": 2
+   "url": "https://lore.kernel.org/r/5e1168bc8fd29f4871f81d8e4a9fd43a2c3be146.1679330630.git.lorenzo@kernel.org",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
   }
  },
  "221:arm64: dts: mt7988-bpi-r4pro: add alias for serial0-2 and gmacs": {
@@ -2834,7 +2981,10 @@
    "state": "new",
    "subject": "dts: mt7988a: Add built-in ethernet phy firmware node",
    "url": "https://lore.kernel.org/r/20250219083910.2255981-3-SkyLake.Huang@mediatek.com",
-   "version": 2
+   "version": 2,
+   "versions": [
+    2
+   ]
   }
  },
  "221:mediatek mt7622: fix 300mhz typo in dts": {
@@ -2925,7 +3075,10 @@
    "state": "new",
    "subject": "arm64: dts: mt7622: add irq to spi-nor controller",
    "url": "https://lore.kernel.org/r/20220430155112.227902-1-gch981213@gmail.com",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "221:mediatek: mt7622: convert bpi-r64 to all-ubi layout and fitblk": {
@@ -3041,7 +3194,10 @@
    "state": "new",
    "subject": "arm64: amlogic: dts: meson: update meson-axg device-tree for new core, tx, rx phase clock settings.",
    "url": "https://lore.kernel.org/r/20221110150035.2824580-4-adeep@lexina.in",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "337:arm64: amlogic: s4: add gpu support": {
@@ -3089,7 +3245,10 @@
    "state": "new",
    "subject": "arm64: dts: amlogic: Add Amlogic S4 Audio",
    "url": "https://lore.kernel.org/r/20260126-audio_drvier-v6-5-99e350855bc2@amlogic.com",
-   "version": 6
+   "version": 6,
+   "versions": [
+    6
+   ]
   }
  },
  "337:arm64: dts: amlogic: add several missing g12b pinmux node for pwm functions": {
@@ -3135,7 +3294,10 @@
    "state": "new",
    "subject": "arm64: dts: amlogic: Add video decoder driver support for S4 SOCs",
    "url": "https://lore.kernel.org/r/20261022-b4-s4-vdec-upstream-v12-5-616240978792@amlogic.com",
-   "version": 12
+   "version": 12,
+   "versions": [
+    12
+   ]
   }
  },
  "337:arm64: dts: amlogic: enable npu node for khadas vim3 (a311d)": {
@@ -3181,7 +3343,10 @@
    "state": "new",
    "subject": "arm64: dts: amlogic: meson-g12b-odroid-n2-plus: enable SD UHS modes",
    "url": "https://lore.kernel.org/r/20261125-n2plus-sd-uhs-v1-1-cc2019e68da8@iav.lv",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "337:arm64: dts: amlogic: meson-s4-s905y4-khadas-vim1s: add chosen node": {
@@ -3263,7 +3428,7 @@
   "asked": "2026-12-02",
   "hash": "1e7cfd35aa03b73eea71f8734e29c4f9ac4313fe",
   "hit": {
-   "date": "2026-04-24",
+   "date": "2026-04-10",
    "dts": {
     "diff": "diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi\nindex 7aec65f036a9c..62f259b2b17d2 100644\n--- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi\n+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi\n@@ -656,6 +656,24 @@ sec_ao: ao-secure@10220 {\n \t\t\t\tamlogic,has-chip-id;\n \t\t\t};\n \n+\t\t\ta73_tsensor: temperature-sensor@20000 {\n+\t\t\t\tcompatible = \"amlogic,t7-thermal\";\n+\t\t\t\treg = <0x0 0x20000 0x0 0x50>;\n+\t\t\t\tinterrupts = <GIC_SPI 31 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\t\tclocks = <&clkc_periphs CLKID_TS>;\n+\t\t\t\t#thermal-sensor-cells = <0>;\n+\t\t\t\tamlogic,secure-monitor = <&sm 1>;\n+\t\t\t};\n+\n+\t\t\ta53_tsensor: temperature-sensor@22000 {\n+\t\t\t\tcompatible = \"amlogic,t7-thermal\";\n+\t\t\t\treg = <0x0 0x22000 0x0 0x50>;\n+\t\t\t\tinterrupts = <GIC_SPI 30 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\t\tclocks = <&clkc_periphs CLKID_TS>;\n+\t\t\t\t#thermal-sensor-cells = <0>;\n+\t\t\t\tamlogic,secure-monitor = <&sm 2>;\n+\t\t\t};\n+\n \t\t\tpwm_ao_ef: pwm@30000 {\n \t\t\t\tcompatible = \"amlogic,t7-pwm\", \"amlogic,meson-s4-pwm\";\n \t\t\t\treg = <0x0 0x30000 0x0 0x24>;\n@@ -770,6 +788,46 @@ sd_emmc_c: mmc@8c000 {\n \t\t\t\tassigned-clock-parents = <&xtal>;\n \t\t\t\tstatus = \"disabled\";\n \t\t\t};\n+\n+\t\t\tgpu_tsensor: temperature-sensor@94000 {\n+\t\t\t\tcompatible = \"amlogic,t7-thermal\";\n+\t\t\t\treg = <0x0 0x94000 0x0 0x50>;\n+\t\t\t\tinterrupts = <GIC_SPI 83 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\t\tclocks = <&clkc_periphs CLKID_TS>;\n+\t\t\t\tpower-domains = <&pwrc PWRC_T7_MALI_TOP_ID>;\n+\t\t\t\t#thermal-sensor-cells = <0>;\n+\t\t\t\tamlogic,secure-monitor = <&sm 3>;\n+\t\t\t};\n+\n+\t\t\tnna_tsensor: temperature-sensor@96000 {\n+\t\t\t\tcompatible = \"amlogic,t7-thermal\";\n+\t\t\t\treg = <0x0 0x96000 0x0 0x50>;\n+\t\t\t\tinterrupts = <GIC_SPI 84 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\t\tclocks = <&clkc_periphs CLKID_TS>;\n+\t\t\t\tpower-domains = <&pwrc PWRC_T7_NNA_TOP_ID>;\n+\t\t\t\t#thermal-sensor-cells = <0>;\n+\t\t\t\tamlogic,secure-monitor = <&sm 4>;\n+\t\t\t};\n+\n+\t\t\tvpu_tsensor: temperature-sensor@98000 {\n+\t\t\t\tcompatible = \"amlogic,t7-thermal\";\n+\t\t\t\treg = <0x0 0x98000 0x0 0x50>;\n+\t\t\t\tinterrupts = <GIC_SPI 85 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\t\tclocks = <&clkc_periphs CLKID_TS>;\n+\t\t\t\tpower-domains = <&pwrc PWRC_T7_VPU_HDMI_ID>;\n+\t\t\t\t#thermal-sensor-cells = <0>;\n+\t\t\t\tamlogic,secure-monitor = <&sm 6>;\n+\t\t\t};\n+\n+\t\t\thevc_tsensor: temperature-sensor@9a000 {\n+\t\t\t\tcompatible = \"amlogic,t7-thermal\";\n+\t\t\t\treg = <0x0 0x9a000 0x0 0x50>;\n+\t\t\t\tinterrupts = <GIC_SPI 86 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\t\tclocks = <&clkc_periphs CLKID_TS>;\n+\t\t\t\tpower-domains = <&pwrc PWRC_T7_DOS_HEVC_ID>;\n+\t\t\t\t#thermal-sensor-cells = <0>;\n+\t\t\t\tamlogic,secure-monitor = <&sm 5>;\n+\t\t\t};\n \t\t};\n \n \t};\n",
     "files": [
@@ -3294,10 +3459,17 @@
     "version": 7
    },
    "series": "arm64: amlogic: T7 thermal support",
-   "state": "new",
+   "state": "superseded",
    "subject": "arm64: dts: amlogic: t7: Add thermal sensor nodes",
-   "url": "https://lore.kernel.org/r/20260424-add-thermal-t7-vim4-v5-6-9040ca36afe2@aliel.fr",
-   "version": 5
+   "url": "https://lore.kernel.org/r/20260410-add-thermal-t7-vim4-v1-6-19f2b8da74d7@aliel.fr",
+   "version": 1,
+   "versions": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
   }
  },
  "337:arm64: dts: amlogic: t7: add thermal zones": {
@@ -3338,7 +3510,10 @@
    "state": "superseded",
    "subject": "arm64: dts: amlogic: t7: Add thermal zones",
    "url": "https://lore.kernel.org/r/20261015-add-thermal-t7-vim4-v6-3-37d1c954390c@aliel.fr",
-   "version": 6
+   "version": 6,
+   "versions": [
+    6
+   ]
   }
  },
  "337:arm64: dts: amlogic: t7: add usb controller node": {
@@ -3404,16 +3579,19 @@
    "state": "accepted",
    "subject": "arm64: dts: amlogic: t7: khadas-vim4: Add fan cooling to thermal zones",
    "url": "https://lore.kernel.org/r/20261016-add-thermal-t7-vim4-v7-4-6eede5450fd4@aliel.fr",
-   "version": 7
+   "version": 7,
+   "versions": [
+    7
+   ]
   }
  },
  "337:arm64: dts: amlogic: t7: khadas-vim4: add i2c mcu fan node": {
   "asked": "2026-12-02",
   "hash": "a997e49660e8f71e262cc300240165dad9eb9c8b",
   "hit": {
-   "date": "2026-09-17",
+   "date": "2026-04-02",
    "dts": {
-    "diff": "diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts\nindex c41525a34b721..7d95aadcf6a66 100644\n--- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts\n+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts\n@@ -167,6 +167,19 @@ xtal: xtal-clk {\n \t};\n };\n \n+&i2c_m_ao_a {\n+\tstatus = \"okay\";\n+\tpinctrl-0 = <&i2c0_ao_d_pins>;\n+\tpinctrl-names = \"default\";\n+\n+\tkhadas_mcu: system-controller@18 {\n+\t\tcompatible = \"khadas,vim4-mcu\";\n+\t\treg = <0x18>;\n+\t\tfan-supply = <&vcc5v>;\n+\t\t#cooling-cells = <2>;\n+\t};\n+};\n+\n &pwm_ab {\n \tstatus = \"okay\";\n \tpinctrl-0 = <&pwm_a_pins>;\n",
+    "diff": "diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts\nindex 69d6118ba57e7..5d7f5390f3a66 100644\n--- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts\n+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts\n@@ -157,6 +157,19 @@ wifi32k: wifi32k {\n \t};\n };\n \n+&i2c_m_ao_a {\n+\tstatus = \"okay\";\n+\tpinctrl-0 = <&i2c0_ao_d_pins>;\n+\tpinctrl-names = \"default\";\n+\n+\tkhadas_mcu: system-controller@18 {\n+\t\tcompatible = \"khadas,vim4-mcu\";\n+\t\treg = <0x18>;\n+\t\tfan-supply = <&vcc5v>;\n+\t\t#cooling-cells = <2>;\n+\t};\n+};\n+\n &pwm_ab {\n \tstatus = \"okay\";\n \tpinctrl-0 = <&pwm_a_pins>;\n",
     "files": [
      "arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts"
     ],
@@ -3429,7 +3607,7 @@
    "now": {
     "date": "2026-09-17",
     "dts": {
-     "diff": "diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts\nindex c41525a34b721..7d95aadcf6a66 100644\n--- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts\n+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts\n@@ -167,6 +167,19 @@ xtal: xtal-clk {\n \t};\n };\n \n+&i2c_m_ao_a {\n+\tstatus = \"okay\";\n+\tpinctrl-0 = <&i2c0_ao_d_pins>;\n+\tpinctrl-names = \"default\";\n+\n+\tkhadas_mcu: system-controller@18 {\n+\t\tcompatible = \"khadas,vim4-mcu\";\n+\t\treg = <0x18>;\n+\t\tfan-supply = <&vcc5v>;\n+\t\t#cooling-cells = <2>;\n+\t};\n+};\n+\n &pwm_ab {\n \tstatus = \"okay\";\n \tpinctrl-0 = <&pwm_a_pins>;\n",
+     "diff": "diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts\nindex 69d6118ba57e7..5d7f5390f3a66 100644\n--- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts\n+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts\n@@ -157,6 +157,19 @@ wifi32k: wifi32k {\n \t};\n };\n \n+&i2c_m_ao_a {\n+\tstatus = \"okay\";\n+\tpinctrl-0 = <&i2c0_ao_d_pins>;\n+\tpinctrl-names = \"default\";\n+\n+\tkhadas_mcu: system-controller@18 {\n+\t\tcompatible = \"khadas,vim4-mcu\";\n+\t\treg = <0x18>;\n+\t\tfan-supply = <&vcc5v>;\n+\t\t#cooling-cells = <2>;\n+\t};\n+};\n+\n &pwm_ab {\n \tstatus = \"okay\";\n \tpinctrl-0 = <&pwm_a_pins>;\n",
      "files": [
       "arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts"
      ],
@@ -3442,10 +3620,24 @@
     "version": 12
    },
    "series": "Add VIM4 MCU/FAN support",
-   "state": "under-review",
+   "state": "superseded",
    "subject": "arm64: dts: amlogic: t7: khadas-vim4: Add i2c MCU fan node",
-   "url": "https://lore.kernel.org/r/20260917-add-mcu-fan-khadas-vim4-v12-6-497cd543a148@aliel.fr",
-   "version": 12
+   "url": "https://lore.kernel.org/r/20260402-add-mcu-fan-khadas-vim4-v1-8-2b12eb4ac7b0@aliel.fr",
+   "version": 1,
+   "versions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
   }
  },
  "337:arm64: dts: amlogic: t7: khadas-vim4: add sound card": {
@@ -3497,9 +3689,9 @@
   "asked": "2026-12-02",
   "hash": "7e431603ba3b8ec8e9f529e48506dcc13a8d51f1",
   "hit": {
-   "date": "2024-06-10",
+   "date": "2023-11-22",
    "dts": {
-    "diff": "diff --git a/arch/arm64/boot/dts/amlogic/meson-a1.dtsi b/arch/arm64/boot/dts/amlogic/meson-a1.dtsi\nindex c03e207ea6c5..d47f056117fc 100644\n--- a/arch/arm64/boot/dts/amlogic/meson-a1.dtsi\n+++ b/arch/arm64/boot/dts/amlogic/meson-a1.dtsi\n@@ -407,6 +407,7 @@ hwrng: rng@5118 {\n \t\t\tsec_AO: ao-secure@5a20 {\n \t\t\t\tcompatible = \"amlogic,meson-gx-ao-secure\", \"syscon\";\n \t\t\t\treg = <0x0 0x5a20 0x0 0x140>;\n+\t\t\t\tsecure-monitor = <&sm>;\n \t\t\t\tamlogic,has-chip-id;\n \t\t\t};\n \ndiff --git a/arch/arm64/boot/dts/amlogic/meson-axg.dtsi b/arch/arm64/boot/dts/amlogic/meson-axg.dtsi\nindex 6d12b760b90f..45791ec6694a 100644\n--- a/arch/arm64/boot/dts/amlogic/meson-axg.dtsi\n+++ b/arch/arm64/boot/dts/amlogic/meson-axg.dtsi\n@@ -1689,6 +1689,7 @@ mux {\n \t\t\tsec_AO: ao-secure@140 {\n \t\t\t\tcompatible = \"amlogic,meson-gx-ao-secure\", \"syscon\";\n \t\t\t\treg = <0x0 0x140 0x0 0x140>;\n+\t\t\t\tsecure-monitor = <&sm>;\n \t\t\t\tamlogic,has-chip-id;\n \t\t\t};\n \ndiff --git a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi\nindex b058ed78faf0..11422d0be22b 100644\n--- a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi\n+++ b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi\n@@ -2045,6 +2045,7 @@ cec_AO: cec@100 {\n \t\t\tsec_AO: ao-secure@140 {\n \t\t\t\tcompatible = \"amlogic,meson-gx-ao-secure\", \"syscon\";\n \t\t\t\treg = <0x0 0x140 0x0 0x140>;\n+\t\t\t\tsecure-monitor = <&sm>;\n \t\t\t\tamlogic,has-chip-id;\n \t\t\t};\n \ndiff --git a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi\nindex 2673f0dbafe7..656e08b3d872 100644\n--- a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi\n+++ b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi\n@@ -471,6 +471,7 @@ cec_AO: cec@100 {\n \t\t\tsec_AO: ao-secure@140 {\n \t\t\t\tcompatible = \"amlogic,meson-gx-ao-secure\", \"syscon\";\n \t\t\t\treg = <0x0 0x140 0x0 0x140>;\n+\t\t\t\tsecure-monitor = <&sm>;\n \t\t\t\tamlogic,has-chip-id;\n \t\t\t};\n \n",
+    "diff": "diff --git a/arch/arm64/boot/dts/amlogic/meson-a1.dtsi b/arch/arm64/boot/dts/amlogic/meson-a1.dtsi\nindex 648e7f49424f..449b328d62b1 100644\n--- a/arch/arm64/boot/dts/amlogic/meson-a1.dtsi\n+++ b/arch/arm64/boot/dts/amlogic/meson-a1.dtsi\n@@ -407,6 +407,7 @@ hwrng: rng@5118 {\n \t\t\tsec_AO: ao-secure@5a20 {\n \t\t\t\tcompatible = \"amlogic,meson-gx-ao-secure\", \"syscon\";\n \t\t\t\treg = <0x0 0x5a20 0x0 0x140>;\n+\t\t\t\tsecure-monitor = <&sm>;\n \t\t\t\tamlogic,has-chip-id;\n \t\t\t};\n \ndiff --git a/arch/arm64/boot/dts/amlogic/meson-axg.dtsi b/arch/arm64/boot/dts/amlogic/meson-axg.dtsi\nindex a49aa62e3f9f..6e80bdc525e5 100644\n--- a/arch/arm64/boot/dts/amlogic/meson-axg.dtsi\n+++ b/arch/arm64/boot/dts/amlogic/meson-axg.dtsi\n@@ -1660,6 +1660,7 @@ mux {\n \t\t\tsec_AO: ao-secure@140 {\n \t\t\t\tcompatible = \"amlogic,meson-gx-ao-secure\", \"syscon\";\n \t\t\t\treg = <0x0 0x140 0x0 0x140>;\n+\t\t\t\tsecure-monitor = <&sm>;\n \t\t\t\tamlogic,has-chip-id;\n \t\t\t};\n \ndiff --git a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi\nindex ff68b911b729..0a6b703b0dc0 100644\n--- a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi\n+++ b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi\n@@ -2026,6 +2026,7 @@ cec_AO: cec@100 {\n \t\t\tsec_AO: ao-secure@140 {\n \t\t\t\tcompatible = \"amlogic,meson-gx-ao-secure\", \"syscon\";\n \t\t\t\treg = <0x0 0x140 0x0 0x140>;\n+\t\t\t\tsecure-monitor = <&sm>;\n \t\t\t\tamlogic,has-chip-id;\n \t\t\t};\n \ndiff --git a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi\nindex 2673f0dbafe7..656e08b3d872 100644\n--- a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi\n+++ b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi\n@@ -471,6 +471,7 @@ cec_AO: cec@100 {\n \t\t\tsec_AO: ao-secure@140 {\n \t\t\t\tcompatible = \"amlogic,meson-gx-ao-secure\", \"syscon\";\n \t\t\t\treg = <0x0 0x140 0x0 0x140>;\n+\t\t\t\tsecure-monitor = <&sm>;\n \t\t\t\tamlogic,has-chip-id;\n \t\t\t};\n \n",
     "files": [
      "arch/arm64/boot/dts/amlogic/meson-a1.dtsi",
      "arch/arm64/boot/dts/amlogic/meson-axg.dtsi",
@@ -3518,7 +3710,7 @@
    "now": {
     "date": "2024-06-10",
     "dts": {
-     "diff": "diff --git a/arch/arm64/boot/dts/amlogic/meson-a1.dtsi b/arch/arm64/boot/dts/amlogic/meson-a1.dtsi\nindex c03e207ea6c5..d47f056117fc 100644\n--- a/arch/arm64/boot/dts/amlogic/meson-a1.dtsi\n+++ b/arch/arm64/boot/dts/amlogic/meson-a1.dtsi\n@@ -407,6 +407,7 @@ hwrng: rng@5118 {\n \t\t\tsec_AO: ao-secure@5a20 {\n \t\t\t\tcompatible = \"amlogic,meson-gx-ao-secure\", \"syscon\";\n \t\t\t\treg = <0x0 0x5a20 0x0 0x140>;\n+\t\t\t\tsecure-monitor = <&sm>;\n \t\t\t\tamlogic,has-chip-id;\n \t\t\t};\n \ndiff --git a/arch/arm64/boot/dts/amlogic/meson-axg.dtsi b/arch/arm64/boot/dts/amlogic/meson-axg.dtsi\nindex 6d12b760b90f..45791ec6694a 100644\n--- a/arch/arm64/boot/dts/amlogic/meson-axg.dtsi\n+++ b/arch/arm64/boot/dts/amlogic/meson-axg.dtsi\n@@ -1689,6 +1689,7 @@ mux {\n \t\t\tsec_AO: ao-secure@140 {\n \t\t\t\tcompatible = \"amlogic,meson-gx-ao-secure\", \"syscon\";\n \t\t\t\treg = <0x0 0x140 0x0 0x140>;\n+\t\t\t\tsecure-monitor = <&sm>;\n \t\t\t\tamlogic,has-chip-id;\n \t\t\t};\n \ndiff --git a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi\nindex b058ed78faf0..11422d0be22b 100644\n--- a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi\n+++ b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi\n@@ -2045,6 +2045,7 @@ cec_AO: cec@100 {\n \t\t\tsec_AO: ao-secure@140 {\n \t\t\t\tcompatible = \"amlogic,meson-gx-ao-secure\", \"syscon\";\n \t\t\t\treg = <0x0 0x140 0x0 0x140>;\n+\t\t\t\tsecure-monitor = <&sm>;\n \t\t\t\tamlogic,has-chip-id;\n \t\t\t};\n \ndiff --git a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi\nindex 2673f0dbafe7..656e08b3d872 100644\n--- a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi\n+++ b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi\n@@ -471,6 +471,7 @@ cec_AO: cec@100 {\n \t\t\tsec_AO: ao-secure@140 {\n \t\t\t\tcompatible = \"amlogic,meson-gx-ao-secure\", \"syscon\";\n \t\t\t\treg = <0x0 0x140 0x0 0x140>;\n+\t\t\t\tsecure-monitor = <&sm>;\n \t\t\t\tamlogic,has-chip-id;\n \t\t\t};\n \n",
+     "diff": "diff --git a/arch/arm64/boot/dts/amlogic/meson-a1.dtsi b/arch/arm64/boot/dts/amlogic/meson-a1.dtsi\nindex 648e7f49424f..449b328d62b1 100644\n--- a/arch/arm64/boot/dts/amlogic/meson-a1.dtsi\n+++ b/arch/arm64/boot/dts/amlogic/meson-a1.dtsi\n@@ -407,6 +407,7 @@ hwrng: rng@5118 {\n \t\t\tsec_AO: ao-secure@5a20 {\n \t\t\t\tcompatible = \"amlogic,meson-gx-ao-secure\", \"syscon\";\n \t\t\t\treg = <0x0 0x5a20 0x0 0x140>;\n+\t\t\t\tsecure-monitor = <&sm>;\n \t\t\t\tamlogic,has-chip-id;\n \t\t\t};\n \ndiff --git a/arch/arm64/boot/dts/amlogic/meson-axg.dtsi b/arch/arm64/boot/dts/amlogic/meson-axg.dtsi\nindex a49aa62e3f9f..6e80bdc525e5 100644\n--- a/arch/arm64/boot/dts/amlogic/meson-axg.dtsi\n+++ b/arch/arm64/boot/dts/amlogic/meson-axg.dtsi\n@@ -1660,6 +1660,7 @@ mux {\n \t\t\tsec_AO: ao-secure@140 {\n \t\t\t\tcompatible = \"amlogic,meson-gx-ao-secure\", \"syscon\";\n \t\t\t\treg = <0x0 0x140 0x0 0x140>;\n+\t\t\t\tsecure-monitor = <&sm>;\n \t\t\t\tamlogic,has-chip-id;\n \t\t\t};\n \ndiff --git a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi\nindex ff68b911b729..0a6b703b0dc0 100644\n--- a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi\n+++ b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi\n@@ -2026,6 +2026,7 @@ cec_AO: cec@100 {\n \t\t\tsec_AO: ao-secure@140 {\n \t\t\t\tcompatible = \"amlogic,meson-gx-ao-secure\", \"syscon\";\n \t\t\t\treg = <0x0 0x140 0x0 0x140>;\n+\t\t\t\tsecure-monitor = <&sm>;\n \t\t\t\tamlogic,has-chip-id;\n \t\t\t};\n \ndiff --git a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi\nindex 2673f0dbafe7..656e08b3d872 100644\n--- a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi\n+++ b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi\n@@ -471,6 +471,7 @@ cec_AO: cec@100 {\n \t\t\tsec_AO: ao-secure@140 {\n \t\t\t\tcompatible = \"amlogic,meson-gx-ao-secure\", \"syscon\";\n \t\t\t\treg = <0x0 0x140 0x0 0x140>;\n+\t\t\t\tsecure-monitor = <&sm>;\n \t\t\t\tamlogic,has-chip-id;\n \t\t\t};\n \n",
      "files": [
       "arch/arm64/boot/dts/amlogic/meson-a1.dtsi",
       "arch/arm64/boot/dts/amlogic/meson-axg.dtsi",
@@ -3536,8 +3728,14 @@
    "series": "soc: amlogic: add new meson-gx-socinfo-sm driver",
    "state": "new",
    "subject": "arm64: dts: meson: add dts links to secure-monitor for soc driver in a1, axg, gx, g12",
-   "url": "https://lore.kernel.org/r/20240610084032.3096614-5-adeep@lexina.in",
-   "version": 5
+   "url": "https://lore.kernel.org/r/20231122125643.1717160-6-adeep@lexina.in",
+   "version": 1,
+   "versions": [
+    1,
+    3,
+    4,
+    5
+   ]
   }
  },
  "337:arm64: dts: meson: jethub-j80: add rtc/vrtc aliases": {
@@ -3583,7 +3781,10 @@
    "state": "new",
    "subject": "arm64: dts: amlogic: meson-sm1-odroid: mark the Ethernet PHY as a wakeup source",
    "url": "https://lore.kernel.org/r/20261109-hc4-phy-wakeup-v1-1-d98784ecac88@iav.lv",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "337:arm64: dts: meson: radxa-zero: add support for the usb type-c controller": {
@@ -3675,7 +3876,10 @@
    "state": "new",
    "subject": "arm64: dts: amlogic: a1-c3-s4-t7: Add bus clock to PWM controller nodes",
    "url": "https://lore.kernel.org/r/20261001-add-t7-sys-pwm-clk-v4-3-8ed2b1e0cdfe@aliel.fr",
-   "version": 4
+   "version": 4,
+   "versions": [
+    4
+   ]
   }
  },
  "337:hack: arm64: dts: meson: add rtc/vrtc aliases to khadas vim": {
@@ -3898,7 +4102,10 @@
    "state": "new",
    "subject": "Allwinner: A523: add support for A523 THS0/1 controllers",
    "url": "https://lore.kernel.org/r/20260504050245.646078-6-iuncuim@gmail.com",
-   "version": 4
+   "version": 4,
+   "versions": [
+    4
+   ]
   }
  },
  "62:arm64: allwinner: a523: support spi controllers": {
@@ -3959,7 +4166,10 @@
    "state": "new",
    "subject": "arm64: allwinner: dts: a64: pinetab: switch LCD panel to production one",
    "url": "https://lore.kernel.org/r/20201107125043.2222367-1-icenowy@aosc.io",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "62:arm64: dts/allwinner/sun50i-h6: fix h6 emmc": {
@@ -4005,7 +4215,10 @@
    "state": "new",
    "subject": "arm64: dts: allwinner: a523: add CPU clocks",
    "url": "https://lore.kernel.org/r/20260925225112.14081-5-andre.przywara@arm.com",
-   "version": 3
+   "version": 3,
+   "versions": [
+    3
+   ]
   }
  },
  "62:arm64: dts: allwinner: a523: add cpu opp tables": {
@@ -4017,7 +4230,7 @@
   "asked": "2026-12-02",
   "hash": "3ccefc07c6852a950ad0355d4b13fffd7e0c5888",
   "hit": {
-   "date": "2025-10-27",
+   "date": "2025-10-20",
    "dts": {
     "diff": "diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi\nindex 8edbd3873199..33f991dbd00b 100644\n--- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi\n+++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi\n@@ -818,6 +818,21 @@ mcu_ccu: clock-controller@7102000 {\n \t\t\t#reset-cells = <1>;\n \t\t};\n \n+\t\tspdif: spdif@7116000 {\n+\t\t\tcompatible = \"allwinner,sun55i-a523-spdif\";\n+\t\t\treg = <0x07116000 0x400>;\n+\t\t\tinterrupts = <GIC_SPI 196 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&mcu_ccu CLK_BUS_MCU_SPDIF>,\n+\t\t\t\t <&mcu_ccu CLK_MCU_SPDIF_TX>,\n+\t\t\t\t <&mcu_ccu CLK_MCU_SPDIF_RX>;\n+\t\t\tclock-names = \"apb\", \"tx\", \"rx\";\n+\t\t\tresets = <&mcu_ccu RST_BUS_MCU_SPDIF>;\n+\t\t\tdmas = <&mcu_dma 2>, <&mcu_dma 2>;\n+\t\t\tdma-names = \"rx\", \"tx\";\n+\t\t\t#sound-dai-cells = <0>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n \t\tmcu_dma: dma-controller@7121000 {\n \t\t\tcompatible = \"allwinner,sun55i-a523-mcu-dma\",\n \t\t\t\t     \"allwinner,sun50i-a100-dma\";\n",
     "files": [
@@ -4048,17 +4261,21 @@
     "version": 2
    },
    "series": "allwinner: a523: Enable I2S and SPDIF TX",
-   "state": "accepted",
+   "state": "superseded",
    "subject": "arm64: dts: allwinner: a523: Add device node for SPDIF block",
-   "url": "https://lore.kernel.org/r/20251027125655.793277-7-wens@kernel.org",
-   "version": 2
+   "url": "https://lore.kernel.org/r/20251020171059.2786070-9-wens@kernel.org",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
   }
  },
  "62:arm64: dts: allwinner: a523: add dma controller device nodes": {
   "asked": "2026-12-02",
   "hash": "8da80b508e9c0c9298c467537f493456416d6f27",
   "hit": {
-   "date": "2025-10-27",
+   "date": "2025-10-20",
    "dts": {
     "diff": "diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi\nindex a9e051a8bea3..8edbd3873199 100644\n--- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi\n+++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi\n@@ -241,6 +241,8 @@ uart0: serial@2500000 {\n \t\t\treg-io-width = <4>;\n \t\t\tclocks = <&ccu CLK_BUS_UART0>;\n \t\t\tresets = <&ccu RST_BUS_UART0>;\n+\t\t\tdmas = <&dma 14>, <&dma 14>;\n+\t\t\tdma-names = \"tx\", \"rx\";\n \t\t\tstatus = \"disabled\";\n \t\t};\n \n@@ -252,6 +254,8 @@ uart1: serial@2500400 {\n \t\t\treg-io-width = <4>;\n \t\t\tclocks = <&ccu CLK_BUS_UART1>;\n \t\t\tresets = <&ccu RST_BUS_UART1>;\n+\t\t\tdmas = <&dma 15>, <&dma 15>;\n+\t\t\tdma-names = \"tx\", \"rx\";\n \t\t\tstatus = \"disabled\";\n \t\t};\n \n@@ -263,6 +267,8 @@ uart2: serial@2500800 {\n \t\t\treg-io-width = <4>;\n \t\t\tclocks = <&ccu CLK_BUS_UART2>;\n \t\t\tresets = <&ccu RST_BUS_UART2>;\n+\t\t\tdmas = <&dma 16>, <&dma 16>;\n+\t\t\tdma-names = \"tx\", \"rx\";\n \t\t\tstatus = \"disabled\";\n \t\t};\n \n@@ -274,6 +280,8 @@ uart3: serial@2500c00 {\n \t\t\treg-io-width = <4>;\n \t\t\tclocks = <&ccu CLK_BUS_UART3>;\n \t\t\tresets = <&ccu RST_BUS_UART3>;\n+\t\t\tdmas = <&dma 17>, <&dma 17>;\n+\t\t\tdma-names = \"tx\", \"rx\";\n \t\t\tstatus = \"disabled\";\n \t\t};\n \n@@ -285,6 +293,8 @@ uart4: serial@2501000 {\n \t\t\treg-io-width = <4>;\n \t\t\tclocks = <&ccu CLK_BUS_UART4>;\n \t\t\tresets = <&ccu RST_BUS_UART4>;\n+\t\t\tdmas = <&dma 18>, <&dma 18>;\n+\t\t\tdma-names = \"tx\", \"rx\";\n \t\t\tstatus = \"disabled\";\n \t\t};\n \n@@ -296,6 +306,8 @@ uart5: serial@2501400 {\n \t\t\treg-io-width = <4>;\n \t\t\tclocks = <&ccu CLK_BUS_UART5>;\n \t\t\tresets = <&ccu RST_BUS_UART5>;\n+\t\t\tdmas = <&dma 19>, <&dma 19>;\n+\t\t\tdma-names = \"tx\", \"rx\";\n \t\t\tstatus = \"disabled\";\n \t\t};\n \n@@ -307,6 +319,8 @@ uart6: serial@2501800 {\n \t\t\treg-io-width = <4>;\n \t\t\tclocks = <&ccu CLK_BUS_UART6>;\n \t\t\tresets = <&ccu RST_BUS_UART6>;\n+\t\t\tdmas = <&dma 20>, <&dma 20>;\n+\t\t\tdma-names = \"tx\", \"rx\";\n \t\t\tstatus = \"disabled\";\n \t\t};\n \n@@ -318,6 +332,8 @@ uart7: serial@2501c00 {\n \t\t\treg-io-width = <4>;\n \t\t\tclocks = <&ccu CLK_BUS_UART7>;\n \t\t\tresets = <&ccu RST_BUS_UART7>;\n+\t\t\tdmas = <&dma 21>, <&dma 21>;\n+\t\t\tdma-names = \"tx\", \"rx\";\n \t\t\tstatus = \"disabled\";\n \t\t};\n \n@@ -329,6 +345,8 @@ i2c0: i2c@2502000 {\n \t\t\tinterrupts = <GIC_SPI 10 IRQ_TYPE_LEVEL_HIGH>;\n \t\t\tclocks = <&ccu CLK_BUS_I2C0>;\n \t\t\tresets = <&ccu RST_BUS_I2C0>;\n+\t\t\tdmas = <&dma 43>, <&dma 43>;\n+\t\t\tdma-names = \"rx\", \"tx\";\n \t\t\tstatus = \"disabled\";\n \t\t\t#address-cells = <1>;\n \t\t\t#size-cells = <0>;\n@@ -342,6 +360,8 @@ i2c1: i2c@2502400 {\n \t\t\tinterrupts = <GIC_SPI 11 IRQ_TYPE_LEVEL_HIGH>;\n \t\t\tclocks = <&ccu CLK_BUS_I2C1>;\n \t\t\tresets = <&ccu RST_BUS_I2C1>;\n+\t\t\tdmas = <&dma 44>, <&dma 44>;\n+\t\t\tdma-names = \"rx\", \"tx\";\n \t\t\tstatus = \"disabled\";\n \t\t\t#address-cells = <1>;\n \t\t\t#size-cells = <0>;\n@@ -355,6 +375,8 @@ i2c2: i2c@2502800 {\n \t\t\tinterrupts = <GIC_SPI 12 IRQ_TYPE_LEVEL_HIGH>;\n \t\t\tclocks = <&ccu CLK_BUS_I2C2>;\n \t\t\tresets = <&ccu RST_BUS_I2C2>;\n+\t\t\tdmas = <&dma 45>, <&dma 45>;\n+\t\t\tdma-names = \"rx\", \"tx\";\n \t\t\tstatus = \"disabled\";\n \t\t\t#address-cells = <1>;\n \t\t\t#size-cells = <0>;\n@@ -368,6 +390,8 @@ i2c3: i2c@2502c00 {\n \t\t\tinterrupts = <GIC_SPI 13 IRQ_TYPE_LEVEL_HIGH>;\n \t\t\tclocks = <&ccu CLK_BUS_I2C3>;\n \t\t\tresets = <&ccu RST_BUS_I2C3>;\n+\t\t\tdmas = <&dma 46>, <&dma 46>;\n+\t\t\tdma-names = \"rx\", \"tx\";\n \t\t\tstatus = \"disabled\";\n \t\t\t#address-cells = <1>;\n \t\t\t#size-cells = <0>;\n@@ -381,6 +405,8 @@ i2c4: i2c@2503000 {\n \t\t\tinterrupts = <GIC_SPI 14 IRQ_TYPE_LEVEL_HIGH>;\n \t\t\tclocks = <&ccu CLK_BUS_I2C4>;\n \t\t\tresets = <&ccu RST_BUS_I2C4>;\n+\t\t\tdmas = <&dma 47>, <&dma 47>;\n+\t\t\tdma-names = \"rx\", \"tx\";\n \t\t\tstatus = \"disabled\";\n \t\t\t#address-cells = <1>;\n \t\t\t#size-cells = <0>;\n@@ -394,6 +420,8 @@ i2c5: i2c@2503400 {\n \t\t\tinterrupts = <GIC_SPI 15 IRQ_TYPE_LEVEL_HIGH>;\n \t\t\tclocks = <&ccu CLK_BUS_I2C5>;\n \t\t\tresets = <&ccu RST_BUS_I2C5>;\n+\t\t\tdmas = <&dma 48>, <&dma 48>;\n+\t\t\tdma-names = \"rx\", \"tx\";\n \t\t\tstatus = \"disabled\";\n \t\t\t#address-cells = <1>;\n \t\t\t#size-cells = <0>;\n@@ -408,6 +436,19 @@ syscon: syscon@3000000 {\n \t\t\tranges;\n \t\t};\n \n+\t\tdma: dma-controller@3002000 {\n+\t\t\tcompatible = \"allwinner,sun55i-a523-dma\",\n+\t\t\t\t     \"allwinner,sun50i-a100-dma\";\n+\t\t\treg = <0x03002000 0x1000>;\n+\t\t\tinterrupts = <GIC_SPI 50 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&ccu CLK_BUS_DMA>, <&ccu CLK_MBUS_DMA>;\n+\t\t\tclock-names = \"bus\", \"mbus\";\n+\t\t\tdma-channels = <16>;\n+\t\t\tdma-requests = <54>;\n+\t\t\tresets = <&ccu RST_BUS_DMA>;\n+\t\t\t#dma-cells = <1>;\n+\t\t};\n+\n \t\tsid: efuse@3006000 {\n \t\t\tcompatible = \"allwinner,sun55i-a523-sid\",\n \t\t\t\t     \"allwinner,sun50i-a64-sid\";\n@@ -729,6 +770,8 @@ r_i2c0: i2c@7081400 {\n \t\t\treg = <0x07081400 0x400>;\n \t\t\tinterrupts = <GIC_SPI 164 IRQ_TYPE_LEVEL_HIGH>;\n \t\t\tclocks = <&r_ccu CLK_BUS_R_I2C0>;\n+\t\t\tdmas = <&dma 49>, <&dma 49>;\n+\t\t\tdma-names = \"rx\", \"tx\";\n \t\t\tresets = <&r_ccu RST_BUS_R_I2C0>;\n \t\t\tpinctrl-names = \"default\";\n \t\t\tpinctrl-0 = <&r_i2c_pins>;\n@@ -775,6 +818,19 @@ mcu_ccu: clock-controller@7102000 {\n \t\t\t#reset-cells = <1>;\n \t\t};\n \n+\t\tmcu_dma: dma-controller@7121000 {\n+\t\t\tcompatible = \"allwinner,sun55i-a523-mcu-dma\",\n+\t\t\t\t     \"allwinner,sun50i-a100-dma\";\n+\t\t\treg = <0x07121000 0x1000>;\n+\t\t\tinterrupts = <GIC_SPI 197 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&mcu_ccu CLK_BUS_MCU_DMA>, <&mcu_ccu CLK_MCU_MBUS_DMA>;\n+\t\t\tclock-names = \"bus\", \"mbus\";\n+\t\t\tdma-channels = <16>;\n+\t\t\tdma-requests = <15>;\n+\t\t\tresets = <&mcu_ccu RST_BUS_MCU_DMA>;\n+\t\t\t#dma-cells = <1>;\n+\t\t};\n+\n \t\tnpu: npu@7122000 {\n \t\t\tcompatible = \"vivante,gc\";\n \t\t\treg = <0x07122000 0x1000>;\n",
     "files": [
@@ -4089,10 +4306,14 @@
     "version": 2
    },
    "series": "allwinner: a523: Enable I2S and SPDIF TX",
-   "state": "accepted",
+   "state": "superseded",
    "subject": "arm64: dts: allwinner: a523: Add DMA controller device nodes",
-   "url": "https://lore.kernel.org/r/20251027125655.793277-6-wens@kernel.org",
-   "version": 2
+   "url": "https://lore.kernel.org/r/20251020171059.2786070-8-wens@kernel.org",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
   }
  },
  "62:arm64: dts: allwinner: a523: add dwc3 usb3 node": {
@@ -4109,9 +4330,9 @@
   "asked": "2026-12-02",
   "hash": "6dc333a4cd017db63312cbe87e324dee5a0ca2a0",
   "hit": {
-   "date": "2025-09-23",
+   "date": "2025-08-13",
    "dts": {
-    "diff": "diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi\nindex 7b36c47a3a13..a9e051a8bea3 100644\n--- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi\n+++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi\n@@ -182,6 +182,16 @@ rgmii0_pins: rgmii0-pins {\n \t\t\t\tbias-disable;\n \t\t\t};\n \n+\t\t\trgmii1_pins: rgmii1-pins {\n+\t\t\t\tpins = \"PJ0\", \"PJ1\", \"PJ2\", \"PJ3\", \"PJ4\",\n+\t\t\t\t       \"PJ5\", \"PJ6\", \"PJ7\", \"PJ8\", \"PJ9\",\n+\t\t\t\t       \"PJ11\", \"PJ12\", \"PJ13\", \"PJ14\", \"PJ15\";\n+\t\t\t\tallwinner,pinmux = <5>;\n+\t\t\t\tfunction = \"gmac1\";\n+\t\t\t\tdrive-strength = <40>;\n+\t\t\t\tbias-disable;\n+\t\t\t};\n+\n \t\t\tuart0_pb_pins: uart0-pb-pins {\n \t\t\t\tpins = \"PB9\", \"PB10\";\n \t\t\t\tallwinner,pinmux = <2>;\n@@ -603,6 +613,51 @@ mdio0: mdio {\n \t\t\t};\n \t\t};\n \n+\t\tgmac1: ethernet@4510000 {\n+\t\t\tcompatible = \"allwinner,sun55i-a523-gmac200\",\n+\t\t\t\t     \"snps,dwmac-4.20a\";\n+\t\t\treg = <0x04510000 0x10000>;\n+\t\t\tclocks = <&ccu CLK_BUS_EMAC1>, <&ccu CLK_MBUS_EMAC1>;\n+\t\t\tclock-names = \"stmmaceth\", \"mbus\";\n+\t\t\tresets = <&ccu RST_BUS_EMAC1>;\n+\t\t\treset-names = \"stmmaceth\";\n+\t\t\tinterrupts = <GIC_SPI 47 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tinterrupt-names = \"macirq\";\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&rgmii1_pins>;\n+\t\t\tpower-domains = <&pck600 PD_VO1>;\n+\t\t\tsyscon = <&syscon>;\n+\t\t\tsnps,fixed-burst;\n+\t\t\tsnps,axi-config = <&gmac1_stmmac_axi_setup>;\n+\t\t\tsnps,mtl-rx-config = <&gmac1_mtl_rx_setup>;\n+\t\t\tsnps,mtl-tx-config = <&gmac1_mtl_tx_setup>;\n+\t\t\tstatus = \"disabled\";\n+\n+\t\t\tmdio1: mdio {\n+\t\t\t\tcompatible = \"snps,dwmac-mdio\";\n+\t\t\t\t#address-cells = <1>;\n+\t\t\t\t#size-cells = <0>;\n+\t\t\t};\n+\n+\t\t\tgmac1_mtl_rx_setup: rx-queues-config {\n+\t\t\t\tsnps,rx-queues-to-use = <1>;\n+\n+\t\t\t\tqueue0 {};\n+\t\t\t};\n+\n+\t\t\tgmac1_stmmac_axi_setup: stmmac-axi-config {\n+\t\t\t\tsnps,wr_osr_lmt = <0xf>;\n+\t\t\t\tsnps,rd_osr_lmt = <0xf>;\n+\t\t\t\tsnps,blen = <256 128 64 32 16 8 4>;\n+\t\t\t};\n+\n+\t\t\tgmac1_mtl_tx_setup: tx-queues-config {\n+\t\t\t\tsnps,tx-queues-to-use = <1>;\n+\n+\t\t\t\tqueue0 {};\n+\t\t\t};\n+\t\t};\n+\n \t\tppu: power-controller@7001400 {\n \t\t\tcompatible = \"allwinner,sun55i-a523-ppu\";\n \t\t\treg = <0x07001400 0x400>;\n",
+    "diff": "diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi\nindex 6b6f2296bdff..449bcafbddcd 100644\n--- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi\n+++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi\n@@ -180,6 +180,16 @@ rgmii0_pins: rgmii0-pins {\n \t\t\t\tbias-disable;\n \t\t\t};\n \n+\t\t\trgmii1_pins: rgmii1-pins {\n+\t\t\t\tpins = \"PJ0\", \"PJ1\", \"PJ2\", \"PJ3\", \"PJ4\",\n+\t\t\t\t       \"PJ5\", \"PJ6\", \"PJ7\", \"PJ8\", \"PJ9\",\n+\t\t\t\t       \"PJ11\", \"PJ12\", \"PJ13\", \"PJ14\", \"PJ15\";\n+\t\t\t\tallwinner,pinmux = <5>;\n+\t\t\t\tfunction = \"gmac1\";\n+\t\t\t\tdrive-strength = <40>;\n+\t\t\t\tbias-disable;\n+\t\t\t};\n+\n \t\t\tuart0_pb_pins: uart0-pb-pins {\n \t\t\t\tpins = \"PB9\", \"PB10\";\n \t\t\t\tallwinner,pinmux = <2>;\n@@ -601,6 +611,51 @@ mdio0: mdio {\n \t\t\t};\n \t\t};\n \n+\t\tgmac1: ethernet@4510000 {\n+\t\t\tcompatible = \"allwinner,sun55i-a523-gmac200\",\n+\t\t\t\t     \"snps,dwmac-4.20a\";\n+\t\t\treg = <0x04510000 0x10000>;\n+\t\t\tclocks = <&ccu CLK_BUS_EMAC1>, <&ccu CLK_MBUS_EMAC1>;\n+\t\t\tclock-names = \"stmmaceth\", \"mbus\";\n+\t\t\tresets = <&ccu RST_BUS_EMAC1>;\n+\t\t\treset-names = \"stmmaceth\";\n+\t\t\tinterrupts = <GIC_SPI 47 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tinterrupt-names = \"macirq\";\n+\t\t\tpinctrl-names = \"default\";\n+\t\t\tpinctrl-0 = <&rgmii1_pins>;\n+\t\t\tpower-domains = <&pck600 PD_VO1>;\n+\t\t\tsyscon = <&syscon>;\n+\t\t\tsnps,fixed-burst;\n+\t\t\tsnps,axi-config = <&gmac1_stmmac_axi_setup>;\n+\t\t\tsnps,mtl-rx-config = <&gmac1_mtl_rx_setup>;\n+\t\t\tsnps,mtl-tx-config = <&gmac1_mtl_tx_setup>;\n+\t\t\tstatus = \"disabled\";\n+\n+\t\t\tmdio1: mdio {\n+\t\t\t\tcompatible = \"snps,dwmac-mdio\";\n+\t\t\t\t#address-cells = <1>;\n+\t\t\t\t#size-cells = <0>;\n+\t\t\t};\n+\n+\t\t\tgmac1_mtl_rx_setup: rx-queues-config {\n+\t\t\t\tsnps,rx-queues-to-use = <1>;\n+\n+\t\t\t\tqueue0 {};\n+\t\t\t};\n+\n+\t\t\tgmac1_stmmac_axi_setup: stmmac-axi-config {\n+\t\t\t\tsnps,wr_osr_lmt = <0xf>;\n+\t\t\t\tsnps,rd_osr_lmt = <0xf>;\n+\t\t\t\tsnps,blen = <256 128 64 32 16 8 4>;\n+\t\t\t};\n+\n+\t\t\tgmac1_mtl_tx_setup: tx-queues-config {\n+\t\t\t\tsnps,tx-queues-to-use = <1>;\n+\n+\t\t\t\tqueue0 {};\n+\t\t\t};\n+\t\t};\n+\n \t\tppu: power-controller@7001400 {\n \t\t\tcompatible = \"allwinner,sun55i-a523-ppu\";\n \t\t\treg = <0x07001400 0x400>;\n",
     "files": [
      "arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi"
     ],
@@ -4126,17 +4347,25 @@
    "match": "content",
    "now": null,
    "series": "net: stmmac: Add support for Allwinner A523 GMAC200",
-   "state": "accepted",
+   "state": "superseded",
    "subject": "arm64: dts: allwinner: a523: Add GMAC200 ethernet controller",
-   "url": "https://lore.kernel.org/r/20250923140247.2622602-4-wens@kernel.org",
-   "version": 7
+   "url": "https://lore.kernel.org/r/20250813145540.2577789-6-wens@kernel.org",
+   "version": 2,
+   "versions": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
   }
  },
  "62:arm64: dts: allwinner: a523: add i2s2 pins on pi pin group": {
   "asked": "2026-12-02",
   "hash": "2d9986f546fee0626f13af179a3968afb90ebee0",
   "hit": {
-   "date": "2025-10-27",
+   "date": "2025-10-20",
    "dts": {
     "diff": "diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi\nindex eea9ce83783c..cebd8e16e845 100644\n--- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi\n+++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi\n@@ -145,6 +145,14 @@ pio: pinctrl@2000000 {\n \t\t\tinterrupt-controller;\n \t\t\t#interrupt-cells = <3>;\n \n+\t\t\t/omit-if-no-ref/\n+\t\t\ti2s2_pi_pins: i2s2-pi-pins {\n+\t\t\t\tpins = \"PI2\", \"PI3\", \"PI4\", \"PI5\";\n+\t\t\t\tallwinner,pinmux = <5>;\n+\t\t\t\tfunction = \"i2s2\";\n+\t\t\t\tbias-disable;\n+\t\t\t};\n+\n \t\t\tmmc0_pins: mmc0-pins {\n \t\t\t\tpins = \"PF0\" ,\"PF1\", \"PF2\", \"PF3\", \"PF4\", \"PF5\";\n \t\t\t\tallwinner,pinmux = <2>;\n",
     "files": [
@@ -4167,10 +4396,14 @@
     "version": 2
    },
    "series": "allwinner: a523: Enable I2S and SPDIF TX",
-   "state": "accepted",
+   "state": "superseded",
    "subject": "arm64: dts: allwinner: a523: Add I2S2 pins on PI pin group",
-   "url": "https://lore.kernel.org/r/20251027125655.793277-9-wens@kernel.org",
-   "version": 2
+   "url": "https://lore.kernel.org/r/20251020171059.2786070-11-wens@kernel.org",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
   }
  },
  "62:arm64: dts: allwinner: a523: add ir receiver nodes": {
@@ -4211,7 +4444,10 @@
    "state": "new",
    "subject": "arm64: dts: allwinner: a523: add IR receiver nodes",
    "url": "https://lore.kernel.org/r/20260728024916.993224-3-utilityemal77@gmail.com",
-   "version": 4
+   "version": 4,
+   "versions": [
+    4
+   ]
   }
  },
  "62:arm64: dts: allwinner: a523: add spdif tx pin on pb and pi pins": {
@@ -4252,7 +4488,10 @@
    "state": "accepted",
    "subject": "arm64: dts: allwinner: a523: Add SPDIF TX pin on PB and PI pins",
    "url": "https://lore.kernel.org/r/20251027125655.793277-10-wens@kernel.org",
-   "version": 2
+   "version": 2,
+   "versions": [
+    2
+   ]
   }
  },
  "62:arm64: dts: allwinner: a523: enable ir on the avaota a1": {
@@ -4293,7 +4532,10 @@
    "state": "new",
    "subject": "arm64: dts: allwinner: a523: enable IR on the Avaota A1",
    "url": "https://lore.kernel.org/r/20260728024916.993224-5-utilityemal77@gmail.com",
-   "version": 4
+   "version": 4,
+   "versions": [
+    4
+   ]
   }
  },
  "62:arm64: dts: allwinner: a523: hdmi audio through i2s2 and dw-hdmi": {
@@ -4345,7 +4587,10 @@
    "state": "new",
    "subject": "arm64: dts: allwinner: a523: Mark dual-phased regulators",
    "url": "https://lore.kernel.org/r/20250919000020.16969-6-andre.przywara@arm.com",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "62:arm64: dts: allwinner: a527-cubie-a5e: add usb3 mux state": {
@@ -4357,7 +4602,7 @@
   "asked": "2026-12-02",
   "hash": "40fe3e120cd70570ad6c2fe96fe98e4bd2fc24f6",
   "hit": {
-   "date": "2025-10-27",
+   "date": "2025-10-20",
    "dts": {
     "diff": "diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a527-cubie-a5e.dts b/arch/arm64/boot/dts/allwinner/sun55i-a527-cubie-a5e.dts\nindex bfdf1728cd14..828d101d28e8 100644\n--- a/arch/arm64/boot/dts/allwinner/sun55i-a527-cubie-a5e.dts\n+++ b/arch/arm64/boot/dts/allwinner/sun55i-a527-cubie-a5e.dts\n@@ -64,6 +64,46 @@ reg_usb_vbus: vbus {\n \t\tgpio = <&r_pio 0 8 GPIO_ACTIVE_HIGH>;\t/* PL8 */\n \t\tenable-active-high;\n \t};\n+\n+\tcodec: audio-codec {\n+\t\tcompatible = \"maxim,max98360a\";\n+\t\t#sound-dai-cells = <0>;\n+\t};\n+\n+\tsound-i2s {\n+\t\tcompatible = \"simple-audio-card\";\n+\t\tsimple-audio-card,name = \"I2S\";\n+\t\tsimple-audio-card,format = \"left_j\";\n+\t\tsimple-audio-card,bitclock-master = <&dailink_cpu>;\n+\t\tsimple-audio-card,frame-master = <&dailink_cpu>;\n+\t\tsimple-audio-card,mclk-fs = <128>;\n+\n+\t\tdailink_cpu: simple-audio-card,cpu {\n+\t\t\tsound-dai = <&i2s2>;\n+\t\t};\n+\n+\t\tdailink0_master: simple-audio-card,codec {\n+\t\t\tsound-dai = <&codec>;\n+\t\t};\n+\t};\n+\n+\tsound-spdif {\n+\t\tcompatible = \"simple-audio-card\";\n+\t\tsimple-audio-card,name = \"spdif-out\";\n+\n+\t\tsimple-audio-card,cpu {\n+\t\t\tsound-dai = <&spdif>;\n+\t\t};\n+\n+\t\tsimple-audio-card,codec {\n+\t\t\tsound-dai = <&spdif_out>;\n+\t\t};\n+\t};\n+\n+\tspdif_out: spdif-out {\n+\t\t#sound-dai-cells = <0>;\n+\t\tcompatible = \"linux,spdif-dit\";\n+\t};\n };\n \n &ehci0 {\n@@ -101,6 +141,12 @@ &gpu {\n \tstatus = \"okay\";\n };\n \n+&i2s2 {\n+\tpinctrl-names = \"default\";\n+\tpinctrl-0 = <&i2s2_pi_pins>;\n+\tstatus = \"okay\";\n+};\n+\n &mdio0 {\n \text_rgmii0_phy: ethernet-phy@1 {\n \t\tcompatible = \"ethernet-phy-ieee802.3-c22\";\n@@ -344,6 +390,12 @@ &r_pio {\n \tvcc-pm-supply = <&reg_aldo3>;\n };\n \n+&spdif {\n+\tpinctrl-names = \"default\";\n+\tpinctrl-0 = <&spdif_out_pi_pin>;\n+\tstatus = \"okay\";\n+};\n+\n &uart0 {\n \tpinctrl-names = \"default\";\n \tpinctrl-0 = <&uart0_pb_pins>;\n",
     "files": [
@@ -4388,10 +4633,14 @@
     "version": 2
    },
    "series": "allwinner: a523: Enable I2S and SPDIF TX",
-   "state": "not-applicable",
+   "state": "superseded",
    "subject": "arm64: dts: allwinner: a527-cubie-a5e: Enable I2S and SPDIF output",
-   "url": "https://lore.kernel.org/r/20251027125655.793277-11-wens@kernel.org",
-   "version": 2
+   "url": "https://lore.kernel.org/r/20251020171059.2786070-12-wens@kernel.org",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
   }
  },
  "62:arm64: dts: allwinner: a527-cubie-a5e: enable pcie/usb-c combophy": {
@@ -4482,7 +4731,10 @@
    "state": "new",
    "subject": "arm64: dts: allwinner: Cubie A5E: enable SPI flash",
    "url": "https://lore.kernel.org/r/20260511221741.25888-1-andre.przywara@arm.com",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "62:arm64: dts: allwinner: cubie-a5e: describe the spi nor supply": {
@@ -4545,7 +4797,10 @@
    "state": "new",
    "subject": "arm64: dts: allwinner: Enforce consistent MMC numbering",
    "url": "https://lore.kernel.org/r/20210419025246.21722-3-samuel@sholland.org",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "62:arm64: dts: allwinner: h5: add the tv encoder": {
@@ -4601,7 +4856,10 @@
    "state": "new",
    "subject": "arm64: dts: allwinner: h616: Add display pipeline",
    "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "62:arm64: dts: allwinner: h616: add the cpu-sleep idle state": {
@@ -4659,7 +4917,10 @@
    "state": "new",
    "subject": "arm64: dts: allwinner: h616: Enable HDMI on several boards",
    "url": "https://lore.kernel.org/r/20261126214433.3562326-12-jernej.skrabec@gmail.com",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "62:arm64: dts: allwinner: h616: give the cpu thermal zone usable trips and cooling maps": {
@@ -4676,7 +4937,7 @@
   "asked": "2026-12-02",
   "hash": "5832380611d21998846e8c9d4a17e00f9f85f261",
   "hit": {
-   "date": "2026-11-12",
+   "date": "2026-11-10",
    "dts": {
     "diff": "diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts b/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts\nindex ca78d094c431..d5d39bac5915 100644\n--- a/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts\n+++ b/arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero2.dts\n@@ -148,3 +148,9 @@ &pio {\n \tvcc-ph-supply = <&reg_aldo1>;\n \tvcc-pi-supply = <&reg_aldo1>;\n };\n+\n+&spi0 {\n+\tflash@0 {\n+\t\tvcc-supply = <&reg_aldo1>;\n+\t};\n+};\n",
     "files": [
@@ -4709,8 +4970,13 @@
    "series": "arm64: dts: allwinner: h616: Orange Pi Zero2 fixes, GPU DVFS and GPU cooling",
    "state": "new",
    "subject": "arm64: dts: allwinner: orangepi-zero2: Describe the SPI NOR supply",
-   "url": "https://lore.kernel.org/r/20261112-h616-zero2-dt-v3-7-1cd2664230c8@gmail.com",
-   "version": 3
+   "url": "https://lore.kernel.org/r/20261110-h616-zero2-dt-v1-7-05506d760f21@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2,
+    3
+   ]
   }
  },
  "62:arm64: dts: allwinner: h616: orangepi-zero2: use phy rx delay": {
@@ -4806,7 +5072,10 @@
    "state": "new",
    "subject": "arm64: dts: allwinner: orange-pi-3: Enable ethernet",
    "url": "https://lore.kernel.org/r/20231220203537.83479-3-jernej.skrabec@gmail.com",
-   "version": 5
+   "version": 5,
+   "versions": [
+    5
+   ]
   }
  },
  "62:arm64: dts: allwinner: orangepi-zero2/zero3: add mali-g31 opp table for devfreq": {
@@ -4857,7 +5126,10 @@
    "state": "new",
    "subject": "arm64: dts: allwinner: orangepi-zero2: Read the SPI NOR over two lines",
    "url": "https://lore.kernel.org/r/20261118-zero2-spi-nor-dual-read-v1-1-bcdcbf785be0@gmail.com",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "62:arm64: dts: allwinner: sun50i-a64-pinephone: add detailed ocv to capactiy conversion table": {
@@ -4923,7 +5195,10 @@
    "state": "new",
    "subject": "arm64: dts: allwinner: pinephone: Add power supply to stk3311",
    "url": "https://lore.kernel.org/r/20240414175716.958831-4-aren@peacevolution.org",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "62:arm64: dts: allwinner: sun50i-a64-pinephone: add reboot mode driver": {
@@ -5094,7 +5369,10 @@
    "state": "new",
    "subject": "arm64: allwinner: dts: a64: pinetab: switch LCD panel to production one",
    "url": "https://lore.kernel.org/r/20201107125043.2222367-1-icenowy@aosc.io",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "62:arm64: dts: allwinner: sun50i-a64-pinetab: enable rtl8723cs bluetooth": {
@@ -5220,7 +5498,10 @@
    "state": "accepted",
    "subject": "arm64: dts: allwinner: sun55i-a523: Add LED controller",
    "url": "https://lore.kernel.org/r/20260302152724.3197587-3-wens@kernel.org",
-   "version": 2
+   "version": 2,
+   "versions": [
+    2
+   ]
   }
  },
  "62:arm64: dts: allwinner: sun55i-t527-avaota-a1: enable spi lcd": {
@@ -5232,7 +5513,7 @@
   "asked": "2026-12-02",
   "hash": "a0522e31202a05d0fa4cd451754a046822b5feec",
   "hit": {
-   "date": "2026-03-02",
+   "date": "2026-02-27",
    "dts": {
     "diff": "diff --git a/arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dts b/arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dts\nindex 7c24121de88f..474354fbfcec 100644\n--- a/arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dts\n+++ b/arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dts\n@@ -403,6 +403,21 @@ &rtc {\n \tassigned-clock-rates = <32768>;\n };\n \n+&spi0  {\n+\tpinctrl-names = \"default\";\n+\tpinctrl-0 = <&spi0_pj_pins>, <&spi0_cs0_pj_pin>,\n+\t\t    <&spi0_hold_pj_pin>, <&spi0_wp_pj_pin>;\n+\tstatus = \"okay\";\n+\n+\tnand@0 {\n+\t\tcompatible = \"spi-nand\";\n+\t\treg = <0>;\n+\t\tspi-max-frequency = <100000000>;\n+\t\tspi-rx-bus-width = <4>;\n+\t\tspi-tx-bus-width = <4>;\n+\t};\n+};\n+\n &uart0 {\n \tpinctrl-names = \"default\";\n \tpinctrl-0 = <&uart0_pb_pins>;\n",
     "files": [
@@ -5263,10 +5544,14 @@
     "version": 2
    },
    "series": "arm64: allwinner: sun55i-t527: avaota-a1: Add SPI NAND",
-   "state": "accepted",
+   "state": "superseded",
    "subject": "arm64: dts: allwinner: sun55i-t527: avaota-a1: Add SPI NAND",
-   "url": "https://lore.kernel.org/r/20260302153559.3199783-4-wens@kernel.org",
-   "version": 2
+   "url": "https://lore.kernel.org/r/20260227175157.2339758-4-wens@kernel.org",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
   }
  },
  "62:arm64: dts: allwinner: sun55i: add spi controllers": {
@@ -5307,7 +5592,10 @@
    "state": "accepted",
    "subject": "arm64: dts: allwinner: sun55i: Add SPI controllers",
    "url": "https://lore.kernel.org/r/20251221110513.1850535-4-wens@kernel.org",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "62:arm64: dts: allwinner: sun55i: add thermal sensors": {
@@ -5348,7 +5636,10 @@
    "state": "new",
    "subject": "arm64: dts: allwinner: sun55i: add thermal sensors",
    "url": "https://lore.kernel.org/r/20260913145527.18148-6-iuncuim@gmail.com",
-   "version": 6
+   "version": 6,
+   "versions": [
+    6
+   ]
   }
  },
  "62:arm64: dts: allwinner: t527-orangepi-4a: enable pcie combophy": {
@@ -5380,7 +5671,10 @@
    "state": "accepted",
    "subject": "arm64: dts: allwinner: t527: avaota-a1: enable second Ethernet port",
    "url": "https://lore.kernel.org/r/20250923140247.2622602-6-wens@kernel.org",
-   "version": 7
+   "version": 7,
+   "versions": [
+    7
+   ]
   }
  },
  "62:arm64: dts: allwinner: t527: avaota-a1: enable wifi and bluetooth": {
@@ -5426,7 +5720,10 @@
    "state": "accepted",
    "subject": "arm64: dts: allwinner: t527: orangepi-4a: Enable SPI-NOR flash",
    "url": "https://lore.kernel.org/r/20251221110513.1850535-5-wens@kernel.org",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "62:arm64: dts: broadcom: bcm2712-rpi.dtsi: add light dmas": {
@@ -5512,7 +5809,10 @@
    "state": "new",
    "subject": "arm64: dts: rockchip: rk356x: Fix PCIe register map and ranges",
    "url": "https://lore.kernel.org/r/20221107130157.1425882-1-megi@xff.cz",
-   "version": 3
+   "version": 3,
+   "versions": [
+    3
+   ]
   }
  },
  "62:arm64: dts: rp1: declare the pio interrupts": {
@@ -5583,7 +5883,10 @@
    "state": "new",
    "subject": "arm64: dts: sun50i-a64-pinephone: Add front/back cameras",
    "url": "https://lore.kernel.org/r/20240123214729.2852346-1-andrej.skvortzov@gmail.com",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "62:arm64: dts: sun50i-a64-pinephone: add interrupt pin for wifi": {
@@ -5634,7 +5937,10 @@
    "state": "new",
    "subject": "arm64: dts: allwinner: pinephone: Add power supply to stk3311",
    "url": "https://lore.kernel.org/r/20240414175716.958831-4-aren@peacevolution.org",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "62:arm64: dts: sun50i-a64-pinephone: add reboot mode driver": {
@@ -6214,7 +6520,10 @@
    "state": "mainlined",
    "subject": "arm64: dts: qcom: Add AYN QCS8550 Common",
    "url": "https://lore.kernel.org/r/20260727-ayn-qcs8550-v9-3-e3db456e10e5@gmail.com",
-   "version": 9
+   "version": 9,
+   "versions": [
+    9
+   ]
   }
  },
  "92:arm64: dts: qcom: add ayn thor": {
@@ -6261,7 +6570,10 @@
    "state": "mainlined",
    "subject": "arm64: dts: qcom: Add AYN Thor",
    "url": "https://lore.kernel.org/r/20260727-ayn-qcs8550-v9-6-e3db456e10e5@gmail.com",
-   "version": 9
+   "version": 9,
+   "versions": [
+    9
+   ]
   }
  },
  "92:arm64: dts: qcom: add device tree for xiaoxin pad pro 12.6": {
@@ -6357,7 +6669,10 @@
    "state": "mainlined",
    "subject": "arm64: dts: qcom: ipq9574: add reset to SDHC",
    "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "92:arm64: dts: qcom: ipq9574: add secure wcss nodes": {
@@ -6423,7 +6738,10 @@
    "state": "rejected",
    "subject": "arm64: dts: qcom: ipq9574: Use 'usb-phy' for node names",
    "url": "https://lore.kernel.org/r/20251209160755.3878878-1-mr.nuke.me@gmail.com",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "92:arm64: dts: qcom: kodiak: mark venus/iris video accelerator as dma-coherent": {
@@ -6484,7 +6802,10 @@
    "state": "changes-requested",
    "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Align reserved-memory with latest firmware map",
    "url": "https://lore.kernel.org/r/20260407-dragon-q6a-feat-fixes-v1-9-14aca49dde3d@radxa.com",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "92:arm64: dts: qcom: qcs6490-radxa-dragon-q6a: corrected gpio_27 label": {
@@ -6525,7 +6846,10 @@
    "state": "changes-requested",
    "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Correct GPIO_27 label",
    "url": "https://lore.kernel.org/r/20260407-dragon-q6a-feat-fixes-v1-7-14aca49dde3d@radxa.com",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "92:arm64: dts: qcom: qcs6490-radxa-dragon-q6a: enable ufs controller": {
@@ -6566,7 +6890,10 @@
    "state": "changes-requested",
    "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Enable UFS controller",
    "url": "https://lore.kernel.org/r/20260407-dragon-q6a-feat-fixes-v1-2-14aca49dde3d@radxa.com",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "92:arm64: dts: qcom: qcs6490-radxa-dragon-q6a: enable usb 3.0 and hdmi ports": {
@@ -6607,7 +6934,10 @@
    "state": "changes-requested",
    "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Enable USB 3.0 and HDMI ports",
    "url": "https://lore.kernel.org/r/20260407-dragon-q6a-feat-fixes-v1-3-14aca49dde3d@radxa.com",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "92:arm64: dts: qcom: qcs6490-radxa-dragon-q6a: remove qspi to make it managed by trustzone": {
@@ -6648,7 +6978,10 @@
    "state": "changes-requested",
    "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Drop QSPI node and reserve its pins",
    "url": "https://lore.kernel.org/r/20260407-dragon-q6a-feat-fixes-v1-6-14aca49dde3d@radxa.com",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "92:arm64: dts: qcom: qcs6490-radxa-dragon-q6a: switch to use iris hfi gen2 firmware": {
@@ -6699,7 +7032,10 @@
    "state": "changes-requested",
    "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Use board-specific CDSP firmware",
    "url": "https://lore.kernel.org/r/20260407-dragon-q6a-feat-fixes-v1-5-14aca49dde3d@radxa.com",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "92:arm64: dts: qcom: radxa-dragon-q6a: add hardware version detection": {
@@ -6765,7 +7101,10 @@
    "state": "changes-requested",
    "subject": "arm64: dts: qcom: kodiak: Mark secondary USB controller as wakeup source",
    "url": "https://lore.kernel.org/r/20260407-dragon-q6a-feat-fixes-v1-8-14aca49dde3d@radxa.com",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "92:arm64: dts: qcom: sc7280: describe the mbi functionality in gic-v3": {
@@ -6885,7 +7224,10 @@
    "state": "superseded",
    "subject": "arm64: dts: qcom: sm8250-xiaomi-elish: label the WiFi node",
    "url": "https://lore.kernel.org/r/20260730-sm8250-xiaomi-enuma-v1-3-ed6d8fb99668@dawidwrobel.com",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "92:arm64: dts: qcom: sm8250-xiaomi-elish: add pin setting for touchscreen": {
@@ -7001,7 +7343,10 @@
    "state": "mainlined",
    "subject": "arm64: dts: qcom: sm8550: Add UART15",
    "url": "https://lore.kernel.org/r/20260212-sm8550-uart15-v3-1-b90405f94bec@gmail.com",
-   "version": 3
+   "version": 3,
+   "versions": [
+    3
+   ]
   }
  },
  "92:arm64: dts: qcom: sm8550: describe gpu_cc power plumbing requirements": {
@@ -7042,7 +7387,10 @@
    "state": "changes-requested",
    "subject": "arm64: dts: qcom: sm8550: Describe GPU_CC power plumbing requirements",
    "url": "https://lore.kernel.org/r/20250728-topic-gpucc_power_plumbing-v1-22-09c2480fe3e6@oss.qualcomm.com",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "92:arm64: dts: qcom: sm8550: update eas properties": {
@@ -7083,7 +7431,10 @@
    "state": "mainlined",
    "subject": "arm64: dts: qcom: sm8550: Update EAS properties",
    "url": "https://lore.kernel.org/r/20260128-sm8550-eas-v1-1-fb80615bed5c@gmail.com",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "92:dt-bindings: clock: qcom: gcc-sm8450: add missing power-domains property": {
@@ -7112,7 +7463,10 @@
    "state": "superseded",
    "subject": "dt-bindings: clock: qcom: gcc-sm8450: Add missing power-domains property",
    "url": "https://lore.kernel.org/r/20260424-topic-sm8x50-tie-gcc-to-cx-v1-1-4b6e09d532ce@linaro.org",
-   "version": 1
+   "version": 1,
+   "versions": [
+    1
+   ]
   }
  },
  "92:dts: qcom: sm8550: add opp-acd-level": {
