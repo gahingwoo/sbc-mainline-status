@@ -1,0 +1,58 @@
+# J7200 feature map, derived from the kernel at v7.3 by `python -m sbcml derive --emit`:
+# each SoC node's kind from its binding, the nodes it needs from its phys,
+# iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
+
+soc: j7200
+title: J7200
+root_compatible:
+- ti,j7200
+- ti,j7200-evm
+derived: true
+features:
+- id: ethernet
+  name: Ethernet (SoC MAC)
+  name_zh: 以太网 (SoC MAC)
+  any_of:
+  - - mcu_cpsw
+  - - /bus@100000/bus@28380000/ethernet@46000000/cpts@3d000
+  - - /bus@100000/bus@30000000/cpts@310d0000
+  - - cpsw0
+  - - /bus@100000/ethernet@c000000/cpts@3d000
+- id: pcie
+  name: PCIe
+  name_zh: PCIe
+  requires:
+  - pcie1_rc
+  - serdes0
+- id: spi_flash
+  name: SPI flash
+  name_zh: SPI Flash
+  board_node:
+    compatible_re: ^jedec,spi-nor$
+- id: usbc_pd
+  name: USB-C power delivery
+  name_zh: USB-C 供电协商
+  board_node:
+    name_re: ^(usb-typec|typec|tcpc)@
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+    match: any
+    compatible_re: ^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$
+- id: thermal
+  name: Thermal sensor
+  name_zh: 温度传感
+  requires:
+  - wkup_vtm0
+- id: adc
+  name: ADC
+  name_zh: ADC
+  requires:
+  - /bus@100000/bus@28380000/tscadc@40200000/adc
+- id: rng
+  name: Hardware RNG
+  name_zh: 硬件随机数
+  requires:
+  - rng

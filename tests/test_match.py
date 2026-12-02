@@ -107,3 +107,12 @@ class MakerLine(unittest.TestCase):
         r = match_boards(inv, main, {}, ["*"], {})
         self.assertEqual(r["rpi4b"]["tier"], "m")
         self.assertEqual(r["rpi4b"]["dts_all"], ["broadcom/bcm2711-rpi-4-b.dts", "broadcom/bcm2712-rpi-5-b.dts"])
+
+
+class OtherChipName(unittest.TestCase):
+    def test_pocketbeagle2_named_for_its_exact_chip(self):
+        main = {"ti/k3-am62-pocketbeagle2.dts": ["beagle,am62-pocketbeagle2", "ti,am625"]}
+        inv = {"pocketbeagle2": board("pocketbeagle2", BOARD_NAME="PocketBeagle 2", BOARD_VENDOR="beagleboard",
+                                      BOARDFAMILY="k3-beagle", BOOT_FDT_FILE="ti/k3-am6232-pocketbeagle2.dtb")}
+        r = match_boards(inv, main, {}, ["*"], {})
+        self.assertEqual((r["pocketbeagle2"]["dts"], r["pocketbeagle2"]["tier"]), ("ti/k3-am62-pocketbeagle2.dts", "1p"))

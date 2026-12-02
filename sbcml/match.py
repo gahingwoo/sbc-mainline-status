@@ -56,6 +56,8 @@ ARMBIAN_FAMILIES = {
     "broadcom": {"bcm2711"},
     # filogic: Banana Pi R4 and the like; genio: Radxa NIO 12L (mt7623 is 32-bit)
     "mediatek": {"filogic", "genio"},
+    # k3: TI's own kernel (SK and EVM boards); k3-beagle: BeagleBoard's
+    "ti": {"k3", "k3-beagle"},
     "allwinner": {"sun50iw1", "sun50iw2", "sun50iw6", "sun50iw9", "sun50iw9-bpi",
                   "sun55iw3", "sun55iw3-syterkit", "sun60iw2"},
 }
@@ -280,7 +282,11 @@ def match_boards(inv: dict, mainline: dict[str, list[str]], overrides: dict, soc
         # Armbian's own regex can swallow a trailing comment:
         #   rockchip/rk3588-nanopc-t6-lts.dtb" # As opposed to "rockchip/...
         fdt = str(v.get("BOOT_FDT_FILE", "") or "").split('"')[0].strip()
-        model = soc_re.sub("", _stem(fdt)) if fdt and soc_re.match(_stem(fdt)) else None
+        # the board part of Armbian's file name; a chip name mainline never
+        # uses (k3-am6232 for mainline's k3-am62) by the general pattern
+        gen = re.match(SOC_RE.pattern + "-", _stem(fdt)) if fdt else None
+        model = (soc_re.sub("", _stem(fdt)) if fdt and soc_re.match(_stem(fdt))
+                 else _stem(fdt)[gen.end():] if gen else None)
         rec = {"board_name": v.get("BOARD_NAME"), "support": info["BOARD_SUPPORT_LEVEL"],
                "bootconfig_seen": v.get("BOOTCONFIG"),
                "branches": info["BOARD_POSSIBLE_BRANCHES"], "maintainers": info.get("BOARD_MAINTAINERS", []),

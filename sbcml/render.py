@@ -687,7 +687,7 @@ def e(s) -> str:
     return html.escape("" if s is None else str(s), quote=True)
 
 
-BRANCH_ORDER = ["edge", "current", "vendor", "legacy"]
+BRANCH_ORDER = ["edge", "current", "vendor", "vendor-edge", "vendor-rt", "legacy"]
 
 
 def branch_key(b: str) -> tuple:

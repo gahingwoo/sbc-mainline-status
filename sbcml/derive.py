@@ -372,7 +372,7 @@ def run_derive(root: Path, cache: Path) -> int:
     latest release and say how close the derived maps come."""
     import json
     from .judge import covers, load_cache, specific_roots
-    from .build import is_sbc
+    from .build import is_sbc, soc_of
     tags, data = load_cache(cache)
     tag = tags[-1]
     latest = data[tag]
@@ -509,6 +509,8 @@ def soc_nodes(boards: list[dict]) -> set[str]:
 
 
 FAMILY_RE = re.compile(r"^(?:(?:meson|amlogic)-([a-z0-9]+)|(bcm\d{4})|(mt\d{4}[a-z]?)|k3-([a-z]+\d+[a-z0-9]*))-")
+# vendors whose tree names do not say the chip plainly: group by SoC compatible
+BY_SOC_COMPAT = {"ti"}
 # a vendor directory's compatible prefix where it differs from the directory
 COMPAT_PREFIX = {"broadcom": "brcm"}
 
@@ -519,24 +521,31 @@ def run_emit(root: Path, cache: Path, vendor: str) -> int:
     meson-g12b-*), written to features/<family>.yaml. A family's map
     applies to the root compatibles only its boards carry."""
     from .judge import load_cache
-    from .build import is_sbc
+    from .build import is_sbc, soc_of
     tags, data = load_cache(cache)
     tag = tags[-1]
     latest = data[tag]
     idx = bindings_index(bindings_checkout(root / "work/bindings", tag))
     K.checkout(root / "work/linux", tag)
     fams: dict[str, list[str]] = {}
+    alias: dict[str, set] = {}  # the other names a family's trees use (AM68 for J721S2)
     for dts, b in latest["boards"].items():
         m = FAMILY_RE.match(Path(dts).stem)
         if dts.startswith(vendor + "/") and m and is_sbc(b):
-            fams.setdefault(m.group(1) or m.group(2) or m.group(3) or m.group(4), []).append(dts)
+            fam = m.group(1) or m.group(2) or m.group(3) or m.group(4)
+            if vendor in BY_SOC_COMPAT:
+                # TI names one chip several ways (k3-am62-, k3-am625-,
+                # k3-am6254atl- are all ti,am625): the SoC compatible groups
+                fam = soc_of(b["root_compatible"], fam)
+            fams.setdefault(fam, []).append(dts)
+            alias.setdefault(fam, set()).add(m.group(1) or m.group(2) or m.group(3) or m.group(4))
     prefix = COMPAT_PREFIX.get(vendor, vendor)
     vend = {f: {c for d in ds for c in latest["boards"][d]["root_compatible"] if c.startswith(prefix + ",")} for f, ds in fams.items()}
     for fam, dtss in sorted(fams.items()):
         others = set().union(*(v for f, v in vend.items() if f != fam))
         roots = sorted(vend[fam] - others)
         chips = sorted({c.split(",", 1)[1].upper() for c in roots if re.fullmatch(rf"{vendor},[sat]\d{{3,4}}[a-z]*\d*", c)})
-        title = " / ".join([fam.upper()] + chips)
+        title = " / ".join([fam.upper()] + chips + sorted(a.upper() for a in alias.get(fam, set()) - {fam}))
         soc_paths = soc_nodes([latest["boards"][d]["nodes"] for d in dtss])
         trees = []
         for dts in sorted(dtss):

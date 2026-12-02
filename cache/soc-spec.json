@@ -2875,7 +2875,31 @@
     }
    ]
   },
+  "mediatek/mt6755-evb.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "mediatek/mt6779-evb.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
   "mediatek/mt6795-evb.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "mediatek/mt6797-evb.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "mediatek/mt6797-x20-dev.dts": {
    "ethernet": [],
    "pcie": [],
    "usb2": [],
@@ -9693,9 +9717,2075 @@
      "speed": null
     }
    ]
+  },
+  "ti/k3-am62-lp-sk.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am62-pocketbeagle2.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000/cpts@3d000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "peripheral",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am625-beagleplay.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "peripheral",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am625-phyboard-lyra-rdk.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am625-sk.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am625-tqma62xx-mba62xx.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am625-var-som-symphony.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am625-verdin-nonwifi-dahlia.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am625-verdin-nonwifi-dev.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am625-verdin-nonwifi-ivy.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am625-verdin-nonwifi-mallow.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am625-verdin-nonwifi-yavia.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am625-verdin-nonwifi-zinnia.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am625-verdin-wifi-dahlia.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am625-verdin-wifi-dev.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am625-verdin-wifi-ivy.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am625-verdin-wifi-mallow.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am625-verdin-wifi-yavia.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am625-verdin-wifi-zinnia.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am6254atl-sk.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am62a7-phyboard-lyra-rdk.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am62a7-sk.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am62d2-evm.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am62l3-beaglebadge.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am62l3-evm.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/dwc3-usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am62p5-sk.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am62p5-var-som-symphony.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am62p5-verdin-nonwifi-dahlia.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am62p5-verdin-nonwifi-dev.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am62p5-verdin-nonwifi-ivy.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am62p5-verdin-nonwifi-mallow.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am62p5-verdin-nonwifi-yavia.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am62p5-verdin-nonwifi-zinnia.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am62p5-verdin-wifi-dahlia.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am62p5-verdin-wifi-dev.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am62p5-verdin-wifi-ivy.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am62p5-verdin-wifi-mallow.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am62p5-verdin-wifi-yavia.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am62p5-verdin-wifi-zinnia.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/usb@f910000/usb@31100000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am642-evm.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/cpts@39000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/ethernet@8000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30000000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30000000/iep@2f000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30080000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30080000/iep@2f000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": 2,
+     "lanes": 1,
+     "node": "/bus@f4000/pcie@f102000"
+    }
+   ],
+   "usb2": [],
+   "usb3": []
+  },
+  "ti/k3-am642-hummingboard-t-pcie.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/cpts@39000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/ethernet@8000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30000000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30000000/iep@2f000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30080000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30080000/iep@2f000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": 2,
+     "lanes": 1,
+     "node": "/bus@f4000/pcie@f102000"
+    }
+   ],
+   "usb2": [],
+   "usb3": []
+  },
+  "ti/k3-am642-hummingboard-t-usb3.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/cpts@39000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/ethernet@8000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30000000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30000000/iep@2f000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30080000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30080000/iep@2f000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "ti/k3-am642-hummingboard-t.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/cpts@39000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/ethernet@8000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30000000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30000000/iep@2f000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30080000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30080000/iep@2f000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "ti/k3-am642-phyboard-electra-rdk.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/cpts@39000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/ethernet@8000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30000000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30000000/iep@2f000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30080000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30080000/iep@2f000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "ti/k3-am642-sk.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/cpts@39000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/ethernet@8000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30000000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30000000/iep@2f000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30080000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30080000/iep@2f000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "ti/k3-am642-tqma64xxl-mbax4xxl.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/cpts@39000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/ethernet@8000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30000000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30000000/iep@2f000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30080000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f4000/icssg@30080000/iep@2f000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "ti/k3-am6528-iot2050-basic-pg2.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@28380000/ethernet@46000000/cpts@3d000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@30800000/cpts@310d0000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b000000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b000000/iep@2f000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b100000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b100000/iep@2f000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b200000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b200000/iep@2f000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": 2,
+     "lanes": 1,
+     "node": "/bus@100000/pcie@5600000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@100000/dwc3@4000000",
+     "role": "host",
+     "speed": "super-speed"
+    },
+    {
+     "node": "/bus@100000/dwc3@4020000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am6528-iot2050-basic.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@28380000/ethernet@46000000/cpts@3d000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@30800000/cpts@310d0000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b000000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b000000/iep@2f000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b100000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b100000/iep@2f000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b200000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b200000/iep@2f000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": 2,
+     "lanes": 1,
+     "node": "/bus@100000/pcie@5600000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@100000/dwc3@4000000",
+     "role": "host",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@100000/dwc3@4020000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am654-base-board.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@28380000/ethernet@46000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@30800000/cpts@310d0000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b000000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b000000/iep@2f000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b100000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b100000/iep@2f000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b200000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b200000/iep@2f000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@100000/dwc3@4000000/usb@10000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@100000/dwc3@4020000",
+     "role": "otg",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am6548-iot2050-advanced-m2.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@28380000/ethernet@46000000/cpts@3d000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@30800000/cpts@310d0000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b000000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b000000/iep@2f000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b100000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b100000/iep@2f000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b200000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b200000/iep@2f000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": 2,
+     "lanes": 2,
+     "node": "/bus@100000/pcie@5500000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@100000/dwc3@4000000",
+     "role": "host",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@100000/dwc3@4020000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am6548-iot2050-advanced-pg2.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@28380000/ethernet@46000000/cpts@3d000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@30800000/cpts@310d0000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b000000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b000000/iep@2f000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b100000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b100000/iep@2f000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b200000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b200000/iep@2f000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": 2,
+     "lanes": 1,
+     "node": "/bus@100000/pcie@5600000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@100000/dwc3@4000000",
+     "role": "host",
+     "speed": "super-speed"
+    },
+    {
+     "node": "/bus@100000/dwc3@4020000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am6548-iot2050-advanced-sm.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@28380000/ethernet@46000000/cpts@3d000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@30800000/cpts@310d0000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b000000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b000000/iep@2f000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b100000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b100000/iep@2f000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b200000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b200000/iep@2f000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": 2,
+     "lanes": 1,
+     "node": "/bus@100000/pcie@5500000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@100000/dwc3@4000000",
+     "role": "host",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@100000/dwc3@4020000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am6548-iot2050-advanced.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@28380000/ethernet@46000000/cpts@3d000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@30800000/cpts@310d0000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b000000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b000000/iep@2f000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b100000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b100000/iep@2f000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b200000/iep@2e000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/icssg@b200000/iep@2f000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": 2,
+     "lanes": 1,
+     "node": "/bus@100000/pcie@5600000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@100000/dwc3@4000000",
+     "role": "host",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/bus@100000/dwc3@4020000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am67a-beagley-ai.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-am68-phyboard-izar.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@28380000/ethernet@46000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@30000000/cpts@310d0000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/ethernet@c200000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": 3,
+     "lanes": 1,
+     "node": "/bus@100000/pcie@2910000"
+    }
+   ],
+   "usb2": [],
+   "usb3": []
+  },
+  "ti/k3-am68-sk-base-board.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@28380000/ethernet@46000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@30000000/cpts@310d0000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/ethernet@c200000/cpts@3d000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": 3,
+     "lanes": 2,
+     "node": "/bus@100000/pcie@2910000"
+    }
+   ],
+   "usb2": [],
+   "usb3": []
+  },
+  "ti/k3-am69-aquila-clover.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@28380000/ethernet@46000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@30000000/cpts@310d0000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/ethernet@c000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/ethernet@c200000/cpts@3d000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": 3,
+     "lanes": 2,
+     "node": "/bus@100000/pcie@2900000"
+    },
+    {
+     "gen": 3,
+     "lanes": 2,
+     "node": "/bus@100000/pcie@2910000"
+    },
+    {
+     "gen": 3,
+     "lanes": 1,
+     "node": "/bus@100000/pcie@2920000"
+    },
+    {
+     "gen": 3,
+     "lanes": 1,
+     "node": "/bus@100000/pcie@2930000"
+    }
+   ],
+   "usb2": [],
+   "usb3": []
+  },
+  "ti/k3-am69-aquila-dev.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@28380000/ethernet@46000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@30000000/cpts@310d0000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/ethernet@c000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/ethernet@c200000/cpts@3d000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": 3,
+     "lanes": 2,
+     "node": "/bus@100000/pcie@2900000"
+    },
+    {
+     "gen": 3,
+     "lanes": 2,
+     "node": "/bus@100000/pcie@2910000"
+    },
+    {
+     "gen": 3,
+     "lanes": 1,
+     "node": "/bus@100000/pcie@2920000"
+    },
+    {
+     "gen": 3,
+     "lanes": 1,
+     "node": "/bus@100000/pcie@2930000"
+    }
+   ],
+   "usb2": [],
+   "usb3": []
+  },
+  "ti/k3-am69-sk.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@28380000/ethernet@46000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@30000000/cpts@310d0000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/ethernet@c000000/cpts@3d000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/ethernet@c200000/cpts@3d000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": 3,
+     "lanes": 4,
+     "node": "/bus@100000/pcie@2900000"
+    },
+    {
+     "gen": 3,
+     "lanes": 2,
+     "node": "/bus@100000/pcie@2910000"
+    },
+    {
+     "gen": 3,
+     "lanes": 1,
+     "node": "/bus@100000/pcie@2930000"
+    }
+   ],
+   "usb2": [],
+   "usb3": []
+  },
+  "ti/k3-j7200-common-proc-board.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@28380000/ethernet@46000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@30000000/cpts@310d0000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/ethernet@c000000/cpts@3d000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": 3,
+     "lanes": 2,
+     "node": "/bus@100000/pcie@2910000"
+    }
+   ],
+   "usb2": [],
+   "usb3": []
+  },
+  "ti/k3-j721e-beagleboneai64.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@28380000/ethernet@46000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@30000000/cpts@310d0000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/ethernet@c000000/cpts@3d000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": 3,
+     "lanes": 2,
+     "node": "/bus@100000/pcie@2910000"
+    }
+   ],
+   "usb2": [],
+   "usb3": []
+  },
+  "ti/k3-j721e-common-proc-board.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@28380000/ethernet@46000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@30000000/cpts@310d0000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/ethernet@c000000/cpts@3d000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": 3,
+     "lanes": 1,
+     "node": "/bus@100000/pcie@2900000"
+    },
+    {
+     "gen": 3,
+     "lanes": 2,
+     "node": "/bus@100000/pcie@2910000"
+    },
+    {
+     "gen": 3,
+     "lanes": 2,
+     "node": "/bus@100000/pcie@2920000"
+    }
+   ],
+   "usb2": [],
+   "usb3": []
+  },
+  "ti/k3-j721e-sk.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@28380000/ethernet@46000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@30000000/cpts@310d0000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/ethernet@c000000/cpts@3d000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": 3,
+     "lanes": 1,
+     "node": "/bus@100000/pcie@2900000"
+    },
+    {
+     "gen": 3,
+     "lanes": 2,
+     "node": "/bus@100000/pcie@2910000"
+    }
+   ],
+   "usb2": [],
+   "usb3": []
+  },
+  "ti/k3-j721s2-common-proc-board.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@28380000/ethernet@46000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@30000000/cpts@310d0000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/ethernet@c200000/cpts@3d000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": 3,
+     "lanes": 1,
+     "node": "/bus@100000/pcie@2910000"
+    }
+   ],
+   "usb2": [],
+   "usb3": []
+  },
+  "ti/k3-j722s-evm.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@f0000/ethernet@8000000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": 3,
+     "lanes": 1,
+     "node": "/bus@f0000/pcie@f102000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@f0000/usb@f900000/usb@31000000",
+     "role": "otg",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "ti/k3-j742s2-evm.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@28380000/ethernet@46000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@30000000/cpts@310d0000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/ethernet@c000000/cpts@3d000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/ethernet@c200000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": 3,
+     "lanes": 4,
+     "node": "/bus@100000/pcie@2900000"
+    },
+    {
+     "gen": 3,
+     "lanes": 2,
+     "node": "/bus@100000/pcie@2910000"
+    }
+   ],
+   "usb2": [],
+   "usb3": []
+  },
+  "ti/k3-j784s4-evm.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@28380000/ethernet@46000000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/bus@30000000/cpts@310d0000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/ethernet@c000000/cpts@3d000"
+    },
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/bus@100000/ethernet@c200000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": 3,
+     "lanes": 4,
+     "node": "/bus@100000/pcie@2900000"
+    },
+    {
+     "gen": 3,
+     "lanes": 2,
+     "node": "/bus@100000/pcie@2910000"
+    }
+   ],
+   "usb2": [],
+   "usb3": []
   }
  },
- "code": "6143f153e8e9",
+ "code": "06d60e7f8d78",
  "socs": {
   "a1": {
    "a1": {
@@ -10199,6 +12289,561 @@
     "npu": null,
     "pcie": [],
     "present": []
+   }
+  },
+  "am625": {
+   "am625": {
+    "board": "ti/k3-am62-lp-sk.dts",
+    "boards": 20,
+    "cache": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/l2-cache0",
+      "size": 524288
+     }
+    ],
+    "count": {
+     "camera": {
+      "count": 1,
+      "nodes": [
+       "/bus@f0000/ticsi2rx@30102000"
+      ]
+     },
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/bus@f0000/ethernet@8000000"
+      ]
+     },
+     "mmc": {
+      "count": 3,
+      "nodes": [
+       "/bus@f0000/mmc@fa00000",
+       "/bus@f0000/mmc@fa10000",
+       "/bus@f0000/mmc@fa20000"
+      ]
+     },
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+       "/bus@f0000/dwc3-usb@f910000/usb@31100000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "max_mhz": 1250,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "camera",
+     "display",
+     "ethernet",
+     "gpu",
+     "mmc",
+     "phy",
+     "rng",
+     "spi_flash",
+     "thermal",
+     "usb3"
+    ]
+   }
+  },
+  "am62a7": {
+   "am62a7": {
+    "board": "ti/k3-am62a7-phyboard-lyra-rdk.dts",
+    "boards": 2,
+    "cache": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/l2-cache0",
+      "size": 524288
+     }
+    ],
+    "count": {
+     "camera": {
+      "count": 1,
+      "nodes": [
+       "/bus@f0000/ticsi2rx@30102000/csi-bridge@30101000"
+      ]
+     },
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/bus@f0000/ethernet@8000000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/bus@f0000/mmc@fa00000",
+       "/bus@f0000/mmc@fa10000"
+      ]
+     },
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+       "/bus@f0000/dwc3-usb@f910000/usb@31100000"
+      ]
+     },
+     "venc": {
+      "count": 1,
+      "nodes": [
+       "/bus@f0000/jpeg-encoder@fd20000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "max_mhz": 1400,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "camera",
+     "display",
+     "ethernet",
+     "mmc",
+     "phy",
+     "rng",
+     "spi_flash",
+     "thermal",
+     "usb3",
+     "venc"
+    ]
+   }
+  },
+  "am62d2": {
+   "am62d2": {
+    "board": "ti/k3-am62d2-evm.dts",
+    "boards": 1,
+    "cache": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/l2-cache0",
+      "size": 524288
+     }
+    ],
+    "count": {
+     "camera": {
+      "count": 1,
+      "nodes": [
+       "/bus@f0000/ticsi2rx@30102000/csi-bridge@30101000"
+      ]
+     },
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/bus@f0000/ethernet@8000000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/bus@f0000/mmc@fa00000",
+       "/bus@f0000/mmc@fa10000"
+      ]
+     },
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+       "/bus@f0000/dwc3-usb@f910000/usb@31100000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "max_mhz": 1400,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "camera",
+     "display",
+     "ethernet",
+     "mmc",
+     "phy",
+     "rng",
+     "spi_flash",
+     "thermal",
+     "usb3"
+    ]
+   }
+  },
+  "am62l3": {
+   "am62l3": {
+    "board": "ti/k3-am62l3-beaglebadge.dts",
+    "boards": 2,
+    "cache": [
+     {
+      "core": "Cortex-A53",
+      "count": 2,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": "Cortex-A53",
+      "count": 2,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/l2-cache0",
+      "size": 262144
+     }
+    ],
+    "count": {
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/bus@f0000/mmc@fa00000",
+       "/bus@f0000/mmc@fa10000"
+      ]
+     },
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/bus@f0000/dwc3-usb@f900000/usb@31000000",
+       "/bus@f0000/dwc3-usb@f910000/usb@31100000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 2,
+      "max_mhz": 1250,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "mmc",
+     "phy",
+     "rng",
+     "thermal",
+     "usb3"
+    ]
+   }
+  },
+  "am62p5": {
+   "am62p5": {
+    "board": "ti/k3-am62p5-sk.dts",
+    "boards": 14,
+    "cache": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/l2-cache0",
+      "size": 524288
+     }
+    ],
+    "count": {
+     "camera": {
+      "count": 1,
+      "nodes": [
+       "/bus@f0000/ticsi2rx@30102000"
+      ]
+     },
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/bus@f0000/ethernet@8000000"
+      ]
+     },
+     "mmc": {
+      "count": 3,
+      "nodes": [
+       "/bus@f0000/mmc@fa00000",
+       "/bus@f0000/mmc@fa10000",
+       "/bus@f0000/mmc@fa20000"
+      ]
+     },
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/bus@f0000/usb@f900000/usb@31000000",
+       "/bus@f0000/usb@f910000/usb@31100000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "max_mhz": 1400,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "camera",
+     "ethernet",
+     "mmc",
+     "phy",
+     "rng",
+     "spi_flash",
+     "thermal",
+     "usb3"
+    ]
+   }
+  },
+  "am642": {
+   "am642": {
+    "board": "ti/k3-am642-evm.dts",
+    "boards": 7,
+    "cache": [
+     {
+      "core": "Cortex-A53",
+      "count": 2,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": "Cortex-A53",
+      "count": 2,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/l2-cache0",
+      "size": 262144
+     }
+    ],
+    "count": {
+     "ethernet": {
+      "count": 6,
+      "nodes": [
+       "/bus@f4000/cpts@39000000",
+       "/bus@f4000/ethernet@8000000",
+       "/bus@f4000/icssg@30000000/iep@2e000",
+       "/bus@f4000/icssg@30000000/iep@2f000",
+       "/bus@f4000/icssg@30080000/iep@2e000",
+       "/bus@f4000/icssg@30080000/iep@2f000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/bus@f4000/mmc@fa00000",
+       "/bus@f4000/mmc@fa10000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 2,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/bus@f4000/pcie@f102000"
+     }
+    ],
+    "present": [
+     "ethernet",
+     "mmc",
+     "pcie",
+     "phy",
+     "rng",
+     "spi_flash",
+     "thermal"
+    ]
+   }
+  },
+  "am654": {
+   "am654": {
+    "board": "ti/k3-am6528-iot2050-basic-pg2.dts",
+    "boards": 7,
+    "cache": [
+     {
+      "core": "Cortex-A53",
+      "count": 2,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": "Cortex-A53",
+      "count": 2,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/l2-cache0",
+      "size": 524288
+     }
+    ],
+    "count": {
+     "ethernet": {
+      "count": 8,
+      "nodes": [
+       "/bus@100000/bus@28380000/ethernet@46000000",
+       "/bus@100000/bus@30800000/cpts@310d0000",
+       "/bus@100000/icssg@b000000/iep@2e000",
+       "/bus@100000/icssg@b000000/iep@2f000",
+       "/bus@100000/icssg@b100000/iep@2e000",
+       "/bus@100000/icssg@b100000/iep@2f000",
+       "/bus@100000/icssg@b200000/iep@2e000",
+       "/bus@100000/icssg@b200000/iep@2f000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/bus@100000/mmc@4f80000",
+       "/bus@100000/mmc@4fa0000"
+      ]
+     },
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/bus@100000/dwc3@4000000",
+       "/bus@100000/dwc3@4020000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 2,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": null,
+      "node": "/bus@100000/pcie@5500000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/bus@100000/pcie@5600000"
+     }
+    ],
+    "present": [
+     "display",
+     "ethernet",
+     "gpu",
+     "mmc",
+     "pcie",
+     "phy",
+     "rng",
+     "spi_flash",
+     "thermal",
+     "usb3"
+    ]
    }
   },
   "axg": {
@@ -12166,6 +14811,576 @@
     ]
    }
   },
+  "j7200": {
+   "j7200": {
+    "board": "ti/k3-j7200-common-proc-board.dts",
+    "boards": 1,
+    "cache": [
+     {
+      "core": "Cortex-A72",
+      "count": 2,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": "Cortex-A72",
+      "count": 2,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 49152
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/l2-cache0",
+      "size": 1048576
+     }
+    ],
+    "count": {
+     "ethernet": {
+      "count": 3,
+      "nodes": [
+       "/bus@100000/bus@28380000/ethernet@46000000",
+       "/bus@100000/bus@30000000/cpts@310d0000",
+       "/bus@100000/ethernet@c000000/cpts@3d000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/bus@100000/mmc@4f80000",
+       "/bus@100000/mmc@4fb0000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A72",
+      "count": 2,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/bus@100000/pcie@2910000"
+     }
+    ],
+    "present": [
+     "ethernet",
+     "mmc",
+     "pcie",
+     "phy",
+     "rng",
+     "spi_flash",
+     "thermal"
+    ]
+   }
+  },
+  "j721e": {
+   "j721e": {
+    "board": "ti/k3-j721e-beagleboneai64.dts",
+    "boards": 3,
+    "cache": [
+     {
+      "core": "Cortex-A72",
+      "count": 2,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": "Cortex-A72",
+      "count": 2,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 49152
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/l2-cache0",
+      "size": 1048576
+     }
+    ],
+    "count": {
+     "camera": {
+      "count": 2,
+      "nodes": [
+       "/bus@100000/ticsi2rx@4500000/csi-bridge@4504000",
+       "/bus@100000/ticsi2rx@4510000/csi-bridge@4514000"
+      ]
+     },
+     "ethernet": {
+      "count": 3,
+      "nodes": [
+       "/bus@100000/bus@28380000/ethernet@46000000",
+       "/bus@100000/bus@30000000/cpts@310d0000",
+       "/bus@100000/ethernet@c000000/cpts@3d000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/bus@100000/mmc@4f80000",
+       "/bus@100000/mmc@4fb0000"
+      ]
+     },
+     "ufs": {
+      "count": 1,
+      "nodes": [
+       "/bus@100000/ufs-wrapper@4e80000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A72",
+      "count": 2,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/bus@100000/pcie@2900000"
+     },
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/bus@100000/pcie@2910000"
+     },
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/bus@100000/pcie@2920000"
+     }
+    ],
+    "present": [
+     "camera",
+     "display",
+     "dsi",
+     "ethernet",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "rng",
+     "spi_flash",
+     "thermal",
+     "ufs"
+    ]
+   }
+  },
+  "j721s2": {
+   "j721s2": {
+    "board": "ti/k3-am68-phyboard-izar.dts",
+    "boards": 3,
+    "cache": [
+     {
+      "core": "Cortex-A72",
+      "count": 2,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": "Cortex-A72",
+      "count": 2,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 49152
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/l2-cache0",
+      "size": 1048576
+     }
+    ],
+    "count": {
+     "camera": {
+      "count": 2,
+      "nodes": [
+       "/bus@100000/ticsi2rx@4500000/csi-bridge@4504000",
+       "/bus@100000/ticsi2rx@4510000/csi-bridge@4514000"
+      ]
+     },
+     "dsi": {
+      "count": 1,
+      "nodes": [
+       "/bus@100000/dsi@4800000"
+      ]
+     },
+     "ethernet": {
+      "count": 3,
+      "nodes": [
+       "/bus@100000/bus@28380000/ethernet@46000000",
+       "/bus@100000/bus@30000000/cpts@310d0000",
+       "/bus@100000/ethernet@c200000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/bus@100000/mmc@4f80000",
+       "/bus@100000/mmc@4fb0000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A72",
+      "count": 2,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/bus@100000/pcie@2910000"
+     }
+    ],
+    "present": [
+     "camera",
+     "display",
+     "dsi",
+     "ethernet",
+     "gpu",
+     "mmc",
+     "pcie",
+     "phy",
+     "rng",
+     "spi_flash",
+     "thermal"
+    ]
+   }
+  },
+  "j722s": {
+   "j722s": {
+    "board": "ti/k3-am67a-beagley-ai.dts",
+    "boards": 2,
+    "cache": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/l2-cache0",
+      "size": 524288
+     }
+    ],
+    "count": {
+     "camera": {
+      "count": 4,
+      "nodes": [
+       "/bus@f0000/ticsi2rx@30102000/csi-bridge@30101000",
+       "/bus@f0000/ticsi2rx@30122000/csi-bridge@30121000",
+       "/bus@f0000/ticsi2rx@30142000/csi-bridge@30141000",
+       "/bus@f0000/ticsi2rx@30162000/csi-bridge@30161000"
+      ]
+     },
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/bus@f0000/ethernet@8000000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/bus@f0000/mmc@fa00000",
+       "/bus@f0000/mmc@fa10000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/bus@f0000/usb@f900000/usb@31000000"
+      ]
+     },
+     "venc": {
+      "count": 1,
+      "nodes": [
+       "/bus@f0000/jpeg-encoder@fd20000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/bus@f0000/pcie@f102000"
+     }
+    ],
+    "present": [
+     "camera",
+     "ethernet",
+     "mmc",
+     "pcie",
+     "phy",
+     "rng",
+     "spi_flash",
+     "thermal",
+     "usb3",
+     "venc"
+    ]
+   }
+  },
+  "j742s2": {
+   "j742s2": {
+    "board": "ti/k3-j742s2-evm.dts",
+    "boards": 1,
+    "cache": [
+     {
+      "core": "Cortex-A72",
+      "count": 4,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": "Cortex-A72",
+      "count": 4,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 49152
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/l2-cache0",
+      "size": 2097152
+     }
+    ],
+    "count": {
+     "camera": {
+      "count": 3,
+      "nodes": [
+       "/bus@100000/ticsi2rx@4500000/csi-bridge@4504000",
+       "/bus@100000/ticsi2rx@4510000/csi-bridge@4514000",
+       "/bus@100000/ticsi2rx@4520000/csi-bridge@4524000"
+      ]
+     },
+     "dsi": {
+      "count": 2,
+      "nodes": [
+       "/bus@100000/dsi@4800000",
+       "/bus@100000/i2c@2040000/bridge-dsi-edp@2c"
+      ]
+     },
+     "ethernet": {
+      "count": 4,
+      "nodes": [
+       "/bus@100000/bus@28380000/ethernet@46000000",
+       "/bus@100000/bus@30000000/cpts@310d0000",
+       "/bus@100000/ethernet@c000000/cpts@3d000",
+       "/bus@100000/ethernet@c200000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/bus@100000/mmc@4f80000",
+       "/bus@100000/mmc@4fb0000"
+      ]
+     },
+     "ufs": {
+      "count": 1,
+      "nodes": [
+       "/bus@100000/ufs-wrapper@4e80000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A72",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 4,
+      "node": "/bus@100000/pcie@2900000"
+     },
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/bus@100000/pcie@2910000"
+     }
+    ],
+    "present": [
+     "camera",
+     "display",
+     "dsi",
+     "ethernet",
+     "mmc",
+     "pcie",
+     "phy",
+     "rng",
+     "spi_flash",
+     "thermal",
+     "ufs"
+    ]
+   }
+  },
+  "j784s4": {
+   "j784s4": {
+    "board": "ti/k3-am69-aquila-clover.dts",
+    "boards": 4,
+    "cache": [
+     {
+      "core": "Cortex-A72",
+      "count": 8,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 32768
+     },
+     {
+      "core": "Cortex-A72",
+      "count": 8,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 49152
+     },
+     {
+      "core": null,
+      "count": 2,
+      "level": "L2",
+      "node": "/l2-cache0",
+      "size": 2097152
+     }
+    ],
+    "count": {
+     "camera": {
+      "count": 3,
+      "nodes": [
+       "/bus@100000/ticsi2rx@4500000/csi-bridge@4504000",
+       "/bus@100000/ticsi2rx@4510000/csi-bridge@4514000",
+       "/bus@100000/ticsi2rx@4520000/csi-bridge@4524000"
+      ]
+     },
+     "dsi": {
+      "count": 1,
+      "nodes": [
+       "/bus@100000/dsi@4800000"
+      ]
+     },
+     "ethernet": {
+      "count": 4,
+      "nodes": [
+       "/bus@100000/bus@28380000/ethernet@46000000",
+       "/bus@100000/bus@30000000/cpts@310d0000",
+       "/bus@100000/ethernet@c000000",
+       "/bus@100000/ethernet@c200000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/bus@100000/mmc@4f80000",
+       "/bus@100000/mmc@4fb0000"
+      ]
+     },
+     "ufs": {
+      "count": 1,
+      "nodes": [
+       "/bus@100000/ufs-wrapper@4e80000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A72",
+      "count": 8,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/bus@100000/pcie@2900000"
+     },
+     {
+      "gen": 3,
+      "lanes": 2,
+      "node": "/bus@100000/pcie@2910000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/bus@100000/pcie@2920000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/bus@100000/pcie@2930000"
+     }
+    ],
+    "present": [
+     "camera",
+     "display",
+     "dsi",
+     "ethernet",
+     "mmc",
+     "pcie",
+     "phy",
+     "rng",
+     "spi_flash",
+     "thermal",
+     "ufs"
+    ]
+   }
+  },
   "mt2712": {
    "mt2712": {
     "board": "mediatek/mt2712-evb.dts",
@@ -12220,6 +15435,52 @@
     ]
    }
   },
+  "mt6755": {
+   "mt6755": {
+    "board": "mediatek/mt6755-evb.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {},
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 8,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": []
+   }
+  },
+  "mt6779": {
+   "mt6779": {
+    "board": "mediatek/mt6779-evb.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {},
+    "cpu": [
+     {
+      "core": "Cortex-A55",
+      "count": 6,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     },
+     {
+      "core": "Cortex-A75",
+      "count": 2,
+      "max_mhz": null,
+      "node": "/cpus/cpu@6"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": []
+   }
+  },
   "mt6795": {
    "mt6795": {
     "board": "mediatek/mt6795-evb.dts",
@@ -12266,6 +15527,32 @@
      "mmc",
      "phy"
     ]
+   }
+  },
+  "mt6797": {
+   "mt6797": {
+    "board": "mediatek/mt6797-evb.dts",
+    "boards": 2,
+    "cache": [],
+    "count": {},
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 8,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     },
+     {
+      "core": "Cortex-A72",
+      "count": 2,
+      "max_mhz": null,
+      "node": "/cpus/cpu@200"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": []
    }
   },
   "mt7622": {
