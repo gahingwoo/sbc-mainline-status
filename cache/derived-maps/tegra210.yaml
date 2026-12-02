@@ -1,0 +1,89 @@
+# TEGRA210 feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# each SoC node's kind from its binding, the nodes it needs from its phys,
+# iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
+
+soc: tegra210
+title: TEGRA210
+root_compatible:
+- nvidia,darcy
+- nvidia,p2371-0000
+- nvidia,p2371-2180
+- nvidia,p2571
+- nvidia,p2894-0050-a08
+- nvidia,p3450-0000
+- nvidia,p3541-0000
+- nvidia,tegra210
+derived: true
+features:
+- id: dsi
+  name: MIPI DSI
+  name_zh: MIPI DSI
+  any_of:
+  - - dsia
+  - - dsib
+- id: gpu
+  name: GPU
+  name_zh: GPU
+  any_of:
+  - - /gpu@57000000
+  - - /host1x@50000000/nvdec@54480000
+  - - /host1x@50000000/nvenc@544c0000
+  - - /host1x@50000000/nvjpg@54380000
+    - dpaux
+- id: sata
+  name: SATA
+  name_zh: SATA
+  requires:
+  - /sata@70020000
+  - padctl
+- id: usb3
+  name: USB 3
+  name_zh: USB 3
+  requires:
+  - /usb@70090000
+  - padctl
+- id: usb2
+  name: USB 2 host
+  name_zh: USB 2 主机
+  any_of:
+  - - /usb@7d000000
+  - - /usb@7d004000
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - /mmc@700b0600
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - /mmc@700b0000
+- id: sdio_wifi
+  name: SDIO
+  name_zh: SDIO
+  requires:
+  - /mmc@700b0400
+  flags:
+  - needs_firmware
+- id: spi_flash
+  name: SPI flash
+  name_zh: SPI Flash
+  board_node:
+    compatible_re: ^jedec,spi-nor$
+- id: usbc_pd
+  name: USB-C power delivery
+  name_zh: USB-C 供电协商
+  board_node:
+    name_re: ^(usb-typec|typec|tcpc)@
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+    match: any
+    compatible_re: ^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$
+- id: thermal
+  name: Thermal sensor
+  name_zh: 温度传感
+  requires:
+  - soctherm

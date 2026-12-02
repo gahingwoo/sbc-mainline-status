@@ -1,0 +1,97 @@
+# J742S2 feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# each SoC node's kind from its binding, the nodes it needs from its phys,
+# iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
+
+soc: j742s2
+title: J742S2
+root_compatible:
+- ti,j742s2
+- ti,j742s2-evm
+derived: true
+features:
+- id: dsi
+  name: MIPI DSI
+  name_zh: MIPI DSI
+  any_of:
+  - - dsi0
+    - mhdp
+    - dss
+    - dphy_tx0
+    - serdes4
+  - - bridge_dsi_edp
+- id: camera
+  name: Camera
+  name_zh: 摄像头
+  any_of:
+  - - ti_csi2rx0
+  - - cdns_csi2rx0
+    - dphy0
+  - - ti_csi2rx1
+  - - cdns_csi2rx1
+    - dphy1
+  - - ti_csi2rx2
+  - - cdns_csi2rx2
+    - dphy2
+- id: ethernet
+  name: Ethernet (SoC MAC)
+  name_zh: 以太网 (SoC MAC)
+  any_of:
+  - - mcu_cpsw
+  - - /bus@100000/bus@28380000/ethernet@46000000/cpts@3d000
+  - - /bus@100000/bus@30000000/cpts@310d0000
+  - - main_cpsw0
+  - - /bus@100000/ethernet@c000000/cpts@3d000
+  - - main_cpsw1
+  - - /bus@100000/ethernet@c200000/cpts@3d000
+- id: pcie
+  name: PCIe
+  name_zh: PCIe
+  any_of:
+  - - pcie0_rc
+    - serdes1
+  - - pcie1_rc
+    - serdes0
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - main_sdhci0
+- id: ufs
+  name: UFS
+  name_zh: UFS
+  any_of:
+  - - ufs_wrapper
+  - - /bus@100000/ufs-wrapper@4e80000/ufs@4e84000
+- id: spi_flash
+  name: SPI flash
+  name_zh: SPI Flash
+  board_node:
+    compatible_re: ^jedec,spi-nor$
+- id: usbc_pd
+  name: USB-C power delivery
+  name_zh: USB-C 供电协商
+  board_node:
+    name_re: ^(usb-typec|typec|tcpc)@
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+    match: any
+    compatible_re: ^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$
+- id: thermal
+  name: Thermal sensor
+  name_zh: 温度传感
+  requires:
+  - wkup_vtm0
+- id: adc
+  name: ADC
+  name_zh: ADC
+  any_of:
+  - - /bus@100000/bus@28380000/tscadc@40200000/adc
+  - - /bus@100000/bus@28380000/tscadc@40210000/adc
+- id: rng
+  name: Hardware RNG
+  name_zh: 硬件随机数
+  requires:
+  - rng

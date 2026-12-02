@@ -1,0 +1,121 @@
+# G12B / A311D / S922X feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# each SoC node's kind from its binding, the nodes it needs from its phys,
+# iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
+
+soc: g12b
+title: G12B / A311D / S922X
+root_compatible:
+- amlogic,a311d
+- amlogic,g12b
+- amlogic,s922x
+derived: true
+features:
+- id: hdmi
+  name: HDMI output
+  name_zh: HDMI 显示
+  requires:
+  - hdmi_tx
+  - vpu
+- id: dsi
+  name: MIPI DSI
+  name_zh: MIPI DSI
+  requires:
+  - mipi_dsi
+  - mipi_dphy
+  - vpu
+- id: gpu
+  name: GPU (Mali (Bifrost))
+  name_zh: GPU (Mali (Bifrost))
+  requires:
+  - mali
+- id: vdec
+  name: Video decode
+  name_zh: 视频解码
+  requires:
+  - vdec
+  flags:
+  - needs_userspace
+- id: npu
+  name: NPU
+  name_zh: NPU
+  requires:
+  - npu
+  flags:
+  - needs_userspace
+- id: ethernet
+  name: Ethernet (SoC MAC)
+  name_zh: 以太网 (SoC MAC)
+  requires:
+  - ethmac
+- id: pcie
+  name: PCIe
+  name_zh: PCIe
+  requires:
+  - pcie
+  - usb3_pcie_phy
+- id: usb3
+  name: USB 3
+  name_zh: USB 3
+  requires:
+  - dwc3
+- id: usb_otg
+  name: USB OTG
+  name_zh: USB OTG
+  requires:
+  - dwc2
+  - usb2_phy1
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - sd_emmc_c
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - sd_emmc_b
+- id: sdio_wifi
+  name: SDIO
+  name_zh: SDIO
+  requires:
+  - sd_emmc_a
+  flags:
+  - needs_firmware
+- id: spi_flash
+  name: SPI flash
+  name_zh: SPI Flash
+  board_node:
+    compatible_re: ^jedec,spi-nor$
+- id: usbc_pd
+  name: USB-C power delivery
+  name_zh: USB-C 供电协商
+  board_node:
+    name_re: ^(usb-typec|typec|tcpc)@
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+    match: any
+    compatible_re: ^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$
+- id: thermal
+  name: Thermal sensor
+  name_zh: 温度传感
+  any_of:
+  - - cpu_temp
+  - - ddr_temp
+- id: adc
+  name: ADC
+  name_zh: ADC
+  requires:
+  - saradc
+- id: audio_codec
+  name: Audio codec (SoC)
+  name_zh: 音频编解码 (SoC)
+  requires:
+  - toacodec
+- id: rng
+  name: Hardware RNG
+  name_zh: 硬件随机数
+  requires:
+  - hwrng

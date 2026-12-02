@@ -546,7 +546,7 @@ def emit_map(soc: str, title: str, roots: list[str], derived: list[dict], tree: 
         if kind in FLAGS:
             f["flags"] = FLAGS[kind]
         feats.append(f)
-    head = (f"# {title} feature map, derived from the kernel at {tag} by `python -m sbcml derive --emit`:\n"
+    head = (f"# {title} feature map, derived from the kernel at {tag} in CI (sbcml/derive.py):\n"
             f"# each SoC node's kind from its binding, the nodes it needs from its phys,\n"
             f"# iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.\n\n")
     return head + yaml.safe_dump({"soc": soc, "title": title, "root_compatible": roots, "derived": True, "features": feats},
@@ -568,23 +568,17 @@ BY_SOC_COMPAT = {"ti", "freescale", "qcom"}
 COMPAT_PREFIX = {"broadcom": ("brcm",), "freescale": ("fsl", "nxp")}
 
 
-def run_emit(root: Path, cache: Path, vendor: str) -> int:
-    """`python -m sbcml derive --emit amlogic`: one derived map per SoC
-    family of a vendor directory (the family is the dts name's prefix,
-    meson-g12b-*), written to features/<family>.yaml. A family's map
-    applies to the root compatibles only its boards carry."""
-    from .judge import load_cache
+def families(latest: dict, vendor: str, skip: set[str]) -> list[dict]:
+    """One derived map per SoC family of a vendor directory (the family is
+    the dts name's prefix, meson-g12b-*; TI, NXP and Qualcomm by SoC
+    compatible), over its boards not in skip. A family's map applies to the
+    root compatibles only its boards carry."""
     from .build import is_sbc, soc_of
-    tags, data = load_cache(cache)
-    tag = tags[-1]
-    latest = data[tag]
-    idx = bindings_index(bindings_checkout(root / "work/bindings", tag))
-    K.checkout(root / "work/linux", tag)
     fams: dict[str, list[str]] = {}
     alias: dict[str, set] = {}  # the other names a family's trees use (AM68 for J721S2)
     for dts, b in latest["boards"].items():
         m = FAMILY_RE.match(Path(dts).stem)
-        if not dts.startswith(vendor + "/") or not is_sbc(b):
+        if not dts.startswith(vendor + "/") or not is_sbc(b) or dts in skip:
             continue
         if vendor in BY_SOC_COMPAT:
             # TI names one chip several ways (k3-am62-, k3-am625-,
@@ -604,23 +598,19 @@ def run_emit(root: Path, cache: Path, vendor: str) -> int:
             alias.setdefault(fam, set()).add(next(g for g in m.groups() if g))
     prefixes = tuple(p + "," for p in COMPAT_PREFIX.get(vendor, (vendor,)))
     vend = {f: {c for d in ds for c in latest["boards"][d]["root_compatible"] if c.startswith(prefixes)} for f, ds in fams.items()}
+    out = []
     for fam, dtss in sorted(fams.items()):
         others = set().union(*(v for f, v in vend.items() if f != fam))
         roots = sorted(vend[fam] - others)
         chips = sorted({c.split(",", 1)[1].upper() for c in roots if re.fullmatch(rf"{vendor},[sat]\d{{3,4}}[a-z]*\d*", c)})
         title = " / ".join([fam.upper()] + chips + sorted(a.upper() for a in alias.get(fam, set()) - {fam}))
-        soc_paths = soc_nodes([latest["boards"][d]["nodes"] for d in dtss])
-        trees = []
-        for dts in sorted(dtss):
-            try:
-                trees.append(tree_links(compile_blob(root / "work/linux", root / "work/linux/arch/arm64/boot/dts" / dts)))
-            except subprocess.CalledProcessError:
-                continue
-        derived = derive_soc(soc_paths, trees, idx)
-        out = root / "features" / f"{fam}.yaml"
-        out.write_text(emit_map(fam, title, roots, derived, trees[0], tag))
-        print(f"{fam:6} {len(dtss):3} boards  roots {roots}  -> {out.name}: "
-              f"{', '.join(sorted({d['kind'] for d in derived}))}")
+        out.append({"fam": fam, "title": title, "roots": roots, "boards": sorted(dtss)})
+    return out
+
+
+def run_emit(root: Path, cache: Path, vendor: str) -> int:
+    """`python -m sbcml derive --emit`: derive the maps now, as CI does."""
+    update(root, cache, force=True)
     return 0
 
 
@@ -640,40 +630,48 @@ def _group(rc: list[str]) -> tuple[str, str] | None:
     return re.sub(r"[^a-z0-9]+", "-", plain[-1].split(",", 1)[1]), plain[-1]
 
 
-def update(root: Path, cache: Path) -> None:
-    """cache/derived-maps/: a derived map for each SoC whose boards no map
-    covers, at the newest release, unless they are current. A map written
-    into features/ takes the SoC over (its boards are then covered) and the
-    derived one goes."""
+def update(root: Path, cache: Path, force: bool = False) -> None:
+    """cache/derived-maps/: a map derived from the kernel at the newest
+    release for every SoC that no map in features/ covers, unless they are
+    current. A map written into features/ takes its SoC over (its boards are
+    then covered) and the derived one goes."""
     import hashlib
     import json
     from .build import is_sbc
+    from .cli import VENDORS
     from .judge import DERIVED_MAPS, load_cache
     out = root / DERIVED_MAPS
     tags, data = load_cache(cache)
     tag = tags[-1]
     latest = data[tag]
     claimed: set[str] = set()
-    for f in sorted((root / "features").glob("*.yaml")):
-        r = yaml.safe_load(f.read_text())["root_compatible"]
-        claimed |= set([r] if isinstance(r, str) else r) - {"*"}
-    groups: dict[str, dict] = {}
-    for dts, b in sorted(latest["boards"].items()):
-        if not is_sbc(b) or any(c in claimed for c in b["root_compatible"]):
-            continue
-        g = _group(b["root_compatible"])
-        if g:
-            e = groups.setdefault(g[0], {"roots": set(), "boards": []})
-            e["roots"].add(g[1])
-            e["boards"].append(dts)
-    hand = {p.stem for p in (root / "features").glob("*.yaml")}
+    hand = set()
     h = hashlib.sha256(Path(__file__).read_bytes())
     for f in sorted((root / "features").glob("*.yaml")):
+        fm = yaml.safe_load(f.read_text())
+        if fm.get("derived"):
+            continue  # an old derived map left in features/: derived here now
+        hand.add(fm["soc"])
+        r = fm["root_compatible"]
+        claimed |= set([r] if isinstance(r, str) else r) - {"*"}
         h.update(f.name.encode() + f.read_bytes())
-    key = {"tag": tag, "code": h.hexdigest()[:12], "groups": {k: v["boards"] for k, v in sorted(groups.items())}}
+    skip = {d for d, b in latest["boards"].items() if any(c in claimed for c in b["root_compatible"])}
+    groups = [g for v in VENDORS for g in families(latest, v, skip)]
+    # a SoC no vendor's naming knows yet: by its SoC compatible
+    left: dict[str, dict] = {}
+    done = skip | {d for g in groups for d in g["boards"]}
+    for dts, b in sorted(latest["boards"].items()):
+        if is_sbc(b) and dts not in done and (g := _group(b["root_compatible"])):
+            e = left.setdefault(g[0], {"fam": g[0], "title": g[0].upper(), "roots": set(), "boards": []})
+            e["roots"].add(g[1])
+            e["boards"].append(dts)
+    groups += [{**g, "roots": sorted(g["roots"])} for g in left.values()]
+    for g in groups:
+        g["soc"] = g["fam"] if g["fam"] not in hand else f"{g['fam']}-derived"
+    key = {"tag": tag, "code": h.hexdigest()[:12], "maps": {g["soc"]: g["boards"] for g in sorted(groups, key=lambda g: g["soc"])}}
     index = out / "index.json"
     try:
-        if json.loads(index.read_text()) == key:
+        if not force and json.loads(index.read_text()) == key:
             return
     except (OSError, ValueError):
         pass
@@ -683,7 +681,7 @@ def update(root: Path, cache: Path) -> None:
     if groups:
         K.checkout(root / "work/linux", tag)
         idx = bindings_index(bindings_checkout(root / "work/bindings", tag))
-    for fam, g in sorted(groups.items()):
+    for g in sorted(groups, key=lambda g: g["soc"]):
         trees = []
         for dts in g["boards"]:
             try:
@@ -693,8 +691,5 @@ def update(root: Path, cache: Path) -> None:
         if not trees:
             continue  # the generic map judges these boards meanwhile
         derived = derive_soc(soc_nodes([latest["boards"][d]["nodes"] for d in g["boards"]]), trees, idx)
-        soc = fam if fam not in hand else f"{fam}-derived"
-        text = emit_map(soc, fam.upper(), sorted(g["roots"]), derived, trees[0], tag)
-        text = text.replace("by `python -m sbcml derive --emit`", "in CI, as no map in features/ covers it")
-        (out / f"{soc}.yaml").write_text(text)
+        (out / f"{g['soc']}.yaml").write_text(emit_map(g["soc"], g["title"], g["roots"], derived, trees[0], tag))
     index.write_text(json.dumps(key, indent=1, sort_keys=True) + "\n")

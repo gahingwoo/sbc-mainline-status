@@ -78,9 +78,10 @@ T = {
         "pt_release": "Merged in mainline {tag}", "pt_release_list": "Merged in mainline {tag} (as posted in v{v})", "pt_next_list": "Merged in linux-next ({tag}, as posted in v{v})", "pt_release_file": "Mainline {tag} has this file, in another form",
         "pt_next": "Merged in linux-next ({tag})", "pt_next_file": "linux-next ({tag}) has this file, in another form",
         "pt_list": "On the list: v{v}, patchwork state {state}, last activity {date}", "pt_none": "Only in Armbian", "opt_none": "Only in OpenWrt",
-        "pt_reworded": "posted under the subject “{s}”", "pt_carried": "the copy carried here is v{mine}'s",
-        "pt_files": "in v{v} the patch touching the same files is “{s}”; the copy carried here is v{mine}'s",
-        "pt_gone": "the series is at v{v} ({date}) without this patch; the copy carried here is v{mine}'s",
+        "pt_reworded": "posted under the subject “{s}”", "pt_carried": "the copy carried here {mine}",
+        "pt_files": "in v{v} the patch touching the same files is “{s}”; the copy carried here {mine}",
+        "pt_gone": "the series is at v{v} ({date}) without this patch; the copy carried here {mine}",
+        "pt_same": "is the same as {vs}", "pt_subject_only": "has the subject of {vs}, with other changes", "pt_and": " and ",
         "pt_branch": "{branches} ({kernel})", "pt_count": "{n} patches",
         "vendor_notes": {"broadcom": "Most Raspberry Pi users run the Raspberry Pi kernel (github.com/raspberrypi/linux), not mainline; so does Armbian's Raspberry Pi image. This page is about mainline: what runs without that kernel. In the Raspberry Pi kernel's own trees display and GPU are off until the firmware applies the overlays config.txt names; Armbian's branches are judged with the overlays Armbian's config.txt loads on every model (vc4-kms-v3d, in the variant the firmware's overlay map picks for the chip)."},
         "drv_line": "Drivers: {items}.", "drv_item": "{what} {driver}", "drv_mesa": "Mesa {v} on for {model}", "drv_mesa_first": "Mesa {v} or earlier for {model}",
@@ -345,9 +346,10 @@ T = {
         "pt_release": "已合入主线 {tag}", "pt_release_list": "已合入主线 {tag}（列表上 v{v} 的版本）", "pt_next_list": "已合入 linux-next（{tag}，列表上 v{v} 的版本）", "pt_release_file": "主线 {tag} 有这个文件，内容不同",
         "pt_next": "已合入 linux-next（{tag}）", "pt_next_file": "linux-next（{tag}）有这个文件，内容不同",
         "pt_list": "在邮件列表上：v{v}，patchwork 状态 {state}，最后活动 {date}", "pt_none": "只在 Armbian 里", "opt_none": "只在 OpenWrt 里",
-        "pt_reworded": "列表上的标题是“{s}”", "pt_carried": "这里带的是 v{mine} 的版本",
-        "pt_files": "v{v} 里改动同样文件的是“{s}”；这里带的是 v{mine} 的版本",
-        "pt_gone": "系列已到 v{v}（{date}），其中没有这个补丁；这里带的是 v{mine} 的版本",
+        "pt_reworded": "列表上的标题是“{s}”", "pt_carried": "这里带的{mine}",
+        "pt_files": "v{v} 里改动同样文件的是“{s}”；这里带的{mine}",
+        "pt_gone": "系列已到 v{v}（{date}），其中没有这个补丁；这里带的{mine}",
+        "pt_same": "与 {vs} 内容相同", "pt_subject_only": "标题与 {vs} 相同，内容不同", "pt_and": "、",
         "pt_branch": "{branches}（{kernel}）", "pt_count": "{n} 个补丁",
         "vendor_notes": {"broadcom": "大多数树莓派用户用的是树莓派自己的内核（github.com/raspberrypi/linux），不是主线；Armbian 的树莓派镜像也用它。本页只看主线：不用那个内核时能用什么。树莓派内核自己的设备树里，显示和 GPU 默认是关的，要等固件叠加 config.txt 里写的 overlay 才打开；Armbian 各分支是叠上 Armbian 的 config.txt 对所有型号默认加载的 overlay 之后判定的（vc4-kms-v3d，按固件的 overlay 映射表选该芯片用的版本）。"},
         "drv_line": "驱动：{items}。", "drv_item": "{what} {driver}", "drv_mesa": "Mesa {v} 起支持 {model}", "drv_mesa_first": "Mesa {v} 或更早就支持 {model}",
@@ -2070,19 +2072,23 @@ class Site:
                 # version when it is there; second: how that differs from the
                 # copy carried here, as facts
                 now, mine_v = st.get("now"), st.get("version") or 1
+                vs = st.get("versions") or [mine_v]
+                # the versions whose content this copy has, or the one its subject matched
+                mine = t["pt_same" if st.get("match") == "content" else "pt_subject_only"].format(
+                    vs=t["pt_and"].join(f"v{v}" for v in vs))
                 cur = now or st
                 out = link(t["pt_list"].format(v=cur.get("version") or 1, state=cur.get("state") or "", date=cur.get("date") or ""), cur.get("url"))
                 note, url = "", None
                 if now is None and (st.get("latest") or {}).get("version"):
                     lt = st["latest"]
-                    note, url = t["pt_gone"].format(v=lt["version"], date=lt.get("date") or "", mine=mine_v), lt.get("url")
+                    note, url = t["pt_gone"].format(v=lt["version"], date=lt.get("date") or "", mine=mine), lt.get("url")
                 elif now and now.get("match") == "files":
-                    note = t["pt_files"].format(v=now["version"], s=now.get("name") or "", mine=mine_v)
+                    note = t["pt_files"].format(v=now["version"], s=now.get("name") or "", mine=mine)
                 elif now and _norm_subject(now.get("name") or "") != _norm_subject(p_subject):
                     note = t["pt_reworded"].format(s=now.get("name") or "")
-                elif now and now.get("version") != mine_v:
-                    note = t["pt_carried"].format(mine=mine_v)
-                if note and url is None and now and st.get("url") and now.get("version") != mine_v:
+                elif now and (now.get("version") not in vs or st.get("match") != "content"):
+                    note = t["pt_carried"].format(mine=mine)
+                if note and url is None and now and st.get("url") and now.get("version") not in vs:
                     url = st["url"]  # the copy carried here, on the list
                 return out + (f'<span class="meta">{link(note, url)}</span>' if note else "")
             return e(t["opt_none" if ow else "pt_none"])

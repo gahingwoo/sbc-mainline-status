@@ -1,11 +1,861 @@
 {
- "code": "fd6775ad12a5",
- "groups": {
+ "code": "ec72559d0f7f",
+ "maps": {
+  "a1": [
+   "amlogic/meson-a1-ad401.dts",
+   "amlogic/meson-a1-ad402.dts"
+  ],
+  "a4": [
+   "amlogic/amlogic-a4-a113l2-ba400.dts"
+  ],
+  "a5": [
+   "amlogic/amlogic-a5-a113x2-av400.dts"
+  ],
+  "a9": [
+   "amlogic/amlogic-a9-a311y3-by401.dts"
+  ],
+  "am625": [
+   "ti/k3-am62-lp-sk.dts",
+   "ti/k3-am62-pocketbeagle2.dts",
+   "ti/k3-am625-beagleplay.dts",
+   "ti/k3-am625-phyboard-lyra-rdk.dts",
+   "ti/k3-am625-sk.dts",
+   "ti/k3-am625-tqma62xx-mba62xx.dts",
+   "ti/k3-am625-var-som-symphony.dts",
+   "ti/k3-am625-verdin-nonwifi-dahlia.dts",
+   "ti/k3-am625-verdin-nonwifi-dev.dts",
+   "ti/k3-am625-verdin-nonwifi-ivy.dts",
+   "ti/k3-am625-verdin-nonwifi-mallow.dts",
+   "ti/k3-am625-verdin-nonwifi-yavia.dts",
+   "ti/k3-am625-verdin-nonwifi-zinnia.dts",
+   "ti/k3-am625-verdin-wifi-dahlia.dts",
+   "ti/k3-am625-verdin-wifi-dev.dts",
+   "ti/k3-am625-verdin-wifi-ivy.dts",
+   "ti/k3-am625-verdin-wifi-mallow.dts",
+   "ti/k3-am625-verdin-wifi-yavia.dts",
+   "ti/k3-am625-verdin-wifi-zinnia.dts",
+   "ti/k3-am6254atl-sk.dts"
+  ],
+  "am62a7": [
+   "ti/k3-am62a7-phyboard-lyra-rdk.dts",
+   "ti/k3-am62a7-sk.dts"
+  ],
+  "am62d2": [
+   "ti/k3-am62d2-evm.dts"
+  ],
+  "am62l3": [
+   "ti/k3-am62l3-beaglebadge.dts",
+   "ti/k3-am62l3-evm.dts"
+  ],
+  "am62p5": [
+   "ti/k3-am62p5-sk.dts",
+   "ti/k3-am62p5-var-som-symphony.dts",
+   "ti/k3-am62p5-verdin-nonwifi-dahlia.dts",
+   "ti/k3-am62p5-verdin-nonwifi-dev.dts",
+   "ti/k3-am62p5-verdin-nonwifi-ivy.dts",
+   "ti/k3-am62p5-verdin-nonwifi-mallow.dts",
+   "ti/k3-am62p5-verdin-nonwifi-yavia.dts",
+   "ti/k3-am62p5-verdin-nonwifi-zinnia.dts",
+   "ti/k3-am62p5-verdin-wifi-dahlia.dts",
+   "ti/k3-am62p5-verdin-wifi-dev.dts",
+   "ti/k3-am62p5-verdin-wifi-ivy.dts",
+   "ti/k3-am62p5-verdin-wifi-mallow.dts",
+   "ti/k3-am62p5-verdin-wifi-yavia.dts",
+   "ti/k3-am62p5-verdin-wifi-zinnia.dts"
+  ],
+  "am642": [
+   "ti/k3-am642-evm.dts",
+   "ti/k3-am642-hummingboard-t-pcie.dts",
+   "ti/k3-am642-hummingboard-t-usb3.dts",
+   "ti/k3-am642-hummingboard-t.dts",
+   "ti/k3-am642-phyboard-electra-rdk.dts",
+   "ti/k3-am642-sk.dts",
+   "ti/k3-am642-tqma64xxl-mbax4xxl.dts"
+  ],
+  "am654": [
+   "ti/k3-am6528-iot2050-basic-pg2.dts",
+   "ti/k3-am6528-iot2050-basic.dts",
+   "ti/k3-am654-base-board.dts",
+   "ti/k3-am6548-iot2050-advanced-m2.dts",
+   "ti/k3-am6548-iot2050-advanced-pg2.dts",
+   "ti/k3-am6548-iot2050-advanced-sm.dts",
+   "ti/k3-am6548-iot2050-advanced.dts"
+  ],
+  "apq8016": [
+   "qcom/apq8016-sbc.dts",
+   "qcom/apq8016-schneider-hmibsc.dts"
+  ],
+  "apq8096": [
+   "qcom/apq8096-db820c.dts",
+   "qcom/apq8096-ifc6640.dts",
+   "qcom/apq8096sg-db820c.dts"
+  ],
+  "axg": [
+   "amlogic/meson-axg-jethome-jethub-j100.dts",
+   "amlogic/meson-axg-jethome-jethub-j110-rev-2.dts",
+   "amlogic/meson-axg-jethome-jethub-j110-rev-3.dts",
+   "amlogic/meson-axg-s400.dts"
+  ],
+  "bcm2711": [
+   "broadcom/bcm2711-rpi-4-b.dts",
+   "broadcom/bcm2711-rpi-400.dts",
+   "broadcom/bcm2711-rpi-cm4-io.dts"
+  ],
+  "bcm2712": [
+   "broadcom/bcm2712-d-rpi-5-b.dts",
+   "broadcom/bcm2712-rpi-5-b.dts"
+  ],
+  "bcm2837": [
+   "broadcom/bcm2837-rpi-2-b.dts",
+   "broadcom/bcm2837-rpi-3-a-plus.dts",
+   "broadcom/bcm2837-rpi-3-b-plus.dts",
+   "broadcom/bcm2837-rpi-3-b.dts",
+   "broadcom/bcm2837-rpi-cm3-io3.dts",
+   "broadcom/bcm2837-rpi-zero-2-w.dts"
+  ],
+  "c3": [
+   "amlogic/amlogic-c3-c302x-aw409.dts",
+   "amlogic/amlogic-c3-c308l-aw419.dts"
+  ],
+  "eliza": [
+   "qcom/eliza-cqs-evk.dts"
+  ],
+  "g12a": [
+   "amlogic/meson-g12a-fbx8am.dts",
+   "amlogic/meson-g12a-radxa-zero.dts",
+   "amlogic/meson-g12a-sei510.dts",
+   "amlogic/meson-g12a-u200.dts",
+   "amlogic/meson-g12a-x96-max.dts"
+  ],
+  "g12b": [
+   "amlogic/meson-g12b-a311d-bananapi-m2s.dts",
+   "amlogic/meson-g12b-a311d-khadas-vim3.dts",
+   "amlogic/meson-g12b-a311d-libretech-cc.dts",
+   "amlogic/meson-g12b-bananapi-cm4-cm4io.dts",
+   "amlogic/meson-g12b-dreambox-one.dts",
+   "amlogic/meson-g12b-dreambox-two.dts",
+   "amlogic/meson-g12b-gsking-x.dts",
+   "amlogic/meson-g12b-gtking-pro.dts",
+   "amlogic/meson-g12b-gtking.dts",
+   "amlogic/meson-g12b-odroid-n2-plus.dts",
+   "amlogic/meson-g12b-odroid-n2.dts",
+   "amlogic/meson-g12b-odroid-n2l.dts",
+   "amlogic/meson-g12b-radxa-zero2.dts",
+   "amlogic/meson-g12b-s922x-bananapi-m2s.dts",
+   "amlogic/meson-g12b-s922x-khadas-vim3.dts",
+   "amlogic/meson-g12b-ugoos-am6.dts"
+  ],
+  "gxbb": [
+   "amlogic/meson-gxbb-kii-pro.dts",
+   "amlogic/meson-gxbb-nanopi-k2.dts",
+   "amlogic/meson-gxbb-nexbox-a95x.dts",
+   "amlogic/meson-gxbb-odroidc2.dts",
+   "amlogic/meson-gxbb-p200.dts",
+   "amlogic/meson-gxbb-p201.dts",
+   "amlogic/meson-gxbb-vega-s95-meta.dts",
+   "amlogic/meson-gxbb-vega-s95-pro.dts",
+   "amlogic/meson-gxbb-vega-s95-telos.dts",
+   "amlogic/meson-gxbb-wetek-hub.dts",
+   "amlogic/meson-gxbb-wetek-play2.dts"
+  ],
+  "gxl": [
+   "amlogic/meson-gxl-s805x-libretech-ac.dts",
+   "amlogic/meson-gxl-s805x-p241.dts",
+   "amlogic/meson-gxl-s805y-xiaomi-aquaman.dts",
+   "amlogic/meson-gxl-s905d-libretech-pc.dts",
+   "amlogic/meson-gxl-s905d-mecool-kii-pro.dts",
+   "amlogic/meson-gxl-s905d-p230.dts",
+   "amlogic/meson-gxl-s905d-p231.dts",
+   "amlogic/meson-gxl-s905d-phicomm-n1.dts",
+   "amlogic/meson-gxl-s905d-sml5442tw.dts",
+   "amlogic/meson-gxl-s905d-vero4k-plus.dts",
+   "amlogic/meson-gxl-s905w-jethome-jethub-j80.dts",
+   "amlogic/meson-gxl-s905w-p281.dts",
+   "amlogic/meson-gxl-s905w-tx3-mini.dts",
+   "amlogic/meson-gxl-s905x-hwacom-amazetv.dts",
+   "amlogic/meson-gxl-s905x-khadas-vim.dts",
+   "amlogic/meson-gxl-s905x-libretech-cc-v2.dts",
+   "amlogic/meson-gxl-s905x-libretech-cc.dts",
+   "amlogic/meson-gxl-s905x-nexbox-a95x.dts",
+   "amlogic/meson-gxl-s905x-p212.dts",
+   "amlogic/meson-gxl-s905x-vero4k.dts"
+  ],
+  "gxlx": [
+   "amlogic/meson-gxlx-s905l-p271.dts"
+  ],
+  "gxm": [
+   "amlogic/meson-gxm-gt1-ultimate.dts",
+   "amlogic/meson-gxm-khadas-vim2.dts",
+   "amlogic/meson-gxm-mecool-kiii-pro.dts",
+   "amlogic/meson-gxm-minix-neo-u9h.dts",
+   "amlogic/meson-gxm-nexbox-a1.dts",
+   "amlogic/meson-gxm-q200.dts",
+   "amlogic/meson-gxm-q201.dts",
+   "amlogic/meson-gxm-rbox-pro.dts",
+   "amlogic/meson-gxm-s912-libretech-pc.dts",
+   "amlogic/meson-gxm-tx9-pro.dts",
+   "amlogic/meson-gxm-ugoos-am3.dts",
+   "amlogic/meson-gxm-vega-s96.dts",
+   "amlogic/meson-gxm-wetek-core2.dts"
+  ],
+  "imx8dx": [
+   "freescale/imx8dx-colibri-aster.dts",
+   "freescale/imx8dx-colibri-eval-v3.dts",
+   "freescale/imx8dx-colibri-iris-v2.dts",
+   "freescale/imx8dx-colibri-iris.dts"
+  ],
+  "imx8dxl": [
+   "freescale/imx8dxl-evk.dts",
+   "freescale/imx8dxl-hummingboard-telematics.dts"
+  ],
+  "imx8dxp": [
+   "freescale/imx8dxp-tqma8xdp-mba8xx.dts",
+   "freescale/imx8dxp-tqma8xdps-mb-smarc-2.dts"
+  ],
+  "imx8mm": [
+   "freescale/imx8mm-beacon-kit.dts",
+   "freescale/imx8mm-data-modul-edm-sbc.dts",
+   "freescale/imx8mm-ddr4-evk.dts",
+   "freescale/imx8mm-emcon-avari.dts",
+   "freescale/imx8mm-emtop-baseboard.dts",
+   "freescale/imx8mm-evk.dts",
+   "freescale/imx8mm-evkb.dts",
+   "freescale/imx8mm-hummingboard-ripple.dts",
+   "freescale/imx8mm-icore-mx8mm-ctouch2.dts",
+   "freescale/imx8mm-icore-mx8mm-edimm2.2.dts",
+   "freescale/imx8mm-innocomm-wb15-evk.dts",
+   "freescale/imx8mm-iot-gateway.dts",
+   "freescale/imx8mm-kontron-bl-osm-s.dts",
+   "freescale/imx8mm-kontron-bl.dts",
+   "freescale/imx8mm-mx8menlo.dts",
+   "freescale/imx8mm-nitrogen-r2.dts",
+   "freescale/imx8mm-phg.dts",
+   "freescale/imx8mm-phyboard-polis-rdk.dts",
+   "freescale/imx8mm-phygate-tauri-l.dts",
+   "freescale/imx8mm-prt8mm.dts",
+   "freescale/imx8mm-tqma8mqml-mba8mx.dts",
+   "freescale/imx8mm-tx8m-1610-moduline-iv-306-d.dts",
+   "freescale/imx8mm-tx8m-1610-moduline-mini-111.dts",
+   "freescale/imx8mm-var-dart-sonata.dts",
+   "freescale/imx8mm-var-som-symphony-legacy.dts",
+   "freescale/imx8mm-var-som-symphony.dts",
+   "freescale/imx8mm-venice-gw71xx-0x.dts",
+   "freescale/imx8mm-venice-gw72xx-0x.dts",
+   "freescale/imx8mm-venice-gw73xx-0x.dts",
+   "freescale/imx8mm-venice-gw75xx-0x.dts",
+   "freescale/imx8mm-venice-gw7901.dts",
+   "freescale/imx8mm-venice-gw7902.dts",
+   "freescale/imx8mm-venice-gw7903.dts",
+   "freescale/imx8mm-venice-gw7904.dts",
+   "freescale/imx8mm-verdin-nonwifi-dahlia.dts",
+   "freescale/imx8mm-verdin-nonwifi-dev.dts",
+   "freescale/imx8mm-verdin-nonwifi-ivy.dts",
+   "freescale/imx8mm-verdin-nonwifi-mallow.dts",
+   "freescale/imx8mm-verdin-nonwifi-yavia.dts",
+   "freescale/imx8mm-verdin-nonwifi-zinnia.dts",
+   "freescale/imx8mm-verdin-wifi-dahlia.dts",
+   "freescale/imx8mm-verdin-wifi-dev.dts",
+   "freescale/imx8mm-verdin-wifi-ivy.dts",
+   "freescale/imx8mm-verdin-wifi-mallow.dts",
+   "freescale/imx8mm-verdin-wifi-yavia.dts",
+   "freescale/imx8mm-verdin-wifi-zinnia.dts"
+  ],
+  "imx8mn": [
+   "freescale/imx8mn-beacon-kit.dts",
+   "freescale/imx8mn-bsh-smm-s2.dts",
+   "freescale/imx8mn-bsh-smm-s2pro.dts",
+   "freescale/imx8mn-ddr3l-evk.dts",
+   "freescale/imx8mn-ddr4-evk.dts",
+   "freescale/imx8mn-dimonoff-gateway-evk.dts",
+   "freescale/imx8mn-evk.dts",
+   "freescale/imx8mn-rve-gateway.dts",
+   "freescale/imx8mn-solidsense-n8-compact.dts",
+   "freescale/imx8mn-tqma8mqnl-mba8mx.dts",
+   "freescale/imx8mn-var-som-symphony-legacy.dts",
+   "freescale/imx8mn-var-som-symphony.dts",
+   "freescale/imx8mn-venice-gw7902.dts",
+   "freescale/imx8mn-vhip4-evalboard-v1.dts",
+   "freescale/imx8mn-vhip4-evalboard-v2.dts"
+  ],
+  "imx8mp": [
+   "freescale/imx8mp-ab2.dts",
+   "freescale/imx8mp-aristainetos3-adpismarc.dts",
+   "freescale/imx8mp-aristainetos3-helios.dts",
+   "freescale/imx8mp-aristainetos3-proton2s.dts",
+   "freescale/imx8mp-beacon-kit.dts",
+   "freescale/imx8mp-cubox-m.dts",
+   "freescale/imx8mp-data-modul-edm-sbc.dts",
+   "freescale/imx8mp-debix-model-a.dts",
+   "freescale/imx8mp-debix-som-a-bmb-08.dts",
+   "freescale/imx8mp-dhcom-drc02.dts",
+   "freescale/imx8mp-dhcom-pdk2.dts",
+   "freescale/imx8mp-dhcom-pdk3.dts",
+   "freescale/imx8mp-dhcom-picoitx.dts",
+   "freescale/imx8mp-edm-g-wb.dts",
+   "freescale/imx8mp-evk.dts",
+   "freescale/imx8mp-frdm.dts",
+   "freescale/imx8mp-hummingboard-iiot.dts",
+   "freescale/imx8mp-hummingboard-mate.dts",
+   "freescale/imx8mp-hummingboard-pro.dts",
+   "freescale/imx8mp-hummingboard-pulse.dts",
+   "freescale/imx8mp-hummingboard-ripple.dts",
+   "freescale/imx8mp-icore-mx8mp-edimm2.2.dts",
+   "freescale/imx8mp-iota2-lumpy.dts",
+   "freescale/imx8mp-kontron-bl-osm-s.dts",
+   "freescale/imx8mp-kontron-smarc-eval-carrier.dts",
+   "freescale/imx8mp-libra-rdk-fpsc.dts",
+   "freescale/imx8mp-msc-sm2s-ep1.dts",
+   "freescale/imx8mp-navqp.dts",
+   "freescale/imx8mp-nitrogen-enc-carrier-board.dts",
+   "freescale/imx8mp-nitrogen-smarc-universal-board.dts",
+   "freescale/imx8mp-phyboard-pollux-rdk.dts",
+   "freescale/imx8mp-prt8ml.dts",
+   "freescale/imx8mp-skov-basic.dts",
+   "freescale/imx8mp-skov-revb-hdmi.dts",
+   "freescale/imx8mp-skov-revb-lt6.dts",
+   "freescale/imx8mp-skov-revb-mi1010ait-1cp1.dts",
+   "freescale/imx8mp-skov-revc-bd500.dts",
+   "freescale/imx8mp-skov-revc-hdmi.dts",
+   "freescale/imx8mp-skov-revc-jutouch-jt101tm023.dts",
+   "freescale/imx8mp-skov-revc-tian-g07017.dts",
+   "freescale/imx8mp-toradex-smarc-dev.dts",
+   "freescale/imx8mp-tqma8mpql-mba8mp-ras314.dts",
+   "freescale/imx8mp-tqma8mpql-mba8mpxl.dts",
+   "freescale/imx8mp-tqma8mpqs-mb-smarc-2.dts",
+   "freescale/imx8mp-tx8p-ml81-moduline-display-106.dts",
+   "freescale/imx8mp-ultra-mach-sbc.dts",
+   "freescale/imx8mp-var-dart-sonata.dts",
+   "freescale/imx8mp-var-som-symphony.dts",
+   "freescale/imx8mp-venice-gw71xx-2x.dts",
+   "freescale/imx8mp-venice-gw72xx-2x.dts",
+   "freescale/imx8mp-venice-gw73xx-2x.dts",
+   "freescale/imx8mp-venice-gw74xx.dts",
+   "freescale/imx8mp-venice-gw75xx-2x.dts",
+   "freescale/imx8mp-venice-gw82xx-2x.dts",
+   "freescale/imx8mp-verdin-nonwifi-dahlia.dts",
+   "freescale/imx8mp-verdin-nonwifi-dev.dts",
+   "freescale/imx8mp-verdin-nonwifi-ivy.dts",
+   "freescale/imx8mp-verdin-nonwifi-mallow.dts",
+   "freescale/imx8mp-verdin-nonwifi-yavia.dts",
+   "freescale/imx8mp-verdin-nonwifi-zinnia.dts",
+   "freescale/imx8mp-verdin-wifi-dahlia.dts",
+   "freescale/imx8mp-verdin-wifi-dev.dts",
+   "freescale/imx8mp-verdin-wifi-ivy.dts",
+   "freescale/imx8mp-verdin-wifi-mallow.dts",
+   "freescale/imx8mp-verdin-wifi-yavia.dts",
+   "freescale/imx8mp-verdin-wifi-zinnia.dts"
+  ],
+  "imx8mq": [
+   "freescale/imx8mq-evk.dts",
+   "freescale/imx8mq-hummingboard-pulse.dts",
+   "freescale/imx8mq-kontron-pitx-imx8m.dts",
+   "freescale/imx8mq-librem5-devkit.dts",
+   "freescale/imx8mq-nitrogen.dts",
+   "freescale/imx8mq-phanbell.dts",
+   "freescale/imx8mq-pico-pi.dts",
+   "freescale/imx8mq-thor96.dts",
+   "freescale/imx8mq-tqma8mq-mba8mx.dts",
+   "freescale/imx8mq-zii-ultra-rmb3.dts",
+   "freescale/imx8mq-zii-ultra-zest.dts"
+  ],
+  "imx8qm": [
+   "freescale/imx8qm-apalis-eval-v1.2.dts",
+   "freescale/imx8qm-apalis-eval.dts",
+   "freescale/imx8qm-apalis-ixora-v1.1.dts",
+   "freescale/imx8qm-apalis-v1.1-eval-v1.2.dts",
+   "freescale/imx8qm-apalis-v1.1-eval.dts",
+   "freescale/imx8qm-apalis-v1.1-ixora-v1.1.dts",
+   "freescale/imx8qm-apalis-v1.1-ixora-v1.2.dts",
+   "freescale/imx8qm-mek.dts",
+   "freescale/imx8qm-tqma8qm-mba8x.dts",
+   "freescale/imx8qm-var-som-symphony.dts"
+  ],
+  "imx8qp": [
+   "freescale/imx8qp-apalis-v1.1-eval-v1.2.dts",
+   "freescale/imx8qp-apalis-v1.1-eval.dts",
+   "freescale/imx8qp-apalis-v1.1-ixora-v1.1.dts",
+   "freescale/imx8qp-apalis-v1.1-ixora-v1.2.dts"
+  ],
+  "imx8qxp": [
+   "freescale/imx8qxp-ai_ml.dts",
+   "freescale/imx8qxp-colibri-aster.dts",
+   "freescale/imx8qxp-colibri-eval-v3.dts",
+   "freescale/imx8qxp-colibri-iris-v2.dts",
+   "freescale/imx8qxp-colibri-iris.dts",
+   "freescale/imx8qxp-mek.dts",
+   "freescale/imx8qxp-tqma8xqp-mba8xx.dts",
+   "freescale/imx8qxp-tqma8xqps-mb-smarc-2.dts"
+  ],
+  "imx8ulp": [
+   "freescale/imx8ulp-9x9-evk.dts",
+   "freescale/imx8ulp-evk.dts"
+  ],
+  "imx91": [
+   "freescale/imx91-11x11-evk.dts",
+   "freescale/imx91-11x11-frdm-s.dts",
+   "freescale/imx91-11x11-frdm.dts",
+   "freescale/imx91-9x9-qsb.dts",
+   "freescale/imx91-phyboard-segin.dts",
+   "freescale/imx91-tqma9131-mba91xxca.dts",
+   "freescale/imx91-tqma9131-mba93xxca.dts",
+   "freescale/imx91-var-dart-sonata.dts",
+   "freescale/imx91-var-som-symphony.dts"
+  ],
+  "imx93": [
+   "freescale/imx93-11x11-evk.dts",
+   "freescale/imx93-11x11-frdm.dts",
+   "freescale/imx93-14x14-evk.dts",
+   "freescale/imx93-9x9-qsb.dts",
+   "freescale/imx93-kontron-bl-osm-s.dts",
+   "freescale/imx93-phyboard-nash.dts",
+   "freescale/imx93-phyboard-segin.dts",
+   "freescale/imx93-tqma9352-mba91xxca.dts",
+   "freescale/imx93-tqma9352-mba93xxca.dts",
+   "freescale/imx93-tqma9352-mba93xxla-mini.dts",
+   "freescale/imx93-tqma9352-mba93xxla.dts",
+   "freescale/imx93-var-dart-sonata.dts",
+   "freescale/imx93-var-som-symphony.dts",
+   "freescale/imx93w-evk.dts"
+  ],
+  "imx94": [
+   "freescale/imx943-evk.dts"
+  ],
+  "imx95": [
+   "freescale/imx95-15x15-ab2.dts",
+   "freescale/imx95-15x15-evk.dts",
+   "freescale/imx95-15x15-frdm.dts",
+   "freescale/imx95-19x19-evk-sof.dts",
+   "freescale/imx95-19x19-evk.dts",
+   "freescale/imx95-19x19-frdm-pro.dts",
+   "freescale/imx95-19x19-verdin-evk.dts",
+   "freescale/imx95-aquila-clover.dts",
+   "freescale/imx95-aquila-dev.dts",
+   "freescale/imx95-libra-rdk-fpsc.dts",
+   "freescale/imx95-toradex-smarc-dev.dts",
+   "freescale/imx95-tqma9596la-mba95xxca.dts",
+   "freescale/imx95-tqma9596sa-mb-smarc-2.dts",
+   "freescale/imx95-var-dart-sonata.dts",
+   "freescale/imx95-verdin-nonwifi-dahlia.dts",
+   "freescale/imx95-verdin-nonwifi-dev.dts",
+   "freescale/imx95-verdin-nonwifi-ivy.dts",
+   "freescale/imx95-verdin-nonwifi-mallow.dts",
+   "freescale/imx95-verdin-nonwifi-yavia.dts",
+   "freescale/imx95-verdin-nonwifi-zinnia.dts",
+   "freescale/imx95-verdin-wifi-dahlia.dts",
+   "freescale/imx95-verdin-wifi-dev.dts",
+   "freescale/imx95-verdin-wifi-ivy.dts",
+   "freescale/imx95-verdin-wifi-mallow.dts",
+   "freescale/imx95-verdin-wifi-yavia.dts",
+   "freescale/imx95-verdin-wifi-zinnia.dts"
+  ],
+  "imx952": [
+   "freescale/imx952-evk.dts"
+  ],
+  "ipq5018": [
+   "qcom/ipq5018-rdp432-c2.dts",
+   "qcom/ipq5018-tplink-archer-ax55-v1.dts"
+  ],
+  "ipq5210": [
+   "qcom/ipq5210-rdp504.dts"
+  ],
+  "ipq5332": [
+   "qcom/ipq5332-rdp441.dts",
+   "qcom/ipq5332-rdp442.dts",
+   "qcom/ipq5332-rdp468.dts",
+   "qcom/ipq5332-rdp474.dts"
+  ],
+  "ipq5424": [
+   "qcom/ipq5424-rdp466.dts"
+  ],
+  "ipq6018": [
+   "qcom/ipq6018-cp01-c1.dts"
+  ],
+  "ipq8074": [
+   "qcom/ipq8074-hk01.dts",
+   "qcom/ipq8074-hk10-c1.dts",
+   "qcom/ipq8074-hk10-c2.dts"
+  ],
+  "ipq9574": [
+   "qcom/ipq9574-rdp418-emmc.dts",
+   "qcom/ipq9574-rdp418.dts",
+   "qcom/ipq9574-rdp433-emmc.dts",
+   "qcom/ipq9574-rdp433.dts",
+   "qcom/ipq9574-rdp449.dts",
+   "qcom/ipq9574-rdp453.dts",
+   "qcom/ipq9574-rdp454.dts"
+  ],
+  "ipq9650": [
+   "qcom/ipq9650-rdp488.dts"
+  ],
+  "j7200": [
+   "ti/k3-j7200-common-proc-board.dts"
+  ],
+  "j721e": [
+   "ti/k3-j721e-beagleboneai64.dts",
+   "ti/k3-j721e-common-proc-board.dts",
+   "ti/k3-j721e-sk.dts"
+  ],
+  "j721s2": [
+   "ti/k3-am68-phyboard-izar.dts",
+   "ti/k3-am68-sk-base-board.dts",
+   "ti/k3-j721s2-common-proc-board.dts"
+  ],
+  "j722s": [
+   "ti/k3-am67a-beagley-ai.dts",
+   "ti/k3-j722s-evm.dts"
+  ],
+  "j742s2": [
+   "ti/k3-j742s2-evm.dts"
+  ],
+  "j784s4": [
+   "ti/k3-am69-aquila-clover.dts",
+   "ti/k3-am69-aquila-dev.dts",
+   "ti/k3-am69-sk.dts",
+   "ti/k3-j784s4-evm.dts"
+  ],
+  "ls1012a": [
+   "freescale/fsl-ls1012a-frdm.dts",
+   "freescale/fsl-ls1012a-frwy.dts",
+   "freescale/fsl-ls1012a-oxalis.dts",
+   "freescale/fsl-ls1012a-qds.dts",
+   "freescale/fsl-ls1012a-rdb.dts",
+   "freescale/fsl-ls1012a-tqmls1012al-mbls1012al-emmc.dts",
+   "freescale/fsl-ls1012a-tqmls1012al-mbls1012al.dts"
+  ],
+  "ls1028a": [
+   "freescale/fsl-ls1028a-kontron-kbox-a-230-ls.dts",
+   "freescale/fsl-ls1028a-kontron-sl28-var1.dts",
+   "freescale/fsl-ls1028a-kontron-sl28-var2.dts",
+   "freescale/fsl-ls1028a-kontron-sl28-var3-ads2.dts",
+   "freescale/fsl-ls1028a-kontron-sl28-var3.dts",
+   "freescale/fsl-ls1028a-kontron-sl28-var4.dts",
+   "freescale/fsl-ls1028a-kontron-sl28.dts",
+   "freescale/fsl-ls1028a-qds.dts",
+   "freescale/fsl-ls1028a-rdb.dts",
+   "freescale/fsl-ls1028a-tqmls1028a-mbls1028a-ind.dts",
+   "freescale/fsl-ls1028a-tqmls1028a-mbls1028a.dts"
+  ],
+  "ls1043a": [
+   "freescale/fsl-ls1043a-qds.dts",
+   "freescale/fsl-ls1043a-rdb.dts",
+   "freescale/fsl-ls1043a-tqmls1043a-mbls10xxa.dts"
+  ],
+  "ls1046a": [
+   "freescale/fsl-ls1046a-frwy.dts",
+   "freescale/fsl-ls1046a-qds.dts",
+   "freescale/fsl-ls1046a-rdb.dts",
+   "freescale/fsl-ls1046a-tqmls1046a-mbls10xxa.dts"
+  ],
+  "ls1088a": [
+   "freescale/fsl-ls1088a-qds.dts",
+   "freescale/fsl-ls1088a-rdb.dts",
+   "freescale/fsl-ls1088a-ten64.dts",
+   "freescale/fsl-ls1088a-tqmls1088a-mbls10xxa.dts"
+  ],
+  "ls2080a": [
+   "freescale/fsl-ls2080a-qds.dts",
+   "freescale/fsl-ls2080a-rdb.dts",
+   "freescale/fsl-ls2080a-simu.dts"
+  ],
+  "ls2081a": [
+   "freescale/fsl-ls2081a-rdb.dts"
+  ],
+  "ls2088a": [
+   "freescale/fsl-ls2088a-qds.dts",
+   "freescale/fsl-ls2088a-rdb.dts"
+  ],
+  "lx2160a": [
+   "freescale/fsl-lx2160a-bluebox3-rev-a.dts",
+   "freescale/fsl-lx2160a-bluebox3.dts",
+   "freescale/fsl-lx2160a-clearfog-cx.dts",
+   "freescale/fsl-lx2160a-half-twins.dts",
+   "freescale/fsl-lx2160a-honeycomb.dts",
+   "freescale/fsl-lx2160a-qds.dts",
+   "freescale/fsl-lx2160a-rdb.dts",
+   "freescale/fsl-lx2160a-tqmlx2160a-mblx2160a.dts",
+   "freescale/fsl-lx2162a-clearfog.dts",
+   "freescale/fsl-lx2162a-qds.dts"
+  ],
+  "msm8916": [
+   "qcom/msm8916-thwc-uf896.dts",
+   "qcom/msm8916-thwc-ufi001c.dts",
+   "qcom/msm8916-yiming-uz801v3.dts"
+  ],
+  "msm8939": [
+   "qcom/apq8039-t2.dts"
+  ],
+  "mt2712": [
+   "mediatek/mt2712-evb.dts"
+  ],
+  "mt6755": [
+   "mediatek/mt6755-evb.dts"
+  ],
+  "mt6779": [
+   "mediatek/mt6779-evb.dts"
+  ],
+  "mt6795": [
+   "mediatek/mt6795-evb.dts"
+  ],
+  "mt6797": [
+   "mediatek/mt6797-evb.dts",
+   "mediatek/mt6797-x20-dev.dts"
+  ],
+  "mt7622": [
+   "mediatek/mt7622-bananapi-bpi-r64.dts",
+   "mediatek/mt7622-rfb1.dts"
+  ],
+  "mt7981b": [
+   "mediatek/mt7981b-cudy-wr3000-v1.dts",
+   "mediatek/mt7981b-openwrt-one.dts",
+   "mediatek/mt7981b-xiaomi-ax3000t.dts"
+  ],
+  "mt7986a": [
+   "mediatek/mt7986a-acelink-ew-7886cax.dts",
+   "mediatek/mt7986a-bananapi-bpi-r3-mini.dts",
+   "mediatek/mt7986a-bananapi-bpi-r3.dts",
+   "mediatek/mt7986a-rfb.dts"
+  ],
+  "mt7986b": [
+   "mediatek/mt7986b-rfb.dts"
+  ],
+  "mt7988a": [
+   "mediatek/mt7988a-bananapi-bpi-r4-2g5.dts",
+   "mediatek/mt7988a-bananapi-bpi-r4-pro-4e.dts",
+   "mediatek/mt7988a-bananapi-bpi-r4-pro-8x.dts",
+   "mediatek/mt7988a-bananapi-bpi-r4.dts"
+  ],
+  "mt8167": [
+   "mediatek/mt8167-pumpkin.dts"
+  ],
+  "mt8173": [
+   "mediatek/mt8173-evb.dts"
+  ],
+  "mt8183": [
+   "mediatek/mt8183-evb.dts",
+   "mediatek/mt8183-pumpkin.dts"
+  ],
+  "mt8186": [
+   "mediatek/mt8186-evb.dts"
+  ],
+  "mt8188": [
+   "mediatek/mt8188-evb.dts"
+  ],
+  "mt8192": [
+   "mediatek/mt8192-evb.dts"
+  ],
+  "mt8195": [
+   "mediatek/mt8195-demo.dts",
+   "mediatek/mt8195-evb.dts"
+  ],
+  "mt8365": [
+   "mediatek/mt8365-evk.dts"
+  ],
+  "mt8370": [
+   "mediatek/mt8370-genio-510-evk.dts",
+   "mediatek/mt8370-grinn-genio-510-sbc.dts",
+   "mediatek/mt8370-tungsten-smarc.dts"
+  ],
+  "mt8390": [
+   "mediatek/mt8390-genio-700-evk.dts",
+   "mediatek/mt8390-grinn-genio-700-sbc.dts",
+   "mediatek/mt8390-tungsten-smarc.dts"
+  ],
+  "mt8395": [
+   "mediatek/mt8395-genio-1200-evk-ufs.dts",
+   "mediatek/mt8395-genio-1200-evk.dts",
+   "mediatek/mt8395-kontron-3-5-sbc-i1200.dts",
+   "mediatek/mt8395-radxa-nio-12l.dts"
+  ],
+  "mt8516": [
+   "mediatek/mt8516-pumpkin.dts"
+  ],
+  "qcm2290": [
+   "qcom/qrb2210-arduino-imola.dts",
+   "qcom/qrb2210-rb1.dts"
+  ],
+  "qcm6490": [
+   "qcom/qcm6490-idp.dts",
+   "qcom/qcm6490-particle-tachyon.dts",
+   "qcom/qcs6490-radxa-dragon-q6a.dts",
+   "qcom/qcs6490-rb3gen2.dts",
+   "qcom/qcs6490-thundercomm-minipc-g1iot.dts",
+   "qcom/qcs6490-thundercomm-rubikpi3.dts",
+   "qcom/qcs6490-vicharak-axon-mini.dts"
+  ],
+  "qcs404": [
+   "qcom/qcs404-evb-1000.dts",
+   "qcom/qcs404-evb-4000.dts"
+  ],
+  "qcs8300": [
+   "qcom/monaco-arduino-monza.dts",
+   "qcom/monaco-evk.dts",
+   "qcom/qcs8300-ride.dts"
+  ],
+  "qdu1000": [
+   "qcom/qdu1000-idp.dts"
+  ],
+  "qru1000": [
+   "qcom/qru1000-idp.dts"
+  ],
+  "s32g2": [
+   "freescale/s32g274a-evb.dts",
+   "freescale/s32g274a-rdb2.dts"
+  ],
+  "s32g3": [
+   "freescale/s32g399a-rdb3.dts"
+  ],
+  "s32n79": [
+   "freescale/s32n79-rdb.dts"
+  ],
   "s32v234": [
    "freescale/s32v234-evb.dts"
   ],
+  "s4": [
+   "amlogic/meson-s4-s805x2-aq222.dts",
+   "amlogic/meson-s4-s905y4-khadas-vim1s.dts"
+  ],
+  "s6": [
+   "amlogic/amlogic-s6-s905x5-bl209.dts"
+  ],
+  "s7": [
+   "amlogic/amlogic-s7-s805x3-bp201.dts"
+  ],
+  "s7d": [
+   "amlogic/amlogic-s7d-s905x5m-bm202.dts"
+  ],
+  "sa8155p": [
+   "qcom/sa8155p-adp.dts"
+  ],
+  "sa8540p": [
+   "qcom/sa8295p-adp.dts",
+   "qcom/sa8540p-ride.dts"
+  ],
+  "sa8775p": [
+   "qcom/lemans-evk.dts",
+   "qcom/qcs9100-ride-r3.dts",
+   "qcom/qcs9100-ride.dts"
+  ],
+  "sar2130p": [
+   "qcom/sar2130p-qar2130p.dts"
+  ],
+  "sc7180": [
+   "qcom/sc7180-ecs-liva-qc710.dts",
+   "qcom/sc7180-idp.dts"
+  ],
+  "sc7280": [
+   "qcom/sc7280-idp.dts"
+  ],
+  "sc8280xp": [
+   "qcom/sc8280xp-microsoft-blackrock.dts"
+  ],
+  "sda660": [
+   "qcom/sda660-inforce-ifc6560.dts"
+  ],
+  "sdm845": [
+   "qcom/sdm845-db845c.dts",
+   "qcom/sdm845-sony-xperia-tama-akatsuki.dts"
+  ],
+  "sdx75": [
+   "qcom/sdx75-idp.dts"
+  ],
+  "shikra": [
+   "qcom/shikra-cqm-evk.dts",
+   "qcom/shikra-cqs-evk.dts",
+   "qcom/shikra-iqs-evk.dts"
+  ],
+  "sky1": [
+   "cix/sky1-orion-o6.dts",
+   "cix/sky1-xcp.dts"
+  ],
+  "sm1": [
+   "amlogic/meson-sm1-a95xf3-air-gbit.dts",
+   "amlogic/meson-sm1-a95xf3-air.dts",
+   "amlogic/meson-sm1-bananapi-m2-pro.dts",
+   "amlogic/meson-sm1-bananapi-m5.dts",
+   "amlogic/meson-sm1-h96-max.dts",
+   "amlogic/meson-sm1-khadas-vim3l.dts",
+   "amlogic/meson-sm1-odroid-c4.dts",
+   "amlogic/meson-sm1-odroid-hc4.dts",
+   "amlogic/meson-sm1-s905d3-libretech-cc.dts",
+   "amlogic/meson-sm1-sei610.dts",
+   "amlogic/meson-sm1-x96-air-gbit.dts",
+   "amlogic/meson-sm1-x96-air.dts"
+  ],
+  "sm4250": [
+   "qcom/qrb4210-rb2.dts"
+  ],
   "sm4450": [
    "qcom/sm4450-qrd.dts"
+  ],
+  "sm6150": [
+   "qcom/qcs615-ride.dts",
+   "qcom/talos-evk.dts"
+  ],
+  "sm8150": [
+   "qcom/sm8150-hdk.dts"
+  ],
+  "sm8250": [
+   "qcom/qrb5165-rb5.dts",
+   "qcom/sm8250-hdk.dts"
+  ],
+  "sm8350": [
+   "qcom/sm8350-hdk.dts"
+  ],
+  "sm8450": [
+   "qcom/sm8450-hdk.dts"
+  ],
+  "sm8550": [
+   "qcom/qcs8550-aim300-aiot.dts",
+   "qcom/qcs8550-rb5gen2.dts",
+   "qcom/sm8550-hdk.dts"
+  ],
+  "sm8650": [
+   "qcom/sm8650-hdk.dts",
+   "qcom/sm8650-mtp.dts",
+   "qcom/sm8650-qrd.dts"
+  ],
+  "t7": [
+   "amlogic/amlogic-t7-a311d2-an400.dts",
+   "amlogic/amlogic-t7-a311d2-khadas-vim4.dts"
+  ],
+  "tegra186": [
+   "nvidia/tegra186-p2771-0000.dts",
+   "nvidia/tegra186-p3509-0000+p3636-0001.dts"
+  ],
+  "tegra194": [
+   "nvidia/tegra194-lenovo-thinkedge-se70.dts",
+   "nvidia/tegra194-p2972-0000.dts",
+   "nvidia/tegra194-p3509-0000+p3668-0000.dts",
+   "nvidia/tegra194-p3509-0000+p3668-0001.dts"
+  ],
+  "tegra210": [
+   "nvidia/tegra210-p2371-0000.dts",
+   "nvidia/tegra210-p2371-2180.dts",
+   "nvidia/tegra210-p2571.dts",
+   "nvidia/tegra210-p2894-0050-a08.dts",
+   "nvidia/tegra210-p3450-0000.dts",
+   "nvidia/tegra210-p3541-0000.dts"
+  ],
+  "tegra234": [
+   "nvidia/tegra234-p3737-0000+p3701-0000.dts",
+   "nvidia/tegra234-p3737-0000+p3701-0008.dts",
+   "nvidia/tegra234-p3740-0002+p3701-0008.dts",
+   "nvidia/tegra234-p3768-0000+p3767-0000.dts",
+   "nvidia/tegra234-p3768-0000+p3767-0005.dts",
+   "nvidia/tegra234-sim-vdk.dts"
+  ],
+  "tegra264": [
+   "nvidia/tegra264-p3971-0089+p3834-0008.dts",
+   "nvidia/tegra264-p4071-0000+p3834-0008.dts"
+  ],
+  "x1e80100": [
+   "qcom/hamoa-iot-evk.dts",
+   "qcom/hamoa-lenovo-ideacentre-mini-01q8x10.dts",
+   "qcom/x1e001de-devkit.dts",
+   "qcom/x1e80100-qcp.dts"
+  ],
+  "x1p42100": [
+   "qcom/purwa-iot-evk.dts"
   ]
  },
  "tag": "v7.3"

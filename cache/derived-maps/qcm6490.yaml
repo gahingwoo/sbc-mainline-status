@@ -1,0 +1,119 @@
+# QCM6490 / QCS6490 feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# each SoC node's kind from its binding, the nodes it needs from its phys,
+# iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
+
+soc: qcm6490
+title: QCM6490 / QCS6490
+root_compatible:
+- qcom,qcm6490
+- qcom,qcm6490-idp
+- qcom,qcs6490-rb3gen2
+derived: true
+features:
+- id: dp
+  name: DisplayPort
+  name_zh: DisplayPort
+  any_of:
+  - - mdss_dp
+    - mdss_mdp
+    - usb_1_qmpphy
+  - - mdss_edp
+    - mdss_mdp
+    - mdss_edp_phy
+- id: dsi
+  name: MIPI DSI
+  name_zh: MIPI DSI
+  requires:
+  - mdss_dsi
+  - mdss_mdp
+  - mdss_dsi_phy
+- id: gpu
+  name: GPU
+  name_zh: GPU
+  requires:
+  - gpu
+  - adreno_smmu
+- id: vdec
+  name: Video decode
+  name_zh: 视频解码
+  requires:
+  - venus
+  - apps_smmu
+  flags:
+  - needs_userspace
+- id: ethernet
+  name: Ethernet (SoC MAC)
+  name_zh: 以太网 (SoC MAC)
+  requires:
+  - ipa
+  - apps_smmu
+- id: pcie
+  name: PCIe
+  name_zh: PCIe
+  any_of:
+  - - pcie0
+  - - pcie1
+- id: usb3
+  name: USB 3
+  name_zh: USB 3
+  any_of:
+  - - usb_2
+    - apps_smmu
+    - usb_2_hsphy
+  - - usb_1
+    - apps_smmu
+    - usb_1_hsphy
+    - usb_1_qmpphy
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - sdhc_1
+  - apps_smmu
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - sdhc_2
+  - apps_smmu
+- id: ufs
+  name: UFS
+  name_zh: UFS
+  requires:
+  - ufs_mem_hc
+  - apps_smmu
+  - ufs_mem_phy
+- id: spi_flash
+  name: SPI flash
+  name_zh: SPI Flash
+  board_node:
+    compatible_re: ^jedec,spi-nor$
+- id: usbc_pd
+  name: USB-C power delivery
+  name_zh: USB-C 供电协商
+  board_node:
+    name_re: ^(usb-typec|typec|tcpc)@
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+    match: any
+    compatible_re: ^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$
+- id: thermal
+  name: Thermal sensor
+  name_zh: 温度传感
+  any_of:
+  - - pmk8350_adc_tm
+  - - pm7325_temp_alarm
+  - - pm8350c_temp_alarm
+  - - pm7250b_adc_tm
+  - - pm7250b_temp
+  - - tsens0
+  - - tsens1
+- id: adc
+  name: ADC
+  name_zh: ADC
+  any_of:
+  - - pmk8350_vadc
+  - - pm7250b_adc

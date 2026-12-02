@@ -1,0 +1,80 @@
+# LS2080A feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# each SoC node's kind from its binding, the nodes it needs from its phys,
+# iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
+
+soc: ls2080a
+title: LS2080A
+root_compatible:
+- fsl,ls2080a
+- fsl,ls2080a-qds
+- fsl,ls2080a-rdb
+- fsl,ls2080a-simu
+derived: true
+features:
+- id: ethernet
+  name: Ethernet (SoC MAC)
+  name_zh: 以太网 (SoC MAC)
+  any_of:
+  - - dpmac1
+  - - dpmac16
+  - - dpmac2
+  - - dpmac3
+  - - dpmac4
+  - - dpmac5
+  - - dpmac6
+  - - dpmac7
+  - - dpmac8
+  - - dpmac9
+  - - dpmac10
+  - - dpmac11
+  - - dpmac12
+  - - dpmac13
+  - - dpmac14
+  - - dpmac15
+- id: pcie
+  name: PCIe
+  name_zh: PCIe
+  any_of:
+  - - pcie1
+  - - pcie2
+  - - pcie3
+  - - pcie4
+- id: sata
+  name: SATA
+  name_zh: SATA
+  any_of:
+  - - sata0
+  - - sata1
+- id: usb3
+  name: USB 3
+  name_zh: USB 3
+  any_of:
+  - - usb0
+  - - usb1
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - esdhc
+- id: spi_flash
+  name: SPI flash
+  name_zh: SPI Flash
+  board_node:
+    compatible_re: ^jedec,spi-nor$
+- id: usbc_pd
+  name: USB-C power delivery
+  name_zh: USB-C 供电协商
+  board_node:
+    name_re: ^(usb-typec|typec|tcpc)@
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+    match: any
+    compatible_re: ^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$
+- id: thermal
+  name: Thermal sensor
+  name_zh: 温度传感
+  requires:
+  - tmu

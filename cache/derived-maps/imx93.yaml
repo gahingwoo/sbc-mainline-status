@@ -1,0 +1,78 @@
+# IMX93 / IMX93W feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# each SoC node's kind from its binding, the nodes it needs from its phys,
+# iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
+
+soc: imx93
+title: IMX93 / IMX93W
+root_compatible:
+- fsl,imx93
+- fsl,imx93-11x11-evk
+- fsl,imx93-11x11-frdm
+- fsl,imx93-14x14-evk
+- fsl,imx93-9x9-qsb
+- fsl,imx93-wireless-evk
+derived: true
+features:
+- id: npu
+  name: NPU
+  name_zh: NPU
+  requires:
+  - /soc@0/npu@4a900000
+  flags:
+  - needs_userspace
+- id: ethernet
+  name: Ethernet (SoC MAC)
+  name_zh: 以太网 (SoC MAC)
+  any_of:
+  - - fec
+  - - eqos
+- id: usb_otg
+  name: USB OTG
+  name_zh: USB OTG
+  any_of:
+  - - usbotg1
+  - - usbotg2
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - usdhc1
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - usdhc2
+- id: sdio_wifi
+  name: SDIO
+  name_zh: SDIO
+  requires:
+  - usdhc3
+  flags:
+  - needs_firmware
+- id: spi_flash
+  name: SPI flash
+  name_zh: SPI Flash
+  board_node:
+    compatible_re: ^jedec,spi-nor$
+- id: usbc_pd
+  name: USB-C power delivery
+  name_zh: USB-C 供电协商
+  board_node:
+    name_re: ^(usb-typec|typec|tcpc)@
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+    match: any
+    compatible_re: ^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$
+- id: thermal
+  name: Thermal sensor
+  name_zh: 温度传感
+  requires:
+  - tmu
+- id: adc
+  name: ADC
+  name_zh: ADC
+  requires:
+  - adc1

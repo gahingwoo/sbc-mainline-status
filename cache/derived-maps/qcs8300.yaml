@@ -1,0 +1,108 @@
+# QCS8300 feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# each SoC node's kind from its binding, the nodes it needs from its phys,
+# iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
+
+soc: qcs8300
+title: QCS8300
+root_compatible:
+- qcom,monaco-evk
+- qcom,qcs8300
+- qcom,qcs8300-ride
+derived: true
+features:
+- id: dp
+  name: DisplayPort
+  name_zh: DisplayPort
+  requires:
+  - mdss_dp0
+  - mdss_mdp
+  - mdss_dp0_phy
+- id: dsi
+  name: MIPI DSI
+  name_zh: MIPI DSI
+  requires:
+  - mdss_dsi0
+  - mdss_mdp
+  - mdss_dsi0_phy
+- id: gpu
+  name: GPU
+  name_zh: GPU
+  requires:
+  - gpu
+  - adreno_smmu
+- id: vdec
+  name: Video decode
+  name_zh: 视频解码
+  requires:
+  - iris
+  - apps_smmu
+  flags:
+  - needs_userspace
+- id: ethernet
+  name: Ethernet (SoC MAC)
+  name_zh: 以太网 (SoC MAC)
+  requires:
+  - ethernet0
+  - apps_smmu
+  - serdes0
+- id: pcie
+  name: PCIe
+  name_zh: PCIe
+  any_of:
+  - - pcie0
+  - - pcie1
+- id: usb3
+  name: USB 3
+  name_zh: USB 3
+  any_of:
+  - - usb_2
+    - apps_smmu
+    - usb_2_hsphy
+  - - usb_1
+    - apps_smmu
+    - usb_1_hsphy
+    - usb_qmpphy
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - sdhc_1
+  - apps_smmu
+- id: ufs
+  name: UFS
+  name_zh: UFS
+  requires:
+  - ufs_mem_hc
+  - apps_smmu
+  - ufs_mem_phy
+- id: spi_flash
+  name: SPI flash
+  name_zh: SPI Flash
+  board_node:
+    compatible_re: ^jedec,spi-nor$
+- id: usbc_pd
+  name: USB-C power delivery
+  name_zh: USB-C 供电协商
+  board_node:
+    name_re: ^(usb-typec|typec|tcpc)@
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+    match: any
+    compatible_re: ^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$
+- id: thermal
+  name: Thermal sensor
+  name_zh: 温度传感
+  any_of:
+  - - tsens2
+  - - tsens3
+  - - tsens0
+  - - tsens1
+- id: adc
+  name: ADC
+  name_zh: ADC
+  any_of:
+  - - pmm8620au_0_adc
+  - - pmm8650au_1_adc

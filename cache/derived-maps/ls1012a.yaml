@@ -1,0 +1,57 @@
+# LS1012A feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# each SoC node's kind from its binding, the nodes it needs from its phys,
+# iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
+
+soc: ls1012a
+title: LS1012A
+root_compatible:
+- fsl,ls1012a
+- fsl,ls1012a-frdm
+- fsl,ls1012a-frwy
+- fsl,ls1012a-qds
+- fsl,ls1012a-rdb
+derived: true
+features:
+- id: pcie
+  name: PCIe
+  name_zh: PCIe
+  requires:
+  - pcie1
+- id: sata
+  name: SATA
+  name_zh: SATA
+  requires:
+  - sata
+- id: usb3
+  name: USB 3
+  name_zh: USB 3
+  requires:
+  - usb0
+- id: sd_emmc
+  name: SD or eMMC
+  name_zh: SD 或 eMMC
+  any_of:
+  - - esdhc0
+  - - esdhc1
+- id: spi_flash
+  name: SPI flash
+  name_zh: SPI Flash
+  board_node:
+    compatible_re: ^jedec,spi-nor$
+- id: usbc_pd
+  name: USB-C power delivery
+  name_zh: USB-C 供电协商
+  board_node:
+    name_re: ^(usb-typec|typec|tcpc)@
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+    match: any
+    compatible_re: ^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$
+- id: thermal
+  name: Thermal sensor
+  name_zh: 温度传感
+  requires:
+  - tmu

@@ -1,0 +1,107 @@
+# TEGRA234 feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# each SoC node's kind from its binding, the nodes it needs from its phys,
+# iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
+
+soc: tegra234
+title: TEGRA234
+root_compatible:
+- nvidia,p3701-0000
+- nvidia,p3701-0008
+- nvidia,p3737-0000+p3701-0000
+- nvidia,p3737-0000+p3701-0008
+- nvidia,p3740-0002+p3701-0008
+- nvidia,p3767-0000
+- nvidia,p3767-0005
+- nvidia,p3768-0000+p3767-0000
+- nvidia,p3768-0000+p3767-0005
+- nvidia,tegra234
+- nvidia,tegra234-vdk
+derived: true
+features:
+- id: gpu
+  name: GPU
+  name_zh: GPU
+  requires:
+  - /bus@0/host1x@13e00000/nvdec@15480000
+  - smmu_niso1
+- id: ethernet
+  name: Ethernet (SoC MAC)
+  name_zh: 以太网 (SoC MAC)
+  any_of:
+  - - /bus@0/ethernet@6800000
+    - smmu_niso0
+  - - /bus@0/ethernet@6900000
+    - smmu_niso0
+  - - /bus@0/ethernet@6a00000
+    - smmu_niso0
+  - - /bus@0/ethernet@6b00000
+    - smmu_niso0
+- id: pcie
+  name: PCIe
+  name_zh: PCIe
+  any_of:
+  - - /bus@0/pcie@140a0000
+    - p2u_gbe_2
+    - p2u_gbe_3
+  - - /bus@0/pcie@140c0000
+  - - /bus@0/pcie@140e0000
+    - p2u_gbe_4
+    - p2u_gbe_5
+  - - /bus@0/pcie@14100000
+    - p2u_hsio_3
+  - - /bus@0/pcie@14120000
+  - - /bus@0/pcie@14140000
+  - - /bus@0/pcie@14160000
+    - p2u_hsio_4
+    - p2u_hsio_5
+    - p2u_hsio_6
+    - p2u_hsio_7
+  - - /bus@0/pcie@14180000
+  - - /bus@0/pcie@141a0000
+    - p2u_nvhs_0
+    - p2u_nvhs_1
+    - p2u_nvhs_2
+    - p2u_nvhs_3
+    - p2u_nvhs_4
+    - p2u_nvhs_5
+    - p2u_nvhs_6
+    - p2u_nvhs_7
+  - - /bus@0/pcie@141c0000
+  - - /bus@0/pcie@141e0000
+    - p2u_gbe_0
+    - p2u_gbe_1
+- id: usb3
+  name: USB 3
+  name_zh: USB 3
+  requires:
+  - /bus@0/usb@3610000
+  - smmu_niso1
+  - xusb_padctl
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - /bus@0/mmc@3400000
+  - smmu_niso1
+- id: spi_flash
+  name: SPI flash
+  name_zh: SPI Flash
+  board_node:
+    compatible_re: ^jedec,spi-nor$
+- id: usbc_pd
+  name: USB-C power delivery
+  name_zh: USB-C 供电协商
+  board_node:
+    name_re: ^(usb-typec|typec|tcpc)@
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+    match: any
+    compatible_re: ^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$
+- id: thermal
+  name: Thermal sensor
+  name_zh: 温度传感
+  requires:
+  - bpmp_thermal

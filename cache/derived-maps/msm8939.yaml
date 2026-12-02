@@ -1,0 +1,77 @@
+# MSM8939 / APQ8039 feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# each SoC node's kind from its binding, the nodes it needs from its phys,
+# iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
+
+soc: msm8939
+title: MSM8939 / APQ8039
+root_compatible:
+- qcom,msm8939
+derived: true
+features:
+- id: dsi
+  name: MIPI DSI
+  name_zh: MIPI DSI
+  any_of:
+  - - mdss_dsi0
+    - mdss_mdp
+    - mdss_dsi0_phy
+    - apps_iommu
+  - - mdss_dsi1
+    - mdss_mdp
+    - mdss_dsi1_phy
+    - apps_iommu
+- id: gpu
+  name: GPU
+  name_zh: GPU
+  requires:
+  - gpu
+  - gpu_iommu
+- id: ethernet
+  name: Ethernet (SoC MAC)
+  name_zh: 以太网 (SoC MAC)
+  requires:
+  - bam_dmux
+- id: usb_otg
+  name: USB OTG
+  name_zh: USB OTG
+  requires:
+  - usb
+  - usb_hs_phy
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - sdhc_1
+- id: spi_flash
+  name: SPI flash
+  name_zh: SPI Flash
+  board_node:
+    compatible_re: ^jedec,spi-nor$
+- id: usbc_pd
+  name: USB-C power delivery
+  name_zh: USB-C 供电协商
+  board_node:
+    name_re: ^(usb-typec|typec|tcpc)@
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+    match: any
+    compatible_re: ^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$
+- id: thermal
+  name: Thermal sensor
+  name_zh: 温度传感
+  any_of:
+  - - pm8916_temp
+  - - tsens
+- id: adc
+  name: ADC
+  name_zh: ADC
+  requires:
+  - pm8916_vadc
+- id: audio_codec
+  name: Audio codec (SoC)
+  name_zh: 音频编解码 (SoC)
+  requires:
+  - lpass_codec

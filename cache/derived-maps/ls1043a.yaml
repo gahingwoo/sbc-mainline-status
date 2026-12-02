@@ -1,0 +1,94 @@
+# LS1043A feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# each SoC node's kind from its binding, the nodes it needs from its phys,
+# iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
+
+soc: ls1043a
+title: LS1043A
+root_compatible:
+- fsl,ls1043a
+- fsl,ls1043a-qds
+- fsl,ls1043a-rdb
+derived: true
+features:
+- id: ethernet
+  name: Ethernet (SoC MAC)
+  name_zh: 以太网 (SoC MAC)
+  any_of:
+  - - fman0
+  - - enet0
+  - - enet1
+  - - enet2
+  - - enet3
+  - - enet4
+  - - enet5
+  - - enet6
+  - - qsgmiib_pcs1
+  - - qsgmiib_pcs2
+  - - qsgmiib_pcs3
+  - - /soc/fman@1a00000/muram@0
+  - - fman0_oh_0x2
+  - - fman0_oh_0x3
+  - - fman0_oh_0x4
+  - - fman0_oh_0x5
+  - - fman0_oh_0x6
+  - - fman0_oh_0x7
+  - - fman0_rx_0x08
+  - - fman0_rx_0x09
+  - - fman0_rx_0x0a
+  - - fman0_rx_0x0b
+  - - fman0_rx_0x0c
+  - - fman0_rx_0x0d
+  - - fman0_rx_0x10
+  - - fman0_tx_0x28
+  - - fman0_tx_0x29
+  - - fman0_tx_0x2a
+  - - fman0_tx_0x2b
+  - - fman0_tx_0x2c
+  - - fman0_tx_0x2d
+  - - fman0_tx_0x30
+- id: pcie
+  name: PCIe
+  name_zh: PCIe
+  any_of:
+  - - pcie1
+  - - pcie2
+  - - pcie3
+- id: sata
+  name: SATA
+  name_zh: SATA
+  requires:
+  - sata
+- id: usb3
+  name: USB 3
+  name_zh: USB 3
+  any_of:
+  - - usb0
+  - - usb1
+  - - usb2
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - esdhc
+- id: spi_flash
+  name: SPI flash
+  name_zh: SPI Flash
+  board_node:
+    compatible_re: ^jedec,spi-nor$
+- id: usbc_pd
+  name: USB-C power delivery
+  name_zh: USB-C 供电协商
+  board_node:
+    name_re: ^(usb-typec|typec|tcpc)@
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+    match: any
+    compatible_re: ^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$
+- id: thermal
+  name: Thermal sensor
+  name_zh: 温度传感
+  requires:
+  - tmu

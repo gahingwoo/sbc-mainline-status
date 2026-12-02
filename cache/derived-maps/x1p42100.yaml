@@ -1,0 +1,131 @@
+# X1P42100 feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# each SoC node's kind from its binding, the nodes it needs from its phys,
+# iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
+
+soc: x1p42100
+title: X1P42100
+root_compatible:
+- qcom,purwa-iot-evk
+- qcom,purwa-iot-som
+- qcom,x1p42100
+derived: true
+features:
+- id: dp
+  name: DisplayPort
+  name_zh: DisplayPort
+  any_of:
+  - - mdss_dp0
+    - mdss_mdp
+    - usb_1_ss0_qmpphy
+  - - mdss_dp1
+    - mdss_mdp
+    - usb_1_ss1_qmpphy
+  - - mdss_dp2
+    - mdss_mdp
+    - usb_1_ss2_qmpphy
+  - - mdss_dp3
+    - mdss_mdp
+    - mdss_dp3_phy
+- id: gpu
+  name: GPU
+  name_zh: GPU
+  requires:
+  - gpu
+  - adreno_smmu
+- id: vdec
+  name: Video decode
+  name_zh: 视频解码
+  requires:
+  - iris
+  - apps_smmu
+  flags:
+  - needs_userspace
+- id: pcie
+  name: PCIe
+  name_zh: PCIe
+  any_of:
+  - - pcie3
+  - - pcie6a
+  - - pcie5
+  - - pcie4
+- id: usb3
+  name: USB 3
+  name_zh: USB 3
+  any_of:
+  - - usb_1_ss2
+    - apps_smmu
+    - usb_1_ss2_hsphy
+    - usb_1_ss2_qmpphy
+  - - usb_2
+    - apps_smmu
+    - usb_2_hsphy
+  - - usb_mp
+    - apps_smmu
+    - usb_mp_hsphy0
+    - usb_mp_hsphy1
+    - usb_mp_qmpphy0
+    - usb_mp_qmpphy1
+  - - usb_1_ss0
+    - apps_smmu
+    - usb_1_ss0_hsphy
+    - usb_1_ss0_qmpphy
+  - - usb_1_ss1
+    - apps_smmu
+    - usb_1_ss1_hsphy
+    - usb_1_ss1_qmpphy
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - sdhc_2
+  - apps_smmu
+- id: ufs
+  name: UFS
+  name_zh: UFS
+  requires:
+  - ufs_mem_hc
+  - apps_smmu
+  - ufs_mem_phy
+- id: spi_flash
+  name: SPI flash
+  name_zh: SPI Flash
+  board_node:
+    compatible_re: ^jedec,spi-nor$
+- id: usbc_pd
+  name: USB-C power delivery
+  name_zh: USB-C 供电协商
+  board_node:
+    name_re: ^(usb-typec|typec|tcpc)@
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+    match: any
+    compatible_re: ^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$
+- id: thermal
+  name: Thermal sensor
+  name_zh: 温度传感
+  any_of:
+  - - pm8550_temp_alarm
+  - - pm8550ve_2_temp_alarm
+  - - pmc8380_3_temp_alarm
+  - - pmc8380_4_temp_alarm
+  - - pmc8380_5_temp_alarm
+  - - pm8550ve_8_temp_alarm
+  - - pm8550ve_9_temp_alarm
+  - - pm8010_temp_alarm
+  - - tsens0
+  - - tsens1
+  - - tsens2
+  - - tsens3
+- id: adc
+  name: ADC
+  name_zh: ADC
+  requires:
+  - pmk8550_vadc
+- id: audio_codec
+  name: Audio codec (SoC)
+  name_zh: 音频编解码 (SoC)
+  requires:
+  - wcd938x

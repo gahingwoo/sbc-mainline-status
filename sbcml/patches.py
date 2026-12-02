@@ -170,7 +170,7 @@ def on_patchwork(project: int, p: dict, cache: dict) -> dict | None:
     # kept a week; an answer from before the series' newest version or the
     # content match was asked for is asked again
     if got and dt.date.fromisoformat(got["asked"]) > today - dt.timedelta(days=7) \
-            and got.get("hash") == p.get("hash") and (not got.get("hit") or "now" in got["hit"]):
+            and got.get("hash") == p.get("hash") and (not got.get("hit") or "versions" in got["hit"]):
         return got.get("hit")
     words = re.sub(r"^[\w\s-]*?:\s*", "", p["key"])[:120]  # the part after "arm64: dts: rockchip:"
     items = _get(PATCHWORK.format(project=project, q=urllib.parse.quote(words)))
@@ -179,12 +179,19 @@ def on_patchwork(project: int, p: dict, cache: dict) -> dict | None:
     if not exact and p.get("hash"):
         exact = _get(PATCHWORK_HASH.format(project=project, hash=p["hash"]))
     hit = None
+    # the same content can be in several versions of a series (unchanged
+    # from v14 to v15): all of them are named, and the first one linked
+    ver = lambda x: (x.get("series") or [{}])[0].get("version") or 1
+    versions = sorted({ver(x) for x in exact}) if exact else None
+    if exact:
+        exact = sorted(exact, key=ver)
     if (it := next(iter(exact or same), None)):
         series = (it.get("series") or [{}])[0]
         msgid = (it.get("msgid") or "").strip("<>")
         hit = {"state": it.get("state"), "date": (it.get("date") or "")[:10], "version": series.get("version"),
                "series": series.get("name"), "url": f"https://lore.kernel.org/r/{msgid}" if msgid else it.get("web_url"),
-               "match": "content" if exact else "subject", "subject": _strip(it.get("name"))}
+               "match": "content" if exact else "subject", "subject": _strip(it.get("name")),
+               "versions": versions or [series.get("version") or 1]}
         hit["dts"] = _dts(_get(it["url"]).get("diff") or "") if it.get("url") else None
         # the series may have moved on with this patch reworded, merged into
         # another or dropped (rocket v18 took "request the core clocks by
@@ -192,10 +199,15 @@ def on_patchwork(project: int, p: dict, cache: dict) -> dict | None:
         # this patch's counterpart in its newest version
         hit["latest"] = latest_series(project, series.get("name")) if series.get("name") else None
         lt = hit["latest"]
-        if lt and (lt.get("version") or 1) > (hit["version"] or 1) and lt.get("id"):
+        if lt and (lt.get("version") or 1) > max(hit["versions"]) and lt.get("id"):
             hit["now"] = counterpart(project, lt, p)
         else:
-            hit["now"] = {k: hit[k] for k in ("state", "date", "version", "url", "dts")} | {"match": "same", "name": _strip(it.get("name"))}
+            # the newest version holding this content is where it stands now
+            new = exact[-1] if exact else it
+            nm = (new.get("msgid") or "").strip("<>")
+            hit["now"] = {"state": new.get("state"), "date": (new.get("date") or "")[:10], "version": ver(new),
+                          "url": f"https://lore.kernel.org/r/{nm}" if nm else new.get("web_url"),
+                          "dts": hit["dts"], "match": "same", "name": _strip(new.get("name"))}
     cache[key] = {"asked": today.isoformat(), "hash": p.get("hash"), "hit": hit}
     return hit
 
