@@ -114,10 +114,13 @@ jobs:
             git -c user.name="github-actions[bot]" \
                 -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
                 commit -q -m "Update data $(date -u +%F)"
-            # main may have moved during a long run (a push, a full rescan)
+            # main may have moved during a long run (a push, a full rescan, a
+            # run queued behind this one's commit); the files this run made
+            # are the newer ones, so where both changed them, this run wins
+            # (in a rebase "theirs" is the commit being replayed: this run's)
             git -c user.name="github-actions[bot]" \
                 -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-                pull -q --rebase origin main
+                pull -q --rebase -X theirs origin main
             git push -q
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
