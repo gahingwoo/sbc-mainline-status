@@ -1161,15 +1161,41 @@
  },
  "131:arm64: dts: rockchip: fix sd card support for rk3576 nanopi r76s": {
   "asked": "2026-12-02",
+  "hash": "c8bc1cc8ff9d9f8cd528e3fd8f80730f17250a61",
   "hit": {
    "date": "2026-01-16",
+   "dts": {
+    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3576-nanopi-r76s.dts b/arch/arm64/boot/dts/rockchip/rk3576-nanopi-r76s.dts\nindex 31fbefa..7ec27b0 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3576-nanopi-r76s.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3576-nanopi-r76s.dts\n@@ -192,6 +192,18 @@\n \t\tregulator-name = \"vcc_3v3_s0\";\n \t\tvin-supply = <&vcc_3v3_s3>;\n \t};\n+\n+\tvcc3v3_sd: regulator-vcc-3v3-sd {\n+\t\tcompatible = \"regulator-fixed\";\n+\t\tenable-active-high;\n+\t\tgpios = <&gpio0 RK_PB6 GPIO_ACTIVE_HIGH>;\n+\t\tpinctrl-names = \"default\";\n+\t\tpinctrl-0 = <&sdmmc_pwren>;\n+\t\tregulator-name = \"vcc3v3_sd\";\n+\t\tregulator-min-microvolt = <3300000>;\n+\t\tregulator-max-microvolt = <3300000>;\n+\t\tvin-supply = <&vcc_3v3_s0>;\n+\t};\n };\n \n &combphy0_ps {\n@@ -726,6 +738,12 @@\n \t\t};\n \t};\n \n+\tsdmmc {\n+\t\tsdmmc_pwren: sdmmc-pwren {\n+\t\t\trockchip,pins = <0 RK_PB6 RK_FUNC_GPIO &pcfg_pull_none>;\n+\t\t};\n+\t};\n+\n \tusb {\n \t\tusb_otg0_pwren_h: usb-otg0-pwren-h {\n \t\t\trockchip,pins = <0 RK_PD1 RK_FUNC_GPIO &pcfg_pull_none>;\n@@ -751,11 +769,14 @@\n \tbus-width = <4>;\n \tcap-mmc-highspeed;\n \tcap-sd-highspeed;\n+\tcd-gpios = <&gpio0 RK_PA7 GPIO_ACTIVE_LOW>;\n \tdisable-wp;\n \tno-mmc;\n \tno-sdio;\n+\tpinctrl-names = \"default\";\n+\tpinctrl-0 = <&sdmmc0_clk &sdmmc0_cmd &sdmmc0_det &sdmmc0_bus4>;\n \tsd-uhs-sdr104;\n-\tvmmc-supply = <&vcc_3v3_s3>;\n+\tvmmc-supply = <&vcc3v3_sd>;\n \tvqmmc-supply = <&vccio_sd_s0>;\n \tstatus = \"okay\";\n };\n",
+    "files": [
+     "arch/arm64/boot/dts/rockchip/rk3576-nanopi-r76s.dts"
+    ],
+    "new": []
+   },
    "latest": {
     "date": "2026-01-16",
+    "id": 1043053,
     "url": "https://patchwork.kernel.org/series/1043053/",
+    "version": 4
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-01-16",
+    "dts": {
+     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3576-nanopi-r76s.dts b/arch/arm64/boot/dts/rockchip/rk3576-nanopi-r76s.dts\nindex 31fbefa..7ec27b0 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3576-nanopi-r76s.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3576-nanopi-r76s.dts\n@@ -192,6 +192,18 @@\n \t\tregulator-name = \"vcc_3v3_s0\";\n \t\tvin-supply = <&vcc_3v3_s3>;\n \t};\n+\n+\tvcc3v3_sd: regulator-vcc-3v3-sd {\n+\t\tcompatible = \"regulator-fixed\";\n+\t\tenable-active-high;\n+\t\tgpios = <&gpio0 RK_PB6 GPIO_ACTIVE_HIGH>;\n+\t\tpinctrl-names = \"default\";\n+\t\tpinctrl-0 = <&sdmmc_pwren>;\n+\t\tregulator-name = \"vcc3v3_sd\";\n+\t\tregulator-min-microvolt = <3300000>;\n+\t\tregulator-max-microvolt = <3300000>;\n+\t\tvin-supply = <&vcc_3v3_s0>;\n+\t};\n };\n \n &combphy0_ps {\n@@ -726,6 +738,12 @@\n \t\t};\n \t};\n \n+\tsdmmc {\n+\t\tsdmmc_pwren: sdmmc-pwren {\n+\t\t\trockchip,pins = <0 RK_PB6 RK_FUNC_GPIO &pcfg_pull_none>;\n+\t\t};\n+\t};\n+\n \tusb {\n \t\tusb_otg0_pwren_h: usb-otg0-pwren-h {\n \t\t\trockchip,pins = <0 RK_PD1 RK_FUNC_GPIO &pcfg_pull_none>;\n@@ -751,11 +769,14 @@\n \tbus-width = <4>;\n \tcap-mmc-highspeed;\n \tcap-sd-highspeed;\n+\tcd-gpios = <&gpio0 RK_PA7 GPIO_ACTIVE_LOW>;\n \tdisable-wp;\n \tno-mmc;\n \tno-sdio;\n+\tpinctrl-names = \"default\";\n+\tpinctrl-0 = <&sdmmc0_clk &sdmmc0_cmd &sdmmc0_det &sdmmc0_bus4>;\n \tsd-uhs-sdr104;\n-\tvmmc-supply = <&vcc_3v3_s3>;\n+\tvmmc-supply = <&vcc3v3_sd>;\n \tvqmmc-supply = <&vccio_sd_s0>;\n \tstatus = \"okay\";\n };\n",
+     "files": [
+      "arch/arm64/boot/dts/rockchip/rk3576-nanopi-r76s.dts"
+     ],
+     "new": []
+    },
+    "match": "same",
+    "name": "arm64: dts: rockchip: Fix SD card support for RK3576 Nanopi R76s",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/1768524932-163929-6-git-send-email-shawn.lin@rock-chips.com",
     "version": 4
    },
    "series": "Fix sd card support for RK3576 platform",
    "state": "new",
+   "subject": "arm64: dts: rockchip: Fix SD card support for RK3576 Nanopi R76s",
    "url": "https://lore.kernel.org/r/1768524932-163929-6-git-send-email-shawn.lin@rock-chips.com",
    "version": 4
   }
@@ -3631,15 +3657,27 @@
  },
  "421:arm64: dts: imx8mp-kontron: use gpio/irq defines in dl devicetree": {
   "asked": "2026-12-02",
+  "hash": "67738a8dc07985d47e757d1fc793788ca6fe118a",
   "hit": {
    "date": "2026-02-20",
+   "dts": {
+    "diff": "diff --git a/arch/arm64/boot/dts/freescale/imx8mp-kontron-dl.dtso b/arch/arm64/boot/dts/freescale/imx8mp-kontron-dl.dtso\nindex 7131e9a499ae1..41a2bb74f1565 100644\n--- a/arch/arm64/boot/dts/freescale/imx8mp-kontron-dl.dtso\n+++ b/arch/arm64/boot/dts/freescale/imx8mp-kontron-dl.dtso\n@@ -7,6 +7,7 @@\n /plugin/;\n \n #include <dt-bindings/gpio/gpio.h>\n+#include <dt-bindings/interrupt-controller/irq.h>\n #include \"imx8mp-pinfunc.h\"\n \n &{/} {\n@@ -80,11 +81,11 @@ touchscreen@5d {\n \t\tpinctrl-names = \"default\";\n \t\tpinctrl-0 = <&pinctrl_touch>;\n \t\tinterrupt-parent = <&gpio1>;\n-\t\tinterrupts = <6 8>;\n-\t\tirq-gpios = <&gpio1 6 0>;\n+\t\tinterrupts = <6 IRQ_TYPE_LEVEL_LOW>;\n+\t\tirq-gpios = <&gpio1 6 GPIO_ACTIVE_HIGH>;\n \t\tAVDD28-supply = <&reg_vcc_panel>;\n \t\tVDDIO-supply = <&reg_vcc_panel>;\n-\t\treset-gpios = <&gpio1 7 0>;\n+\t\treset-gpios = <&gpio1 7 GPIO_ACTIVE_HIGH>;\n \t};\n };\n \n",
+    "files": [
+     "arch/arm64/boot/dts/freescale/imx8mp-kontron-dl.dtso"
+    ],
+    "new": []
+   },
    "latest": {
     "date": "2026-03-09",
+    "id": 1063513,
     "url": "https://patchwork.kernel.org/series/1063513/",
     "version": 3
    },
+   "match": "content",
+   "now": null,
    "series": "Kontron i.MX8MP OSM Devicetree Fixups",
    "state": "in-next",
+   "subject": "arm64: dts: imx8mp-kontron: Use GPIO/IRQ defines in DL devicetree",
    "url": "https://lore.kernel.org/r/20260220103636.9697-5-frieder@fris.de",
    "version": 2
   }
@@ -3936,6 +3974,7 @@
  },
  "62:arm64: dts: allwinner: a523: add dwc3 usb3 node": {
   "asked": "2026-12-02",
+  "hash": "087dd65a168c381597ec4ef67419ffe969505c7a",
   "hit": null
  },
  "62:arm64: dts: allwinner: a523: add e906 risc-v remoteproc node": {
@@ -4188,6 +4227,7 @@
  },
  "62:arm64: dts: allwinner: a527-cubie-a5e: add usb3 mux state": {
   "asked": "2026-12-02",
+  "hash": "fd3993e0893ed12d0235554973ac996fef577a72",
   "hit": null
  },
  "62:arm64: dts: allwinner: a527-cubie-a5e: enable i2s and spdif output": {

@@ -212,11 +212,15 @@
       "date": "2026-02-20",
       "latest": {
        "date": "2026-03-09",
+       "id": 1063513,
        "url": "https://patchwork.kernel.org/series/1063513/",
        "version": 3
       },
+      "match": "content",
+      "now": null,
       "series": "Kontron i.MX8MP OSM Devicetree Fixups",
       "state": "in-next",
+      "subject": "arm64: dts: imx8mp-kontron: Use GPIO/IRQ defines in DL devicetree",
       "url": "https://lore.kernel.org/r/20260220103636.9697-5-frieder@fris.de",
       "version": 2,
       "where": "list"
@@ -1495,11 +1499,22 @@
       "date": "2026-01-16",
       "latest": {
        "date": "2026-01-16",
+       "id": 1043053,
        "url": "https://patchwork.kernel.org/series/1043053/",
+       "version": 4
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-01-16",
+       "match": "same",
+       "name": "arm64: dts: rockchip: Fix SD card support for RK3576 Nanopi R76s",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/1768524932-163929-6-git-send-email-shawn.lin@rock-chips.com",
        "version": 4
       },
       "series": "Fix sd card support for RK3576 platform",
       "state": "new",
+      "subject": "arm64: dts: rockchip: Fix SD card support for RK3576 Nanopi R76s",
       "url": "https://lore.kernel.org/r/1768524932-163929-6-git-send-email-shawn.lin@rock-chips.com",
       "version": 4,
       "where": "list"
@@ -2934,6 +2949,6 @@
   }
  },
  "next": "next-20261201",
- "openwrt": "3863ce3",
+ "openwrt": "5b66805",
  "release": "v7.3"
 }
