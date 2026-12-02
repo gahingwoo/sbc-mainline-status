@@ -107,6 +107,8 @@ def _armbian_record(board: str, info: dict, armbian: Path, kv: dict, tags: list[
     from .armbian import default_overlays
     return {"id": board, "name": v.get("BOARD_NAME"), "vendor": v.get("BOARD_VENDOR"),
             "overlays": default_overlays(armbian, str(v.get("BOARDFAMILY", ""))),
+            # overlays made for this board alone (its screens, its slots)
+            "board_overlays": v.get("OVERLAY_PREFIX_BOARD") or None,
             "support": SUPPORT.get(info["BOARD_SUPPORT_LEVEL"], info["BOARD_SUPPORT_LEVEL"]),
             "maintainers": info.get("BOARD_MAINTAINERS", []), "page": ARMBIAN_PAGE.format(board=board),
             "image": armbian_image(board) if images else None,
@@ -328,6 +330,15 @@ def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str
 
     loaded: dict[str, dict | None] = {}
     claimed = specific_roots(root / "features")
+    # per package, each board tree with overlays of its own and their prefix
+    own_ov: dict[str, set] = {}
+    for dts, recs in armbian_by_dts.items():
+        for rec in recs:
+            if rec.get("board_overlays"):
+                fdt = (rec.get("link") or {}).get("boot_fdt_file") or dts
+                for v in rec["branches"].values():
+                    if v.get("package"):
+                        own_ov.setdefault(v["package"], set()).add((Path(fdt).stem, rec["board_overlays"]))
     for dts, recs in armbian_by_dts.items():
         soc = next((s for s, fm in feature_maps.items()
                     if covers(fm["root_compatible"] if isinstance(fm["root_compatible"], list) else [fm["root_compatible"]],
@@ -344,10 +355,14 @@ def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str
                     try:
                         cached = kcache / f"{image}_{info['version']}.json.gz" if info else None
                         ov = tuple(rec.get("overlays") or ())
-                        stale_ov = info and is_current(cached) and tuple(load(kcache, image, info["version"]).get("overlays") or ()) != ov
+                        bov = tuple(sorted(own_ov.get(image, ())))
+                        have = load(kcache, image, info["version"]) if info and is_current(cached) else {}
+                        stale_ov = info and is_current(cached) and (tuple(have.get("overlays") or ()) != ov
+                                                                     or tuple(map(tuple, have.get("board_overlays") or ())) != bov)
                         if info and (force or not is_current(cached) or stale_ov):
                             from .cli import VENDORS
-                            build_package_cache(kcache, image, pkgs, kernel_tree(), source_drivers, tuple(VENDORS), force=True, overlays=ov)
+                            build_package_cache(kcache, image, pkgs, kernel_tree(), source_drivers, tuple(VENDORS), force=True, overlays=ov,
+                                                board_overlays=bov)
                         loaded[image] = load(kcache, image, info["version"]) if info else None
                     except Exception as ex:  # noqa: BLE001
                         # a re-fetch that fails keeps the comparison on the copy we have
@@ -369,6 +384,20 @@ def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str
                 # mainline's node paths find nodes this tree labels otherwise
                 paths = data[tags[-1]]["boards"].get(dts, {}).get("labels", {})
                 results = {f["id"]: judge_feature(f, board, pk["drivers"], paths) for f in feature_maps[soc]["features"]}
+                # a feature the plain tree leaves off that one of the board's
+                # own overlays turns on (a DSI screen): described, with which
+                own = {}
+                for f in feature_maps[soc]["features"]:
+                    if results[f["id"]]["level"] == "described":
+                        continue
+                    for name, var in sorted(board.get("variants", {}).items()):
+                        r = judge_feature(f, {**board, "nodes": {**board["nodes"], **var["nodes"]},
+                                              "labels": {**board["labels"], **var["labels"]}}, pk["drivers"], paths)
+                        if r["level"] == "described":
+                            results[f["id"]], own[f["id"]] = r, name
+                            break
+                if own:
+                    v["by_overlay"] = own
                 v["features"] = {fid: r["level"] for fid, r in results.items()}
                 # Why each Partial is partial, as mainline's features carry it;
                 # and where this tree lacks a feature mainline has, which node

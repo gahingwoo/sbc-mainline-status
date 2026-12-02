@@ -182,9 +182,8 @@ def _vkey(v: str) -> tuple:
 
 
 def fetch_apt_index(dest: Path, dist: str = "noble") -> Path:
-    url = APT_PACKAGES.format(dist=dist)
-    with urlopen(urllib.request.Request(url, headers={"User-Agent": "sbc-mainline/0.1"}), timeout=60) as r:
-        dest.write_bytes(r.read())
+    from .armbian_kernels import _fetch
+    dest.write_bytes(_fetch(APT_PACKAGES.format(dist=dist), timeout=60))
     return dest
 
 

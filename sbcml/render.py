@@ -213,7 +213,7 @@ T = {
         "vs_no_diff": "On this board every feature gets the same result on each distribution kernel as on mainline.",
         "vs_both": "Mainline, Armbian and OpenWrt", "vs_openwrt": "Mainline and OpenWrt",
         "vs_note_ow": "An OpenWrt column is the tree as that target builds it: mainline at the target's kernel release with the target's device tree patches and its own trees over it, judged the same way, a driver counted unless the target's kernel config turns it off. A marked cell differs from mainline at that release.",
-        "vs_vendor_note": "approximate: a different device tree", "vs_overlays": "with overlay {o}", "vs_against": "against mainline {tag}", "badge": "Badge",
+        "vs_vendor_note": "approximate: a different device tree", "vs_overlays": "with overlay {o}", "vs_by_overlay": "with the board's overlay {o}", "vs_against": "against mainline {tag}", "badge": "Badge",
         "report_row": "Report", "report_row_title": "This row does not match the source: open a report with it filled in",
         "report_title": "Report a problem", "report_data": "The page does not match the source", "report_hw": "The board behaves differently",
         "report_note": "Results come only from the source; a report changes them once the source or a test on the board confirms it. The first needs a link to the source line; the second needs the board's logs.",
@@ -481,7 +481,7 @@ T = {
         "vs_no_diff": "这块板上每个功能在各发行版内核上的判定都和主线相同。",
         "vs_both": "主线、Armbian 与 OpenWrt", "vs_openwrt": "主线与 OpenWrt",
         "vs_note_ow": "OpenWrt 一列是那个 target 编出来的设备树：target 内核版本的主线源码，打上它的设备树补丁、换上它自带的设备树，再用同样的方法判定；驱动只要那个 target 的内核配置没有关掉就算。标记的格子和那个版本的主线不同。",
-        "vs_vendor_note": "近似：设备树是另一套", "vs_overlays": "叠加了 overlay：{o}", "vs_against": "对照主线 {tag}", "badge": "徽章",
+        "vs_vendor_note": "近似：设备树是另一套", "vs_overlays": "叠加了 overlay：{o}", "vs_by_overlay": "加载板子自己的 overlay {o} 后", "vs_against": "对照主线 {tag}", "badge": "徽章",
         "report_row": "报告", "report_row_title": "这一行和源码对不上：打开一份已填好的报告",
         "report_title": "报告问题", "report_data": "页面和源码对不上", "report_hw": "板子实际表现不一样",
         "report_note": "结果只从源码生成；报告要在源码或实机测试确认后才会改变结果。前一种只需要源码行的链接，后一种需要板子的日志。",
@@ -1571,7 +1571,7 @@ class Site:
         vs_title = t["vs_both"] if has_arm and ow_cols else t["vs_openwrt"] if ow_cols else t["vs_armbian"]
         vs = ""
         if cols:
-            def vcell(lvl, differs, why=None, na=False, gap=False):
+            def vcell(lvl, differs, why=None, na=False, gap=False, overlay=None):
                 if lvl is None or lvl == "absent":
                     # a vendor tree that lacks the node mainline has is written
                     # another way, not known to lack the feature; a mainline-
@@ -1588,6 +1588,9 @@ class Site:
                 text = e(t["levels"][lvl])
                 if lvl == "partial" and why:  # a click goes to the reason, which lights up
                     text = f'<a class="why-link" href="#{e(why)}" title="{e(t["why_link"])}">{text}</a>'
+                # described once one of the board's own overlays is loaded (a screen)
+                if overlay:
+                    text += f'<span class="meta">{e(t["vs_by_overlay"].format(o=overlay))}</span>'
                 return f'<td class="pf-v6-c-table__td level-{e(lvl)}{" differs" if differs else ""}"{mark}>{icon}{text}</td>'
             tags = self.d["sources"]["kernel_tags"]
 
@@ -1623,7 +1626,7 @@ class Site:
                     any_diff |= d
                     has_why = f["id"] in v.get("problems", {})
                     gap = not na and has_why and (lv or "absent") == "absent" and ref != "absent"
-                    cells += vcell(lv, d, f'why-{br}-{f["id"]}' if has_why else None, na, gap)
+                    cells += vcell(lv, d, f'why-{br}-{f["id"]}' if has_why else None, na, gap, (v.get("by_overlay") or {}).get(f["id"]))
                 ml_cell = vcell(ml, False, "why-mainline-" + f["id"])
                 vrows.append(f'<tr class="pf-v6-c-table__tr"{" data-differs" if any_diff else ""}><th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="row">{e(fname(f, lang))}</th>'
                              f'{ml_cell}{cells}</tr>')

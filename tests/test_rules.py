@@ -149,3 +149,18 @@ class CompileFailure(unittest.TestCase):
             tags, data = load_cache(Path(td))
         self.assertEqual(tags, ["v7.2", "v7.3"])
         self.assertEqual(data["v7.3"]["boards"]["rockchip/x.dts"]["carried_from"], "v7.2")
+
+
+class UnitAddress(unittest.TestCase):
+    def test_vendor_tree_hangs_the_node_elsewhere(self):
+        # the vendor tree: /phy@2b020000 labelled mipidcphy0; mainline:
+        # /soc/phy@2b020000 labelled mipidcphy
+        from sbcml.judge import judge_feature
+        board = {"labels": {"mipidcphy0": "/phy@2b020000"},
+                 "nodes": {"/phy@2b020000": {"compatible": ["rockchip,rk3576-mipi-dcphy"], "status": "okay"}}}
+        f = {"id": "dsi", "requires": ["mipidcphy"]}
+        drivers = {"rockchip,rk3576-mipi-dcphy": "phy-rockchip-samsung-dcphy"}
+        self.assertEqual(judge_feature(f, board, drivers, {"mipidcphy": "/soc/phy@2b020000"})["level"], "described")
+        # two nodes of that name and address: not guessed
+        board["nodes"]["/other/phy@2b020000"] = board["nodes"]["/phy@2b020000"]
+        self.assertEqual(judge_feature(f, board, drivers, {"mipidcphy": "/soc/phy@2b020000"})["level"], "absent")

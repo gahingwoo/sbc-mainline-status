@@ -33,6 +33,7 @@ import lzma
 import re
 import sys
 import tarfile
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -65,10 +66,20 @@ def _deb_data(blob: bytes) -> tarfile.TarFile:
     raise ValueError("no data.tar in .deb")
 
 
+# Armbian's own apt server, then a full mirror of it: the server has gone
+# down whole (502 on every path, 2026-12-03) while the mirrors kept serving
+APT_MIRRORS = ("https://apt.armbian.com/", "https://mirrors.dotsrc.org/armbian-apt/")
+
+
 def _fetch(url: str, timeout: int = 300) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "sbc-mainline/0.1"})
-    with urlopen(req, timeout=timeout) as r:
-        return r.read()
+    urls = [url] + [m + url[len(APT_MIRRORS[0]):] for m in APT_MIRRORS[1:] if url.startswith(APT_MIRRORS[0])]
+    for i, u in enumerate(urls):
+        try:
+            with urlopen(urllib.request.Request(u, headers={"User-Agent": "sbc-mainline/0.1"}), timeout=timeout) as r:
+                return r.read()
+        except (urllib.error.URLError, OSError):
+            if i == len(urls) - 1:
+                raise
 
 
 def packages_index(packages_gz: Path) -> dict[str, dict]:
@@ -178,11 +189,18 @@ def _mapped(omap: bytes | None, overlay: str, dtb: bytes) -> str:
         return overlay
 
 
-def _boards(tar: tarfile.TarFile, vendors: tuple[str, ...], overlays: tuple[str, ...] = ()) -> dict[str, dict]:
+def _boards(tar: tarfile.TarFile, vendors: tuple[str, ...], overlays: tuple[str, ...] = (),
+            board_overlays: tuple[tuple[str, str], ...] = ()) -> dict[str, dict]:
     """Each dtb of the vendors' directories, reduced; with the overlays the
     family's config.txt loads on every model applied first (Raspberry Pi's
-    vc4-kms-v3d), where the package ships them and they apply."""
+    vc4-kms-v3d), where the package ships them and they apply. A board with
+    overlays of its own (OVERLAY_PREFIX_BOARD: TaishanPi 3M's DSI screens)
+    has each applied alone kept as a variant: the nodes it changes."""
     members = [m for m in tar.getmembers() if m.isfile()]
+    own: dict[str, list[str]] = {}
+    for stem, prefix in board_overlays:
+        own.setdefault(stem, []).append(prefix)
+    all_dtbo = {Path(m.name).stem: m for m in members if m.name.endswith(".dtbo")}
     # an overlay and its per-chip variants (vc4-kms-v3d-pi4)
     dtbos = {Path(m.name).stem: tar.extractfile(m).read() for m in members
              if m.name.endswith(".dtbo") and any(Path(m.name).stem == o or Path(m.name).stem.startswith(o + "-") for o in overlays)}
@@ -206,15 +224,26 @@ def _boards(tar: tarfile.TarFile, vendors: tuple[str, ...], overlays: tuple[str,
                 t = parse_dtb(raw)
             except Exception:  # noqa: BLE001 - one odd dtb must not stop the rest
                 continue
+            nodes = {p: x for p, x in t["nodes"].items() if x["compatible"]}
+            variants = {}
+            for name in sorted(o for o in all_dtbo for pre in own.get(Path(n).stem, []) if o.startswith(pre + "-")):
+                try:
+                    v = parse_dtb(apply_overlays(raw, [tar.extractfile(all_dtbo[name]).read()]))
+                except Exception:  # noqa: BLE001 - an overlay that does not apply is left out
+                    continue
+                delta = {p: x for p, x in v["nodes"].items() if x["compatible"] and nodes.get(p) != x}
+                if delta:
+                    variants[name] = {"nodes": delta, "labels": {k: p for k, p in v["labels"].items() if t["labels"].get(k) != p}}
             out[Path(n).stem] = {"model": t["model"], "root_compatible": t["nodes"].get("/", {}).get("compatible", []),
                                  "labels": t["labels"], **({"overlays": applied} if applied else {}),
-                                 "nodes": {p: x for p, x in t["nodes"].items() if x["compatible"]}}
+                                 **({"variants": variants} if variants else {}), "nodes": nodes}
     return out
 
 
 def build_package_cache(cache_dir: Path, image: str, pkgs: dict, kernel_tree: Path | None,
                         source_drivers: dict[str, list[str]], vendors: tuple[str, ...] = ("rockchip",),
-                        force: bool = False, overlays: tuple[str, ...] = ()) -> Path | None:
+                        force: bool = False, overlays: tuple[str, ...] = (),
+                        board_overlays: tuple[tuple[str, str], ...] = ()) -> Path | None:
     """Fetch and reduce one linux-image package (and its linux-dtb), unless cached."""
     info = pkgs.get(image)
     dtb_name = image.replace("linux-image-", "linux-dtb-", 1)
@@ -228,8 +257,9 @@ def build_package_cache(cache_dir: Path, image: str, pkgs: dict, kernel_tree: Pa
     img_tar = _deb_data(_fetch(APT_POOL + info["filename"]))
     raw, cfg = _built(img_tar)
     kimage = _image(img_tar)
-    boards = _boards(_deb_data(_fetch(APT_POOL + dtb["filename"])), vendors, overlays)
-    used = {c for b in boards.values() for n in b["nodes"].values() for c in n["compatible"]}
+    boards = _boards(_deb_data(_fetch(APT_POOL + dtb["filename"])), vendors, overlays, board_overlays)
+    used = {c for b in boards.values() for ns in [b["nodes"]] + [v["nodes"] for v in b.get("variants", {}).values()]
+            for n in ns.values() for c in n["compatible"]}
     drivers = {c: raw[c] for c in used if c in raw}
     if kimage:
         for c in used - set(drivers):
@@ -246,7 +276,7 @@ def build_package_cache(cache_dir: Path, image: str, pkgs: dict, kernel_tree: Pa
                     break
     m = re.search(r"__(\d+\.\d+(?:\.\d+)?(?:-rc\d+)?)-", info["filename"])
     data = {"schema": SCHEMA, "code": armbian_code(), "package": image, "version": info["version"], "kernel": m.group(1) if m else None,
-            "overlays": list(overlays),
+            "overlays": list(overlays), "board_overlays": [list(x) for x in board_overlays],
             "drivers": dict(sorted(drivers.items())), "boards": boards}
     cache_dir.mkdir(parents=True, exist_ok=True)
     out.write_bytes(gzip.compress(json.dumps(data, sort_keys=True, separators=(",", ":")).encode(), mtime=0))

@@ -129,6 +129,17 @@ def _node_state(label: str, board: dict, drivers: dict, paths: dict | None = Non
                  if n.startswith("/") or n in board["labels"]), None)
     if (not path or path not in board["nodes"]) and paths:
         path = next((paths[n] for n in names if paths.get(n) in board["nodes"]), path)
+    if (not path or path not in board["nodes"]) and paths:
+        # a vendor tree may also hang it elsewhere (/phy@2b020000 where
+        # mainline has /soc/phy@2b020000): the node of that name and unit
+        # address, if the tree has exactly one
+        for n in names:
+            leaf = (paths.get(n) or "").rsplit("/", 1)[-1]
+            if "@" in leaf:
+                hits = [q for q in board["nodes"] if q.rsplit("/", 1)[-1] == leaf]
+                if len(hits) == 1:
+                    path = hits[0]
+                    break
     if not path or path not in board["nodes"]:
         return "missing", _problem("missing", label)
     node = board["nodes"][path]
