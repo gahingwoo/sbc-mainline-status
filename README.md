@@ -70,7 +70,8 @@ over the last 30 days: the one sign on the site that a board runs.
   the chosen boards together.
 - **OpenWrt** (on each board page, and a home filter): the OpenWrt devices
   (its main branch) that build the board's mainline tree, their target and
-  kernel, and whether OpenWrt carries its own copy of the tree.
+  kernel, and whether OpenWrt carries its own copy of the tree; and the
+  device tree patches its targets apply, followed as Armbian's are.
 - **Armbian's patches** (on each board page): the device tree patches
   Armbian's mainline-based kernels apply to the board's files, and where each
   stands: already in mainline, in linux-next, on a mailing list (patchwork's

@@ -568,6 +568,13 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
         owrt = json.loads((cache / "openwrt.json").read_text())
     except (OSError, ValueError):
         owrt = {}
+    # and the device tree patches of those targets, followed as Armbian's are
+    try:
+        from .openwrt import update_patches as openwrt_patches
+        openwrt_patches(root, cache, tags)
+    except Exception as ex:  # noqa: BLE001
+        warn(f"OpenWrt patches not followed ({type(ex).__name__}: {ex}); keeping the last result")
+    owrt_index = _patch_index(cache, "openwrt-patches.json")
     io = _soc_spec(cache).get("boards", {})  # spec.py: each board's interfaces
     boards = []
     for soc, res in judged.items():
@@ -606,6 +613,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
                 "coverage": coverage(feats, armbian_by_dts.get(dts, [])),
                 **({"includes": includes[dts]} if dts in includes else {}),
                 **({"patches": ps} if (ps := _board_patches(patch_index, includes.get(dts))) else {}),
+                **({"openwrt_patches": ops} if (ops := _board_patches(owrt_index, includes.get(dts))) else {}),
                 **({"openwrt": owrt["boards"][Path(dts).stem]} if Path(dts).stem in owrt.get("boards", {}) else {}),
                 **({"io": io[dts]} if dts in io else {}),
                 **({"kernelci": kci[Path(dts).stem]} if Path(dts).stem in kci else {}),
@@ -638,6 +646,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
         "soc_spec": {k: v for k, v in _soc_spec(cache).items() if k != "boards"},
         "dtsi_users": _dtsi_users(cache, boards),
         "patches_meta": _patches_meta(cache),
+        "openwrt_patches_meta": _patches_meta(cache, "openwrt-patches.json"),
         "releases": releases(boards, tags),
         "boards": sorted(boards, key=lambda r: (r["soc_family"], r["id"])),
         "armbian_only": sorted(armbian_only, key=lambda r: r["id"]),
@@ -764,18 +773,19 @@ def _mesa(cache: Path) -> dict:
     return first_support(update(cache))
 
 
-def _patches_meta(cache: Path) -> dict:
+def _patches_meta(cache: Path, name: str = "armbian-patches.json") -> dict:
     try:
-        d = json.loads((cache / "armbian-patches.json").read_text())
-        return {k: d.get(k) for k in ("armbian", "release", "next")}
+        d = json.loads((cache / name).read_text())
+        return {k: d.get(k) for k in ("armbian", "openwrt", "release", "next")}
     except (OSError, ValueError):
         return {}
 
 
-def _patch_index(cache: Path) -> dict[str, list]:
-    """Each device tree file -> the Armbian patches (patches.py) touching it."""
+def _patch_index(cache: Path, name: str = "armbian-patches.json") -> dict[str, list]:
+    """Each device tree file -> the patches (patches.py; Armbian's, or
+    OpenWrt's with name openwrt-patches.json) touching it."""
     try:
-        data = json.loads((cache / "armbian-patches.json").read_text())
+        data = json.loads((cache / name).read_text())
     except (OSError, ValueError):
         return {}
     idx: dict[str, list] = {}

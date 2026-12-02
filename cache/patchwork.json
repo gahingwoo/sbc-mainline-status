@@ -27,6 +27,10 @@
   "asked": "2026-12-02",
   "hit": null
  },
+ "131:": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
  "131:accel/rocket: request the core clocks by name": {
   "asked": "2026-12-02",
   "hit": {
@@ -137,6 +141,30 @@
    "version": 1
   }
  },
+ "131:arm64: dts: rockchip: add isp nodes to rk3588": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2026-08-27",
+   "series": "media: rockchip: rkisp2: Add driver for ISP on Rk3588",
+   "state": "new",
+   "url": "https://lore.kernel.org/r/20260827-rkisp2-v3-5-e91ff0a604d6@ideasonboard.com",
+   "version": 3
+  }
+ },
+ "131:arm64: dts: rockchip: add led configuration to orange pi r1 plus": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "131:arm64: dts: rockchip: add mipi csi-2 receiver nodes to rk3588": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2026-05-22",
+   "series": "media: rockchip: rkcif: add support for rk3588 vicap",
+   "state": "new",
+   "url": "https://lore.kernel.org/r/20260522-rk3588-vicap-v5-4-d1d1f5265c56@collabora.com",
+   "version": 5
+  }
+ },
  "131:arm64: dts: rockchip: add missing hym8563 clock-frequency for turing rk1": {
   "asked": "2026-12-02",
   "hit": null
@@ -227,6 +255,30 @@
   "asked": "2026-12-02",
   "hit": null
  },
+ "131:arm64: dts: rockchip: add the vdpu346 video decoders on rk356x": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2026-11-21",
+   "series": "media: rockchip: rkvdec: add support for the VDPU346 variant",
+   "state": "new",
+   "url": "https://lore.kernel.org/r/63d6180e25e575110e90e87f3881efd4593fa10f.1795279680.git.daniel@makrotopia.org",
+   "version": 6
+  }
+ },
+ "131:arm64: dts: rockchip: add the vdpu381 video decoders on rk3588": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2025-10-20",
+   "series": "arm64: dts: rockchip: Add vdpu 381 and 383 nodes",
+   "state": "new",
+   "url": "https://lore.kernel.org/r/20251020212009.8852-2-detlev.casanova@collabora.com",
+   "version": 3
+  }
+ },
+ "131:arm64: dts: rockchip: add tsadc controller for rk3528": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
  "131:arm64: dts: rockchip: add usb-c to khadas edge 2": {
   "asked": "2026-12-02",
   "hit": {
@@ -240,6 +292,16 @@
  "131:arm64: dts: rockchip: add usb3.0 and usb2.0 nodes for rk3562": {
   "asked": "2026-12-02",
   "hit": null
+ },
+ "131:arm64: dts: rockchip: add verisilicon iommu node on rk3588": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2026-04-15",
+   "series": "Add support for Verisilicon IOMMU used by media codec blocks",
+   "state": "new",
+   "url": "https://lore.kernel.org/r/20260415072349.44237-5-benjamin.gaignard@collabora.com",
+   "version": 14
+  }
  },
  "131:arm64: dts: rockchip: cap spi nor frequency on rock pi 4a": {
   "asked": "2026-12-02",
@@ -268,6 +330,10 @@
   "hit": null
  },
  "131:arm64: dts: rockchip: complete nanopi m5 board description (6.18)": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "131:arm64: dts: rockchip: disable uhs modes for nanopi r4s": {
   "asked": "2026-12-02",
   "hit": null
  },
@@ -306,6 +372,26 @@
    "series": "rockchip: Fix devices suspend freeze on RK3568/RK3566",
    "state": "new",
    "url": "https://lore.kernel.org/r/20260624192726.781864-3-jonas@kwiboo.se",
+   "version": 2
+  }
+ },
+ "131:arm64: dts: rockchip: fix regulators, gmac and naming on nanopi r6c/r6s": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2024-06-12",
+   "series": "Refactor, fix and improve NanoPi R6 series",
+   "state": "new",
+   "url": "https://lore.kernel.org/r/20240612205056.397204-3-seb-dev@mail.de",
+   "version": 1
+  }
+ },
+ "131:arm64: dts: rockchip: fix vccio4/vccio6 supplies on nanopi r2s plus": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2026-10-31",
+   "series": "arm64: dts: rockchip: NanoPi R2S Plus: fix io-domains, enable SDIO Wi-Fi",
+   "state": "new",
+   "url": "https://lore.kernel.org/r/20261031104714.3271017-2-rojer@rojer.me",
    "version": 2
   }
  },
@@ -409,6 +495,16 @@
   "asked": "2026-12-02",
   "hit": null
  },
+ "131:arm64: dts: rockchip: improve leds on nanopi r6c/r6s": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2024-06-12",
+   "series": "Refactor, fix and improve NanoPi R6 series",
+   "state": "new",
+   "url": "https://lore.kernel.org/r/20240612205056.397204-4-seb-dev@mail.de",
+   "version": 1
+  }
+ },
  "131:arm64: dts: rockchip: lckfb-tspi-3m: enable gpu, npu, fan, audio, usb-a power, dp and the mini-pcie slot": {
   "asked": "2026-12-02",
   "hit": null
@@ -437,6 +533,26 @@
   "asked": "2026-12-02",
   "hit": null
  },
+ "131:arm64: dts: rockchip: rk356x: clock the vdec at 400 mhz": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2026-11-21",
+   "series": "media: rockchip: rkvdec: add support for the VDPU346 variant",
+   "state": "new",
+   "url": "https://lore.kernel.org/r/11b23bbdd9b1e2e351978ed87ed87bfbb7a00076.1795279680.git.daniel@makrotopia.org",
+   "version": 6
+  }
+ },
+ "131:arm64: dts: rockchip: rk356x: order vdec regs by address": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2026-11-14",
+   "series": "media: rockchip: rkvdec: add support for the VDPU346 variant",
+   "state": "new",
+   "url": "https://lore.kernel.org/r/9f72ce4790da9658a62171ca5ca91b44ce922b62.1794654074.git.daniel@makrotopia.org",
+   "version": 1
+  }
+ },
  "131:arm64: dts: rockchip: rk356x: use gpu 200mhz opp as opp-suspend": {
   "asked": "2026-12-02",
   "hit": null
@@ -454,6 +570,46 @@
   "hit": null
  },
  "131:arm64: dts: rockchip: rock-pi-4: disable s/pdif card by default": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "131:arm64: dts: rockchip: set reset button for nanopi m5": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "131:arm64: dts: rockchip: update led properties for armsom sige7": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "131:arm64: dts: rockchip: update led properties for nanopi m5": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "131:arm64: dts: rockchip: update led properties for nanopi r5 series": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "131:arm64: dts: rockchip: update led properties for orange pi r1 plus": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "131:arm64: dts: rockchip: update led properties for radxa": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "131:arm64: dts: rockchip: update led properties for radxa rock 5a": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "131:arm64: dts: rockchip: update led properties for radxa rock 5b/5b+/5t": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "131:arm64: dts: rockchip: use mac address from eeprom for radxa e20c": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "131:arm64: rockchip: add of node for usb eth on nanopi r2s": {
   "asked": "2026-12-02",
   "hit": null
  },
@@ -733,6 +889,10 @@
   "asked": "2026-12-02",
   "hit": null
  },
+ "131:rockchip: use system led for openwrt": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
  "131:rockpro64 add pcie bus scan delay": {
   "asked": "2026-12-02",
   "hit": null
@@ -761,6 +921,10 @@
   "asked": "2026-12-02",
   "hit": null
  },
+ "221:": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
  "221:arm64: dts: add usxgmii pcs and link both pcs": {
   "asked": "2026-12-02",
   "hit": null
@@ -773,7 +937,67 @@
   "asked": "2026-12-02",
   "hit": null
  },
+ "221:arm64: dts: mediatek: fix mt7981 spim clock": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
  "221:arm64: dts: mediatek: gl-mt2500: add ramoops": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:arm64: dts: mediatek: mt7622-bpi-r64: add console= to bootargs": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:arm64: dts: mediatek: mt7622-bpi-r64: add led aliases, fix button labels and mmc aliases": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:arm64: dts: mediatek: mt7622-bpi-r64: add sata/pcie1 dt overlays": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:arm64: dts: mediatek: mt7622-bpi-r64: fix lan port numbering and add ethernet alias": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:arm64: dts: mediatek: mt7622-rfb1: add spi-nand flash node": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:arm64: dts: mediatek: mt7622-rfb1: update copyright, fix bootargs and gpio polarity": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:arm64: dts: mediatek: mt7622-rfb1: wire eeprom to wmac from factory partition": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:arm64: dts: mediatek: mt7622: add pcie slot child nodes": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:arm64: dts: mediatek: mt7622: fix gicv2 range": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2022-04-26",
+   "series": "arm64: dts: mediatek: mt7622: fix GICv2 range",
+   "state": "new",
+   "url": "https://lore.kernel.org/r/YmhNSLgp/yg8Vr1F@makrotopia.org",
+   "version": 1
+  }
+ },
+ "221:arm64: dts: mediatek: mt7622: readd syscon to pciesys node": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2025-02-01",
+   "series": "[RESEND] arm64: dts: mediatek: mt7622: readd syscon to pciesys node",
+   "state": "new",
+   "url": "https://lore.kernel.org/r/98bc223d174c7f544e8f6c4f0caa8fa144f2f4dc.1738384400.git.daniel@makrotopia.org",
+   "version": 1
+  }
+ },
+ "221:arm64: dts: mediatek: mt7622: reserve memory for ramoops/pstore": {
   "asked": "2026-12-02",
   "hit": null
  },
@@ -785,13 +1009,63 @@
   "asked": "2026-12-02",
   "hit": null
  },
+ "221:arm64: dts: mediatek: mt7986: increase atf reserved memory to 256 kib": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2025-08-10",
+   "series": "arm64: dts: mediatek: mt7986: increase ATF reserved memory to 256 kiB",
+   "state": "new",
+   "url": "https://lore.kernel.org/r/OSBPR01MB16701BDF64C43EF07390C830BC29A@OSBPR01MB1670.jpnprd01.prod.outlook.com",
+   "version": 1
+  }
+ },
+ "221:arm64: dts: mediatek: mt7986a-bpi-r3: add fitblk rootdisk for emmc and nand overlays": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:arm64: dts: mediatek: mt7986a-bpi-r3: fix led/lan port naming and wire wifi eeprom": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:arm64: dts: mediatek: mt7986a: reserve memory for ramoops/pstore": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
  "221:arm64: dts: mediatek: mt7988: add dtbs with applied overlays for bpi-r4": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:arm64: dts: mediatek: mt7988: add dtbs with applied overlays for bpi-r4 (pro)": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2025-11-19",
+   "series": "build full dtbs for BananaPi R3/R4(Pro)",
+   "state": "new",
+   "url": "https://lore.kernel.org/r/20251119175124.48947-3-linux@fw-web.de",
+   "version": 1
+  }
+ },
+ "221:arm64: dts: mediatek: mt7988: add trng node": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:arm64: dts: mediatek: mt7988a-bpi-r4-pro: add external phys": {
   "asked": "2026-12-02",
   "hit": null
  },
  "221:arm64: dts: mediatek: mt7988a-bpi-r4: add i2c1": {
   "asked": "2026-12-02",
   "hit": null
+ },
+ "221:arm64: dts: mediatek: mt7988a-bpi-r4: configure switch phys and leds": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2025-07-09",
+   "series": "further mt7988 devicetree work",
+   "state": "new",
+   "url": "https://lore.kernel.org/r/20250709111147.11843-14-linux@fw-web.de",
+   "version": 9
+  }
  },
  "221:arm64: dts: mediatek: mt7988a-bpi-r4: enable gmac1+2": {
   "asked": "2026-12-02",
@@ -845,11 +1119,61 @@
   "asked": "2026-12-02",
   "hit": null
  },
+ "221:arm64: dts: mt7986: add afe": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:arm64: dts: mt7986: add sound wm8960": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:arm64: dts: mt7986: move cpuboot in a dedicated node": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2023-03-31",
+   "series": "mtk: wed: move cpuboot, ilm and dlm in dedicated dts nodes",
+   "state": "new",
+   "url": "https://lore.kernel.org/r/56608130babe671e5dd354900480abbe43bec362.1680268101.git.lorenzo@kernel.org",
+   "version": 2
+  }
+ },
+ "221:arm64: dts: mt7986: move dlm in a dedicated node": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2023-03-31",
+   "series": "mtk: wed: move cpuboot, ilm and dlm in dedicated dts nodes",
+   "state": "new",
+   "url": "https://lore.kernel.org/r/7787ec209a3c79cd83ed4660ad4189a163dac734.1680268101.git.lorenzo@kernel.org",
+   "version": 2
+  }
+ },
+ "221:arm64: dts: mt7986: move ilm in a dedicated node": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2023-03-31",
+   "series": "mtk: wed: move cpuboot, ilm and dlm in dedicated dts nodes",
+   "state": "new",
+   "url": "https://lore.kernel.org/r/b58a1517a81d1d0d591936832a07e5a723934fde.1680268101.git.lorenzo@kernel.org",
+   "version": 2
+  }
+ },
+ "221:arm64: dts: mt7988-bpi-r4pro: add alias for serial0-2 and gmacs": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
  "221:arm64: dts: mt7988: re-add sgmiisys": {
   "asked": "2026-12-02",
   "hit": null
  },
  "221:arm64: dts: mt7988a-bpi-r4: add ubi partition": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:arm64: dts: mt7988a: add serial1 and serial2 aliases": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:arm64: dts: mt7988a: complete dtsi": {
   "asked": "2026-12-02",
   "hit": null
  },
@@ -861,7 +1185,101 @@
   "asked": "2026-12-02",
   "hit": null
  },
+ "221:arm64: r4pro: add lan sfp and overlays for the wan port (sfp/2g5) on bpi-r4-pro-4e": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:complete mt7981 dts": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:cpufreq: mt7988: enable using efuse calibration data for adjusting cpu volt": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
  "221:dts64: enable sata and disable pcie-slot cn8 (shared)": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:dts: arm64: mediatek: add mt7988a reference board device tree": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:dts: mt7988a: add built-in ethernet phy firmware node": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2025-02-19",
+   "series": "Add 2.5G ethernet phy support on MT7988",
+   "state": "new",
+   "url": "https://lore.kernel.org/r/20250219083910.2255981-3-SkyLake.Huang@mediatek.com",
+   "version": 2
+  }
+ },
+ "221:mediatek mt7622: fix 300mhz typo in dts": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:mediatek: add device tree definition for mxl switch to banana": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:mediatek: add eeprom data for bpi-r64 2.4ghz wmac": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:mediatek: add fit definition to bananapi bpi r4 pro mmc and nand": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:mediatek: bananapi-r3: add overlay for respeaker 2-mic hat": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:mediatek: device tree overlay for bpi-r4 with be14 module": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:mediatek: disable btif for mt7622 devices": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:mediatek: disable rtc on bananapi r64": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:mediatek: enable bmt on mt7622-rfb1": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:mediatek: filogic: bpi-r3: set netdev-name for sfp1 port": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:mediatek: mt7622: add irq for spi-nor controller": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:mediatek: mt7622: convert bpi-r64 to all-ubi layout and fitblk": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:mt7622: remove 300 mhz from dts": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:pci: pcie-mediatek: add support for coherent dma": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:revert \"arm64: dts: mediatek: fix t-phy unit name\"": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:target: mediatek: enable wed for mt7988 devices running 6.12.x kernels": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "221:wip: add bpi-r4": {
   "asked": "2026-12-02",
   "hit": null
  },
@@ -1211,6 +1629,14 @@
   "asked": "2026-12-02",
   "hit": null
  },
+ "421:": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "421:arm64: dts: add support for olimex i.mx8mp-som-evb board": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
  "421:arm64: dts: freescale: enable ldb termination resistor for mba8mpxl lvds": {
   "asked": "2026-12-02",
   "hit": null
@@ -1235,6 +1661,34 @@
   "asked": "2026-12-02",
   "hit": null
  },
+ "421:arm64: dts: imx8mp-olimex: status leds": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "421:arm64: dts: ls1012a-frdm/qds: workaround by updating qspi flash to single mode": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "421:arm64: dts: ls1012a-rdb: workaround by updating qspi flash to single mode": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "421:arm64: dts: ls1012a: add ppfe support to boards": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "421:arm64: dts: ls1046a-rdb: update qspi spi-rx-bus-width to 1": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "421:layerscape: dts: ls1012a-frdm: add gpio hog for phy reset": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "62:": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
  "62:add bananapi bpi-m4-zero pinctrl": {
   "asked": "2026-12-02",
   "hit": null
@@ -1247,7 +1701,29 @@
   "asked": "2026-12-02",
   "hit": null
  },
+ "62:add wifi (mmc1) to radxa cubie a5e": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "62:allwinner: a523: add support for a523 ths0/1 controllers": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2026-05-04",
+   "series": "Allwinner: A523: add support for A523 THS0/1 controllers",
+   "state": "new",
+   "url": "https://lore.kernel.org/r/20260504050245.646078-6-iuncuim@gmail.com",
+   "version": 4
+  }
+ },
  "62:arm64: allwinner: a523: support spi controllers": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "62:arm64: allwinner: a64-sopine: add sopine flash partitions.": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "62:arm64: allwinner: add of node for usb eth on nanopi r1s h5": {
   "asked": "2026-12-02",
   "hit": null
  },
@@ -1371,6 +1847,16 @@
    "version": 1
   }
  },
+ "62:arm64: dts: allwinner: a527-cubie-a5e: enable i2s and spdif output": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2025-10-27",
+   "series": "allwinner: a523: Enable I2S and SPDIF TX",
+   "state": "not-applicable",
+   "url": "https://lore.kernel.org/r/20251027125655.793277-11-wens@kernel.org",
+   "version": 2
+  }
+ },
  "62:arm64: dts: allwinner: a527-cubie-a5e: enable pcie/usb-c combophy": {
   "asked": "2026-12-02",
   "hit": null
@@ -1392,6 +1878,10 @@
   "hit": null
  },
  "62:arm64: dts: allwinner: a64: fix lradc compatible": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "62:arm64: dts: allwinner: a64: olinuxino: add status led aliases": {
   "asked": "2026-12-02",
   "hit": null
  },
@@ -1528,6 +2018,10 @@
   "hit": null
  },
  "62:arm64: dts: allwinner: move nodes to avoid merge conflicts": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "62:arm64: dts: allwinner: nanopi r1s h5: add status led aliases": {
   "asked": "2026-12-02",
   "hit": null
  },
@@ -1759,9 +2253,39 @@
   "asked": "2026-12-02",
   "hit": null
  },
+ "62:arm64: dts: allwinner: sun55i-a523: add led controller": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2026-03-02",
+   "series": "arm64: dts: allwinner: sun55i-t527: avaota-a1: Enable LEDs",
+   "state": "accepted",
+   "url": "https://lore.kernel.org/r/20260302152724.3197587-3-wens@kernel.org",
+   "version": 2
+  }
+ },
  "62:arm64: dts: allwinner: sun55i-t527-avaota-a1: enable spi lcd": {
   "asked": "2026-12-02",
   "hit": null
+ },
+ "62:arm64: dts: allwinner: sun55i-t527: avaota-a1: add spi nand": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2026-03-02",
+   "series": "arm64: allwinner: sun55i-t527: avaota-a1: Add SPI NAND",
+   "state": "accepted",
+   "url": "https://lore.kernel.org/r/20260302153559.3199783-4-wens@kernel.org",
+   "version": 2
+  }
+ },
+ "62:arm64: dts: allwinner: sun55i: add spi controllers": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2025-12-21",
+   "series": "arm64: allwinner: a523: Support SPI controllers",
+   "state": "accepted",
+   "url": "https://lore.kernel.org/r/20251221110513.1850535-4-wens@kernel.org",
+   "version": 1
+  }
  },
  "62:arm64: dts: allwinner: t527-orangepi-4a: enable pcie combophy": {
   "asked": "2026-12-02",
@@ -1781,7 +2305,33 @@
   "asked": "2026-12-02",
   "hit": null
  },
+ "62:arm64: dts: allwinner: t527: orangepi-4a: enable spi-nor flash": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2025-12-21",
+   "series": "arm64: allwinner: a523: Support SPI controllers",
+   "state": "accepted",
+   "url": "https://lore.kernel.org/r/20251221110513.1850535-5-wens@kernel.org",
+   "version": 1
+  }
+ },
+ "62:arm64: dts: broadcom: bcm2712-rpi.dtsi: add light dmas": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "62:arm64: dts: broadcom: bcm2712-rpi: add phy led-modes": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
  "62:arm64: dts: h616: add wifi support for orange pi zero 2 and zero3": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "62:arm64: dts: remove the pi5 firmware_updated guards": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "62:arm64: dts: revert to upstream": {
   "asked": "2026-12-02",
   "hit": null
  },
@@ -1810,6 +2360,14 @@
    "url": "https://lore.kernel.org/r/20221107130157.1425882-1-megi@xff.cz",
    "version": 3
   }
+ },
+ "62:arm64: dts: rp1: declare the pio interrupts": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "62:arm64: dts: rp1: mux spi chip-select pins as gpio": {
+  "asked": "2026-12-02",
+  "hit": null
  },
  "62:arm64: dts: sun50-a64-pinephone: define jack pins in dt": {
   "asked": "2026-12-02",
@@ -2125,11 +2683,27 @@
   "asked": "2026-12-02",
   "hit": null
  },
+ "62:arm: dts: add raspberry pi 4 a": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "62:arm: dts: add raspberry pi zero 3 w": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
  "62:arm: dts: allwinner: make microbuttons work as power off buttons": {
   "asked": "2026-12-02",
   "hit": null
  },
  "62:arm: dts: allwinner: sunxi-h3-h5: add scpi protocol": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "62:arm: dts: bcm2712: add eee dtparam for pi5 and cm5": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "62:arm: dts: bcm2712: re-enable eee on pi5 and cm5 phy": {
   "asked": "2026-12-02",
   "hit": null
  },
@@ -2142,6 +2716,10 @@
   "hit": null
  },
  "62:avaota a1: fix st7789v lcd write errors and panel geometry": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "62:bcm2708: add core device tree support": {
   "asked": "2026-12-02",
   "hit": null
  },
@@ -2159,7 +2737,23 @@
    "version": 6
   }
  },
+ "62:dt: rp1: remove dwc3 parkmode-disable-hs quirk": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "62:dts: set default nvme host memory buffer size to 32mb on bcm2711/2": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
  "62:enable bt on radxa cubie a5e": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "62:enable uart1 (bluetooth) on radxa cubie a5e": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "62:fixup! arm: dts: select the pl011 platform driver": {
   "asked": "2026-12-02",
   "hit": null
  },
@@ -2179,11 +2773,19 @@
   "asked": "2026-12-02",
   "hit": null
  },
+ "62:of: improve compatibility with old pi 5 firmware": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
  "62:orangepizero2w/zero3: add dvfs patch more cleanly": {
   "asked": "2026-12-02",
   "hit": null
  },
  "62:regulator: axp20x: turn n_vbusen to input on x-powers,sense-vbus-en": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "62:revert \"arm64: dts: revert to upstream\"": {
   "asked": "2026-12-02",
   "hit": null
  },
@@ -2212,6 +2814,10 @@
   "hit": null
  },
  "92:": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "92:arm64: dts: qcom: add aqr nvmem node for ipq9574 rdp433 board": {
   "asked": "2026-12-02",
   "hit": null
  },
@@ -2250,6 +2856,86 @@
  "92:arm64: dts: qcom: add device tree for xiaoxin pad pro 12.6": {
   "asked": "2026-12-02",
   "hit": null
+ },
+ "92:arm64: dts: qcom: add edma node for ipq9574": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "92:arm64: dts: qcom: add ipq9574 mdio device node": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "92:arm64: dts: qcom: add ipq9574 ppe base device node": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "92:arm64: dts: qcom: add ipq9574 rdp433 port node": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "92:arm64: dts: qcom: add label to edma port for ipq9574 rdp433": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "92:arm64: dts: qcom: add partition table for ipq9574 rdp common": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "92:arm64: dts: qcom: ipq9574: add nssnoc clock to nss node": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "92:arm64: dts: qcom: ipq9574: add nssnoc interconnects to nsssc node": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "92:arm64: dts: qcom: ipq9574: add pcs uniphy nodes": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "92:arm64: dts: qcom: ipq9574: add qpic spi nand default partition nodes": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "92:arm64: dts: qcom: ipq9574: add reset to sdhc": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2026-09-25",
+   "series": "arm64: dts: qcom: ipq9574: add reset to SDHC",
+   "state": "mainlined",
+   "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
+   "version": 1
+  }
+ },
+ "92:arm64: dts: qcom: ipq9574: add secure wcss nodes": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "92:arm64: dts: qcom: ipq9574: add the ath11k resource node": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "92:arm64: dts: qcom: ipq9574: describe remaining uniphy resets": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "92:arm64: dts: qcom: ipq9574: disable the crypto engine by default": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "92:arm64: dts: qcom: ipq9574: disable wcss reservation by default": {
+  "asked": "2026-12-02",
+  "hit": null
+ },
+ "92:arm64: dts: qcom: ipq9574: use 'usb-phy' for node names": {
+  "asked": "2026-12-02",
+  "hit": {
+   "date": "2025-12-09",
+   "series": "arm64: dts: qcom: ipq9574: Use 'usb-phy' for node names",
+   "state": "rejected",
+   "url": "https://lore.kernel.org/r/20251209160755.3878878-1-mr.nuke.me@gmail.com",
+   "version": 1
+  }
  },
  "92:arm64: dts: qcom: kodiak: mark venus/iris video accelerator as dma-coherent": {
   "asked": "2026-12-02",

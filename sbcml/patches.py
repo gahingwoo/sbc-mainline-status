@@ -55,12 +55,19 @@ def read_patch(path: Path) -> dict | None:
     text = path.read_text(errors="replace")
     msg = email.message_from_string(text.split("\n---\n", 1)[0] if "\n---\n" in text else text)
     subject = " ".join((msg.get("Subject") or "").split())
-    parts = re.split(r"(?m)^(?=diff --git )", text)
-    dt_parts = [x for x in parts[1:] if x.startswith(f"diff --git a/{DTS}")]
+    if re.search(r"(?m)^diff --git ", text):
+        parts = re.split(r"(?m)^(?=diff --git )", text)
+        dt_parts = [x for x in parts[1:] if x.startswith(f"diff --git a/{DTS}")]
+        files = sorted(set(re.findall(r"^diff --git a/(\S+) b/", "".join(dt_parts), re.M)))
+        new = sorted(set(re.findall(r"^diff --git a/(\S+) b/\S+\nnew file mode", "".join(dt_parts), re.M)))
+    else:
+        # quilt (OpenWrt): each file starts at its --- line, the path on +++
+        parts = re.split(r"(?m)^(?=--- (?:a/|/dev/null))", text)
+        dt_parts = [x for x in parts[1:] if re.search(rf"(?m)^\+\+\+ b/{re.escape(DTS)}", x)]
+        files = sorted(set(re.findall(r"(?m)^\+\+\+ b/(\S+)", "".join(dt_parts))))
+        new = sorted(set(re.findall(r"(?m)^--- /dev/null\s*\n\+\+\+ b/(\S+)", "".join(dt_parts))))
     if not dt_parts:
         return None
-    files = sorted(set(re.findall(r"^diff --git a/(\S+) b/", "".join(dt_parts), re.M)))
-    new = sorted(set(re.findall(r"^diff --git a/(\S+) b/\S+\nnew file mode", "".join(dt_parts), re.M)))
     return {"file": path.name, "subject": subject, "key": norm_subject(subject), "files": files,
             "new": new, "diff": "".join(dt_parts)}
 
@@ -148,6 +155,20 @@ def update(root: Path, cache: Path, armbian: Path, families: dict[str, set], tag
         raise RuntimeError(f"no Armbian patch directory found: {', '.join(missing)}")
     for d in missing:
         dirs.pop(d)
+    out, total, nxt = follow(root, cache, armbian / "patch/kernel", dirs, tags)
+    if not total:
+        raise RuntimeError("no Armbian device tree patch parsed: armbian/build may have moved its patches")
+    data = {"armbian": subprocess.run(["git", "-C", str(armbian), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip(),
+            "release": tags[-1], "next": nxt, "dirs": out}
+    (cache / "armbian-patches.json").write_text(json.dumps(data, indent=1, sort_keys=True) + "\n")
+    return data
+
+
+def follow(root: Path, cache: Path, base: Path, dirs: dict[str, dict], tags: list[str]) -> tuple[dict, int, str | None]:
+    """Each device tree patch of each directory (relative to base) and where
+    it stands. dirs: {dir: {"vendor", "branches", "kernel"}}. Shared by
+    Armbian's patches and OpenWrt's; patchwork's answers kept in
+    cache/patchwork.json."""
     repo = root / "work/linux"
     nxt = sorted(subprocess.run(["git", "-C", str(repo), "tag", "-l", "next-*"], capture_output=True, text=True).stdout.split())
     nxt = nxt[-1] if nxt else None
@@ -159,7 +180,7 @@ def update(root: Path, cache: Path, armbian: Path, families: dict[str, set], tag
     out, total = {}, 0
     for d, info in sorted(dirs.items()):
         items = []
-        for f in sorted((armbian / "patch/kernel" / d).rglob("*.patch")):
+        for f in sorted((base / d).rglob("*.patch")):
             p = read_patch(f)
             if not p:
                 continue
@@ -174,14 +195,9 @@ def update(root: Path, cache: Path, armbian: Path, families: dict[str, set], tag
                     warn(f"patchwork not asked ({type(ex).__name__}: {ex})")
                     hit = None
                 st = {"where": "list", **hit} if hit else {"where": "none"}
-            items.append({"file": str(f.relative_to(armbian / "patch/kernel" / d)), "subject": p["subject"],
+            items.append({"file": str(f.relative_to(base / d)), "subject": p["subject"],
                           "files": [x.removeprefix(DTS) for x in p["files"]], "status": st})
         total += len(items)
         out[d] = {"vendor": info["vendor"], "branches": sorted(info["branches"]), "kernel": info["kernel"], "patches": items}
-    if not total:
-        raise RuntimeError("no Armbian device tree patch parsed: armbian/build may have moved its patches")
     pw_path.write_text(json.dumps(pw, indent=1, sort_keys=True) + "\n")
-    data = {"armbian": subprocess.run(["git", "-C", str(armbian), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip(),
-            "release": tags[-1], "next": nxt, "dirs": out}
-    (cache / "armbian-patches.json").write_text(json.dumps(data, indent=1, sort_keys=True) + "\n")
-    return data
+    return out, total, nxt

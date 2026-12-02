@@ -22,7 +22,11 @@ from pathlib import Path
 
 REPO = "https://github.com/openwrt/openwrt"
 SPARSE = ["/target/linux/*/Makefile", "/target/linux/*/image/*.mk", "/target/linux/*/image/Makefile",
-          "/target/linux/*/dts/", "/target/linux/*/files*/arch/arm64/boot/dts/"]
+          "/target/linux/*/dts/", "/target/linux/*/files*/arch/arm64/boot/dts/", "/target/linux/*/patches-*/"]
+# a target's kernel directory -> the vendor directory whose patchwork project
+# its patches go to (patches.PROJECTS)
+TARGET_VENDOR = {"rockchip": "rockchip", "sunxi": "allwinner", "mediatek": "mediatek", "bcm27xx": "broadcom",
+                 "layerscape": "freescale", "imx": "freescale", "qualcommax": "qcom", "qualcommbe": "qcom"}
 SELECTOR = "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target={target}&id={id}"
 
 _BLOCK = re.compile(r"^define Device/(\S+)\n(.*?)^endef", re.M | re.S)
@@ -151,3 +155,22 @@ def update(root: Path, cache: Path, mainline_stems: set[str]) -> dict:
     data = {"openwrt": rev, "devices": len(devs), "boards": pairs}
     (cache / "openwrt.json").write_text(json.dumps(data, indent=1, sort_keys=True) + "\n")
     return data
+
+
+def update_patches(root: Path, cache: Path, tags: list[str]) -> dict:
+    """cache/openwrt-patches.json: the device tree patches of each OpenWrt
+    target that builds a board here (target/linux/<target>/patches-<kernel>),
+    each followed as Armbian's are (patches.follow)."""
+    import json
+    from .patches import follow
+    repo = root / "work/openwrt"
+    data = json.loads((cache / "openwrt.json").read_text())
+    targets = {d["target"].split("/")[0]: d["kernel"] for ds in data["boards"].values() for d in ds}
+    dirs = {f"{t}/patches-{k}": {"vendor": TARGET_VENDOR.get(t, ""), "branches": [t], "kernel": k}
+            for t, k in targets.items() if k and (repo / "target/linux" / t / f"patches-{k}").is_dir()}
+    out, total, nxt = follow(root, cache, repo / "target/linux", dirs, tags)
+    if dirs and not total:
+        raise RuntimeError("no OpenWrt device tree patch parsed: OpenWrt may have moved its patches")
+    res = {"openwrt": data.get("openwrt"), "release": tags[-1], "next": nxt, "dirs": out}
+    (cache / "openwrt-patches.json").write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
+    return res

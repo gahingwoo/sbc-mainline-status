@@ -1,0 +1,2396 @@
+{
+ "dirs": {
+  "bcm27xx/patches-6.18": {
+   "branches": [
+    "bcm27xx"
+   ],
+   "kernel": "6.18",
+   "patches": [
+    {
+     "file": "950-0016-BCM2708-Add-core-Device-Tree-support.patch",
+     "files": [
+      "overlays"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] BCM2708: Add core Device Tree support"
+    },
+    {
+     "file": "950-0561-arm64-dts-Remove-the-Pi5-FIRMWARE_UPDATED-guards.patch",
+     "files": [
+      "broadcom/bcm2712-ds.dtsi",
+      "broadcom/bcm2712-rpi-5-b.dts",
+      "broadcom/bcm2712-rpi-cm5.dtsi",
+      "broadcom/bcm2712-rpi.dtsi",
+      "broadcom/bcm2712.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: Remove the Pi5 FIRMWARE_UPDATED guards"
+    },
+    {
+     "file": "950-0629-ARM-dts-bcm2712-re-enable-EEE-on-Pi5-and-CM5-PHY.patch",
+     "files": [
+      "broadcom/bcm2712-rpi-5-b.dts",
+      "broadcom/bcm2712-rpi-cm5.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] ARM: dts: bcm2712: re-enable EEE on Pi5 and CM5 PHY"
+    },
+    {
+     "file": "950-0630-ARM-dts-bcm2712-add-eee-dtparam-for-Pi5-and-CM5.patch",
+     "files": [
+      "broadcom/bcm2712-rpi.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] ARM: dts: bcm2712: add eee dtparam for Pi5 and CM5"
+    },
+    {
+     "file": "950-0637-fixup-ARM-dts-Select-the-PL011-platform-driver.patch",
+     "files": [
+      "broadcom/bcm2712-ds.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] fixup! ARM: dts: Select the PL011 platform driver"
+    },
+    {
+     "file": "950-0656-DTS-set-default-nvme-Host-Memory-Buffer-size-to-32MB.patch",
+     "files": [
+      "broadcom/bcm2712-rpi.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] DTS: set default nvme Host Memory Buffer size to 32MB on BCM2711/2"
+    },
+    {
+     "file": "950-0693-of-Improve-compatibility-with-old-Pi-5-firmware.patch",
+     "files": [
+      "broadcom/bcm2712-ds.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] of: Improve compatibility with old Pi 5 firmware"
+    },
+    {
+     "file": "950-0701-arm64-dts-Revert-to-upstream.patch",
+     "files": [
+      "broadcom/bcm2712.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: Revert to upstream"
+    },
+    {
+     "file": "950-0702-Revert-arm64-dts-Revert-to-upstream.patch",
+     "files": [
+      "broadcom/bcm2712.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] Revert \"arm64: dts: Revert to upstream\""
+    },
+    {
+     "file": "950-0776-arm64-dts-rp1-Declare-the-PIO-interrupts.patch",
+     "files": [
+      "broadcom/rp1.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: rp1: Declare the PIO interrupts"
+    },
+    {
+     "file": "950-0792-arm64-dts-rp1-Mux-SPI-chip-select-pins-as-GPIO.patch",
+     "files": [
+      "broadcom/rp1.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: rp1: Mux SPI chip-select pins as GPIO"
+    },
+    {
+     "file": "950-0824-arm64-dts-broadcom-bcm2712-rpi.dtsi-add-light-DMAs.patch",
+     "files": [
+      "broadcom/bcm2712-rpi.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: broadcom: bcm2712-rpi.dtsi: add light DMAs"
+    },
+    {
+     "file": "950-0833-DT-rp1-remove-dwc3-parkmode-disable-hs-quirk.patch",
+     "files": [
+      "broadcom/rp1.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] DT: rp1: remove dwc3 parkmode-disable-hs quirk"
+    },
+    {
+     "file": "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch",
+     "files": [
+      "broadcom/bcm2712-rpi-5-b.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: broadcom: bcm2712-rpi: Add PHY led-modes"
+    },
+    {
+     "file": "950-0926-ARM-dts-Add-Raspberry-Pi-Zero-3-W.patch",
+     "files": [
+      "broadcom/Makefile",
+      "broadcom/bcm2711-rpi-zero-3-w.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] ARM: dts: Add Raspberry Pi Zero 3 W"
+    },
+    {
+     "file": "950-0927-ARM-dts-Add-Raspberry-Pi-4-A.patch",
+     "files": [
+      "broadcom/Makefile",
+      "broadcom/bcm2711-rpi-4-a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] ARM: dts: Add Raspberry Pi 4 A"
+    }
+   ],
+   "vendor": "broadcom"
+  },
+  "imx/patches-6.18": {
+   "branches": [
+    "imx"
+   ],
+   "kernel": "6.18",
+   "patches": [
+    {
+     "file": "315-arm64-dts-Add-support-for-Olimex-i.MX8MP-SOM-EVB-boar.patch",
+     "files": [
+      "freescale/Makefile",
+      "freescale/imx8mp-olimex-som-evb.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: Add support for Olimex i.MX8MP-SOM-EVB board"
+    },
+    {
+     "file": "316-arm64-dts-imx8mp-olimex-status-leds.patch",
+     "files": [
+      "freescale/imx8mp-olimex-som-evb.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: imx8mp-olimex: status leds"
+    },
+    {
+     "file": "518-v7.1-arm64-dts-imx8mp-kontron-Use-GPIO-IRQ-defines-in-DL-devicetree.patch",
+     "files": [
+      "freescale/imx8mp-kontron-dl.dtso"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "arm64: dts: imx8mp-kontron: Use GPIO/IRQ defines in DL devicetree"
+    }
+   ],
+   "vendor": "freescale"
+  },
+  "layerscape/patches-6.18": {
+   "branches": [
+    "layerscape"
+   ],
+   "kernel": "6.18",
+   "patches": [
+    {
+     "file": "302-arm64-dts-ls1012a-update-with-ppfe-support.patch",
+     "files": [
+      "freescale/fsl-ls1012a-frdm.dts",
+      "freescale/fsl-ls1012a-qds.dts",
+      "freescale/fsl-ls1012a-rdb.dts",
+      "freescale/fsl-ls1012a.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: ls1012a: add ppfe support to boards"
+    },
+    {
+     "file": "303-arm64-dts-ls1012a-frdm-workaround-by-updating-qspi-f.patch",
+     "files": [
+      "freescale/fsl-ls1012a-frdm.dts",
+      "freescale/fsl-ls1012a-qds.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: ls1012a-frdm/qds: workaround by updating qspi flash to single mode"
+    },
+    {
+     "file": "304-arm64-dts-ls1012a-rdb-workaround-by-updating-qspi-fl.patch",
+     "files": [
+      "freescale/fsl-ls1012a-rdb.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: ls1012a-rdb: workaround by updating qspi flash to single mode"
+    },
+    {
+     "file": "305-arm64-dts-ls1046a-rdb-Update-qspi-spi-rx-bus-width-t.patch",
+     "files": [
+      "freescale/fsl-ls1046a-rdb.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: ls1046a-rdb: Update qspi spi-rx-bus-width to 1"
+    },
+    {
+     "file": "307-arm64-dts-layerscape-add-WatchGuard-Firebox-T40.patch",
+     "files": [
+      "freescale/Makefile",
+      "freescale/fsl-ls1043a-watchguard-firebox-t40.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "900-layerscape-dts-ls1012a-frdm-add-GPIO-hog-for-PHY-res.patch",
+     "files": [
+      "freescale/fsl-ls1012a-frdm.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] layerscape: dts: ls1012a-frdm: add GPIO hog for PHY reset"
+    }
+   ],
+   "vendor": "freescale"
+  },
+  "mediatek/patches-6.18": {
+   "branches": [
+    "mediatek"
+   ],
+   "kernel": "6.18",
+   "patches": [
+    {
+     "file": "046-v6.19-arm64-dts-mediatek-mt7988a-bpi-r4-pro-add-dts.patch",
+     "files": [
+      "mediatek/Makefile",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-4e.dts",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-8x.dts",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro.dtsi",
+      "mediatek/mt7988a.dtsi"
+     ],
+     "status": {
+      "how": "file",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "arm64: dts: mediatek: mt7988: Add devicetree for BananaPi R4 Pro"
+    },
+    {
+     "file": "047-v6.19-arm64-dts-mediatek-mt7988a-bpi-r4-pro-Add-PCIe-overlays.patch",
+     "files": [
+      "mediatek/Makefile",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-cn15.dtso",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-cn18.dtso"
+     ],
+     "status": {
+      "how": "file",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "arm64: dts: mediatek: mt7988a-bpi-r4-pro: Add PCIe overlays"
+    },
+    {
+     "file": "048-v6.19-arm64-dts-mediatek-mt7988a-bpi-r4-pro-add-emmc-sd-overlay.patch",
+     "files": [
+      "mediatek/Makefile",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-emmc.dtso",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-sd.dtso"
+     ],
+     "status": {
+      "how": "file",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "arm64: dts: mediatek: mt7988a-bpi-r4pro: Add mmc overlays"
+    },
+    {
+     "file": "049-v6.19-arm64-dts-mediatek-mt7988-add-dtbs-with-applied-overlays-for-bpi-r4pro.patch",
+     "files": [
+      "mediatek/Makefile"
+     ],
+     "status": {
+      "date": "2025-11-19",
+      "series": "build full dtbs for BananaPi R3/R4(Pro)",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/20251119175124.48947-3-linux@fw-web.de",
+      "version": 1,
+      "where": "list"
+     },
+     "subject": "arm64: dts: mediatek: mt7988: add dtbs with applied overlays for bpi-r4 (pro)"
+    },
+    {
+     "file": "061-v6.19-arm64-dts-mediatek-mt7986-bpi-r3-Change-fan-PWM-valu.patch",
+     "files": [
+      "mediatek/mt7986a-bananapi-bpi-r3.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7986-bpi-r3: Change fan PWM value for mid speed"
+    },
+    {
+     "file": "063-v7.0-fix-incorrect-model-string-in-devicetree-for-bpi-r4-pro.patch",
+     "files": [
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-4e.dts",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-8x.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7988a-bpi-r4pro: fix model string"
+    },
+    {
+     "file": "094-v7.1-arm64-dts-mediatek-mt7988a-bpi-r4pro-rename-mgmt-port-to-lan5.patch",
+     "files": [
+      "mediatek/mt7988a-bananapi-bpi-r4-pro.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "arm64: dts: mediatek: mt7988a-bpi-r4pro: rename mgmt port to lan5"
+    },
+    {
+     "file": "095-v7.1-arm64-dts-mediatek-mt7988a-bpi-r4pro-drop-duplicate-fan-properties.patch",
+     "files": [
+      "mediatek/mt7988a-bananapi-bpi-r4-pro.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "arm64: dts: mediatek: mt7988a-bpi-r4pro: drop duplicate fan properties"
+    },
+    {
+     "file": "096-v7.1-arm64-dts-mediatek-mt7988a-bpi-r4pro-update-gpio-leds.patch",
+     "files": [
+      "mediatek/mt7988a-bananapi-bpi-r4-pro.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "arm64: dts: mediatek: mt7988a-bpi-r4pro: update gpio-leds"
+    },
+    {
+     "file": "097-v7.1-arm64-dts-mediatek-mt7988a-bpi-r4pro-rework-pcie-gpio-hog-handling.patch",
+     "files": [
+      "mediatek/Makefile",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-cn13.dtso",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-cn14.dtso",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "arm64: dts: mediatek: mt7988a-bpi-r4pro: rework pcie gpio-hog handling"
+    },
+    {
+     "file": "100-dts-update-mt7622-rfb1.patch",
+     "files": [
+      "mediatek/mt7622-rfb1.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7622-rfb1: update copyright, fix bootargs and GPIO polarity"
+    },
+    {
+     "file": "104-mt7622-add-snor-irq.patch",
+     "files": [
+      "mediatek/mt7622.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] mediatek: mt7622: add irq for spi-nor controller"
+    },
+    {
+     "file": "105-dts-mt7622-enable-pstore.patch",
+     "files": [
+      "mediatek/mt7622.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7622: reserve memory for ramoops/pstore"
+    },
+    {
+     "file": "106-dts-mt7622-disable_btif.patch",
+     "files": [
+      "mediatek/mt7622-bananapi-bpi-r64.dts",
+      "mediatek/mt7622-rfb1.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] mediatek: disable btif for mt7622 devices"
+    },
+    {
+     "file": "111-dts-fix-bpi64-console.patch",
+     "files": [
+      "mediatek/mt7622-bananapi-bpi-r64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7622-bpi-r64: add console= to bootargs"
+    },
+    {
+     "file": "112-dts-fix-bpi64-lan-names.patch",
+     "files": [
+      "mediatek/mt7622-bananapi-bpi-r64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7622-bpi-r64: fix LAN port numbering and add ethernet alias"
+    },
+    {
+     "file": "113-dts-fix-bpi64-leds-and-buttons.patch",
+     "files": [
+      "mediatek/mt7622-bananapi-bpi-r64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7622-bpi-r64: add LED aliases, fix button labels and MMC aliases"
+    },
+    {
+     "file": "114-dts-bpi64-disable-rtc.patch",
+     "files": [
+      "mediatek/mt7622-bananapi-bpi-r64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] mediatek: disable RTC on Bananapi R64"
+    },
+    {
+     "file": "115-Revert-arm64-dts-mediatek-fix-t-phy-unit-name.patch",
+     "files": [
+      "mediatek/mt7622.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 1/2] Revert \"arm64: dts: mediatek: fix t-phy unit name\""
+    },
+    {
+     "file": "116-arm64-dts-mediatek-mt7622-readd-syscon-to-pciesys-no.patch",
+     "files": [
+      "mediatek/mt7622.dtsi"
+     ],
+     "status": {
+      "date": "2025-02-01",
+      "series": "[RESEND] arm64: dts: mediatek: mt7622: readd syscon to pciesys node",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/98bc223d174c7f544e8f6c4f0caa8fa144f2f4dc.1738384400.git.daniel@makrotopia.org",
+      "version": 1,
+      "where": "list"
+     },
+     "subject": "[PATCH 2/2] arm64: dts: mediatek: mt7622: readd syscon to pciesys node"
+    },
+    {
+     "file": "117-complete-mt7981b-dtsi.patch",
+     "files": [
+      "mediatek/mt7981b.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] complete mt7981 dts"
+    },
+    {
+     "file": "131-dts-mt7622-add-snand-support.patch",
+     "files": [
+      "mediatek/mt7622-rfb1.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7622-rfb1: add SPI-NAND flash node"
+    },
+    {
+     "file": "140-dts-fix-wmac-support-for-mt7622-rfb1.patch",
+     "files": [
+      "mediatek/mt7622-rfb1.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7622-rfb1: wire EEPROM to wmac from factory partition"
+    },
+    {
+     "file": "173-dts-mt7988a-Add-built-in-ethernet-phy-firmware-node.patch",
+     "files": [
+      "mediatek/mt7988a.dtsi"
+     ],
+     "status": {
+      "date": "2025-02-19",
+      "series": "Add 2.5G ethernet phy support on MT7988",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/20250219083910.2255981-3-SkyLake.Huang@mediatek.com",
+      "version": 2,
+      "where": "list"
+     },
+     "subject": "[PATCH 30/32] dts: mt7988a: Add built-in ethernet phy firmware node"
+    },
+    {
+     "file": "184-arm64-dts-mediatek-mt7988a-bpi-r4-configure-switch-phys-and-leds.patch",
+     "files": [
+      "mediatek/mt7988a-bananapi-bpi-r4.dtsi"
+     ],
+     "status": {
+      "date": "2025-07-09",
+      "series": "further mt7988 devicetree work",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/20250709111147.11843-14-linux@fw-web.de",
+      "version": 9,
+      "where": "list"
+     },
+     "subject": "[PATCH v1 14/14] arm64: dts: mediatek: mt7988a-bpi-r4: configure switch phys and leds"
+    },
+    {
+     "file": "185-arm64-dts-mt7988a-add-serial1-and-serial2-aliases.patch",
+     "files": [
+      "mediatek/mt7988a.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mt7988a: add serial1 and serial2 aliases"
+    },
+    {
+     "file": "186-arm64-dts-mt7988a-complete-dtsi.patch",
+     "files": [
+      "mediatek/mt7988a.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mt7988a: complete dtsi"
+    },
+    {
+     "file": "187-arm64-dts-mediatek-fix-mt7981-spim-clock.patch",
+     "files": [
+      "mediatek/mt7981b.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: fix mt7981 spim clock"
+    },
+    {
+     "file": "188-arm64-dts-mediatek-add-MT7988A-reference-board-devic.patch",
+     "files": [
+      "mediatek/Makefile",
+      "mediatek/mt7988a-rfb-emmc.dtso",
+      "mediatek/mt7988a-rfb-eth1-aqr.dtso",
+      "mediatek/mt7988a-rfb-eth1-i2p5g-phy.dtso",
+      "mediatek/mt7988a-rfb-eth1-mxl.dtso",
+      "mediatek/mt7988a-rfb-eth1-sfp.dtso",
+      "mediatek/mt7988a-rfb-eth2-aqr.dtso",
+      "mediatek/mt7988a-rfb-eth2-mxl.dtso",
+      "mediatek/mt7988a-rfb-eth2-sfp.dtso",
+      "mediatek/mt7988a-rfb-sd.dtso",
+      "mediatek/mt7988a-rfb-snfi-nand.dtso",
+      "mediatek/mt7988a-rfb-spim-nand-factory.dtso",
+      "mediatek/mt7988a-rfb-spim-nand.dtso",
+      "mediatek/mt7988a-rfb-spim-nor.dtso",
+      "mediatek/mt7988a-rfb.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 31/32] dts: arm64: mediatek: add MT7988A reference board device tree"
+    },
+    {
+     "file": "189-arm64-dts-mediatek-mt7988a-complete-bpi-r4.patch",
+     "files": [
+      "mediatek/mt7988a-bananapi-bpi-r4-2g5.dts",
+      "mediatek/mt7988a-bananapi-bpi-r4-emmc.dtso",
+      "mediatek/mt7988a-bananapi-bpi-r4-rtc.dtso",
+      "mediatek/mt7988a-bananapi-bpi-r4-sd.dtso",
+      "mediatek/mt7988a-bananapi-bpi-r4.dts",
+      "mediatek/mt7988a-bananapi-bpi-r4.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 32/32] WIP: add BPi-R4"
+    },
+    {
+     "file": "190-arm64-dts-mediatek-mt7622-fix-GICv2-range.patch",
+     "files": [
+      "mediatek/mt7622.dtsi"
+     ],
+     "status": {
+      "date": "2022-04-26",
+      "series": "arm64: dts: mediatek: mt7622: fix GICv2 range",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/YmhNSLgp/yg8Vr1F@makrotopia.org",
+      "version": 1,
+      "where": "list"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7622: fix GICv2 range"
+    },
+    {
+     "file": "192-arm64-dts-mediatek-mt7988a-bpi-r4-pro-add-fit-partitions.patch",
+     "files": [
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-emmc.dtso",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-sd.dtso",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] mediatek: add fit definition to bananapi bpi r4 pro mmc and nand"
+    },
+    {
+     "file": "194-dts-mt7986a-add-ramoops.patch",
+     "files": [
+      "mediatek/mt7986a.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7986a: reserve memory for ramoops/pstore"
+    },
+    {
+     "file": "195-dts-mt7986a-bpi-r3-leds-port-names-and-wifi-eeprom.patch",
+     "files": [
+      "mediatek/mt7986a-bananapi-bpi-r3-nor.dtso",
+      "mediatek/mt7986a-bananapi-bpi-r3.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7986a-bpi-r3: fix LED/LAN port naming and wire WiFi EEPROM"
+    },
+    {
+     "file": "196-dts-mt7986a-bpi-r3-use-all-ubi-nand-layout.patch",
+     "files": [
+      "mediatek/mt7986a-bananapi-bpi-r3-emmc.dtso",
+      "mediatek/mt7986a-bananapi-bpi-r3-nand.dtso",
+      "mediatek/mt7986a-bananapi-bpi-r3-nor.dtso",
+      "mediatek/mt7986a-bananapi-bpi-r3-sd.dtso"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7986a-bpi-r3: add fitblk rootdisk for eMMC and NAND overlays"
+    },
+    {
+     "file": "198-dts-mt7988a-enable-wed.patch",
+     "files": [
+      "mediatek/mt7988a.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] target: mediatek: Enable WED for MT7988 devices running 6.12.x kernels"
+    },
+    {
+     "file": "199-arm64-dts-mediatek-mt7986-increase-ATF-reserved-memo.patch",
+     "files": [
+      "mediatek/mt7986a.dtsi"
+     ],
+     "status": {
+      "date": "2025-08-10",
+      "series": "arm64: dts: mediatek: mt7986: increase ATF reserved memory to 256 kiB",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/OSBPR01MB16701BDF64C43EF07390C830BC29A@OSBPR01MB1670.jpnprd01.prod.outlook.com",
+      "version": 1,
+      "where": "list"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7986: increase ATF reserved memory to 256 kiB"
+    },
+    {
+     "file": "331-mt7622-rfb1-enable-bmt.patch",
+     "files": [
+      "mediatek/mt7622-rfb1.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] mediatek: enable bmt on mt7622-rfb1"
+    },
+    {
+     "file": "602-arm64-dts-mediatek-add-mt7622-pcie-slot-node.patch",
+     "files": [
+      "mediatek/mt7622.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7622: add PCIe slot child nodes"
+    },
+    {
+     "file": "710-pci-pcie-mediatek-add-support-for-coherent-DMA.patch",
+     "files": [
+      "mediatek/mt7622.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] pci: pcie-mediatek: add support for coherent DMA"
+    },
+    {
+     "file": "721-dts-mt7622-mediatek-fix-300mhz.patch",
+     "files": [
+      "mediatek/mt7622.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] mediatek mt7622: fix 300mhz typo in dts"
+    },
+    {
+     "file": "722-remove-300MHz-to-prevent-freeze.patch",
+     "files": [
+      "mediatek/mt7622.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] mt7622: remove 300 MHz from dts"
+    },
+    {
+     "file": "842-mediatek-enable-using-efuse-cali-data-for-mt7988-cpu-volt.patch",
+     "files": [
+      "mediatek/mt7988a.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 2/2] cpufreq: mt7988: enable using efuse calibration data for adjusting cpu volt"
+    },
+    {
+     "file": "862-arm64-dts-mt7986-add-afe.patch",
+     "files": [
+      "mediatek/mt7986a.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mt7986: add afe"
+    },
+    {
+     "file": "863-arm64-dts-mt7986-add-sound-wm8960.patch",
+     "files": [
+      "mediatek/mt7986a-rfb-spim-nand.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mt7986: add sound wm8960"
+    },
+    {
+     "file": "864-arm64-dts-mt7986-add-sound-overlay-for-bpi-r3.patch",
+     "files": [
+      "mediatek/Makefile",
+      "mediatek/mt7986a-bananapi-bpi-r3-respeaker-2mics.dtso"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] mediatek: bananapi-r3: add overlay for ReSpeaker 2-mic hat"
+    },
+    {
+     "file": "900-dts-mt7622-bpi-r64-aliases-for-dtoverlay.patch",
+     "files": [
+      "mediatek/mt7622-bananapi-bpi-r64-pcie1.dtso",
+      "mediatek/mt7622-bananapi-bpi-r64-sata.dtso",
+      "mediatek/mt7622-bananapi-bpi-r64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7622-bpi-r64: add SATA/PCIe1 DT overlays"
+    },
+    {
+     "file": "910-dts-mt7622-bpi-r64-wifi-eeprom.patch",
+     "files": [
+      "mediatek/mt7622-bananapi-bpi-r64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] mediatek: add EEPROM data for BPi-R64 2.4GHz wmac"
+    },
+    {
+     "file": "911-dts-mt7622-bpi-r64-add-rootdisk.patch",
+     "files": [
+      "mediatek/mt7622-bananapi-bpi-r64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] mediatek: mt7622: convert BPi-R64 to all-UBI layout and fitblk"
+    },
+    {
+     "file": "912-dts-mt7988a-bpi-r4-be14-wifi-eeprom.patch",
+     "files": [
+      "mediatek/mt7988a-bananapi-bpi-r4-wifi-be14.dtso"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] mediatek: device tree overlay for BPI-R4 with BE14 module"
+    },
+    {
+     "file": "941-arm64-dts-mt7986-move-cpuboot-in-a-dedicated-node.patch",
+     "files": [
+      "mediatek/mt7986a.dtsi"
+     ],
+     "status": {
+      "date": "2023-03-31",
+      "series": "mtk: wed: move cpuboot, ilm and dlm in dedicated dts nodes",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/56608130babe671e5dd354900480abbe43bec362.1680268101.git.lorenzo@kernel.org",
+      "version": 2,
+      "where": "list"
+     },
+     "subject": "[PATCH net-next] arm64: dts: mt7986: move cpuboot in a dedicated node"
+    },
+    {
+     "file": "945-arm64-dts-mt7986-move-ilm-in-a-dedicated-node.patch",
+     "files": [
+      "mediatek/mt7986a.dtsi"
+     ],
+     "status": {
+      "date": "2023-03-31",
+      "series": "mtk: wed: move cpuboot, ilm and dlm in dedicated dts nodes",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/b58a1517a81d1d0d591936832a07e5a723934fde.1680268101.git.lorenzo@kernel.org",
+      "version": 2,
+      "where": "list"
+     },
+     "subject": "[PATCH net-next] arm64: dts: mt7986: move ilm in a dedicated node"
+    },
+    {
+     "file": "946-arm64-dts-mt7986-move-dlm-in-a-dedicated-node.patch",
+     "files": [
+      "mediatek/mt7986a.dtsi"
+     ],
+     "status": {
+      "date": "2023-03-31",
+      "series": "mtk: wed: move cpuboot, ilm and dlm in dedicated dts nodes",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/7787ec209a3c79cd83ed4660ad4189a163dac734.1680268101.git.lorenzo@kernel.org",
+      "version": 2,
+      "where": "list"
+     },
+     "subject": "[PATCH net-next] arm64: dts: mt7986: move dlm in a dedicated node"
+    },
+    {
+     "file": "955-dts-mt7968a-bpi-r3-add-label-to-gmac-for-sfp1-port.patch",
+     "files": [
+      "mediatek/mt7986a-bananapi-bpi-r3.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] mediatek: filogic: bpi-r3: set netdev-name for sfp1 port"
+    },
+    {
+     "file": "965-dts-mt7988a-add-trng-support.patch",
+     "files": [
+      "mediatek/mt7988a.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7988: add trng node"
+    },
+    {
+     "file": "967-arm64-dts-mediatek-mt7988a-bpi-r4-pro-add-mxl-switch.patch",
+     "files": [
+      "mediatek/mt7988a-bananapi-bpi-r4-pro.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] mediatek: add device tree definition for mxl switch to banana"
+    },
+    {
+     "file": "968-arm64-dts-mediatek-mt7988a-bpi-r4-pro-add-lan-wan-overlays.patch",
+     "files": [
+      "mediatek/Makefile",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-8x-lan-phy.dtso",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-8x-lan-sfp.dtso",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-8x-wan-phy.dtso",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-8x-wan-sfp.dtso"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "971-arm64-dts-mediatek-mt7988a-add-support-for-bpi-r4-pro-4e.patch",
+     "files": [
+      "mediatek/Makefile",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-4e-wan-phy.dtso",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-4e-wan-sfp.dtso",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-4e.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: r4pro: Add lan SFP and overlays for the wan port (SFP/2g5) on bpi-r4-pro-4e"
+    },
+    {
+     "file": "972-arm64-dts-mediatek-mt7988a-bpi-r4-pro-add-aliases.patch",
+     "files": [
+      "mediatek/mt7988a-bananapi-bpi-r4-pro.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mt7988-bpi-r4pro: add alias for serial0-2 and gmacs"
+    },
+    {
+     "file": "973-arm64-dts-mediatek-mt7988a-bpi-r4-pro-add-phys.patch",
+     "files": [
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-8x.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7988a-bpi-r4-pro: add external PHYs"
+    }
+   ],
+   "vendor": "mediatek"
+  },
+  "qualcommbe/patches-6.18": {
+   "branches": [
+    "qualcommbe"
+   ],
+   "kernel": "6.18",
+   "patches": [
+    {
+     "file": "0100-arm64-dts-qcom-ipq9574-add-reset-to-SDHC.patch",
+     "files": [
+      "qcom/ipq9574.dtsi"
+     ],
+     "status": {
+      "date": "2026-09-25",
+      "series": "arm64: dts: qcom: ipq9574: add reset to SDHC",
+      "state": "mainlined",
+      "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
+      "version": 1,
+      "where": "list"
+     },
+     "subject": "[PATCH] arm64: dts: qcom: ipq9574: add reset to SDHC"
+    },
+    {
+     "file": "0324-arm64-dts-qcom-ipq9574-add-PCS-uniphy-nodes.patch",
+     "files": [
+      "qcom/ipq9574.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: qcom: ipq9574: add PCS uniphy nodes"
+    },
+    {
+     "file": "0343-arm64-dts-qcom-Add-IPQ9574-PPE-base-device-node.patch",
+     "files": [
+      "qcom/ipq9574.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: qcom: Add IPQ9574 PPE base device node"
+    },
+    {
+     "file": "0344-arm64-dts-qcom-Add-EDMA-node-for-IPQ9574.patch",
+     "files": [
+      "qcom/ipq9574.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: qcom: Add EDMA node for IPQ9574"
+    },
+    {
+     "file": "0345-arm64-dts-qcom-Add-IPQ9574-MDIO-device-node.patch",
+     "files": [
+      "qcom/ipq9574.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: qcom: Add IPQ9574 MDIO device node"
+    },
+    {
+     "file": "0346-arm64-dts-qcom-ipq9574-Use-usb-phy-for-node-names.patch",
+     "files": [
+      "qcom/ipq9574.dtsi"
+     ],
+     "status": {
+      "date": "2025-12-09",
+      "series": "arm64: dts: qcom: ipq9574: Use 'usb-phy' for node names",
+      "state": "rejected",
+      "url": "https://lore.kernel.org/r/20251209160755.3878878-1-mr.nuke.me@gmail.com",
+      "version": 1,
+      "where": "list"
+     },
+     "subject": "[PATCH] arm64: dts: qcom: ipq9574: Use 'usb-phy' for node names"
+    },
+    {
+     "file": "0347-arm64-dts-qcom-ipq9574-add-QPIC-SPI-NAND-default-par.patch",
+     "files": [
+      "qcom/ipq9574-rdp-common.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: qcom: ipq9574: add QPIC SPI NAND default partition nodes"
+    },
+    {
+     "file": "0348-arm64-dts-qcom-add-partition-table-for-ipq9574-rdp-c.patch",
+     "files": [
+      "qcom/ipq9574-rdp-common.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: qcom: add partition table for ipq9574 rdp common"
+    },
+    {
+     "file": "0349-arm64-dts-qcom-Add-IPQ9574-RDP433-port-node.patch",
+     "files": [
+      "qcom/ipq9574-rdp433.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: qcom: Add IPQ9574 RDP433 port node"
+    },
+    {
+     "file": "0350-arm64-dts-qcom-add-AQR-NVMEM-node-for-IPQ9574-RDP433.patch",
+     "files": [
+      "qcom/ipq9574-rdp433.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: qcom: add AQR NVMEM node for IPQ9574 RDP433 board"
+    },
+    {
+     "file": "0351-arm64-dts-qcom-Add-label-to-EDMA-port-for-IPQ9574-RD.patch",
+     "files": [
+      "qcom/ipq9574-rdp433.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: qcom: Add label to EDMA port for IPQ9574 RDP433"
+    },
+    {
+     "file": "0353-arm64-dts-qcom-ipq9574-add-NSSNOC-clock-to-nss-node.patch",
+     "files": [
+      "qcom/ipq9574.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: qcom: ipq9574: add NSSNOC clock to nss node"
+    },
+    {
+     "file": "0355-arm64-dts-qcom-ipq9574-add-NSSNOC-interconnects-to-n.patch",
+     "files": [
+      "qcom/ipq9574.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: qcom: ipq9574: add NSSNOC interconnects to nsssc node"
+    },
+    {
+     "file": "0356-arm64-dts-qcom-ipq9574-describe-remaining-uniphy-resets.patch",
+     "files": [
+      "qcom/ipq9574.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: qcom: ipq9574: describe remaining uniphy resets"
+    },
+    {
+     "file": "0402-arm64-dts-qcom-ipq9574-add-pwm-node.patch",
+     "files": [
+      "qcom/ipq9574.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "[PATCH] arm64: dts: qcom: ipq9574: add pwm node"
+    },
+    {
+     "file": "0407-arm64-dts-qcom-ipq9574-add-secure-WCSS-nodes.patch",
+     "files": [
+      "qcom/ipq9574.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: qcom: ipq9574: add secure WCSS nodes"
+    },
+    {
+     "file": "0409-arm64-dts-qcom-ipq9574-add-ath11k-node.patch",
+     "files": [
+      "qcom/ipq9574.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: qcom: ipq9574: add the ath11k resource node"
+    },
+    {
+     "file": "0410-arm64-dts-qcom-ipq9574-disable-crypto-by-default.patch",
+     "files": [
+      "qcom/ipq9574.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: qcom: ipq9574: disable the crypto engine by default"
+    },
+    {
+     "file": "0411-arm64-dts-qcom-ipq9574-disable-wcss-reservation-by-default.patch",
+     "files": [
+      "qcom/ipq9574.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: qcom: ipq9574: disable WCSS reservation by default"
+    }
+   ],
+   "vendor": "qcom"
+  },
+  "rockchip/patches-6.18": {
+   "branches": [
+    "rockchip"
+   ],
+   "kernel": "6.18",
+   "patches": [
+    {
+     "file": "001-16-v6.19-arm64-dts-rockchip-add-eMMC-CQE-support-for-rk3588.patch",
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588"
+    },
+    {
+     "file": "010-v6.19-arm64-dts-rockchip-add-LinkEase-EasePi-R1.patch",
+     "files": [
+      "rockchip/Makefile",
+      "rockchip/rk3568-easepi-r1.dts"
+     ],
+     "status": {
+      "how": "file",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: add LinkEase EasePi R1"
+    },
+    {
+     "file": "046-4-v7.2-arm64-dts-rockchip-Add-verisilicon-IOMMU-node-on-RK3.patch",
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ],
+     "status": {
+      "date": "2026-04-15",
+      "series": "Add support for Verisilicon IOMMU used by media codec blocks",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/20260415072349.44237-5-benjamin.gaignard@collabora.com",
+      "version": 14,
+      "where": "list"
+     },
+     "subject": "[PATCH 4/4] arm64: dts: rockchip: Add verisilicon IOMMU node on RK3588"
+    },
+    {
+     "file": "052-v6.19-arm64-dts-rockchip-Add-devicetree-for-the-FriendlyElec-Na.patch",
+     "files": [
+      "rockchip/Makefile",
+      "rockchip/rk3576-nanopi-r76s.dts"
+     ],
+     "status": {
+      "how": "file",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Add devicetree for the FriendlyElec NanoPi R76S"
+    },
+    {
+     "file": "053-v6.19-arm64-dts-rockchip-Fix-SD-card-support-for-RK3576-Na.patch",
+     "files": [
+      "rockchip/rk3576-nanopi-r76s.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Fix SD card support for RK3576 Nanopi R76s"
+    },
+    {
+     "file": "070-26-v6.19-arm64-dts-rockchip-Add-PCIe-Gen2x1-controller-for-RK3528.patch",
+     "files": [
+      "rockchip/rk3528.dtsi"
+     ],
+     "status": {
+      "date": "2025-09-18",
+      "series": "Add PCIe Gen2x1 controller support for RK3528",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/20250918153057.56023-3-ziyao@disroot.org",
+      "version": 2,
+      "where": "list"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Add PCIe Gen2x1 controller for RK3528"
+    },
+    {
+     "file": "071-14-v6.19-arm64-dts-rockchip-Enable-PCIe-controller-on-Radxa-E20C.patch",
+     "files": [
+      "rockchip/rk3528-radxa-e20c.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Enable PCIe controller on Radxa E20C"
+    },
+    {
+     "file": "072-1-v7.1-arm64-dts-rockchip-Enable-OTP-controller-for-RK3562.patch",
+     "files": [
+      "rockchip/rk3562.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK3562"
+    },
+    {
+     "file": "072-2-v7.1-arm64-dts-rockchip-Enable-OTP-controller-for-RK356x.patch",
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x"
+    },
+    {
+     "file": "072-3-v7.1-arm64-dts-rockchip-Enable-OTP-controller-for-RK3528.patch",
+     "files": [
+      "rockchip/rk3528.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK3528"
+    },
+    {
+     "file": "073-1-v7.2-arm64-dts-rockchip-Add-USB-nodes-for-RK3528.patch",
+     "files": [
+      "rockchip/rk3528.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Add USB nodes for RK3528"
+    },
+    {
+     "file": "073-2-v7.2-arm64-dts-rockchip-Enable-USB-2.0-ports-on-Radxa-E20.patch",
+     "files": [
+      "rockchip/rk3528-radxa-e20c.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Enable USB 2.0 ports on Radxa E20C"
+    },
+    {
+     "file": "074-02-v7.0-arm64-dts-rockchip-Add-the-vdpu381-Video-Decoders-on-RK3588.patch",
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ],
+     "status": {
+      "date": "2025-10-20",
+      "series": "arm64: dts: rockchip: Add vdpu 381 and 383 nodes",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/20251020212009.8852-2-detlev.casanova@collabora.com",
+      "version": 3,
+      "where": "list"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Add the vdpu381 Video Decoders on RK3588"
+    },
+    {
+     "file": "074-04-v7.1-arm64-dts-rockchip-add-node-name-for-RK3588_PD_RKVDEC0-1-and.patch",
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1"
+    },
+    {
+     "file": "074-05-v7.2-arm64-dts-rockchip-Update-vdec-register-blocks-order-on-RK35.patch",
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588"
+    },
+    {
+     "file": "074-06-v7.2-arm64-dts-rockchip-add-mipi-csi-2-receiver-nodes-to-rk3588.patch",
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ],
+     "status": {
+      "date": "2026-05-22",
+      "series": "media: rockchip: rkcif: add support for rk3588 vicap",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/20260522-rk3588-vicap-v5-4-d1d1f5265c56@collabora.com",
+      "version": 5,
+      "where": "list"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: add mipi csi-2 receiver nodes to rk3588"
+    },
+    {
+     "file": "074-07-v7.2-arm64-dts-rockchip-add-vicap-node-to-rk3588.patch",
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588"
+    },
+    {
+     "file": "075-v7.5-arm64-dts-rockchip-add-maskrom-and-recovery-ADC-buttons-to-Nano.patch",
+     "files": [
+      "rockchip/rk3576-nanopi-m5.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261201",
+      "where": "next"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: add maskrom and recovery ADC buttons to NanoPi M5"
+    },
+    {
+     "file": "076-v7.5-arm64-dts-rockchip-add-maskrom-ADC-button-to-NanoPi-R76S.patch",
+     "files": [
+      "rockchip/rk3576-nanopi-r76s.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261201",
+      "where": "next"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: add maskrom ADC button to NanoPi R76S"
+    },
+    {
+     "file": "077-01-v7.5-arm64-dts-rockchip-Fix-VCCIO4-VCCIO6-supplies-on-NanoPi-R2S-Plus.patch",
+     "files": [
+      "rockchip/rk3328-nanopi-r2s-plus.dts"
+     ],
+     "status": {
+      "date": "2026-10-31",
+      "series": "arm64: dts: rockchip: NanoPi R2S Plus: fix io-domains, enable SDIO Wi-Fi",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/20261031104714.3271017-2-rojer@rojer.me",
+      "version": 2,
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: Fix VCCIO4/VCCIO6 supplies on NanoPi R2S Plus"
+    },
+    {
+     "file": "077-02-v7.5-arm64-dts-rockchip-Enable-SDIO-Wi-Fi-on-NanoPi-R2S-Plus.patch",
+     "files": [
+      "rockchip/rk3328-nanopi-r2s-plus.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261201",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: Enable SDIO Wi-Fi on NanoPi R2S Plus"
+    },
+    {
+     "file": "100-rockchip-use-system-LED-for-OpenWrt.patch",
+     "files": [
+      "rockchip/rk3328-nanopi-r2.dtsi",
+      "rockchip/rk3328-roc.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] rockchip: use system LED for OpenWrt"
+    },
+    {
+     "file": "101-arm64-dts-rockchip-Add-HINLINK-H28K.patch",
+     "files": [
+      "rockchip/Makefile",
+      "rockchip/rk3528-hinlink-h28k.dts"
+     ],
+     "status": {
+      "how": "file",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Add HINLINK H28K"
+    },
+    {
+     "file": "103-arm64-rockchip-add-OF-node-for-USB-eth-on-NanoPi-R2S.patch",
+     "files": [
+      "rockchip/rk3328-nanopi-r2.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: rockchip: add OF node for USB eth on NanoPi R2S"
+    },
+    {
+     "file": "105-nanopi-r4s-sd-signalling.patch",
+     "files": [
+      "rockchip/rk3328-roc.dtsi",
+      "rockchip/rk3399-nanopi-r4s.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: disable UHS modes for NanoPi R4S"
+    },
+    {
+     "file": "106-r4s-openwrt-leds.patch",
+     "files": [
+      "rockchip/rk3399-nanopi-r4s.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "107-arm64-dts-rockchip-Update-LED-properties-for-Orange-.patch",
+     "files": [
+      "rockchip/rk3328-orangepi-r1-plus.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Update LED properties for Orange Pi R1 Plus"
+    },
+    {
+     "file": "108-arm64-dts-rockchip-add-LED-configuration-to-Orange-P.patch",
+     "files": [
+      "rockchip/rk3328-orangepi-r1-plus.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: add LED configuration to Orange Pi R1 Plus"
+    },
+    {
+     "file": "109-nanopc-t4-add-led-aliases.patch",
+     "files": [
+      "rockchip/rk3399-nanopc-t4.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "110-arm64-dts-rockchip-Update-LED-properties-for-NanoPi-.patch",
+     "files": [
+      "rockchip/rk3568-nanopi-r5c.dts",
+      "rockchip/rk3568-nanopi-r5s.dts",
+      "rockchip/rk3568-nanopi-r5s.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Update LED properties for NanoPi R5 series"
+    },
+    {
+     "file": "111-radxa-cm3-io-add-led-aliases.patch",
+     "files": [
+      "rockchip/rk3566-radxa-cm3-io.dts",
+      "rockchip/rk3566-radxa-cm3.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Update LED properties for Radxa"
+    },
+    {
+     "file": "112-radxa-e25-add-led-aliases-and-stop-heartbeat.patch",
+     "files": [
+      "rockchip/rk3568-radxa-cm3i.dtsi",
+      "rockchip/rk3568-radxa-e25.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Update LED properties for Radxa"
+    },
+    {
+     "file": "113-rock-pi-s-add-led-aliases-and-stop-heartbeat.patch",
+     "files": [
+      "rockchip/rk3308-rock-pi-s.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "114-rock-pi-e-add-led-aliases-and-stop-heartbeat.patch",
+     "files": [
+      "rockchip/rk3328-rock-pi-e.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "115-rock-3a-add-led-aliases-and-stop-heartbeat.patch",
+     "files": [
+      "rockchip/rk3568-rock-3a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "116-arm64-dts-rockchip-Update-LED-properties-for-Radxa-Ro.patch",
+     "files": [
+      "rockchip/rk3588s-rock-5a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Update LED properties for Radxa Rock 5A"
+    },
+    {
+     "file": "118-arm64-dts-rockchip-Update-LED-properties-for-Radxa-Ro.patch",
+     "files": [
+      "rockchip/rk3588-rock-5b-5bp-5t.dtsi",
+      "rockchip/rk3588-rock-5b.dtsi",
+      "rockchip/rk3588-rock-5t.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Update LED properties for Radxa Rock 5B/5B+/5T"
+    },
+    {
+     "file": "120-arm64-dts-rockchip-add-led-aliases-and-stop-heartbeat-for-nanopc-t6.patch",
+     "files": [
+      "rockchip/rk3588-nanopc-t6.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "121-arm64-dts-rockchip-add-led-aliases-for-HINLINK.patch",
+     "files": [
+      "rockchip/rk3528-hinlink-h28k.dts",
+      "rockchip/rk3568-hinlink-opc.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "122-rock-3c-add-led-aliases-and-stop-heartbeat.patch",
+     "files": [
+      "rockchip/rk3566-rock-3c.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "123-radxa-zero-3-add-led-aliases-and-stop-heartbeat.patch",
+     "files": [
+      "rockchip/rk3566-radxa-zero-3.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "124-rock-3b-add-led-aliases-and-stop-heartbeat.patch",
+     "files": [
+      "rockchip/rk3568-rock-3b.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "125-arm64-dts-rockchip-Update-LED-properties-for-ArmSom-Sige7.patch",
+     "files": [
+      "rockchip/rk3588-armsom-sige7.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Update LED properties for ArmSom Sige7"
+    },
+    {
+     "file": "127-arm64-dts-rockchip-rk3566-Nanopi-R3S-update-LED.patch",
+     "files": [
+      "rockchip/rk3566-nanopi-r3s.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "128-rock-4c-plus-add-led-aliases-and-stop-heartbeat.patch",
+     "files": [
+      "rockchip/rk3399-rock-4c-plus.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "129-rock-4se-add-led-aliases-and-stop-heartbeat.patch",
+     "files": [
+      "rockchip/rk3399-rock-pi-4.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "130-arm64-dts-rockchip-Update-LED-properties-for-Radxa-ROCK-5-ITX.patch",
+     "files": [
+      "rockchip/rk3588-rock-5-itx.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "131-arm64-dts-rockchip-Update-LED-properties-for-Radxa-ROCK-5C.patch",
+     "files": [
+      "rockchip/rk3588s-rock-5c.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "132-arm64-dts-rockchip-Update-LED-properties-for-Radxa-E52C.patch",
+     "files": [
+      "rockchip/rk3582-radxa-e52c.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "133-arm64-dts-rockchip-Update-LED-properties-for-Lunzn-Fastrh.patch",
+     "files": [
+      "rockchip/rk3568-fastrhino-r66s.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "134-arm64-dts-rockchip-Update-LED-properties-for-Radxa-ROCK-4D.patch",
+     "files": [
+      "rockchip/rk3576-rock-4d.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "136-arm64-dts-rockchip-Update-LED-properties-for-NanoPi-R76S.patch",
+     "files": [
+      "rockchip/rk3576-nanopi-r76s.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "137-arm64-dts-rockchip-Update-LED-properties-for-LinkEase-EasePi-R1.patch",
+     "files": [
+      "rockchip/rk3568-easepi-r1.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "138-arm64-dts-rockchip-Update-LED-properties-for-Radxa-E20C.patch",
+     "files": [
+      "rockchip/rk3528-radxa-e20c.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "139-arm64-dts-rockchip-Update-LED-properties-for-Radxa-ROCK-2.patch",
+     "files": [
+      "rockchip/rk3528-rock-2.dtsi",
+      "rockchip/rk3528-rock-2a.dts",
+      "rockchip/rk3528-rock-2f.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "140-arm64-dts-rockchip-add-and-set-buttons-for-NanoPi-M5.patch",
+     "files": [
+      "rockchip/rk3576-nanopi-m5.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: set reset button for NanoPi M5"
+    },
+    {
+     "file": "141-arm64-dts-rockchip-Update-LED-properties-for-NanoPi-M5.patch",
+     "files": [
+      "rockchip/rk3576-nanopi-m5.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Update LED properties for NanoPi M5"
+    },
+    {
+     "file": "161-03-arm64-dts-rockchip-Add-TSADC-controller-for-RK3528.patch",
+     "files": [
+      "rockchip/rk3528.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Add TSADC controller for RK3528"
+    },
+    {
+     "file": "165-arm64-dts-rockchip-Use-MAC-address-from-EEPROM-for-.patch",
+     "files": [
+      "rockchip/rk3528-radxa-e20c.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Use MAC address from EEPROM for Radxa E20C"
+    },
+    {
+     "file": "180-05-arm64-dts-rockchip-add-isp-nodes-to-rk3588.patch",
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ],
+     "status": {
+      "date": "2026-08-27",
+      "series": "media: rockchip: rkisp2: Add driver for ISP on Rk3588",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/20260827-rkisp2-v3-5-e91ff0a604d6@ideasonboard.com",
+      "version": 3,
+      "where": "list"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: add ISP nodes to rk3588"
+    },
+    {
+     "file": "190-03-arm64-dts-rockchip-Add-the-vdpu346-Video-Decoders-on.patch",
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ],
+     "status": {
+      "date": "2026-11-21",
+      "series": "media: rockchip: rkvdec: add support for the VDPU346 variant",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/63d6180e25e575110e90e87f3881efd4593fa10f.1795279680.git.daniel@makrotopia.org",
+      "version": 6,
+      "where": "list"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Add the vdpu346 Video Decoders on RK356X"
+    },
+    {
+     "file": "195-03-arm64-dts-rockchip-rk356x-Order-vdec-regs-by-address.patch",
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ],
+     "status": {
+      "date": "2026-11-14",
+      "series": "media: rockchip: rkvdec: add support for the VDPU346 variant",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/9f72ce4790da9658a62171ca5ca91b44ce922b62.1794654074.git.daniel@makrotopia.org",
+      "version": 1,
+      "where": "list"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: rk356x: Order vdec regs by address"
+    },
+    {
+     "file": "195-04-arm64-dts-rockchip-rk356x-Clock-the-vdec-at-400-MHz.patch",
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ],
+     "status": {
+      "date": "2026-11-21",
+      "series": "media: rockchip: rkvdec: add support for the VDPU346 variant",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/11b23bbdd9b1e2e351978ed87ed87bfbb7a00076.1795279680.git.daniel@makrotopia.org",
+      "version": 6,
+      "where": "list"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: rk356x: Clock the vdec at 400 MHz"
+    },
+    {
+     "file": "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch",
+     "files": [
+      "rockchip/rk3588s-nanopi-r6.dtsi",
+      "rockchip/rk3588s-nanopi-r6c.dts",
+      "rockchip/rk3588s-nanopi-r6s.dts"
+     ],
+     "status": {
+      "date": "2024-06-12",
+      "series": "Refactor, fix and improve NanoPi R6 series",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/20240612205056.397204-3-seb-dev@mail.de",
+      "version": 1,
+      "where": "list"
+     },
+     "subject": "[PATCH 2/5] arm64: dts: rockchip: Fix regulators, gmac and naming on NanoPi R6C/R6S"
+    },
+    {
+     "file": "400-3-arm64-dts-rockchip-Improve-LEDs-on-NanoPi-R6C-R6S.patch",
+     "files": [
+      "rockchip/rk3588s-nanopi-r6.dtsi",
+      "rockchip/rk3588s-nanopi-r6c.dts",
+      "rockchip/rk3588s-nanopi-r6s.dts"
+     ],
+     "status": {
+      "date": "2024-06-12",
+      "series": "Refactor, fix and improve NanoPi R6 series",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/20240612205056.397204-4-seb-dev@mail.de",
+      "version": 1,
+      "where": "list"
+     },
+     "subject": "[PATCH 3/5] arm64: dts: rockchip: Improve LEDs on NanoPi R6C/R6S"
+    },
+    {
+     "file": "401-1-nanopi-r6-show-boot-status-on-system-led.patch",
+     "files": [
+      "rockchip/rk3588s-nanopi-r6.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "401-2-nanopi-r6-reset-button.patch",
+     "files": [
+      "rockchip/rk3588s-nanopi-r6.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    }
+   ],
+   "vendor": "rockchip"
+  },
+  "sunxi/patches-6.18": {
+   "branches": [
+    "sunxi"
+   ],
+   "kernel": "6.18",
+   "patches": [
+    {
+     "file": "001-arm64-dts-allwinner-a523-Add-GMAC200-ethernet-contro.patch",
+     "files": [
+      "allwinner/sun55i-a523.dtsi"
+     ],
+     "status": {
+      "date": "2025-09-23",
+      "series": "net: stmmac: Add support for Allwinner A523 GMAC200",
+      "state": "accepted",
+      "url": "https://lore.kernel.org/r/20250923140247.2622602-4-wens@kernel.org",
+      "version": 7,
+      "where": "list"
+     },
+     "subject": "[PATCH 5000/5039] arm64: dts: allwinner: a523: Add GMAC200 ethernet controller"
+    },
+    {
+     "file": "002-arm64-dts-allwinner-a527-cubie-a5e-Enable-second-Eth.patch",
+     "files": [
+      "allwinner/sun55i-a527-cubie-a5e.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "[PATCH 5001/5039] arm64: dts: allwinner: a527: cubie-a5e: Enable second Ethernet port"
+    },
+    {
+     "file": "003-arm64-dts-allwinner-t527-avaota-a1-enable-second-Eth.patch",
+     "files": [
+      "allwinner/sun55i-t527-avaota-a1.dts"
+     ],
+     "status": {
+      "date": "2025-09-23",
+      "series": "net: stmmac: Add support for Allwinner A523 GMAC200",
+      "state": "accepted",
+      "url": "https://lore.kernel.org/r/20250923140247.2622602-6-wens@kernel.org",
+      "version": 7,
+      "where": "list"
+     },
+     "subject": "[PATCH 5002/5039] arm64: dts: allwinner: t527: avaota-a1: enable second Ethernet port"
+    },
+    {
+     "file": "004-arm64-dts-allwinner-t527-orangepi-4a-Enable-Ethernet.patch",
+     "files": [
+      "allwinner/sun55i-t527-orangepi-4a.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "[PATCH 5003/5039] arm64: dts: allwinner: t527: orangepi-4a: Enable Ethernet port"
+    },
+    {
+     "file": "009-arm64-dts-allwinner-a523-Add-DMA-controller-device-n.patch",
+     "files": [
+      "allwinner/sun55i-a523.dtsi"
+     ],
+     "status": {
+      "date": "2025-10-27",
+      "series": "allwinner: a523: Enable I2S and SPDIF TX",
+      "state": "accepted",
+      "url": "https://lore.kernel.org/r/20251027125655.793277-6-wens@kernel.org",
+      "version": 2,
+      "where": "list"
+     },
+     "subject": "[PATCH 5008/5039] arm64: dts: allwinner: a523: Add DMA controller device nodes"
+    },
+    {
+     "file": "010-arm64-dts-allwinner-a523-Add-device-node-for-SPDIF-b.patch",
+     "files": [
+      "allwinner/sun55i-a523.dtsi"
+     ],
+     "status": {
+      "date": "2025-10-27",
+      "series": "allwinner: a523: Enable I2S and SPDIF TX",
+      "state": "accepted",
+      "url": "https://lore.kernel.org/r/20251027125655.793277-7-wens@kernel.org",
+      "version": 2,
+      "where": "list"
+     },
+     "subject": "[PATCH 5009/5039] arm64: dts: allwinner: a523: Add device node for SPDIF block"
+    },
+    {
+     "file": "011-arm64-dts-allwinner-a523-Add-device-nodes-for-I2S-co.patch",
+     "files": [
+      "allwinner/sun55i-a523.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "[PATCH 5010/5039] arm64: dts: allwinner: a523: Add device nodes for I2S controllers"
+    },
+    {
+     "file": "012-arm64-dts-allwinner-a523-Add-I2S2-pins-on-PI-pin-gro.patch",
+     "files": [
+      "allwinner/sun55i-a523.dtsi"
+     ],
+     "status": {
+      "date": "2025-10-27",
+      "series": "allwinner: a523: Enable I2S and SPDIF TX",
+      "state": "accepted",
+      "url": "https://lore.kernel.org/r/20251027125655.793277-9-wens@kernel.org",
+      "version": 2,
+      "where": "list"
+     },
+     "subject": "[PATCH 5011/5039] arm64: dts: allwinner: a523: Add I2S2 pins on PI pin group"
+    },
+    {
+     "file": "013-arm64-dts-allwinner-a523-Add-SPDIF-TX-pin-on-PB-and-.patch",
+     "files": [
+      "allwinner/sun55i-a523.dtsi"
+     ],
+     "status": {
+      "date": "2025-10-27",
+      "series": "allwinner: a523: Enable I2S and SPDIF TX",
+      "state": "accepted",
+      "url": "https://lore.kernel.org/r/20251027125655.793277-10-wens@kernel.org",
+      "version": 2,
+      "where": "list"
+     },
+     "subject": "[PATCH 5012/5039] arm64: dts: allwinner: a523: Add SPDIF TX pin on PB and PI pins"
+    },
+    {
+     "file": "014-arm64-dts-allwinner-a527-cubie-a5e-Enable-I2S-and-SP.patch",
+     "files": [
+      "allwinner/sun55i-a527-cubie-a5e.dts"
+     ],
+     "status": {
+      "date": "2025-10-27",
+      "series": "allwinner: a523: Enable I2S and SPDIF TX",
+      "state": "not-applicable",
+      "url": "https://lore.kernel.org/r/20251027125655.793277-11-wens@kernel.org",
+      "version": 2,
+      "where": "list"
+     },
+     "subject": "[PATCH 5013/5039] arm64: dts: allwinner: a527-cubie-a5e: Enable I2S and SPDIF output"
+    },
+    {
+     "file": "100-sunxi-add-OF-node-for-USB-eth-on-NanoPi-R1S-H5.patch",
+     "files": [
+      "allwinner/sun50i-h5-nanopi-r1s-h5.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: allwinner: add OF node for USB eth on NanoPi R1S H5"
+    },
+    {
+     "file": "106-Allwinner-A523-add-support-for-A523-THS0-1-controlle.patch",
+     "files": [
+      "allwinner/sun55i-a523.dtsi"
+     ],
+     "status": {
+      "date": "2026-05-04",
+      "series": "Allwinner: A523: add support for A523 THS0/1 controllers",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/20260504050245.646078-6-iuncuim@gmail.com",
+      "version": 4,
+      "where": "list"
+     },
+     "subject": "[PATCH 5018/5039] Allwinner: A523: add support for A523 THS0/1 controllers"
+    },
+    {
+     "file": "107-arm64-dts-allwinner-sun55i-a523-Add-LED-controller.patch",
+     "files": [
+      "allwinner/sun55i-a523.dtsi"
+     ],
+     "status": {
+      "date": "2026-03-02",
+      "series": "arm64: dts: allwinner: sun55i-t527: avaota-a1: Enable LEDs",
+      "state": "accepted",
+      "url": "https://lore.kernel.org/r/20260302152724.3197587-3-wens@kernel.org",
+      "version": 2,
+      "where": "list"
+     },
+     "subject": "[PATCH 5026/5039] arm64: dts: allwinner: sun55i-a523: Add LED controller"
+    },
+    {
+     "file": "108-arm64-dts-allwinner-sun55i-t527-avaota-a1-Enable-LED.patch",
+     "files": [
+      "allwinner/sun55i-t527-avaota-a1.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "[PATCH 5027/5039] arm64: dts: allwinner: sun55i-t527: avaota-a1: Enable LEDs"
+    },
+    {
+     "file": "300-arm64-dts-allwinner-a64-olinuxino-add-status-LED-ali.patch",
+     "files": [
+      "allwinner/sun50i-a64-olinuxino.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: allwinner: a64: olinuxino: add status LED aliases"
+    },
+    {
+     "file": "301-arm64-dts-allwinner-nanopi-r1s-h5-add-status-LED.patch",
+     "files": [
+      "allwinner/sun50i-h5-nanopi-r1s-h5.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: allwinner: NanoPi R1S H5: add status LED aliases"
+    },
+    {
+     "file": "302-arm64-dts-orangepi-one-plus-enable-PWM.patch",
+     "files": [
+      "allwinner/sun50i-h6-orangepi-one-plus.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "400-arm64-allwinner-a64-sopine-Add-Sopine-flash-partitio.patch",
+     "files": [
+      "allwinner/sun50i-a64-sopine.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: allwinner: a64-sopine: Add Sopine flash partitions."
+    },
+    {
+     "file": "404-arm64-dts-allwinner-sun55i-Add-SPI-controllers.patch",
+     "files": [
+      "allwinner/sun55i-a523.dtsi"
+     ],
+     "status": {
+      "date": "2025-12-21",
+      "series": "arm64: allwinner: a523: Support SPI controllers",
+      "state": "accepted",
+      "url": "https://lore.kernel.org/r/20251221110513.1850535-4-wens@kernel.org",
+      "version": 1,
+      "where": "list"
+     },
+     "subject": "[PATCH 5023/5039] arm64: dts: allwinner: sun55i: Add SPI controllers"
+    },
+    {
+     "file": "405-arm64-dts-allwinner-t527-orangepi-4a-Enable-SPI-NOR-.patch",
+     "files": [
+      "allwinner/sun55i-t527-orangepi-4a.dts"
+     ],
+     "status": {
+      "date": "2025-12-21",
+      "series": "arm64: allwinner: a523: Support SPI controllers",
+      "state": "accepted",
+      "url": "https://lore.kernel.org/r/20251221110513.1850535-5-wens@kernel.org",
+      "version": 1,
+      "where": "list"
+     },
+     "subject": "[PATCH 5024/5039] arm64: dts: allwinner: t527: orangepi-4a: Enable SPI-NOR flash"
+    },
+    {
+     "file": "406-arm64-dts-allwinner-sun55i-a523-Add-pinmux-for-spi0-.patch",
+     "files": [
+      "allwinner/sun55i-a523.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "v7.3",
+      "where": "release"
+     },
+     "subject": "[PATCH 5028/5039] arm64: dts: allwinner: sun55i-a523: Add pinmux for spi0 on PJ pins"
+    },
+    {
+     "file": "407-arm64-dts-allwinner-sun55i-t527-avaota-a1-Add-SPI-NA.patch",
+     "files": [
+      "allwinner/sun55i-t527-avaota-a1.dts"
+     ],
+     "status": {
+      "date": "2026-03-02",
+      "series": "arm64: allwinner: sun55i-t527: avaota-a1: Add SPI NAND",
+      "state": "accepted",
+      "url": "https://lore.kernel.org/r/20260302153559.3199783-4-wens@kernel.org",
+      "version": 2,
+      "where": "list"
+     },
+     "subject": "[PATCH 5029/5039] arm64: dts: allwinner: sun55i-t527: avaota-a1: Add SPI NAND"
+    },
+    {
+     "file": "700-arm64-dts-enable-wifi-on-pine64-boards.patch",
+     "files": [
+      "allwinner/sun50i-a64-pine64.dts",
+      "allwinner/sun50i-a64-sopine-baseboard.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "701-Add-wifi-mmc1-to-Radxa-Cubie-A5E.patch",
+     "files": [
+      "allwinner/sun55i-a527-cubie-a5e.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 5019/5039] Add wifi (mmc1) to Radxa Cubie A5E"
+    },
+    {
+     "file": "702-Enable-uart1-bluetooth-on-Radxa-Cubie-A5E.patch",
+     "files": [
+      "allwinner/sun55i-a527-cubie-a5e.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 5020/5039] Enable uart1 (bluetooth) on Radxa Cubie A5E"
+    },
+    {
+     "file": "804-arm64-dts-allwinner-a527-cubie-a5e-enable-PCIe-USB-C.patch",
+     "files": [
+      "allwinner/sun55i-a527-cubie-a5e.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 5030/5039] arm64: dts: allwinner: a527-cubie-a5e: enable PCIe/USB-C combophy"
+    },
+    {
+     "file": "805-arm64-dts-allwinner-sun55i-a523-add-iommu-and-PCIe-U.patch",
+     "files": [
+      "allwinner/sun55i-a523.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 5031/5039] arm64: dts: allwinner: sun55i-a523: add iommu and PCIe/USB-C nodes"
+    },
+    {
+     "file": "807-arm64-dts-allwinner-t527-orangepi-4a-enable-PCIe-com.patch",
+     "files": [
+      "allwinner/sun55i-t527-orangepi-4a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 5033/5039] arm64: dts: allwinner: t527-orangepi-4a: enable PCIe combophy"
+    },
+    {
+     "file": "900-orangepi_pc2_usb_otg_to_host_key_power.patch",
+     "files": [
+      "allwinner/sun50i-h5-orangepi-pc2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    },
+    {
+     "file": "901-sunxi-dts-cubie-a5e-add-led-aliases.patch",
+     "files": [
+      "allwinner/sun55i-a527-cubie-a5e.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
+    }
+   ],
+   "vendor": "allwinner"
+  }
+ },
+ "next": "next-20261201",
+ "openwrt": "1586388",
+ "release": "v7.3"
+}

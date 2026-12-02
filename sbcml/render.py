@@ -69,6 +69,8 @@ T = {
         "ow": "OpenWrt", "ow_note": "OpenWrt devices (its main branch, the snapshot builds) that build this board's mainline tree, as OpenWrt's image definitions name it.",
         "ow_cols": ["Device", "Target", "Kernel", "Device tree"], "ow_own": "OpenWrt's own copy", "ow_mainline": "mainline",
         "ow_kernel": "Linux {v}", "ow_link": "Firmware selector",
+        "opt": "OpenWrt's device tree patches", "opt_cols": ["Patch", "OpenWrt", "Where it stands"],
+        "opt_note": "Patches OpenWrt's targets apply to the device tree files this board uses (openwrt {rev}, target/linux/<target>/patches-<kernel>), and where each stands, as each source states it, in the same way as Armbian's above.",
         "pt": "Armbian's device tree patches",
         "pt_note": "Patches Armbian's mainline-based kernels apply to the device tree files this board uses (armbian/build {rev}), and where each stands, as each source states it: in a mainline release when its change is already in that release's files, in linux-next likewise, on a mailing list when patchwork.kernel.org has a patch of the same subject, otherwise only in Armbian. Nothing here says whether a patch will be merged.",
         "pt_cols": ["Patch", "Armbian", "Where it stands"],
@@ -329,6 +331,8 @@ T = {
         "ow": "OpenWrt", "ow_note": "OpenWrt（主分支，即快照版本）里编译这块板子主线设备树的设备，依据是 OpenWrt 的镜像定义写的设备树名。",
         "ow_cols": ["设备", "平台", "内核", "设备树"], "ow_own": "OpenWrt 自己的一份", "ow_mainline": "主线",
         "ow_kernel": "Linux {v}", "ow_link": "固件选择器",
+        "opt": "OpenWrt 的设备树补丁", "opt_cols": ["补丁", "OpenWrt", "现在在哪里"],
+        "opt_note": "OpenWrt 各平台给这块板子用到的设备树文件打的补丁（openwrt {rev}，target/linux/<平台>/patches-<内核版本>），以及每个补丁现在在哪里，判定方式和上面的 Armbian 一样，照各来源的说法。",
         "pt": "Armbian 的设备树补丁",
         "pt_note": "Armbian 基于主线的内核给这块板子用到的设备树文件打的补丁（armbian/build {rev}），以及每个补丁现在在哪里，照各来源的说法：改动已经在某个正式版的文件里，就写在主线那个版本；在 linux-next 里同理；patchwork.kernel.org 上有同标题的补丁，就写在邮件列表上；都没有就是只在 Armbian 里。这里不判断补丁会不会被合并。",
         "pt_cols": ["补丁", "Armbian", "现在在哪里"],
@@ -1676,6 +1680,10 @@ class Site:
         if pc:
             body += self.card("patches", t["pt"], pc, str(len(b["patches"])))
             rail_items.append(("patches", t["pt"]))
+        opc = self.patch_card(lang, b, "openwrt_patches")
+        if opc:
+            body += self.card("openwrt-patches", t["opt"], opc, str(len(b["openwrt_patches"])))
+            rail_items.append(("openwrt-patches", t["opt"]))
         body += self.card("badge", t["badge"], badge)
         # report a problem with this board: each issue form, its board filled in
         def issue(template: str, kind: str) -> str:
@@ -2001,9 +2009,12 @@ class Site:
         return (f'<p class="card-note">{e(t["ow_note"])}</p><table class="pf-v6-c-table pf-m-compact pf-m-grid-md" aria-label="OpenWrt">'
                 f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr">{th}</tr></thead><tbody class="pf-v6-c-table__tbody">{rows}</tbody></table>')
 
-    def patch_card(self, lang: str, b: dict) -> str:
-        """Armbian's device tree patches for this board's files and where each stands (patches.py)."""
-        t, ps = T[lang], b.get("patches") or []
+    def patch_card(self, lang: str, b: dict, key: str = "patches") -> str:
+        """A distribution's device tree patches for this board's files and
+        where each stands (patches.py): Armbian's (key "patches") or
+        OpenWrt's ("openwrt_patches")."""
+        t, ps = T[lang], b.get(key) or []
+        ow = key == "openwrt_patches"
         if not ps:
             return ""
         order = {"release": 0, "next": 1, "list": 2, "none": 3}
@@ -2023,10 +2034,12 @@ class Site:
             f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["pt_cols"][1])}">{"<br>".join(f'<span class="nowrap">{e(x)}</span>' for x in p["branches"])}</td>'
             f'<td class="pf-v6-c-table__td" data-label="{e(t["pt_cols"][2])}">{status(p["status"])}</td></tr>'
             for p in sorted(ps, key=lambda p: (order.get(p["status"].get("where"), 9), p["subject"].lower())))
-        th = "".join(f'<th class="pf-v6-c-table__th" scope="col">{e(c)}</th>' for c in t["pt_cols"])
-        rev = (self.d.get("patches_meta") or {}).get("armbian") or ""
-        return (f'<p class="card-note">{e(t["pt_note"].format(rev=rev))}</p>'
-                f'<table class="pf-v6-c-table pf-m-compact pf-m-grid-md" aria-label="{e(t["pt"])}">'
+        cols = t["opt_cols"] if ow else t["pt_cols"]
+        th = "".join(f'<th class="pf-v6-c-table__th" scope="col">{e(c)}</th>' for c in cols)
+        meta = self.d.get("openwrt_patches_meta" if ow else "patches_meta") or {}
+        rev = meta.get("openwrt" if ow else "armbian") or ""
+        return (f'<p class="card-note">{e(t["opt_note" if ow else "pt_note"].format(rev=rev))}</p>'
+                f'<table class="pf-v6-c-table pf-m-compact pf-m-grid-md" aria-label="{e(t["opt" if ow else "pt"])}">'
                 f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr">{th}</tr></thead>'
                 f'<tbody class="pf-v6-c-table__tbody">{rows}</tbody></table>')
 
