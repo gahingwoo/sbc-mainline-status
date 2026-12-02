@@ -238,7 +238,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-01T23:42:30+00:00",
+ "generated": "2026-12-02T01:14:25+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -9921,7 +9921,7 @@
   "Mali-G925": "mesa-26.3.0"
  },
  "soc_spec": {
-  "code": "f72f5e398743",
+  "code": "6143f153e8e9",
   "socs": {
    "a1": {
     "a1": {
@@ -21703,6 +21703,7 @@
      "id": "radxa-cubie-a5e",
      "name": "Cubie A5E",
      "vendor": "radxa",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "juanesf"
@@ -22237,6 +22238,7 @@
      "id": "avaota-a1",
      "name": "Avaota A1",
      "vendor": "yuzukihd",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "juanesf"
@@ -22549,6 +22551,7 @@
      "id": "orangepi-4a",
      "name": "Orange Pi 4A",
      "vendor": "xunlong",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/orangepi-4a",
@@ -23119,6 +23122,7 @@
      "id": "bananapim64",
      "name": "Banana Pi M64",
      "vendor": "sinovoip",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "devdotnetorg"
@@ -23467,6 +23471,7 @@
      "id": "nanopia64",
      "name": "NanoPi A64",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/nanopia64",
@@ -24085,6 +24090,7 @@
      "id": "lime-a64",
      "name": "A64 OLinuXino",
      "vendor": "olimex",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "igorpecovnik"
@@ -24692,6 +24698,7 @@
      "id": "orangepiwin",
      "name": "Orange Pi Win",
      "vendor": "xunlong",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/orangepiwin",
@@ -25030,6 +25037,7 @@
      "id": "pine64",
      "name": "Pine A64 / A64+",
      "vendor": "pine64",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "janprunk"
@@ -25683,14 +25691,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-a64-pine64-plus",
     "boot": {
-     "PASS": 855,
+     "PASS": 843,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 97948,
-     "FAIL": 2624,
-     "INCONCLUSIVE": 59106
+     "PASS": 96102,
+     "FAIL": 2573,
+     "INCONCLUSIVE": 57885
     }
    }
   },
@@ -25906,6 +25914,7 @@
      "id": "pine64so",
      "name": "SoPine A64",
      "vendor": "pine64",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/pine64so",
@@ -27500,6 +27509,9 @@
      "id": "rpi4b",
      "name": "Raspberry Pi",
      "vendor": "rpi-foundation",
+     "overlays": [
+      "vc4-kms-v3d"
+     ],
      "support": "standard",
      "maintainers": [
       "teknoid"
@@ -27515,10 +27527,13 @@
        "mainline_tag": null,
        "vendor_kernel": true,
        "dtb": "bcm2711-rpi-4-b.dtb",
+       "overlays": [
+        "vc4-kms-v3d-pi4"
+       ],
        "features": {
-        "hdmi": "disabled",
+        "hdmi": "described",
         "dsi": "disabled",
-        "gpu": "disabled",
+        "gpu": "described",
         "ethernet": "described",
         "pcie": "described",
         "usb3": "disabled",
@@ -27538,10 +27553,13 @@
        "mainline_tag": null,
        "vendor_kernel": true,
        "dtb": "bcm2711-rpi-4-b.dtb",
+       "overlays": [
+        "vc4-kms-v3d-pi4"
+       ],
        "features": {
-        "hdmi": "disabled",
+        "hdmi": "described",
         "dsi": "disabled",
-        "gpu": "disabled",
+        "gpu": "described",
         "ethernet": "described",
         "pcie": "described",
         "usb3": "disabled",
@@ -27561,10 +27579,13 @@
        "mainline_tag": null,
        "vendor_kernel": true,
        "dtb": "bcm2711-rpi-4-b.dtb",
+       "overlays": [
+        "vc4-kms-v3d-pi4"
+       ],
        "features": {
-        "hdmi": "disabled",
+        "hdmi": "described",
         "dsi": "disabled",
-        "gpu": "disabled",
+        "gpu": "described",
         "ethernet": "described",
         "pcie": "described",
         "usb3": "disabled",
@@ -27584,8 +27605,13 @@
     }
    ],
    "coverage": {
-    "state": "unknown",
-    "why": "too_few"
+    "state": "covers",
+    "branches": [
+     "current",
+     "edge",
+     "legacy"
+    ],
+    "missing": []
    },
    "includes": [
     "broadcom/bcm2711-rpi-4-b.dts",
@@ -27650,14 +27676,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/bcm2711-rpi-4-b",
     "boot": {
-     "PASS": 3392,
+     "PASS": 3346,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 255192,
-     "FAIL": 43101,
-     "INCONCLUSIVE": 236997
+     "PASS": 242016,
+     "FAIL": 40232,
+     "INCONCLUSIVE": 226558
     }
    }
   },
@@ -27850,6 +27876,9 @@
      "id": "rpi4b",
      "name": "Raspberry Pi",
      "vendor": "rpi-foundation",
+     "overlays": [
+      "vc4-kms-v3d"
+     ],
      "support": "standard",
      "maintainers": [
       "teknoid"
@@ -27865,10 +27894,13 @@
        "mainline_tag": null,
        "vendor_kernel": true,
        "dtb": "bcm2711-rpi-400.dtb",
+       "overlays": [
+        "vc4-kms-v3d-pi4"
+       ],
        "features": {
-        "hdmi": "disabled",
+        "hdmi": "described",
         "dsi": "disabled",
-        "gpu": "disabled",
+        "gpu": "described",
         "ethernet": "described",
         "pcie": "described",
         "usb3": "disabled",
@@ -27888,10 +27920,13 @@
        "mainline_tag": null,
        "vendor_kernel": true,
        "dtb": "bcm2711-rpi-400.dtb",
+       "overlays": [
+        "vc4-kms-v3d-pi4"
+       ],
        "features": {
-        "hdmi": "disabled",
+        "hdmi": "described",
         "dsi": "disabled",
-        "gpu": "disabled",
+        "gpu": "described",
         "ethernet": "described",
         "pcie": "described",
         "usb3": "disabled",
@@ -27911,10 +27946,13 @@
        "mainline_tag": null,
        "vendor_kernel": true,
        "dtb": "bcm2711-rpi-400.dtb",
+       "overlays": [
+        "vc4-kms-v3d-pi4"
+       ],
        "features": {
-        "hdmi": "disabled",
+        "hdmi": "described",
         "dsi": "disabled",
-        "gpu": "disabled",
+        "gpu": "described",
         "ethernet": "described",
         "pcie": "described",
         "usb3": "disabled",
@@ -27934,8 +27972,13 @@
     }
    ],
    "coverage": {
-    "state": "unknown",
-    "why": "too_few"
+    "state": "covers",
+    "branches": [
+     "current",
+     "edge",
+     "legacy"
+    ],
+    "missing": []
    },
    "includes": [
     "broadcom/bcm2711-rpi-400.dts",
@@ -28204,6 +28247,9 @@
      "id": "rpi4b",
      "name": "Raspberry Pi",
      "vendor": "rpi-foundation",
+     "overlays": [
+      "vc4-kms-v3d"
+     ],
      "support": "standard",
      "maintainers": [
       "teknoid"
@@ -28555,6 +28601,9 @@
      "id": "rpi4b",
      "name": "Raspberry Pi",
      "vendor": "rpi-foundation",
+     "overlays": [
+      "vc4-kms-v3d"
+     ],
      "support": "standard",
      "maintainers": [
       "teknoid"
@@ -28570,9 +28619,12 @@
        "mainline_tag": null,
        "vendor_kernel": true,
        "dtb": "bcm2712-d-rpi-5-b.dtb",
+       "overlays": [
+        "vc4-kms-v3d-pi5"
+       ],
        "features": {
-        "hdmi": "disabled",
-        "gpu": "disabled",
+        "hdmi": "described",
+        "gpu": "described",
         "camera": "absent",
         "ethernet": "described",
         "pcie": "described",
@@ -28600,9 +28652,12 @@
        "mainline_tag": null,
        "vendor_kernel": true,
        "dtb": "bcm2712-d-rpi-5-b.dtb",
+       "overlays": [
+        "vc4-kms-v3d-pi5"
+       ],
        "features": {
-        "hdmi": "disabled",
-        "gpu": "disabled",
+        "hdmi": "described",
+        "gpu": "described",
         "camera": "described",
         "ethernet": "described",
         "pcie": "described",
@@ -28621,9 +28676,12 @@
        "mainline_tag": null,
        "vendor_kernel": true,
        "dtb": "bcm2712-d-rpi-5-b.dtb",
+       "overlays": [
+        "vc4-kms-v3d-pi5"
+       ],
        "features": {
-        "hdmi": "disabled",
-        "gpu": "disabled",
+        "hdmi": "described",
+        "gpu": "described",
         "camera": "absent",
         "ethernet": "described",
         "pcie": "described",
@@ -28898,6 +28956,9 @@
      "id": "rpi4b",
      "name": "Raspberry Pi",
      "vendor": "rpi-foundation",
+     "overlays": [
+      "vc4-kms-v3d"
+     ],
      "support": "standard",
      "maintainers": [
       "teknoid"
@@ -28913,9 +28974,12 @@
        "mainline_tag": null,
        "vendor_kernel": true,
        "dtb": "bcm2712-rpi-5-b.dtb",
+       "overlays": [
+        "vc4-kms-v3d-pi5"
+       ],
        "features": {
-        "hdmi": "disabled",
-        "gpu": "disabled",
+        "hdmi": "described",
+        "gpu": "described",
         "camera": "absent",
         "ethernet": "described",
         "pcie": "described",
@@ -28943,9 +29007,12 @@
        "mainline_tag": null,
        "vendor_kernel": true,
        "dtb": "bcm2712-rpi-5-b.dtb",
+       "overlays": [
+        "vc4-kms-v3d-pi5"
+       ],
        "features": {
-        "hdmi": "disabled",
-        "gpu": "disabled",
+        "hdmi": "described",
+        "gpu": "described",
         "camera": "described",
         "ethernet": "described",
         "pcie": "described",
@@ -28964,9 +29031,12 @@
        "mainline_tag": null,
        "vendor_kernel": true,
        "dtb": "bcm2712-rpi-5-b.dtb",
+       "overlays": [
+        "vc4-kms-v3d-pi5"
+       ],
        "features": {
-        "hdmi": "disabled",
-        "gpu": "disabled",
+        "hdmi": "described",
+        "gpu": "described",
         "camera": "absent",
         "ethernet": "described",
         "pcie": "described",
@@ -29192,6 +29262,9 @@
      "id": "rpi4b",
      "name": "Raspberry Pi",
      "vendor": "rpi-foundation",
+     "overlays": [
+      "vc4-kms-v3d"
+     ],
      "support": "standard",
      "maintainers": [
       "teknoid"
@@ -29470,6 +29543,9 @@
      "id": "rpi4b",
      "name": "Raspberry Pi",
      "vendor": "rpi-foundation",
+     "overlays": [
+      "vc4-kms-v3d"
+     ],
      "support": "standard",
      "maintainers": [
       "teknoid"
@@ -29765,6 +29841,9 @@
      "id": "rpi4b",
      "name": "Raspberry Pi",
      "vendor": "rpi-foundation",
+     "overlays": [
+      "vc4-kms-v3d"
+     ],
      "support": "standard",
      "maintainers": [
       "teknoid"
@@ -30070,6 +30149,9 @@
      "id": "rpi4b",
      "name": "Raspberry Pi",
      "vendor": "rpi-foundation",
+     "overlays": [
+      "vc4-kms-v3d"
+     ],
      "support": "standard",
      "maintainers": [
       "teknoid"
@@ -30359,6 +30441,9 @@
      "id": "rpi4b",
      "name": "Raspberry Pi",
      "vendor": "rpi-foundation",
+     "overlays": [
+      "vc4-kms-v3d"
+     ],
      "support": "standard",
      "maintainers": [
       "teknoid"
@@ -30641,6 +30726,9 @@
      "id": "rpi4b",
      "name": "Raspberry Pi",
      "vendor": "rpi-foundation",
+     "overlays": [
+      "vc4-kms-v3d"
+     ],
      "support": "standard",
      "maintainers": [
       "teknoid"
@@ -31701,6 +31789,7 @@
      "id": "radxa-zero",
      "name": "Zero",
      "vendor": "radxa",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "engineer-80"
@@ -33157,6 +33246,7 @@
      "id": "bananapim2s",
      "name": "Banana Pi M2S",
      "vendor": "sinovoip",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "jeanrhum",
@@ -33643,6 +33733,7 @@
      "id": "khadas-vim3",
      "name": "VIM3",
      "vendor": "khadas",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "NicoD-SBC",
@@ -33782,9 +33873,9 @@
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 6489,
-     "FAIL": 189,
-     "INCONCLUSIVE": 575
+     "PASS": 6225,
+     "FAIL": 173,
+     "INCONCLUSIVE": 551
     }
    }
   },
@@ -34098,6 +34189,7 @@
      "id": "aml-a311d-cc",
      "name": "Alta",
      "vendor": "libre-computer",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "Tonymac32"
@@ -34520,6 +34612,7 @@
      "id": "bananapicm4io",
      "name": "Banana Pi CM4IO",
      "vendor": "sinovoip",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "pyavitz"
@@ -36891,6 +36984,7 @@
      "id": "odroidn2",
      "name": "Odroid N2",
      "vendor": "hardkernel",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "NicoD-SBC"
@@ -37689,6 +37783,7 @@
      "id": "odroidn2l",
      "name": "Odroid N2L",
      "vendor": "hardkernel",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/odroidn2l",
@@ -38131,6 +38226,7 @@
      "id": "radxa-zero2",
      "name": "Zero 2",
      "vendor": "radxa",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/radxa-zero2",
@@ -39794,6 +39890,7 @@
      "id": "nanopik2-s905",
      "name": "NanoPi K2",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "igorpecovnik"
@@ -40273,6 +40370,7 @@
      "id": "odroidc2",
      "name": "Odroid C2",
      "vendor": "hardkernel",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "teknoid"
@@ -42118,6 +42216,7 @@
      "id": "lafrite",
      "name": "La Frite",
      "vendor": "libre-computer",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "Tonymac32"
@@ -46512,6 +46611,7 @@
      "id": "sweet-potato",
      "name": "Sweet Potato",
      "vendor": "libre-computer",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "Tonymac32"
@@ -47105,6 +47205,7 @@
      "id": "aml-s9xx-box",
      "name": "aml-s9xx-box",
      "vendor": "amlogic",
+     "overlays": [],
      "support": "tv box",
      "maintainers": [
       "SteeManMI"
@@ -48280,6 +48381,7 @@
      "id": "khadas-vim2",
      "name": "VIM2",
      "vendor": "khadas",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "igorpecovnik"
@@ -52317,14 +52419,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-h5-libretech-all-h3-cc",
     "boot": {
-     "PASS": 833,
+     "PASS": 821,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 37468,
-     "FAIL": 1849,
-     "INCONCLUSIVE": 57308
+     "PASS": 36916,
+     "FAIL": 1822,
+     "INCONCLUSIVE": 56482
     }
    }
   },
@@ -53028,6 +53130,7 @@
      "id": "nanopineoplus2",
      "name": "NanoPi Neo+ 2",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "teknoid"
@@ -53362,6 +53465,7 @@
      "id": "nanopineo2",
      "name": "NanoPi Neo 2",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "spendist"
@@ -53701,6 +53805,7 @@
      "id": "nanopi-r1s-h5",
      "name": "NanoPi R1S H5",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/nanopi-r1s-h5",
@@ -54047,6 +54152,7 @@
      "id": "orangepipc2",
      "name": "Orange Pi PC2",
      "vendor": "xunlong",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "igorpecovnik"
@@ -54380,6 +54486,7 @@
      "id": "orangepiprime",
      "name": "Orange Pi Prime",
      "vendor": "xunlong",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/orangepiprime",
@@ -54727,6 +54834,7 @@
      "id": "orangepizeroplus",
      "name": "Orange Pi Zero+",
      "vendor": "xunlong",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "schwar3kat"
@@ -55512,6 +55620,7 @@
      "id": "orangepi3",
      "name": "Orange Pi 3",
      "vendor": "xunlong",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/orangepi3",
@@ -55852,6 +55961,7 @@
      "id": "orangepilite2",
      "name": "Orange Pi Lite 2",
      "vendor": "xunlong",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/orangepilite2",
@@ -56177,6 +56287,7 @@
      "id": "orangepioneplus",
      "name": "Orange Pi One+",
      "vendor": "xunlong",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/orangepioneplus",
@@ -56523,6 +56634,7 @@
      "id": "pineh64",
      "name": "Pine H64",
      "vendor": "pine64",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/pineh64",
@@ -56873,6 +56985,7 @@
      "id": "pineh64-b",
      "name": "Pine H64 model B",
      "vendor": "pine64",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/pineh64-b",
@@ -57426,6 +57539,7 @@
      "id": "tanix-tx6",
      "name": "Tanix TX6",
      "vendor": "allwinner",
+     "overlays": [],
      "support": "tv box",
      "maintainers": [],
      "page": "https://armbian.com/boards/tanix-tx6",
@@ -58887,6 +59001,7 @@
      "id": "orangepizero2",
      "name": "Orange Pi Zero2",
      "vendor": "xunlong",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/orangepizero2",
@@ -59175,6 +59290,7 @@
      "id": "x96-mate",
      "name": "X96 Mate",
      "vendor": "allwinner",
+     "overlays": [],
      "support": "tv box",
      "maintainers": [
       "Ressetkk"
@@ -59731,6 +59847,7 @@
      "id": "orangepizero2w",
      "name": "Orange Pi Zero2W",
      "vendor": "xunlong",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "chraac"
@@ -60037,6 +60154,7 @@
      "id": "orangepizero3",
      "name": "Orange Pi Zero3",
      "vendor": "xunlong",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "chraac"
@@ -62258,6 +62376,7 @@
      "id": "bananapir3mini",
      "name": "Banana Pi R3 Mini",
      "vendor": "sinovoip",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "SuperKali"
@@ -62936,6 +63055,7 @@
      "id": "bananapir4",
      "name": "Banana Pi R4",
      "vendor": "sinovoip",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/bananapir4",
@@ -67645,9 +67765,9 @@
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 26433,
+     "PASS": 25270,
      "FAIL": 0,
-     "INCONCLUSIVE": 1776
+     "INCONCLUSIVE": 1702
     }
    }
   },
@@ -68719,9 +68839,9 @@
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 27267,
+     "PASS": 26024,
      "FAIL": 0,
-     "INCONCLUSIVE": 1833
+     "INCONCLUSIVE": 1749
     }
    }
   },
@@ -69697,6 +69817,7 @@
      "id": "radxa-nio-12l",
      "name": "Nio 12L",
      "vendor": "radxa",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "HeyMeco"
@@ -74984,6 +75105,7 @@
      "id": "rockpi-s",
      "name": "Rockpi S",
      "vendor": "radxa",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "brentr"
@@ -75245,6 +75367,7 @@
      "id": "rock-s0",
      "name": "Rock S0",
      "vendor": "radxa",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "brentr"
@@ -75501,6 +75624,7 @@
      "id": "sakurapi-rk3308b",
      "name": "Pi RK3308B",
      "vendor": "sakura",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "TheSnowfield"
@@ -76560,6 +76684,7 @@
      "id": "nanopi-r2c",
      "name": "NanoPi R2C",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/nanopi-r2c",
@@ -77207,6 +77332,7 @@
      "id": "nanopi-r2s",
      "name": "NanoPi R2S",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/nanopi-r2s",
@@ -77556,6 +77682,7 @@
      "id": "nanopi-r2s-plus",
      "name": "NanoPi R2S+",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/nanopi-r2s-plus",
@@ -77920,6 +78047,7 @@
      "id": "orangepi-r1plus",
      "name": "Orange Pi R1+",
      "vendor": "xunlong",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/orangepi-r1plus",
@@ -78289,6 +78417,7 @@
      "id": "orangepi-r1plus-lts",
      "name": "Orange Pi R1+ LTS",
      "vendor": "xunlong",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/orangepi-r1plus-lts",
@@ -78842,6 +78971,7 @@
      "id": "station-m1",
      "name": "Station M1",
      "vendor": "firefly",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "150balbes"
@@ -79173,6 +79303,7 @@
      "id": "rockpi-e",
      "name": "Rockpi E",
      "vendor": "radxa",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "paolosabatino"
@@ -79497,6 +79628,7 @@
      "id": "rock64",
      "name": "Rock 64",
      "vendor": "pine64",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/rock64",
@@ -83137,6 +83269,7 @@
      "id": "firefly-rk3399",
      "name": "RK3399",
      "vendor": "firefly",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/firefly-rk3399",
@@ -84720,6 +84853,7 @@
      "id": "khadas-edge",
      "name": "Edge",
      "vendor": "khadas",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/khadas-edge",
@@ -85218,6 +85352,7 @@
      "id": "helios64",
      "name": "Helios64",
      "vendor": "kobol",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "iav",
@@ -85649,6 +85784,7 @@
      "id": "leez-p710",
      "name": "Leez P710",
      "vendor": "lenovo",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "andyshrk"
@@ -86080,6 +86216,7 @@
      "id": "nanopct4",
      "name": "NanoPC T4",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/nanopct4",
@@ -86520,6 +86657,7 @@
      "id": "nanopim4",
      "name": "NanoPi M4",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/nanopim4",
@@ -87326,6 +87464,7 @@
      "id": "nanopineo4",
      "name": "NanoPi Neo 4",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/nanopineo4",
@@ -87794,6 +87933,7 @@
      "id": "nanopi-r4s",
      "name": "NanoPi R4S",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "igorpecovnik"
@@ -88274,6 +88414,7 @@
      "id": "nanopi-r4se",
      "name": "NanoPi R4SE",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/nanopi-r4se",
@@ -88773,6 +88914,7 @@
      "id": "orangepi-rk3399",
      "name": "Orange Pi RK3399",
      "vendor": "xunlong",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/orangepi-rk3399",
@@ -90044,6 +90186,7 @@
      "id": "roc-rk3399-pc",
      "name": "Renegade Elite",
      "vendor": "firefly",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/roc-rk3399-pc",
@@ -90527,6 +90670,7 @@
      "id": "station-p1",
      "name": "Station P1",
      "vendor": "firefly",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/station-p1",
@@ -90984,6 +91128,7 @@
      "id": "rockpi-4cplus",
      "name": "Rockpi 4C+",
      "vendor": "radxa",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/rockpi-4cplus",
@@ -91433,6 +91578,7 @@
      "id": "rock-4se",
      "name": "Rock 4SE",
      "vendor": "radxa",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/rock-4se",
@@ -91888,6 +92034,7 @@
      "id": "rockpi-4a",
      "name": "Rockpi 4A",
      "vendor": "radxa",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/rockpi-4a",
@@ -92729,6 +92876,7 @@
      "id": "rockpi-4b",
      "name": "Rockpi 4B",
      "vendor": "radxa",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/rockpi-4b",
@@ -92866,14 +93014,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
     "boot": {
-     "PASS": 438,
+     "PASS": 437,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 25201,
+     "PASS": 24189,
      "FAIL": 5,
-     "INCONCLUSIVE": 2069
+     "INCONCLUSIVE": 1984
     }
    }
   },
@@ -93204,6 +93352,7 @@
      "id": "rockpi-4bplus",
      "name": "Rockpi 4B+",
      "vendor": "radxa",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "igorpecovnik"
@@ -93676,6 +93825,7 @@
      "id": "rockpi-4c",
      "name": "Rockpi 4C",
      "vendor": "radxa",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/rockpi-4c",
@@ -94506,6 +94656,7 @@
      "id": "rockpro64",
      "name": "RockPro 64",
      "vendor": "pine64",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "joekhoobyar"
@@ -96415,6 +96566,7 @@
      "id": "rockpi-n10",
      "name": "Rockpi N10",
      "vendor": "radxa",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/rockpi-n10",
@@ -96746,6 +96898,7 @@
      "id": "armsom-sige1",
      "name": "Sige1",
      "vendor": "armsom",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "amazingfate"
@@ -97027,6 +97180,7 @@
      "id": "hinlink-h28k",
      "name": "H28k",
      "vendor": "hinlink",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "sputnik2019"
@@ -97333,6 +97487,7 @@
      "id": "nanopi-zero2",
      "name": "NanoPi Zero2",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/nanopi-zero2",
@@ -97706,6 +97861,7 @@
      "id": "radxa-e20c",
      "name": "E20C",
      "vendor": "radxa",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "mattx433"
@@ -98016,6 +98172,7 @@
      "id": "rock-2a",
      "name": "ROCK 2A",
      "vendor": "radxa",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "CodeChenL"
@@ -98357,6 +98514,7 @@
      "id": "rock-2f",
      "name": "ROCK 2F",
      "vendor": "radxa",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "CodeChenL"
@@ -99518,6 +99676,7 @@
      "id": "bigtreetech-cb2",
      "name": "CB2",
      "vendor": "bigtreetech",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "JohnTheCoolingFan"
@@ -100024,6 +100183,7 @@
      "id": "rk3566-box-demo",
      "name": "RK3566 BOX DEMO",
      "vendor": "rockchip",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "andyshrk"
@@ -100520,6 +100680,7 @@
      "id": "lckfb-taishanpi",
      "name": "TaishanPi 1M",
      "vendor": "jlclab",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/lckfb-taishanpi",
@@ -101516,6 +101677,7 @@
      "id": "nanopi-r3s",
      "name": "NanoPi R3S",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/nanopi-r3s",
@@ -101995,6 +102157,7 @@
      "id": "odroidm1s",
      "name": "ODROID M1S",
      "vendor": "hardkernel",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/odroidm1s",
@@ -102894,6 +103057,7 @@
      "id": "orangepi3b",
      "name": "Orange Pi 3B",
      "vendor": "xunlong",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/orangepi3b",
@@ -103475,6 +103639,7 @@
      "id": "orangepi3b",
      "name": "Orange Pi 3B",
      "vendor": "xunlong",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/orangepi3b",
@@ -104521,6 +104686,7 @@
      "id": "quartz64a",
      "name": "Pine Quartz64 A",
      "vendor": "pine64",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/quartz64a",
@@ -105025,6 +105191,7 @@
      "id": "quartz64b",
      "name": "Pine Quartz64 B",
      "vendor": "pine64",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/quartz64b",
@@ -105967,6 +106134,7 @@
      "id": "radxa-zero3",
      "name": "ZERO 3",
      "vendor": "radxa",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "igorpecovnik"
@@ -106544,6 +106712,7 @@
      "id": "radxa-zero3",
      "name": "ZERO 3",
      "vendor": "radxa",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "igorpecovnik"
@@ -107119,6 +107288,7 @@
      "id": "station-m2",
      "name": "Station M2",
      "vendor": "firefly",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/station-m2",
@@ -107693,6 +107863,7 @@
      "id": "rock-3c",
      "name": "Rock 3C",
      "vendor": "radxa",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/rock-3c",
@@ -110463,6 +110634,7 @@
      "id": "9tripod-x3568-v4",
      "name": "X3568 v4",
      "vendor": "9tripod",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "rbqvq"
@@ -110955,6 +111127,7 @@
      "id": "bananapir2pro",
      "name": "Banana Pi R2 Pro",
      "vendor": "sinovoip",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/bananapir2pro",
@@ -111464,6 +111637,7 @@
      "id": "easepi-r1",
      "name": "EasePi-R1",
      "vendor": "linkease",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "kunxiang1"
@@ -113271,6 +113445,7 @@
      "id": "graperain-g3568-v2",
      "name": "G3568 v2",
      "vendor": "graperain",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "rbqvq"
@@ -113739,6 +113914,7 @@
      "id": "hinlink-h66k",
      "name": "H66K",
      "vendor": "hinlink",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/hinlink-h66k",
@@ -114219,6 +114395,7 @@
      "id": "hinlink-h68k",
      "name": "H68K",
      "vendor": "hinlink",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/hinlink-h68k",
@@ -115117,6 +115294,7 @@
      "id": "lubancat2",
      "name": "Lubancat2",
      "vendor": "rockchip",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "andyshrk"
@@ -116026,6 +116204,7 @@
      "id": "nanopi-r5c",
      "name": "NanoPi R5C",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/nanopi-r5c",
@@ -116520,6 +116699,7 @@
      "id": "nanopi-r5s",
      "name": "NanoPi R5S",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "utlark"
@@ -117017,6 +117197,7 @@
      "id": "odroidm1",
      "name": "Odroid M1",
      "vendor": "hardkernel",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "rpardini"
@@ -118920,6 +119101,7 @@
      "id": "radxa-e25",
      "name": "E25",
      "vendor": "radxa",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "igorpecovnik"
@@ -119464,6 +119646,7 @@
      "id": "station-p2",
      "name": "Station P2",
      "vendor": "firefly",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/station-p2",
@@ -119976,6 +120159,7 @@
      "id": "rock-3a",
      "name": "Rock 3A",
      "vendor": "radxa",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "amazingfate",
@@ -120189,7 +120373,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3568-rock3a",
     "boot": {
-     "PASS": 811,
+     "PASS": 799,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -121425,6 +121609,7 @@
      "id": "dshanpi-a1",
      "name": "100ASK DShanPI A1",
      "vendor": "dongshanpi",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/dshanpi-a1",
@@ -121926,6 +122111,7 @@
      "id": "armsom-cm5-io",
      "name": "CM5 IO (RK3576)",
      "vendor": "armsom",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "gahingwoo"
@@ -122561,6 +122747,7 @@
      "id": "armsom-sige5",
      "name": "Sige5",
      "vendor": "armsom",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/armsom-sige5",
@@ -122665,6 +122852,7 @@
      "id": "bananapim5pro",
      "name": "Banana Pi M5 Pro",
      "vendor": "sinovoip",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "efectn"
@@ -124634,6 +124822,7 @@
      "id": "lckfb-taishanpi-3m",
      "name": "TaishanPi 3M",
      "vendor": "jlclab",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "gahingwoo"
@@ -125643,6 +125832,7 @@
      "id": "nanopi-m5",
      "name": "NanoPi M5",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "MarusGradinaru",
@@ -126225,6 +126415,7 @@
      "id": "nanopi-r76s",
      "name": "NanoPi R76S",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "SuperKali"
@@ -127282,6 +127473,7 @@
      "id": "radxa-rock-4d",
      "name": "Rock 4D",
      "vendor": "radxa",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "HeyMeco"
@@ -127459,14 +127651,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1714,
+     "PASS": 1687,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 25568,
+     "PASS": 24398,
      "FAIL": 2,
-     "INCONCLUSIVE": 1708
+     "INCONCLUSIVE": 1630
     }
    }
   },
@@ -128011,6 +128203,7 @@
      "id": "radxa-e52c",
      "name": "E52C",
      "vendor": "radxa",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "amazingfate",
@@ -128767,6 +128960,7 @@
      "id": "armsom-sige7",
      "name": "Sige7",
      "vendor": "armsom",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/armsom-sige7",
@@ -128931,6 +129125,7 @@
      "id": "bananapim7",
      "name": "Banana Pi M7",
      "vendor": "sinovoip",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "amazingfate"
@@ -129674,6 +129869,7 @@
      "id": "armsom-w3",
      "name": "W3",
      "vendor": "armsom",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/armsom-w3",
@@ -130385,6 +130581,7 @@
      "id": "coolpi-cm5",
      "name": "CM5 EVB",
      "vendor": "cool-pi",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "andyshrk"
@@ -133578,6 +133775,7 @@
      "id": "firefly-itx-3588j",
      "name": "ITX-3588J",
      "vendor": "firefly",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "SeeleVolleri"
@@ -134324,6 +134522,7 @@
      "id": "cm3588-nas",
      "name": "CM3588 NAS",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/cm3588-nas",
@@ -136372,6 +136571,7 @@
      "id": "friendlyelec-rk3588",
      "name": "NanoPi R6/M6, NanoPC T6",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "SuperKali",
@@ -136546,6 +136746,7 @@
      "id": "nanopct6",
      "name": "NanoPC T6",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "end of support",
      "maintainers": [
       "SuperKali",
@@ -137334,6 +137535,7 @@
      "id": "nanopct6-lts",
      "name": "NanoPC T6 LTS",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "end of support",
      "maintainers": [
       "SuperKali",
@@ -138770,6 +138972,7 @@
      "id": "orangepi5-max",
      "name": "Orange Pi 5 Max",
      "vendor": "xunlong",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/orangepi5-max",
@@ -139546,6 +139749,7 @@
      "id": "orangepi5-plus",
      "name": "Orange Pi 5+",
      "vendor": "xunlong",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "leoppark94"
@@ -140313,6 +140517,7 @@
      "id": "orangepi5-ultra",
      "name": "Orange Pi 5 Ultra",
      "vendor": "xunlong",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "KingFalse"
@@ -142274,6 +142479,7 @@
      "id": "rock-5-itx",
      "name": "Rock 5 ITX",
      "vendor": "radxa",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "amazingfate",
@@ -143121,6 +143327,7 @@
      "id": "rock-5b",
      "name": "Rock 5B",
      "vendor": "radxa",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "amazingfate",
@@ -143413,14 +143620,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
     "boot": {
-     "PASS": 1938,
+     "PASS": 1908,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 29454,
+     "PASS": 28145,
      "FAIL": 0,
-     "INCONCLUSIVE": 1974
+     "INCONCLUSIVE": 1887
     }
    }
   },
@@ -143898,6 +144105,7 @@
      "id": "rock-5b-plus",
      "name": "Rock 5B+",
      "vendor": "radxa",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "HeyMeco",
@@ -144665,6 +144873,7 @@
      "id": "rock-5t",
      "name": "Rock 5T",
      "vendor": "radxa",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "HeyMeco"
@@ -146776,6 +146985,7 @@
      "id": "turing-rk1",
      "name": "Turing RK1",
      "vendor": "rockchip",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/turing-rk1",
@@ -148611,6 +148821,7 @@
      "id": "youyeetoo-yy3588",
      "name": "YY3588",
      "vendor": "youyeetoo",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "SuperKali"
@@ -150564,6 +150775,7 @@
      "id": "indiedroid-nova",
      "name": "Indiedroid Nova",
      "vendor": "rockchip",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "lanefu"
@@ -151306,6 +151518,7 @@
      "id": "khadas-edge2",
      "name": "Edge2",
      "vendor": "khadas",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "efectn"
@@ -152005,6 +152218,7 @@
      "id": "lubancat-4",
      "name": "LubanCat 4",
      "vendor": "embedfire",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "miskin-lee"
@@ -152680,6 +152894,7 @@
      "id": "friendlyelec-rk3588",
      "name": "NanoPi R6/M6, NanoPC T6",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "SuperKali",
@@ -152847,6 +153062,7 @@
      "id": "nanopi-r6c",
      "name": "NanoPi R6C",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "end of support",
      "maintainers": [
       "SuperKali",
@@ -153587,6 +153803,7 @@
      "id": "friendlyelec-rk3588",
      "name": "NanoPi R6/M6, NanoPC T6",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "SuperKali",
@@ -153754,6 +153971,7 @@
      "id": "nanopi-r6s",
      "name": "NanoPi R6S",
      "vendor": "friendlyelec",
+     "overlays": [],
      "support": "end of support",
      "maintainers": [
       "SuperKali",
@@ -154494,6 +154712,7 @@
      "id": "odroidm2",
      "name": "Odroid M2",
      "vendor": "hardkernel",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "mlegenovic"
@@ -155181,6 +155400,7 @@
      "id": "orangepi5",
      "name": "Orange Pi 5",
      "vendor": "xunlong",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "efectn"
@@ -155914,6 +156134,7 @@
      "id": "orangepi5pro",
      "name": "Orange Pi 5 Pro",
      "vendor": "xunlong",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/orangepi5pro",
@@ -156676,6 +156897,7 @@
      "id": "orangepi5b",
      "name": "Orange Pi 5B",
      "vendor": "xunlong",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/orangepi5b",
@@ -157353,6 +157575,7 @@
      "id": "orangepi-cm5",
      "name": "OrangePi CM5",
      "vendor": "xunlong",
+     "overlays": [],
      "support": "work in progress",
      "maintainers": [
       "ECO1AI"
@@ -157986,6 +158209,7 @@
      "id": "radxa-cm5-io",
      "name": "CM5 IO",
      "vendor": "radxa",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "JohnTheCoolingFan",
@@ -158114,6 +158338,7 @@
      "id": "rock-5-cmio",
      "name": "CM5",
      "vendor": "radxa",
+     "overlays": [],
      "support": "community",
      "maintainers": [],
      "page": "https://armbian.com/boards/rock-5-cmio",
@@ -158786,6 +159011,7 @@
      "id": "station-m3",
      "name": "Station M3",
      "vendor": "firefly",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "chainsx"
@@ -159576,6 +159802,7 @@
      "id": "rock-5a",
      "name": "Rock 5A",
      "vendor": "radxa",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "amazingfate"
@@ -160343,6 +160570,7 @@
      "id": "rock-5c",
      "name": "Rock 5C",
      "vendor": "radxa",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "schwar3kat"
@@ -160881,6 +161109,7 @@
      "id": "khadas-vim1s",
      "name": "VIM1S",
      "vendor": "khadas",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "igorpecovnik",
@@ -162119,6 +162348,7 @@
      "id": "bananapim2pro",
      "name": "Banana Pi M2Pro",
      "vendor": "sinovoip",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "igorpecovnik"
@@ -162529,6 +162759,7 @@
      "id": "bananapim5",
      "name": "Banana Pi M5",
      "vendor": "sinovoip",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "igorpecovnik"
@@ -163341,6 +163572,7 @@
      "id": "khadas-vim3l",
      "name": "VIM3L",
      "vendor": "khadas",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "rpardini"
@@ -163755,6 +163987,7 @@
      "id": "odroidc4",
      "name": "Odroid C4",
      "vendor": "hardkernel",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "igorpecovnik"
@@ -164190,6 +164423,7 @@
      "id": "odroidhc4",
      "name": "Odroid HC4",
      "vendor": "hardkernel",
+     "overlays": [],
      "support": "standard",
      "maintainers": [
       "igorpecovnik"
@@ -164622,6 +164856,7 @@
      "id": "aml-s905d3-cc",
      "name": "Solitude",
      "vendor": "libre-computer",
+     "overlays": [],
      "support": "community",
      "maintainers": [
       "Tonymac32"
@@ -166014,6 +166249,7 @@
    "id": "aml-c400-plus",
    "name": "Magicsee C400+",
    "vendor": "amlogic",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "jomadeto"
@@ -166051,6 +166287,7 @@
    "id": "aml-t95z-plus",
    "name": "T95Z+",
    "vendor": "generic",
+   "overlays": [],
    "support": "tv box",
    "maintainers": [],
    "page": "https://armbian.com/boards/aml-t95z-plus",
@@ -166078,6 +166315,7 @@
    "id": "anbernic-rg-ds",
    "name": "RG DS",
    "vendor": "anbernic",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "crackerjacques"
@@ -166108,6 +166346,7 @@
    "id": "anbernic-rg-vita-pro",
    "name": "RG Vita Pro",
    "vendor": "anbernic",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "crackerjacques"
@@ -166138,6 +166377,7 @@
    "id": "armsom-aim7-io",
    "name": "AIM7 IO",
    "vendor": "armsom",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/armsom-aim7-io",
@@ -166165,6 +166405,7 @@
    "id": "armsom-cm5-rpi-cm4-io",
    "name": "CM5 CM4 IO",
    "vendor": "armsom",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/armsom-cm5-rpi-cm4-io",
@@ -166192,6 +166433,7 @@
    "id": "armsom-cm7s-io",
    "name": "CM7s IO",
    "vendor": "armsom",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "amazingfate"
@@ -166221,6 +166463,7 @@
    "id": "armsom-sige3",
    "name": "Sige3",
    "vendor": "armsom",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "amazingfate"
@@ -166250,6 +166493,7 @@
    "id": "armsom-sige6",
    "name": "Sige6",
    "vendor": "armsom",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "amazingfate"
@@ -166280,6 +166524,7 @@
    "id": "armsom-sige7s",
    "name": "Sige7s",
    "vendor": "armsom",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/armsom-sige7s",
@@ -166307,6 +166552,7 @@
    "id": "bananapim4berry",
    "name": "BananaPi M4 Berry",
    "vendor": "sinovoip",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "The-going"
@@ -166344,6 +166590,7 @@
    "id": "bananapim4zero",
    "name": "BananaPi BPI-M4-Zero",
    "vendor": "sinovoip",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "juliovendramini",
@@ -166382,6 +166629,7 @@
    "id": "bestv-r3300-l",
    "name": "R3300-L",
    "vendor": "bestv",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "retro98boy"
@@ -166419,6 +166667,7 @@
    "id": "bigtreetech-cb1",
    "name": "CB1",
    "vendor": "bigtreetech",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "JohnTheCoolingFan"
@@ -166456,6 +166705,7 @@
    "id": "boardcon-em3588",
    "name": "EM3588",
    "vendor": "boardcon",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "boardcon-arm"
@@ -166485,6 +166735,7 @@
    "id": "boardcon-sbc3568",
    "name": "SBC3568",
    "vendor": "boardcon",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "boardcon-arm"
@@ -166514,6 +166765,7 @@
    "id": "bobcat-29x",
    "name": "29X",
    "vendor": "bobcat",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/bobcat-29x",
@@ -166549,6 +166801,7 @@
    "id": "cainiao-cniot-core",
    "name": "CNIoT-CORE",
    "vendor": "cainiao",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "retro98boy"
@@ -166586,6 +166839,7 @@
    "id": "cherryba-m1",
    "name": "CherryBa M1",
    "vendor": "allwinner",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "IsMrX"
@@ -166622,6 +166876,7 @@
    "id": "clockworkpi-a06",
    "name": "DevTerm A06",
    "vendor": "clockwork",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/clockworkpi-a06",
@@ -166656,6 +166911,7 @@
    "id": "coolpi-genbook",
    "name": "GenBook",
    "vendor": "cool-pi",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "andyshrk"
@@ -166694,6 +166950,7 @@
    "id": "cubie-a7z",
    "name": "Cubie A7Z",
    "vendor": "radxa",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "shkolnik"
@@ -166724,6 +166981,7 @@
    "id": "cyber-aib-rk3588",
    "name": "Cyber Aib RK3588",
    "vendor": "rockchip",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/cyber-aib-rk3588",
@@ -166759,6 +167017,7 @@
    "id": "dshanpi-a1-cm5-waveshare-cm5-to-pi5-adapter",
    "name": "100ASK DshanPi A1 CM5 on Waveshare CM5-to-Pi5-Adapter",
    "vendor": "dongshanpi",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "sckiyo"
@@ -166796,6 +167055,7 @@
    "id": "dshanpi-r1",
    "name": "100ASK DshanPi R1 / R1+",
    "vendor": "dongshanpi",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/dshanpi-r1",
@@ -166839,6 +167099,7 @@
    "id": "dusun-dsom-010r",
    "name": "Dusun DSOM 010R SoM",
    "vendor": "rockchip",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "paolosabatino"
@@ -166876,6 +167137,7 @@
    "id": "easepi-a2",
    "name": "EasePi-A2",
    "vendor": "linkease",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "ifroncy01"
@@ -166921,6 +167183,7 @@
    "id": "easepi-r2",
    "name": "EasePi-R2",
    "vendor": "linkease",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "ifroncy01"
@@ -166966,6 +167229,7 @@
    "id": "eltay-rm66",
    "name": "ELTAY RM66",
    "vendor": "elron",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "RiPetitor"
@@ -167011,6 +167275,7 @@
    "id": "fe-som-rk3399",
    "name": "FE SOM RK3399",
    "vendor": "friendlyelec",
+   "overlays": [],
    "support": "end of support",
    "maintainers": [],
    "page": "https://armbian.com/boards/fe-som-rk3399",
@@ -167046,6 +167311,7 @@
    "id": "fine3399",
    "name": "Fine3399",
    "vendor": "rockchip",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "Lemon1151"
@@ -167083,6 +167349,7 @@
    "id": "fxblox-rk1",
    "name": "FxBlox RK1",
    "vendor": "rockchip",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "mahdichi"
@@ -167112,6 +167379,7 @@
    "id": "gateway-gz80x",
    "name": "Gateway GZ80x",
    "vendor": "alfredsmart",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "pyavitz"
@@ -167149,6 +167417,7 @@
    "id": "gl-mt2500",
    "name": "GL-MT2500",
    "vendor": "gl.inet",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "JiaY-shi"
@@ -167178,6 +167447,7 @@
    "id": "gl-mt2500-v2",
    "name": "GL-MT2500 v2",
    "vendor": "gl.inet",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "JiaY-shi"
@@ -167207,6 +167477,7 @@
    "id": "h96-max-m9",
    "name": "H96 Max M9",
    "vendor": "rockchip",
+   "overlays": [],
    "support": "tv box",
    "maintainers": [],
    "page": "https://armbian.com/boards/h96-max-m9",
@@ -167234,6 +167505,7 @@
    "id": "h96-tvbox-3566",
    "name": "h96-tvbox-3566",
    "vendor": "rockchip",
+   "overlays": [],
    "support": "tv box",
    "maintainers": [
     "hqnicolas"
@@ -167271,6 +167543,7 @@
    "id": "hinlink-h88k",
    "name": "H88K",
    "vendor": "hinlink",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/hinlink-h88k",
@@ -167306,6 +167579,7 @@
    "id": "hinlink-hnas",
    "name": "HNAS",
    "vendor": "hinlink",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/hinlink-hnas",
@@ -167341,6 +167615,7 @@
    "id": "hinlink-ht2",
    "name": "HT2",
    "vendor": "hinlink",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "hoochiwetech"
@@ -167370,6 +167645,7 @@
    "id": "imb3588",
    "name": "IMB3588",
    "vendor": "rockchip",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "JackHuang021"
@@ -167399,6 +167675,7 @@
    "id": "inovato-quadra",
    "name": "Quadra",
    "vendor": "inovato",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "igorpecovnik"
@@ -167436,6 +167713,7 @@
    "id": "jp-tvbox-3566",
    "name": "JP-TVbox-3566",
    "vendor": "rockchip",
+   "overlays": [],
    "support": "tv box",
    "maintainers": [
     "tdleiyao"
@@ -167473,6 +167751,7 @@
    "id": "khadas-vim1",
    "name": "VIM1",
    "vendor": "khadas",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "igorpecovnik"
@@ -167510,6 +167789,7 @@
    "id": "khadas-vim4",
    "name": "VIM4",
    "vendor": "khadas",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "adeepn",
@@ -167548,6 +167828,7 @@
    "id": "kickpi-k2b-v2",
    "name": "K2B V2.2 DDR3",
    "vendor": "kickpi",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "Novice-PG"
@@ -167585,6 +167866,7 @@
    "id": "kickpi-k3b",
    "name": "K3B",
    "vendor": "kickpi",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "retro98boy"
@@ -167614,6 +167896,7 @@
    "id": "kickpik2b",
    "name": "K2B",
    "vendor": "kickpi",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "pyavitz"
@@ -167651,6 +167934,7 @@
    "id": "lepotato",
    "name": "Le potato",
    "vendor": "libre-computer",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "Tonymac32"
@@ -167688,6 +167972,7 @@
    "id": "longanpi-3h",
    "name": "Longan Pi 3H",
    "vendor": "mangopi",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/longanpi-3h",
@@ -167722,6 +168007,7 @@
    "id": "longanpi-4b",
    "name": "LonganPi 4B",
    "vendor": "mangopi",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "chainsx"
@@ -167751,6 +168037,7 @@
    "id": "lubancat-3-v2",
    "name": "LubanCat 3 v2",
    "vendor": "embedfire",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "hqnicolas"
@@ -167796,6 +168083,7 @@
    "id": "lubancat-5io",
    "name": "LubanCat 5IO",
    "vendor": "embedfire",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "lch08"
@@ -167833,6 +168121,7 @@
    "id": "luckfox-core3566",
    "name": "Core3566",
    "vendor": "luckfox",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/luckfox-core3566",
@@ -167860,6 +168149,7 @@
    "id": "luckfox-rk3308b-nova",
    "name": "Nova",
    "vendor": "luckfox",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "crackerjacques"
@@ -167897,6 +168187,7 @@
    "id": "mangopi-m28k",
    "name": "M28K",
    "vendor": "mangopi",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "sputnik2019"
@@ -167926,6 +168217,7 @@
    "id": "mekotronics-r58-4x4",
    "name": "R58-4X4",
    "vendor": "mekotronics",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "150balbes"
@@ -167963,6 +168255,7 @@
    "id": "mekotronics-r58-minipc",
    "name": "R58 MiniPC",
    "vendor": "mekotronics",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/mekotronics-r58-minipc",
@@ -167990,6 +168283,7 @@
    "id": "mekotronics-r58hd",
    "name": "R58HD",
    "vendor": "mekotronics",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "igorpecovnik"
@@ -168019,6 +168313,7 @@
    "id": "mekotronics-r58s2",
    "name": "R58S2",
    "vendor": "mekotronics",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "HeyMeco"
@@ -168048,6 +168343,7 @@
    "id": "mekotronics-r58x",
    "name": "R58X",
    "vendor": "mekotronics",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/mekotronics-r58x",
@@ -168075,6 +168371,7 @@
    "id": "mekotronics-r58x-4g",
    "name": "R58X-4G",
    "vendor": "mekotronics",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/mekotronics-r58x-4g",
@@ -168110,6 +168407,7 @@
    "id": "mekotronics-r58x-pro",
    "name": "R58X-Pro",
    "vendor": "mekotronics",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/mekotronics-r58x-pro",
@@ -168145,6 +168443,7 @@
    "id": "mellowflyc5",
    "name": "Fly-C5",
    "vendor": "mellow",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "deece"
@@ -168182,6 +168481,7 @@
    "id": "mixtile-blade3",
    "name": "Blade 3",
    "vendor": "mixtile",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "rpardini"
@@ -168219,6 +168519,7 @@
    "id": "mixtile-core3588e",
    "name": "Core3588E",
    "vendor": "mixtile",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "rpardini"
@@ -168256,6 +168557,7 @@
    "id": "mixtile-edge2",
    "name": "Edge 2",
    "vendor": "mixtile",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/mixtile-edge2",
@@ -168299,6 +168601,7 @@
    "id": "mksklipad50",
    "name": "mksklipad50",
    "vendor": "makerbase",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "torte71"
@@ -168335,6 +168638,7 @@
    "id": "mkspi",
    "name": "mkspi",
    "vendor": "makerbase",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "redrathnure"
@@ -168371,6 +168675,7 @@
    "id": "nanopi-m6",
    "name": "NanoPi M6",
    "vendor": "friendlyelec",
+   "overlays": [],
    "support": "end of support",
    "maintainers": [
     "SuperKali",
@@ -168418,6 +168723,7 @@
    "id": "nanopi-neo3-plus",
    "name": "NanoPi NEO3+",
    "vendor": "friendlyelec",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "cjkoenig"
@@ -168455,6 +168761,7 @@
    "id": "nanopi-r28s",
    "name": "NanoPi R28S",
    "vendor": "friendlyelec",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "wukibaka"
@@ -168484,6 +168791,7 @@
    "id": "nanopi-r3s-lts",
    "name": "NanoPi R3S LTS",
    "vendor": "friendlyelec",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "pyavitz"
@@ -168521,6 +168829,7 @@
    "id": "nanopik1plus",
    "name": "NanoPi K1+",
    "vendor": "friendlyelec",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "igorpecovnik"
@@ -168565,6 +168874,7 @@
    "id": "nanopim1plus2",
    "name": "NanoPi M1+ 2",
    "vendor": "friendlyelec",
+   "overlays": [],
    "support": "end of support",
    "maintainers": [],
    "page": "https://armbian.com/boards/nanopim1plus2",
@@ -168607,6 +168917,7 @@
    "id": "nanopim4v2",
    "name": "NanoPi M4V2",
    "vendor": "friendlyelec",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "igorpecovnik"
@@ -168643,6 +168954,7 @@
    "id": "nanopineo2black",
    "name": "NanoPi Neo 2 Black",
    "vendor": "friendlyelec",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/nanopineo2black",
@@ -168685,6 +168997,7 @@
    "id": "nanopineo3",
    "name": "NanoPi Neo 3",
    "vendor": "friendlyelec",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/nanopineo3",
@@ -168720,6 +169033,7 @@
    "id": "nanopineocore2",
    "name": "NanoPi Neo Core 2",
    "vendor": "friendlyelec",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/nanopineocore2",
@@ -168762,6 +169076,7 @@
    "id": "norco-emb-3531",
    "name": "EMB-3531",
    "vendor": "norco",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "retro98boy"
@@ -168799,6 +169114,7 @@
    "id": "olimex-teres-a64",
    "name": "Teres A64",
    "vendor": "olimex",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "Kreyren"
@@ -168845,6 +169161,7 @@
    "id": "orangepi3-lts",
    "name": "OrangePi 3 LTS",
    "vendor": "xunlong",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "pyavitz"
@@ -168890,6 +169207,7 @@
    "id": "orangepi4",
    "name": "Orange Pi 4",
    "vendor": "xunlong",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "paolosabatino"
@@ -168926,6 +169244,7 @@
    "id": "orangepi4-lts",
    "name": "Orange Pi 4 LTS",
    "vendor": "xunlong",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "paolosabatino"
@@ -168963,6 +169282,7 @@
    "id": "orangepi4pro",
    "name": "Orange Pi 4 Pro",
    "vendor": "xunlong",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "shkolnik"
@@ -168993,6 +169313,7 @@
    "id": "orangepizero3w",
    "name": "Orange Pi Zero 3W",
    "vendor": "xunlong",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "shkolnik"
@@ -169023,6 +169344,7 @@
    "id": "orangepizero4",
    "name": "Orange Pi Zero 4",
    "vendor": "xunlong",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/orangepizero4",
@@ -169051,6 +169373,7 @@
    "id": "orangepizeroplus2-h5",
    "name": "Orange Pi Zero+ 2 H5",
    "vendor": "xunlong",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/orangepizeroplus2-h5",
@@ -169094,6 +169417,7 @@
    "id": "panther-x2",
    "name": "X2",
    "vendor": "panther",
+   "overlays": [],
    "support": "end of support",
    "maintainers": [],
    "page": "https://armbian.com/boards/panther-x2",
@@ -169129,6 +169453,7 @@
    "id": "pbstvstick",
    "name": "PBS TV Stick",
    "vendor": "shaghal",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "julioramos0"
@@ -169165,6 +169490,7 @@
    "id": "photonicat2",
    "name": "Photonicat2",
    "vendor": "ariaboard",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "HackingGate"
@@ -169194,6 +169520,7 @@
    "id": "pinebook-a64",
    "name": "Pinebook A64",
    "vendor": "pine64",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "Qvy-png"
@@ -169240,6 +169567,7 @@
    "id": "pinebook-pro",
    "name": "Pinebook Pro",
    "vendor": "pine64",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "ahoneybun"
@@ -169278,6 +169606,7 @@
    "id": "qidi-x6",
    "name": "Qidi-x6",
    "vendor": "makerbase",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "Shadowrom2020"
@@ -169314,6 +169643,7 @@
    "id": "quartz64-zero",
    "name": "Quartz64 Zero",
    "vendor": "pine64",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/quartz64-zero",
@@ -169349,6 +169679,7 @@
    "id": "radxa-cm4-io",
    "name": "CM4-IO",
    "vendor": "radxa",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "JohnTheCoolingFan"
@@ -169378,6 +169709,7 @@
    "id": "radxa-e24c",
    "name": "E24C",
    "vendor": "radxa",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "rpardini"
@@ -169415,6 +169747,7 @@
    "id": "radxa-e54c",
    "name": "E54C",
    "vendor": "radxa",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "kamilsaigol",
@@ -169445,6 +169778,7 @@
    "id": "recomputer-rk3576-devkit",
    "name": "reComputer RK3576",
    "vendor": "seeed-studio",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "HeyMeco",
@@ -169483,6 +169817,7 @@
    "id": "recomputer-rk3576-industrial",
    "name": "reComputer RK3576 Industrial",
    "vendor": "seeed-studio",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "Pillar1989"
@@ -169512,6 +169847,7 @@
    "id": "recomputer-rk3576-module-devkit",
    "name": "reComputer RK3576 Module Dev Kit",
    "vendor": "seeed-studio",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "Pillar1989"
@@ -169541,6 +169877,7 @@
    "id": "recomputer-rk3588-devkit",
    "name": "reComputer RK3588",
    "vendor": "seeed-studio",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "HeyMeco",
@@ -169580,6 +169917,7 @@
    "id": "recore",
    "name": "Iagent Recore",
    "vendor": "recore",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "eliasbakken"
@@ -169616,6 +169954,7 @@
    "id": "renegade",
    "name": "Renegade",
    "vendor": "libre-computer",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "Tonymac32"
@@ -169653,6 +169992,7 @@
    "id": "retro-lite-cm5",
    "name": "Retro Lite CM5",
    "vendor": "retroid",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "ginkage"
@@ -169682,6 +170022,7 @@
    "id": "rk3318-box",
    "name": "RK3318 Box",
    "vendor": "rockchip",
+   "overlays": [],
    "support": "tv box",
    "maintainers": [
     "paolosabatino"
@@ -169719,6 +170060,7 @@
    "id": "rk3328-heltec",
    "name": "RK3328-Heltec",
    "vendor": "rockchip",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "sicXnull"
@@ -169756,6 +170098,7 @@
    "id": "rock-5-cm-rpi-cm4-io",
    "name": "CM5 on RPi CM4 IO",
    "vendor": "radxa",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/rock-5-cm-rpi-cm4-io",
@@ -169783,6 +170126,7 @@
    "id": "smart-am40",
    "name": "AM40",
    "vendor": "smart",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "retro98boy"
@@ -169820,6 +170164,7 @@
    "id": "sovol-sv08",
    "name": "SV08",
    "vendor": "sovol",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "lexfrei"
@@ -169857,6 +170202,7 @@
    "id": "sovol-sv08-max",
    "name": "SV08 Max",
    "vendor": "sovol",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "lexfrei"
@@ -169894,6 +170240,7 @@
    "id": "sovol-zero",
    "name": "Zero 3D Printer",
    "vendor": "sovol",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "lexfrei"
@@ -169931,6 +170278,7 @@
    "id": "tanix-tx6s",
    "name": "Tanix TX6s",
    "vendor": "allwinner",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "lagosproject"
@@ -169967,6 +170315,7 @@
    "id": "tanix-tx6s-axp313",
    "name": "Tanix TX6s AXP313",
    "vendor": "allwinner",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "alnahian2011"
@@ -170003,6 +170352,7 @@
    "id": "tinker-edge-r",
    "name": "Tinker Edge R",
    "vendor": "asus",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/tinker-edge-r",
@@ -170038,6 +170388,7 @@
    "id": "tinkerboard-2",
    "name": "Tinker Board 2",
    "vendor": "asus",
+   "overlays": [],
    "support": "community",
    "maintainers": [],
    "page": "https://armbian.com/boards/tinkerboard-2",
@@ -170073,6 +170424,7 @@
    "id": "torder-r10d",
    "name": "R10D",
    "vendor": "torder",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "JasonYANG170"
@@ -170102,6 +170454,7 @@
    "id": "tritium-h5",
    "name": "Tritium H5",
    "vendor": "libre-computer",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "Tonymac32"
@@ -170147,6 +170500,7 @@
    "id": "walnutpi-1b",
    "name": "Pi 1B",
    "vendor": "walnut",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "TallGuy74"
@@ -170184,6 +170538,7 @@
    "id": "walnutpi-1b-ddr3",
    "name": "Pi 1B DDR3",
    "vendor": "walnut",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "TallGuy74"
@@ -170221,6 +170576,7 @@
    "id": "walnutpi-box",
    "name": "Pi Box",
    "vendor": "walnut",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "TallGuy74"
@@ -170258,6 +170614,7 @@
    "id": "walnutpi-zerow",
    "name": "Pi ZeroW",
    "vendor": "walnut",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "TallGuy74"
@@ -170295,6 +170652,7 @@
    "id": "x96q",
    "name": "X96Q TV Box",
    "vendor": "allwinner",
+   "overlays": [],
    "support": "tv box",
    "maintainers": [
     "sicXnull"
@@ -170323,6 +170681,7 @@
    "id": "xc3399fr",
    "name": "XC3399FR",
    "vendor": "proembed",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "liamhnam"
@@ -170360,6 +170719,7 @@
    "id": "xiaobao-nas",
    "name": "xiaobao-nas",
    "vendor": "rockchip",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "Lemon1151"
@@ -170397,6 +170757,7 @@
    "id": "youyeetoo-r1-v3",
    "name": "R1 v3",
    "vendor": "youyeetoo",
+   "overlays": [],
    "support": "standard",
    "maintainers": [
     "SuperKali"
@@ -170442,6 +170803,7 @@
    "id": "yy3568",
    "name": "YY3568",
    "vendor": "youyeetoo",
+   "overlays": [],
    "support": "community",
    "maintainers": [
     "hqnicolas"
@@ -170487,6 +170849,7 @@
    "id": "z28pro",
    "name": "Z28 PRO",
    "vendor": "rockchip",
+   "overlays": [],
    "support": "tv box",
    "maintainers": [],
    "page": "https://armbian.com/boards/z28pro",
@@ -170514,6 +170877,7 @@
    "id": "ztl-a568",
    "name": "A568",
    "vendor": "ztl",
+   "overlays": [],
    "support": "work in progress",
    "maintainers": [
     "yanhy2000"
