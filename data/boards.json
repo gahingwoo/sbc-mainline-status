@@ -346,7 +346,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-02T04:11:07+00:00",
+ "generated": "2026-12-02T04:48:39+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -374,7 +374,7 @@
    "v7.3"
   ],
   "latest_tag": "v7.3",
-  "armbian_build": "cce80b4 2026-12-01",
+  "armbian_build": "fd4ef05 2026-12-02",
   "armbian_apt": "apt.armbian.com apt-noble-Packages.gz"
  },
  "levels": {
@@ -6684,6 +6684,32 @@
     "scope": "board"
    }
   ],
+  "sky1": [
+   {
+    "id": "pcie",
+    "name": "PCIe",
+    "name_zh": "PCIe",
+    "scope": "soc"
+   },
+   {
+    "id": "spi_flash",
+    "name": "SPI flash",
+    "name_zh": "SPI Flash",
+    "scope": "board"
+   },
+   {
+    "id": "usbc_pd",
+    "name": "USB-C power delivery",
+    "name_zh": "USB-C 供电协商",
+    "scope": "board"
+   },
+   {
+    "id": "rtc",
+    "name": "RTC",
+    "name_zh": "RTC",
+    "scope": "board"
+   }
+  ],
   "sm1": [
    {
     "id": "hdmi",
@@ -6951,6 +6977,7 @@
   "s6": "S6",
   "s7": "S7",
   "s7d": "S7D",
+  "sky1": "SKY1",
   "sm1": "SM1",
   "t7": "T7 / A311D2"
  },
@@ -13992,6 +14019,36 @@
     "first_board": null
    }
   },
+  "sky1": {
+   "pcie": {
+    "soc_dt": "v6.19",
+    "driver": "v6.19",
+    "boards": 2,
+    "described": 2,
+    "first_board": "v6.19"
+   },
+   "spi_flash": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 2,
+    "described": 0,
+    "first_board": null
+   },
+   "usbc_pd": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 2,
+    "described": 0,
+    "first_board": null
+   },
+   "rtc": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 2,
+    "described": 0,
+    "first_board": null
+   }
+  },
   "sm1": {
    "hdmi": {
     "soc_dt": "v6.1",
@@ -15356,6 +15413,7 @@
   "s6": {},
   "s7": {},
   "s7d": {},
+  "sky1": {},
   "sm1": {
    "gpu": [
     {
@@ -15421,7 +15479,7 @@
   "Mali-G925": "mesa-26.3.0"
  },
  "soc_spec": {
-  "code": "7cb753ae7911",
+  "code": "38f47a95a330",
   "socs": {
    "a1": {
     "a1": {
@@ -24870,6 +24928,60 @@
      "present": []
     }
    },
+   "sky1": {
+    "sky1": {
+     "board": "cix/sky1-orion-o6.dts",
+     "boards": 2,
+     "cache": [],
+     "count": {},
+     "cpu": [
+      {
+       "core": "Cortex-A520",
+       "count": 4,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      },
+      {
+       "core": "Cortex-A720",
+       "count": 8,
+       "max_mhz": null,
+       "node": "/cpus/cpu@400"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": [
+      {
+       "gen": null,
+       "lanes": null,
+       "node": "/soc@0/pcie@a010000"
+      },
+      {
+       "gen": null,
+       "lanes": null,
+       "node": "/soc@0/pcie@a070000"
+      },
+      {
+       "gen": null,
+       "lanes": null,
+       "node": "/soc@0/pcie@a0c0000"
+      },
+      {
+       "gen": null,
+       "lanes": null,
+       "node": "/soc@0/pcie@a0d0000"
+      },
+      {
+       "gen": null,
+       "lanes": null,
+       "node": "/soc@0/pcie@a0e0000"
+      }
+     ],
+     "present": [
+      "pcie"
+     ]
+    }
+   },
    "sm1": {
     "sm1": {
      "board": "amlogic/meson-sm1-a95xf3-air-gbit.dts",
@@ -25726,6 +25838,10 @@
   "broadcom/rp1-common.dtsi": [
    "bcm2712-d-rpi-5-b",
    "bcm2712-rpi-5-b"
+  ],
+  "cix/sky1.dtsi": [
+   "sky1-orion-o6",
+   "sky1-xcp"
   ],
   "freescale/fsl-ls1012a-tqmls1012al-mbls1012al.dts": [
    "fsl-ls1012a-tqmls1012al-mbls1012al-emmc"
@@ -30250,7 +30366,8 @@
     "rk3566-qnap-ts133",
     "rk3568-radxa-cm3j-rpi-cm4",
     "rk3588s-orangepi-cm5-base",
-    "rk3588s-radxa-cm5-io"
+    "rk3588s-radxa-cm5-io",
+    "sky1-xcp"
    ],
    "described": [
     {
@@ -30570,6 +30687,10 @@
     {
      "board": "s32g399a-rdb3",
      "feature": "ethernet"
+    },
+    {
+     "board": "sky1-orion-o6",
+     "feature": "pcie"
     }
    ],
    "no_longer_described": []
@@ -30828,6 +30949,7 @@
     "rk3576-nanopi-m5",
     "rk3588-rock-5t",
     "rk3588s-roc-pc",
+    "sky1-orion-o6",
     "sun55i-t527-orangepi-4a"
    ],
    "described": [
@@ -289406,6 +289528,216 @@
    "io": {
     "ethernet": [],
     "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
+  },
+  {
+   "id": "sky1-orion-o6",
+   "model": "Radxa Orion O6",
+   "soc": "sky1",
+   "soc_family": "sky1",
+   "vendor": "radxa",
+   "compatible": [
+    "radxa,orion-o6",
+    "cix,sky1"
+   ],
+   "dts": "arch/arm64/boot/dts/cix/sky1-orion-o6.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/cix/sky1-orion-o6.dts?h=v7.3",
+   "first_tag": "v6.17",
+   "first_tag_exact": true,
+   "features": {
+    "pcie": {
+     "level": "described",
+     "since": "v6.19",
+     "changes": [
+      [
+       "v6.17",
+       "absent"
+      ],
+      [
+       "v6.19",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.17",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.17",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.17",
+       "absent"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown",
+    "why": "no_vendor"
+   },
+   "includes": [
+    "cix/sky1-orion-o6.dts",
+    [
+     [
+      "cix/sky1.dtsi",
+      []
+     ]
+    ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc@0/pcie@a010000"
+     },
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc@0/pcie@a070000"
+     },
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc@0/pcie@a0c0000"
+     },
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc@0/pcie@a0d0000"
+     },
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc@0/pcie@a0e0000"
+     }
+    ],
+    "usb2": [],
+    "usb3": []
+   }
+  },
+  {
+   "id": "sky1-xcp",
+   "model": "Xunlong,OrangePi 6 Plus",
+   "soc": "sky1",
+   "soc_family": "sky1",
+   "vendor": "xunlong",
+   "compatible": [
+    "xunlong,orangepi-6-plus",
+    "cix,sky1"
+   ],
+   "dts": "arch/arm64/boot/dts/cix/sky1-xcp.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/cix/sky1-xcp.dts?h=v7.3",
+   "first_tag": "v7.0",
+   "first_tag_exact": true,
+   "features": {
+    "pcie": {
+     "level": "described",
+     "since": "v7.0",
+     "changes": [
+      [
+       "v7.0",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v7.0",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v7.0",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v7.0",
+       "absent"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown",
+    "why": "no_vendor"
+   },
+   "includes": [
+    "cix/sky1-xcp.dts",
+    [
+     [
+      "cix/sky1.dtsi",
+      []
+     ]
+    ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc@0/pcie@a010000"
+     },
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc@0/pcie@a0c0000"
+     },
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/soc@0/pcie@a0e0000"
+     }
+    ],
     "usb2": [],
     "usb3": []
    }
