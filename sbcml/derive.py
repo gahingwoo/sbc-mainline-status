@@ -220,8 +220,8 @@ def classify(compatibles: list[str], idx: dict[str, str], path: str = "") -> str
     if top == "mmc":
         return "mmc"
     if top == "usb":
-        if any(k in c for k in ("dwc3", "xhci")):
-            return "usb3"
+        if any(k in c for k in ("dwc3", "xhci")) or "xusb" in c and "padctl" not in c and "-dev" not in c:
+            return "usb3"  # NVIDIA's XUSB host is an xHCI
         if any(k in c for k in ("ehci", "ohci")):
             return "usb2"
         # DWC2 and ChipIdea by their bindings too: Pi 3's brcm,bcm2835-usb and
@@ -511,7 +511,7 @@ def soc_nodes(boards: list[dict]) -> set[str]:
     return {p for p, c in n.items() if c * 2 > len(boards)}
 
 
-FAMILY_RE = re.compile(r"^(?:(?:meson|amlogic)-([a-z0-9]+)|(bcm\d{4})|(mt\d{4}[a-z]?)|k3-([a-z]+\d+[a-z0-9]*)|(imx\d+[a-z0-9]*)|fsl-(l[sx]\d+[a-z]?)|(s32[a-z]\d+[a-z0-9]*)|(sky\d+)|((?:apq|msm|mdm|sdm|sda|sm|sc|sa|sar|qcs|qcm|qdu|qru|qrb|ipq|sdx|x1e|x1p)\d+[a-z0-9]*))-")
+FAMILY_RE = re.compile(r"^(?:(?:meson|amlogic)-([a-z0-9]+)|(bcm\d{4})|(mt\d{4}[a-z]?)|k3-([a-z]+\d+[a-z0-9]*)|(imx\d+[a-z0-9]*)|fsl-(l[sx]\d+[a-z]?)|(s32[a-z]\d+[a-z0-9]*)|(sky\d+)|((?:apq|msm|mdm|sdm|sda|sm|sc|sa|sar|qcs|qcm|qdu|qru|qrb|ipq|sdx|x1e|x1p)\d+[a-z0-9]*)|(tegra\d+))-")
 # vendors whose tree names do not say the chip plainly: group by SoC compatible
 BY_SOC_COMPAT = {"ti", "freescale", "qcom"}
 # a vendor directory's compatible prefix where it differs from the directory

@@ -9,7 +9,7 @@ services; nothing on it is maintained by hand except the list of which device
 tree nodes make up each feature (`features/`).
 
 Boards covered: every arm64 board in mainline's `rockchip/`, `allwinner/`,
-`amlogic/`, `broadcom/`, `mediatek/`, `ti/`, `freescale/`, `cix/` and `qcom/` device tree directories (Rockchip PX30, RK3308,
+`amlogic/`, `broadcom/`, `mediatek/`, `ti/`, `freescale/`, `cix/`, `qcom/` and `nvidia/` device tree directories (Rockchip PX30, RK3308,
 RK3326, RK3328, RK3368, RK3399, RK3528, RK3562, RK3566, RK3568, RK3576,
 RK3588; Allwinner A64, H5, H6, H616/H618/H700, A100/A133,
 A523/A527/T527/H728; Amlogic, 18 SoC families; Broadcom BCM2837, BCM2711,
@@ -19,7 +19,8 @@ BeagleBoard's BeaglePlay, BeagleY-AI and BeagleBone AI-64, TI's SK and EVM
 boards, and the SoMs on their carriers; NXP i.MX 8, i.MX 9, Layerscape and
 S32 boards, most of them SoMs on carriers; CIX Sky1: Radxa Orion O6 and
 Orange Pi 6 Plus; Qualcomm: Dragonboards, RB robotics kits, Radxa Dragon Q6A,
-RUBIK Pi 3, Arduino UNO Q, IoT EVKs, IPQ router reference boards). Phones,
+RUBIK Pi 3, Arduino UNO Q, IoT EVKs, IPQ router reference boards; NVIDIA: Jetson developer kits from TX1 and Nano to
+Orin and Thor). Phones,
 tablets, laptops and handheld consoles are left out: by their own
 `chassis-type`, or, in trees that do not set it, because the tree describes a
 battery (plain or smart), a Chromebook's keyboard, a game controller or a
@@ -59,7 +60,7 @@ over the last 30 days: the one sign on the site that a board runs.
 - **A SoC**: when each feature's node entered the SoC device tree and when a
   driver first claimed it, then all its boards against all its features, on
   mainline or on any Armbian branch.
-- **A vendor** (Rockchip, Allwinner, Amlogic, Broadcom, MediaTek, Texas Instruments, NXP, CIX, Qualcomm): its SoCs, and every
+- **A vendor** (Rockchip, Allwinner, Amlogic, Broadcom, MediaTek, Texas Instruments, NXP, CIX, Qualcomm, NVIDIA): its SoCs, and every
   feature compared across them. Most Raspberry Pi users run the Raspberry Pi
   kernel; the Broadcom page says so, and covers mainline only.
 - **Compare boards**: two or three side by side, on mainline or an Armbian

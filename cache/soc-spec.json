@@ -11296,6 +11296,370 @@
    "usb2": [],
    "usb3": []
   },
+  "nvidia/tegra186-p2771-0000.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/usb@3530000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "nvidia/tegra186-p3509-0000+p3636-0001.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/usb@3530000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "nvidia/tegra194-lenovo-thinkedge-se70.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "nvidia/tegra194-p2972-0000.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/bus@0/pcie@14100000"
+    },
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/bus@0/pcie@14140000"
+    },
+    {
+     "gen": null,
+     "lanes": 8,
+     "node": "/bus@0/pcie@14180000"
+    },
+    {
+     "gen": null,
+     "lanes": 8,
+     "node": "/bus@0/pcie@141a0000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@0/usb@3610000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "nvidia/tegra194-p3509-0000+p3668-0000.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 4,
+     "node": "/bus@0/pcie@14160000"
+    },
+    {
+     "gen": null,
+     "lanes": 8,
+     "node": "/bus@0/pcie@141a0000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@0/usb@3610000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "nvidia/tegra194-p3509-0000+p3668-0001.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 4,
+     "node": "/bus@0/pcie@14160000"
+    },
+    {
+     "gen": null,
+     "lanes": 8,
+     "node": "/bus@0/pcie@141a0000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@0/usb@3610000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "nvidia/tegra210-p2371-0000.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "nvidia/tegra210-p2371-2180.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/usb@70090000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "nvidia/tegra210-p2571.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "nvidia/tegra210-p2894-0050-a08.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "nvidia/tegra210-p3450-0000.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/usb@70090000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "nvidia/tegra210-p3541-0000.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/usb@70090000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "nvidia/tegra234-p3737-0000+p3701-0000.dts": {
+   "ethernet": [
+    {
+     "mbps": 10000,
+     "mode": "10gbase-r",
+     "node": "/bus@0/ethernet@6800000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/bus@0/pcie@14100000"
+    },
+    {
+     "gen": null,
+     "lanes": 4,
+     "node": "/bus@0/pcie@14160000"
+    },
+    {
+     "gen": null,
+     "lanes": 8,
+     "node": "/bus@0/pcie@141a0000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@0/usb@3610000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "nvidia/tegra234-p3737-0000+p3701-0008.dts": {
+   "ethernet": [
+    {
+     "mbps": 10000,
+     "mode": "10gbase-r",
+     "node": "/bus@0/ethernet@6800000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/bus@0/pcie@14100000"
+    },
+    {
+     "gen": null,
+     "lanes": 4,
+     "node": "/bus@0/pcie@14160000"
+    },
+    {
+     "gen": null,
+     "lanes": 8,
+     "node": "/bus@0/pcie@141a0000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@0/usb@3610000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "nvidia/tegra234-p3740-0002+p3701-0008.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 4,
+     "node": "/bus@0/pcie@140e0000"
+    },
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/bus@0/pcie@14100000"
+    },
+    {
+     "gen": null,
+     "lanes": 4,
+     "node": "/bus@0/pcie@14160000"
+    },
+    {
+     "gen": null,
+     "lanes": 8,
+     "node": "/bus@0/pcie@141a0000"
+    },
+    {
+     "gen": null,
+     "lanes": 8,
+     "node": "/bus@0/pcie@141e0000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@0/usb@3610000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "nvidia/tegra234-p3768-0000+p3767-0000.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/bus@0/pcie@140a0000"
+    },
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/bus@0/pcie@14100000"
+    },
+    {
+     "gen": null,
+     "lanes": 4,
+     "node": "/bus@0/pcie@14160000"
+    },
+    {
+     "gen": null,
+     "lanes": 8,
+     "node": "/bus@0/pcie@141e0000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@0/usb@3610000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "nvidia/tegra234-p3768-0000+p3767-0005.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/bus@0/pcie@140a0000"
+    },
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/bus@0/pcie@14100000"
+    },
+    {
+     "gen": null,
+     "lanes": 4,
+     "node": "/bus@0/pcie@14160000"
+    },
+    {
+     "gen": null,
+     "lanes": 8,
+     "node": "/bus@0/pcie@141e0000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/bus@0/usb@3610000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "nvidia/tegra234-sim-vdk.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "nvidia/tegra264-p3971-0089+p3834-0008.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "nvidia/tegra264-p4071-0000+p3834-0008.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/bus@a800000000/pci@8420000"
+    },
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/bus@a800000000/pci@8480000"
+    }
+   ],
+   "usb2": [],
+   "usb3": []
+  },
   "qcom/apq8016-sbc.dts": {
    "ethernet": [],
    "pcie": [],
@@ -21148,7 +21512,7 @@
    "usb3": []
   }
  },
- "code": "eb45c3d62ff6",
+ "code": "9b66f707a4f1",
  "socs": {
   "a1": {
    "a1": {
@@ -33844,6 +34208,428 @@
     "pcie": [],
     "present": [
      "mmc"
+    ]
+   }
+  },
+  "tegra186": {
+   "tegra186": {
+    "board": "nvidia/tegra186-p2771-0000.dts",
+    "boards": 2,
+    "cache": [
+     {
+      "core": "Tegra186-Denver",
+      "count": 2,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 65536
+     },
+     {
+      "core": "Cortex-A57",
+      "count": 4,
+      "level": "L1d",
+      "node": "/cpus/cpu@2",
+      "size": 32768
+     },
+     {
+      "core": "Tegra186-Denver",
+      "count": 2,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 131072
+     },
+     {
+      "core": "Cortex-A57",
+      "count": 4,
+      "level": "L1i",
+      "node": "/cpus/cpu@2",
+      "size": 49152
+     },
+     {
+      "core": null,
+      "count": 2,
+      "level": "L2",
+      "node": "/cpus/l2-cache0",
+      "size": 2097152
+     }
+    ],
+    "count": {
+     "mmc": {
+      "count": 3,
+      "nodes": [
+       "/mmc@3400000",
+       "/mmc@3440000",
+       "/mmc@3460000"
+      ]
+     },
+     "sata": {
+      "count": 1,
+      "nodes": [
+       "/sata@3507000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/usb@3530000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Tegra186-Denver",
+      "count": 2,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     },
+     {
+      "core": "Cortex-A57",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@2"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "display",
+     "dsi",
+     "gpu",
+     "i2s",
+     "iommu",
+     "mmc",
+     "phy",
+     "sata",
+     "usb3"
+    ]
+   }
+  },
+  "tegra194": {
+   "tegra194": {
+    "board": "nvidia/tegra194-lenovo-thinkedge-se70.dts",
+    "boards": 4,
+    "cache": [
+     {
+      "core": "Tegra194-Carmel",
+      "count": 8,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 65536
+     },
+     {
+      "core": "Tegra194-Carmel",
+      "count": 8,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 131072
+     },
+     {
+      "core": null,
+      "count": 4,
+      "level": "L2",
+      "node": "/cpus/l2-cache0",
+      "size": 2097152
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L3",
+      "node": "/cpus/l3-cache",
+      "size": 4194304
+     }
+    ],
+    "count": {
+     "mmc": {
+      "count": 3,
+      "nodes": [
+       "/bus@0/mmc@3400000",
+       "/bus@0/mmc@3440000",
+       "/bus@0/mmc@3460000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/bus@0/usb@3610000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Tegra194-Carmel",
+      "count": 8,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/bus@0/pcie@14100000"
+     },
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/bus@0/pcie@14140000"
+     },
+     {
+      "gen": null,
+      "lanes": 4,
+      "node": "/bus@0/pcie@14160000"
+     },
+     {
+      "gen": null,
+      "lanes": 8,
+      "node": "/bus@0/pcie@14180000"
+     },
+     {
+      "gen": null,
+      "lanes": 8,
+      "node": "/bus@0/pcie@141a0000"
+     }
+    ],
+    "present": [
+     "display",
+     "gpu",
+     "i2s",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "spi_flash",
+     "usb3"
+    ]
+   }
+  },
+  "tegra210": {
+   "tegra210": {
+    "board": "nvidia/tegra210-p2371-0000.dts",
+    "boards": 6,
+    "cache": [],
+    "count": {
+     "dsi": {
+      "count": 1,
+      "nodes": [
+       "/host1x@50000000/dsi@54300000"
+      ]
+     },
+     "mmc": {
+      "count": 4,
+      "nodes": [
+       "/mmc@700b0000",
+       "/mmc@700b0200",
+       "/mmc@700b0400",
+       "/mmc@700b0600"
+      ]
+     },
+     "sata": {
+      "count": 1,
+      "nodes": [
+       "/sata@70020000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/usb@70090000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A57",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "display",
+     "dsi",
+     "gpu",
+     "i2s",
+     "mmc",
+     "phy",
+     "sata",
+     "spi_flash",
+     "thermal",
+     "usb2",
+     "usb3"
+    ]
+   }
+  },
+  "tegra234": {
+   "tegra234": {
+    "board": "nvidia/tegra234-p3737-0000+p3701-0000.dts",
+    "boards": 6,
+    "cache": [
+     {
+      "core": "Cortex-A78AE",
+      "count": 12,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 65536
+     },
+     {
+      "core": "Cortex-A78AE",
+      "count": 12,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 65536
+     },
+     {
+      "core": null,
+      "count": 12,
+      "level": "L2",
+      "node": "/cpus/l2-cache00",
+      "size": 262144
+     },
+     {
+      "core": null,
+      "count": 3,
+      "level": "L3",
+      "node": "/cpus/l3-cache0",
+      "size": 2097152
+     }
+    ],
+    "count": {
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/bus@0/ethernet@6800000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/bus@0/mmc@3400000",
+       "/bus@0/mmc@3460000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/bus@0/usb@3610000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A78AE",
+      "count": 12,
+      "max_mhz": 2201,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 4,
+      "node": "/bus@0/pcie@140a0000"
+     },
+     {
+      "gen": null,
+      "lanes": 4,
+      "node": "/bus@0/pcie@140e0000"
+     },
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/bus@0/pcie@14100000"
+     },
+     {
+      "gen": null,
+      "lanes": 4,
+      "node": "/bus@0/pcie@14160000"
+     },
+     {
+      "gen": null,
+      "lanes": 8,
+      "node": "/bus@0/pcie@141a0000"
+     },
+     {
+      "gen": null,
+      "lanes": 8,
+      "node": "/bus@0/pcie@141e0000"
+     }
+    ],
+    "present": [
+     "display",
+     "ethernet",
+     "gpu",
+     "i2s",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "spi_flash",
+     "usb3"
+    ]
+   }
+  },
+  "tegra264": {
+   "tegra264": {
+    "board": "nvidia/tegra264-p3971-0089+p3834-0008.dts",
+    "boards": 2,
+    "cache": [
+     {
+      "core": "Neoverse-V3AE",
+      "count": 14,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 65536
+     },
+     {
+      "core": "Neoverse-V3AE",
+      "count": 14,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 65536
+     },
+     {
+      "core": null,
+      "count": 14,
+      "level": "L2",
+      "node": "/cpus/l2-cache-0",
+      "size": 1048576
+     }
+    ],
+    "count": {},
+    "cpu": [
+     {
+      "core": "Neoverse-V3AE",
+      "count": 14,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/bus@a800000000/pci@8420000"
+     },
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/bus@a800000000/pci@8480000"
+     }
+    ],
+    "present": [
+     "display",
+     "i2s",
+     "iommu",
+     "pcie"
     ]
    }
   },

@@ -27,3 +27,8 @@ class Classify(unittest.TestCase):
         self.assertEqual(classify(["qcom,adreno-630.2", "qcom,adreno"], idx, "/soc@0/gpu@5000000"), "gpu")
         self.assertNotEqual(classify(["qcom,adreno-gmu-630.2", "qcom,adreno-gmu"], idx, "/soc@0/gmu@506a000"), "gpu")
         self.assertEqual(classify(["qcom,sdm845-venus-v2"], idx, "/soc@0/video-codec@aa00000"), "vdec")
+
+    def test_tegra_xusb(self):
+        idx = {"nvidia,tegra210-xusb": "usb/nvidia,tegra210-xusb.yaml", "nvidia,tegra210-xusb-padctl": "phy/nvidia,tegra210-xusb-padctl.yaml"}
+        self.assertEqual(classify(["nvidia,tegra210-xusb"], idx, "/usb@70090000"), "usb3")
+        self.assertNotEqual(classify(["nvidia,tegra210-xusb-padctl"], idx, "/padctl@7009f000"), "usb3")

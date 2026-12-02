@@ -77,7 +77,7 @@ def _in_scope(info: dict, socs: list[str]) -> bool:
 
 
 # a SoC as the dts file names start with it: rk3588, px30, sun50i-h616
-SOC_RE = re.compile(r"(rk\d{4}[a-z]?|px\d+|sun\d+i-[a-z]\d+[a-z]?|meson-[a-z0-9]+|amlogic-[a-z0-9]+|bcm\d{4}|mt\d{4}[a-z]?|k3-[a-z]+\d+[a-z0-9]*|imx\d+[a-z0-9]*|fsl-l[sx]\d+[a-z]?|s32[a-z]\d+[a-z0-9]*|sky\d+|(?:apq|msm|mdm|sdm|sda|sm|sc|sa|sar|qcs|qcm|qdu|qru|qrb|ipq|sdx|x1e|x1p)\d+[a-z0-9]*)")
+SOC_RE = re.compile(r"(rk\d{4}[a-z]?|px\d+|sun\d+i-[a-z]\d+[a-z]?|meson-[a-z0-9]+|amlogic-[a-z0-9]+|bcm\d{4}|mt\d{4}[a-z]?|k3-[a-z]+\d+[a-z0-9]*|imx\d+[a-z0-9]*|fsl-l[sx]\d+[a-z]?|s32[a-z]\d+[a-z0-9]*|sky\d+|(?:apq|msm|mdm|sdm|sda|sm|sc|sa|sar|qcs|qcm|qdu|qru|qrb|ipq|sdx|x1e|x1p)\d+[a-z0-9]*|tegra\d+)")
 
 
 def board_soc(v: dict) -> str | None:

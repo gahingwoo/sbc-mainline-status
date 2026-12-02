@@ -236,7 +236,7 @@ def soc_support(fm: dict, tags: list[str], data: dict, judged: dict) -> dict:
 # the SoC in a root compatible, not an EVB's own (rockchip,rk3588-evb1-v10):
 # rockchip,rk3588 -> rk3588; allwinner,sun50i-h616 -> h616
 # amlogic,s922x -> s922x (the chip; a family-only board keeps its family)
-SOC_COMPAT = re.compile(r"(?:rockchip,(rk\d{4}[a-z]*|px\d+)|allwinner,sun\d+i-([a-z]\d+[a-z]?)|amlogic,([sat]\d{3,4}[a-z]*\d*)|brcm,(bcm\d{4})|mediatek,(mt\d{4}[a-z]?)|ti,((?:am|j7)\d+[a-z0-9]*)|(?:fsl|nxp),((?:imx|ls|lx|s32[a-z])\d+[a-z0-9]*)|cix,(sky\d+)|qcom,((?:apq|msm|mdm|sdm|sda|sm|sc|sa|sar|qcs|qcm|qdu|qru|qrb|ipq|sdx|x1e|x1p)\d+[a-z0-9]*))")
+SOC_COMPAT = re.compile(r"(?:rockchip,(rk\d{4}[a-z]*|px\d+)|allwinner,sun\d+i-([a-z]\d+[a-z]?)|amlogic,([sat]\d{3,4}[a-z]*\d*)|brcm,(bcm\d{4})|mediatek,(mt\d{4}[a-z]?)|ti,((?:am|j7)\d+[a-z0-9]*)|(?:fsl|nxp),((?:imx|ls|lx|s32[a-z])\d+[a-z0-9]*)|cix,(sky\d+)|qcom,((?:apq|msm|mdm|sdm|sda|sm|sc|sa|sar|qcs|qcm|qdu|qru|qrb|ipq|sdx|x1e|x1p)\d+[a-z0-9]*)|nvidia,(tegra\d+))")
 # Not single-board computers, as the tree itself says (chassis-type); a
 # tree without one counts as a board. Chromebooks, PinePhone, Pinebook,
 # handheld consoles and the like.
