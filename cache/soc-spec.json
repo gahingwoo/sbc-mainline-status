@@ -21148,7 +21148,7 @@
    "usb3": []
   }
  },
- "code": "fb2bcac10279",
+ "code": "eb45c3d62ff6",
  "socs": {
   "a1": {
    "a1": {
@@ -22277,7 +22277,7 @@
   "apq8096": {
    "apq8096": {
     "board": "qcom/apq8096-db820c.dts",
-    "boards": 3,
+    "boards": 2,
     "cache": [],
     "count": {
      "adc": {
@@ -22329,6 +22329,98 @@
       "core": "Kryo",
       "count": 2,
       "max_mhz": 1593,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/soc@0/bus@0/pcie@600000"
+     },
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/soc@0/bus@0/pcie@608000"
+     },
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/soc@0/bus@0/pcie@610000"
+     }
+    ],
+    "present": [
+     "adc",
+     "display",
+     "dsi",
+     "gpu",
+     "hdmi",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "ufs",
+     "usb3",
+     "vdec"
+    ]
+   },
+   "apq8096sg": {
+    "board": "qcom/apq8096sg-db820c.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/spmi@400f000/pmic@0/adc@3100"
+      ]
+     },
+     "hdmi": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@900000/hdmi-tx@9a0000"
+      ]
+     },
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@74a4900"
+      ]
+     },
+     "ufs": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ufshc@624000"
+      ]
+     },
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/usb@6af8800",
+       "/soc@0/usb@76f8800"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/video-codec@c00000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Kryo",
+      "count": 2,
+      "max_mhz": 2342,
+      "node": "/cpus/cpu@100"
+     },
+     {
+      "core": "Kryo",
+      "count": 2,
+      "max_mhz": 2188,
       "node": "/cpus/cpu@0"
      }
     ],
@@ -29439,7 +29531,7 @@
    }
   },
   "qcm2290": {
-   "qcm2290": {
+   "qrb2210": {
     "board": "qcom/qrb2210-arduino-imola.dts",
     "boards": 2,
     "cache": [],
@@ -31888,7 +31980,7 @@
    }
   },
   "sa8775p": {
-   "sa8775p": {
+   "qcs9100": {
     "board": "qcom/lemans-evk.dts",
     "boards": 3,
     "cache": [],
@@ -32713,7 +32805,7 @@
    }
   },
   "sm4250": {
-   "sm4250": {
+   "qrb4210": {
     "board": "qcom/qrb4210-rb2.dts",
     "boards": 1,
     "cache": [],
@@ -32778,7 +32870,7 @@
    }
   },
   "sm6150": {
-   "sm6150": {
+   "qcs615": {
     "board": "qcom/qcs615-ride.dts",
     "boards": 2,
     "cache": [],
@@ -33281,9 +33373,120 @@
    }
   },
   "sm8550": {
-   "sm8550": {
+   "qcs8550": {
     "board": "qcom/qcs8550-aim300-aiot.dts",
-    "boards": 3,
+    "boards": 2,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/spmi@c400000/pmic@0/adc@9000"
+      ]
+     },
+     "dp": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/displayport-controller@ae90000"
+      ]
+     },
+     "dsi": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/dsi@ae94000"
+      ]
+     },
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ipa@3f40000"
+      ]
+     },
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@8804000"
+      ]
+     },
+     "ufs": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ufshc@1d84000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/usb@a600000"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/video-codec@aa00000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-X3",
+      "count": 1,
+      "max_mhz": 3187,
+      "node": "/cpus/cpu@700"
+     },
+     {
+      "core": "Cortex-A715",
+      "count": 2,
+      "max_mhz": 2803,
+      "node": "/cpus/cpu@300"
+     },
+     {
+      "core": "Cortex-A710",
+      "count": 2,
+      "max_mhz": 2803,
+      "node": "/cpus/cpu@500"
+     },
+     {
+      "core": "Cortex-A510",
+      "count": 3,
+      "max_mhz": 2016,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@1c00000"
+     },
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@1c08000"
+     }
+    ],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "dsi",
+     "ethernet",
+     "gpu",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "ufs",
+     "usb3",
+     "vdec"
+    ]
+   },
+   "sm8550": {
+    "board": "qcom/sm8550-hdk.dts",
+    "boards": 1,
     "cache": [],
     "count": {
      "adc": {
@@ -33645,9 +33848,86 @@
    }
   },
   "x1e80100": {
+   "x1e001de": {
+    "board": "qcom/x1e001de-devkit.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/arbiter@c400000/spmi@c42d000/pmic@0/adc@9000"
+      ]
+     },
+     "dp": {
+      "count": 3,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/displayport-controller@ae90000",
+       "/soc@0/display-subsystem@ae00000/displayport-controller@ae98000",
+       "/soc@0/display-subsystem@ae00000/displayport-controller@ae9a000"
+      ]
+     },
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@8804000"
+      ]
+     },
+     "usb3": {
+      "count": 4,
+      "nodes": [
+       "/soc@0/usb@a000000",
+       "/soc@0/usb@a400000",
+       "/soc@0/usb@a600000",
+       "/soc@0/usb@a800000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Oryon",
+      "count": 12,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 4,
+      "node": "/soc@0/pcie@1bf8000"
+     },
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@1c00000"
+     },
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@1c08000"
+     }
+    ],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "gpu",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "ufs",
+     "usb3",
+     "vdec"
+    ]
+   },
    "x1e80100": {
     "board": "qcom/hamoa-iot-evk.dts",
-    "boards": 4,
+    "boards": 3,
     "cache": [],
     "count": {
      "adc": {
