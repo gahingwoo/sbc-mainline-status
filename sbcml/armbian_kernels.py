@@ -135,24 +135,86 @@ def in_image(image: bytes, compatible: str) -> bool:
     return b"\0" + compatible.encode() + b"\0" in image
 
 
-def _boards(tar: tarfile.TarFile, vendors: tuple[str, ...]) -> dict[str, dict]:
+def apply_overlays(dtb: bytes, dtbos: list[bytes]) -> bytes:
+    """The tree with overlays applied, as a bootloader would (fdtoverlay)."""
+    import subprocess
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        base, out = Path(td) / "base.dtb", Path(td) / "out.dtb"
+        base.write_bytes(dtb)
+        paths = []
+        for i, o in enumerate(dtbos):
+            p = Path(td) / f"o{i}.dtbo"
+            p.write_bytes(o)
+            paths.append(str(p))
+        subprocess.run(["fdtoverlay", "-i", str(base), "-o", str(out), *paths], check=True, capture_output=True, timeout=60)
+        return out.read_bytes()
+
+
+def _mapped(omap: bytes | None, overlay: str, dtb: bytes) -> str:
+    """The overlay the Raspberry Pi firmware loads for this tree's chip: its
+    overlay_map.dtb names a variant per chip (vc4-kms-v3d on bcm2711 is
+    vc4-kms-v3d-pi4); an empty or missing entry keeps the name."""
+    if not omap:
+        return overlay
+    import subprocess
+    import tempfile
+    try:
+        roots = parse_dtb(dtb)["nodes"].get("/", {}).get("compatible", [])
+        chip = next((c.split(",", 1)[1] for c in reversed(roots) if c.startswith("brcm,bcm")), None)
+        if not chip:
+            return overlay
+        # the chip, then its base model (bcm2712d0 is a bcm2712)
+        keys = list(dict.fromkeys([chip, re.match(r"bcm\d{4}", chip).group(0) if re.match(r"bcm\d{4}", chip) else chip]))
+        with tempfile.TemporaryDirectory() as td:
+            mp = Path(td) / "map.dtb"
+            mp.write_bytes(omap)
+            for k in keys:
+                r = subprocess.run(["fdtget", "-t", "s", str(mp), "/" + overlay, k], capture_output=True, text=True, timeout=30)
+                if r.returncode == 0:
+                    return r.stdout.strip() or overlay
+        return overlay
+    except Exception:  # noqa: BLE001 - the plain name is the fallback
+        return overlay
+
+
+def _boards(tar: tarfile.TarFile, vendors: tuple[str, ...], overlays: tuple[str, ...] = ()) -> dict[str, dict]:
+    """Each dtb of the vendors' directories, reduced; with the overlays the
+    family's config.txt loads on every model applied first (Raspberry Pi's
+    vc4-kms-v3d), where the package ships them and they apply."""
+    members = [m for m in tar.getmembers() if m.isfile()]
+    # an overlay and its per-chip variants (vc4-kms-v3d-pi4)
+    dtbos = {Path(m.name).stem: tar.extractfile(m).read() for m in members
+             if m.name.endswith(".dtbo") and any(Path(m.name).stem == o or Path(m.name).stem.startswith(o + "-") for o in overlays)}
+    omap = next((tar.extractfile(m).read() for m in members if m.name.endswith("overlays/overlay_map.dtb")), None)
     out = {}
-    for m in tar.getmembers():
+    for m in members:
         n = m.name
-        if m.isfile() and n.endswith(".dtb") and any(f"/{v}/" in n for v in vendors):
+        if n.endswith(".dtb") and any(f"/{v}/" in n for v in vendors):
+            raw = tar.extractfile(m).read()
+            applied: list[str] = []
+            names = [_mapped(omap, o, raw) for o in overlays] if overlays else []
+            names = [n for n in names if n in dtbos]
+            use = [dtbos[n] for n in names]
+            if use:
+                try:
+                    raw = apply_overlays(raw, use)
+                    applied = names
+                except Exception:  # noqa: BLE001 - an overlay that does not apply leaves the plain tree
+                    pass
             try:
-                t = parse_dtb(tar.extractfile(m).read())
+                t = parse_dtb(raw)
             except Exception:  # noqa: BLE001 - one odd dtb must not stop the rest
                 continue
             out[Path(n).stem] = {"model": t["model"], "root_compatible": t["nodes"].get("/", {}).get("compatible", []),
-                                 "labels": t["labels"],
+                                 "labels": t["labels"], **({"overlays": applied} if applied else {}),
                                  "nodes": {p: x for p, x in t["nodes"].items() if x["compatible"]}}
     return out
 
 
 def build_package_cache(cache_dir: Path, image: str, pkgs: dict, kernel_tree: Path | None,
                         source_drivers: dict[str, list[str]], vendors: tuple[str, ...] = ("rockchip",),
-                        force: bool = False) -> Path | None:
+                        force: bool = False, overlays: tuple[str, ...] = ()) -> Path | None:
     """Fetch and reduce one linux-image package (and its linux-dtb), unless cached."""
     info = pkgs.get(image)
     dtb_name = image.replace("linux-image-", "linux-dtb-", 1)
@@ -166,7 +228,7 @@ def build_package_cache(cache_dir: Path, image: str, pkgs: dict, kernel_tree: Pa
     img_tar = _deb_data(_fetch(APT_POOL + info["filename"]))
     raw, cfg = _built(img_tar)
     kimage = _image(img_tar)
-    boards = _boards(_deb_data(_fetch(APT_POOL + dtb["filename"])), vendors)
+    boards = _boards(_deb_data(_fetch(APT_POOL + dtb["filename"])), vendors, overlays)
     used = {c for b in boards.values() for n in b["nodes"].values() for c in n["compatible"]}
     drivers = {c: raw[c] for c in used if c in raw}
     if kimage:
@@ -184,6 +246,7 @@ def build_package_cache(cache_dir: Path, image: str, pkgs: dict, kernel_tree: Pa
                     break
     m = re.search(r"__(\d+\.\d+(?:\.\d+)?(?:-rc\d+)?)-", info["filename"])
     data = {"schema": SCHEMA, "code": armbian_code(), "package": image, "version": info["version"], "kernel": m.group(1) if m else None,
+            "overlays": list(overlays),
             "drivers": dict(sorted(drivers.items())), "boards": boards}
     cache_dir.mkdir(parents=True, exist_ok=True)
     out.write_bytes(gzip.compress(json.dumps(data, sort_keys=True, separators=(",", ":")).encode(), mtime=0))

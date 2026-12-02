@@ -508,7 +508,7 @@ def soc_nodes(boards: list[dict]) -> set[str]:
     return {p for p, c in n.items() if c * 2 > len(boards)}
 
 
-FAMILY_RE = re.compile(r"^(?:(?:meson|amlogic)-([a-z0-9]+)|(bcm\d{4})|(mt\d{4}[a-z]?))-")
+FAMILY_RE = re.compile(r"^(?:(?:meson|amlogic)-([a-z0-9]+)|(bcm\d{4})|(mt\d{4}[a-z]?)|k3-([a-z]+\d+[a-z0-9]*))-")
 # a vendor directory's compatible prefix where it differs from the directory
 COMPAT_PREFIX = {"broadcom": "brcm"}
 
@@ -529,7 +529,7 @@ def run_emit(root: Path, cache: Path, vendor: str) -> int:
     for dts, b in latest["boards"].items():
         m = FAMILY_RE.match(Path(dts).stem)
         if dts.startswith(vendor + "/") and m and is_sbc(b):
-            fams.setdefault(m.group(1) or m.group(2) or m.group(3), []).append(dts)
+            fams.setdefault(m.group(1) or m.group(2) or m.group(3) or m.group(4), []).append(dts)
     prefix = COMPAT_PREFIX.get(vendor, vendor)
     vend = {f: {c for d in ds for c in latest["boards"][d]["root_compatible"] if c.startswith(prefix + ",")} for f, ds in fams.items()}
     for fam, dtss in sorted(fams.items()):

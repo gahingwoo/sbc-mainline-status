@@ -71,7 +71,7 @@ def _in_scope(info: dict, socs: list[str]) -> bool:
 
 
 # a SoC as the dts file names start with it: rk3588, px30, sun50i-h616
-SOC_RE = re.compile(r"(rk\d{4}[a-z]?|px\d+|sun\d+i-[a-z]\d+[a-z]?|meson-[a-z0-9]+|amlogic-[a-z0-9]+|bcm\d{4}|mt\d{4}[a-z]?)")
+SOC_RE = re.compile(r"(rk\d{4}[a-z]?|px\d+|sun\d+i-[a-z]\d+[a-z]?|meson-[a-z0-9]+|amlogic-[a-z0-9]+|bcm\d{4}|mt\d{4}[a-z]?|k3-[a-z]+\d+[a-z0-9]*)")
 
 
 def board_soc(v: dict) -> str | None:

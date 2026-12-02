@@ -65,7 +65,7 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "Vendor", "filter_armbian": "Armbian support", "filter_search": "Search",
         "filter_cover": "Mainline covers Armbian", "cover_opts": {"covers": "Covers", "missing": "Missing features", "unknown": "Cannot say"},
         "cov_term": "Mainline covers Armbian",
-        "vendor_notes": {"broadcom": "Most Raspberry Pi users run the Raspberry Pi kernel (github.com/raspberrypi/linux), not mainline; so does Armbian's Raspberry Pi image. This page is about mainline: what runs without that kernel. In the Raspberry Pi kernel's own trees, display and GPU are off; its firmware turns them on with overlays named in config.txt (vc4-kms-v3d), which this site does not apply, so on Armbian's branches those read Not enabled."},
+        "vendor_notes": {"broadcom": "Most Raspberry Pi users run the Raspberry Pi kernel (github.com/raspberrypi/linux), not mainline; so does Armbian's Raspberry Pi image. This page is about mainline: what runs without that kernel. In the Raspberry Pi kernel's own trees display and GPU are off until the firmware applies the overlays config.txt names; Armbian's branches are judged with the overlays Armbian's config.txt loads on every model (vc4-kms-v3d, in the variant the firmware's overlay map picks for the chip)."},
         "drv_line": "Drivers: {items}.", "drv_item": "{what} {driver}", "drv_mesa": "Mesa {v} on for {model}", "drv_mesa_first": "Mesa {v} or earlier for {model}",
         "drv_mesa_npu": "Mesa {v} on, through Teflon", "drv_video": "video is V4L2: players use it through GStreamer or FFmpeg, not Mesa",
         "drv_row": "Kernel drivers",
@@ -192,7 +192,7 @@ T = {
         "vs_note": "Each feature judged the same way on mainline's device tree and on the device tree each Armbian branch ships for this board ({dtb}), with that kernel's own drivers. A marked cell differs from mainline. Edge and current are compared with mainline at the release their kernel is based on (current 6.18 with v6.18), so a mark there is Armbian's patches, not a later mainline change; on a vendor kernel it is often only that its tree is written another way, and where it has no node that mainline has the cell says not comparable.",
         "vs_only_diff": "Only show rows that differ from mainline", "vs_differs": "Differs from mainline",
         "vs_no_diff": "On this board every feature gets the same result on each Armbian branch as on mainline.",
-        "vs_vendor_note": "approximate: a different device tree", "vs_against": "against mainline {tag}", "badge": "Badge",
+        "vs_vendor_note": "approximate: a different device tree", "vs_overlays": "with overlay {o}", "vs_against": "against mainline {tag}", "badge": "Badge",
         "report_row": "Report", "report_row_title": "This row does not match the source: open a report with it filled in",
         "report_title": "Report a problem", "report_data": "The page does not match the source", "report_hw": "The board behaves differently",
         "report_note": "Results come only from the source; a report changes them once the source or a test on the board confirms it. The first needs a link to the source line; the second needs the board's logs.",
@@ -313,7 +313,7 @@ T = {
         "filter_soc": "SoC", "filter_vendor": "厂商", "filter_armbian": "Armbian 支持", "filter_search": "搜索",
         "filter_cover": "主线覆盖 Armbian", "cover_opts": {"covers": "已覆盖", "missing": "还差功能", "unknown": "无法判断"},
         "cov_term": "主线覆盖 Armbian",
-        "vendor_notes": {"broadcom": "大多数树莓派用户用的是树莓派自己的内核（github.com/raspberrypi/linux），不是主线；Armbian 的树莓派镜像也用它。本页只看主线：不用那个内核时能用什么。树莓派内核自己的设备树里，显示和 GPU 默认是关的，由固件按 config.txt 里写的 overlay（vc4-kms-v3d）打开；本站不叠加 overlay，所以 Armbian 各分支这两项显示为“未启用”。"},
+        "vendor_notes": {"broadcom": "大多数树莓派用户用的是树莓派自己的内核（github.com/raspberrypi/linux），不是主线；Armbian 的树莓派镜像也用它。本页只看主线：不用那个内核时能用什么。树莓派内核自己的设备树里，显示和 GPU 默认是关的，要等固件叠加 config.txt 里写的 overlay 才打开；Armbian 各分支是叠上 Armbian 的 config.txt 对所有型号默认加载的 overlay 之后判定的（vc4-kms-v3d，按固件的 overlay 映射表选该芯片用的版本）。"},
         "drv_line": "驱动：{items}。", "drv_item": "{what} {driver}", "drv_mesa": "Mesa {v} 起支持 {model}", "drv_mesa_first": "Mesa {v} 或更早就支持 {model}",
         "drv_mesa_npu": "Mesa {v} 起，经由 Teflon", "drv_video": "视频走 V4L2，播放器经由 GStreamer 或 FFmpeg 使用，和 Mesa 无关",
         "drv_row": "内核驱动",
@@ -440,7 +440,7 @@ T = {
         "vs_note": "每个功能用同样的方法分别判定：主线的设备树，以及 Armbian 每个分支为这块板子打包的设备树（{dtb}），驱动按那个内核实际编译的算。标记的格子和主线不同。edge 和 current 是和它们内核所基于的主线版本比的（current 6.18 对照 v6.18），所以那里的标记是 Armbian 的补丁，不是主线后来的改动；vendor 内核上往往只是设备树写法不同，主线有、vendor 设备树里没有的节点，格子里写“无法对比”。",
         "vs_only_diff": "只显示和主线不一样的行", "vs_differs": "和主线不同",
         "vs_no_diff": "这块板上每个功能在 Armbian 各分支的判定都和主线相同。",
-        "vs_vendor_note": "近似：设备树是另一套", "vs_against": "对照主线 {tag}", "badge": "徽章",
+        "vs_vendor_note": "近似：设备树是另一套", "vs_overlays": "叠加了 overlay：{o}", "vs_against": "对照主线 {tag}", "badge": "徽章",
         "report_row": "报告", "report_row_title": "这一行和源码对不上：打开一份已填好的报告",
         "report_title": "报告问题", "report_data": "页面和源码对不上", "report_hw": "板子实际表现不一样",
         "report_note": "结果只从源码生成；报告要在源码或实机测试确认后才会改变结果。前一种只需要源码行的链接，后一种需要板子的日志。",
@@ -589,7 +589,7 @@ SITE_URL = "https://sbc-mainline.gahingwoo.com/"
 OG_CARD = ("assets/og-card.png", 1200, 630)
 # PatternFly 6 expandable nav: a down chevron, turned -180deg when open.
 ICON_NAV_TOGGLE = _SORT["angle-down"]
-VENDOR_NAMES = {"rockchip": "Rockchip", "allwinner": "Allwinner", "amlogic": "Amlogic", "broadcom": "Broadcom", "mediatek": "MediaTek"}
+VENDOR_NAMES = {"rockchip": "Rockchip", "allwinner": "Allwinner", "amlogic": "Amlogic", "broadcom": "Broadcom", "mediatek": "MediaTek", "ti": "Texas Instruments"}
 
 
 # What a reader asks for, mapped to the feature ids of every SoC map. A board
@@ -625,7 +625,11 @@ AW_YEAR = {"a523": 2023, "h616": 2020, "a100": 2020, "h6": 2017, "h5": 2016, "a6
            "mt7988a": 2023, "mt8390": 2023, "mt8370": 2023, "mt8395": 2022, "mt7981b": 2022, "mt8188": 2022,
            "mt7986a": 2021, "mt7986b": 2021, "mt8195": 2021, "mt8186": 2021, "mt8192": 2020, "mt8365": 2020,
            "mt6779": 2019, "mt8183": 2018, "mt8516": 2018, "mt8167": 2018, "mt7622": 2017, "mt6797": 2016,
-           "mt6795": 2015, "mt8173": 2015}
+           "mt6795": 2015, "mt8173": 2015,
+           # TI K3: for order only (not shown)
+           "am62l3": 2025, "am62d2": 2025, "am67a": 2024, "j722s": 2024, "j742s2": 2024, "am62p5": 2023, "am62a7": 2023,
+           "am69": 2023, "j784s4": 2023, "am68": 2022, "j721s2": 2022, "am625": 2022, "am62": 2022, "am6254atl": 2022,
+           "am642": 2021, "j7200": 2020, "j721e": 2020, "am654": 2018, "am6548": 2018, "am6528": 2018}
 
 
 def _text_w(text: str) -> int:
@@ -1551,6 +1555,8 @@ class Site:
                 # pf-m-wrap lets them wrap instead of being cut short
                 hints = [t["kernel"].format(v=v.get("kernel") or "")] + ([t["vs_vendor_note"]] if v.get("vendor_kernel") else
                                                                           [t["vs_against"].format(tag=v["mainline_tag"])] if v.get("mainline_tag") else [])
+                if v.get("overlays"):
+                    hints.append(t["vs_overlays"].format(o=", ".join(v["overlays"])))
                 return (f'<th class="pf-v6-c-table__th pf-m-wrap" scope="col">{e(v["_label"])}'
                         + "".join(f'<span class="hint">{e(h)}</span>' for h in hints) + '</th>')
             vhead = (f'<th class="pf-v6-c-table__th pf-m-wrap" scope="col">{e(t["mainline_col"].format(tag=self.tag))}</th>'

@@ -103,6 +103,34 @@ def _family_entries(armbian: Path, boardfamily: str) -> tuple[tuple, dict] | Non
     return tuple(entries), top
 
 
+_OVERLAY_RE = re.compile(r"^\s*dtoverlay=([\w.-]+)\s*$")
+_SECTION_RE = re.compile(r"^\s*\[(\w+)\]\s*$")
+
+
+def default_overlays(armbian: Path, boardfamily: str) -> list[str]:
+    """Overlays the family's config.txt loads on every model (Raspberry Pi:
+    vc4-kms-v3d, which turns display and GPU on): `dtoverlay=` lines outside
+    any [model] section, or under [all]. Parameters after a comma are left
+    out, and so is a line that has them (dwc2,dr_mode=host is CM5's)."""
+    fam = armbian / "config/sources/families" / f"{boardfamily}.conf"
+    if not fam.exists():
+        return []
+    out, section, end = [], None, None
+    for line in fam.read_text(errors="replace").splitlines():
+        if end is None:
+            # only the here-document written to config.txt
+            if (m := re.search(r"<<-?\s*'?(\w+)'?\s*>\s*\S*config\.txt", line)):
+                end, section = m.group(1), None
+            continue
+        if line.strip() == end:
+            end = None
+        elif m := _SECTION_RE.match(line):
+            section = m.group(1)
+        elif (m := _OVERLAY_RE.match(line)) and section in (None, "all"):
+            out.append(m.group(1))
+    return out
+
+
 def family_branch(armbian: Path, boardfamily: str, branch: str) -> dict:
     """{"LINUXFAMILY": ..., "KERNEL_MAJOR_MINOR": ...} for one branch of a
     BOARDFAMILY, applying every matching case label in file order, as bash

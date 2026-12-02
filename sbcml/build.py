@@ -69,7 +69,7 @@ def _changes(cells: dict, tags: list[str]) -> list[list[str]]:
 def soc_of(root_compatible: list, family: str) -> str:
     """The SoC from the root compatibles: the last match, as they go board ->
     chip -> family, and a reference board's own name can look like a chip's."""
-    return next((m.group(1) or m.group(2) or m.group(3) or m.group(4) or m.group(5) for c in reversed(root_compatible)
+    return next((m.group(1) or m.group(2) or m.group(3) or m.group(4) or m.group(5) or m.group(6) for c in reversed(root_compatible)
                  if (m := SOC_COMPAT.fullmatch(c))), family)
 
 
@@ -101,7 +101,9 @@ def _armbian_record(board: str, info: dict, armbian: Path, kv: dict, tags: list[
         elif f.get("KERNEL_MAJOR_MINOR") and f["KERNEL_MAJOR_MINOR"] != mm:
             rec["note"] = f"armbian/build checkout says {f['KERNEL_MAJOR_MINOR']}, apt has {mm}: checkout is stale"
         branches[br] = rec
+    from .armbian import default_overlays
     return {"id": board, "name": v.get("BOARD_NAME"), "vendor": v.get("BOARD_VENDOR"),
+            "overlays": default_overlays(armbian, str(v.get("BOARDFAMILY", ""))),
             "support": SUPPORT.get(info["BOARD_SUPPORT_LEVEL"], info["BOARD_SUPPORT_LEVEL"]),
             "maintainers": info.get("BOARD_MAINTAINERS", []), "page": ARMBIAN_PAGE.format(board=board),
             "image": armbian_image(board) if images else None,
@@ -231,7 +233,7 @@ def soc_support(fm: dict, tags: list[str], data: dict, judged: dict) -> dict:
 # the SoC in a root compatible, not an EVB's own (rockchip,rk3588-evb1-v10):
 # rockchip,rk3588 -> rk3588; allwinner,sun50i-h616 -> h616
 # amlogic,s922x -> s922x (the chip; a family-only board keeps its family)
-SOC_COMPAT = re.compile(r"(?:rockchip,(rk\d{4}[a-z]*|px\d+)|allwinner,sun\d+i-([a-z]\d+[a-z]?)|amlogic,([sat]\d{3,4}[a-z]*\d*)|brcm,(bcm\d{4})|mediatek,(mt\d{4}[a-z]?))")
+SOC_COMPAT = re.compile(r"(?:rockchip,(rk\d{4}[a-z]*|px\d+)|allwinner,sun\d+i-([a-z]\d+[a-z]?)|amlogic,([sat]\d{3,4}[a-z]*\d*)|brcm,(bcm\d{4})|mediatek,(mt\d{4}[a-z]?)|ti,((?:am|j7)\d+[a-z0-9]*))")
 # Not single-board computers, as the tree itself says (chassis-type); a
 # tree without one counts as a board. Chromebooks, PinePhone, Pinebook,
 # handheld consoles and the like.
@@ -334,9 +336,11 @@ def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str
                     info = pkgs.get(image)
                     try:
                         cached = kcache / f"{image}_{info['version']}.json.gz" if info else None
-                        if info and (force or not is_current(cached)):
+                        ov = tuple(rec.get("overlays") or ())
+                        stale_ov = info and is_current(cached) and tuple(load(kcache, image, info["version"]).get("overlays") or ()) != ov
+                        if info and (force or not is_current(cached) or stale_ov):
                             from .cli import VENDORS
-                            build_package_cache(kcache, image, pkgs, kernel_tree(), source_drivers, tuple(VENDORS), force=True)
+                            build_package_cache(kcache, image, pkgs, kernel_tree(), source_drivers, tuple(VENDORS), force=True, overlays=ov)
                         loaded[image] = load(kcache, image, info["version"]) if info else None
                     except Exception as ex:  # noqa: BLE001
                         # a re-fetch that fails keeps the comparison on the copy we have
@@ -353,6 +357,8 @@ def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str
                     continue
                 board = pk["boards"][name]
                 v["dtb"] = name + ".dtb"
+                if board.get("overlays"):
+                    v["overlays"] = board["overlays"]
                 # mainline's node paths find nodes this tree labels otherwise
                 paths = data[tags[-1]]["boards"].get(dts, {}).get("labels", {})
                 results = {f["id"]: judge_feature(f, board, pk["drivers"], paths) for f in feature_maps[soc]["features"]}
