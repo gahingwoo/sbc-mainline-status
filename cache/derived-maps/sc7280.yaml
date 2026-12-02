@@ -12,13 +12,17 @@ features:
 - id: dp
   name: DisplayPort
   name_zh: DisplayPort
-  any_of:
-  - - mdss_dp
-    - mdss_mdp
-    - usb_1_qmpphy
-  - - mdss_edp
-    - mdss_mdp
-    - mdss_edp_phy
+  requires:
+  - mdss_dp
+  - mdss_mdp
+  - usb_1_qmpphy
+- id: edp
+  name: eDP
+  name_zh: eDP
+  requires:
+  - mdss_edp
+  - mdss_mdp
+  - mdss_edp_phy
 - id: dsi
   name: MIPI DSI
   name_zh: MIPI DSI

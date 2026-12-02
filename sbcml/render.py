@@ -737,6 +737,14 @@ SORT_INDICATOR = (
     + _SORT["long-arrow-alt-down"].replace('class="pf-v6-svg"', 'class="pf-v6-svg sort-desc"', 1))
 
 
+def _feature_rank(fid: str) -> int:
+    """Where a feature row goes: the derived maps' order (HDMI, DisplayPort,
+    ... RNG), a split row (hdmi1, pcie3) beside its kind."""
+    from .derive import ORDER, _kind_of
+    k = fid if fid in ORDER else (_kind_of(fid) or fid)
+    return ORDER.index(k) if k in ORDER else len(ORDER)
+
+
 def _vkey(v: str | None) -> int:
     """v6.13 / 7.3.6 / 6.18-rc6 -> a sortable integer; None -> -1."""
     if not v:
@@ -2085,9 +2093,10 @@ class Site:
                 if st.get("how") == "file":  # the file as that tree has it
                     url = f'{repo}/tree/arch/arm64/boot/dts/{p_files[0]}?h={st["tag"]}' if p_files else None
                     return link(t[f"pt_{w}_file"].format(tag=st["tag"]), url)
-                # the commit, by its title in the tree's log at that tag
-                q = re.sub(r"^(\[[^\]]*\]\s*)+", "", p_subject).strip()  # not Armbian's [PATCH 129/135]
-                url = f'{repo}/log/?h={st["tag"]}&qt=grep&q={urllib.parse.quote(q)}' if q else None
+                # the commits to the patch's file up to that tag, this one near
+                # the top (a search of the whole log by title takes git.kernel.org
+                # most of a minute: browsers give up)
+                url = f'{repo}/log/arch/arm64/boot/dts/{p_files[0]}?h={st["tag"]}' if p_files else None
                 return link(t[f"pt_{w}"].format(tag=st["tag"]), url)
             if w == "list":
                 # first line: where the patch stands now, in the series' newest
@@ -2175,11 +2184,17 @@ class Site:
                 if f["id"] in merge:
                     fnames.setdefault("pcie", "PCIe")
                     continue
-                # the generic part of a name: "GPU (Mali-G610)" -> "GPU"
-                fnames.setdefault(f["id"], re.sub(r"\s*[（(][^)）]*[)）]$", "", fname(f, lang)) if f["id"] == "gpu" else fname(f, lang))
+                # one name per row, whichever SoC comes first: the derived maps'
+                # name for the id ("USB 2 host", not one map's "USB 2"); the
+                # generic part of a GPU's ("GPU (Mali-G610)" -> "GPU")
+                from .derive import NAMES
+                if f["id"] in NAMES:
+                    fnames.setdefault(f["id"], NAMES[f["id"]][1 if lang == "zh" else 0])
+                else:
+                    fnames.setdefault(f["id"], re.sub(r"\s*[（(][^)）]*[)）]$", "", fname(f, lang)) if f["id"] == "gpu" else fname(f, lang))
         rows = {"summary": [("soc", t["soc"]), ("vendor", t["vendor"]), ("since", t["since"]), ("cover", t["cov_term"]), ("kci", t["kci"])],
                 "chip": [("cpu", t["spec_rows"]["cpu"]), ("gpu", t["spec_rows"]["gpu"]), ("npu", t["spec_rows"]["npu"])],
-                "features": [("f:" + k, v) for k, v in fnames.items()],
+                "features": [("f:" + k, v) for k, v in sorted(fnames.items(), key=lambda kv: _feature_rank(kv[0]))],
                 "armbian": [("arm_board", t["armbian_board"]), ("arm_support", t["support"]), ("arm_branches", t["compare_branches"])]}
         out = {}
         for b in boards:

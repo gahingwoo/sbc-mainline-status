@@ -267,7 +267,7 @@ def _classify(compatibles: list[str], idx: dict[str, str], path: str = "") -> st
 
 SUPPORT = {"display", "phy", "i2s", "iommu"}
 # the hand maps' ids that a derived kind stands for
-KIND_OF = {"hdmi": "hdmi", "hdmi_rx": "hdmi_rx", "dp": "dp", "edp": "dp", "dsi": "dsi", "gpu": "gpu", "vdec": "vdec",
+KIND_OF = {"hdmi": "hdmi", "hdmi_rx": "hdmi_rx", "dp": "dp", "edp": "edp", "dsi": "dsi", "gpu": "gpu", "vdec": "vdec",
            "venc": "venc", "npu": "npu", "ethernet": "ethernet", "pcie": "pcie", "pcie2": "pcie", "pcie3": "pcie",
            "sata": "sata", "usb3": "usb3", "usb2": "usb2", "emmc": "mmc", "sd": "mmc", "sdio_wifi": "mmc",
            "thermal": "thermal", "adc": "adc", "audio_codec": "audio_codec", "camera": "camera",
@@ -318,6 +318,8 @@ def derive_soc(soc_paths: set[str], trees: list[dict], idx: dict[str, str]) -> l
                         need.add(d)
                         if k == "display":
                             todo.append(d)
+        if kind == "dp" and (re.search(r"[-,]edp\b", " ".join(nodes[p]["compatible"])) or p.rsplit("/", 1)[-1].startswith("edp")):
+            kind = "edp"  # a panel's eDP is its own row, as the hand maps have it (RK3588)
         if kind == "usb3" and usb2_only(p, trees):
             kind = "usb2"  # a DWC3 wired to USB 2 PHYs only (S905X, S912)
         d = {"kind": kind, "node": p, "needs": sorted(need)}
@@ -485,7 +487,7 @@ def run_derive(root: Path, cache: Path) -> int:
 # Display names, as the hand maps write them
 NAMES = {
     "hdmi": ("HDMI output", "HDMI 显示"), "hdmi_audio": ("HDMI audio", "HDMI 音频"), "hdmi_rx": ("HDMI input", "HDMI 输入"),
-    "dp": ("DisplayPort", "DisplayPort"), "dsi": ("MIPI DSI", "MIPI DSI"), "vdec": ("Video decode", "视频解码"),
+    "dp": ("DisplayPort", "DisplayPort"), "edp": ("eDP", "eDP"), "dsi": ("MIPI DSI", "MIPI DSI"), "vdec": ("Video decode", "视频解码"),
     "venc": ("Video encode", "视频编码"), "npu": ("NPU", "NPU"), "ethernet": ("Ethernet (SoC MAC)", "以太网 (SoC MAC)"),
     "pcie": ("PCIe", "PCIe"), "sata": ("SATA", "SATA"), "usb3": ("USB 3", "USB 3"), "usb2": ("USB 2 host", "USB 2 主机"),
     "usb_otg": ("USB OTG", "USB OTG"), "emmc": ("eMMC", "eMMC"), "sd": ("SD card", "SD 卡"), "sdio_wifi": ("SDIO", "SDIO"),
@@ -494,7 +496,7 @@ NAMES = {
     "adc": ("ADC", "ADC"), "audio_codec": ("Audio codec (SoC)", "音频编解码 (SoC)"), "camera": ("Camera", "摄像头"),
     "rng": ("Hardware RNG", "硬件随机数"), "usbc_pd": ("USB-C power delivery", "USB-C 供电协商"), "rtc": ("RTC", "RTC"),
 }
-ORDER = ["hdmi", "hdmi_audio", "hdmi_rx", "dp", "dsi", "gpu", "vdec", "venc", "npu", "camera", "ethernet", "pcie", "sata",
+ORDER = ["hdmi", "hdmi_audio", "hdmi_rx", "dp", "edp", "dsi", "gpu", "vdec", "venc", "npu", "camera", "ethernet", "pcie", "sata",
          "usb3", "usb2", "usb_otg", "emmc", "sd", "sd_emmc", "sd_sdio", "mmc", "sdio_wifi", "ufs", "spi_flash", "usbc_pd", "rtc", "thermal", "adc",
          "audio_codec", "rng"]
 FLAGS = {"vdec": ["needs_userspace"], "venc": ["needs_userspace"], "npu": ["needs_userspace"], "sdio_wifi": ["needs_firmware"]}

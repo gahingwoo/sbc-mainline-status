@@ -30,7 +30,11 @@ features:
   - - dp_intf0
   - - dp_intf1
   - - dp_tx
-  - - edp_tx
+- id: edp
+  name: eDP
+  name_zh: eDP
+  requires:
+  - edp_tx
 - id: dsi
   name: MIPI DSI
   name_zh: MIPI DSI
