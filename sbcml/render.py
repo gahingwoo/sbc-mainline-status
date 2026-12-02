@@ -63,8 +63,12 @@ T = {
         "start_socs": "By SoC",
         "json_button": "Download boards.json",
         "filter_soc": "SoC", "filter_vendor": "Vendor", "filter_armbian": "Armbian support", "filter_search": "Search",
+        "filter_openwrt": "OpenWrt", "openwrt_yes": "Built by OpenWrt", "openwrt_no": "Not built by OpenWrt",
         "filter_cover": "Mainline covers Armbian", "cover_opts": {"covers": "Covers", "missing": "Missing features", "unknown": "Cannot say"},
         "cov_term": "Mainline covers Armbian",
+        "ow": "OpenWrt", "ow_note": "OpenWrt devices (its main branch, the snapshot builds) that build this board's mainline tree, as OpenWrt's image definitions name it.",
+        "ow_cols": ["Device", "Target", "Kernel", "Device tree"], "ow_own": "OpenWrt's own copy", "ow_mainline": "mainline",
+        "ow_kernel": "Linux {v}", "ow_link": "Firmware selector",
         "pt": "Armbian's device tree patches",
         "pt_note": "Patches Armbian's mainline-based kernels apply to the device tree files this board uses (armbian/build {rev}), and where each stands, as each source states it: in a mainline release when its change is already in that release's files, in linux-next likewise, on a mailing list when patchwork.kernel.org has a patch of the same subject, otherwise only in Armbian. Nothing here says whether a patch will be merged.",
         "pt_cols": ["Patch", "Armbian", "Where it stands"],
@@ -319,8 +323,12 @@ T = {
         "start_socs": "按芯片看",
         "json_button": "下载 boards.json",
         "filter_soc": "SoC", "filter_vendor": "厂商", "filter_armbian": "Armbian 支持", "filter_search": "搜索",
+        "filter_openwrt": "OpenWrt", "openwrt_yes": "OpenWrt 支持", "openwrt_no": "OpenWrt 不支持",
         "filter_cover": "主线覆盖 Armbian", "cover_opts": {"covers": "已覆盖", "missing": "还差功能", "unknown": "无法判断"},
         "cov_term": "主线覆盖 Armbian",
+        "ow": "OpenWrt", "ow_note": "OpenWrt（主分支，即快照版本）里编译这块板子主线设备树的设备，依据是 OpenWrt 的镜像定义写的设备树名。",
+        "ow_cols": ["设备", "平台", "内核", "设备树"], "ow_own": "OpenWrt 自己的一份", "ow_mainline": "主线",
+        "ow_kernel": "Linux {v}", "ow_link": "固件选择器",
         "pt": "Armbian 的设备树补丁",
         "pt_note": "Armbian 基于主线的内核给这块板子用到的设备树文件打的补丁（armbian/build {rev}），以及每个补丁现在在哪里，照各来源的说法：改动已经在某个正式版的文件里，就写在主线那个版本；在 linux-next 里同理；patchwork.kernel.org 上有同标题的补丁，就写在邮件列表上；都没有就是只在 Armbian 里。这里不判断补丁会不会被合并。",
         "pt_cols": ["补丁", "Armbian", "现在在哪里"],
@@ -1272,6 +1280,7 @@ class Site:
         soc_groups = [(VENDOR_NAMES.get(m, m.title()), counted(sorted((x for x in socs if soc_maker[x] == m), key=lambda x: (soc_order(soc_fam[x]), x)), "soc", str.upper))
                       for m in self.vendors() if any(soc_maker[x] == m for x in socs)]
         n_arm = sum(1 for b in boards if b["armbian"])
+        n_ow = sum(1 for b in boards if b.get("openwrt"))
         toolbar = f"""<div class="pf-v6-c-toolbar card-toolbar" id="board-toolbar"><div class="pf-v6-c-toolbar__content"><div class="pf-v6-c-toolbar__content-section">
 <div class="pf-v6-c-toolbar__item search-item"><div class="pf-v6-c-text-input-group"><div class="pf-v6-c-text-input-group__main pf-m-icon">
 <span class="pf-v6-c-text-input-group__text"><span class="pf-v6-c-text-input-group__icon">{ICON_SEARCH}</span>
@@ -1279,6 +1288,7 @@ class Site:
 {select('soc', t['filter_soc'], soc_groups)}
 {select('vendor', t['filter_vendor'], [(None, counted(vendors, 'vendor', str))])}
 {select('armbian', t['filter_armbian'], [(None, [("yes", t["armbian_yes"], n_arm), ("no", t["armbian_no"], len(boards) - n_arm)])])}
+{select('openwrt', t['filter_openwrt'], [(None, [("yes", t["openwrt_yes"], n_ow), ("no", t["openwrt_no"], len(boards) - n_ow)])])}
 {select('cover', t['filter_cover'], [(None, [(k, v, sum(1 for b in boards if (b.get("coverage") or {}).get("state", "unknown") == k)) for k, v in t["cover_opts"].items()])])}
 <div class="pf-v6-c-toolbar__item sort-item"><span class="pf-v6-c-form-control">
 <select aria-label="{e(t['sort_label'])}" id="board-sort">{''.join(f'<option value="{e(v)}">{e(t["sort_label"])}: {e(n)}</option>' for v, n in t["sorts"])}</select>
@@ -1299,7 +1309,7 @@ class Site:
             search = " ".join([b["model"] or "", b["id"], b["soc"], b["vendor"] or "", arm_names]).lower()
             link = self.href(lang, rel, f"board/{b['id']}/")
             rows.append(
-                f'<tr class="pf-v6-c-table__tr" data-search="{e(search)}" data-soc="{e(b["soc"])}" data-vendor="{e(b["vendor"])}" data-armbian="{"yes" if b["armbian"] else "no"}" data-cover="{e((b.get("coverage") or {}).get("state", "unknown"))}"'
+                f'<tr class="pf-v6-c-table__tr" data-search="{e(search)}" data-soc="{e(b["soc"])}" data-vendor="{e(b["vendor"])}" data-armbian="{"yes" if b["armbian"] else "no"}" data-openwrt="{"yes" if b.get("openwrt") else "no"}" data-cover="{e((b.get("coverage") or {}).get("state", "unknown"))}"'
                 f' data-k-name="{e((b["model"] or b["id"]).lower())}" data-k-soc="{e(b["soc"])}" data-k-since="{_vkey(b["first_tag"])}"'
                 f' data-k-described="{described / relevant if relevant else 0:.4f}"'
                 f' data-k-armbian="{max([_vkey(v.get("kernel")) for a in b["armbian"] for v in a["branches"].values()] or [-1])}">'
@@ -1499,7 +1509,9 @@ class Site:
             + self.card("profile", t["prof"], self.profile(lang, b)) \
             + (self.card("io", t["io"], self.interfaces(lang, b)) if b.get("io") else "") \
             + self.card("life", t["life"], self.lifecycle(lang, b)) \
-            + self.card("armbian", t["armbian"], armbian) + self.card("features", t["features"], matrix)
+            + self.card("armbian", t["armbian"], armbian) \
+            + (self.card("openwrt", t["ow"], self.openwrt_card(lang, b)) if b.get("openwrt") else "") \
+            + self.card("features", t["features"], matrix)
         # Mainline and Armbian, side by side
         arm = max(b["armbian"], key=lambda a: sum(1 for v in a["branches"].values() if v.get("features")), default=None)
         # every Armbian board on this tree gets its columns, the one judged on
@@ -1629,7 +1641,7 @@ class Site:
                   f'<tbody class="pf-v6-c-table__tbody">{"".join(prow)}</tbody></table>') if prow else ""
         if periph:
             body += self.card("peripherals", t["peripherals"], periph, str(len(prow)))
-        rail_items = [("summary", t["summary"]), ("profile", t["prof"])] + ([("io", t["io"])] if b.get("io") else []) + [("life", t["life"]), ("armbian", t["armbian"]), ("features", t["features"])]
+        rail_items = [("summary", t["summary"]), ("profile", t["prof"])] + ([("io", t["io"])] if b.get("io") else []) + [("life", t["life"]), ("armbian", t["armbian"])] + ([("openwrt", t["ow"])] if b.get("openwrt") else []) + [ ("features", t["features"])]
         if vs:
             rail_items.append(("vs-armbian", t["vs_armbian"]))
             if 'id="vs-why"' in body:
@@ -1974,6 +1986,21 @@ class Site:
         """The line under a board's name: its tree where the name is shared, else its SoC."""
         return b["id"] if self.shared_name(b) else b["soc"].upper()
 
+    def openwrt_card(self, lang: str, b: dict) -> str:
+        t, ds = T[lang], b.get("openwrt") or []
+        if not ds:
+            return ""
+        rows = "".join(
+            f'<tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" data-label="{e(t["ow_cols"][0])}">'
+            f'<a href="{e(d["url"])}">{e((d["vendor"] + " " + d["model"]).strip() or d["id"])}</a><span class="hint ow-id"><code>{e(d["id"])}</code></span></td>'
+            f'<td class="pf-v6-c-table__td" data-label="{e(t["ow_cols"][1])}"><code class="nowrap">{e(d["target"])}</code></td>'
+            f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["ow_cols"][2])}">{e(t["ow_kernel"].format(v=d["kernel"] or ""))}</td>'
+            f'<td class="pf-v6-c-table__td" data-label="{e(t["ow_cols"][3])}">{e(t["ow_own"] if d["own_tree"] else t["ow_mainline"])}</td></tr>'
+            for d in ds)
+        th = "".join(f'<th class="pf-v6-c-table__th" scope="col">{e(c)}</th>' for c in t["ow_cols"])
+        return (f'<p class="card-note">{e(t["ow_note"])}</p><table class="pf-v6-c-table pf-m-compact pf-m-grid-md" aria-label="OpenWrt">'
+                f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr">{th}</tr></thead><tbody class="pf-v6-c-table__tbody">{rows}</tbody></table>')
+
     def patch_card(self, lang: str, b: dict) -> str:
         """Armbian's device tree patches for this board's files and where each stands (patches.py)."""
         t, ps = T[lang], b.get("patches") or []
@@ -1993,7 +2020,7 @@ class Site:
             return e(t["pt_none"])
         rows = "".join(
             f'<tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" data-label="{e(t["pt_cols"][0])}">{e(p["subject"])}</td>'
-            f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["pt_cols"][1])}">{"<br>".join(e(x) for x in p["branches"])}</td>'
+            f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["pt_cols"][1])}">{"<br>".join(f'<span class="nowrap">{e(x)}</span>' for x in p["branches"])}</td>'
             f'<td class="pf-v6-c-table__td" data-label="{e(t["pt_cols"][2])}">{status(p["status"])}</td></tr>'
             for p in sorted(ps, key=lambda p: (order.get(p["status"].get("where"), 9), p["subject"].lower())))
         th = "".join(f'<th class="pf-v6-c-table__th" scope="col">{e(c)}</th>' for c in t["pt_cols"])

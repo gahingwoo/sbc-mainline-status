@@ -1,0 +1,1430 @@
+{
+ "boards": {
+  "bcm2711-rpi-4-b": [
+   {
+    "id": "rpi-2",
+    "kernel": "6.18",
+    "model": "2B/2B 1.2",
+    "own_tree": false,
+    "target": "bcm27xx/bcm2709",
+    "trees": [
+     "broadcom/bcm2709-rpi-2-b",
+     "broadcom/bcm2710-rpi-2-b",
+     "broadcom/bcm2710-rpi-3-b",
+     "broadcom/bcm2710-rpi-3-b-plus",
+     "broadcom/bcm2710-rpi-cm3",
+     "broadcom/bcm2711-rpi-4-a",
+     "broadcom/bcm2711-rpi-4-b",
+     "broadcom/bcm2711-rpi-400",
+     "broadcom/bcm2711-rpi-cm4-io",
+     "broadcom/bcm2711-rpi-cm4",
+     "broadcom/bcm2711-rpi-cm4s",
+     "broadcom/bcm2711-rpi-zero-3-w",
+     "broadcom/bcm2710-rpi-zero-2",
+     "broadcom/bcm2710-rpi-zero-2-w",
+     "broadcom/bcm2710-rpi-cm0"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=bcm27xx%2Fbcm2709&id=rpi-2",
+    "vendor": "Raspberry Pi"
+   },
+   {
+    "id": "rpi-4",
+    "kernel": "6.18",
+    "model": "4A/4B/400/CM4/CM4S/Zero3W",
+    "own_tree": false,
+    "target": "bcm27xx/bcm2711",
+    "trees": [
+     "broadcom/bcm2711-rpi-4-a",
+     "broadcom/bcm2711-rpi-4-b",
+     "broadcom/bcm2711-rpi-400",
+     "broadcom/bcm2711-rpi-cm4-io",
+     "broadcom/bcm2711-rpi-cm4",
+     "broadcom/bcm2711-rpi-cm4s",
+     "broadcom/bcm2711-rpi-zero-3-w"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=bcm27xx%2Fbcm2711&id=rpi-4",
+    "vendor": "Raspberry Pi"
+   }
+  ],
+  "bcm2711-rpi-400": [
+   {
+    "id": "rpi-2",
+    "kernel": "6.18",
+    "model": "2B/2B 1.2",
+    "own_tree": false,
+    "target": "bcm27xx/bcm2709",
+    "trees": [
+     "broadcom/bcm2709-rpi-2-b",
+     "broadcom/bcm2710-rpi-2-b",
+     "broadcom/bcm2710-rpi-3-b",
+     "broadcom/bcm2710-rpi-3-b-plus",
+     "broadcom/bcm2710-rpi-cm3",
+     "broadcom/bcm2711-rpi-4-a",
+     "broadcom/bcm2711-rpi-4-b",
+     "broadcom/bcm2711-rpi-400",
+     "broadcom/bcm2711-rpi-cm4-io",
+     "broadcom/bcm2711-rpi-cm4",
+     "broadcom/bcm2711-rpi-cm4s",
+     "broadcom/bcm2711-rpi-zero-3-w",
+     "broadcom/bcm2710-rpi-zero-2",
+     "broadcom/bcm2710-rpi-zero-2-w",
+     "broadcom/bcm2710-rpi-cm0"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=bcm27xx%2Fbcm2709&id=rpi-2",
+    "vendor": "Raspberry Pi"
+   },
+   {
+    "id": "rpi-4",
+    "kernel": "6.18",
+    "model": "4A/4B/400/CM4/CM4S/Zero3W",
+    "own_tree": false,
+    "target": "bcm27xx/bcm2711",
+    "trees": [
+     "broadcom/bcm2711-rpi-4-a",
+     "broadcom/bcm2711-rpi-4-b",
+     "broadcom/bcm2711-rpi-400",
+     "broadcom/bcm2711-rpi-cm4-io",
+     "broadcom/bcm2711-rpi-cm4",
+     "broadcom/bcm2711-rpi-cm4s",
+     "broadcom/bcm2711-rpi-zero-3-w"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=bcm27xx%2Fbcm2711&id=rpi-4",
+    "vendor": "Raspberry Pi"
+   }
+  ],
+  "bcm2711-rpi-cm4-io": [
+   {
+    "id": "rpi-2",
+    "kernel": "6.18",
+    "model": "2B/2B 1.2",
+    "own_tree": false,
+    "target": "bcm27xx/bcm2709",
+    "trees": [
+     "broadcom/bcm2709-rpi-2-b",
+     "broadcom/bcm2710-rpi-2-b",
+     "broadcom/bcm2710-rpi-3-b",
+     "broadcom/bcm2710-rpi-3-b-plus",
+     "broadcom/bcm2710-rpi-cm3",
+     "broadcom/bcm2711-rpi-4-a",
+     "broadcom/bcm2711-rpi-4-b",
+     "broadcom/bcm2711-rpi-400",
+     "broadcom/bcm2711-rpi-cm4-io",
+     "broadcom/bcm2711-rpi-cm4",
+     "broadcom/bcm2711-rpi-cm4s",
+     "broadcom/bcm2711-rpi-zero-3-w",
+     "broadcom/bcm2710-rpi-zero-2",
+     "broadcom/bcm2710-rpi-zero-2-w",
+     "broadcom/bcm2710-rpi-cm0"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=bcm27xx%2Fbcm2709&id=rpi-2",
+    "vendor": "Raspberry Pi"
+   },
+   {
+    "id": "rpi-4",
+    "kernel": "6.18",
+    "model": "4A/4B/400/CM4/CM4S/Zero3W",
+    "own_tree": false,
+    "target": "bcm27xx/bcm2711",
+    "trees": [
+     "broadcom/bcm2711-rpi-4-a",
+     "broadcom/bcm2711-rpi-4-b",
+     "broadcom/bcm2711-rpi-400",
+     "broadcom/bcm2711-rpi-cm4-io",
+     "broadcom/bcm2711-rpi-cm4",
+     "broadcom/bcm2711-rpi-cm4s",
+     "broadcom/bcm2711-rpi-zero-3-w"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=bcm27xx%2Fbcm2711&id=rpi-4",
+    "vendor": "Raspberry Pi"
+   }
+  ],
+  "bcm2712-d-rpi-5-b": [
+   {
+    "id": "rpi-5",
+    "kernel": "6.18",
+    "model": "5/500/CM5/CM5L",
+    "own_tree": false,
+    "target": "bcm27xx/bcm2712",
+    "trees": [
+     "broadcom/bcm2712-d-rpi-5-b",
+     "broadcom/bcm2712-rpi-5-b",
+     "broadcom/bcm2712-rpi-500",
+     "broadcom/bcm2712-rpi-cm5-cm4io",
+     "broadcom/bcm2712-rpi-cm5-cm5io",
+     "broadcom/bcm2712-rpi-cm5l-cm4io",
+     "broadcom/bcm2712-rpi-cm5l-cm5io",
+     "broadcom/bcm2712d0-rpi-5-b"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=bcm27xx%2Fbcm2712&id=rpi-5",
+    "vendor": "Raspberry Pi"
+   }
+  ],
+  "bcm2712-rpi-5-b": [
+   {
+    "id": "rpi-5",
+    "kernel": "6.18",
+    "model": "5/500/CM5/CM5L",
+    "own_tree": false,
+    "target": "bcm27xx/bcm2712",
+    "trees": [
+     "broadcom/bcm2712-d-rpi-5-b",
+     "broadcom/bcm2712-rpi-5-b",
+     "broadcom/bcm2712-rpi-500",
+     "broadcom/bcm2712-rpi-cm5-cm4io",
+     "broadcom/bcm2712-rpi-cm5-cm5io",
+     "broadcom/bcm2712-rpi-cm5l-cm4io",
+     "broadcom/bcm2712-rpi-cm5l-cm5io",
+     "broadcom/bcm2712d0-rpi-5-b"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=bcm27xx%2Fbcm2712&id=rpi-5",
+    "vendor": "Raspberry Pi"
+   }
+  ],
+  "fsl-ls1012a-frwy": [
+   {
+    "id": "fsl_ls1012a-frwy-sdboot",
+    "kernel": "6.18",
+    "model": "FRWY-LS1012A",
+    "own_tree": false,
+    "target": "layerscape/armv8_64b",
+    "trees": [
+     "fsl-ls1012a-frwy"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=layerscape%2Farmv8_64b&id=fsl_ls1012a-frwy-sdboot",
+    "vendor": "NXP"
+   }
+  ],
+  "fsl-ls1028a-rdb": [
+   {
+    "id": "fsl_ls1028a-rdb-sdboot",
+    "kernel": "6.18",
+    "model": "LS1028A-RDB",
+    "own_tree": false,
+    "target": "layerscape/armv8_64b",
+    "trees": [
+     "fsl-ls1028a-rdb"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=layerscape%2Farmv8_64b&id=fsl_ls1028a-rdb-sdboot",
+    "vendor": "NXP"
+   }
+  ],
+  "fsl-ls1043a-rdb": [
+   {
+    "id": "fsl_ls1043a-rdb-sdboot",
+    "kernel": "6.18",
+    "model": "LS1043A-RDB",
+    "own_tree": false,
+    "target": "layerscape/armv8_64b",
+    "trees": [
+     "fsl-ls1043a-rdb"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=layerscape%2Farmv8_64b&id=fsl_ls1043a-rdb-sdboot",
+    "vendor": "NXP"
+   }
+  ],
+  "fsl-ls1046a-frwy": [
+   {
+    "id": "fsl_ls1046a-frwy-sdboot",
+    "kernel": "6.18",
+    "model": "FRWY-LS1046A",
+    "own_tree": false,
+    "target": "layerscape/armv8_64b",
+    "trees": [
+     "fsl-ls1046a-frwy"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=layerscape%2Farmv8_64b&id=fsl_ls1046a-frwy-sdboot",
+    "vendor": "NXP"
+   }
+  ],
+  "fsl-ls1046a-rdb": [
+   {
+    "id": "fsl_ls1046a-rdb-sdboot",
+    "kernel": "6.18",
+    "model": "LS1046A-RDB",
+    "own_tree": false,
+    "target": "layerscape/armv8_64b",
+    "trees": [
+     "fsl-ls1046a-rdb"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=layerscape%2Farmv8_64b&id=fsl_ls1046a-rdb-sdboot",
+    "vendor": "NXP"
+   }
+  ],
+  "fsl-ls1088a-rdb": [
+   {
+    "id": "fsl_ls1088a-rdb-sdboot",
+    "kernel": "6.18",
+    "model": "LS1088A-RDB",
+    "own_tree": false,
+    "target": "layerscape/armv8_64b",
+    "trees": [
+     "fsl-ls1088a-rdb"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=layerscape%2Farmv8_64b&id=fsl_ls1088a-rdb-sdboot",
+    "vendor": "NXP"
+   }
+  ],
+  "fsl-ls1088a-ten64": [
+   {
+    "id": "traverse_ten64-mtd",
+    "kernel": "6.18",
+    "model": "Ten64 (NAND boot)",
+    "own_tree": false,
+    "target": "layerscape/armv8_64b",
+    "trees": [
+     "fsl-ls1088a-ten64"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=layerscape%2Farmv8_64b&id=traverse_ten64-mtd",
+    "vendor": "Traverse"
+   }
+  ],
+  "fsl-lx2160a-rdb": [
+   {
+    "id": "fsl_lx2160a-rdb-sdboot",
+    "kernel": "6.18",
+    "model": "LX2160A-RDB",
+    "own_tree": false,
+    "target": "layerscape/armv8_64b",
+    "trees": [
+     "fsl-lx2160a-rdb"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=layerscape%2Farmv8_64b&id=fsl_lx2160a-rdb-sdboot",
+    "vendor": "NXP"
+   }
+  ],
+  "imx8mp-kontron-bl-osm-s": [
+   {
+    "id": "kontron_osm-s-imx8mp",
+    "kernel": "6.18",
+    "model": "OSM-S/BL i.MX8MP",
+    "own_tree": false,
+    "target": "imx/cortexa53",
+    "trees": [
+     "imx8mp-kontron-bl-osm-s"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=imx%2Fcortexa53&id=kontron_osm-s-imx8mp",
+    "vendor": "Kontron"
+   }
+  ],
+  "ipq9574-rdp433": [
+   {
+    "id": "qcom_rdp433",
+    "kernel": "6.18",
+    "model": "RDP433",
+    "own_tree": false,
+    "target": "qualcommbe/ipq95xx",
+    "trees": [
+     "ipq9574-rdp433"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=qualcommbe%2Fipq95xx&id=qcom_rdp433",
+    "vendor": "Qualcomm Technologies, Inc."
+   }
+  ],
+  "mt7622-bananapi-bpi-r64": [
+   {
+    "id": "bananapi_bpi-r64",
+    "kernel": "6.18",
+    "model": "BPi-R64",
+    "own_tree": false,
+    "target": "mediatek/mt7622",
+    "trees": [
+     "mt7622-bananapi-bpi-r64"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mediatek%2Fmt7622&id=bananapi_bpi-r64",
+    "vendor": "Bananapi"
+   }
+  ],
+  "mt7622-rfb1": [
+   {
+    "id": "mediatek_mt7622-rfb1",
+    "kernel": "6.18",
+    "model": "MTK7622 rfb1 AP",
+    "own_tree": false,
+    "target": "mediatek/mt7622",
+    "trees": [
+     "mt7622-rfb1"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mediatek%2Fmt7622&id=mediatek_mt7622-rfb1",
+    "vendor": "MediaTek"
+   }
+  ],
+  "mt7981b-cudy-wr3000-v1": [
+   {
+    "id": "cudy_wr3000-v1",
+    "kernel": "6.18",
+    "model": "WR3000",
+    "own_tree": true,
+    "target": "mediatek/filogic",
+    "trees": [
+     "mt7981b-cudy-wr3000-v1"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mediatek%2Ffilogic&id=cudy_wr3000-v1",
+    "vendor": "Cudy"
+   }
+  ],
+  "mt7981b-openwrt-one": [
+   {
+    "id": "openwrt_one",
+    "kernel": "6.18",
+    "model": "One",
+    "own_tree": true,
+    "target": "mediatek/filogic",
+    "trees": [
+     "mt7981b-openwrt-one"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mediatek%2Ffilogic&id=openwrt_one",
+    "vendor": "OpenWrt"
+   }
+  ],
+  "mt7986a-acelink-ew-7886cax": [
+   {
+    "id": "acelink_ew-7886cax",
+    "kernel": "6.18",
+    "model": "EW-7886CAX",
+    "own_tree": true,
+    "target": "mediatek/filogic",
+    "trees": [
+     "mt7986a-acelink-ew-7886cax"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mediatek%2Ffilogic&id=acelink_ew-7886cax",
+    "vendor": "Acelink"
+   }
+  ],
+  "mt7986a-bananapi-bpi-r3": [
+   {
+    "id": "bananapi_bpi-r3",
+    "kernel": "6.18",
+    "model": "BPi-R3",
+    "own_tree": false,
+    "target": "mediatek/filogic",
+    "trees": [
+     "mt7986a-bananapi-bpi-r3"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mediatek%2Ffilogic&id=bananapi_bpi-r3",
+    "vendor": "Bananapi"
+   }
+  ],
+  "mt7986a-bananapi-bpi-r3-mini": [
+   {
+    "id": "bananapi_bpi-r3-mini",
+    "kernel": "6.18",
+    "model": "BPi-R3 Mini",
+    "own_tree": true,
+    "target": "mediatek/filogic",
+    "trees": [
+     "mt7986a-bananapi-bpi-r3-mini"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mediatek%2Ffilogic&id=bananapi_bpi-r3-mini",
+    "vendor": "Bananapi"
+   }
+  ],
+  "mt7986b-rfb": [
+   {
+    "id": "mediatek_mt7986b-rfb",
+    "kernel": "6.18",
+    "model": "MTK7986 rfbb AP",
+    "own_tree": false,
+    "target": "mediatek/filogic",
+    "trees": [
+     "mt7986b-rfb"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mediatek%2Ffilogic&id=mediatek_mt7986b-rfb",
+    "vendor": "MediaTek"
+   }
+  ],
+  "mt7988a-bananapi-bpi-r4": [
+   {
+    "id": "bananapi_bpi-r4",
+    "kernel": "6.18",
+    "model": "BPi-R4",
+    "own_tree": false,
+    "target": "mediatek/filogic",
+    "trees": [
+     "mt7988a-bananapi-bpi-r4"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mediatek%2Ffilogic&id=bananapi_bpi-r4",
+    "vendor": "Bananapi"
+   }
+  ],
+  "mt7988a-bananapi-bpi-r4-2g5": [
+   {
+    "id": "bananapi_bpi-r4-poe",
+    "kernel": "6.18",
+    "model": "BPi-R4 2.5GE",
+    "own_tree": false,
+    "target": "mediatek/filogic",
+    "trees": [
+     "mt7988a-bananapi-bpi-r4-2g5"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mediatek%2Ffilogic&id=bananapi_bpi-r4-poe",
+    "vendor": "Bananapi"
+   }
+  ],
+  "mt7988a-bananapi-bpi-r4-pro-4e": [
+   {
+    "id": "bananapi_bpi-r4-pro-4e",
+    "kernel": "6.18",
+    "model": "BPi-R4 Pro 4E",
+    "own_tree": false,
+    "target": "mediatek/filogic",
+    "trees": [
+     "mt7988a-bananapi-bpi-r4-pro-4e"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mediatek%2Ffilogic&id=bananapi_bpi-r4-pro-4e",
+    "vendor": "Bananapi"
+   }
+  ],
+  "mt7988a-bananapi-bpi-r4-pro-8x": [
+   {
+    "id": "bananapi_bpi-r4-pro-8x",
+    "kernel": "6.18",
+    "model": "BPi-R4 Pro 8X",
+    "own_tree": false,
+    "target": "mediatek/filogic",
+    "trees": [
+     "mt7988a-bananapi-bpi-r4-pro-8x"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mediatek%2Ffilogic&id=bananapi_bpi-r4-pro-8x",
+    "vendor": "Bananapi"
+   }
+  ],
+  "rk3308-rock-pi-s": [
+   {
+    "id": "radxa_rock-pi-s",
+    "kernel": "6.18",
+    "model": "ROCK Pi S",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3308-rock-pi-s"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_rock-pi-s",
+    "vendor": "Radxa"
+   }
+  ],
+  "rk3328-nanopi-r2c": [
+   {
+    "id": "friendlyarm_nanopi-r2c",
+    "kernel": "6.18",
+    "model": "NanoPi R2C",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3328-nanopi-r2c"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=friendlyarm_nanopi-r2c",
+    "vendor": "FriendlyARM"
+   }
+  ],
+  "rk3328-nanopi-r2c-plus": [
+   {
+    "id": "friendlyarm_nanopi-r2c-plus",
+    "kernel": "6.18",
+    "model": "NanoPi R2C Plus",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3328-nanopi-r2c-plus"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=friendlyarm_nanopi-r2c-plus",
+    "vendor": "FriendlyARM"
+   }
+  ],
+  "rk3328-nanopi-r2s": [
+   {
+    "id": "friendlyarm_nanopi-r2s",
+    "kernel": "6.18",
+    "model": "NanoPi R2S",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3328-nanopi-r2s"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=friendlyarm_nanopi-r2s",
+    "vendor": "FriendlyARM"
+   }
+  ],
+  "rk3328-nanopi-r2s-plus": [
+   {
+    "id": "friendlyarm_nanopi-r2s-plus",
+    "kernel": "6.18",
+    "model": "NanoPi R2S Plus",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3328-nanopi-r2s-plus"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=friendlyarm_nanopi-r2s-plus",
+    "vendor": "FriendlyARM"
+   }
+  ],
+  "rk3328-orangepi-r1-plus": [
+   {
+    "id": "xunlong_orangepi-r1-plus",
+    "kernel": "6.18",
+    "model": "Orange Pi R1 Plus",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3328-orangepi-r1-plus"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=xunlong_orangepi-r1-plus",
+    "vendor": "Xunlong"
+   }
+  ],
+  "rk3328-orangepi-r1-plus-lts": [
+   {
+    "id": "xunlong_orangepi-r1-plus-lts",
+    "kernel": "6.18",
+    "model": "Orange Pi R1 Plus LTS",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3328-orangepi-r1-plus-lts"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=xunlong_orangepi-r1-plus-lts",
+    "vendor": "Xunlong"
+   }
+  ],
+  "rk3328-roc-cc": [
+   {
+    "id": "firefly_roc-rk3328-cc",
+    "kernel": "6.18",
+    "model": "ROC-RK3328-CC",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3328-roc-cc"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=firefly_roc-rk3328-cc",
+    "vendor": "Firefly"
+   }
+  ],
+  "rk3328-rock-pi-e": [
+   {
+    "id": "radxa_rock-pi-e",
+    "kernel": "6.18",
+    "model": "ROCK Pi E",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3328-rock-pi-e"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_rock-pi-e",
+    "vendor": "Radxa"
+   },
+   {
+    "id": "radxa_rock-pi-e-v3",
+    "kernel": "6.18",
+    "model": "ROCK Pi E v3.0",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3328-rock-pi-e"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_rock-pi-e-v3",
+    "vendor": "Radxa"
+   }
+  ],
+  "rk3328-rock64": [
+   {
+    "id": "pine64_rock64",
+    "kernel": "6.18",
+    "model": "Rock64",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3328-rock64"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=pine64_rock64",
+    "vendor": "Pine64"
+   }
+  ],
+  "rk3399-nanopc-t4": [
+   {
+    "id": "friendlyarm_nanopc-t4",
+    "kernel": "6.18",
+    "model": "NanoPC T4",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3399-nanopc-t4"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=friendlyarm_nanopc-t4",
+    "vendor": "FriendlyARM"
+   }
+  ],
+  "rk3399-nanopi-r4s": [
+   {
+    "id": "friendlyarm_nanopi-r4s",
+    "kernel": "6.18",
+    "model": "NanoPi R4S",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3399-nanopi-r4s"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=friendlyarm_nanopi-r4s",
+    "vendor": "FriendlyARM"
+   }
+  ],
+  "rk3399-nanopi-r4s-enterprise": [
+   {
+    "id": "friendlyarm_nanopi-r4s-enterprise",
+    "kernel": "6.18",
+    "model": "NanoPi R4S Enterprise Edition",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3399-nanopi-r4s-enterprise"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=friendlyarm_nanopi-r4s-enterprise",
+    "vendor": "FriendlyARM"
+   }
+  ],
+  "rk3399-rock-4c-plus": [
+   {
+    "id": "radxa_rock-4c-plus",
+    "kernel": "6.18",
+    "model": "ROCK 4C+",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3399-rock-4c-plus"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_rock-4c-plus",
+    "vendor": "Radxa"
+   }
+  ],
+  "rk3399-rock-4se": [
+   {
+    "id": "radxa_rock-4se",
+    "kernel": "6.18",
+    "model": "ROCK 4SE",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3399-rock-4se"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_rock-4se",
+    "vendor": "Radxa"
+   }
+  ],
+  "rk3399-rock-pi-4a": [
+   {
+    "id": "radxa_rock-pi-4a",
+    "kernel": "6.18",
+    "model": "ROCK Pi 4A",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3399-rock-pi-4a"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_rock-pi-4a",
+    "vendor": "Radxa"
+   }
+  ],
+  "rk3399-rockpro64": [
+   {
+    "id": "pine64_rockpro64",
+    "kernel": "6.18",
+    "model": "RockPro64",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3399-rockpro64"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=pine64_rockpro64",
+    "vendor": "Pine64"
+   }
+  ],
+  "rk3528-hinlink-h28k": [
+   {
+    "id": "hinlink_h28k",
+    "kernel": "6.18",
+    "model": "H28K",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3528-hinlink-h28k"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=hinlink_h28k",
+    "vendor": "HINLINK"
+   }
+  ],
+  "rk3528-radxa-e20c": [
+   {
+    "id": "radxa_e20c",
+    "kernel": "6.18",
+    "model": "E20C",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3528-radxa-e20c"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_e20c",
+    "vendor": "Radxa"
+   }
+  ],
+  "rk3528-rock-2a": [
+   {
+    "id": "radxa_rock-2a",
+    "kernel": "6.18",
+    "model": "ROCK 2A",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3528-rock-2a"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_rock-2a",
+    "vendor": "Radxa"
+   }
+  ],
+  "rk3528-rock-2f": [
+   {
+    "id": "radxa_rock-2f",
+    "kernel": "6.18",
+    "model": "ROCK 2F",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3528-rock-2f"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_rock-2f",
+    "vendor": "Radxa"
+   }
+  ],
+  "rk3566-nanopi-r3s": [
+   {
+    "id": "friendlyarm_nanopi-r3s",
+    "kernel": "6.18",
+    "model": "NanoPi R3S",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3566-nanopi-r3s"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=friendlyarm_nanopi-r3s",
+    "vendor": "FriendlyARM"
+   }
+  ],
+  "rk3566-radxa-cm3-io": [
+   {
+    "id": "radxa_cm3-io",
+    "kernel": "6.18",
+    "model": "CM3 IO",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3566-radxa-cm3-io"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_cm3-io",
+    "vendor": "Radxa"
+   }
+  ],
+  "rk3566-radxa-zero-3e": [
+   {
+    "id": "radxa_zero-3e",
+    "kernel": "6.18",
+    "model": "ZERO 3E",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3566-radxa-zero-3e"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_zero-3e",
+    "vendor": "Radxa"
+   }
+  ],
+  "rk3566-radxa-zero-3w": [
+   {
+    "id": "radxa_zero-3w",
+    "kernel": "6.18",
+    "model": "ZERO 3W",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3566-radxa-zero-3w"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_zero-3w",
+    "vendor": "Radxa"
+   }
+  ],
+  "rk3566-rock-3c": [
+   {
+    "id": "radxa_rock-3c",
+    "kernel": "6.18",
+    "model": "ROCK 3C",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3566-rock-3c"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_rock-3c",
+    "vendor": "Radxa"
+   }
+  ],
+  "rk3568-bpi-r2-pro": [
+   {
+    "id": "sinovoip_bpi-r2-pro",
+    "kernel": "6.18",
+    "model": "Bananapi-R2 Pro",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3568-bpi-r2-pro"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=sinovoip_bpi-r2-pro",
+    "vendor": "Sinovoip"
+   }
+  ],
+  "rk3568-easepi-r1": [
+   {
+    "id": "linkease_easepi-r1",
+    "kernel": "6.18",
+    "model": "EasePi R1",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3568-easepi-r1"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=linkease_easepi-r1",
+    "vendor": "LinkEase"
+   }
+  ],
+  "rk3568-fastrhino-r66s": [
+   {
+    "id": "lunzn_fastrhino-r66s",
+    "kernel": "6.18",
+    "model": "FastRhino R66S",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3568-fastrhino-r66s"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=lunzn_fastrhino-r66s",
+    "vendor": "Lunzn"
+   }
+  ],
+  "rk3568-hinlink-h66k": [
+   {
+    "id": "hinlink_h66k",
+    "kernel": "6.18",
+    "model": "H66K",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3568-hinlink-h66k"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=hinlink_h66k",
+    "vendor": "HINLINK"
+   }
+  ],
+  "rk3568-hinlink-h68k": [
+   {
+    "id": "hinlink_h68k",
+    "kernel": "6.18",
+    "model": "H68K",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3568-hinlink-h68k"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=hinlink_h68k",
+    "vendor": "HINLINK"
+   }
+  ],
+  "rk3568-nanopi-r5c": [
+   {
+    "id": "friendlyarm_nanopi-r5c",
+    "kernel": "6.18",
+    "model": "NanoPi R5C",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3568-nanopi-r5c"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=friendlyarm_nanopi-r5c",
+    "vendor": "FriendlyARM"
+   }
+  ],
+  "rk3568-nanopi-r5s": [
+   {
+    "id": "friendlyarm_nanopi-r5s",
+    "kernel": "6.18",
+    "model": "NanoPi R5S",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3568-nanopi-r5s"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=friendlyarm_nanopi-r5s",
+    "vendor": "FriendlyARM"
+   }
+  ],
+  "rk3568-radxa-e25": [
+   {
+    "id": "radxa_e25",
+    "kernel": "6.18",
+    "model": "E25",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3568-radxa-e25"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_e25",
+    "vendor": "Radxa"
+   }
+  ],
+  "rk3568-rock-3a": [
+   {
+    "id": "radxa_rock-3a",
+    "kernel": "6.18",
+    "model": "ROCK 3A",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3568-rock-3a"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_rock-3a",
+    "vendor": "Radxa"
+   }
+  ],
+  "rk3568-rock-3b": [
+   {
+    "id": "radxa_rock-3b",
+    "kernel": "6.18",
+    "model": "ROCK 3B",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3568-rock-3b"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_rock-3b",
+    "vendor": "Radxa"
+   }
+  ],
+  "rk3576-nanopi-m5": [
+   {
+    "id": "friendlyarm_nanopi-m5",
+    "kernel": "6.18",
+    "model": "NanoPi M5",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3576-nanopi-m5"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=friendlyarm_nanopi-m5",
+    "vendor": "FriendlyARM"
+   }
+  ],
+  "rk3576-nanopi-r76s": [
+   {
+    "id": "friendlyarm_nanopi-r76s",
+    "kernel": "6.18",
+    "model": "NanoPi R76S",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3576-nanopi-r76s"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=friendlyarm_nanopi-r76s",
+    "vendor": "FriendlyARM"
+   }
+  ],
+  "rk3576-rock-4d": [
+   {
+    "id": "radxa_rock-4d",
+    "kernel": "6.18",
+    "model": "ROCK 4D",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3576-rock-4d"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_rock-4d",
+    "vendor": "Radxa"
+   }
+  ],
+  "rk3582-radxa-e52c": [
+   {
+    "id": "radxa_e52c",
+    "kernel": "6.18",
+    "model": "E52C",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3582-radxa-e52c"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_e52c",
+    "vendor": "Radxa"
+   }
+  ],
+  "rk3588-armsom-sige7": [
+   {
+    "id": "armsom_sige7",
+    "kernel": "6.18",
+    "model": "Sige7",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3588-armsom-sige7"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=armsom_sige7",
+    "vendor": "ArmSoM"
+   }
+  ],
+  "rk3588-nanopc-t6": [
+   {
+    "id": "friendlyarm_nanopc-t6",
+    "kernel": "6.18",
+    "model": "NanoPC T6",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3588-nanopc-t6"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=friendlyarm_nanopc-t6",
+    "vendor": "FriendlyARM"
+   }
+  ],
+  "rk3588-rock-5-itx": [
+   {
+    "id": "radxa_rock-5-itx",
+    "kernel": "6.18",
+    "model": "ROCK 5 ITX/ITX+",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3588-rock-5-itx"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_rock-5-itx",
+    "vendor": "Radxa"
+   }
+  ],
+  "rk3588-rock-5b": [
+   {
+    "id": "radxa_rock-5b",
+    "kernel": "6.18",
+    "model": "ROCK 5B",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3588-rock-5b"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_rock-5b",
+    "vendor": "Radxa"
+   }
+  ],
+  "rk3588-rock-5b-plus": [
+   {
+    "id": "radxa_rock-5b-plus",
+    "kernel": "6.18",
+    "model": "ROCK 5B+",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3588-rock-5b-plus"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_rock-5b-plus",
+    "vendor": "Radxa"
+   }
+  ],
+  "rk3588-rock-5t": [
+   {
+    "id": "radxa_rock-5t",
+    "kernel": "6.18",
+    "model": "ROCK 5T",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3588-rock-5t"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_rock-5t",
+    "vendor": "Radxa"
+   }
+  ],
+  "rk3588s-nanopi-r6c": [
+   {
+    "id": "friendlyarm_nanopi-r6c",
+    "kernel": "6.18",
+    "model": "NanoPi R6C",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3588s-nanopi-r6c"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=friendlyarm_nanopi-r6c",
+    "vendor": "FriendlyARM"
+   }
+  ],
+  "rk3588s-nanopi-r6s": [
+   {
+    "id": "friendlyarm_nanopi-r6s",
+    "kernel": "6.18",
+    "model": "NanoPi R6S",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3588s-nanopi-r6s"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=friendlyarm_nanopi-r6s",
+    "vendor": "FriendlyARM"
+   }
+  ],
+  "rk3588s-rock-5a": [
+   {
+    "id": "radxa_rock-5a",
+    "kernel": "6.18",
+    "model": "ROCK 5A",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3588s-rock-5a"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_rock-5a",
+    "vendor": "Radxa"
+   }
+  ],
+  "rk3588s-rock-5c": [
+   {
+    "id": "radxa_rock-5c",
+    "kernel": "6.18",
+    "model": "ROCK 5C/5C Lite",
+    "own_tree": false,
+    "target": "rockchip/armv8",
+    "trees": [
+     "rk3588s-rock-5c"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=radxa_rock-5c",
+    "vendor": "Radxa"
+   }
+  ],
+  "sun50i-a64-olinuxino": [
+   {
+    "id": "olimex_a64-olinuxino",
+    "kernel": "6.18",
+    "model": "A64-Olinuxino",
+    "own_tree": false,
+    "target": "sunxi/cortexa53",
+    "trees": [
+     "allwinner/sun50i-a64-olinuxino"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=sunxi%2Fcortexa53&id=olimex_a64-olinuxino",
+    "vendor": "Olimex"
+   }
+  ],
+  "sun50i-a64-olinuxino-emmc": [
+   {
+    "id": "olimex_a64-olinuxino-emmc",
+    "kernel": "6.18",
+    "model": "A64-Olinuxino",
+    "own_tree": false,
+    "target": "sunxi/cortexa53",
+    "trees": [
+     "allwinner/sun50i-a64-olinuxino-emmc"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=sunxi%2Fcortexa53&id=olimex_a64-olinuxino-emmc",
+    "vendor": "Olimex"
+   }
+  ],
+  "sun50i-a64-pine64-plus": [
+   {
+    "id": "pine64_pine64-plus",
+    "kernel": "6.18",
+    "model": "Pine64+",
+    "own_tree": false,
+    "target": "sunxi/cortexa53",
+    "trees": [
+     "allwinner/sun50i-a64-pine64-plus"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=sunxi%2Fcortexa53&id=pine64_pine64-plus",
+    "vendor": "Pine64"
+   }
+  ],
+  "sun50i-a64-sopine-baseboard": [
+   {
+    "id": "pine64_sopine-baseboard",
+    "kernel": "6.18",
+    "model": "SoPine",
+    "own_tree": false,
+    "target": "sunxi/cortexa53",
+    "trees": [
+     "allwinner/sun50i-a64-sopine-baseboard"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=sunxi%2Fcortexa53&id=pine64_sopine-baseboard",
+    "vendor": "Pine64"
+   }
+  ],
+  "sun50i-h5-libretech-all-h3-cc": [
+   {
+    "id": "libretech_all-h3-cc-h5",
+    "kernel": "6.18",
+    "model": "ALL-H3-CC",
+    "own_tree": false,
+    "target": "sunxi/cortexa53",
+    "trees": [
+     "allwinner/sun50i-h5-libretech-all-h3-cc"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=sunxi%2Fcortexa53&id=libretech_all-h3-cc-h5",
+    "vendor": "Libre Computer"
+   }
+  ],
+  "sun50i-h5-nanopi-neo-plus2": [
+   {
+    "id": "friendlyarm_nanopi-neo-plus2",
+    "kernel": "6.18",
+    "model": "NanoPi NEO Plus2",
+    "own_tree": false,
+    "target": "sunxi/cortexa53",
+    "trees": [
+     "allwinner/sun50i-h5-nanopi-neo-plus2"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=sunxi%2Fcortexa53&id=friendlyarm_nanopi-neo-plus2",
+    "vendor": "FriendlyARM"
+   }
+  ],
+  "sun50i-h5-nanopi-neo2": [
+   {
+    "id": "friendlyarm_nanopi-neo2",
+    "kernel": "6.18",
+    "model": "NanoPi NEO2",
+    "own_tree": false,
+    "target": "sunxi/cortexa53",
+    "trees": [
+     "allwinner/sun50i-h5-nanopi-neo2"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=sunxi%2Fcortexa53&id=friendlyarm_nanopi-neo2",
+    "vendor": "FriendlyARM"
+   }
+  ],
+  "sun50i-h5-nanopi-r1s-h5": [
+   {
+    "id": "friendlyarm_nanopi-r1s-h5",
+    "kernel": "6.18",
+    "model": "Nanopi R1S H5",
+    "own_tree": false,
+    "target": "sunxi/cortexa53",
+    "trees": [
+     "allwinner/sun50i-h5-nanopi-r1s-h5"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=sunxi%2Fcortexa53&id=friendlyarm_nanopi-r1s-h5",
+    "vendor": "FriendlyARM"
+   }
+  ],
+  "sun50i-h5-orangepi-pc2": [
+   {
+    "id": "xunlong_orangepi-pc2",
+    "kernel": "6.18",
+    "model": "Orange Pi PC 2",
+    "own_tree": false,
+    "target": "sunxi/cortexa53",
+    "trees": [
+     "allwinner/sun50i-h5-orangepi-pc2"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=sunxi%2Fcortexa53&id=xunlong_orangepi-pc2",
+    "vendor": "Xunlong"
+   }
+  ],
+  "sun50i-h5-orangepi-zero-plus": [
+   {
+    "id": "xunlong_orangepi-zero-plus",
+    "kernel": "6.18",
+    "model": "Orange Pi Zero Plus",
+    "own_tree": false,
+    "target": "sunxi/cortexa53",
+    "trees": [
+     "allwinner/sun50i-h5-orangepi-zero-plus"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=sunxi%2Fcortexa53&id=xunlong_orangepi-zero-plus",
+    "vendor": "Xunlong"
+   }
+  ],
+  "sun50i-h6-orangepi-one-plus": [
+   {
+    "id": "xunlong_orangepi-one-plus",
+    "kernel": "6.18",
+    "model": "Orange Pi One Plus",
+    "own_tree": false,
+    "target": "sunxi/cortexa53",
+    "trees": [
+     "allwinner/sun50i-h6-orangepi-one-plus"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=sunxi%2Fcortexa53&id=xunlong_orangepi-one-plus",
+    "vendor": "Xunlong"
+   }
+  ],
+  "sun50i-h616-orangepi-zero2": [
+   {
+    "id": "xunlong_orangepi-zero2",
+    "kernel": "6.18",
+    "model": "Orange Pi Zero 2",
+    "own_tree": false,
+    "target": "sunxi/cortexa53",
+    "trees": [
+     "allwinner/sun50i-h616-orangepi-zero2"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=sunxi%2Fcortexa53&id=xunlong_orangepi-zero2",
+    "vendor": "Xunlong"
+   }
+  ],
+  "sun50i-h618-orangepi-zero2w": [
+   {
+    "id": "xunlong_orangepi-zero2w",
+    "kernel": "6.18",
+    "model": "Orange Pi Zero 2W",
+    "own_tree": false,
+    "target": "sunxi/cortexa53",
+    "trees": [
+     "allwinner/sun50i-h618-orangepi-zero2w"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=sunxi%2Fcortexa53&id=xunlong_orangepi-zero2w",
+    "vendor": "Xunlong"
+   }
+  ],
+  "sun50i-h618-orangepi-zero3": [
+   {
+    "id": "xunlong_orangepi-zero3",
+    "kernel": "6.18",
+    "model": "Orange Pi Zero 3",
+    "own_tree": false,
+    "target": "sunxi/cortexa53",
+    "trees": [
+     "allwinner/sun50i-h618-orangepi-zero3"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=sunxi%2Fcortexa53&id=xunlong_orangepi-zero3",
+    "vendor": "Xunlong"
+   }
+  ],
+  "sun55i-a527-cubie-a5e": [
+   {
+    "id": "radxa_cubie-a5e",
+    "kernel": "6.18",
+    "model": "Cubie A5E",
+    "own_tree": false,
+    "target": "sunxi/cortexa53",
+    "trees": [
+     "allwinner/sun55i-a527-cubie-a5e"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=sunxi%2Fcortexa53&id=radxa_cubie-a5e",
+    "vendor": "Radxa"
+   }
+  ],
+  "sun55i-t527-avaota-a1": [
+   {
+    "id": "yuzukihd_avaota-a1",
+    "kernel": "6.18",
+    "model": "Avaota A1",
+    "own_tree": false,
+    "target": "sunxi/cortexa53",
+    "trees": [
+     "allwinner/sun55i-t527-avaota-a1"
+    ],
+    "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=sunxi%2Fcortexa53&id=yuzukihd_avaota-a1",
+    "vendor": "YuzukiHD"
+   }
+  ]
+ },
+ "devices": 1875,
+ "openwrt": "1586388"
+}
