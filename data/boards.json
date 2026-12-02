@@ -211,6 +211,20 @@
      "from": "disabled",
      "to": "described"
     }
+   ],
+   "tegra234-p3740-0002+p3701-0008": [
+    {
+     "feature": "usbc_pd",
+     "from": "absent",
+     "to": "described"
+    }
+   ],
+   "tegra264-p4071-0000+p3834-0008": [
+    {
+     "feature": "rtc",
+     "from": "disabled",
+     "to": "described"
+    }
    ]
   },
   "new_boards": [
@@ -511,7 +525,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-02T06:12:41+00:00",
+ "generated": "2026-12-02T07:05:02+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -539,7 +553,7 @@
    "v7.3"
   ],
   "latest_tag": "v7.3",
-  "armbian_build": "dcc84f6 2026-12-02",
+  "armbian_build": "95a728a 2026-12-02",
   "armbian_apt": "apt.armbian.com apt-noble-Packages.gz"
  },
  "levels": {
@@ -9400,6 +9414,238 @@
     "scope": "board"
    }
   ],
+  "tegra186": [
+   {
+    "id": "dsi",
+    "name": "MIPI DSI",
+    "name_zh": "MIPI DSI",
+    "scope": "soc"
+   },
+   {
+    "id": "gpu",
+    "name": "GPU",
+    "name_zh": "GPU",
+    "scope": "soc"
+   },
+   {
+    "id": "sata",
+    "name": "SATA",
+    "name_zh": "SATA",
+    "scope": "soc"
+   },
+   {
+    "id": "usb3",
+    "name": "USB 3",
+    "name_zh": "USB 3",
+    "scope": "soc"
+   },
+   {
+    "id": "spi_flash",
+    "name": "SPI flash",
+    "name_zh": "SPI Flash",
+    "scope": "board"
+   },
+   {
+    "id": "usbc_pd",
+    "name": "USB-C power delivery",
+    "name_zh": "USB-C 供电协商",
+    "scope": "board"
+   },
+   {
+    "id": "rtc",
+    "name": "RTC",
+    "name_zh": "RTC",
+    "scope": "board"
+   },
+   {
+    "id": "thermal",
+    "name": "Thermal sensor",
+    "name_zh": "温度传感",
+    "scope": "soc"
+   }
+  ],
+  "tegra194": [
+   {
+    "id": "gpu",
+    "name": "GPU",
+    "name_zh": "GPU",
+    "scope": "soc"
+   },
+   {
+    "id": "pcie",
+    "name": "PCIe",
+    "name_zh": "PCIe",
+    "scope": "soc"
+   },
+   {
+    "id": "usb3",
+    "name": "USB 3",
+    "name_zh": "USB 3",
+    "scope": "soc"
+   },
+   {
+    "id": "spi_flash",
+    "name": "SPI flash",
+    "name_zh": "SPI Flash",
+    "scope": "board"
+   },
+   {
+    "id": "usbc_pd",
+    "name": "USB-C power delivery",
+    "name_zh": "USB-C 供电协商",
+    "scope": "board"
+   },
+   {
+    "id": "rtc",
+    "name": "RTC",
+    "name_zh": "RTC",
+    "scope": "board"
+   },
+   {
+    "id": "thermal",
+    "name": "Thermal sensor",
+    "name_zh": "温度传感",
+    "scope": "soc"
+   }
+  ],
+  "tegra210": [
+   {
+    "id": "dsi",
+    "name": "MIPI DSI",
+    "name_zh": "MIPI DSI",
+    "scope": "soc"
+   },
+   {
+    "id": "gpu",
+    "name": "GPU",
+    "name_zh": "GPU",
+    "scope": "soc"
+   },
+   {
+    "id": "sata",
+    "name": "SATA",
+    "name_zh": "SATA",
+    "scope": "soc"
+   },
+   {
+    "id": "usb3",
+    "name": "USB 3",
+    "name_zh": "USB 3",
+    "scope": "soc"
+   },
+   {
+    "id": "usb2",
+    "name": "USB 2 host",
+    "name_zh": "USB 2 主机",
+    "scope": "soc"
+   },
+   {
+    "id": "spi_flash",
+    "name": "SPI flash",
+    "name_zh": "SPI Flash",
+    "scope": "board"
+   },
+   {
+    "id": "usbc_pd",
+    "name": "USB-C power delivery",
+    "name_zh": "USB-C 供电协商",
+    "scope": "board"
+   },
+   {
+    "id": "rtc",
+    "name": "RTC",
+    "name_zh": "RTC",
+    "scope": "board"
+   },
+   {
+    "id": "thermal",
+    "name": "Thermal sensor",
+    "name_zh": "温度传感",
+    "scope": "soc"
+   }
+  ],
+  "tegra234": [
+   {
+    "id": "gpu",
+    "name": "GPU",
+    "name_zh": "GPU",
+    "scope": "soc"
+   },
+   {
+    "id": "ethernet",
+    "name": "Ethernet (SoC MAC)",
+    "name_zh": "以太网 (SoC MAC)",
+    "scope": "soc"
+   },
+   {
+    "id": "pcie",
+    "name": "PCIe",
+    "name_zh": "PCIe",
+    "scope": "soc"
+   },
+   {
+    "id": "usb3",
+    "name": "USB 3",
+    "name_zh": "USB 3",
+    "scope": "soc"
+   },
+   {
+    "id": "spi_flash",
+    "name": "SPI flash",
+    "name_zh": "SPI Flash",
+    "scope": "board"
+   },
+   {
+    "id": "usbc_pd",
+    "name": "USB-C power delivery",
+    "name_zh": "USB-C 供电协商",
+    "scope": "board"
+   },
+   {
+    "id": "rtc",
+    "name": "RTC",
+    "name_zh": "RTC",
+    "scope": "board"
+   },
+   {
+    "id": "thermal",
+    "name": "Thermal sensor",
+    "name_zh": "温度传感",
+    "scope": "soc"
+   }
+  ],
+  "tegra264": [
+   {
+    "id": "pcie",
+    "name": "PCIe",
+    "name_zh": "PCIe",
+    "scope": "soc"
+   },
+   {
+    "id": "spi_flash",
+    "name": "SPI flash",
+    "name_zh": "SPI Flash",
+    "scope": "board"
+   },
+   {
+    "id": "usbc_pd",
+    "name": "USB-C power delivery",
+    "name_zh": "USB-C 供电协商",
+    "scope": "board"
+   },
+   {
+    "id": "rtc",
+    "name": "RTC",
+    "name_zh": "RTC",
+    "scope": "board"
+   },
+   {
+    "id": "thermal",
+    "name": "Thermal sensor",
+    "name_zh": "温度传感",
+    "scope": "soc"
+   }
+  ],
   "x1e80100": [
    {
     "id": "dp",
@@ -9696,6 +9942,11 @@
   "sm8550": "SM8550 / QCS8550",
   "sm8650": "SM8650",
   "t7": "T7 / A311D2",
+  "tegra186": "TEGRA186",
+  "tegra194": "TEGRA194",
+  "tegra210": "TEGRA210",
+  "tegra234": "TEGRA234",
+  "tegra264": "TEGRA264",
   "x1e80100": "X1E80100 / X1E001DE",
   "x1p42100": "X1P42100"
  },
@@ -19612,6 +19863,275 @@
     "first_board": null
    }
   },
+  "tegra186": {
+   "dsi": {
+    "soc_dt": "v6.1",
+    "driver": null,
+    "boards": 2,
+    "described": 0,
+    "first_board": null
+   },
+   "gpu": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 2,
+    "described": 2,
+    "first_board": "v6.1"
+   },
+   "sata": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 2,
+    "described": 1,
+    "first_board": "v6.1"
+   },
+   "usb3": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 2,
+    "described": 2,
+    "first_board": "v6.1"
+   },
+   "spi_flash": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 2,
+    "described": 0,
+    "first_board": null
+   },
+   "usbc_pd": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 2,
+    "described": 0,
+    "first_board": null
+   },
+   "rtc": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 2,
+    "described": 2,
+    "first_board": "v6.1"
+   },
+   "thermal": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 2,
+    "described": 2,
+    "first_board": "v6.1"
+   }
+  },
+  "tegra194": {
+   "gpu": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 4,
+    "described": 4,
+    "first_board": "v6.1"
+   },
+   "pcie": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 4,
+    "described": 3,
+    "first_board": "v6.3"
+   },
+   "usb3": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 4,
+    "described": 3,
+    "first_board": "v6.1"
+   },
+   "spi_flash": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 4,
+    "described": 2,
+    "first_board": "v6.1"
+   },
+   "usbc_pd": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 4,
+    "described": 1,
+    "first_board": "v6.9"
+   },
+   "rtc": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 4,
+    "described": 4,
+    "first_board": "v6.1"
+   },
+   "thermal": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 4,
+    "described": 4,
+    "first_board": "v6.1"
+   }
+  },
+  "tegra210": {
+   "dsi": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 6,
+    "described": 1,
+    "first_board": "v6.1"
+   },
+   "gpu": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 6,
+    "described": 6,
+    "first_board": "v6.1"
+   },
+   "sata": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 6,
+    "described": 1,
+    "first_board": "v6.1"
+   },
+   "usb3": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 6,
+    "described": 3,
+    "first_board": "v6.1"
+   },
+   "usb2": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 6,
+    "described": 0,
+    "first_board": null
+   },
+   "spi_flash": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 6,
+    "described": 2,
+    "first_board": "v6.1"
+   },
+   "usbc_pd": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 6,
+    "described": 0,
+    "first_board": null
+   },
+   "rtc": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 6,
+    "described": 6,
+    "first_board": "v6.1"
+   },
+   "thermal": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 6,
+    "described": 6,
+    "first_board": "v6.1"
+   }
+  },
+  "tegra234": {
+   "gpu": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 6,
+    "described": 1,
+    "first_board": "v6.5"
+   },
+   "ethernet": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 6,
+    "described": 2,
+    "first_board": "v6.2"
+   },
+   "pcie": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 6,
+    "described": 5,
+    "first_board": "v6.3"
+   },
+   "usb3": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 6,
+    "described": 5,
+    "first_board": "v6.3"
+   },
+   "spi_flash": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 6,
+    "described": 5,
+    "first_board": "v6.1"
+   },
+   "usbc_pd": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 6,
+    "described": 2,
+    "first_board": "v6.4"
+   },
+   "rtc": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 6,
+    "described": 6,
+    "first_board": "v6.1"
+   },
+   "thermal": {
+    "soc_dt": "v6.5",
+    "driver": "v6.5",
+    "boards": 6,
+    "described": 6,
+    "first_board": "v6.5"
+   }
+  },
+  "tegra264": {
+   "pcie": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 2,
+    "described": 1,
+    "first_board": "v7.3"
+   },
+   "spi_flash": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 2,
+    "described": 0,
+    "first_board": null
+   },
+   "usbc_pd": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 2,
+    "described": 0,
+    "first_board": null
+   },
+   "rtc": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 2,
+    "described": 0,
+    "first_board": null
+   },
+   "thermal": {
+    "soc_dt": null,
+    "driver": null,
+    "boards": 2,
+    "described": 2,
+    "first_board": "v6.17"
+   }
+  },
   "x1e80100": {
    "dp": {
     "soc_dt": "v6.9",
@@ -21571,6 +22091,93 @@
    ]
   },
   "t7": {},
+  "tegra186": {
+   "gpu": [
+    {
+     "node": "/gpu@17000000",
+     "compatible": "nvidia,gp10b",
+     "files": [
+      "drivers/gpu/drm/nouveau/nouveau_platform.c"
+     ],
+     "driver": "nouveau"
+    },
+    {
+     "node": "/host1x@13e00000/nvdec@15480000",
+     "compatible": "nvidia,tegra186-nvdec",
+     "files": [
+      "drivers/gpu/drm/tegra/drm.c",
+      "drivers/gpu/drm/tegra/nvdec.c"
+     ],
+     "driver": "tegra"
+    }
+   ]
+  },
+  "tegra194": {
+   "gpu": [
+    {
+     "node": "/bus@0/host1x@13e00000/nvdec@15140000",
+     "compatible": "nvidia,tegra194-nvdec",
+     "files": [
+      "drivers/gpu/drm/tegra/drm.c",
+      "drivers/gpu/drm/tegra/nvdec.c"
+     ],
+     "driver": "tegra"
+    },
+    {
+     "node": "/bus@0/host1x@13e00000/nvdec@15480000",
+     "compatible": "nvidia,tegra194-nvdec",
+     "files": [
+      "drivers/gpu/drm/tegra/drm.c",
+      "drivers/gpu/drm/tegra/nvdec.c"
+     ],
+     "driver": "tegra"
+    }
+   ]
+  },
+  "tegra210": {
+   "gpu": [
+    {
+     "node": "/gpu@57000000",
+     "compatible": "nvidia,gm20b",
+     "files": [
+      "drivers/gpu/drm/nouveau/nouveau_platform.c"
+     ],
+     "driver": "nouveau"
+    },
+    {
+     "node": "/host1x@50000000/nvdec@54480000",
+     "compatible": "nvidia,tegra210-nvdec",
+     "files": [
+      "drivers/gpu/drm/tegra/drm.c",
+      "drivers/gpu/drm/tegra/nvdec.c"
+     ],
+     "driver": "tegra"
+    },
+    {
+     "node": "/host1x@50000000/nvjpg@54380000",
+     "compatible": "nvidia,tegra210-nvjpg",
+     "files": [
+      "drivers/gpu/drm/tegra/drm.c",
+      "drivers/gpu/drm/tegra/nvjpg.c"
+     ],
+     "driver": "tegra"
+    }
+   ]
+  },
+  "tegra234": {
+   "gpu": [
+    {
+     "node": "/bus@0/host1x@13e00000/nvdec@15480000",
+     "compatible": "nvidia,tegra234-nvdec",
+     "files": [
+      "drivers/gpu/drm/tegra/drm.c",
+      "drivers/gpu/drm/tegra/nvdec.c"
+     ],
+     "driver": "tegra"
+    }
+   ]
+  },
+  "tegra264": {},
   "x1e80100": {
    "gpu": [
     {
@@ -21654,7 +22261,7 @@
   "Mali-G925": "mesa-26.3.0"
  },
  "soc_spec": {
-  "code": "eb45c3d62ff6",
+  "code": "9b66f707a4f1",
   "socs": {
    "a1": {
     "a1": {
@@ -34353,6 +34960,428 @@
      ]
     }
    },
+   "tegra186": {
+    "tegra186": {
+     "board": "nvidia/tegra186-p2771-0000.dts",
+     "boards": 2,
+     "cache": [
+      {
+       "core": "Tegra186-Denver",
+       "count": 2,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 65536
+      },
+      {
+       "core": "Cortex-A57",
+       "count": 4,
+       "level": "L1d",
+       "node": "/cpus/cpu@2",
+       "size": 32768
+      },
+      {
+       "core": "Tegra186-Denver",
+       "count": 2,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 131072
+      },
+      {
+       "core": "Cortex-A57",
+       "count": 4,
+       "level": "L1i",
+       "node": "/cpus/cpu@2",
+       "size": 49152
+      },
+      {
+       "core": null,
+       "count": 2,
+       "level": "L2",
+       "node": "/cpus/l2-cache0",
+       "size": 2097152
+      }
+     ],
+     "count": {
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/mmc@3400000",
+        "/mmc@3440000",
+        "/mmc@3460000"
+       ]
+      },
+      "sata": {
+       "count": 1,
+       "nodes": [
+        "/sata@3507000"
+       ]
+      },
+      "usb3": {
+       "count": 1,
+       "nodes": [
+        "/usb@3530000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Tegra186-Denver",
+       "count": 2,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      },
+      {
+       "core": "Cortex-A57",
+       "count": 4,
+       "max_mhz": null,
+       "node": "/cpus/cpu@2"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": [],
+     "present": [
+      "display",
+      "dsi",
+      "gpu",
+      "i2s",
+      "iommu",
+      "mmc",
+      "phy",
+      "sata",
+      "usb3"
+     ]
+    }
+   },
+   "tegra194": {
+    "tegra194": {
+     "board": "nvidia/tegra194-lenovo-thinkedge-se70.dts",
+     "boards": 4,
+     "cache": [
+      {
+       "core": "Tegra194-Carmel",
+       "count": 8,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 65536
+      },
+      {
+       "core": "Tegra194-Carmel",
+       "count": 8,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 131072
+      },
+      {
+       "core": null,
+       "count": 4,
+       "level": "L2",
+       "node": "/cpus/l2-cache0",
+       "size": 2097152
+      },
+      {
+       "core": null,
+       "count": 1,
+       "level": "L3",
+       "node": "/cpus/l3-cache",
+       "size": 4194304
+      }
+     ],
+     "count": {
+      "mmc": {
+       "count": 3,
+       "nodes": [
+        "/bus@0/mmc@3400000",
+        "/bus@0/mmc@3440000",
+        "/bus@0/mmc@3460000"
+       ]
+      },
+      "usb3": {
+       "count": 1,
+       "nodes": [
+        "/bus@0/usb@3610000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Tegra194-Carmel",
+       "count": 8,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": [
+      {
+       "gen": null,
+       "lanes": 1,
+       "node": "/bus@0/pcie@14100000"
+      },
+      {
+       "gen": null,
+       "lanes": 1,
+       "node": "/bus@0/pcie@14140000"
+      },
+      {
+       "gen": null,
+       "lanes": 4,
+       "node": "/bus@0/pcie@14160000"
+      },
+      {
+       "gen": null,
+       "lanes": 8,
+       "node": "/bus@0/pcie@14180000"
+      },
+      {
+       "gen": null,
+       "lanes": 8,
+       "node": "/bus@0/pcie@141a0000"
+      }
+     ],
+     "present": [
+      "display",
+      "gpu",
+      "i2s",
+      "iommu",
+      "mmc",
+      "pcie",
+      "phy",
+      "spi_flash",
+      "usb3"
+     ]
+    }
+   },
+   "tegra210": {
+    "tegra210": {
+     "board": "nvidia/tegra210-p2371-0000.dts",
+     "boards": 6,
+     "cache": [],
+     "count": {
+      "dsi": {
+       "count": 1,
+       "nodes": [
+        "/host1x@50000000/dsi@54300000"
+       ]
+      },
+      "mmc": {
+       "count": 4,
+       "nodes": [
+        "/mmc@700b0000",
+        "/mmc@700b0200",
+        "/mmc@700b0400",
+        "/mmc@700b0600"
+       ]
+      },
+      "sata": {
+       "count": 1,
+       "nodes": [
+        "/sata@70020000"
+       ]
+      },
+      "usb3": {
+       "count": 1,
+       "nodes": [
+        "/usb@70090000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A57",
+       "count": 4,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": [],
+     "present": [
+      "display",
+      "dsi",
+      "gpu",
+      "i2s",
+      "mmc",
+      "phy",
+      "sata",
+      "spi_flash",
+      "thermal",
+      "usb2",
+      "usb3"
+     ]
+    }
+   },
+   "tegra234": {
+    "tegra234": {
+     "board": "nvidia/tegra234-p3737-0000+p3701-0000.dts",
+     "boards": 6,
+     "cache": [
+      {
+       "core": "Cortex-A78AE",
+       "count": 12,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 65536
+      },
+      {
+       "core": "Cortex-A78AE",
+       "count": 12,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 65536
+      },
+      {
+       "core": null,
+       "count": 12,
+       "level": "L2",
+       "node": "/cpus/l2-cache00",
+       "size": 262144
+      },
+      {
+       "core": null,
+       "count": 3,
+       "level": "L3",
+       "node": "/cpus/l3-cache0",
+       "size": 2097152
+      }
+     ],
+     "count": {
+      "ethernet": {
+       "count": 1,
+       "nodes": [
+        "/bus@0/ethernet@6800000"
+       ]
+      },
+      "mmc": {
+       "count": 2,
+       "nodes": [
+        "/bus@0/mmc@3400000",
+        "/bus@0/mmc@3460000"
+       ]
+      },
+      "usb3": {
+       "count": 1,
+       "nodes": [
+        "/bus@0/usb@3610000"
+       ]
+      }
+     },
+     "cpu": [
+      {
+       "core": "Cortex-A78AE",
+       "count": 12,
+       "max_mhz": 2201,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": [
+      {
+       "gen": null,
+       "lanes": 4,
+       "node": "/bus@0/pcie@140a0000"
+      },
+      {
+       "gen": null,
+       "lanes": 4,
+       "node": "/bus@0/pcie@140e0000"
+      },
+      {
+       "gen": null,
+       "lanes": 1,
+       "node": "/bus@0/pcie@14100000"
+      },
+      {
+       "gen": null,
+       "lanes": 4,
+       "node": "/bus@0/pcie@14160000"
+      },
+      {
+       "gen": null,
+       "lanes": 8,
+       "node": "/bus@0/pcie@141a0000"
+      },
+      {
+       "gen": null,
+       "lanes": 8,
+       "node": "/bus@0/pcie@141e0000"
+      }
+     ],
+     "present": [
+      "display",
+      "ethernet",
+      "gpu",
+      "i2s",
+      "iommu",
+      "mmc",
+      "pcie",
+      "phy",
+      "spi_flash",
+      "usb3"
+     ]
+    }
+   },
+   "tegra264": {
+    "tegra264": {
+     "board": "nvidia/tegra264-p3971-0089+p3834-0008.dts",
+     "boards": 2,
+     "cache": [
+      {
+       "core": "Neoverse-V3AE",
+       "count": 14,
+       "level": "L1d",
+       "node": "/cpus/cpu@0",
+       "size": 65536
+      },
+      {
+       "core": "Neoverse-V3AE",
+       "count": 14,
+       "level": "L1i",
+       "node": "/cpus/cpu@0",
+       "size": 65536
+      },
+      {
+       "core": null,
+       "count": 14,
+       "level": "L2",
+       "node": "/cpus/l2-cache-0",
+       "size": 1048576
+      }
+     ],
+     "count": {},
+     "cpu": [
+      {
+       "core": "Neoverse-V3AE",
+       "count": 14,
+       "max_mhz": null,
+       "node": "/cpus/cpu@0"
+      }
+     ],
+     "gpu": null,
+     "npu": null,
+     "pcie": [
+      {
+       "gen": null,
+       "lanes": null,
+       "node": "/bus@a800000000/pci@8420000"
+      },
+      {
+       "gen": null,
+       "lanes": null,
+       "node": "/bus@a800000000/pci@8480000"
+      }
+     ],
+     "present": [
+      "display",
+      "i2s",
+      "iommu",
+      "pcie"
+     ]
+    }
+   },
    "x1e80100": {
     "x1e001de": {
      "board": "qcom/x1e001de-devkit.dts",
@@ -37437,6 +38466,129 @@
    "mt8167-pumpkin",
    "mt8516-pumpkin"
   ],
+  "nvidia/tegra186-p3310.dtsi": [
+   "tegra186-p2771-0000"
+  ],
+  "nvidia/tegra186.dtsi": [
+   "tegra186-p2771-0000",
+   "tegra186-p3509-0000+p3636-0001"
+  ],
+  "nvidia/tegra194-p2888.dtsi": [
+   "tegra194-p2972-0000"
+  ],
+  "nvidia/tegra194-p3509-0000.dtsi": [
+   "tegra194-p3509-0000+p3668-0000",
+   "tegra194-p3509-0000+p3668-0001"
+  ],
+  "nvidia/tegra194-p3668-0000.dtsi": [
+   "tegra194-p3509-0000+p3668-0000"
+  ],
+  "nvidia/tegra194-p3668-0001.dtsi": [
+   "tegra194-lenovo-thinkedge-se70",
+   "tegra194-p3509-0000+p3668-0001"
+  ],
+  "nvidia/tegra194-p3668.dtsi": [
+   "tegra194-lenovo-thinkedge-se70",
+   "tegra194-p3509-0000+p3668-0000",
+   "tegra194-p3509-0000+p3668-0001"
+  ],
+  "nvidia/tegra194.dtsi": [
+   "tegra194-lenovo-thinkedge-se70",
+   "tegra194-p2972-0000",
+   "tegra194-p3509-0000+p3668-0000",
+   "tegra194-p3509-0000+p3668-0001"
+  ],
+  "nvidia/tegra210-p2180.dtsi": [
+   "tegra210-p2371-2180"
+  ],
+  "nvidia/tegra210-p2530.dtsi": [
+   "tegra210-p2371-0000",
+   "tegra210-p2571"
+  ],
+  "nvidia/tegra210-p2595.dtsi": [
+   "tegra210-p2371-0000"
+  ],
+  "nvidia/tegra210-p2597.dtsi": [
+   "tegra210-p2371-2180"
+  ],
+  "nvidia/tegra210-p2894.dtsi": [
+   "tegra210-p2894-0050-a08"
+  ],
+  "nvidia/tegra210-p3450-0000.dts": [
+   "tegra210-p3541-0000"
+  ],
+  "nvidia/tegra210-peripherals-opp.dtsi": [
+   "tegra210-p2371-0000",
+   "tegra210-p2371-2180",
+   "tegra210-p2571",
+   "tegra210-p2894-0050-a08",
+   "tegra210-p3450-0000",
+   "tegra210-p3541-0000"
+  ],
+  "nvidia/tegra210.dtsi": [
+   "tegra210-p2371-0000",
+   "tegra210-p2371-2180",
+   "tegra210-p2571",
+   "tegra210-p2894-0050-a08",
+   "tegra210-p3450-0000",
+   "tegra210-p3541-0000"
+  ],
+  "nvidia/tegra234-p3701-0000.dtsi": [
+   "tegra234-p3737-0000+p3701-0000"
+  ],
+  "nvidia/tegra234-p3701-0008.dtsi": [
+   "tegra234-p3737-0000+p3701-0008",
+   "tegra234-p3740-0002+p3701-0008"
+  ],
+  "nvidia/tegra234-p3701.dtsi": [
+   "tegra234-p3737-0000+p3701-0000",
+   "tegra234-p3737-0000+p3701-0008",
+   "tegra234-p3740-0002+p3701-0008"
+  ],
+  "nvidia/tegra234-p3737-0000+p3701.dtsi": [
+   "tegra234-p3737-0000+p3701-0000",
+   "tegra234-p3737-0000+p3701-0008"
+  ],
+  "nvidia/tegra234-p3767.dtsi": [
+   "tegra234-p3768-0000+p3767-0000",
+   "tegra234-p3768-0000+p3767-0005"
+  ],
+  "nvidia/tegra234-p3768-0000+p3767.dtsi": [
+   "tegra234-p3768-0000+p3767-0000",
+   "tegra234-p3768-0000+p3767-0005"
+  ],
+  "nvidia/tegra234.dtsi": [
+   "tegra234-p3737-0000+p3701-0000",
+   "tegra234-p3737-0000+p3701-0008",
+   "tegra234-p3740-0002+p3701-0008",
+   "tegra234-p3768-0000+p3767-0000",
+   "tegra234-p3768-0000+p3767-0005",
+   "tegra234-sim-vdk"
+  ],
+  "nvidia/tegra264-p3834-0008.dtsi": [
+   "tegra264-p3971-0089+p3834-0008",
+   "tegra264-p4071-0000+p3834-0008"
+  ],
+  "nvidia/tegra264-p3834.dtsi": [
+   "tegra264-p3971-0089+p3834-0008",
+   "tegra264-p4071-0000+p3834-0008"
+  ],
+  "nvidia/tegra264-p3971-0089+p3834.dtsi": [
+   "tegra264-p3971-0089+p3834-0008"
+  ],
+  "nvidia/tegra264-p3971-0089.dtsi": [
+   "tegra264-p3971-0089+p3834-0008"
+  ],
+  "nvidia/tegra264-p3971.dtsi": [
+   "tegra264-p3971-0089+p3834-0008"
+  ],
+  "nvidia/tegra264-p4071-0000+p3834.dtsi": [
+   "tegra264-p4071-0000+p3834-0008"
+  ],
+  "nvidia/tegra264.dtsi": [
+   "tegra264-p3971-0089+p3834-0008",
+   "tegra264-p4071-0000+p3834-0008"
+  ],
   "qcom/agatti.dtsi": [
    "qrb2210-arduino-imola",
    "qrb2210-rb1"
@@ -40004,7 +41156,8 @@
     "shikra-cqm-evk",
     "shikra-cqs-evk",
     "shikra-iqs-evk",
-    "sun50i-a133-helperboard"
+    "sun50i-a133-helperboard",
+    "tegra194-lenovo-thinkedge-se70"
    ],
    "described": [
     {
@@ -40118,6 +41271,10 @@
     {
      "board": "sm8650-qrd",
      "feature": "adc"
+    },
+    {
+     "board": "tegra264-p4071-0000+p3834-0008",
+     "feature": "pcie"
     },
     {
      "board": "hamoa-iot-evk",
@@ -40359,7 +41516,8 @@
     "s32n79-rdb",
     "sc7180-ecs-liva-qc710",
     "sun50i-h6-taiqicat-a01",
-    "talos-evk"
+    "talos-evk",
+    "tegra264-p4071-0000+p3834-0008"
    ],
    "described": [
     {
@@ -40795,7 +41953,8 @@
     "rk3568-easepi-r1",
     "rk3568-qnap-ts233",
     "rk3576-100ask-dshanpi-a1",
-    "rk3576-nanopi-r76s"
+    "rk3576-nanopi-r76s",
+    "tegra210-p3541-0000"
    ],
    "described": [
     {
@@ -40897,6 +42056,18 @@
     {
      "board": "qcs615-ride",
      "feature": "dsi"
+    },
+    {
+     "board": "tegra210-p2371-0000",
+     "feature": "gpu"
+    },
+    {
+     "board": "tegra210-p2571",
+     "feature": "gpu"
+    },
+    {
+     "board": "tegra210-p2894-0050-a08",
+     "feature": "gpu"
     }
    ],
    "no_longer_described": []
@@ -41184,7 +42355,8 @@
     "rk3588-rock-5t",
     "rk3588s-roc-pc",
     "sky1-orion-o6",
-    "sun55i-t527-orangepi-4a"
+    "sun55i-t527-orangepi-4a",
+    "tegra264-p3971-0089+p3834-0008"
    ],
    "described": [
     {
@@ -41671,6 +42843,10 @@
      "feature": "vdec"
     },
     {
+     "board": "tegra210-p2371-2180",
+     "feature": "gpu"
+    },
+    {
      "board": "x1e001de-devkit",
      "feature": "rtc"
     },
@@ -42062,7 +43238,8 @@
     "rk3588-armsom-w3",
     "rk3588s-evb1-v10",
     "rk3588s-orangepi-5b",
-    "rk3588s-rock-5c"
+    "rk3588s-rock-5c",
+    "tegra234-p3737-0000+p3701-0008"
    ],
    "described": [
     {
@@ -43296,6 +44473,10 @@
      "feature": "audio_codec"
     },
     {
+     "board": "tegra194-p2972-0000",
+     "feature": "usbc_pd"
+    },
+    {
      "board": "x1e80100-qcp",
      "feature": "pcie"
     },
@@ -43938,7 +45119,9 @@
     "rk3568-fastrhino-r68s",
     "rk3588-edgeble-neu6b-io",
     "rk3588s-indiedroid-nova",
-    "sdx75-idp"
+    "sdx75-idp",
+    "tegra234-p3740-0002+p3701-0008",
+    "tegra234-p3768-0000+p3767-0005"
    ],
    "described": [
     {
@@ -44100,6 +45283,18 @@
     {
      "board": "sm8450-hdk",
      "feature": "dp"
+    },
+    {
+     "board": "tegra234-p3737-0000+p3701-0000",
+     "feature": "thermal"
+    },
+    {
+     "board": "tegra234-p3768-0000+p3767-0000",
+     "feature": "thermal"
+    },
+    {
+     "board": "tegra234-sim-vdk",
+     "feature": "thermal"
     }
    ],
    "no_longer_described": [
@@ -44152,7 +45347,8 @@
     "rk3328-orangepi-r1-plus-lts",
     "rk3568-nanopi-r5c",
     "rk3568-nanopi-r5s",
-    "rk3588s-khadas-edge2"
+    "rk3588s-khadas-edge2",
+    "tegra234-p3768-0000+p3767-0000"
    ],
    "described": [
     {
@@ -44226,6 +45422,10 @@
     {
      "board": "sdm845-sony-xperia-tama-akatsuki",
      "feature": "vdec"
+    },
+    {
+     "board": "tegra234-p3737-0000+p3701-0000",
+     "feature": "usbc_pd"
     }
    ],
    "no_longer_described": []
@@ -44390,6 +45590,26 @@
     {
      "board": "sm8450-hdk",
      "feature": "adc"
+    },
+    {
+     "board": "tegra194-p2972-0000",
+     "feature": "pcie"
+    },
+    {
+     "board": "tegra194-p3509-0000+p3668-0000",
+     "feature": "pcie"
+    },
+    {
+     "board": "tegra194-p3509-0000+p3668-0001",
+     "feature": "pcie"
+    },
+    {
+     "board": "tegra234-p3737-0000+p3701-0000",
+     "feature": "pcie"
+    },
+    {
+     "board": "tegra234-p3737-0000+p3701-0000",
+     "feature": "usb3"
     }
    ],
    "no_longer_described": []
@@ -44512,6 +45732,10 @@
     {
      "board": "sm8450-hdk",
      "feature": "audio_codec"
+    },
+    {
+     "board": "tegra234-p3737-0000+p3701-0000",
+     "feature": "ethernet"
     }
    ],
    "no_longer_described": []
@@ -324375,6 +325599,4138 @@
    "io": {
     "ethernet": [],
     "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
+  },
+  {
+   "id": "tegra186-p2771-0000",
+   "model": "NVIDIA Jetson TX2 Developer Kit",
+   "soc": "tegra186",
+   "soc_family": "tegra186",
+   "vendor": "nvidia",
+   "compatible": [
+    "nvidia,p2771-0000",
+    "nvidia,tegra186"
+   ],
+   "dts": "arch/arm64/boot/dts/nvidia/tegra186-p2771-0000.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/nvidia/tegra186-p2771-0000.dts?h=v7.3",
+   "first_tag": "v4.10",
+   "first_tag_exact": true,
+   "features": {
+    "dsi": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "dsia"
+      }
+     ]
+    },
+    "gpu": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "sata": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb3": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/ethernet@2490000/mdio/ethernet-phy@0",
+     "name": "ethernet-phy@0",
+     "compatible": "ethernet-phy-ieee802.3-c22",
+     "bus": "mdio",
+     "enabled": true,
+     "match": "id",
+     "driver_since": null,
+     "since": "v6.1"
+    },
+    {
+     "path": "/i2c@3160000/gpio@74",
+     "name": "gpio@74",
+     "compatible": "ti,tca9539",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/i2c@3160000/gpio@77",
+     "name": "gpio@77",
+     "compatible": "ti,tca9539",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/i2c@3160000/power-monitor@40",
+     "name": "power-monitor@40",
+     "compatible": "ti,ina3221",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/i2c@3160000/power-monitor@41",
+     "name": "power-monitor@41",
+     "compatible": "ti,ina3221",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/i2c@3160000/power-monitor@42",
+     "name": "power-monitor@42",
+     "compatible": "ti,ina3221",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/i2c@3160000/power-monitor@43",
+     "name": "power-monitor@43",
+     "compatible": "ti,ina3221",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/i2c@c250000/eeprom@50",
+     "name": "eeprom@50",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/i2c@c250000/eeprom@57",
+     "name": "eeprom@57",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown",
+    "why": "no_vendor"
+   },
+   "includes": [
+    "nvidia/tegra186-p2771-0000.dts",
+    [
+     [
+      "nvidia/tegra186-p3310.dtsi",
+      [
+       [
+        "nvidia/tegra186.dtsi",
+        []
+       ]
+      ]
+     ]
+    ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/usb@3530000",
+      "role": null,
+      "speed": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "tegra186-p3509-0000+p3636-0001",
+   "model": "NVIDIA Jetson TX2 NX Developer Kit",
+   "soc": "tegra186",
+   "soc_family": "tegra186",
+   "vendor": "nvidia",
+   "compatible": [
+    "nvidia,p3509-0000+p3636-0001",
+    "nvidia,tegra186"
+   ],
+   "dts": "arch/arm64/boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/nvidia/tegra186-p3509-0000+p3636-0001.dts?h=v7.3",
+   "first_tag": "v5.15",
+   "first_tag_exact": true,
+   "features": {
+    "dsi": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "dsia"
+      }
+     ]
+    },
+    "gpu": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "sata": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/sata@3507000"
+      }
+     ]
+    },
+    "usb3": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/ethernet@2490000/mdio/ethernet-phy@0",
+     "name": "ethernet-phy@0",
+     "compatible": "ethernet-phy-ieee802.3-c22",
+     "bus": "mdio",
+     "enabled": true,
+     "match": "id",
+     "driver_since": null,
+     "since": "v6.1"
+    },
+    {
+     "path": "/i2c@3180000/power-monitor@40",
+     "name": "power-monitor@40",
+     "compatible": "ti,ina3221",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/i2c@c250000/eeprom@50",
+     "name": "eeprom@50",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/i2c@c250000/eeprom@57",
+     "name": "eeprom@57",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown",
+    "why": "no_vendor"
+   },
+   "includes": [
+    "nvidia/tegra186-p3509-0000+p3636-0001.dts",
+    [
+     [
+      "nvidia/tegra186.dtsi",
+      []
+     ]
+    ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/usb@3530000",
+      "role": null,
+      "speed": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "tegra194-lenovo-thinkedge-se70",
+   "model": "Lenovo ThinkEdge SE70",
+   "soc": "tegra194",
+   "soc_family": "tegra194",
+   "vendor": "lenovo",
+   "compatible": [
+    "lenovo,thinkedge-se70",
+    "nvidia,p3668-0001",
+    "nvidia,tegra194"
+   ],
+   "dts": "arch/arm64/boot/dts/nvidia/tegra194-lenovo-thinkedge-se70.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/nvidia/tegra194-lenovo-thinkedge-se70.dts?h=v7.3",
+   "first_tag": "v7.3",
+   "first_tag_exact": true,
+   "features": {
+    "gpu": {
+     "level": "described",
+     "since": "v7.3",
+     "changes": [
+      [
+       "v7.3",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "pcie": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v7.3",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/bus@0/pcie@14100000"
+      }
+     ]
+    },
+    "usb3": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v7.3",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/bus@0/usb@3610000"
+      },
+      {
+       "kind": "disabled",
+       "node": "xusb_padctl"
+      }
+     ]
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v7.3",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v7.3",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "described",
+     "since": "v7.3",
+     "changes": [
+      [
+       "v7.3",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v7.3",
+     "changes": [
+      [
+       "v7.3",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/bus@0/ethernet@2490000/mdio/ethernet-phy@0",
+     "name": "ethernet-phy@0",
+     "compatible": "ethernet-phy-ieee802.3-c22",
+     "bus": "mdio",
+     "enabled": true,
+     "match": "id",
+     "driver_since": null,
+     "since": "v7.3"
+    },
+    {
+     "path": "/bus@0/i2c@3160000/eeprom@50",
+     "name": "eeprom@50",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v7.3",
+     "since": "v7.3"
+    },
+    {
+     "path": "/bus@0/i2c@c250000/power-sensor@40",
+     "name": "power-sensor@40",
+     "compatible": "ti,ina3221",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v7.3",
+     "since": "v7.3"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown",
+    "why": "no_vendor"
+   },
+   "includes": [
+    "nvidia/tegra194-lenovo-thinkedge-se70.dts",
+    [
+     [
+      "nvidia/tegra194-p3668-0001.dtsi",
+      [
+       [
+        "nvidia/tegra194-p3668.dtsi",
+        [
+         [
+          "nvidia/tegra194.dtsi",
+          []
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
+  },
+  {
+   "id": "tegra194-p2972-0000",
+   "model": "NVIDIA Jetson AGX Xavier Developer Kit",
+   "soc": "tegra194",
+   "soc_family": "tegra194",
+   "vendor": "nvidia",
+   "compatible": [
+    "nvidia,p2972-0000",
+    "nvidia,tegra194"
+   ],
+   "dts": "arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts?h=v7.3",
+   "first_tag": "v4.17",
+   "first_tag_exact": true,
+   "features": {
+    "gpu": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "pcie": {
+     "level": "described",
+     "since": "v6.3",
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ],
+      [
+       "v6.3",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb3": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "described",
+     "since": "v6.9",
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ],
+      [
+       "v6.9",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/bus@0/ethernet@2490000/mdio/ethernet-phy@0",
+     "name": "ethernet-phy@0",
+     "compatible": "ethernet-phy-ieee802.3-c22",
+     "bus": "mdio",
+     "enabled": true,
+     "match": "id",
+     "driver_since": null,
+     "since": "v6.1"
+    },
+    {
+     "path": "/bus@0/i2c@3160000/eeprom@50",
+     "name": "eeprom@50",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/bus@0/i2c@3160000/eeprom@56",
+     "name": "eeprom@56",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/bus@0/i2c@c240000/power-sensor@40",
+     "name": "power-sensor@40",
+     "compatible": "ti,ina3221",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.9",
+     "since": "v6.9"
+    },
+    {
+     "path": "/bus@0/i2c@c240000/power-sensor@41",
+     "name": "power-sensor@41",
+     "compatible": "ti,ina3221",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.9",
+     "since": "v6.9"
+    },
+    {
+     "path": "/bus@0/i2c@c240000/typec@8",
+     "name": "typec@8",
+     "compatible": "cypress,cypd4226",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.9",
+     "since": "v6.9"
+    },
+    {
+     "path": "/bus@0/i2c@c250000/audio-codec@1a",
+     "name": "audio-codec@1a",
+     "compatible": "realtek,rt5658",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown",
+    "why": "no_vendor"
+   },
+   "includes": [
+    "nvidia/tegra194-p2972-0000.dts",
+    [
+     [
+      "nvidia/tegra194-p2888.dtsi",
+      [
+       [
+        "nvidia/tegra194.dtsi",
+        []
+       ]
+      ]
+     ]
+    ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/bus@0/pcie@14100000"
+     },
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/bus@0/pcie@14140000"
+     },
+     {
+      "gen": null,
+      "lanes": 8,
+      "node": "/bus@0/pcie@14180000"
+     },
+     {
+      "gen": null,
+      "lanes": 8,
+      "node": "/bus@0/pcie@141a0000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/bus@0/usb@3610000",
+      "role": null,
+      "speed": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "tegra194-p3509-0000+p3668-0000",
+   "model": "NVIDIA Jetson Xavier NX Developer Kit (SD-card)",
+   "soc": "tegra194",
+   "soc_family": "tegra194",
+   "vendor": "nvidia",
+   "compatible": [
+    "nvidia,p3509-0000+p3668-0000",
+    "nvidia,tegra194"
+   ],
+   "dts": "arch/arm64/boot/dts/nvidia/tegra194-p3509-0000+p3668-0000.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/nvidia/tegra194-p3509-0000+p3668-0000.dts?h=v7.3",
+   "first_tag": "v5.9",
+   "first_tag_exact": true,
+   "features": {
+    "gpu": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "pcie": {
+     "level": "described",
+     "since": "v6.3",
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ],
+      [
+       "v6.3",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb3": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/bus@0/ethernet@2490000/mdio/ethernet-phy@0",
+     "name": "ethernet-phy@0",
+     "compatible": "ethernet-phy-ieee802.3-c22",
+     "bus": "mdio",
+     "enabled": true,
+     "match": "id",
+     "driver_since": null,
+     "since": "v6.1"
+    },
+    {
+     "path": "/bus@0/i2c@3160000/eeprom@50",
+     "name": "eeprom@50",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/bus@0/i2c@3160000/eeprom@57",
+     "name": "eeprom@57",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/bus@0/i2c@c250000/power-sensor@40",
+     "name": "power-sensor@40",
+     "compatible": "ti,ina3221",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.9",
+     "since": "v6.9"
+    },
+    {
+     "path": "/bus@0/spi@3270000/flash@0",
+     "name": "flash@0",
+     "compatible": "jedec,spi-nor",
+     "bus": "spi",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown",
+    "why": "no_vendor"
+   },
+   "includes": [
+    "nvidia/tegra194-p3509-0000+p3668-0000.dts",
+    [
+     [
+      "nvidia/tegra194-p3668-0000.dtsi",
+      [
+       [
+        "nvidia/tegra194-p3668.dtsi",
+        [
+         [
+          "nvidia/tegra194.dtsi",
+          []
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "nvidia/tegra194-p3509-0000.dtsi",
+      []
+     ]
+    ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 4,
+      "node": "/bus@0/pcie@14160000"
+     },
+     {
+      "gen": null,
+      "lanes": 8,
+      "node": "/bus@0/pcie@141a0000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/bus@0/usb@3610000",
+      "role": null,
+      "speed": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "tegra194-p3509-0000+p3668-0001",
+   "model": "NVIDIA Jetson Xavier NX Developer Kit (eMMC)",
+   "soc": "tegra194",
+   "soc_family": "tegra194",
+   "vendor": "nvidia",
+   "compatible": [
+    "nvidia,p3509-0000+p3668-0001",
+    "nvidia,tegra194"
+   ],
+   "dts": "arch/arm64/boot/dts/nvidia/tegra194-p3509-0000+p3668-0001.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/nvidia/tegra194-p3509-0000+p3668-0001.dts?h=v7.3",
+   "first_tag": "v5.12",
+   "first_tag_exact": true,
+   "features": {
+    "gpu": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "pcie": {
+     "level": "described",
+     "since": "v6.3",
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ],
+      [
+       "v6.3",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb3": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/bus@0/ethernet@2490000/mdio/ethernet-phy@0",
+     "name": "ethernet-phy@0",
+     "compatible": "ethernet-phy-ieee802.3-c22",
+     "bus": "mdio",
+     "enabled": true,
+     "match": "id",
+     "driver_since": null,
+     "since": "v6.1"
+    },
+    {
+     "path": "/bus@0/i2c@3160000/eeprom@50",
+     "name": "eeprom@50",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/bus@0/i2c@3160000/eeprom@57",
+     "name": "eeprom@57",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/bus@0/i2c@c250000/power-sensor@40",
+     "name": "power-sensor@40",
+     "compatible": "ti,ina3221",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.9",
+     "since": "v6.9"
+    },
+    {
+     "path": "/bus@0/spi@3270000/flash@0",
+     "name": "flash@0",
+     "compatible": "jedec,spi-nor",
+     "bus": "spi",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown",
+    "why": "no_vendor"
+   },
+   "includes": [
+    "nvidia/tegra194-p3509-0000+p3668-0001.dts",
+    [
+     [
+      "nvidia/tegra194-p3668-0001.dtsi",
+      [
+       [
+        "nvidia/tegra194-p3668.dtsi",
+        [
+         [
+          "nvidia/tegra194.dtsi",
+          []
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "nvidia/tegra194-p3509-0000.dtsi",
+      []
+     ]
+    ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 4,
+      "node": "/bus@0/pcie@14160000"
+     },
+     {
+      "gen": null,
+      "lanes": 8,
+      "node": "/bus@0/pcie@141a0000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/bus@0/usb@3610000",
+      "role": null,
+      "speed": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "tegra210-p2371-0000",
+   "model": "NVIDIA Tegra210 P2371 (P2530/P2595) reference design",
+   "soc": "tegra210",
+   "soc_family": "tegra210",
+   "vendor": "nvidia",
+   "compatible": [
+    "nvidia,p2371-0000",
+    "nvidia,tegra210"
+   ],
+   "dts": "arch/arm64/boot/dts/nvidia/tegra210-p2371-0000.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/nvidia/tegra210-p2371-0000.dts?h=v7.3",
+   "first_tag": "v4.5",
+   "first_tag_exact": true,
+   "features": {
+    "dsi": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "dsia"
+      }
+     ]
+    },
+    "gpu": {
+     "level": "described",
+     "since": "v6.19",
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ],
+      [
+       "v6.19",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "sata": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/sata@70020000"
+      },
+      {
+       "kind": "disabled",
+       "node": "padctl"
+      }
+     ]
+    },
+    "usb3": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/usb@70090000"
+      },
+      {
+       "kind": "disabled",
+       "node": "padctl"
+      }
+     ]
+    },
+    "usb2": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/usb@7d000000"
+      }
+     ]
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown",
+    "why": "no_vendor"
+   },
+   "includes": [
+    "nvidia/tegra210-p2371-0000.dts",
+    [
+     [
+      "nvidia/tegra210-p2530.dtsi",
+      [
+       [
+        "nvidia/tegra210.dtsi",
+        [
+         [
+          "nvidia/tegra210-peripherals-opp.dtsi",
+          []
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "nvidia/tegra210-p2595.dtsi",
+      []
+     ]
+    ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
+  },
+  {
+   "id": "tegra210-p2371-2180",
+   "model": "NVIDIA Jetson TX1 Developer Kit",
+   "soc": "tegra210",
+   "soc_family": "tegra210",
+   "vendor": "nvidia",
+   "compatible": [
+    "nvidia,p2371-2180",
+    "nvidia,tegra210"
+   ],
+   "dts": "arch/arm64/boot/dts/nvidia/tegra210-p2371-2180.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/nvidia/tegra210-p2371-2180.dts?h=v7.3",
+   "first_tag": "v4.5",
+   "first_tag_exact": true,
+   "features": {
+    "dsi": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "gpu": {
+     "level": "described",
+     "since": "v6.16",
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ],
+      [
+       "v6.16",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "sata": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb3": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb2": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/usb@7d000000"
+      }
+     ]
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/i2c@7000c000/temperature-sensor@4c",
+     "name": "temperature-sensor@4c",
+     "compatible": "ti,tmp451",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.15",
+     "since": "v6.15"
+    },
+    {
+     "path": "/i2c@7000c400/backlight@2c",
+     "name": "backlight@2c",
+     "compatible": "ti,lp8557",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/i2c@7000c400/gpio@74",
+     "name": "gpio@74",
+     "compatible": "ti,tca9539",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/i2c@7000c400/gpio@77",
+     "name": "gpio@77",
+     "compatible": "ti,tca9539",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/i2c@7000c400/power-sensor@40",
+     "name": "power-sensor@40",
+     "compatible": "ti,ina3221",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.12",
+     "since": "v6.12"
+    },
+    {
+     "path": "/i2c@7000c400/power-sensor@42",
+     "name": "power-sensor@42",
+     "compatible": "ti,ina3221",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.12",
+     "since": "v6.12"
+    },
+    {
+     "path": "/i2c@7000c400/power-sensor@43",
+     "name": "power-sensor@43",
+     "compatible": "ti,ina3221",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.12",
+     "since": "v6.12"
+    },
+    {
+     "path": "/i2c@7000c500/eeprom@50",
+     "name": "eeprom@50",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/i2c@7000c500/eeprom@57",
+     "name": "eeprom@57",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/i2c@7000d000/pmic@3c",
+     "name": "pmic@3c",
+     "compatible": "maxim,max77620",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "none",
+     "driver_since": null,
+     "since": "v6.1"
+    },
+    {
+     "path": "/mmc@700b0200/wifi@1",
+     "name": "wifi@1",
+     "compatible": "brcm,bcm4354-fmac",
+     "bus": "mmc",
+     "enabled": true,
+     "match": "bus",
+     "driver_since": null,
+     "since": "v6.12"
+    },
+    {
+     "path": "/serial@70006300/bluetooth",
+     "name": "bluetooth",
+     "compatible": "brcm,bcm43540-bt",
+     "bus": "serial",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.12",
+     "since": "v6.12"
+    },
+    {
+     "path": "/usb@70090000/ethernet@1",
+     "name": "ethernet@1",
+     "compatible": "usb955,9ff",
+     "bus": "usb",
+     "enabled": true,
+     "match": "bus",
+     "driver_since": null,
+     "since": "v6.2"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown",
+    "why": "no_vendor"
+   },
+   "includes": [
+    "nvidia/tegra210-p2371-2180.dts",
+    [
+     [
+      "nvidia/tegra210-p2180.dtsi",
+      [
+       [
+        "nvidia/tegra210.dtsi",
+        [
+         [
+          "nvidia/tegra210-peripherals-opp.dtsi",
+          []
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "nvidia/tegra210-p2597.dtsi",
+      []
+     ]
+    ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/usb@70090000",
+      "role": null,
+      "speed": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "tegra210-p2571",
+   "model": "NVIDIA Tegra210 P2571 reference design",
+   "soc": "tegra210",
+   "soc_family": "tegra210",
+   "vendor": "nvidia",
+   "compatible": [
+    "nvidia,p2571",
+    "nvidia,tegra210"
+   ],
+   "dts": "arch/arm64/boot/dts/nvidia/tegra210-p2571.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/nvidia/tegra210-p2571.dts?h=v7.3",
+   "first_tag": "v4.5",
+   "first_tag_exact": true,
+   "features": {
+    "dsi": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "dsia"
+      }
+     ]
+    },
+    "gpu": {
+     "level": "described",
+     "since": "v6.19",
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ],
+      [
+       "v6.19",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "sata": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/sata@70020000"
+      },
+      {
+       "kind": "disabled",
+       "node": "padctl"
+      }
+     ]
+    },
+    "usb3": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/usb@70090000"
+      },
+      {
+       "kind": "disabled",
+       "node": "padctl"
+      }
+     ]
+    },
+    "usb2": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/usb@7d000000"
+      }
+     ]
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown",
+    "why": "no_vendor"
+   },
+   "includes": [
+    "nvidia/tegra210-p2571.dts",
+    [
+     [
+      "nvidia/tegra210-p2530.dtsi",
+      [
+       [
+        "nvidia/tegra210.dtsi",
+        [
+         [
+          "nvidia/tegra210-peripherals-opp.dtsi",
+          []
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
+  },
+  {
+   "id": "tegra210-p2894-0050-a08",
+   "model": "NVIDIA Shield TV",
+   "soc": "tegra210",
+   "soc_family": "tegra210",
+   "vendor": "nvidia",
+   "compatible": [
+    "nvidia,p2894-0050-a08",
+    "nvidia,darcy",
+    "nvidia,tegra210"
+   ],
+   "dts": "arch/arm64/boot/dts/nvidia/tegra210-p2894-0050-a08.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/nvidia/tegra210-p2894-0050-a08.dts?h=v7.3",
+   "first_tag": "v5.1",
+   "first_tag_exact": true,
+   "features": {
+    "dsi": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "dsia"
+      }
+     ]
+    },
+    "gpu": {
+     "level": "described",
+     "since": "v6.19",
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ],
+      [
+       "v6.19",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "sata": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/sata@70020000"
+      },
+      {
+       "kind": "disabled",
+       "node": "padctl"
+      }
+     ]
+    },
+    "usb3": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/usb@70090000"
+      },
+      {
+       "kind": "disabled",
+       "node": "padctl"
+      }
+     ]
+    },
+    "usb2": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/usb@7d000000"
+      }
+     ]
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/i2c@7000d000/pmic@3c",
+     "name": "pmic@3c",
+     "compatible": "maxim,max77620",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "none",
+     "driver_since": null,
+     "since": "v6.1"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown",
+    "why": "no_vendor"
+   },
+   "includes": [
+    "nvidia/tegra210-p2894-0050-a08.dts",
+    [
+     [
+      "nvidia/tegra210-p2894.dtsi",
+      [
+       [
+        "nvidia/tegra210.dtsi",
+        [
+         [
+          "nvidia/tegra210-peripherals-opp.dtsi",
+          []
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
+  },
+  {
+   "id": "tegra210-p3450-0000",
+   "model": "NVIDIA Jetson Nano Developer Kit",
+   "soc": "tegra210",
+   "soc_family": "tegra210",
+   "vendor": "nvidia",
+   "compatible": [
+    "nvidia,p3450-0000",
+    "nvidia,tegra210"
+   ],
+   "dts": "arch/arm64/boot/dts/nvidia/tegra210-p3450-0000.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/nvidia/tegra210-p3450-0000.dts?h=v7.3",
+   "first_tag": "v5.2",
+   "first_tag_exact": true,
+   "features": {
+    "dsi": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "dsia"
+      }
+     ]
+    },
+    "gpu": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "sata": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/sata@70020000"
+      }
+     ]
+    },
+    "usb3": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb2": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/usb@7d000000"
+      }
+     ]
+    },
+    "spi_flash": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/i2c@7000c500/eeprom@50",
+     "name": "eeprom@50",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/i2c@7000c500/eeprom@57",
+     "name": "eeprom@57",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    },
+    {
+     "path": "/i2c@7000d000/pmic@3c",
+     "name": "pmic@3c",
+     "compatible": "maxim,max77620",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "none",
+     "driver_since": null,
+     "since": "v6.1"
+    },
+    {
+     "path": "/spi@70410000/flash@0",
+     "name": "flash@0",
+     "compatible": "jedec,spi-nor",
+     "bus": "spi",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown",
+    "why": "no_vendor"
+   },
+   "includes": [
+    "nvidia/tegra210-p3450-0000.dts",
+    [
+     [
+      "nvidia/tegra210.dtsi",
+      [
+       [
+        "nvidia/tegra210-peripherals-opp.dtsi",
+        []
+       ]
+      ]
+     ]
+    ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/usb@70090000",
+      "role": null,
+      "speed": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "tegra210-p3541-0000",
+   "model": "NVIDIA Jetson Nano 2GB Developer Kit",
+   "soc": "tegra210",
+   "soc_family": "tegra210",
+   "vendor": "nvidia",
+   "compatible": [
+    "nvidia,p3541-0000",
+    "nvidia,p3450-0000",
+    "nvidia,tegra210"
+   ],
+   "dts": "arch/arm64/boot/dts/nvidia/tegra210-p3541-0000.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/nvidia/tegra210-p3541-0000.dts?h=v7.3",
+   "first_tag": "v6.19",
+   "first_tag_exact": true,
+   "features": {
+    "dsi": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.19",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "dsia"
+      }
+     ]
+    },
+    "gpu": {
+     "level": "described",
+     "since": "v6.19",
+     "changes": [
+      [
+       "v6.19",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "sata": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.19",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/sata@70020000"
+      }
+     ]
+    },
+    "usb3": {
+     "level": "described",
+     "since": "v6.19",
+     "changes": [
+      [
+       "v6.19",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb2": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.19",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/usb@7d000000"
+      }
+     ]
+    },
+    "spi_flash": {
+     "level": "described",
+     "since": "v6.19",
+     "changes": [
+      [
+       "v6.19",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.19",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "described",
+     "since": "v6.19",
+     "changes": [
+      [
+       "v6.19",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.19",
+     "changes": [
+      [
+       "v6.19",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/i2c@7000c500/eeprom@50",
+     "name": "eeprom@50",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.19",
+     "since": "v6.19"
+    },
+    {
+     "path": "/i2c@7000c500/eeprom@57",
+     "name": "eeprom@57",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.19",
+     "since": "v6.19"
+    },
+    {
+     "path": "/i2c@7000d000/pmic@3c",
+     "name": "pmic@3c",
+     "compatible": "maxim,max77620",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "none",
+     "driver_since": null,
+     "since": "v6.19"
+    },
+    {
+     "path": "/spi@70410000/flash@0",
+     "name": "flash@0",
+     "compatible": "jedec,spi-nor",
+     "bus": "spi",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.19",
+     "since": "v6.19"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown",
+    "why": "no_vendor"
+   },
+   "includes": [
+    "nvidia/tegra210-p3541-0000.dts",
+    [
+     [
+      "nvidia/tegra210-p3450-0000.dts",
+      [
+       [
+        "nvidia/tegra210.dtsi",
+        [
+         [
+          "nvidia/tegra210-peripherals-opp.dtsi",
+          []
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/usb@70090000",
+      "role": null,
+      "speed": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "tegra234-p3737-0000+p3701-0000",
+   "model": "NVIDIA Jetson AGX Orin Developer Kit",
+   "soc": "tegra234",
+   "soc_family": "tegra234",
+   "vendor": "nvidia",
+   "compatible": [
+    "nvidia,p3737-0000+p3701-0000",
+    "nvidia,p3701-0000",
+    "nvidia,tegra234"
+   ],
+   "dts": "arch/arm64/boot/dts/nvidia/tegra234-p3737-0000+p3701-0000.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/nvidia/tegra234-p3737-0000+p3701-0000.dts?h=v7.3",
+   "first_tag": "v5.17",
+   "first_tag_exact": true,
+   "features": {
+    "gpu": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ],
+      [
+       "v6.2",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/bus@0/host1x@13e00000/nvdec@15480000"
+      }
+     ]
+    },
+    "ethernet": {
+     "level": "described",
+     "since": "v6.2",
+     "changes": [
+      [
+       "v6.1",
+       "partial"
+      ],
+      [
+       "v6.2",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "pcie": {
+     "level": "described",
+     "since": "v6.3",
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ],
+      [
+       "v6.3",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb3": {
+     "level": "described",
+     "since": "v6.3",
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ],
+      [
+       "v6.3",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "described",
+     "since": "v6.4",
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ],
+      [
+       "v6.4",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.5",
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ],
+      [
+       "v6.5",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/bus@0/ethernet@6800000/mdio/phy@0",
+     "name": "phy@0",
+     "compatible": "ethernet-phy-ieee802.3-c45",
+     "bus": "mdio",
+     "enabled": true,
+     "match": "none",
+     "driver_since": null,
+     "since": "v6.1"
+    },
+    {
+     "path": "/bus@0/i2c@3160000/eeprom@50",
+     "name": "eeprom@50",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.3",
+     "since": "v6.3"
+    },
+    {
+     "path": "/bus@0/i2c@3160000/eeprom@56",
+     "name": "eeprom@56",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.3",
+     "since": "v6.3"
+    },
+    {
+     "path": "/bus@0/i2c@31e0000/audio-codec@1c",
+     "name": "audio-codec@1c",
+     "compatible": "realtek,rt5640",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.4",
+     "since": "v6.4"
+    },
+    {
+     "path": "/bus@0/i2c@c240000/power-sensor@40",
+     "name": "power-sensor@40",
+     "compatible": "ti,ina3221",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.7",
+     "since": "v6.7"
+    },
+    {
+     "path": "/bus@0/i2c@c240000/power-sensor@41",
+     "name": "power-sensor@41",
+     "compatible": "ti,ina3221",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.7",
+     "since": "v6.7"
+    },
+    {
+     "path": "/bus@0/i2c@c240000/typec@8",
+     "name": "typec@8",
+     "compatible": "cypress,cypd4226",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.4",
+     "since": "v6.4"
+    },
+    {
+     "path": "/bus@0/spi@3270000/flash@0",
+     "name": "flash@0",
+     "compatible": "jedec,spi-nor",
+     "bus": "spi",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.1",
+     "since": "v6.1"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown",
+    "why": "no_vendor"
+   },
+   "includes": [
+    "nvidia/tegra234-p3737-0000+p3701-0000.dts",
+    [
+     [
+      "nvidia/tegra234-p3701-0000.dtsi",
+      [
+       [
+        "nvidia/tegra234-p3701.dtsi",
+        [
+         [
+          "nvidia/tegra234.dtsi",
+          []
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "nvidia/tegra234-p3737-0000+p3701.dtsi",
+      []
+     ]
+    ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 10000,
+      "mode": "10gbase-r",
+      "node": "/bus@0/ethernet@6800000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/bus@0/pcie@14100000"
+     },
+     {
+      "gen": null,
+      "lanes": 4,
+      "node": "/bus@0/pcie@14160000"
+     },
+     {
+      "gen": null,
+      "lanes": 8,
+      "node": "/bus@0/pcie@141a0000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/bus@0/usb@3610000",
+      "role": null,
+      "speed": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "tegra234-p3737-0000+p3701-0008",
+   "model": "NVIDIA Jetson AGX Orin Developer Kit",
+   "soc": "tegra234",
+   "soc_family": "tegra234",
+   "vendor": "nvidia",
+   "compatible": [
+    "nvidia,p3737-0000+p3701-0008",
+    "nvidia,p3701-0008",
+    "nvidia,tegra234"
+   ],
+   "dts": "arch/arm64/boot/dts/nvidia/tegra234-p3737-0000+p3701-0008.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/nvidia/tegra234-p3737-0000+p3701-0008.dts?h=v7.3",
+   "first_tag": "v6.13",
+   "first_tag_exact": true,
+   "features": {
+    "gpu": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.13",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/bus@0/host1x@13e00000/nvdec@15480000"
+      }
+     ]
+    },
+    "ethernet": {
+     "level": "described",
+     "since": "v6.13",
+     "changes": [
+      [
+       "v6.13",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "pcie": {
+     "level": "described",
+     "since": "v6.13",
+     "changes": [
+      [
+       "v6.13",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb3": {
+     "level": "described",
+     "since": "v6.13",
+     "changes": [
+      [
+       "v6.13",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "described",
+     "since": "v6.13",
+     "changes": [
+      [
+       "v6.13",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "described",
+     "since": "v6.13",
+     "changes": [
+      [
+       "v6.13",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "described",
+     "since": "v6.13",
+     "changes": [
+      [
+       "v6.13",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.13",
+     "changes": [
+      [
+       "v6.13",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/bus@0/ethernet@6800000/mdio/phy@0",
+     "name": "phy@0",
+     "compatible": "ethernet-phy-ieee802.3-c45",
+     "bus": "mdio",
+     "enabled": true,
+     "match": "none",
+     "driver_since": null,
+     "since": "v6.13"
+    },
+    {
+     "path": "/bus@0/i2c@3160000/eeprom@50",
+     "name": "eeprom@50",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.13",
+     "since": "v6.13"
+    },
+    {
+     "path": "/bus@0/i2c@3160000/eeprom@56",
+     "name": "eeprom@56",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.13",
+     "since": "v6.13"
+    },
+    {
+     "path": "/bus@0/i2c@31e0000/audio-codec@1c",
+     "name": "audio-codec@1c",
+     "compatible": "realtek,rt5640",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.13",
+     "since": "v6.13"
+    },
+    {
+     "path": "/bus@0/i2c@c240000/power-sensor@40",
+     "name": "power-sensor@40",
+     "compatible": "ti,ina3221",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.13",
+     "since": "v6.13"
+    },
+    {
+     "path": "/bus@0/i2c@c240000/power-sensor@41",
+     "name": "power-sensor@41",
+     "compatible": "ti,ina3221",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.13",
+     "since": "v6.13"
+    },
+    {
+     "path": "/bus@0/i2c@c240000/typec@8",
+     "name": "typec@8",
+     "compatible": "cypress,cypd4226",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.13",
+     "since": "v6.13"
+    },
+    {
+     "path": "/bus@0/spi@3270000/flash@0",
+     "name": "flash@0",
+     "compatible": "jedec,spi-nor",
+     "bus": "spi",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.13",
+     "since": "v6.13"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown",
+    "why": "no_vendor"
+   },
+   "includes": [
+    "nvidia/tegra234-p3737-0000+p3701-0008.dts",
+    [
+     [
+      "nvidia/tegra234-p3701-0008.dtsi",
+      [
+       [
+        "nvidia/tegra234-p3701.dtsi",
+        [
+         [
+          "nvidia/tegra234.dtsi",
+          []
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "nvidia/tegra234-p3737-0000+p3701.dtsi",
+      []
+     ]
+    ]
+   ],
+   "io": {
+    "ethernet": [
+     {
+      "mbps": 10000,
+      "mode": "10gbase-r",
+      "node": "/bus@0/ethernet@6800000"
+     }
+    ],
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/bus@0/pcie@14100000"
+     },
+     {
+      "gen": null,
+      "lanes": 4,
+      "node": "/bus@0/pcie@14160000"
+     },
+     {
+      "gen": null,
+      "lanes": 8,
+      "node": "/bus@0/pcie@141a0000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/bus@0/usb@3610000",
+      "role": null,
+      "speed": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "tegra234-p3740-0002+p3701-0008",
+   "model": "NVIDIA IGX Orin Development Kit",
+   "soc": "tegra234",
+   "soc_family": "tegra234",
+   "vendor": "nvidia",
+   "compatible": [
+    "nvidia,p3740-0002+p3701-0008",
+    "nvidia,p3701-0008",
+    "nvidia,tegra234"
+   ],
+   "dts": "arch/arm64/boot/dts/nvidia/tegra234-p3740-0002+p3701-0008.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/nvidia/tegra234-p3740-0002+p3701-0008.dts?h=v7.3",
+   "first_tag": "v6.5",
+   "first_tag_exact": true,
+   "features": {
+    "gpu": {
+     "level": "described",
+     "since": "v6.5",
+     "changes": [
+      [
+       "v6.5",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "ethernet": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.5",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/bus@0/ethernet@6800000"
+      }
+     ]
+    },
+    "pcie": {
+     "level": "described",
+     "since": "v6.5",
+     "changes": [
+      [
+       "v6.5",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb3": {
+     "level": "described",
+     "since": "v6.5",
+     "changes": [
+      [
+       "v6.5",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "described",
+     "since": "v6.5",
+     "changes": [
+      [
+       "v6.5",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.5",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "described",
+     "since": "v6.5",
+     "changes": [
+      [
+       "v6.5",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.5",
+     "changes": [
+      [
+       "v6.5",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/bus@0/i2c@3160000/eeprom@50",
+     "name": "eeprom@50",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.5",
+     "since": "v6.5"
+    },
+    {
+     "path": "/bus@0/i2c@31c0000/audio-codec@1c",
+     "name": "audio-codec@1c",
+     "compatible": "realtek,rt5640",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.6",
+     "since": "v6.6"
+    },
+    {
+     "path": "/bus@0/i2c@31c0000/eeprom@55",
+     "name": "eeprom@55",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.5",
+     "since": "v6.5"
+    },
+    {
+     "path": "/bus@0/i2c@c240000/power-sensor@40",
+     "name": "power-sensor@40",
+     "compatible": "ti,ina3221",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.7",
+     "since": "v6.7"
+    },
+    {
+     "path": "/bus@0/i2c@c240000/power-sensor@41",
+     "name": "power-sensor@41",
+     "compatible": "ti,ina3221",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.7",
+     "since": "v6.7"
+    },
+    {
+     "path": "/bus@0/i2c@c250000/power-sensor@41",
+     "name": "power-sensor@41",
+     "compatible": "ti,ina3221",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.7",
+     "since": "v6.7"
+    },
+    {
+     "path": "/bus@0/i2c@c250000/power-sensor@44",
+     "name": "power-sensor@44",
+     "compatible": "ti,ina219",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.7",
+     "since": "v6.7"
+    },
+    {
+     "path": "/bus@0/spi@3270000/flash@0",
+     "name": "flash@0",
+     "compatible": "jedec,spi-nor",
+     "bus": "spi",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.5",
+     "since": "v6.5"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown",
+    "why": "no_vendor"
+   },
+   "includes": [
+    "nvidia/tegra234-p3740-0002+p3701-0008.dts",
+    [
+     [
+      "nvidia/tegra234-p3701-0008.dtsi",
+      [
+       [
+        "nvidia/tegra234-p3701.dtsi",
+        [
+         [
+          "nvidia/tegra234.dtsi",
+          []
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 4,
+      "node": "/bus@0/pcie@140e0000"
+     },
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/bus@0/pcie@14100000"
+     },
+     {
+      "gen": null,
+      "lanes": 4,
+      "node": "/bus@0/pcie@14160000"
+     },
+     {
+      "gen": null,
+      "lanes": 8,
+      "node": "/bus@0/pcie@141a0000"
+     },
+     {
+      "gen": null,
+      "lanes": 8,
+      "node": "/bus@0/pcie@141e0000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/bus@0/usb@3610000",
+      "role": null,
+      "speed": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "tegra234-p3768-0000+p3767-0000",
+   "model": "NVIDIA Jetson Orin NX Engineering Reference Developer Kit",
+   "soc": "tegra234",
+   "soc_family": "tegra234",
+   "vendor": "nvidia",
+   "compatible": [
+    "nvidia,p3768-0000+p3767-0000",
+    "nvidia,p3767-0000",
+    "nvidia,tegra234"
+   ],
+   "dts": "arch/arm64/boot/dts/nvidia/tegra234-p3768-0000+p3767-0000.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/nvidia/tegra234-p3768-0000+p3767-0000.dts?h=v7.3",
+   "first_tag": "v6.4",
+   "first_tag_exact": true,
+   "features": {
+    "gpu": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.4",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/bus@0/host1x@13e00000/nvdec@15480000"
+      }
+     ]
+    },
+    "ethernet": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.4",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/bus@0/ethernet@6800000"
+      }
+     ]
+    },
+    "pcie": {
+     "level": "described",
+     "since": "v6.4",
+     "changes": [
+      [
+       "v6.4",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb3": {
+     "level": "described",
+     "since": "v6.4",
+     "changes": [
+      [
+       "v6.4",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "described",
+     "since": "v6.4",
+     "changes": [
+      [
+       "v6.4",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.4",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "described",
+     "since": "v6.4",
+     "changes": [
+      [
+       "v6.4",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.5",
+     "changes": [
+      [
+       "v6.4",
+       "absent"
+      ],
+      [
+       "v6.5",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/bus@0/i2c@3160000/eeprom@50",
+     "name": "eeprom@50",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.4",
+     "since": "v6.4"
+    },
+    {
+     "path": "/bus@0/i2c@3160000/eeprom@57",
+     "name": "eeprom@57",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.4",
+     "since": "v6.4"
+    },
+    {
+     "path": "/bus@0/i2c@c240000/power-sensor@40",
+     "name": "power-sensor@40",
+     "compatible": "ti,ina3221",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.7",
+     "since": "v6.7"
+    },
+    {
+     "path": "/bus@0/spi@3270000/flash@0",
+     "name": "flash@0",
+     "compatible": "jedec,spi-nor",
+     "bus": "spi",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.4",
+     "since": "v6.4"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown",
+    "why": "no_vendor"
+   },
+   "includes": [
+    "nvidia/tegra234-p3768-0000+p3767-0000.dts",
+    [
+     [
+      "nvidia/tegra234-p3768-0000+p3767.dtsi",
+      [
+       [
+        "nvidia/tegra234-p3767.dtsi",
+        [
+         [
+          "nvidia/tegra234.dtsi",
+          []
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/bus@0/pcie@140a0000"
+     },
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/bus@0/pcie@14100000"
+     },
+     {
+      "gen": null,
+      "lanes": 4,
+      "node": "/bus@0/pcie@14160000"
+     },
+     {
+      "gen": null,
+      "lanes": 8,
+      "node": "/bus@0/pcie@141e0000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/bus@0/usb@3610000",
+      "role": null,
+      "speed": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "tegra234-p3768-0000+p3767-0005",
+   "model": "NVIDIA Jetson Orin Nano Developer Kit",
+   "soc": "tegra234",
+   "soc_family": "tegra234",
+   "vendor": "nvidia",
+   "compatible": [
+    "nvidia,p3768-0000+p3767-0005",
+    "nvidia,p3767-0005",
+    "nvidia,tegra234"
+   ],
+   "dts": "arch/arm64/boot/dts/nvidia/tegra234-p3768-0000+p3767-0005.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/nvidia/tegra234-p3768-0000+p3767-0005.dts?h=v7.3",
+   "first_tag": "v6.5",
+   "first_tag_exact": true,
+   "features": {
+    "gpu": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.5",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/bus@0/host1x@13e00000/nvdec@15480000"
+      }
+     ]
+    },
+    "ethernet": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.5",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/bus@0/ethernet@6800000"
+      }
+     ]
+    },
+    "pcie": {
+     "level": "described",
+     "since": "v6.5",
+     "changes": [
+      [
+       "v6.5",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usb3": {
+     "level": "described",
+     "since": "v6.5",
+     "changes": [
+      [
+       "v6.5",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "described",
+     "since": "v6.5",
+     "changes": [
+      [
+       "v6.5",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.5",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "described",
+     "since": "v6.5",
+     "changes": [
+      [
+       "v6.5",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.5",
+     "changes": [
+      [
+       "v6.5",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [
+    {
+     "path": "/bus@0/i2c@3160000/eeprom@50",
+     "name": "eeprom@50",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.5",
+     "since": "v6.5"
+    },
+    {
+     "path": "/bus@0/i2c@3160000/eeprom@57",
+     "name": "eeprom@57",
+     "compatible": "atmel,24c02",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.5",
+     "since": "v6.5"
+    },
+    {
+     "path": "/bus@0/i2c@c240000/power-sensor@40",
+     "name": "power-sensor@40",
+     "compatible": "ti,ina3221",
+     "bus": "i2c",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.7",
+     "since": "v6.7"
+    },
+    {
+     "path": "/bus@0/spi@3270000/flash@0",
+     "name": "flash@0",
+     "compatible": "jedec,spi-nor",
+     "bus": "spi",
+     "enabled": true,
+     "match": "driver",
+     "driver_since": "v6.5",
+     "since": "v6.5"
+    }
+   ],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown",
+    "why": "no_vendor"
+   },
+   "includes": [
+    "nvidia/tegra234-p3768-0000+p3767-0005.dts",
+    [
+     [
+      "nvidia/tegra234-p3768-0000+p3767.dtsi",
+      [
+       [
+        "nvidia/tegra234-p3767.dtsi",
+        [
+         [
+          "nvidia/tegra234.dtsi",
+          []
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/bus@0/pcie@140a0000"
+     },
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/bus@0/pcie@14100000"
+     },
+     {
+      "gen": null,
+      "lanes": 4,
+      "node": "/bus@0/pcie@14160000"
+     },
+     {
+      "gen": null,
+      "lanes": 8,
+      "node": "/bus@0/pcie@141e0000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/bus@0/usb@3610000",
+      "role": null,
+      "speed": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "tegra234-sim-vdk",
+   "model": "NVIDIA Tegra234 VDK",
+   "soc": "tegra234",
+   "soc_family": "tegra234",
+   "vendor": "nvidia",
+   "compatible": [
+    "nvidia,tegra234-vdk",
+    "nvidia,tegra234"
+   ],
+   "dts": "arch/arm64/boot/dts/nvidia/tegra234-sim-vdk.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/nvidia/tegra234-sim-vdk.dts?h=v7.3",
+   "first_tag": "v5.10",
+   "first_tag_exact": true,
+   "features": {
+    "gpu": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ],
+      [
+       "v6.2",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/bus@0/host1x@13e00000/nvdec@15480000"
+      }
+     ]
+    },
+    "ethernet": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/bus@0/ethernet@6800000"
+      }
+     ]
+    },
+    "pcie": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ],
+      [
+       "v6.3",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/bus@0/pcie@140a0000"
+      }
+     ]
+    },
+    "usb3": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ],
+      [
+       "v6.3",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/bus@0/usb@3610000"
+      },
+      {
+       "kind": "disabled",
+       "node": "xusb_padctl"
+      }
+     ]
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.5",
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ],
+      [
+       "v6.5",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown",
+    "why": "no_vendor"
+   },
+   "includes": [
+    "nvidia/tegra234-sim-vdk.dts",
+    [
+     [
+      "nvidia/tegra234.dtsi",
+      []
+     ]
+    ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
+  },
+  {
+   "id": "tegra264-p3971-0089+p3834-0008",
+   "model": "NVIDIA P3971-0089+P3834-0008 Engineering Reference Platform",
+   "soc": "tegra264",
+   "soc_family": "tegra264",
+   "vendor": "nvidia",
+   "compatible": [
+    "nvidia,p3971-0089+p3834-0008",
+    "nvidia,p3834-0008",
+    "nvidia,tegra264"
+   ],
+   "dts": "arch/arm64/boot/dts/nvidia/tegra264-p3971-0089+p3834-0008.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/nvidia/tegra264-p3971-0089+p3834-0008.dts?h=v7.3",
+   "first_tag": "v6.17",
+   "first_tag_exact": true,
+   "features": {
+    "pcie": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.17",
+       "absent"
+      ],
+      [
+       "v7.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/bus@8100000000/pci@c000000"
+      }
+     ]
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.17",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v6.17",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.17",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/bus@0/rtc@c2c0000"
+      }
+     ]
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v6.17",
+     "changes": [
+      [
+       "v6.17",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown",
+    "why": "no_vendor"
+   },
+   "includes": [
+    "nvidia/tegra264-p3971-0089+p3834-0008.dts",
+    [
+     [
+      "nvidia/tegra264-p3834-0008.dtsi",
+      [
+       [
+        "nvidia/tegra264-p3834.dtsi",
+        [
+         [
+          "nvidia/tegra264.dtsi",
+          []
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "nvidia/tegra264-p3971-0089+p3834.dtsi",
+      [
+       [
+        "nvidia/tegra264-p3971-0089.dtsi",
+        [
+         [
+          "nvidia/tegra264-p3971.dtsi",
+          []
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [],
+    "usb3": []
+   }
+  },
+  {
+   "id": "tegra264-p4071-0000+p3834-0008",
+   "model": "NVIDIA Jetson AGX Thor Developer Kit",
+   "soc": "tegra264",
+   "soc_family": "tegra264",
+   "vendor": "nvidia",
+   "compatible": [
+    "nvidia,p4071-0000+p3834-0008",
+    "nvidia,p3834-0008",
+    "nvidia,tegra264"
+   ],
+   "dts": "arch/arm64/boot/dts/nvidia/tegra264-p4071-0000+p3834-0008.dts",
+   "dts_url": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/nvidia/tegra264-p4071-0000+p3834-0008.dts?h=v7.3",
+   "first_tag": "v7.1",
+   "first_tag_exact": true,
+   "features": {
+    "pcie": {
+     "level": "described",
+     "since": "v7.3",
+     "changes": [
+      [
+       "v7.1",
+       "disabled"
+      ],
+      [
+       "v7.2",
+       "partial"
+      ],
+      [
+       "v7.3",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "spi_flash": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v7.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "usbc_pd": {
+     "level": "absent",
+     "since": null,
+     "changes": [
+      [
+       "v7.1",
+       "absent"
+      ]
+     ],
+     "problems": []
+    },
+    "rtc": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v7.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "/bus@0/rtc@c2c0000"
+      }
+     ]
+    },
+    "thermal": {
+     "level": "described",
+     "since": "v7.1",
+     "changes": [
+      [
+       "v7.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    }
+   },
+   "peripherals": [],
+   "armbian": [],
+   "coverage": {
+    "state": "unknown",
+    "why": "no_vendor"
+   },
+   "includes": [
+    "nvidia/tegra264-p4071-0000+p3834-0008.dts",
+    [
+     [
+      "nvidia/tegra264-p3834-0008.dtsi",
+      [
+       [
+        "nvidia/tegra264-p3834.dtsi",
+        [
+         [
+          "nvidia/tegra264.dtsi",
+          []
+         ]
+        ]
+       ]
+      ]
+     ],
+     [
+      "nvidia/tegra264-p4071-0000+p3834.dtsi",
+      []
+     ]
+    ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/bus@a800000000/pci@8420000"
+     },
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/bus@a800000000/pci@8480000"
+     }
+    ],
     "usb2": [],
     "usb3": []
    }
