@@ -25,7 +25,7 @@ features:
   name: Video decode
   name_zh: 视频解码
   board_node:
-    compatible_re: -video-engine$
+    compatible_re: -video-engine$|-vpu-g2$
   flags:
   - needs_userspace
 - id: ethernet
@@ -44,9 +44,17 @@ features:
   name_zh: USB 2 主机
   any_of:
   - - ehci3
+    - ohci3
     - usb2phy
   - - ehci0
+    - ohci0
     - usb2phy
+- id: usb_otg
+  name: USB OTG
+  name_zh: USB OTG
+  requires:
+  - usb2otg
+  - usb2phy
 - id: emmc
   name: eMMC
   name_zh: eMMC

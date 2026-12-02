@@ -25,13 +25,23 @@ features:
   name_zh: USB 2 主机
   any_of:
   - - ehci1
+    - ohci1
     - usbphy
   - - ehci2
+    - ohci2
     - usbphy
   - - ehci3
+    - ohci3
     - usbphy
   - - ehci0
+    - ohci0
     - usbphy
+- id: usb_otg
+  name: USB OTG
+  name_zh: USB OTG
+  requires:
+  - usbotg
+  - usbphy
 - id: emmc
   name: eMMC
   name_zh: eMMC

@@ -36,6 +36,11 @@ features:
     compatible_re: -video-engine$
   flags:
   - needs_userspace
+- id: camera
+  name: Camera (MIPI CSI)
+  name_zh: 摄像头 (MIPI CSI)
+  requires:
+  - csi
 - id: ethernet
   name: Ethernet (SoC EMAC)
   name_zh: 以太网 (SoC EMAC)
@@ -46,9 +51,17 @@ features:
   name_zh: USB 2 主机
   any_of:
   - - ehci1
+    - ohci1
     - usbphy
   - - ehci0
+    - ohci0
     - usbphy
+- id: usb_otg
+  name: USB OTG
+  name_zh: USB OTG
+  requires:
+  - usb_otg
+  - usbphy
 - id: emmc
   name: eMMC
   name_zh: eMMC
