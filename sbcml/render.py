@@ -65,7 +65,7 @@ T = {
         "json_button": "Download boards.json",
         "filter_soc": "SoC", "filter_vendor": "Vendor", "filter_armbian": "Armbian support", "filter_search": "Search",
         "filter_openwrt": "OpenWrt", "openwrt_yes": "Built by OpenWrt", "openwrt_no": "Not built by OpenWrt",
-        "filter_cover": "Mainline covers Armbian", "cover_opts": {"covers": "Covers", "missing": "Missing features", "unknown": "Cannot say"},
+        "filter_cover": "Mainline covers Armbian", "cover_opts": {"covers": "Covers", "missing": "Missing features", "unknown": "Vendor and upstream apart"},
         "cov_term": "Mainline covers Armbian",
         "ow": "OpenWrt", "ow_note": "OpenWrt devices (its main branch, the snapshot builds) that build this board's mainline tree, as OpenWrt's image definitions name it.",
         "ow_cols": ["Device", "Target", "Kernel", "Device tree"], "ow_own": "OpenWrt's own copy", "ow_mainline": "mainline",
@@ -141,13 +141,13 @@ T = {
         "spec_cores": "{n} cores", "spec_boards": "{n} boards",
         "m_cover": "Mainline covers Armbian",
         "m_cover_body": ["A board gets this when every feature that any Armbian branch (edge, current, vendor) describes for it is also described in mainline at the latest release. Mainline describing more than Armbian is not a difference: the question is whether mainline alone gives everything Armbian does.",
-                         "It is said only where Armbian builds a vendor kernel for the board that describes at least {n} features: the vendor tree is what shows which hardware the board has. Without one the page says it cannot tell. A board both sides describe little for does not get it.",
+                         "It is said only where Armbian builds a vendor kernel for the board that describes at least {n} features: the vendor tree is what shows which hardware the board has. Without one the page says “Vendor and upstream apart”: the vendor kernel and mainline go their own ways, and Armbian has nothing to hold mainline against. A board both sides describe little for does not get it.",
                          "Where mainline lacks something, the page lists each feature and the branch it is in. Only device tree nodes and in-tree drivers are checked; Armbian's patches to the drivers' code are not seen."],
         "cov_yes": "Yes: every feature Armbian {branches} describes is also described in mainline {tag}.",
         "cov_no": "Not yet. Mainline {tag} still lacks: {items}.",
         "cov_item": "{feature} (only in {branches})",
-        "cov_unknown": "Cannot say: Armbian has no vendor kernel for this board, so what hardware it has is not known.",
-        "cov_too_few": "Cannot say: Armbian's vendor tree for this board describes fewer than {n} features, too few to show what hardware it has.",
+        "cov_unknown": "Vendor and upstream apart: Armbian has no vendor kernel for this board, so there is nothing to hold mainline against.",
+        "cov_too_few": "Armbian's vendor tree for this board describes fewer than {n} features, too few to hold mainline against.",
         "cov_scope": "Checks device tree nodes and drivers only; Armbian's patches to driver code are not seen.",
         "clear_filters": "Clear all filters", "remove_filter": "Remove filter",
         "sort_label": "Sort",
@@ -333,7 +333,7 @@ T = {
         "json_button": "下载 boards.json",
         "filter_soc": "SoC", "filter_vendor": "厂商", "filter_armbian": "Armbian 支持", "filter_search": "搜索",
         "filter_openwrt": "OpenWrt", "openwrt_yes": "OpenWrt 支持", "openwrt_no": "OpenWrt 不支持",
-        "filter_cover": "主线覆盖 Armbian", "cover_opts": {"covers": "已覆盖", "missing": "还差功能", "unknown": "无法判断"},
+        "filter_cover": "主线覆盖 Armbian", "cover_opts": {"covers": "已覆盖", "missing": "还差功能", "unknown": "厂商与上游各自维护"},
         "cov_term": "主线覆盖 Armbian",
         "ow": "OpenWrt", "ow_note": "OpenWrt（主分支，即快照版本）里编译这块板子主线设备树的设备，依据是 OpenWrt 的镜像定义写的设备树名。",
         "ow_cols": ["设备", "平台", "内核", "设备树"], "ow_own": "OpenWrt 自己的一份", "ow_mainline": "主线",
@@ -409,13 +409,13 @@ T = {
         "spec_cores": "{n} 核", "spec_boards": "{n} 块板子",
         "m_cover": "主线覆盖 Armbian",
         "m_cover_body": ["Armbian 任一分支（edge、current、vendor）为这块板判为“已描述”的每个功能，在最新主线里也是“已描述”，就算主线覆盖 Armbian。主线比 Armbian 多出来的功能不算不一致：要回答的是只用主线能不能得到 Armbian 给的全部。",
-                         "只有 Armbian 为这块板打包了 vendor 内核、且 vendor 设备树至少描述了 {n} 个功能时才下这个结论：vendor 设备树说明板子实际有哪些硬件。没有的话页面写“无法判断”。两边都几乎什么都没描述的板子拿不到它。",
+                         "只有 Armbian 为这块板打包了 vendor 内核、且 vendor 设备树至少描述了 {n} 个功能时才下这个结论：vendor 设备树说明板子实际有哪些硬件。没有的话页面写“厂商与上游各自维护”：vendor 内核和主线各走各的，Armbian 里没有可以拿来对照的。两边都几乎什么都没描述的板子拿不到它。",
                          "主线还差的时候，页面逐项列出缺的功能和它在哪个分支里有。只检查设备树节点和内核自带的驱动，看不到 Armbian 对驱动代码本身打的补丁。"],
         "cov_yes": "是：Armbian {branches} 里已描述的功能，主线 {tag} 全都已描述。",
         "cov_no": "还没有。主线 {tag} 还差：{items}。",
         "cov_item": "{feature}（只在 {branches} 里有）",
-        "cov_unknown": "无法判断：Armbian 没有这块板的 vendor 内核可以对照，不知道板子实际有哪些硬件。",
-        "cov_too_few": "无法判断：Armbian 这块板的 vendor 设备树描述的功能不到 {n} 个，不足以说明板子有哪些硬件。",
+        "cov_unknown": "厂商与上游各自维护：Armbian 没有这块板的 vendor 内核，没有能和主线对照的。",
+        "cov_too_few": "Armbian 这块板的 vendor 设备树描述的功能不到 {n} 个，太少，没法拿来和主线对照。",
         "cov_scope": "只检查设备树节点和驱动在不在，看不到 Armbian 对驱动代码本身打的补丁。",
         "clear_filters": "清除全部筛选", "remove_filter": "移除筛选",
         "sort_label": "排序",
@@ -660,6 +660,8 @@ FINDER_NEEDS = [
 # Armbian's photo cache has gone down whole (502 on every path, 2026-12-03):
 # the same photo from the repository it is made from, full size, and if that
 # fails too the photo is left out rather than shown broken
+MAINLINE_GIT = "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git"
+NEXT_GIT = "https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git"
 ARMBIAN_BLOB = "https://github.com/armbian/build/blob/{rev}/patch/kernel/{path}"
 OPENWRT_BLOB = "https://github.com/openwrt/openwrt/blob/{rev}/target/linux/{path}"
 PHOTO_SOURCE = "https://raw.githubusercontent.com/armbian/armbian.github.io/main/board-images/{name}"
@@ -2071,7 +2073,7 @@ class Site:
             return ""
         order = {"release": 0, "next": 1, "list": 2, "none": 3}
 
-        def status(st, p_subject):
+        def status(st, p_subject, p_files=()):
             w = st.get("where")
 
             def link(text, url):
@@ -2079,7 +2081,14 @@ class Site:
             if w in ("release", "next"):
                 if st.get("how") == "list":  # the list's version is in, Armbian's copy no longer applies as is
                     return link(t["pt_" + w + "_list"].format(tag=st["tag"], v=st.get("version") or 1), st.get("url"))
-                return e(t[f"pt_{w}_file" if st.get("how") == "file" else f"pt_{w}"].format(tag=st["tag"]))
+                repo = NEXT_GIT if w == "next" else MAINLINE_GIT
+                if st.get("how") == "file":  # the file as that tree has it
+                    url = f'{repo}/tree/arch/arm64/boot/dts/{p_files[0]}?h={st["tag"]}' if p_files else None
+                    return link(t[f"pt_{w}_file"].format(tag=st["tag"]), url)
+                # the commit, by its title in the tree's log at that tag
+                q = re.sub(r"^(\[[^\]]*\]\s*)+", "", p_subject).strip()  # not Armbian's [PATCH 129/135]
+                url = f'{repo}/log/?h={st["tag"]}&qt=grep&q={urllib.parse.quote(q)}' if q else None
+                return link(t[f"pt_{w}"].format(tag=st["tag"]), url)
             if w == "list":
                 # first line: where the patch stands now, in the series' newest
                 # version when it is there; second: how that differs from the
@@ -2121,7 +2130,7 @@ class Site:
         rows = "".join(
             f'<tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" data-label="{e(t["pt_cols"][0])}">{name(p)}</td>'
             f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["pt_cols"][1])}">{"<br>".join(f'<span class="nowrap">{e(x)}</span>' for x in p["branches"])}</td>'
-            f'<td class="pf-v6-c-table__td" data-label="{e(t["pt_cols"][2])}">{status(p["status"], p["subject"])}</td></tr>'
+            f'<td class="pf-v6-c-table__td" data-label="{e(t["pt_cols"][2])}">{status(p["status"], p["subject"], p.get("files") or ())}</td></tr>'
             for p in sorted(ps, key=lambda p: (order.get(p["status"].get("where"), 9), (p["subject"] or p.get("file") or "").lower())))
         cols = t["opt_cols"] if ow else t["pt_cols"]
         th = "".join(f'<th class="pf-v6-c-table__th" scope="col">{e(c)}</th>' for c in cols)
