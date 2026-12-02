@@ -1,6 +1,6 @@
 {
  "next": {
-  "tag": "next-20261201",
+  "tag": "next-20261202",
   "boards": {
    "sun50i-h5-orangepi-zero-plus2": [
     {
@@ -313,6 +313,12 @@
     "dts": "freescale/imx93-toradex-osm-dev.dts"
    },
    {
+    "id": "imx937-frdm",
+    "model": "NXP i.MX937 FRDM board",
+    "soc_family": "imx952",
+    "dts": "freescale/imx937-frdm.dts"
+   },
+   {
     "id": "imx93w-frdm",
     "model": "NXP i.MX93W FRDM board",
     "soc_family": "imx93",
@@ -329,6 +335,12 @@
     "model": "Data Modul i.MX95 eDM SBC",
     "soc_family": "imx95",
     "dts": "freescale/imx95-data-modul-edm-sbc.dts"
+   },
+   {
+    "id": "imx95-lec-ipi-smarc",
+    "model": "ADLINK LEC-iMX95 on I-Pi SMARC Plus Carrier Board",
+    "soc_family": "imx95",
+    "dts": "freescale/imx95-lec-ipi-smarc.dts"
    },
    {
     "id": "imx95-navq",
@@ -525,7 +537,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-02T11:48:39+00:00",
+ "generated": "2026-12-02T17:18:49+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -41130,13 +41142,13 @@
   "armbian": "8467dc2",
   "openwrt": null,
   "release": "v7.3",
-  "next": "next-20261201"
+  "next": "next-20261202"
  },
  "openwrt_patches_meta": {
   "armbian": null,
-  "openwrt": "5b66805",
+  "openwrt": "9fdf81d",
   "release": "v7.3",
-  "next": "next-20261201"
+  "next": "next-20261202"
  },
  "releases": [
   {
@@ -47428,7 +47440,7 @@
      "subject": "arm64: dts: allwinner: a523: add IR receiver nodes",
      "status": {
       "how": "list",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "url": "https://lore.kernel.org/r/20260728024916.993224-3-utilityemal77@gmail.com",
       "version": 4,
       "where": "next"
@@ -47444,7 +47456,7 @@
      "subject": "arm64: dts: allwinner: a523: enable IR on the Avaota A1",
      "status": {
       "how": "list",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "url": "https://lore.kernel.org/r/20260728024916.993224-5-utilityemal77@gmail.com",
       "version": 4,
       "where": "next"
@@ -47680,7 +47692,7 @@
      "subject": "arm64: dts: allwinner: a523: Add device nodes for I2S controllers",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -47865,7 +47877,7 @@
      "subject": "arm64: dts: allwinner: a527: cubie-a5e: Enable second Ethernet port",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -48060,7 +48072,7 @@
      "subject": "[PATCH 5010/5039] arm64: dts: allwinner: a523: Add device nodes for I2S controllers",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -48239,7 +48251,7 @@
      "subject": "[PATCH 5028/5039] arm64: dts: allwinner: sun55i-a523: Add pinmux for spi0 on PJ pins",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -48265,7 +48277,7 @@
      "subject": "[PATCH 5001/5039] arm64: dts: allwinner: a527: cubie-a5e: Enable second Ethernet port",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -48682,7 +48694,7 @@
      "subject": "arm64: dts: allwinner: a523: add IR receiver nodes",
      "status": {
       "how": "list",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "url": "https://lore.kernel.org/r/20260728024916.993224-3-utilityemal77@gmail.com",
       "version": 4,
       "where": "next"
@@ -48698,7 +48710,7 @@
      "subject": "arm64: dts: allwinner: a523: enable IR on the Avaota A1",
      "status": {
       "how": "list",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "url": "https://lore.kernel.org/r/20260728024916.993224-5-utilityemal77@gmail.com",
       "version": 4,
       "where": "next"
@@ -48934,7 +48946,7 @@
      "subject": "arm64: dts: allwinner: a523: Add device nodes for I2S controllers",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -49126,7 +49138,7 @@
      "subject": "[PATCH 5010/5039] arm64: dts: allwinner: a523: Add device nodes for I2S controllers",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -49305,7 +49317,7 @@
      "subject": "[PATCH 5028/5039] arm64: dts: allwinner: sun55i-a523: Add pinmux for spi0 on PJ pins",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -49684,7 +49696,7 @@
      "subject": "arm64: dts: allwinner: a523: add IR receiver nodes",
      "status": {
       "how": "list",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "url": "https://lore.kernel.org/r/20260728024916.993224-3-utilityemal77@gmail.com",
       "version": 4,
       "where": "next"
@@ -49700,7 +49712,7 @@
      "subject": "arm64: dts: allwinner: a523: enable IR on the Avaota A1",
      "status": {
       "how": "list",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "url": "https://lore.kernel.org/r/20260728024916.993224-5-utilityemal77@gmail.com",
       "version": 4,
       "where": "next"
@@ -49936,7 +49948,7 @@
      "subject": "arm64: dts: allwinner: a523: Add device nodes for I2S controllers",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -50193,7 +50205,7 @@
      "subject": "[PATCH 5010/5039] arm64: dts: allwinner: a523: Add device nodes for I2S controllers",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -50372,7 +50384,7 @@
      "subject": "[PATCH 5028/5039] arm64: dts: allwinner: sun55i-a523: Add pinmux for spi0 on PJ pins",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -50424,7 +50436,7 @@
      "subject": "[PATCH 5027/5039] arm64: dts: allwinner: sun55i-t527: avaota-a1: Enable LEDs",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -50875,7 +50887,7 @@
      "subject": "arm64: dts: allwinner: a523: add IR receiver nodes",
      "status": {
       "how": "list",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "url": "https://lore.kernel.org/r/20260728024916.993224-3-utilityemal77@gmail.com",
       "version": 4,
       "where": "next"
@@ -50891,7 +50903,7 @@
      "subject": "arm64: dts: allwinner: a523: enable IR on the Avaota A1",
      "status": {
       "how": "list",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "url": "https://lore.kernel.org/r/20260728024916.993224-5-utilityemal77@gmail.com",
       "version": 4,
       "where": "next"
@@ -51127,7 +51139,7 @@
      "subject": "arm64: dts: allwinner: a523: Add device nodes for I2S controllers",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -51201,7 +51213,7 @@
      "subject": "arm64: dts: allwinner: t527: orangepi-4a: Enable Ethernet port",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -51346,7 +51358,7 @@
      "subject": "[PATCH 5010/5039] arm64: dts: allwinner: a523: Add device nodes for I2S controllers",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -51525,7 +51537,7 @@
      "subject": "[PATCH 5028/5039] arm64: dts: allwinner: sun55i-a523: Add pinmux for spi0 on PJ pins",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -51551,7 +51563,7 @@
      "subject": "[PATCH 5003/5039] arm64: dts: allwinner: t527: orangepi-4a: Enable Ethernet port",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -57484,14 +57496,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-a64-pine64-plus",
     "boot": {
-     "PASS": 848,
+     "PASS": 855,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 96102,
-     "FAIL": 2573,
-     "INCONCLUSIVE": 57885
+     "PASS": 96737,
+     "FAIL": 2591,
+     "INCONCLUSIVE": 58294
     }
    }
   },
@@ -79826,14 +79838,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/bcm2711-rpi-4-b",
     "boot": {
-     "PASS": 3369,
+     "PASS": 3396,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 245155,
-     "FAIL": 40376,
-     "INCONCLUSIVE": 228596
+     "PASS": 249786,
+     "FAIL": 40522,
+     "INCONCLUSIVE": 230840
     }
    }
   },
@@ -87353,14 +87365,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12b-a311d-khadas-vim3",
     "boot": {
-     "PASS": 218,
+     "PASS": 222,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 6225,
+     "PASS": 6270,
      "FAIL": 173,
-     "INCONCLUSIVE": 551
+     "INCONCLUSIVE": 555
     }
    }
   },
@@ -92827,7 +92839,7 @@
      "subject": "arm64: dts: amlogic: Enable the npu node for Radxa Zero 2",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -110781,7 +110793,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-h5-libretech-all-h3-cc",
     "boot": {
-     "PASS": 825,
+     "PASS": 828,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -120767,7 +120779,7 @@
      "subject": "arm64: dts: allwinner: sun50i-h616: Add video engine",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -121215,7 +121227,7 @@
      "subject": "arm64: dts: allwinner: sun50i-h616: Add video engine",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -121721,7 +121733,7 @@
      "subject": "arm64: dts: allwinner: sun50i-h616: Add video engine",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -122221,7 +122233,7 @@
      "subject": "arm64: dts: allwinner: sun50i-h616: Add video engine",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -123014,7 +123026,7 @@
      "subject": "arm64: dts: allwinner: sun50i-h616: Add video engine",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -123642,7 +123654,7 @@
      "subject": "arm64: dts: allwinner: sun50i-h616: Add video engine",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -124123,7 +124135,7 @@
      "subject": "arm64: dts: allwinner: sun50i-h616: Add video engine",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -124683,7 +124695,7 @@
      "subject": "arm64: dts: allwinner: sun50i-h616: Add video engine",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -125414,7 +125426,7 @@
      "subject": "arm64: dts: allwinner: sun50i-h616: Add video engine",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -125957,7 +125969,7 @@
      "subject": "arm64: dts: allwinner: sun50i-h616: Add video engine",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -126450,7 +126462,7 @@
      "subject": "arm64: dts: allwinner: sun50i-h616: Add video engine",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -132590,7 +132602,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mm-innocomm-wb15-evk",
     "boot": {
-     "PASS": 760,
+     "PASS": 765,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -164398,7 +164410,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-tqma8mpql-mba8mpxl",
     "boot": {
-     "PASS": 793,
+     "PASS": 800,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -205197,7 +205209,7 @@
      "subject": "[PATCH] arm64: dts: qcom: ipq9574: add reset to SDHC",
      "status": {
       "how": "list",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
       "version": 1,
       "where": "next"
@@ -205330,7 +205342,7 @@
      "subject": "[PATCH] arm64: dts: qcom: ipq9574: add pwm node",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -205569,7 +205581,7 @@
      "subject": "[PATCH] arm64: dts: qcom: ipq9574: add reset to SDHC",
      "status": {
       "how": "list",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
       "version": 1,
       "where": "next"
@@ -205702,7 +205714,7 @@
      "subject": "[PATCH] arm64: dts: qcom: ipq9574: add pwm node",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -205988,7 +206000,7 @@
      "subject": "[PATCH] arm64: dts: qcom: ipq9574: add reset to SDHC",
      "status": {
       "how": "list",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
       "version": 1,
       "where": "next"
@@ -206121,7 +206133,7 @@
      "subject": "[PATCH] arm64: dts: qcom: ipq9574: add pwm node",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -206403,7 +206415,7 @@
      "subject": "[PATCH] arm64: dts: qcom: ipq9574: add reset to SDHC",
      "status": {
       "how": "list",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
       "version": 1,
       "where": "next"
@@ -206536,7 +206548,7 @@
      "subject": "[PATCH] arm64: dts: qcom: ipq9574: add pwm node",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -206803,7 +206815,7 @@
      "subject": "[PATCH] arm64: dts: qcom: ipq9574: add reset to SDHC",
      "status": {
       "how": "list",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
       "version": 1,
       "where": "next"
@@ -206936,7 +206948,7 @@
      "subject": "[PATCH] arm64: dts: qcom: ipq9574: add pwm node",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -207187,7 +207199,7 @@
      "subject": "[PATCH] arm64: dts: qcom: ipq9574: add reset to SDHC",
      "status": {
       "how": "list",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
       "version": 1,
       "where": "next"
@@ -207320,7 +207332,7 @@
      "subject": "[PATCH] arm64: dts: qcom: ipq9574: add pwm node",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -207570,7 +207582,7 @@
      "subject": "[PATCH] arm64: dts: qcom: ipq9574: add reset to SDHC",
      "status": {
       "how": "list",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
       "version": 1,
       "where": "next"
@@ -207703,7 +207715,7 @@
      "subject": "[PATCH] arm64: dts: qcom: ipq9574: add pwm node",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -232452,7 +232464,7 @@
      "subject": "[PATCH] arm64: dts: mediatek: mt7986-bpi-r3: Change fan PWM value for mid speed",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -234280,7 +234292,7 @@
      "subject": "[PATCH] arm64: dts: mediatek: mt7988: Disable 2.5G phy and enable at board layer",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -234373,7 +234385,7 @@
      "subject": "arm64: dts: mediatek: mt7988: Add devicetree for BananaPi R4 Pro",
      "status": {
       "how": "file",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -234766,7 +234778,7 @@
      "subject": "[PATCH] arm64: dts: mediatek: mt7988: Disable 2.5G phy and enable at board layer",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -234921,7 +234933,7 @@
      "subject": "arm64: dts: mediatek: mt7988: Add devicetree for BananaPi R4 Pro",
      "status": {
       "how": "file",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -235320,7 +235332,7 @@
      "subject": "[PATCH] arm64: dts: mediatek: mt7988: Disable 2.5G phy and enable at board layer",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -235363,7 +235375,7 @@
      "subject": "arm64: dts: mediatek: mt7988: Add devicetree for BananaPi R4 Pro",
      "status": {
       "how": "file",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -235381,7 +235393,7 @@
      "subject": "[PATCH] arm64: dts: mediatek: mt7988a-bpi-r4pro: fix model string",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -235411,7 +235423,7 @@
      "subject": "arm64: dts: mediatek: mt7988a-bpi-r4pro: rename mgmt port to lan5",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -235425,7 +235437,7 @@
      "subject": "arm64: dts: mediatek: mt7988a-bpi-r4pro: drop duplicate fan properties",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -235439,7 +235451,7 @@
      "subject": "arm64: dts: mediatek: mt7988a-bpi-r4pro: update gpio-leds",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -235453,7 +235465,7 @@
      "subject": "arm64: dts: mediatek: mt7988a-bpi-r4pro: rework pcie gpio-hog handling",
      "status": {
       "how": "file",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -235894,7 +235906,7 @@
      "subject": "[PATCH] arm64: dts: mediatek: mt7988: Disable 2.5G phy and enable at board layer",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -235937,7 +235949,7 @@
      "subject": "arm64: dts: mediatek: mt7988: Add devicetree for BananaPi R4 Pro",
      "status": {
       "how": "file",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -235955,7 +235967,7 @@
      "subject": "[PATCH] arm64: dts: mediatek: mt7988a-bpi-r4pro: fix model string",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -235982,7 +235994,7 @@
      "subject": "arm64: dts: mediatek: mt7988a-bpi-r4pro: rename mgmt port to lan5",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -235996,7 +236008,7 @@
      "subject": "arm64: dts: mediatek: mt7988a-bpi-r4pro: drop duplicate fan properties",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -236010,7 +236022,7 @@
      "subject": "arm64: dts: mediatek: mt7988a-bpi-r4pro: update gpio-leds",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -236024,7 +236036,7 @@
      "subject": "arm64: dts: mediatek: mt7988a-bpi-r4pro: rework pcie gpio-hog handling",
      "status": {
       "how": "file",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -241195,9 +241207,9 @@
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 26024,
+     "PASS": 26189,
      "FAIL": 0,
-     "INCONCLUSIVE": 1749
+     "INCONCLUSIVE": 1760
     }
    }
   },
@@ -248831,9 +248843,9 @@
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 90447,
-     "FAIL": 9108,
-     "INCONCLUSIVE": 37583
+     "PASS": 90898,
+     "FAIL": 9135,
+     "INCONCLUSIVE": 37963
     }
    }
   },
@@ -251450,7 +251462,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs8300-ride",
     "boot": {
-     "PASS": 58,
+     "PASS": 59,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -256908,7 +256920,7 @@
      "subject": "arm64: dts: rockchip: Enable SDIO Wi-Fi on NanoPi R2S Plus",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -266897,7 +266909,7 @@
      "subject": "arm64: dts: rockchip: helios64: enable eMMC HS400 enhanced strobe",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -266971,7 +266983,7 @@
      "subject": "arm64: dts: rockchip: helios64: keep all CPU OPPs",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -275325,7 +275337,7 @@
      "subject": "arm64: dts: rockchip: rock-pi-4: describe the Ethernet PHY",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -275353,7 +275365,7 @@
      "subject": "arm64: dts: rockchip: Enable SD UHS-I modes on ROCK Pi 4",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -275992,7 +276004,7 @@
      "subject": "arm64: dts: rockchip: rock-pi-4: describe the Ethernet PHY",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -276020,7 +276032,7 @@
      "subject": "arm64: dts: rockchip: Enable SD UHS-I modes on ROCK Pi 4",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -276599,7 +276611,7 @@
      "subject": "arm64: dts: rockchip: rock-pi-4: describe the Ethernet PHY",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -276627,7 +276639,7 @@
      "subject": "arm64: dts: rockchip: Enable SD UHS-I modes on ROCK Pi 4",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -277241,7 +277253,7 @@
      "subject": "arm64: dts: rockchip: rock-pi-4: describe the Ethernet PHY",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -277269,7 +277281,7 @@
      "subject": "arm64: dts: rockchip: Enable SD UHS-I modes on ROCK Pi 4",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -277364,14 +277376,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
     "boot": {
-     "PASS": 445,
+     "PASS": 449,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 24189,
+     "PASS": 24457,
      "FAIL": 5,
-     "INCONCLUSIVE": 1984
+     "INCONCLUSIVE": 2006
     }
    }
   },
@@ -277915,7 +277927,7 @@
      "subject": "arm64: dts: rockchip: rock-pi-4: describe the Ethernet PHY",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -277943,7 +277955,7 @@
      "subject": "arm64: dts: rockchip: Enable SD UHS-I modes on ROCK Pi 4",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -278557,7 +278569,7 @@
      "subject": "arm64: dts: rockchip: rock-pi-4: describe the Ethernet PHY",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -278585,7 +278597,7 @@
      "subject": "arm64: dts: rockchip: Enable SD UHS-I modes on ROCK Pi 4",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -282863,7 +282875,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK3528",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -282877,7 +282889,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Add USB nodes for RK3528",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -283293,7 +283305,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Add HINLINK H28K",
      "status": {
       "how": "file",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -283354,7 +283366,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK3528",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -283368,7 +283380,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Add USB nodes for RK3528",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -283969,7 +283981,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK3528",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -283983,7 +283995,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Add USB nodes for RK3528",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -284441,7 +284453,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable PCIe controller on Radxa E20C",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -284455,7 +284467,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable USB 2.0 ports on Radxa E20C",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -284526,7 +284538,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK3528",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -284540,7 +284552,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Add USB nodes for RK3528",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -285156,7 +285168,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK3528",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -285170,7 +285182,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Add USB nodes for RK3528",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -285790,7 +285802,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK3528",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -285804,7 +285816,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Add USB nodes for RK3528",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -286219,7 +286231,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK3562",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -286746,7 +286758,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -287477,7 +287489,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -288182,7 +288194,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -288953,7 +288965,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -289556,7 +289568,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -290320,7 +290332,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -291047,7 +291059,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -291665,7 +291677,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -292444,7 +292456,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -293241,7 +293253,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -293927,7 +293939,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -294628,7 +294640,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -295336,7 +295348,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -295988,7 +296000,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -296846,7 +296858,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -297677,7 +297689,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -298502,7 +298514,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -299217,7 +299229,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -299910,7 +299922,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -300569,7 +300581,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -301212,7 +301224,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -301891,7 +301903,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -302558,7 +302570,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -303247,7 +303259,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -303941,7 +303953,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -304700,7 +304712,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add LinkEase EasePi R1",
      "status": {
       "how": "file",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -304727,7 +304739,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -305404,7 +305416,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -306052,7 +306064,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -306748,7 +306760,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -307459,7 +307471,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -308147,7 +308159,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -308888,7 +308900,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -309549,7 +309561,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -310201,7 +310213,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -310859,7 +310871,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -311567,7 +311579,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -312216,7 +312228,7 @@
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPi R5S",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -312339,7 +312351,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -313158,7 +313170,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -313835,7 +313847,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -314516,7 +314528,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -315182,7 +315194,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -315969,7 +315981,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -316704,7 +316716,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -317515,7 +317527,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -317712,7 +317724,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3568-rock3a",
     "boot": {
-     "PASS": 804,
+     "PASS": 811,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -318222,7 +318234,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -318908,7 +318920,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -319622,7 +319634,7 @@
      "subject": "arm64: dts: rockchip: label the RK3576 GPU power domain",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -320278,7 +320290,7 @@
      "subject": "arm64: dts: rockchip: rk3576-armsom-cm5-io: let TCPM own the USB-C VBUS",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -320437,7 +320449,7 @@
      "subject": "arm64: dts: rockchip: label the RK3576 GPU power domain",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -321367,7 +321379,7 @@
      "subject": "arm64: dts: rockchip: label the RK3576 GPU power domain",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -322092,7 +322104,7 @@
      "subject": "arm64: dts: rockchip: label the RK3576 GPU power domain",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -322735,7 +322747,7 @@
      "subject": "arm64: dts: rockchip: label the RK3576 GPU power domain",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -323404,7 +323416,7 @@
      "subject": "arm64: dts: rockchip: label the RK3576 GPU power domain",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -324193,7 +324205,7 @@
      "subject": "arm64: dts: rockchip: label the RK3576 GPU power domain",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -324825,7 +324837,7 @@
      "subject": "arm64: dts: rockchip: label the RK3576 GPU power domain",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -325551,7 +325563,7 @@
      "subject": "arm64: dts: rockchip: Enable HDMI sound on FriendlyElec NanoPi M5",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -325677,7 +325689,7 @@
      "subject": "arm64: dts: rockchip: label the RK3576 GPU power domain",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -325783,7 +325795,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add maskrom and recovery ADC buttons to NanoPi M5",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -326507,7 +326519,7 @@
      "subject": "arm64: dts: rockchip: label the RK3576 GPU power domain",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -326613,7 +326625,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Add devicetree for the FriendlyElec NanoPi R76S",
      "status": {
       "how": "file",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -326661,7 +326673,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add maskrom ADC button to NanoPi R76S",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -327315,7 +327327,7 @@
      "subject": "arm64: dts: rockchip: label the RK3576 GPU power domain",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -328137,7 +328149,7 @@
      "subject": "arm64: dts: rockchip: label the RK3576 GPU power domain",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -328331,14 +328343,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1699,
+     "PASS": 1712,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 24398,
+     "PASS": 24684,
      "FAIL": 2,
-     "INCONCLUSIVE": 1630
+     "INCONCLUSIVE": 1649
     }
    }
   },
@@ -329187,7 +329199,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -329201,7 +329213,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -329277,7 +329289,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -329357,7 +329369,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -329371,7 +329383,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -329418,7 +329430,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -330525,7 +330537,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -330539,7 +330551,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -330615,7 +330627,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -330695,7 +330707,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -330709,7 +330721,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -330756,7 +330768,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -331608,7 +331620,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -331622,7 +331634,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -331686,7 +331698,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -331766,7 +331778,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -331780,7 +331792,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -331827,7 +331839,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -332612,7 +332624,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -332626,7 +332638,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -332690,7 +332702,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -332770,7 +332782,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -332784,7 +332796,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -332831,7 +332843,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -333633,7 +333645,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -333647,7 +333659,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -333711,7 +333723,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -333791,7 +333803,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -333805,7 +333817,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -333852,7 +333864,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -334625,7 +334637,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -334639,7 +334651,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -334669,7 +334681,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -334749,7 +334761,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -334763,7 +334775,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -334810,7 +334822,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -335583,7 +335595,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -335597,7 +335609,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -335661,7 +335673,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -335741,7 +335753,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -335755,7 +335767,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -335802,7 +335814,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -336498,7 +336510,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -336512,7 +336524,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -336576,7 +336588,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -336656,7 +336668,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -336670,7 +336682,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -336717,7 +336729,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -337594,7 +337606,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -337608,7 +337620,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -337672,7 +337684,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -337752,7 +337764,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -337766,7 +337778,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -337813,7 +337825,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -338730,7 +338742,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -338744,7 +338756,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -338785,7 +338797,7 @@
      "subject": "arm64: dts: rockchip: Enable the NPU on CM3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -338799,7 +338811,7 @@
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on CM3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -338849,7 +338861,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -338929,7 +338941,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -338943,7 +338955,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -338990,7 +339002,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -339736,7 +339748,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -339750,7 +339762,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -339814,7 +339826,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -339894,7 +339906,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -339908,7 +339920,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -339955,7 +339967,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -340700,7 +340712,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -340714,7 +340726,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -340778,7 +340790,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -340858,7 +340870,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -340872,7 +340884,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -340919,7 +340931,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -342039,7 +342051,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -342053,7 +342065,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -342107,7 +342119,7 @@
      "subject": "arm64: dts: rockchip: Enable the NPU on NanoPC T6(-LTS)",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -342121,7 +342133,7 @@
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPC-T6",
      "status": {
       "how": "list",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "url": "https://lore.kernel.org/r/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-1-91f1efefba0b@pardini.net",
       "version": 6,
       "where": "next"
@@ -342173,7 +342185,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -342253,7 +342265,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -342267,7 +342279,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -342314,7 +342326,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -343291,7 +343303,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -343305,7 +343317,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -343359,7 +343371,7 @@
      "subject": "arm64: dts: rockchip: Enable the NPU on NanoPC T6(-LTS)",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -343373,7 +343385,7 @@
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPC-T6",
      "status": {
       "how": "list",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "url": "https://lore.kernel.org/r/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-1-91f1efefba0b@pardini.net",
       "version": 6,
       "where": "next"
@@ -343425,7 +343437,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -343505,7 +343517,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -343519,7 +343531,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -343566,7 +343578,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -344375,7 +344387,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -344389,7 +344401,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -344453,7 +344465,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -344533,7 +344545,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -344547,7 +344559,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -344594,7 +344606,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -345485,7 +345497,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -345499,7 +345511,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -345588,7 +345600,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -345668,7 +345680,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -345682,7 +345694,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -345729,7 +345741,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -346637,7 +346649,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -346651,7 +346663,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -346715,7 +346727,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -346795,7 +346807,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -346809,7 +346821,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -346856,7 +346868,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -347758,7 +347770,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -347772,7 +347784,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -347862,7 +347874,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -347942,7 +347954,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -347956,7 +347968,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -348003,7 +348015,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -348738,7 +348750,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -348752,7 +348764,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -348816,7 +348828,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -348896,7 +348908,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -348910,7 +348922,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -348957,7 +348969,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -349628,7 +349640,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -349642,7 +349654,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -349706,7 +349718,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -349786,7 +349798,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -349800,7 +349812,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -349847,7 +349859,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -350770,7 +350782,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -350784,7 +350796,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -350846,7 +350858,7 @@
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on ROCK 5 ITX",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -350862,7 +350874,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -350942,7 +350954,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -350956,7 +350968,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -351003,7 +351015,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -352057,7 +352069,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -352071,7 +352083,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -352146,7 +352158,7 @@
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on ROCK 5 family",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -352163,7 +352175,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -352243,7 +352255,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -352257,7 +352269,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -352304,7 +352316,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -352465,14 +352477,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
     "boot": {
-     "PASS": 1924,
+     "PASS": 1938,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 28145,
+     "PASS": 28467,
      "FAIL": 0,
-     "INCONCLUSIVE": 1887
+     "INCONCLUSIVE": 1909
     }
    }
   },
@@ -353273,7 +353285,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -353287,7 +353299,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -353362,7 +353374,7 @@
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on ROCK 5 family",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -353391,7 +353403,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -353471,7 +353483,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -353485,7 +353497,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -353532,7 +353544,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -354485,7 +354497,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -354499,7 +354511,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -354574,7 +354586,7 @@
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on ROCK 5 family",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -354591,7 +354603,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -354671,7 +354683,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -354685,7 +354697,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -354732,7 +354744,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -355562,7 +355574,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -355576,7 +355588,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -355640,7 +355652,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -355720,7 +355732,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -355734,7 +355746,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -355781,7 +355793,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -356564,7 +356576,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -356578,7 +356590,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -356642,7 +356654,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -356722,7 +356734,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -356736,7 +356748,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -356783,7 +356795,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -357739,7 +357751,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -357753,7 +357765,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -357828,7 +357840,7 @@
      "subject": "arm64: dts: rockchip: Enable the NPU on Turing RK1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -357844,7 +357856,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -357924,7 +357936,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -357938,7 +357950,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -357985,7 +357997,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -358642,7 +358654,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -358656,7 +358668,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -358720,7 +358732,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -358800,7 +358812,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -358814,7 +358826,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -358861,7 +358873,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -359599,7 +359611,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -359613,7 +359625,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -359677,7 +359689,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -359757,7 +359769,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -359771,7 +359783,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -359818,7 +359830,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -360642,7 +360654,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -360656,7 +360668,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -360720,7 +360732,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -360800,7 +360812,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -360814,7 +360826,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -360861,7 +360873,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -361563,7 +361575,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -361577,7 +361589,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -361641,7 +361653,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -361721,7 +361733,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -361735,7 +361747,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -361782,7 +361794,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -362456,7 +362468,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -362470,7 +362482,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -362534,7 +362546,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -362614,7 +362626,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -362628,7 +362640,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -362675,7 +362687,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -363526,7 +363538,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -363540,7 +363552,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -363604,7 +363616,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -363684,7 +363696,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -363698,7 +363710,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -363745,7 +363757,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -364699,7 +364711,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -364713,7 +364725,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -364837,7 +364849,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -364917,7 +364929,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -364931,7 +364943,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -364978,7 +364990,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -365729,7 +365741,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -365743,7 +365755,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -365807,7 +365819,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -365887,7 +365899,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -365901,7 +365913,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -365948,7 +365960,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -366990,7 +367002,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -367004,7 +367016,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -367066,7 +367078,7 @@
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPi R6C",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -367082,7 +367094,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -367162,7 +367174,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -367176,7 +367188,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -367223,7 +367235,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -368391,7 +368403,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -368405,7 +368417,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -368469,7 +368481,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -368549,7 +368561,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -368563,7 +368575,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -368610,7 +368622,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -369526,7 +369538,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -369540,7 +369552,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -369656,7 +369668,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -369736,7 +369748,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -369750,7 +369762,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -369797,7 +369809,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -370707,7 +370719,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -370721,7 +370733,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -370783,7 +370795,7 @@
      "subject": "arm64: dts: rockchip: rk3588s-orangepi-5: route ES8388 MCLK to the IO pin",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -370837,7 +370849,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -370917,7 +370929,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -370931,7 +370943,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -370978,7 +370990,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -371842,7 +371854,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -371856,7 +371868,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -371933,7 +371945,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -372013,7 +372025,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -372027,7 +372039,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -372074,7 +372086,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -372928,7 +372940,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -372942,7 +372954,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -373004,7 +373016,7 @@
      "subject": "arm64: dts: rockchip: rk3588s-orangepi-5: route ES8388 MCLK to the IO pin",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -373045,7 +373057,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -373125,7 +373137,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -373139,7 +373151,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -373186,7 +373198,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -373938,7 +373950,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -373952,7 +373964,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -374016,7 +374028,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -374096,7 +374108,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -374110,7 +374122,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -374157,7 +374169,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -375070,7 +375082,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -375084,7 +375096,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -375148,7 +375160,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -375228,7 +375240,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -375242,7 +375254,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -375289,7 +375301,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -376115,7 +376127,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -376129,7 +376141,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -376232,7 +376244,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -376312,7 +376324,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -376326,7 +376338,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -376373,7 +376385,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -377330,7 +377342,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -377344,7 +377356,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -377408,7 +377420,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -377488,7 +377500,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -377502,7 +377514,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -377549,7 +377561,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -378506,7 +378518,7 @@
      "subject": "can: rockchip: add RK3588 CAN support",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -378520,7 +378532,7 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -378597,7 +378609,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -378677,7 +378689,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -378691,7 +378703,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -378738,7 +378750,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -381781,14 +381793,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/lemans-evk",
     "boot": {
-     "PASS": 127,
+     "PASS": 128,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 65055,
-     "FAIL": 8528,
-     "INCONCLUSIVE": 32509
+     "PASS": 65641,
+     "FAIL": 8642,
+     "INCONCLUSIVE": 32581
     }
    }
   },
@@ -385055,7 +385067,7 @@
      "subject": "",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -388956,7 +388968,7 @@
      "subject": "Eliminate Odroid HC4 power glitches during boot.",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -389566,7 +389578,7 @@
      "subject": "Eliminate Odroid HC4 power glitches during boot.",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -389594,7 +389606,7 @@
      "subject": "arm64: dts: meson: odroid-hc4: wire the RTC alarm interrupt",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -392051,14 +392063,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs615-ride",
     "boot": {
-     "PASS": 127,
+     "PASS": 128,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 69135,
-     "FAIL": 6196,
-     "INCONCLUSIVE": 34645
+     "PASS": 69654,
+     "FAIL": 6200,
+     "INCONCLUSIVE": 35025
     }
    }
   },
@@ -393016,7 +393028,7 @@
      "subject": "[PATCH 45/62] arm64: dts: qcom: sm8250: add refgen regulator and use it for DSI",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -393030,7 +393042,7 @@
      "subject": "[PATCH 46/62] arm64: dts: qcom: sm8250: Add MDSS_CORE reset to mdss",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -393415,7 +393427,7 @@
      "subject": "[PATCH 45/62] arm64: dts: qcom: sm8250: add refgen regulator and use it for DSI",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -393429,7 +393441,7 @@
      "subject": "[PATCH 46/62] arm64: dts: qcom: sm8250: Add MDSS_CORE reset to mdss",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -393826,7 +393838,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sm8350-hdk",
     "boot": {
-     "PASS": 1178,
+     "PASS": 1188,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -394491,7 +394503,7 @@
      "subject": "",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -394562,7 +394574,7 @@
      "subject": "[PATCH] arm64: dts: qcom: sm8550: add UART15",
      "status": {
       "how": "list",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "url": "https://lore.kernel.org/r/20260212-sm8550-uart15-v3-1-b90405f94bec@gmail.com",
       "version": 3,
       "where": "next"
@@ -395000,7 +395012,7 @@
      "subject": "",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -395071,7 +395083,7 @@
      "subject": "[PATCH] arm64: dts: qcom: sm8550: add UART15",
      "status": {
       "how": "list",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "url": "https://lore.kernel.org/r/20260212-sm8550-uart15-v3-1-b90405f94bec@gmail.com",
       "version": 3,
       "where": "next"
@@ -395493,7 +395505,7 @@
      "subject": "",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -395564,7 +395576,7 @@
      "subject": "[PATCH] arm64: dts: qcom: sm8550: add UART15",
      "status": {
       "how": "list",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "url": "https://lore.kernel.org/r/20260212-sm8550-uart15-v3-1-b90405f94bec@gmail.com",
       "version": 3,
       "where": "next"
@@ -395998,7 +396010,7 @@
      "subject": "",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -396355,7 +396367,7 @@
      "subject": "",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -396744,7 +396756,7 @@
      "subject": "",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -396945,7 +396957,7 @@
      "subject": "[PATCH 63/91] arm64: dts: amlogic: t7: Add i2c controller node",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -396959,7 +396971,7 @@
      "subject": "[PATCH 69/91] arm64: dts: amlogic: t7: Add cooling cells to all CPUs",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -397006,7 +397018,7 @@
      "subject": "[PATCH 71/91] arm64: dts: amlogic: t7: Add thermal zones",
      "status": {
       "how": "list",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "url": "https://lore.kernel.org/r/20261016-add-thermal-t7-vim4-v7-3-6eede5450fd4@aliel.fr",
       "version": 7,
       "where": "next"
@@ -397220,7 +397232,7 @@
      "subject": "[PATCH 129/135] arm64: dts: amlogic: t7: add the pipeline clock to the MMC controllers",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -397397,7 +397409,7 @@
      "subject": "[PATCH 72/91] arm64: dts: amlogic: t7: khadas-vim4: Add fan cooling to thermal zones",
      "status": {
       "how": "list",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "url": "https://lore.kernel.org/r/20261016-add-thermal-t7-vim4-v7-4-6eede5450fd4@aliel.fr",
       "version": 7,
       "where": "next"
@@ -397539,7 +397551,7 @@
      "subject": "[PATCH 63/91] arm64: dts: amlogic: t7: Add i2c controller node",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -397553,7 +397565,7 @@
      "subject": "[PATCH 69/91] arm64: dts: amlogic: t7: Add cooling cells to all CPUs",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
@@ -397600,7 +397612,7 @@
      "subject": "[PATCH 71/91] arm64: dts: amlogic: t7: Add thermal zones",
      "status": {
       "how": "list",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "url": "https://lore.kernel.org/r/20261016-add-thermal-t7-vim4-v7-3-6eede5450fd4@aliel.fr",
       "version": 7,
       "where": "next"
@@ -397736,7 +397748,7 @@
      "subject": "[PATCH 129/135] arm64: dts: amlogic: t7: add the pipeline clock to the MMC controllers",
      "status": {
       "how": "same",
-      "tag": "next-20261201",
+      "tag": "next-20261202",
       "where": "next"
      },
      "branches": [
