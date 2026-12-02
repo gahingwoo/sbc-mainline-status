@@ -32,3 +32,12 @@ class Chromebooks(unittest.TestCase):
     def test_smart_battery_and_ec_keyboard(self):
         self.assertEqual(device_kind(tree(["google,ciri-sku0"], "sbs,sbs-battery")), "battery")
         self.assertEqual(device_kind(tree(["google,tomato-rev1"], "google,cros-ec-keyb")), "keyboard")
+
+
+class QualcommDevices(unittest.TestCase):
+    def test_input_framebuffer_backlight_surface(self):
+        self.assertEqual(device_kind(tree(["lenovo,thinkpad-x13s"], "hid-over-i2c")), "input")
+        self.assertEqual(device_kind(tree(["oneplus,billie2"], "simple-framebuffer")), "screen")
+        self.assertEqual(device_kind(tree(["sony,akari-row"], "qcom,pmi8998-wled")), "screen")
+        self.assertEqual(device_kind(tree(["microsoft,romulus13"], "microsoft,surface-sam")), "keyboard")
+        self.assertIsNone(device_kind(tree(["thundercomm,db845c"], "qcom,pmi8998-lab-ibb", "qcom,pmic-glink")))

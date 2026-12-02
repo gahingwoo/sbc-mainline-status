@@ -1,0 +1,110 @@
+# APQ8096 / APQ8096SG feature map, derived from the kernel at v7.3 by `python -m sbcml derive --emit`:
+# each SoC node's kind from its binding, the nodes it needs from its phys,
+# iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
+
+soc: apq8096
+title: APQ8096 / APQ8096SG
+root_compatible:
+- qcom,apq8096
+- qcom,apq8096-sbc
+- qcom,apq8096sg
+derived: true
+features:
+- id: hdmi
+  name: HDMI output
+  name_zh: HDMI 显示
+  requires:
+  - mdss_hdmi
+  - mdp
+  - mdss_hdmi_phy
+  - mdp_smmu
+- id: dsi
+  name: MIPI DSI
+  name_zh: MIPI DSI
+  any_of:
+  - - mdss_dsi0
+    - mdp
+    - mdss_dsi0_phy
+    - mdp_smmu
+  - - mdss_dsi1
+    - mdp
+    - mdss_dsi1_phy
+    - mdp_smmu
+- id: gpu
+  name: GPU
+  name_zh: GPU
+  requires:
+  - gpu
+  - adreno_smmu
+- id: vdec
+  name: Video decode
+  name_zh: 视频解码
+  requires:
+  - venus
+  - mdss
+  - mdp
+  - mdss_dsi0_phy
+  - mdss_dsi1_phy
+  - adreno_smmu
+  - mdp_smmu
+  - venus_smmu
+  - pcie_phy
+  - ufsphy
+  flags:
+  - needs_userspace
+- id: pcie
+  name: PCIe
+  name_zh: PCIe
+  any_of:
+  - - pcie0
+    - pcie_phy
+  - - pcie1
+    - pcie_phy
+  - - pcie2
+    - pcie_phy
+- id: usb3
+  name: USB 3
+  name_zh: USB 3
+  any_of:
+  - - usb3
+  - - usb3_dwc3
+    - usb3phy
+    - hsusb_phy1
+  - - usb2
+  - - usb2_dwc3
+    - hsusb_phy2
+- id: ufs
+  name: UFS
+  name_zh: UFS
+  requires:
+  - ufshc
+  - ufsphy
+- id: spi_flash
+  name: SPI flash
+  name_zh: SPI Flash
+  board_node:
+    compatible_re: ^jedec,spi-nor$
+- id: usbc_pd
+  name: USB-C power delivery
+  name_zh: USB-C 供电协商
+  board_node:
+    name_re: ^(usb-typec|typec|tcpc)@
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+    match: any
+    compatible_re: ^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$
+- id: thermal
+  name: Thermal sensor
+  name_zh: 温度传感
+  any_of:
+  - - pm8994_temp
+  - - tsens0
+  - - tsens1
+- id: adc
+  name: ADC
+  name_zh: ADC
+  requires:
+  - pm8994_vadc

@@ -11296,6 +11296,1860 @@
    "usb2": [],
    "usb3": []
   },
+  "qcom/apq8016-sbc.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "qcom/apq8016-schneider-hmibsc.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "qcom/apq8039-t2.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "qcom/apq8096-db820c.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/soc@0/bus@0/pcie@600000"
+    },
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/soc@0/bus@0/pcie@608000"
+    },
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/soc@0/bus@0/pcie@610000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@6af8800",
+     "role": "otg",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@76f8800",
+     "role": "otg",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "qcom/apq8096-ifc6640.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@6af8800/usb@6a00000",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@76f8800/usb@7600000",
+     "role": null,
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "qcom/apq8096sg-db820c.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/soc@0/bus@0/pcie@600000"
+    },
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/soc@0/bus@0/pcie@608000"
+    },
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/soc@0/bus@0/pcie@610000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@6af8800",
+     "role": "otg",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@76f8800",
+     "role": "otg",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "qcom/eliza-cqs-evk.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "qcom/hamoa-iot-evk.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 8,
+     "node": "/soc@0/pcie@1bd0000"
+    },
+    {
+     "gen": null,
+     "lanes": 4,
+     "node": "/soc@0/pcie@1bf8000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c08000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a000000",
+     "role": "otg",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a200000",
+     "role": "host",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/soc@0/usb@a400000",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": "otg",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a800000",
+     "role": "otg",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/hamoa-lenovo-ideacentre-mini-01q8x10.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 8,
+     "node": "/soc@0/pcie@1bd0000"
+    },
+    {
+     "gen": null,
+     "lanes": 4,
+     "node": "/soc@0/pcie@1bf8000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c08000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a400000",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/ipq5018-rdp432-c2.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": 2,
+     "lanes": 2,
+     "node": "/soc@0/pcie@a0000000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@8af8800",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/ipq5018-tplink-archer-ax55-v1.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@8af8800/usb@8a00000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "qcom/ipq5210-rdp504.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "qcom/ipq5332-rdp441.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@18000000"
+    },
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/soc@0/pcie@20000000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@8af8800/usb@8a00000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "qcom/ipq5332-rdp442.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@8af8800/usb@8a00000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "qcom/ipq5332-rdp468.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@8af8800",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/ipq5332-rdp474.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@8af8800/usb@8a00000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "qcom/ipq5424-rdp466.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@40000000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@50000000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb2@1ef8800",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb3@8af8800",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/ipq6018-cp01-c1.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@70f8800",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@8af8800/usb@8a00000",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/ipq8074-hk01.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": 2,
+     "lanes": 1,
+     "node": "/soc@0/pcie@10000000"
+    },
+    {
+     "gen": 3,
+     "lanes": 1,
+     "node": "/soc@0/pcie@20000000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@8af8800",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@8cf8800",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/ipq8074-hk10-c1.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": 2,
+     "lanes": 1,
+     "node": "/soc@0/pcie@10000000"
+    },
+    {
+     "gen": 3,
+     "lanes": 1,
+     "node": "/soc@0/pcie@20000000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@8af8800/usb@8a00000",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@8cf8800/usb@8c00000",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/ipq8074-hk10-c2.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": 2,
+     "lanes": 1,
+     "node": "/soc@0/pcie@10000000"
+    },
+    {
+     "gen": 3,
+     "lanes": 1,
+     "node": "/soc@0/pcie@20000000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@8af8800/usb@8a00000",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@8cf8800/usb@8c00000",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/ipq9574-rdp418-emmc.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@8af8800",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/ipq9574-rdp418.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@8af8800",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/ipq9574-rdp433-emmc.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/soc@0/pcie@10000000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@18000000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@20000000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@8af8800",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/ipq9574-rdp433.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/soc@0/pcie@10000000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@18000000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@20000000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@8af8800",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/ipq9574-rdp449.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@8af8800",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/ipq9574-rdp453.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@8af8800",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/ipq9574-rdp454.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@20000000"
+    },
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/soc@0/pcie@28000000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@8af8800",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/ipq9650-rdp488.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "qcom/lemans-evk.dts": {
+   "ethernet": [
+    {
+     "mbps": 2500,
+     "mode": "2500base-x",
+     "node": "/soc@0/ethernet@23040000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 4,
+     "node": "/soc@0/pcie@1c10000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a400000",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a800000",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/monaco-arduino-monza.dts": {
+   "ethernet": [
+    {
+     "mbps": 2500,
+     "mode": "2500base-x",
+     "node": "/soc@0/ethernet@23040000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 4,
+     "node": "/soc@0/pcie@1c10000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a400000",
+     "role": "host",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "qcom/monaco-evk.dts": {
+   "ethernet": [
+    {
+     "mbps": 2500,
+     "mode": "2500base-x",
+     "node": "/soc@0/ethernet@23040000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 4,
+     "node": "/soc@0/pcie@1c10000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a400000",
+     "role": null,
+     "speed": "high-speed"
+    },
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": "peripheral",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/msm8916-thwc-uf896.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "qcom/msm8916-thwc-ufi001c.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "qcom/msm8916-yiming-uz801v3.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "qcom/purwa-iot-evk.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 4,
+     "node": "/soc@0/pcie@1bd0000"
+    },
+    {
+     "gen": null,
+     "lanes": 4,
+     "node": "/soc@0/pcie@1bf8000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c08000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a000000",
+     "role": "otg",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a200000",
+     "role": "host",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/soc@0/usb@a400000",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": "otg",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a800000",
+     "role": "otg",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/qcm6490-idp.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": "peripheral",
+     "speed": "super-speed"
+    }
+   ]
+  },
+  "qcom/qcm6490-particle-tachyon.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/soc@0/ipa@1e40000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c08000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@8c00000",
+     "role": "host",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": "otg",
+     "speed": "super-speed"
+    }
+   ]
+  },
+  "qcom/qcs404-evb-1000.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/soc@0/pcie@10000000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@7678800",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@79b8800",
+     "role": "peripheral",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/qcs404-evb-4000.dts": {
+   "ethernet": [
+    {
+     "mbps": 1000,
+     "mode": "rgmii",
+     "node": "/soc@0/ethernet@7a80000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/soc@0/pcie@10000000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@7678800",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@79b8800",
+     "role": "peripheral",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/qcs615-ride.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": 2,
+     "lanes": 1,
+     "node": "/soc@0/pcie@1c08000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": "peripheral",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a800000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "qcom/qcs6490-radxa-dragon-q6a.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c08000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@8c00000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "qcom/qcs6490-rb3gen2.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c08000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": "otg",
+     "speed": "super-speed"
+    }
+   ]
+  },
+  "qcom/qcs6490-thundercomm-minipc-g1iot.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c08000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": null,
+     "speed": "super-speed"
+    }
+   ]
+  },
+  "qcom/qcs6490-thundercomm-rubikpi3.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c08000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@8c00000",
+     "role": "host",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": null,
+     "speed": "super-speed"
+    }
+   ]
+  },
+  "qcom/qcs6490-vicharak-axon-mini.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c08000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@8c00000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "qcom/qcs8300-ride.dts": {
+   "ethernet": [
+    {
+     "mbps": 2500,
+     "mode": "2500base-x",
+     "node": "/soc@0/ethernet@23040000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 4,
+     "node": "/soc@0/pcie@1c10000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a400000",
+     "role": "host",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": "peripheral",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/qcs8550-aim300-aiot.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c08000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "qcom/qcs8550-rb5gen2.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/soc@0/ipa@3f40000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c08000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "qcom/qcs9100-ride-r3.dts": {
+   "ethernet": [
+    {
+     "mbps": 2500,
+     "mode": "2500base-x",
+     "node": "/soc@0/ethernet@23000000"
+    },
+    {
+     "mbps": 2500,
+     "mode": "2500base-x",
+     "node": "/soc@0/ethernet@23040000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 4,
+     "node": "/soc@0/pcie@1c10000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a400000",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": "peripheral",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a800000",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/qcs9100-ride.dts": {
+   "ethernet": [
+    {
+     "mbps": 1000,
+     "mode": "sgmii",
+     "node": "/soc@0/ethernet@23000000"
+    },
+    {
+     "mbps": 1000,
+     "mode": "sgmii",
+     "node": "/soc@0/ethernet@23040000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 4,
+     "node": "/soc@0/pcie@1c10000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a400000",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": "peripheral",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a800000",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/qdu1000-idp.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a6f8800",
+     "role": "peripheral",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/qrb2210-arduino-imola.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@4ef8800",
+     "role": "otg",
+     "speed": "super-speed"
+    }
+   ]
+  },
+  "qcom/qrb2210-rb1.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@4ef8800",
+     "role": "otg",
+     "speed": "super-speed"
+    }
+   ]
+  },
+  "qcom/qrb4210-rb2.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@4ef8800",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "qcom/qrb5165-rb5.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c08000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c10000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a6f8800",
+     "role": "otg",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a8f8800",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/qru1000-idp.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a6f8800",
+     "role": "peripheral",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/sa8155p-adp.dts": {
+   "ethernet": [
+    {
+     "mbps": 1000,
+     "mode": "rgmii",
+     "node": "/soc@0/ethernet@20000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/soc@0/pcie@1c00000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a6f8800",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a8f8800",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/sa8295p-adp.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c08000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c10000"
+    },
+    {
+     "gen": null,
+     "lanes": 4,
+     "node": "/soc@0/pcie@1c20000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a4f8800",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a6f8800",
+     "role": "peripheral",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a8f8800",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/sa8540p-ride.dts": {
+   "ethernet": [
+    {
+     "mbps": 1000,
+     "mode": "rgmii-txid",
+     "node": "/soc@0/ethernet@20000"
+    },
+    {
+     "mbps": 1000,
+     "mode": "rgmii-txid",
+     "node": "/soc@0/ethernet@23000000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 4,
+     "node": "/soc@0/pcie@1c10000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a4f8800/usb@a400000",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a6f8800",
+     "role": "peripheral",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a8f8800/usb@a800000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "qcom/sar2130p-qar2130p.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c00000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a6f8800",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "qcom/sc7180-ecs-liva-qc710.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a6f8800",
+     "role": "host",
+     "speed": "super-speed"
+    }
+   ]
+  },
+  "qcom/sc7180-idp.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a6f8800",
+     "role": "host",
+     "speed": "super-speed"
+    }
+   ]
+  },
+  "qcom/sc7280-idp.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/soc@0/ipa@1e40000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c08000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@8c00000",
+     "role": "otg",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": "host",
+     "speed": "super-speed"
+    }
+   ]
+  },
+  "qcom/sc8280xp-microsoft-blackrock.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": 2,
+     "lanes": 1,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 4,
+     "node": "/soc@0/pcie@1c20000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a4f8800",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a6f8800",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a8f8800",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/sda660-inforce-ifc6560.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a8f8800",
+     "role": "peripheral",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@c2f8800",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "qcom/sdm845-db845c.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/soc@0/pcie@1c08000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a6f8800",
+     "role": "peripheral",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a8f8800",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/sdm845-sony-xperia-tama-akatsuki.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a6f8800",
+     "role": "peripheral",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/soc@0/usb@a8f8800/usb@a800000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "qcom/sdx75-idp.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": "peripheral",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/shikra-cqm-evk.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "qcom/shikra-cqs-evk.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "qcom/shikra-iqs-evk.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": []
+  },
+  "qcom/sm8150-hdk.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a6f8800",
+     "role": "otg",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a8f8800",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/sm8250-hdk.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a6f8800",
+     "role": "peripheral",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a8f8800",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/sm8350-hdk.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/soc@0/ipa@1e40000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 1,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c08000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a6f8800",
+     "role": "otg",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a8f8800",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/sm8450-hdk.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": 2,
+     "lanes": 1,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c08000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "qcom/sm8550-hdk.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/soc@0/ipa@3f40000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c08000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": null,
+     "speed": null
+    }
+   ]
+  },
+  "qcom/sm8650-hdk.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/soc@0/ipa@3f40000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c08000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": "otg",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/sm8650-mtp.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c08000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": "otg",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/sm8650-qrd.dts": {
+   "ethernet": [
+    {
+     "mbps": null,
+     "mode": null,
+     "node": "/soc@0/ipa@3f40000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c00000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": "otg",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/talos-evk.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": 2,
+     "lanes": 1,
+     "node": "/soc@0/pcie@1c08000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a800000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
+  },
+  "qcom/x1e001de-devkit.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 4,
+     "node": "/soc@0/pcie@1bf8000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c00000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c08000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a000000",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a400000",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": "otg",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a800000",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
+  "qcom/x1e80100-qcp.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": 8,
+     "node": "/soc@0/pcie@1bd0000"
+    },
+    {
+     "gen": null,
+     "lanes": 4,
+     "node": "/soc@0/pcie@1bf8000"
+    },
+    {
+     "gen": null,
+     "lanes": 2,
+     "node": "/soc@0/pcie@1c08000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc@0/usb@a000000",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a400000",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a600000",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/soc@0/usb@a800000",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
   "rockchip/px30-cobra-ltk050h3146w-a2.dts": {
    "ethernet": [
     {
@@ -19294,7 +21148,7 @@
    "usb3": []
   }
  },
- "code": "38f47a95a330",
+ "code": "fb2bcac10279",
  "socs": {
   "a1": {
    "a1": {
@@ -20355,6 +22209,165 @@
     ]
    }
   },
+  "apq8016": {
+   "apq8016": {
+    "board": "qcom/apq8016-sbc.dts",
+    "boards": 2,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/spmi@200f000/pmic@0/adc@3100"
+      ]
+     },
+     "dsi": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@1a00000/dsi@1a98000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/mmc@7824900",
+       "/soc@0/mmc@7864900"
+      ]
+     },
+     "usb_otg": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/usb@78d9000"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/video-codec@1d00000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "max_mhz": 998,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "adc",
+     "audio_codec",
+     "display",
+     "dsi",
+     "gpu",
+     "i2s",
+     "iommu",
+     "mmc",
+     "phy",
+     "thermal",
+     "usb_otg",
+     "vdec"
+    ]
+   }
+  },
+  "apq8096": {
+   "apq8096": {
+    "board": "qcom/apq8096-db820c.dts",
+    "boards": 3,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/spmi@400f000/pmic@0/adc@3100"
+      ]
+     },
+     "hdmi": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@900000/hdmi-tx@9a0000"
+      ]
+     },
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@74a4900"
+      ]
+     },
+     "ufs": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ufshc@624000"
+      ]
+     },
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/usb@6af8800",
+       "/soc@0/usb@76f8800"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/video-codec@c00000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Kryo",
+      "count": 2,
+      "max_mhz": 2150,
+      "node": "/cpus/cpu@100"
+     },
+     {
+      "core": "Kryo",
+      "count": 2,
+      "max_mhz": 1593,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/soc@0/bus@0/pcie@600000"
+     },
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/soc@0/bus@0/pcie@608000"
+     },
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/soc@0/bus@0/pcie@610000"
+     }
+    ],
+    "present": [
+     "adc",
+     "display",
+     "dsi",
+     "gpu",
+     "hdmi",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "ufs",
+     "usb3",
+     "vdec"
+    ]
+   }
+  },
   "axg": {
    "a113d": {
     "board": "amlogic/meson-axg-jethome-jethub-j100.dts",
@@ -20776,6 +22789,62 @@
      "camera",
      "ethernet",
      "mmc"
+    ]
+   }
+  },
+  "eliza": {
+   "eliza": {
+    "board": "qcom/eliza-cqs-evk.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/mmc@8804000",
+       "/soc@0/mmc@f44000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/usb@a600000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A520",
+      "count": 3,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     },
+     {
+      "core": "Cortex-A720",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@300"
+     },
+     {
+      "core": "Cortex-X3",
+      "count": 1,
+      "max_mhz": null,
+      "node": "/cpus/cpu@700"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "display",
+     "dp",
+     "dsi",
+     "iommu",
+     "mmc",
+     "phy",
+     "thermal",
+     "ufs",
+     "usb3"
     ]
    }
   },
@@ -23791,6 +25860,363 @@
     ]
    }
   },
+  "ipq5018": {
+   "ipq5018": {
+    "board": "qcom/ipq5018-rdp432-c2.dts",
+    "boards": 2,
+    "cache": [
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/cpus/l2-cache",
+      "size": 524288
+     }
+    ],
+    "count": {
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@7804000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/usb@8af8800"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 2,
+      "max_mhz": 1008,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 2,
+      "node": "/soc@0/pcie@a0000000"
+     }
+    ],
+    "present": [
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "usb3"
+    ]
+   }
+  },
+  "ipq5210": {
+   "ipq5210": {
+    "board": "qcom/ipq5210-rdp504.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@7804000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "mmc"
+    ]
+   }
+  },
+  "ipq5332": {
+   "ipq5332": {
+    "board": "qcom/ipq5332-rdp441.dts",
+    "boards": 4,
+    "cache": [],
+    "count": {
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@7804000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/usb@8af8800"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "max_mhz": 1500,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@18000000"
+     },
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/soc@0/pcie@20000000"
+     }
+    ],
+    "present": [
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "usb3"
+    ]
+   }
+  },
+  "ipq5424": {
+   "ipq5424": {
+    "board": "qcom/ipq5424-rdp466.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/usb2@1ef8800",
+       "/soc@0/usb3@8af8800"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A55",
+      "count": 4,
+      "max_mhz": 1800,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@40000000"
+     },
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@50000000"
+     }
+    ],
+    "present": [
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "usb3"
+    ]
+   }
+  },
+  "ipq6018": {
+   "ipq6018": {
+    "board": "qcom/ipq6018-cp01-c1.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/usb@70f8800",
+       "/soc@0/usb@8af8800/usb@8a00000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "max_mhz": 1800,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "usb3"
+    ]
+   }
+  },
+  "ipq8074": {
+   "ipq8074": {
+    "board": "qcom/ipq8074-hk01.dts",
+    "boards": 3,
+    "cache": [],
+    "count": {
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@7824900"
+      ]
+     },
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/usb@8af8800",
+       "/soc@0/usb@8cf8800"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/soc@0/pcie@10000000"
+     },
+     {
+      "gen": 3,
+      "lanes": 1,
+      "node": "/soc@0/pcie@20000000"
+     }
+    ],
+    "present": [
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "usb3"
+    ]
+   }
+  },
+  "ipq9574": {
+   "ipq9574": {
+    "board": "qcom/ipq9574-rdp418-emmc.dts",
+    "boards": 7,
+    "cache": [],
+    "count": {
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@7804000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/usb@8af8800"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A73",
+      "count": 4,
+      "max_mhz": 2208,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/soc@0/pcie@10000000"
+     },
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@18000000"
+     },
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@20000000"
+     },
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/soc@0/pcie@28000000"
+     }
+    ],
+    "present": [
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "usb3"
+    ]
+   }
+  },
+  "ipq9650": {
+   "ipq9650": {
+    "board": "qcom/ipq9650-rdp488.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@7804000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A55",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     },
+     {
+      "core": "Cortex-A78",
+      "count": 1,
+      "max_mhz": null,
+      "node": "/cpus/cpu@400"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "mmc"
+    ]
+   }
+  },
   "j7200": {
    "j7200": {
     "board": "ti/k3-j7200-common-proc-board.dts",
@@ -25006,6 +27432,121 @@
      "spi_flash",
      "thermal",
      "usb3"
+    ]
+   }
+  },
+  "msm8916": {
+   "msm8916": {
+    "board": "qcom/msm8916-thwc-uf896.dts",
+    "boards": 3,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/spmi@200f000/pmic@0/adc@3100"
+      ]
+     },
+     "dsi": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@1a00000/dsi@1a98000"
+      ]
+     },
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@7824900"
+      ]
+     },
+     "usb_otg": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/usb@78d9000"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/video-codec@1d00000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "max_mhz": 998,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "adc",
+     "audio_codec",
+     "display",
+     "dsi",
+     "gpu",
+     "i2s",
+     "iommu",
+     "mmc",
+     "phy",
+     "thermal",
+     "usb_otg",
+     "vdec"
+    ]
+   }
+  },
+  "msm8939": {
+   "msm8939": {
+    "board": "qcom/apq8039-t2.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/spmi@200f000/pmic@0/adc@3100"
+      ]
+     },
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@7824900"
+      ]
+     },
+     "usb_otg": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/usb@78d9000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 8,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "adc",
+     "audio_codec",
+     "display",
+     "dsi",
+     "gpu",
+     "i2s",
+     "iommu",
+     "mmc",
+     "phy",
+     "thermal",
+     "usb_otg"
     ]
    }
   },
@@ -26897,6 +29438,429 @@
     ]
    }
   },
+  "qcm2290": {
+   "qcm2290": {
+    "board": "qcom/qrb2210-arduino-imola.dts",
+    "boards": 2,
+    "cache": [],
+    "count": {
+     "dsi": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@5e00000/dsi@5e94000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/mmc@4744000",
+       "/soc@0/mmc@4784000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/usb@4ef8800"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/video-codec@5a00000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "display",
+     "dsi",
+     "ethernet",
+     "gpu",
+     "iommu",
+     "mmc",
+     "phy",
+     "thermal",
+     "usb3",
+     "vdec"
+    ]
+   }
+  },
+  "qcm6490": {
+   "qcm6490": {
+    "board": "qcom/qcm6490-idp.dts",
+    "boards": 7,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/spmi@c440000/pmic@0/adc@3100"
+      ]
+     },
+     "dp": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/displayport-controller@ae90000",
+       "/soc@0/display-subsystem@ae00000/edp@aea0000"
+      ]
+     },
+     "dsi": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/dsi@ae94000"
+      ]
+     },
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ipa@1e40000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/mmc@7c4000",
+       "/soc@0/mmc@8804000"
+      ]
+     },
+     "ufs": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ufshc@1d84000"
+      ]
+     },
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/usb@8c00000",
+       "/soc@0/usb@a600000"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/video-codec@aa00000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Kryo",
+      "count": 1,
+      "max_mhz": 3014,
+      "node": "/cpus/cpu@700"
+     },
+     {
+      "core": "Kryo",
+      "count": 3,
+      "max_mhz": 2611,
+      "node": "/cpus/cpu@400"
+     },
+     {
+      "core": "Kryo",
+      "count": 4,
+      "max_mhz": 2016,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/soc@0/pcie@1c00000"
+     },
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@1c08000"
+     }
+    ],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "dsi",
+     "ethernet",
+     "gpu",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "spi_flash",
+     "thermal",
+     "ufs",
+     "usb3",
+     "vdec"
+    ]
+   }
+  },
+  "qcs404": {
+   "qcs404": {
+    "board": "qcom/qcs404-evb-1000.dts",
+    "boards": 2,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/spmi@200f000/pms405@0/adc@3100"
+      ]
+     },
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ethernet@7a80000"
+      ]
+     },
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@7804000"
+      ]
+     },
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/usb@7678800",
+       "/soc@0/usb@79b8800"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A53",
+      "count": 4,
+      "max_mhz": 1401,
+      "node": "/cpus/cpu@100"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/soc@0/pcie@10000000"
+     }
+    ],
+    "present": [
+     "adc",
+     "ethernet",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "usb3"
+    ]
+   }
+  },
+  "qcs8300": {
+   "qcs8300": {
+    "board": "qcom/monaco-arduino-monza.dts",
+    "boards": 3,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/spmi@c440000/pmic@0/adc@8000",
+       "/soc@0/spmi@c440000/pmic@2/adc@8000"
+      ]
+     },
+     "dp": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/displayport-controller@af54000"
+      ]
+     },
+     "dsi": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/dsi@ae94000"
+      ]
+     },
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ethernet@23040000"
+      ]
+     },
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@87c4000"
+      ]
+     },
+     "ufs": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ufs@1d84000"
+      ]
+     },
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/usb@a400000",
+       "/soc@0/usb@a600000"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/video-codec@aa00000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A78C",
+      "count": 2,
+      "max_mhz": 2361,
+      "node": "/cpus/cpu@200"
+     },
+     {
+      "core": "Cortex-A78C",
+      "count": 2,
+      "max_mhz": 2112,
+      "node": "/cpus/cpu@0"
+     },
+     {
+      "core": "Cortex-A55",
+      "count": 4,
+      "max_mhz": 1958,
+      "node": "/cpus/cpu@10000"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@1c00000"
+     },
+     {
+      "gen": null,
+      "lanes": 4,
+      "node": "/soc@0/pcie@1c10000"
+     }
+    ],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "dsi",
+     "ethernet",
+     "gpu",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "ufs",
+     "usb3",
+     "vdec"
+    ]
+   }
+  },
+  "qdu1000": {
+   "qdu1000": {
+    "board": "qcom/qdu1000-idp.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/spmi@c400000/pmic@0/adc@3100"
+      ]
+     },
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@8804000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/usb@a6f8800"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A55",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "adc",
+     "iommu",
+     "mmc",
+     "phy",
+     "thermal",
+     "usb3"
+    ]
+   }
+  },
+  "qru1000": {
+   "qru1000": {
+    "board": "qcom/qru1000-idp.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/spmi@c400000/pmic@0/adc@3100"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/usb@a6f8800"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A55",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "adc",
+     "iommu",
+     "mmc",
+     "phy",
+     "thermal",
+     "usb3"
+    ]
+   }
+  },
   "rk3308": {
    "rk3308": {
     "board": "rockchip/rk3308-bpi-p2-pro.dts",
@@ -28743,6 +31707,843 @@
     "present": []
    }
   },
+  "sa8155p": {
+   "sa8155p": {
+    "board": "qcom/sa8155p-adp.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/spmi@c440000/pmic@0/adc@3100",
+       "/soc@0/spmi@c440000/pmic@4/adc@3100"
+      ]
+     },
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ethernet@20000"
+      ]
+     },
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@8804000"
+      ]
+     },
+     "ufs": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ufshc@1d84000"
+      ]
+     },
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/usb@a6f8800",
+       "/soc@0/usb@a8f8800"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Kryo485",
+      "count": 1,
+      "max_mhz": 2841,
+      "node": "/cpus/cpu@700"
+     },
+     {
+      "core": "Kryo485",
+      "count": 3,
+      "max_mhz": 2419,
+      "node": "/cpus/cpu@400"
+     },
+     {
+      "core": "Kryo485",
+      "count": 4,
+      "max_mhz": 1785,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/soc@0/pcie@1c00000"
+     }
+    ],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "dsi",
+     "ethernet",
+     "gpu",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "ufs",
+     "usb3"
+    ]
+   }
+  },
+  "sa8540p": {
+   "sa8540p": {
+    "board": "qcom/sa8295p-adp.dts",
+    "boards": 2,
+    "cache": [],
+    "count": {
+     "dp": {
+      "count": 6,
+      "nodes": [
+       "/soc@0/display-subsystem@22000000/displayport-controller@22090000",
+       "/soc@0/display-subsystem@22000000/displayport-controller@22098000",
+       "/soc@0/display-subsystem@22000000/displayport-controller@2209a000",
+       "/soc@0/display-subsystem@22000000/displayport-controller@220a0000",
+       "/soc@0/display-subsystem@ae00000/displayport-controller@ae9a000",
+       "/soc@0/display-subsystem@ae00000/displayport-controller@aea0000"
+      ]
+     },
+     "ethernet": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/ethernet@20000",
+       "/soc@0/ethernet@23000000"
+      ]
+     },
+     "ufs": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/ufshc@1d84000",
+       "/soc@0/ufshc@1da4000"
+      ]
+     },
+     "usb3": {
+      "count": 3,
+      "nodes": [
+       "/soc@0/usb@a4f8800",
+       "/soc@0/usb@a6f8800",
+       "/soc@0/usb@a8f8800"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-X1C",
+      "count": 4,
+      "max_mhz": 2592,
+      "node": "/cpus/cpu@400"
+     },
+     {
+      "core": "Cortex-A78C",
+      "count": 4,
+      "max_mhz": 2246,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/soc@0/pcie@1c00000"
+     },
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@1c08000"
+     },
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@1c10000"
+     },
+     {
+      "gen": null,
+      "lanes": 4,
+      "node": "/soc@0/pcie@1c20000"
+     }
+    ],
+    "present": [
+     "display",
+     "dp",
+     "dsi",
+     "ethernet",
+     "gpu",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "ufs",
+     "usb3",
+     "vdec"
+    ]
+   }
+  },
+  "sa8775p": {
+   "sa8775p": {
+    "board": "qcom/lemans-evk.dts",
+    "boards": 3,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 4,
+      "nodes": [
+       "/soc@0/spmi@c440000/pmic@0/adc@8000",
+       "/soc@0/spmi@c440000/pmic@2/adc@8000",
+       "/soc@0/spmi@c440000/pmic@4/adc@8000",
+       "/soc@0/spmi@c440000/pmic@6/adc@8000"
+      ]
+     },
+     "dp": {
+      "count": 4,
+      "nodes": [
+       "/soc@0/display-subsystem@22000000/displayport-controller@22154000",
+       "/soc@0/display-subsystem@22000000/displayport-controller@2215c000",
+       "/soc@0/display-subsystem@ae00000/displayport-controller@af54000",
+       "/soc@0/display-subsystem@ae00000/displayport-controller@af5c000"
+      ]
+     },
+     "dsi": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/dsi@ae94000",
+       "/soc@0/display-subsystem@ae00000/dsi@ae96000"
+      ]
+     },
+     "ethernet": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/ethernet@23000000",
+       "/soc@0/ethernet@23040000"
+      ]
+     },
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@87c4000"
+      ]
+     },
+     "ufs": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ufshc@1d84000"
+      ]
+     },
+     "usb3": {
+      "count": 3,
+      "nodes": [
+       "/soc@0/usb@a400000",
+       "/soc@0/usb@a600000",
+       "/soc@0/usb@a800000"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/video-codec@aa00000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Kryo",
+      "count": 8,
+      "max_mhz": 2553,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@1c00000"
+     },
+     {
+      "gen": null,
+      "lanes": 4,
+      "node": "/soc@0/pcie@1c10000"
+     }
+    ],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "dsi",
+     "ethernet",
+     "gpu",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "ufs",
+     "usb3",
+     "vdec"
+    ]
+   }
+  },
+  "sar2130p": {
+   "sar2130p": {
+    "board": "qcom/sar2130p-qar2130p.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/arbiter@c400000/spmi@c42d000/pmic@0/adc@3100"
+      ]
+     },
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@7c4000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/usb@a6f8800"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A55",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@1c00000"
+     }
+    ],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "dsi",
+     "gpu",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "usb3"
+    ]
+   }
+  },
+  "sc7180": {
+   "sc7180": {
+    "board": "qcom/sc7180-ecs-liva-qc710.dts",
+    "boards": 2,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/spmi@c440000/pmic@0/adc@3100",
+       "/soc@0/spmi@c440000/pmic@4/adc@3100"
+      ]
+     },
+     "dp": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/displayport-controller@ae90000"
+      ]
+     },
+     "dsi": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/dsi@ae94000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/mmc@7c4000",
+       "/soc@0/mmc@8804000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/usb@a6f8800"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/video-codec@aa00000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Kryo468",
+      "count": 2,
+      "max_mhz": 2553,
+      "node": "/cpus/cpu@600"
+     },
+     {
+      "core": "Kryo468",
+      "count": 6,
+      "max_mhz": 1804,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": {
+     "cores": 1,
+     "node": "/soc@0/interconnect@9990000"
+    },
+    "pcie": [],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "dsi",
+     "ethernet",
+     "gpu",
+     "iommu",
+     "mmc",
+     "npu",
+     "phy",
+     "spi_flash",
+     "thermal",
+     "ufs",
+     "usb3",
+     "vdec"
+    ]
+   }
+  },
+  "sc7280": {
+   "sc7280": {
+    "board": "qcom/sc7280-idp.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/spmi@c440000/pmic@0/adc@3100"
+      ]
+     },
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ipa@1e40000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/mmc@7c4000",
+       "/soc@0/mmc@8804000"
+      ]
+     },
+     "ufs": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ufshc@1d84000"
+      ]
+     },
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/usb@8c00000",
+       "/soc@0/usb@a600000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Kryo",
+      "count": 1,
+      "max_mhz": 3014,
+      "node": "/cpus/cpu@700"
+     },
+     {
+      "core": "Kryo",
+      "count": 3,
+      "max_mhz": 2611,
+      "node": "/cpus/cpu@400"
+     },
+     {
+      "core": "Kryo",
+      "count": 4,
+      "max_mhz": 2016,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@1c08000"
+     }
+    ],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "dsi",
+     "ethernet",
+     "gpu",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "spi_flash",
+     "thermal",
+     "ufs",
+     "usb3",
+     "vdec"
+    ]
+   }
+  },
+  "sc8280xp": {
+   "sc8280xp": {
+    "board": "qcom/sc8280xp-microsoft-blackrock.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/spmi@c440000/pmic@0/adc@3100"
+      ]
+     },
+     "dp": {
+      "count": 3,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/displayport-controller@ae90000",
+       "/soc@0/display-subsystem@ae00000/displayport-controller@ae98000",
+       "/soc@0/display-subsystem@ae00000/displayport-controller@ae9a000"
+      ]
+     },
+     "usb3": {
+      "count": 3,
+      "nodes": [
+       "/soc@0/usb@a4f8800",
+       "/soc@0/usb@a6f8800",
+       "/soc@0/usb@a8f8800"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-X1C",
+      "count": 4,
+      "max_mhz": 2995,
+      "node": "/cpus/cpu@400"
+     },
+     {
+      "core": "Cortex-A78C",
+      "count": 4,
+      "max_mhz": 2438,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/soc@0/pcie@1c00000"
+     },
+     {
+      "gen": null,
+      "lanes": 4,
+      "node": "/soc@0/pcie@1c20000"
+     }
+    ],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "dsi",
+     "ethernet",
+     "gpu",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "ufs",
+     "usb3",
+     "vdec"
+    ]
+   }
+  },
+  "sda660": {
+   "sda660": {
+    "board": "qcom/sda660-inforce-ifc6560.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/spmi@800f000/pmic@0/adc@3100"
+      ]
+     },
+     "dsi": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@c900000/dsi@c994000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/mmc@c084000",
+       "/soc@0/mmc@c0c4000"
+      ]
+     },
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/usb@a8f8800",
+       "/soc@0/usb@c2f8800"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Kryo260",
+      "count": 8,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "adc",
+     "display",
+     "dsi",
+     "gpu",
+     "iommu",
+     "mmc",
+     "phy",
+     "thermal",
+     "usb3",
+     "vdec"
+    ]
+   }
+  },
+  "sdm845": {
+   "sdm845": {
+    "board": "qcom/sdm845-db845c.dts",
+    "boards": 2,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/spmi@c440000/pmic@0/adc@3100",
+       "/soc@0/spmi@c440000/pmic@2/adc@4500"
+      ]
+     },
+     "dsi": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/dsi@ae94000",
+       "/soc@0/display-subsystem@ae00000/dsi@ae96000"
+      ]
+     },
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@8804000"
+      ]
+     },
+     "ufs": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ufshc@1d84000"
+      ]
+     },
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/usb@a6f8800",
+       "/soc@0/usb@a8f8800"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/video-codec@aa00000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Kryo385",
+      "count": 4,
+      "max_mhz": 2803,
+      "node": "/cpus/cpu@400"
+     },
+     {
+      "core": "Kryo385",
+      "count": 4,
+      "max_mhz": 1766,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/soc@0/pcie@1c00000"
+     },
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/soc@0/pcie@1c08000"
+     }
+    ],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "dsi",
+     "ethernet",
+     "gpu",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "spi_flash",
+     "thermal",
+     "ufs",
+     "usb3",
+     "vdec"
+    ]
+   }
+  },
+  "sdx75": {
+   "sdx75": {
+    "board": "qcom/sdx75-idp.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/spmi@c400000/pmic@0/adc@9000"
+      ]
+     },
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@8804000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/usb@a600000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A55",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "adc",
+     "iommu",
+     "mmc",
+     "phy",
+     "thermal",
+     "usb3"
+    ]
+   }
+  },
+  "shikra": {
+   "shikra": {
+    "board": "qcom/shikra-cqm-evk.dts",
+    "boards": 3,
+    "cache": [
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/cpus/cpu@300/l2-cache",
+      "size": 262144
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L3",
+      "node": "/cpus/l3-cache",
+      "size": 524288
+     }
+    ],
+    "count": {
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@4744000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A55",
+      "count": 3,
+      "max_mhz": 2208,
+      "node": "/cpus/cpu@0"
+     },
+     {
+      "core": "Cortex-A78C",
+      "count": 1,
+      "max_mhz": 2208,
+      "node": "/cpus/cpu@300"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "iommu",
+     "mmc",
+     "thermal"
+    ]
+   }
+  },
   "sky1": {
    "sky1": {
     "board": "cix/sky1-orion-o6.dts",
@@ -28911,6 +32712,858 @@
     ]
    }
   },
+  "sm4250": {
+   "sm4250": {
+    "board": "qcom/qrb4210-rb2.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/spmi@1c40000/pmic@0/adc@3100",
+       "/soc@0/spmi@1c40000/pmic@2/adc@3100"
+      ]
+     },
+     "dsi": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@5e00000/dsi@5e94000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/mmc@4744000",
+       "/soc@0/mmc@4784000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/usb@4ef8800"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/video-codec@5a00000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Kryo240",
+      "count": 8,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "adc",
+     "display",
+     "dsi",
+     "gpu",
+     "iommu",
+     "mmc",
+     "phy",
+     "thermal",
+     "ufs",
+     "usb3",
+     "vdec"
+    ]
+   }
+  },
+  "sm6150": {
+   "sm6150": {
+    "board": "qcom/qcs615-ride.dts",
+    "boards": 2,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/spmi@c440000/pmic@0/adc@3100"
+      ]
+     },
+     "dp": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/displayport-controller@ae90000"
+      ]
+     },
+     "dsi": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/dsi@ae94000"
+      ]
+     },
+     "mmc": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/mmc@7c4000",
+       "/soc@0/mmc@8804000"
+      ]
+     },
+     "ufs": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ufshc@1d84000"
+      ]
+     },
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/usb@a600000",
+       "/soc@0/usb@a800000"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/video-codec@aa00000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A76",
+      "count": 2,
+      "max_mhz": 1900,
+      "node": "/cpus/cpu@600"
+     },
+     {
+      "core": "Cortex-A55",
+      "count": 6,
+      "max_mhz": 1593,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/soc@0/pcie@1c08000"
+     }
+    ],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "dsi",
+     "gpu",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "spi_flash",
+     "thermal",
+     "ufs",
+     "usb3",
+     "vdec"
+    ]
+   }
+  },
+  "sm8150": {
+   "sm8150": {
+    "board": "qcom/sm8150-hdk.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 3,
+      "nodes": [
+       "/soc@0/spmi@c440000/pmic@0/adc@3100",
+       "/soc@0/spmi@c440000/pmic@2/adc@3100",
+       "/soc@0/spmi@c440000/pmic@4/adc@3100"
+      ]
+     },
+     "dp": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/displayport-controller@ae90000"
+      ]
+     },
+     "dsi": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/dsi@ae94000",
+       "/soc@0/display-subsystem@ae00000/dsi@ae96000"
+      ]
+     },
+     "ufs": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ufshc@1d84000"
+      ]
+     },
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/usb@a6f8800",
+       "/soc@0/usb@a8f8800"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Kryo485",
+      "count": 1,
+      "max_mhz": 2841,
+      "node": "/cpus/cpu@700"
+     },
+     {
+      "core": "Kryo485",
+      "count": 3,
+      "max_mhz": 2419,
+      "node": "/cpus/cpu@400"
+     },
+     {
+      "core": "Kryo485",
+      "count": 4,
+      "max_mhz": 1785,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "dsi",
+     "ethernet",
+     "gpu",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "ufs",
+     "usb3"
+    ]
+   }
+  },
+  "sm8250": {
+   "sm8250": {
+    "board": "qcom/qrb5165-rb5.dts",
+    "boards": 2,
+    "cache": [
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/cpus/cpu@700/l2-cache",
+      "size": 524288
+     },
+     {
+      "core": null,
+      "count": 3,
+      "level": "L2",
+      "node": "/cpus/cpu@400/l2-cache",
+      "size": 262144
+     },
+     {
+      "core": null,
+      "count": 4,
+      "level": "L2",
+      "node": "/cpus/cpu@0/l2-cache",
+      "size": 131072
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L3",
+      "node": "/cpus/cpu@0/l2-cache/l3-cache",
+      "size": 4194304
+     }
+    ],
+    "count": {
+     "adc": {
+      "count": 3,
+      "nodes": [
+       "/soc@0/spmi@c440000/pmic@0/adc@3100",
+       "/soc@0/spmi@c440000/pmic@2/adc@3100",
+       "/soc@0/spmi@c440000/pmic@4/adc@3100"
+      ]
+     },
+     "dp": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/displayport-controller@ae90000"
+      ]
+     },
+     "dsi": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/dsi@ae94000"
+      ]
+     },
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@8804000"
+      ]
+     },
+     "ufs": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ufshc@1d84000"
+      ]
+     },
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/usb@a6f8800",
+       "/soc@0/usb@a8f8800"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/video-codec@aa00000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Kryo485",
+      "count": 1,
+      "max_mhz": 3091,
+      "node": "/cpus/cpu@700"
+     },
+     {
+      "core": "Kryo485",
+      "count": 3,
+      "max_mhz": 2419,
+      "node": "/cpus/cpu@400"
+     },
+     {
+      "core": "Kryo485",
+      "count": 4,
+      "max_mhz": 1804,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": {
+     "cores": 1,
+     "node": "/soc@0/interconnect@9990000"
+    },
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/soc@0/pcie@1c00000"
+     },
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@1c08000"
+     },
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@1c10000"
+     }
+    ],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "dsi",
+     "gpu",
+     "iommu",
+     "mmc",
+     "npu",
+     "pcie",
+     "phy",
+     "thermal",
+     "ufs",
+     "usb3",
+     "vdec"
+    ]
+   }
+  },
+  "sm8350": {
+   "sm8350": {
+    "board": "qcom/sm8350-hdk.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/spmi@c440000/pmic@0/adc@3100"
+      ]
+     },
+     "dp": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/displayport-controller@ae90000"
+      ]
+     },
+     "dsi": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/dsi@ae94000"
+      ]
+     },
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ipa@1e40000"
+      ]
+     },
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@8804000"
+      ]
+     },
+     "ufs": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ufshc@1d84000"
+      ]
+     },
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/soc@0/usb@a6f8800",
+       "/soc@0/usb@a8f8800"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/video-codec@aa00000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-A55",
+      "count": 4,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     },
+     {
+      "core": "Cortex-A78",
+      "count": 3,
+      "max_mhz": null,
+      "node": "/cpus/cpu@400"
+     },
+     {
+      "core": "Cortex-X1",
+      "count": 1,
+      "max_mhz": null,
+      "node": "/cpus/cpu@700"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 1,
+      "node": "/soc@0/pcie@1c00000"
+     },
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@1c08000"
+     }
+    ],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "dsi",
+     "ethernet",
+     "gpu",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "ufs",
+     "usb3",
+     "vdec"
+    ]
+   }
+  },
+  "sm8450": {
+   "sm8450": {
+    "board": "qcom/sm8450-hdk.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/spmi@c400000/pmic@0/adc@3100"
+      ]
+     },
+     "dp": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/displayport-controller@ae90000"
+      ]
+     },
+     "dsi": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/dsi@ae94000"
+      ]
+     },
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@8804000"
+      ]
+     },
+     "ufs": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ufshc@1d84000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/usb@a600000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Kryo780",
+      "count": 8,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/soc@0/pcie@1c00000"
+     },
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@1c08000"
+     }
+    ],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "dsi",
+     "gpu",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "ufs",
+     "usb3"
+    ]
+   }
+  },
+  "sm8550": {
+   "sm8550": {
+    "board": "qcom/qcs8550-aim300-aiot.dts",
+    "boards": 3,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/spmi@c400000/pmic@0/adc@9000"
+      ]
+     },
+     "dp": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/displayport-controller@ae90000"
+      ]
+     },
+     "dsi": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/dsi@ae94000"
+      ]
+     },
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ipa@3f40000"
+      ]
+     },
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@8804000"
+      ]
+     },
+     "ufs": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ufshc@1d84000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/usb@a600000"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/video-codec@aa00000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-X3",
+      "count": 1,
+      "max_mhz": 3187,
+      "node": "/cpus/cpu@700"
+     },
+     {
+      "core": "Cortex-A715",
+      "count": 2,
+      "max_mhz": 2803,
+      "node": "/cpus/cpu@300"
+     },
+     {
+      "core": "Cortex-A710",
+      "count": 2,
+      "max_mhz": 2803,
+      "node": "/cpus/cpu@500"
+     },
+     {
+      "core": "Cortex-A510",
+      "count": 3,
+      "max_mhz": 2016,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@1c00000"
+     },
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@1c08000"
+     }
+    ],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "dsi",
+     "ethernet",
+     "gpu",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "ufs",
+     "usb3",
+     "vdec"
+    ]
+   }
+  },
+  "sm8650": {
+   "sm8650": {
+    "board": "qcom/sm8650-hdk.dts",
+    "boards": 3,
+    "cache": [
+     {
+      "core": "Cortex-A520",
+      "count": 2,
+      "level": "L1d",
+      "node": "/cpus/cpu@0",
+      "size": 65536
+     },
+     {
+      "core": "Cortex-A720",
+      "count": 5,
+      "level": "L1d",
+      "node": "/cpus/cpu@200",
+      "size": 65536
+     },
+     {
+      "core": "Cortex-X4",
+      "count": 1,
+      "level": "L1d",
+      "node": "/cpus/cpu@700",
+      "size": 65536
+     },
+     {
+      "core": "Cortex-A520",
+      "count": 2,
+      "level": "L1i",
+      "node": "/cpus/cpu@0",
+      "size": 65536
+     },
+     {
+      "core": "Cortex-A720",
+      "count": 5,
+      "level": "L1i",
+      "node": "/cpus/cpu@200",
+      "size": 65536
+     },
+     {
+      "core": "Cortex-X4",
+      "count": 1,
+      "level": "L1i",
+      "node": "/cpus/cpu@700",
+      "size": 65536
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L2",
+      "node": "/cpus/cpu@700/l2-cache",
+      "size": 2097152
+     },
+     {
+      "core": null,
+      "count": 6,
+      "level": "L2",
+      "node": "/cpus/cpu@0/l2-cache",
+      "size": 524288
+     },
+     {
+      "core": null,
+      "count": 1,
+      "level": "L3",
+      "node": "/cpus/cpu@0/l2-cache/l3-cache",
+      "size": 12582912
+     }
+    ],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/spmi@c400000/pmic@0/adc@9000"
+      ]
+     },
+     "dp": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/displayport-controller@af54000"
+      ]
+     },
+     "dsi": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/dsi@ae94000"
+      ]
+     },
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ipa@3f40000"
+      ]
+     },
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@8804000"
+      ]
+     },
+     "ufs": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ufshc@1d84000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/usb@a600000"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/video-codec@aa00000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Cortex-X4",
+      "count": 1,
+      "max_mhz": 3302,
+      "node": "/cpus/cpu@700"
+     },
+     {
+      "core": "Cortex-A720",
+      "count": 5,
+      "max_mhz": 3148,
+      "node": "/cpus/cpu@200"
+     },
+     {
+      "core": "Cortex-A520",
+      "count": 2,
+      "max_mhz": 2265,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@1c00000"
+     },
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@1c08000"
+     }
+    ],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "dsi",
+     "ethernet",
+     "gpu",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "ufs",
+     "usb3",
+     "vdec"
+    ]
+   }
+  },
   "t7": {
    "a311d2": {
     "board": "amlogic/amlogic-t7-a311d2-an400.dts",
@@ -28988,6 +33641,202 @@
     "pcie": [],
     "present": [
      "mmc"
+    ]
+   }
+  },
+  "x1e80100": {
+   "x1e80100": {
+    "board": "qcom/hamoa-iot-evk.dts",
+    "boards": 4,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/arbiter@c400000/spmi@c42d000/pmic@0/adc@9000"
+      ]
+     },
+     "dp": {
+      "count": 4,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/displayport-controller@ae90000",
+       "/soc@0/display-subsystem@ae00000/displayport-controller@ae98000",
+       "/soc@0/display-subsystem@ae00000/displayport-controller@ae9a000",
+       "/soc@0/display-subsystem@ae00000/displayport-controller@aea0000"
+      ]
+     },
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@8804000"
+      ]
+     },
+     "ufs": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ufshc@1d84000"
+      ]
+     },
+     "usb3": {
+      "count": 5,
+      "nodes": [
+       "/soc@0/usb@a000000",
+       "/soc@0/usb@a200000",
+       "/soc@0/usb@a400000",
+       "/soc@0/usb@a600000",
+       "/soc@0/usb@a800000"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/video-codec@aa00000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Oryon",
+      "count": 12,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 8,
+      "node": "/soc@0/pcie@1bd0000"
+     },
+     {
+      "gen": null,
+      "lanes": 4,
+      "node": "/soc@0/pcie@1bf8000"
+     },
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@1c00000"
+     },
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@1c08000"
+     }
+    ],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "gpu",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "ufs",
+     "usb3",
+     "vdec"
+    ]
+   }
+  },
+  "x1p42100": {
+   "x1p42100": {
+    "board": "qcom/purwa-iot-evk.dts",
+    "boards": 1,
+    "cache": [],
+    "count": {
+     "adc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/arbiter@c400000/spmi@c42d000/pmic@0/adc@9000"
+      ]
+     },
+     "dp": {
+      "count": 4,
+      "nodes": [
+       "/soc@0/display-subsystem@ae00000/displayport-controller@ae90000",
+       "/soc@0/display-subsystem@ae00000/displayport-controller@ae98000",
+       "/soc@0/display-subsystem@ae00000/displayport-controller@ae9a000",
+       "/soc@0/display-subsystem@ae00000/displayport-controller@aea0000"
+      ]
+     },
+     "mmc": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/mmc@8804000"
+      ]
+     },
+     "ufs": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/ufshc@1d84000"
+      ]
+     },
+     "usb3": {
+      "count": 5,
+      "nodes": [
+       "/soc@0/usb@a000000",
+       "/soc@0/usb@a200000",
+       "/soc@0/usb@a400000",
+       "/soc@0/usb@a600000",
+       "/soc@0/usb@a800000"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/soc@0/video-codec@aa00000"
+      ]
+     }
+    },
+    "cpu": [
+     {
+      "core": "Oryon",
+      "count": 8,
+      "max_mhz": null,
+      "node": "/cpus/cpu@0"
+     }
+    ],
+    "gpu": null,
+    "npu": null,
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": 4,
+      "node": "/soc@0/pcie@1bd0000"
+     },
+     {
+      "gen": null,
+      "lanes": 4,
+      "node": "/soc@0/pcie@1bf8000"
+     },
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@1c00000"
+     },
+     {
+      "gen": null,
+      "lanes": 2,
+      "node": "/soc@0/pcie@1c08000"
+     }
+    ],
+    "present": [
+     "adc",
+     "display",
+     "dp",
+     "gpu",
+     "iommu",
+     "mmc",
+     "pcie",
+     "phy",
+     "thermal",
+     "ufs",
+     "usb3",
+     "vdec"
     ]
    }
   }

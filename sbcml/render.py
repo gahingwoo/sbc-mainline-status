@@ -149,7 +149,7 @@ T = {
         "armbian_only": "In Armbian, not paired with mainline",
         "armbian_only_note": "Armbian builds these, and no mainline device tree could be paired with them. The last column says why: most have a tree of Armbian's own that mainline does not carry; a few boot a mainline tree whose name is not plainly theirs, so they are not paired on a guess.",
         "col_why": "Why", "chassis": {"handset": "phone or handheld", "tablet": "tablet", "laptop": "laptop", "convertible": "convertible", "watch": "watch",
-                    "battery": "battery-powered device (its tree describes the battery)", "keyboard": "laptop (its tree describes a built-in keyboard)", "gamepad": "handheld console (its tree describes a game controller)",
+                    "battery": "battery-powered device (its tree describes the battery)", "keyboard": "laptop (its tree describes a built-in keyboard or its controller)", "input": "laptop or tablet (its tree describes a built-in keyboard, touchpad or touchscreen)", "gamepad": "handheld console (its tree describes a game controller)",
                     "screen": "device with its own screen (its tree describes a panel made for it)"}, "why_own_tree": "Armbian's tree {tree} is not in mainline",
         "why_uboot_tree": "boots mainline's {tree}, under another name: not paired", "why_none": "no tree named for it",
         "why_not_sbc": "mainline's {tree} is a {chassis}, not a board: outside this site",
@@ -397,7 +397,7 @@ T = {
         "armbian_only": "Armbian 支持但没有配上主线",
         "armbian_only_note": "Armbian 为这些板子构建镜像，但没有能配上的主线设备树。最后一列写原因：多数是 Armbian 用自己的设备树，主线里没有；少数启动时用的是主线的某个设备树，但名字对不上，不靠猜来配对。",
         "col_why": "原因", "chassis": {"handset": "手机或掌机", "tablet": "平板", "laptop": "笔记本", "convertible": "二合一", "watch": "手表",
-                    "battery": "带电池的整机（设备树描述了电池）", "keyboard": "笔记本（设备树描述了内置键盘）", "gamepad": "游戏掌机（设备树描述了摇杆）",
+                    "battery": "带电池的整机（设备树描述了电池）", "keyboard": "笔记本（设备树描述了内置键盘或它的控制器）", "input": "笔记本或平板（设备树描述了内置键盘、触摸板或触摸屏）", "gamepad": "游戏掌机（设备树描述了摇杆）",
                     "screen": "自带屏幕的整机（设备树描述了专为它做的屏）"}, "why_own_tree": "Armbian 自己的设备树 {tree} 主线里没有",
         "why_uboot_tree": "启动用主线的 {tree}，但名字对不上，未配对", "why_none": "没有指定设备树",
         "why_not_sbc": "主线的 {tree} 是{chassis}，不是开发板，不在本站范围",
@@ -589,7 +589,7 @@ SITE_URL = "https://sbc-mainline.gahingwoo.com/"
 OG_CARD = ("assets/og-card.png", 1200, 630)
 # PatternFly 6 expandable nav: a down chevron, turned -180deg when open.
 ICON_NAV_TOGGLE = _SORT["angle-down"]
-VENDOR_NAMES = {"rockchip": "Rockchip", "allwinner": "Allwinner", "amlogic": "Amlogic", "broadcom": "Broadcom", "mediatek": "MediaTek", "ti": "Texas Instruments", "freescale": "NXP", "cix": "CIX"}
+VENDOR_NAMES = {"rockchip": "Rockchip", "allwinner": "Allwinner", "amlogic": "Amlogic", "broadcom": "Broadcom", "mediatek": "MediaTek", "ti": "Texas Instruments", "freescale": "NXP", "cix": "CIX", "qcom": "Qualcomm"}
 
 
 # What a reader asks for, mapped to the feature ids of every SoC map. A board
@@ -1757,9 +1757,11 @@ class Site:
         first = min(m.values(), key=lambda v: tuple(int(x) for x in v[5:].split(".")), default=None)
         short = lambda tag: tag.removeprefix("mesa-").removesuffix(".0")
         if fid == "gpu":
-            key = model if driver in ("panfrost", "panthor") else driver if driver in ("lima", "etnaviv") else None
+            # the kernel driver -> Mesa's: Adreno on msm is freedreno
+            key = model if driver in ("panfrost", "panthor") else {"msm": "freedreno"}.get(driver, driver) \
+                if driver in ("lima", "etnaviv", "msm", "v3d", "vc4") else None
             if key and key in m:
-                name = model or driver
+                name = model or {"msm": "Adreno", "v3d": "V3D", "vc4": "VideoCore IV"}.get(driver, driver)
                 return (t["drv_mesa_first"] if m[key] == first else t["drv_mesa"]).format(v=short(m[key]), model=name)
         if fid == "npu":
             key, via = ("rocket", "rocket") if driver == "rocket" else ("teflon", "Teflon") if driver == "etnaviv" else (None, None)

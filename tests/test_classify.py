@@ -20,3 +20,10 @@ class Classify(unittest.TestCase):
     def test_imx_chipidea_usb(self):
         idx = {"fsl,imx8mm-usb": "usb/chipidea,usb2-imx.yaml"}
         self.assertEqual(classify(["fsl,imx8mm-usb", "fsl,imx7d-usb"], idx, "/soc@0/usb@32e40000"), "usb_otg")
+
+    def test_qualcomm_adreno_and_venus(self):
+        idx = {"qcom,adreno-630.2": "display/msm/gpu.yaml", "qcom,adreno-gmu-630.2": "display/msm/gmu.yaml",
+               "qcom,sdm845-venus-v2": "media/qcom,sdm845-venus-v2.yaml"}
+        self.assertEqual(classify(["qcom,adreno-630.2", "qcom,adreno"], idx, "/soc@0/gpu@5000000"), "gpu")
+        self.assertNotEqual(classify(["qcom,adreno-gmu-630.2", "qcom,adreno-gmu"], idx, "/soc@0/gmu@506a000"), "gpu")
+        self.assertEqual(classify(["qcom,sdm845-venus-v2"], idx, "/soc@0/video-codec@aa00000"), "vdec")

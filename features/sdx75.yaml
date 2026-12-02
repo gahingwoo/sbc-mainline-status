@@ -1,0 +1,47 @@
+# SDX75 feature map, derived from the kernel at v7.3 by `python -m sbcml derive --emit`:
+# each SoC node's kind from its binding, the nodes it needs from its phys,
+# iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
+
+soc: sdx75
+title: SDX75
+root_compatible:
+- qcom,sdx75
+- qcom,sdx75-idp
+derived: true
+features:
+- id: usb3
+  name: USB 3
+  name_zh: USB 3
+  requires:
+  - usb
+  - apps_smmu
+  - usb_hsphy
+  - usb_qmpphy
+- id: spi_flash
+  name: SPI flash
+  name_zh: SPI Flash
+  board_node:
+    compatible_re: ^jedec,spi-nor$
+- id: usbc_pd
+  name: USB-C power delivery
+  name_zh: USB-C 供电协商
+  board_node:
+    name_re: ^(usb-typec|typec|tcpc)@
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+    match: any
+    compatible_re: ^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$
+- id: thermal
+  name: Thermal sensor
+  name_zh: 温度传感
+  any_of:
+  - - pmx75_temp_alarm
+  - - pm7550ba_temp_alarm
+- id: adc
+  name: ADC
+  name_zh: ADC
+  requires:
+  - pmk8550_vadc

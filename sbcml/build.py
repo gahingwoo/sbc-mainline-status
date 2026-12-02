@@ -66,11 +66,14 @@ def _changes(cells: dict, tags: list[str]) -> list[list[str]]:
     return out
 
 
-def soc_of(root_compatible: list, family: str) -> str:
+def soc_of(root_compatible: list, family: str, base: bool = False) -> str:
     """The SoC from the root compatibles: the last match, as they go board ->
     chip -> family, and a reference board's own name can look like a chip's."""
-    return next((m.group(1) or m.group(2) or m.group(3) or m.group(4) or m.group(5) or m.group(6) or m.group(7) or m.group(8) for c in reversed(root_compatible)
-                 if (m := SOC_COMPAT.fullmatch(c))), family)
+    # Qualcomm lists the exact chip first and its base after (qcom,qcs6490 then
+    # qcom,qcm6490); the others go board -> chip -> family
+    # (base: the chip family a map groups by, the last one either way)
+    order = root_compatible if any(c.startswith("qcom,") for c in root_compatible) and not base else reversed(root_compatible)
+    return next((next(g for g in m.groups() if g) for c in order if (m := SOC_COMPAT.fullmatch(c))), family)
 
 
 def vendor_kernel(branch: str, family: dict) -> bool:
@@ -233,7 +236,7 @@ def soc_support(fm: dict, tags: list[str], data: dict, judged: dict) -> dict:
 # the SoC in a root compatible, not an EVB's own (rockchip,rk3588-evb1-v10):
 # rockchip,rk3588 -> rk3588; allwinner,sun50i-h616 -> h616
 # amlogic,s922x -> s922x (the chip; a family-only board keeps its family)
-SOC_COMPAT = re.compile(r"(?:rockchip,(rk\d{4}[a-z]*|px\d+)|allwinner,sun\d+i-([a-z]\d+[a-z]?)|amlogic,([sat]\d{3,4}[a-z]*\d*)|brcm,(bcm\d{4})|mediatek,(mt\d{4}[a-z]?)|ti,((?:am|j7)\d+[a-z0-9]*)|(?:fsl|nxp),((?:imx|ls|lx|s32[a-z])\d+[a-z0-9]*)|cix,(sky\d+))")
+SOC_COMPAT = re.compile(r"(?:rockchip,(rk\d{4}[a-z]*|px\d+)|allwinner,sun\d+i-([a-z]\d+[a-z]?)|amlogic,([sat]\d{3,4}[a-z]*\d*)|brcm,(bcm\d{4})|mediatek,(mt\d{4}[a-z]?)|ti,((?:am|j7)\d+[a-z0-9]*)|(?:fsl|nxp),((?:imx|ls|lx|s32[a-z])\d+[a-z0-9]*)|cix,(sky\d+)|qcom,((?:apq|msm|mdm|sdm|sda|sm|sc|sa|sar|qcs|qcm|qdu|qru|qrb|ipq|sdx|x1e|x1p)\d+[a-z0-9]*))")
 # Not single-board computers, as the tree itself says (chassis-type); a
 # tree without one counts as a board. Chromebooks, PinePhone, Pinebook,
 # handheld consoles and the like.
@@ -256,8 +259,12 @@ def device_kind(board: dict) -> str | None:
              for c in n.get("compatible", [])}
     if comps & {"simple-battery", "sbs,sbs-battery"}:  # a battery, plain or smart
         return "battery"
-    if "google,cros-ec-keyb" in comps:  # a Chromebook's own keyboard
+    if comps & {"google,cros-ec-keyb", "microsoft,surface-sam"}:  # a laptop's own keyboard or its controller
         return "keyboard"
+    if "hid-over-i2c" in comps:  # a built-in keyboard, touchpad or touchscreen
+        return "input"
+    if "simple-framebuffer" in comps or any(re.fullmatch(r"qcom,.*-wled", c) for c in comps):
+        return "screen"  # a screen the bootloader lights, or its backlight
     if "adc-joystick" in comps:
         return "gamepad"
     if maker and any(c.startswith(maker + ",") and "panel" in c for c in comps):

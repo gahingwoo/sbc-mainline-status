@@ -197,8 +197,10 @@ def classify(compatibles: list[str], idx: dict[str, str], path: str = "") -> str
         return "ufs"
     if top == "spi" and any(k in c for k in ("sfc", "qspi", "fspi")):
         return "spi_flash"
-    if "v3d" in b.rsplit("/", 1)[-1]:
-        return "gpu"  # Broadcom's V3D: Pi 3's binding sits under display/
+    if "v3d" in b.rsplit("/", 1)[-1] or "adreno" in c and "gmu" not in c:
+        return "gpu"  # Broadcom's V3D (Pi 3) and Qualcomm's Adreno: bindings under display/
+    if top == "media" and any(k in c for k in ("venus", "iris")):
+        return "vdec"  # Qualcomm's video codec block, decode and encode
     if top == "display":
         if "hdmi" in b or "hdmi" in c:
             return "hdmi_rx" if ("receiver" in c or "hdmirx" in c or "hdmi-rx" in c or "/media/" in b) else "hdmi"
@@ -509,9 +511,9 @@ def soc_nodes(boards: list[dict]) -> set[str]:
     return {p for p, c in n.items() if c * 2 > len(boards)}
 
 
-FAMILY_RE = re.compile(r"^(?:(?:meson|amlogic)-([a-z0-9]+)|(bcm\d{4})|(mt\d{4}[a-z]?)|k3-([a-z]+\d+[a-z0-9]*)|(imx\d+[a-z0-9]*)|fsl-(l[sx]\d+[a-z]?)|(s32[a-z]\d+[a-z0-9]*)|(sky\d+))-")
+FAMILY_RE = re.compile(r"^(?:(?:meson|amlogic)-([a-z0-9]+)|(bcm\d{4})|(mt\d{4}[a-z]?)|k3-([a-z]+\d+[a-z0-9]*)|(imx\d+[a-z0-9]*)|fsl-(l[sx]\d+[a-z]?)|(s32[a-z]\d+[a-z0-9]*)|(sky\d+)|((?:apq|msm|mdm|sdm|sda|sm|sc|sa|sar|qcs|qcm|qdu|qru|qrb|ipq|sdx|x1e|x1p)\d+[a-z0-9]*))-")
 # vendors whose tree names do not say the chip plainly: group by SoC compatible
-BY_SOC_COMPAT = {"ti", "freescale"}
+BY_SOC_COMPAT = {"ti", "freescale", "qcom"}
 # a vendor directory's compatible prefix where it differs from the directory
 COMPAT_PREFIX = {"broadcom": ("brcm",), "freescale": ("fsl", "nxp")}
 
@@ -532,13 +534,23 @@ def run_emit(root: Path, cache: Path, vendor: str) -> int:
     alias: dict[str, set] = {}  # the other names a family's trees use (AM68 for J721S2)
     for dts, b in latest["boards"].items():
         m = FAMILY_RE.match(Path(dts).stem)
-        if dts.startswith(vendor + "/") and m and is_sbc(b):
+        if not dts.startswith(vendor + "/") or not is_sbc(b):
+            continue
+        if vendor in BY_SOC_COMPAT:
+            # TI names one chip several ways (k3-am62-, k3-am625-,
+            # k3-am6254atl- are all ti,am625), Qualcomm by codename (hamoa is
+            # x1e80100): the SoC compatible groups; a chip known only by its
+            # codename (qcom,shikra) is its own name
+            plain = [c.split(",", 1)[1] for c in b["root_compatible"] if re.fullmatch(r"[a-z]+,[a-z0-9]+", c)]
+            fam = soc_of(b["root_compatible"], "", base=True) or (plain[-1] if plain else "")
+            if not fam:
+                continue
+        elif m:
             fam = next(g for g in m.groups() if g)
-            if vendor in BY_SOC_COMPAT:
-                # TI names one chip several ways (k3-am62-, k3-am625-,
-                # k3-am6254atl- are all ti,am625): the SoC compatible groups
-                fam = soc_of(b["root_compatible"], fam)
-            fams.setdefault(fam, []).append(dts)
+        else:
+            continue
+        fams.setdefault(fam, []).append(dts)
+        if m:
             alias.setdefault(fam, set()).add(next(g for g in m.groups() if g))
     prefixes = tuple(p + "," for p in COMPAT_PREFIX.get(vendor, (vendor,)))
     vend = {f: {c for d in ds for c in latest["boards"][d]["root_compatible"] if c.startswith(prefixes)} for f, ds in fams.items()}

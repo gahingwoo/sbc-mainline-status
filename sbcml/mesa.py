@@ -23,7 +23,9 @@ UA = {"User-Agent": "sbc-mainline/1.0"}
 FIRST = (22, 0)  # panfrost's table has its present form from here
 TABLES = ["src/panfrost/model/pan_model.c", "src/panfrost/lib/pan_props.c"]
 DIRS = {"rocket": "src/gallium/drivers/rocket/meson.build", "lima": "src/gallium/drivers/lima/meson.build",
-        "etnaviv": "src/gallium/drivers/etnaviv/meson.build", "teflon": "src/gallium/frontends/teflon/meson.build"}
+        "etnaviv": "src/gallium/drivers/etnaviv/meson.build", "teflon": "src/gallium/frontends/teflon/meson.build",
+        "freedreno": "src/gallium/drivers/freedreno/meson.build", "v3d": "src/gallium/drivers/v3d/meson.build",
+        "vc4": "src/gallium/drivers/vc4/meson.build"}
 _MODEL = re.compile(r'MODEL\([^"\n]*"([TG]\d+)[^"]*"')
 
 
@@ -69,7 +71,8 @@ def update(cache: Path) -> dict:
         have = {}
     try:
         for tag in releases():
-            if tag not in have:
+            # a release read before a driver was added to DIRS is read again
+            if tag not in have or any(k not in have[tag] for k in DIRS):
                 have[tag] = read_release(tag)
         path.write_text(json.dumps(have, indent=1, sort_keys=True) + "\n")
     except Exception as ex:  # noqa: BLE001 - the releases read so far stand

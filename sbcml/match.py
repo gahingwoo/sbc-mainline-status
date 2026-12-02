@@ -60,6 +60,8 @@ ARMBIAN_FAMILIES = {
     "ti": {"k3", "k3-beagle"},
     # NXP: i.MX 8M on mainline, LS1046A on NXP's QorIQ kernel (imx6, imx7d are 32-bit)
     "freescale": {"imx8m", "ls1046a"},
+    # Qualcomm: Radxa Dragon Q6A, and handhelds and phones (left out as devices)
+    "qcom": {"qcs6490", "sm8250", "sm8550", "qcom-abl"},
     "allwinner": {"sun50iw1", "sun50iw2", "sun50iw6", "sun50iw9", "sun50iw9-bpi",
                   "sun55iw3", "sun55iw3-syterkit", "sun60iw2"},
 }
@@ -75,7 +77,7 @@ def _in_scope(info: dict, socs: list[str]) -> bool:
 
 
 # a SoC as the dts file names start with it: rk3588, px30, sun50i-h616
-SOC_RE = re.compile(r"(rk\d{4}[a-z]?|px\d+|sun\d+i-[a-z]\d+[a-z]?|meson-[a-z0-9]+|amlogic-[a-z0-9]+|bcm\d{4}|mt\d{4}[a-z]?|k3-[a-z]+\d+[a-z0-9]*|imx\d+[a-z0-9]*|fsl-l[sx]\d+[a-z]?|s32[a-z]\d+[a-z0-9]*|sky\d+)")
+SOC_RE = re.compile(r"(rk\d{4}[a-z]?|px\d+|sun\d+i-[a-z]\d+[a-z]?|meson-[a-z0-9]+|amlogic-[a-z0-9]+|bcm\d{4}|mt\d{4}[a-z]?|k3-[a-z]+\d+[a-z0-9]*|imx\d+[a-z0-9]*|fsl-l[sx]\d+[a-z]?|s32[a-z]\d+[a-z0-9]*|sky\d+|(?:apq|msm|mdm|sdm|sda|sm|sc|sa|sar|qcs|qcm|qdu|qru|qrb|ipq|sdx|x1e|x1p)\d+[a-z0-9]*)")
 
 
 def board_soc(v: dict) -> str | None:
