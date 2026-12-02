@@ -22,6 +22,7 @@ import shutil
 from pathlib import Path
 
 from .judge import describe
+from .patches import norm_subject as _norm_subject
 
 LANGS = ("en", "zh")
 
@@ -72,11 +73,14 @@ T = {
         "opt": "OpenWrt's device tree patches", "opt_cols": ["Patch", "OpenWrt", "Where it stands"],
         "opt_note": "Patches OpenWrt's targets apply to the device tree files this board uses (openwrt {rev}, target/linux/<target>/patches-<kernel>), and where each stands, as each source states it, in the same way as Armbian's above.",
         "pt": "Armbian's device tree patches",
-        "pt_note": "Patches Armbian's mainline-based kernels apply to the device tree files this board uses (armbian/build {rev}), and where each stands, as each source states it: in a mainline release when its change is already in that release's files, in linux-next likewise, on a mailing list when patchwork.kernel.org has a patch of the same subject, otherwise only in Armbian. Nothing here says whether a patch will be merged.",
+        "pt_note": "Patches Armbian's mainline-based kernels apply to the device tree files this board uses (armbian/build {rev}), and where each stands, as each source states it: in a mainline release when its change is already in that release's files, in linux-next likewise, on a mailing list when patchwork.kernel.org has the same patch (same content, else same subject), shown at the series' newest version, and merged when the list's version is in mainline or linux-next; otherwise only in Armbian. Nothing here says whether a patch will be merged.",
         "pt_cols": ["Patch", "Armbian", "Where it stands"],
-        "pt_release": "In mainline {tag}", "pt_release_file": "Mainline {tag} has this file, in another form",
-        "pt_next": "In linux-next ({tag})", "pt_next_file": "linux-next ({tag}) has this file, in another form",
-        "pt_list": "On the list: v{v}, patchwork state {state}, last activity {date}", "pt_none": "Only in Armbian", "pt_latest": "the series is at v{v} ({date}), this patch not in it under this subject",
+        "pt_release": "Merged in mainline {tag}", "pt_release_list": "Merged in mainline {tag} (as posted in v{v})", "pt_next_list": "Merged in linux-next ({tag}, as posted in v{v})", "pt_release_file": "Mainline {tag} has this file, in another form",
+        "pt_next": "Merged in linux-next ({tag})", "pt_next_file": "linux-next ({tag}) has this file, in another form",
+        "pt_list": "On the list: v{v}, patchwork state {state}, last activity {date}", "pt_none": "Only in Armbian",
+        "pt_reworded": "posted under the subject “{s}”", "pt_carried": "the copy carried here is v{mine}'s",
+        "pt_files": "in v{v} the patch touching the same files is “{s}”; the copy carried here is v{mine}'s",
+        "pt_gone": "the series is at v{v} ({date}) without this patch; the copy carried here is v{mine}'s",
         "pt_branch": "{branches} ({kernel})", "pt_count": "{n} patches",
         "vendor_notes": {"broadcom": "Most Raspberry Pi users run the Raspberry Pi kernel (github.com/raspberrypi/linux), not mainline; so does Armbian's Raspberry Pi image. This page is about mainline: what runs without that kernel. In the Raspberry Pi kernel's own trees display and GPU are off until the firmware applies the overlays config.txt names; Armbian's branches are judged with the overlays Armbian's config.txt loads on every model (vc4-kms-v3d, in the variant the firmware's overlay map picks for the chip)."},
         "drv_line": "Drivers: {items}.", "drv_item": "{what} {driver}", "drv_mesa": "Mesa {v} on for {model}", "drv_mesa_first": "Mesa {v} or earlier for {model}",
@@ -336,11 +340,14 @@ T = {
         "opt": "OpenWrt 的设备树补丁", "opt_cols": ["补丁", "OpenWrt", "现在在哪里"],
         "opt_note": "OpenWrt 各平台给这块板子用到的设备树文件打的补丁（openwrt {rev}，target/linux/<平台>/patches-<内核版本>），以及每个补丁现在在哪里，判定方式和上面的 Armbian 一样，照各来源的说法。",
         "pt": "Armbian 的设备树补丁",
-        "pt_note": "Armbian 基于主线的内核给这块板子用到的设备树文件打的补丁（armbian/build {rev}），以及每个补丁现在在哪里，照各来源的说法：改动已经在某个正式版的文件里，就写在主线那个版本；在 linux-next 里同理；patchwork.kernel.org 上有同标题的补丁，就写在邮件列表上；都没有就是只在 Armbian 里。这里不判断补丁会不会被合并。",
+        "pt_note": "Armbian 基于主线的内核给这块板子用到的设备树文件打的补丁（armbian/build {rev}），以及每个补丁现在在哪里，照各来源的说法：改动已经在某个正式版的文件里，就写在主线那个版本；在 linux-next 里同理；patchwork.kernel.org 上有这个补丁（先按内容，再按标题），就写在邮件列表上，显示系列最新一版；列表上的版本已经进了主线或 linux-next，就写已合入；都没有就是只在 Armbian 里。这里不判断补丁会不会被合并。",
         "pt_cols": ["补丁", "Armbian", "现在在哪里"],
-        "pt_release": "已在主线 {tag}", "pt_release_file": "主线 {tag} 有这个文件，内容不同",
-        "pt_next": "已在 linux-next（{tag}）", "pt_next_file": "linux-next（{tag}）有这个文件，内容不同",
-        "pt_list": "在邮件列表上：v{v}，patchwork 状态 {state}，最后活动 {date}", "pt_none": "只在 Armbian 里", "pt_latest": "系列最新为 v{v}（{date}），其中没有同标题的这个补丁",
+        "pt_release": "已合入主线 {tag}", "pt_release_list": "已合入主线 {tag}（列表上 v{v} 的版本）", "pt_next_list": "已合入 linux-next（{tag}，列表上 v{v} 的版本）", "pt_release_file": "主线 {tag} 有这个文件，内容不同",
+        "pt_next": "已合入 linux-next（{tag}）", "pt_next_file": "linux-next（{tag}）有这个文件，内容不同",
+        "pt_list": "在邮件列表上：v{v}，patchwork 状态 {state}，最后活动 {date}", "pt_none": "只在 Armbian 里",
+        "pt_reworded": "列表上的标题是“{s}”", "pt_carried": "这里带的是 v{mine} 的版本",
+        "pt_files": "v{v} 里改动同样文件的是“{s}”；这里带的是 v{mine} 的版本",
+        "pt_gone": "系列已到 v{v}（{date}），其中没有这个补丁；这里带的是 v{mine} 的版本",
         "pt_branch": "{branches}（{kernel}）", "pt_count": "{n} 个补丁",
         "vendor_notes": {"broadcom": "大多数树莓派用户用的是树莓派自己的内核（github.com/raspberrypi/linux），不是主线；Armbian 的树莓派镜像也用它。本页只看主线：不用那个内核时能用什么。树莓派内核自己的设备树里，显示和 GPU 默认是关的，要等固件叠加 config.txt 里写的 overlay 才打开；Armbian 各分支是叠上 Armbian 的 config.txt 对所有型号默认加载的 overlay 之后判定的（vc4-kms-v3d，按固件的 overlay 映射表选该芯片用的版本）。"},
         "drv_line": "驱动：{items}。", "drv_item": "{what} {driver}", "drv_mesa": "Mesa {v} 起支持 {model}", "drv_mesa_first": "Mesa {v} 或更早就支持 {model}",
@@ -2034,25 +2041,40 @@ class Site:
             return ""
         order = {"release": 0, "next": 1, "list": 2, "none": 3}
 
-        def status(st):
+        def status(st, p_subject):
             w = st.get("where")
-            if w == "release":
-                return e(t["pt_release_file" if st.get("how") == "file" else "pt_release"].format(tag=st["tag"]))
-            if w == "next":
-                return e(t["pt_next_file" if st.get("how") == "file" else "pt_next"].format(tag=st["tag"]))
+
+            def link(text, url):
+                return f'<a href="{e(url)}">{e(text)}</a>' if url else e(text)
+            if w in ("release", "next"):
+                if st.get("how") == "list":  # the list's version is in, Armbian's copy no longer applies as is
+                    return link(t["pt_" + w + "_list"].format(tag=st["tag"], v=st.get("version") or 1), st.get("url"))
+                return e(t[f"pt_{w}_file" if st.get("how") == "file" else f"pt_{w}"].format(tag=st["tag"]))
             if w == "list":
-                text = e(t["pt_list"].format(v=st.get("version") or 1, state=st.get("state") or "", date=st.get("date") or ""))
-                out = f'<a href="{e(st["url"])}">{text}</a>' if st.get("url") else text
-                lt = st.get("latest") or {}
-                if lt.get("version") and lt["version"] > (st.get("version") or 1):
-                    note = e(t["pt_latest"].format(v=lt["version"], date=lt.get("date") or ""))
-                    out += f'<span class="hint">{f"""<a href="{e(lt["url"])}">{note}</a>""" if lt.get("url") else note}</span>'
-                return out
+                # first line: where the patch stands now, in the series' newest
+                # version when it is there; second: how that differs from the
+                # copy carried here, as facts
+                now, mine_v = st.get("now"), st.get("version") or 1
+                cur = now or st
+                out = link(t["pt_list"].format(v=cur.get("version") or 1, state=cur.get("state") or "", date=cur.get("date") or ""), cur.get("url"))
+                note, url = "", None
+                if now is None and (st.get("latest") or {}).get("version"):
+                    lt = st["latest"]
+                    note, url = t["pt_gone"].format(v=lt["version"], date=lt.get("date") or "", mine=mine_v), lt.get("url")
+                elif now and now.get("match") == "files":
+                    note = t["pt_files"].format(v=now["version"], s=now.get("name") or "", mine=mine_v)
+                elif now and _norm_subject(now.get("name") or "") != _norm_subject(p_subject):
+                    note = t["pt_reworded"].format(s=now.get("name") or "")
+                elif now and now.get("version") != mine_v:
+                    note = t["pt_carried"].format(mine=mine_v)
+                if note and url is None and now and st.get("url") and now.get("version") != mine_v:
+                    url = st["url"]  # the copy carried here, on the list
+                return out + (f'<span class="meta">{link(note, url)}</span>' if note else "")
             return e(t["pt_none"])
         rows = "".join(
             f'<tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" data-label="{e(t["pt_cols"][0])}">{e(p["subject"])}</td>'
             f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["pt_cols"][1])}">{"<br>".join(f'<span class="nowrap">{e(x)}</span>' for x in p["branches"])}</td>'
-            f'<td class="pf-v6-c-table__td" data-label="{e(t["pt_cols"][2])}">{status(p["status"])}</td></tr>'
+            f'<td class="pf-v6-c-table__td" data-label="{e(t["pt_cols"][2])}">{status(p["status"], p["subject"])}</td></tr>'
             for p in sorted(ps, key=lambda p: (order.get(p["status"].get("where"), 9), p["subject"].lower())))
         cols = t["opt_cols"] if ow else t["pt_cols"]
         th = "".join(f'<th class="pf-v6-c-table__th" scope="col">{e(c)}</th>' for c in cols)
@@ -2665,7 +2687,7 @@ class Site:
         for r in rels:
             rel = r + "/" if r else ""
             alts = "".join(f'<xhtml:link rel="alternate" hreflang="{"zh-Hans" if l == "zh" else "en"}" href="{e(SITE_URL + self.page_path(l, rel))}"/>'
-                           for l in LANGS)
+                           for l in LANGS) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{e(SITE_URL + self.page_path("en", rel))}"/>'
             for l in LANGS:
                 urls.append(f"<url><loc>{e(SITE_URL + self.page_path(l, rel))}</loc>{alts}</url>")
         (self.out / "sitemap.xml").write_text(
