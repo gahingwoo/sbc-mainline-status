@@ -1,0 +1,66 @@
+# IMX8QXP feature map, derived from the kernel at v7.3 by `python -m sbcml derive --emit`:
+# each SoC node's kind from its binding, the nodes it needs from its phys,
+# iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
+
+soc: imx8qxp
+title: IMX8QXP
+root_compatible:
+- fsl,imx8qxp
+- fsl,imx8qxp-mek
+derived: true
+features:
+- id: gpu
+  name: GPU
+  name_zh: GPU
+  requires:
+  - gpu_3d0
+- id: camera
+  name: Camera
+  name_zh: 摄像头
+  any_of:
+  - - mipi_csi_0
+  - - mipi_csi_1
+- id: ethernet
+  name: Ethernet (SoC MAC)
+  name_zh: 以太网 (SoC MAC)
+  any_of:
+  - - fec1
+  - - fec2
+- id: pcie
+  name: PCIe
+  name_zh: PCIe
+  requires:
+  - pcie0
+  - hsio_phy
+- id: usb_otg
+  name: USB OTG
+  name_zh: USB OTG
+  requires:
+  - usbotg1
+- id: spi_flash
+  name: SPI flash
+  name_zh: SPI Flash
+  board_node:
+    compatible_re: ^jedec,spi-nor$
+- id: usbc_pd
+  name: USB-C power delivery
+  name_zh: USB-C 供电协商
+  board_node:
+    name_re: ^(usb-typec|typec|tcpc)@
+- id: rtc
+  name: RTC
+  name_zh: RTC
+  board_node:
+    name_re: ^rtc@
+    match: any
+    compatible_re: ^(rockchip,rk8(05|08|09|17|18)|haoyu,hym8563|isil,isl12\d+|nxp,pcf8\w+|microcrystal,rv\w+|dallas,ds1\w+|maxim,ds3231|epson,rx\w+|ti,bq32000|st,m41t\w+)$
+- id: thermal
+  name: Thermal sensor
+  name_zh: 温度传感
+  requires:
+  - tsens
+- id: adc
+  name: ADC
+  name_zh: ADC
+  requires:
+  - adc0

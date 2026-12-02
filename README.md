@@ -9,14 +9,15 @@ services; nothing on it is maintained by hand except the list of which device
 tree nodes make up each feature (`features/`).
 
 Boards covered: every arm64 board in mainline's `rockchip/`, `allwinner/`,
-`amlogic/`, `broadcom/`, `mediatek/` and `ti/` device tree directories (Rockchip PX30, RK3308,
+`amlogic/`, `broadcom/`, `mediatek/`, `ti/` and `freescale/` device tree directories (Rockchip PX30, RK3308,
 RK3326, RK3328, RK3368, RK3399, RK3528, RK3562, RK3566, RK3568, RK3576,
 RK3588; Allwinner A64, H5, H6, H616/H618/H700, A100/A133,
 A523/A527/T527/H728; Amlogic, 18 SoC families; Broadcom BCM2837, BCM2711,
 BCM2712, the Raspberry Pi 3, 4 and 5; MediaTek router boards such as the
 Banana Pi R3 and R4 and OpenWrt One, Genio boards, evaluation boards; TI K3:
 BeagleBoard's BeaglePlay, BeagleY-AI and BeagleBone AI-64, TI's SK and EVM
-boards, and the SoMs on their carriers). Phones,
+boards, and the SoMs on their carriers; NXP i.MX 8, i.MX 9, Layerscape and
+S32 boards, most of them SoMs on carriers). Phones,
 tablets, laptops and handheld consoles are left out: by their own
 `chassis-type`, or, in trees that do not set it, because the tree describes a
 battery (plain or smart), a Chromebook's keyboard, a game controller or a
@@ -55,7 +56,7 @@ over the last 30 days: the one sign on the site that a board runs.
 - **A SoC**: when each feature's node entered the SoC device tree and when a
   driver first claimed it, then all its boards against all its features, on
   mainline or on any Armbian branch.
-- **A vendor** (Rockchip, Allwinner, Amlogic, Broadcom, MediaTek, Texas Instruments): its SoCs, and every
+- **A vendor** (Rockchip, Allwinner, Amlogic, Broadcom, MediaTek, Texas Instruments, NXP): its SoCs, and every
   feature compared across them. Most Raspberry Pi users run the Raspberry Pi
   kernel; the Broadcom page says so, and covers mainline only.
 - **Compare boards**: two or three side by side, on mainline or an Armbian

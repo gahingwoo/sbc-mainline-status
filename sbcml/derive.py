@@ -222,8 +222,9 @@ def classify(compatibles: list[str], idx: dict[str, str], path: str = "") -> str
             return "usb3"
         if any(k in c for k in ("ehci", "ohci")):
             return "usb2"
-        # DWC2 by its binding too: Pi 3's brcm,bcm2835-usb says nothing itself
-        return "usb_otg" if any(k in c for k in ("musb", "dwc2", "otg")) or "dwc2" in b else None
+        # DWC2 and ChipIdea by their bindings too: Pi 3's brcm,bcm2835-usb and
+        # i.MX's fsl,imx8mm-usb say nothing themselves
+        return "usb_otg" if any(k in c for k in ("musb", "dwc2", "otg")) or any(k in b for k in ("dwc2", "ci-hdrc", "chipidea")) else None
     if top == "pci":
         return None if c.endswith("-ep") or "-ep " in c or name.endswith("-ep") else "pcie"
     if top == "ata":
@@ -508,11 +509,11 @@ def soc_nodes(boards: list[dict]) -> set[str]:
     return {p for p, c in n.items() if c * 2 > len(boards)}
 
 
-FAMILY_RE = re.compile(r"^(?:(?:meson|amlogic)-([a-z0-9]+)|(bcm\d{4})|(mt\d{4}[a-z]?)|k3-([a-z]+\d+[a-z0-9]*))-")
+FAMILY_RE = re.compile(r"^(?:(?:meson|amlogic)-([a-z0-9]+)|(bcm\d{4})|(mt\d{4}[a-z]?)|k3-([a-z]+\d+[a-z0-9]*)|(imx\d+[a-z0-9]*)|fsl-(l[sx]\d+[a-z]?)|(s32[a-z]\d+[a-z0-9]*))-")
 # vendors whose tree names do not say the chip plainly: group by SoC compatible
-BY_SOC_COMPAT = {"ti"}
+BY_SOC_COMPAT = {"ti", "freescale"}
 # a vendor directory's compatible prefix where it differs from the directory
-COMPAT_PREFIX = {"broadcom": "brcm"}
+COMPAT_PREFIX = {"broadcom": ("brcm",), "freescale": ("fsl", "nxp")}
 
 
 def run_emit(root: Path, cache: Path, vendor: str) -> int:
@@ -532,15 +533,15 @@ def run_emit(root: Path, cache: Path, vendor: str) -> int:
     for dts, b in latest["boards"].items():
         m = FAMILY_RE.match(Path(dts).stem)
         if dts.startswith(vendor + "/") and m and is_sbc(b):
-            fam = m.group(1) or m.group(2) or m.group(3) or m.group(4)
+            fam = next(g for g in m.groups() if g)
             if vendor in BY_SOC_COMPAT:
                 # TI names one chip several ways (k3-am62-, k3-am625-,
                 # k3-am6254atl- are all ti,am625): the SoC compatible groups
                 fam = soc_of(b["root_compatible"], fam)
             fams.setdefault(fam, []).append(dts)
-            alias.setdefault(fam, set()).add(m.group(1) or m.group(2) or m.group(3) or m.group(4))
-    prefix = COMPAT_PREFIX.get(vendor, vendor)
-    vend = {f: {c for d in ds for c in latest["boards"][d]["root_compatible"] if c.startswith(prefix + ",")} for f, ds in fams.items()}
+            alias.setdefault(fam, set()).add(next(g for g in m.groups() if g))
+    prefixes = tuple(p + "," for p in COMPAT_PREFIX.get(vendor, (vendor,)))
+    vend = {f: {c for d in ds for c in latest["boards"][d]["root_compatible"] if c.startswith(prefixes)} for f, ds in fams.items()}
     for fam, dtss in sorted(fams.items()):
         others = set().union(*(v for f, v in vend.items() if f != fam))
         roots = sorted(vend[fam] - others)

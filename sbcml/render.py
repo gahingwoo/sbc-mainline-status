@@ -589,7 +589,7 @@ SITE_URL = "https://sbc-mainline.gahingwoo.com/"
 OG_CARD = ("assets/og-card.png", 1200, 630)
 # PatternFly 6 expandable nav: a down chevron, turned -180deg when open.
 ICON_NAV_TOGGLE = _SORT["angle-down"]
-VENDOR_NAMES = {"rockchip": "Rockchip", "allwinner": "Allwinner", "amlogic": "Amlogic", "broadcom": "Broadcom", "mediatek": "MediaTek", "ti": "Texas Instruments"}
+VENDOR_NAMES = {"rockchip": "Rockchip", "allwinner": "Allwinner", "amlogic": "Amlogic", "broadcom": "Broadcom", "mediatek": "MediaTek", "ti": "Texas Instruments", "freescale": "NXP"}
 
 
 # What a reader asks for, mapped to the feature ids of every SoC map. A board
@@ -629,7 +629,12 @@ AW_YEAR = {"a523": 2023, "h616": 2020, "a100": 2020, "h6": 2017, "h5": 2016, "a6
            # TI K3: for order only (not shown)
            "am62l3": 2025, "am62d2": 2025, "am67a": 2024, "j722s": 2024, "j742s2": 2024, "am62p5": 2023, "am62a7": 2023,
            "am69": 2023, "j784s4": 2023, "am68": 2022, "j721s2": 2022, "am625": 2022, "am62": 2022, "am6254atl": 2022,
-           "am642": 2021, "j7200": 2020, "j721e": 2020, "am654": 2018, "am6548": 2018, "am6528": 2018}
+           "am642": 2021, "j7200": 2020, "j721e": 2020, "am654": 2018, "am6548": 2018, "am6528": 2018,
+           # NXP: for order only (not shown)
+           "imx952": 2025, "imx94": 2025, "imx95": 2023, "imx91": 2023, "imx93": 2022, "imx8ulp": 2021, "s32n79": 2025,
+           "s32g3": 2022, "s32g2": 2020, "imx8mp": 2020, "imx8dxl": 2020, "imx8mn": 2019, "imx8mm": 2019, "ls1028a": 2019,
+           "lx2160a": 2019, "imx8qxp": 2018, "imx8dxp": 2018, "imx8dx": 2018, "imx8qm": 2017, "imx8qp": 2017, "imx8mq": 2017,
+           "ls1088a": 2017, "ls2088a": 2016, "ls2081a": 2016, "ls1046a": 2016, "ls1012a": 2016, "ls1043a": 2015, "ls2080a": 2015}
 
 
 def _text_w(text: str) -> int:
@@ -723,7 +728,7 @@ class Site:
         for b in self.d["boards"]:
             if b["soc_family"] == soc:
                 maker = next((c.split(",")[0] for c in reversed(b["compatible"]) if "," in c), "other")
-                return {"brcm": "broadcom"}.get(maker, maker)
+                return {"brcm": "broadcom", "fsl": "freescale", "nxp": "freescale"}.get(maker, maker)
         return "other"
 
     def socs(self) -> list[str]:

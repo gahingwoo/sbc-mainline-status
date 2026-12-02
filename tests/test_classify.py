@@ -16,3 +16,7 @@ class Classify(unittest.TestCase):
                "mediatek,mt8195-jpgdec": "media/mediatek,mt8195-jpegdec.yaml"}
         self.assertEqual(classify(["mediatek,mt8195-vcodec-dec"], idx, "/soc/video-codec@18000000"), "vdec")
         self.assertIsNone(classify(["mediatek,mt8195-jpgdec"], idx, "/soc/jpeg-decoder@1a040000"))
+
+    def test_imx_chipidea_usb(self):
+        idx = {"fsl,imx8mm-usb": "usb/chipidea,usb2-imx.yaml"}
+        self.assertEqual(classify(["fsl,imx8mm-usb", "fsl,imx7d-usb"], idx, "/soc@0/usb@32e40000"), "usb_otg")
