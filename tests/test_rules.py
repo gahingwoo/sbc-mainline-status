@@ -164,3 +164,15 @@ class UnitAddress(unittest.TestCase):
         # two nodes of that name and address: not guessed
         board["nodes"]["/other/phy@2b020000"] = board["nodes"]["/phy@2b020000"]
         self.assertEqual(judge_feature(f, board, drivers, {"mipidcphy": "/soc/phy@2b020000"})["level"], "absent")
+
+
+class NotCompatible(unittest.TestCase):
+    def test_wake_alarm_is_not_an_rtc(self):
+        from sbcml.judge import _judge_board_node
+        spec = {"name_re": "^rtc@", "compatible_re": "^haoyu,hym8563$", "match": "any",
+                "not_compatible": ["amlogic,meson-vrtc"]}
+        vrtc = {"nodes": {"/soc/bus@ff800000/rtc@a8": {"compatible": ["amlogic,meson-vrtc"], "status": "okay"}}}
+        drivers = {"amlogic,meson-vrtc": ["drivers/rtc/rtc-meson-vrtc.c"], "haoyu,hym8563": ["drivers/rtc/rtc-hym8563.c"]}
+        self.assertEqual(_judge_board_node(spec, vrtc, drivers)["level"], "absent")
+        both = {"nodes": {**vrtc["nodes"], "/soc/i2c@1000/rtc@51": {"compatible": ["haoyu,hym8563"], "status": "okay"}}}
+        self.assertEqual(_judge_board_node(spec, both, drivers)["level"], "described")

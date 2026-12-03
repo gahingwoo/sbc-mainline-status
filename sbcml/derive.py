@@ -539,7 +539,26 @@ BOARD_RULES = {
 }
 
 
-def emit_map(soc: str, title: str, roots: list[str], derived: list[dict], tree: dict, tag: str) -> str:
+def clockless_rtcs(repo: Path, tag: str) -> list[str]:
+    """Compatibles of RTC drivers that keep no time of their own: the
+    driver's read_time callback returns the system clock (ktime_get_real*),
+    so the node is a wake alarm, not a clock (amlogic,meson-vrtc, the
+    Layerscape FlexTimer alarm). Read from drivers/rtc at tag."""
+    git = lambda *a: subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True).stdout
+    out: set[str] = set()
+    for f in git("ls-tree", "--name-only", tag, "drivers/rtc/").split():
+        if not f.endswith(".c"):
+            continue
+        text = git("show", f"{tag}:{f}")
+        for fn in set(re.findall(r"\.read_time\s*=\s*(\w+)", text)):
+            body = re.search(r"\n(?:static\s+)?int\s+" + fn + r"\s*\([^)]*\)\s*\{(.*?)\n\}", text, re.S)
+            if body and re.search(r"\bktime_get_real\w*\(", body.group(1)):
+                out |= set(re.findall(r'\.compatible\s*=\s*"([^"]+)"', text))
+    return sorted(out)
+
+
+def emit_map(soc: str, title: str, roots: list[str], derived: list[dict], tree: dict, tag: str,
+             clockless: list[str] | None = None) -> str:
     """A feature map in the hand maps' form, from derived features: one
     feature per kind, its instances as alternatives (any one described is
     enough), each instance its own node first and the nodes it needs after."""
@@ -569,7 +588,10 @@ def emit_map(soc: str, title: str, roots: list[str], derived: list[dict], tree: 
     for kind in ORDER:
         if kind in BOARD_RULES:
             name, name_zh = NAMES[kind]
-            feats.append({"id": kind, "name": name, "name_zh": name_zh, **BOARD_RULES[kind]})
+            rule = dict(BOARD_RULES[kind])
+            if kind == "rtc" and clockless:  # a wake alarm is not a clock
+                rule = {"board_node": {**rule["board_node"], "not_compatible": clockless}}
+            feats.append({"id": kind, "name": name, "name_zh": name_zh, **rule})
             continue
         if kind not in groups:
             continue
@@ -804,11 +826,13 @@ def update(root: Path, cache: Path, force: bool = False) -> None:
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("*.yaml"):
         old.unlink()
+    clockless: list[str] = []
     if groups:
         K.checkout(root / "work/linux", tag)
         bdir = bindings_checkout(root / "work/bindings", tag)
         idx = bindings_index(bdir)
         names = chip_spellings(bdir)
+        clockless = clockless_rtcs(root / "work/linux", tag)
         for g in groups:
             if not g.get("override"):  # a map in features/ keeps its own title
                 g["title"] = spell(g["title"], names)
@@ -822,7 +846,7 @@ def update(root: Path, cache: Path, force: bool = False) -> None:
         if not trees:
             continue  # the generic map judges these boards meanwhile
         derived = derive_soc(soc_nodes([latest["boards"][d]["nodes"] for d in g["boards"]]), trees, idx)
-        text = emit_map(g["soc"], g["title"], g["roots"], derived, trees[0], tag)
+        text = emit_map(g["soc"], g["title"], g["roots"], derived, trees[0], tag, clockless)
         if g.get("override"):
             labels = {}
             for t in trees:

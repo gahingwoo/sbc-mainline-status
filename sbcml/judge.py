@@ -188,7 +188,12 @@ def _judge_board_node(spec: dict, board: dict, drivers: dict) -> dict:
     # uses any: a node named rtc@, or a PMIC or RTC chip that is one under
     # another name (rk809's RTC lives in pmic@20, vendor trees say hym8563@51).
     want_all = spec.get("match", "all") != "any"
+    # a node that matches but is not the thing (an RTC driver that keeps no
+    # time: derive.clockless_rtcs)
+    skip = set(spec.get("not_compatible", []))
     for path, node in board["nodes"].items():
+        if skip and skip & set(node["compatible"]):
+            continue
         name = path.rsplit("/", 1)[-1]
         hits = [r.search(name) is not None for r in [n_re] if r] + \
                [any(r.search(c) for c in node["compatible"]) for r in [c_re] if r]
