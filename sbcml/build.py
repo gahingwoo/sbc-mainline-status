@@ -21,7 +21,7 @@ from .net import urlopen
 
 import yaml
 
-from .armbian import armbian_commit, board_inventory, family_branch, kernel_versions, uboot_default_trees
+from .armbian import armbian_commit, armbian_uboot_trees, board_inventory, family_branch, kernel_versions, uboot_default_trees
 from .log import warn
 from .judge import LEVELS, judge_soc, load_cache, map_files, since
 from .match import match_boards
@@ -280,7 +280,7 @@ def is_sbc(board: dict) -> bool:
     return device_kind(board) is None
 
 
-TRUSTED_TIERS = {"1", "1s", "1p", "u", "c", "m", "2", "override"}
+TRUSTED_TIERS = {"1", "1s", "1p", "u", "ua", "c", "m", "2", "override"}
 
 
 def _unlinked_why(link: dict, uboot: dict, mainline: dict, boards: dict | None = None) -> dict:
@@ -297,6 +297,8 @@ def _unlinked_why(link: dict, uboot: dict, mainline: dict, boards: dict | None =
         return {"kind": "not_sbc", "tree": d, "chassis": device_kind(boards[d])}
     if d:
         return {"kind": "uboot_tree", "tree": tree}
+    if tree:  # U-Boot (mainline's or Armbian's own) boots a tree mainline lacks
+        return {"kind": "uboot_missing", "tree": tree.rsplit("/", 1)[-1] + ".dtb"}
     return {"kind": "none"}
 
 
@@ -522,7 +524,9 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
         defconfigs = {str(i["BOARD_TOP_LEVEL_VARS"].get("BOOTCONFIG") or "") for i in inv.values()} - {""}
         uboot, uw = uboot_default_trees(defconfigs, cache / "uboot-defconfigs.json")
         warnings += uw
-        links = match_boards(inv, mainline_roots, overrides, socs, uboot)
+        # a defconfig mainline U-Boot lacks: the tree Armbian's own patch names
+        ua = armbian_uboot_trees(armbian, {c for c, t in uboot.items() if not t})
+        links = match_boards(inv, mainline_roots, overrides, socs, uboot, ua)
         for board, link in links.items():
             rec = _armbian_record(board, inv[board], armbian, kv, tags)
             rec["link"] = {"tier": link["tier"], "boot_fdt_file": link["boot_fdt_file"]}
@@ -544,7 +548,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
                     armbian_by_dts.setdefault(d, []).append(copy.deepcopy(rec))
             else:
                 # why it is on its own: never a bare "not in mainline"
-                rec["link"]["why"] = _unlinked_why(link, uboot, mainline_roots, latest["boards"])
+                rec["link"]["why"] = _unlinked_why(link, {**ua, **{c: t for c, t in uboot.items() if t}}, mainline_roots, latest["boards"])
                 armbian_only.append(rec)
         # a board on a mainline page must not also be listed as having none
         both = {r["id"] for r in armbian_only} & {r["id"] for rs in armbian_by_dts.values() for r in rs}

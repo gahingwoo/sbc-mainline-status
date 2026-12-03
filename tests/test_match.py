@@ -116,3 +116,34 @@ class OtherChipName(unittest.TestCase):
                                       BOARDFAMILY="k3-beagle", BOOT_FDT_FILE="ti/k3-am6232-pocketbeagle2.dtb")}
         r = match_boards(inv, main, {}, ["*"], {})
         self.assertEqual((r["pocketbeagle2"]["dts"], r["pocketbeagle2"]["tier"]), ("ti/k3-am62-pocketbeagle2.dts", "1p"))
+
+
+class ArmbianUboot(unittest.TestCase):
+    def test_armbian_patch_names_the_tree(self):
+        r = match_boards({"rockpi-4cplus": board("rockpi-4cplus", BOOTCONFIG="rock-4c-plus-rk3399_defconfig")},
+                         MAINLINE, {}, ["*"], {"rock-4c-plus-rk3399_defconfig": None},
+                         {"rock-4c-plus-rk3399_defconfig": "rockchip/rk3399-rock-4c-plus"})
+        self.assertEqual((r["rockpi-4cplus"]["tier"], r["rockpi-4cplus"]["dts"]), ("ua", "rockchip/rk3399-rock-4c-plus.dts"))
+
+    def test_reads_patches_and_skips_disagreement(self):
+        import subprocess
+        import tempfile
+        from pathlib import Path
+        from sbcml.armbian import armbian_uboot_trees
+        with tempfile.TemporaryDirectory() as d:
+            a = Path(d)
+            subprocess.run(["git", "init", "-q", str(a)], check=True)
+            (a / "patch/u-boot/v1/board_x").mkdir(parents=True)
+            (a / "patch/u-boot/v1/board_x/add.patch").write_text(
+                "diff --git a/configs/x_defconfig b/configs/x_defconfig\n--- /dev/null\n+++ b/configs/x_defconfig\n"
+                '+CONFIG_DEFAULT_DEVICE_TREE="allwinner/sun50i-h618-x"\n'
+                "diff --git a/configs/y_defconfig b/configs/y_defconfig\n--- /dev/null\n+++ b/configs/y_defconfig\n"
+                '+CONFIG_DEFAULT_DEVICE_TREE="rockchip/rk3328-y"\n')
+            (a / "patch/u-boot/v2").mkdir(parents=True)
+            (a / "patch/u-boot/v2/other.patch").write_text(
+                "diff --git a/configs/x_defconfig b/configs/x_defconfig\n+++ b/configs/x_defconfig\n"
+                '+CONFIG_DEFAULT_DEVICE_TREE="sun50i-h618-x"\n'
+                "diff --git a/configs/y_defconfig b/configs/y_defconfig\n+++ b/configs/y_defconfig\n"
+                '+CONFIG_DEFAULT_DEVICE_TREE="rockchip/rk3328-roc-cc"\n')
+            out = armbian_uboot_trees(a, {"x_defconfig", "y_defconfig"})
+        self.assertEqual(out, {"x_defconfig": "allwinner/sun50i-h618-x"})  # y: two patches, two trees

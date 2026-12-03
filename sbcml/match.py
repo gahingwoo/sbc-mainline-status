@@ -10,6 +10,8 @@
            its tree in CONFIG_DEFAULT_DEVICE_TREE (armbian.uboot_default_trees),
            and that tree's name is plainly the board's (names_agree): Armbian
            often reuses another board's U-Boot
+  tier ua  the same, where the defconfig is not in mainline U-Boot but in one
+           of Armbian's own U-Boot patches (armbian.armbian_uboot_trees)
   tier 2   name: Armbian vendor+board name vs the dts root compatible, only
            for boards with no BOOT_FDT_FILE, and only when the board's SoC is
            known and the same, every number in the board's name is in the
@@ -267,7 +269,8 @@ def _tier2(info: dict, mainline: dict[str, list[str]]) -> tuple[str | None, floa
 
 
 def match_boards(inv: dict, mainline: dict[str, list[str]], overrides: dict, socs: list[str],
-                 uboot: dict[str, str | None] | None = None) -> dict[str, dict]:
+                 uboot: dict[str, str | None] | None = None,
+                 uboot_armbian: dict[str, str] | None = None) -> dict[str, dict]:
     by_stem = {_stem(d): d for d in mainline}
     prefixes = socs
     if "*" in socs:  # the SoC prefixes the mainline file names actually use
@@ -315,6 +318,9 @@ def match_boards(inv: dict, mainline: dict[str, list[str]], overrides: dict, soc
             # only when the file names no tree: then U-Boot's default is the
             # tree the board boots with
             rec.update(dts=u, tier="u", bootconfig=v["BOOTCONFIG"])
+        elif not fdt and (u := _uboot_tree(board, v, uboot_armbian, by_stem)):
+            # the same, where the defconfig is Armbian's own (its U-Boot patch)
+            rec.update(dts=u, tier="ua", bootconfig=v["BOOTCONFIG"])
         elif (fam := _family_trees(board, v, mainline, vendors)):
             rec.update(dts=fam[0], dts_all=fam, tier="c")
         elif not fdt and (line := _maker_line(v, mainline)):
@@ -337,7 +343,7 @@ def match_boards(inv: dict, mainline: dict[str, list[str]], overrides: dict, soc
 
 def coverage(result: dict[str, dict], truth: dict) -> dict:
     """Auto (tier 1/1s/2) matching scored against hand-labelled truth."""
-    auto = {b: r["dts"] if r["tier"] in ("1", "1s", "1p", "u", "c", "2") else None for b, r in result.items()}
+    auto = {b: r["dts"] if r["tier"] in ("1", "1s", "1p", "u", "ua", "c", "2") else None for b, r in result.items()}
     has_dts = [b for b, d in truth.items() if d]
     hit = [b for b in has_dts if auto.get(b) == truth[b]]
     wrong = [b for b in truth if auto.get(b) and auto[b] != truth[b]]
@@ -364,7 +370,9 @@ def run_match(root: Path, cache: Path, armbian: Path) -> int:
     from .armbian import uboot_default_trees
     defconfigs = {str(i["BOARD_TOP_LEVEL_VARS"].get("BOOTCONFIG") or "") for i in inv.values()} - {""}
     uboot, _ = uboot_default_trees(defconfigs, cache / "uboot-defconfigs.json")
-    result = match_boards(inv, mainline, overrides, socs, uboot)
+    from .armbian import armbian_uboot_trees
+    ua = armbian_uboot_trees(armbian, {c for c, t in uboot.items() if not t})
+    result = match_boards(inv, mainline, overrides, socs, uboot, ua)
 
     truth_path = root / "calibration/armbian-match.yaml"
     truth = (yaml.safe_load(truth_path.read_text()) or {}) if truth_path.exists() else {}

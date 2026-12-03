@@ -218,6 +218,39 @@ UBOOT_RAW = "https://raw.githubusercontent.com/u-boot/u-boot/master/configs/{}"
 _DEFCONFIG_RE = re.compile(r"^[A-Za-z0-9_.+-]+_defconfig$")
 
 
+def armbian_uboot_trees(armbian: Path, defconfigs: set[str]) -> dict[str, str]:
+    """defconfig -> the tree Armbian's own U-Boot patches name for it
+    (patch/u-boot/*: a defconfig added by a patch, or a whole file), for the
+    defconfigs mainline U-Boot lacks. Only where every patch that adds the
+    defconfig names the same tree (mkspi's two name two: none)."""
+    import subprocess
+    if not defconfigs or not (armbian / ".git").exists():
+        return {}
+    subprocess.run(["git", "-C", str(armbian), "sparse-checkout", "add", "patch/u-boot"],
+                   check=False, capture_output=True)
+    base = armbian / "patch/u-boot"
+    found: dict[str, set[str]] = {}
+    hunk = re.compile(r"^\+\+\+ b/configs/(\S+_defconfig)\n(.*?)(?=^diff |^\+\+\+ |\Z)", re.M | re.S)
+    for p in sorted(base.rglob("*")) if base.exists() else []:
+        if not p.is_file():
+            continue
+        if p.name in defconfigs and p.parent.name == "configs":  # a whole defconfig file
+            if m := re.search(r'^CONFIG_DEFAULT_DEVICE_TREE="([^"]+)"', p.read_text(errors="replace"), re.M):
+                found.setdefault(p.name, set()).add(m.group(1))
+            continue
+        if p.suffix != ".patch":
+            continue
+        for h in hunk.finditer(p.read_text(errors="replace")):
+            if h.group(1) in defconfigs and (m := re.search(r'^\+CONFIG_DEFAULT_DEVICE_TREE="([^"]+)"', h.group(2), re.M)):
+                found.setdefault(h.group(1), set()).add(m.group(1))
+    out = {}
+    for cfg, trees in found.items():
+        stems = {t.rsplit("/", 1)[-1] for t in trees}
+        if len(stems) == 1:
+            out[cfg] = max(trees, key=len)  # with its vendor directory where one patch gives it
+    return out
+
+
 def uboot_default_trees(defconfigs: set[str], cache_file: Path) -> tuple[dict[str, str | None], list[str]]:
     """defconfig -> its CONFIG_DEFAULT_DEVICE_TREE ("rockchip/rk3399-rock64"),
     or None when mainline U-Boot has no such defconfig. Looked up again every
