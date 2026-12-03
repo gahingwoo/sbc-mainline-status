@@ -95,6 +95,9 @@ def bindings_index(root: Path) -> dict[str, str]:
 # properties the SoC spec reads (spec.py): raw bytes, decoded there
 SPEC_PROPS = {"device_type", "operating-points-v2", "opp-hz", "cache-size", "cache-level", "next-level-cache",
               "d-cache-size", "i-cache-size", "num-lanes", "max-link-speed", "phy-mode", "max-speed", "phandle", "phy-handle", "maximum-speed", "dr_mode"}
+# where a CPU's frequency is set when the tree has no OPP table: a v1 table, a
+# clock or performance domain served by firmware or a hardware block
+CPU_FREQ_PROPS = {"operating-points", "clocks", "performance-domains", "qcom,freq-domain", "power-domains"}
 # what an MMC controller is used for, as the boards' trees say (mmc-controller-common.yaml)
 MMC_PROPS = {"non-removable", "no-sd", "no-sdio", "no-mmc", "cd-gpios", "broken-cd", "cap-sdio-irq", "mmc-pwrseq",
              "keep-power-in-suspend", "cap-mmc-highspeed", "cap-sd-highspeed", "mmc-hs200-1_8v", "mmc-hs400-1_8v",
@@ -145,7 +148,7 @@ def tree_links(blob: bytes) -> dict:
                 by_phandle[struct.unpack(">I", raw)[0]] = cur
             elif pname in ("phys", "remote-endpoint", "iommus") and length >= 4:
                 raw_links.append((cur, pname, raw))
-            if pname in SPEC_PROPS or pname in MMC_PROPS or pname in SOR_PROPS:
+            if pname in SPEC_PROPS or pname in MMC_PROPS or pname in SOR_PROPS or pname in CPU_FREQ_PROPS:
                 nodes[cur]["props"][pname] = raw
         elif tok == 9:
             break

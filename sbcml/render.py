@@ -142,7 +142,11 @@ T = {
                       "vdec": "Video decoders", "venc": "Video encoders", "hdmi": "HDMI out", "hdmi_rx": "HDMI in", "dp": "DisplayPort / eDP",
                       "dsi": "MIPI DSI", "camera": "Camera interfaces", "ethernet": "Ethernet MACs", "pcie": "PCIe", "sata": "SATA",
                       "usb3": "USB 3", "usb2": "USB 2 (EHCI)", "usb_otg": "USB OTG", "mmc": "SD / eMMC / SDIO", "ufs": "UFS", "adc": "ADC"},
-        "spec_cpu": "{n} × {core}", "spec_mhz": ", up to {ghz} GHz", "spec_l1": "{core}: {i} instruction + {d} data",
+        "spec_cpu": "{n} × {core}", "spec_mhz": ", up to {ghz} GHz",
+        "spec_freq_none": "; no frequency in the tree",
+        "spec_freq_clocks": "; no frequency table in the tree, clock from {by}",
+        "spec_freq_performance_domains": "; no frequency table in the tree, performance domain of {by}",
+        "spec_freq_power_domains": "; no frequency table in the tree, power domain of {by}", "spec_l1": "{core}: {i} instruction + {d} data",
         "spec_cores": "{n} cores", "spec_boards": "{n} boards",
         "m_cover": "Mainline covers Armbian",
         "m_cover_body": ["A board gets this when every feature that any Armbian branch (edge, current, vendor) describes for it is also described in mainline at the latest release. Mainline describing more than Armbian is not a difference: the question is whether mainline alone gives everything Armbian does.",
@@ -434,7 +438,11 @@ T = {
                       "vdec": "视频解码器", "venc": "视频编码器", "hdmi": "HDMI 输出", "hdmi_rx": "HDMI 输入", "dp": "DisplayPort / eDP",
                       "dsi": "MIPI DSI", "camera": "摄像头接口", "ethernet": "以太网 MAC", "pcie": "PCIe", "sata": "SATA",
                       "usb3": "USB 3", "usb2": "USB 2（EHCI）", "usb_otg": "USB OTG", "mmc": "SD / eMMC / SDIO", "ufs": "UFS", "adc": "ADC"},
-        "spec_cpu": "{n} × {core}", "spec_mhz": "，最高 {ghz} GHz", "spec_l1": "{core}：指令 {i} + 数据 {d}",
+        "spec_cpu": "{n} × {core}", "spec_mhz": "，最高 {ghz} GHz",
+        "spec_freq_none": "；树里没有频率",
+        "spec_freq_clocks": "；树里没有频率表，时钟来自 {by}",
+        "spec_freq_performance_domains": "；树里没有频率表，性能域属于 {by}",
+        "spec_freq_power_domains": "；树里没有频率表，电源域属于 {by}", "spec_l1": "{core}：指令 {i} + 数据 {d}",
         "spec_cores": "{n} 核", "spec_boards": "{n} 块板子",
         "m_cover": "主线覆盖 Armbian",
         "m_cover_body": ["Armbian 任一分支（edge、current、vendor）为这块板判为“已描述”的每个功能，在最新主线里也是“已描述”，就算主线覆盖 Armbian。主线比 Armbian 多出来的功能不算不一致：要回答的是只用主线能不能得到 Armbian 给的全部。",
@@ -2296,11 +2304,20 @@ class Site:
         return ((self.d.get("soc_spec") or {}).get("socs", {}).get(b["soc_family"]) or {}).get(b["soc"]) or {}
 
     @staticmethod
-    def cpu_lines(lang: str, spec: dict) -> list[str]:
-        t = T[lang]
-        return [t["spec_cpu"].format(n=c["count"], core=c["core"])
-                + (t["spec_mhz"].format(ghz=f'{c["max_mhz"] / 1000:.2f}'.rstrip("0").rstrip(".")) if c["max_mhz"] else "")
-                for c in spec.get("cpu", [])]
+    def cpu_line(t: dict, c: dict) -> str:
+        """Cores and top frequency; with no frequency table in the tree, what
+        the tree points the CPU to instead (a clock, a performance domain)."""
+        if c["max_mhz"]:
+            f = t["spec_mhz"].format(ghz=f'{c["max_mhz"] / 1000:.2f}'.rstrip("0").rstrip("."))
+        elif c.get("freq_by"):
+            f = t["spec_freq_" + c["freq_by"]["prop"].replace("qcom,freq-domain", "performance-domains").replace("-", "_")].format(by=c["freq_by"]["by"])
+        else:
+            f = t["spec_freq_none"]
+        return t["spec_cpu"].format(n=c["count"], core=c["core"]) + f
+
+    @classmethod
+    def cpu_lines(cls, lang: str, spec: dict) -> list[str]:
+        return [cls.cpu_line(T[lang], c) for c in spec.get("cpu", [])]
 
     def compare_data(self, lang: str) -> dict:
         """data/compare-<lang>.json: each board's rows already written, so the
@@ -2433,9 +2450,7 @@ class Site:
         rows = []
         cpu = []
         for x in names:
-            lines = [t["spec_cpu"].format(n=c["count"], core=c["core"])
-                     + (t["spec_mhz"].format(ghz=f'{c["max_mhz"] / 1000:.2f}'.rstrip("0").rstrip(".")) if c["max_mhz"] else "")
-                     for c in specs[x]["cpu"]]
+            lines = [self.cpu_line(t, c) for c in specs[x]["cpu"]]
             cpu.append(cell("<br>".join(e(l) for l in lines), [c["node"] for c in specs[x]["cpu"]]))
         rows.append(row("cpu", cpu))
         for lvl in ("l1", "l2", "l3"):

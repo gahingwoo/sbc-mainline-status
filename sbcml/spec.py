@@ -64,6 +64,27 @@ COUNTED = {"hdmi", "hdmi_rx", "dp", "dsi", "npu", "vdec", "venc", "camera", "eth
            "pcie", "sata", "usb3", "usb2", "usb_otg", "mmc", "ufs", "adc"}
 
 
+# a CPU with no frequency table: what its tree points it to instead
+FREQ_PROPS = ("performance-domains", "qcom,freq-domain", "clocks", "power-domains")
+
+
+def freq_source(props: dict, nodes: dict, by_ph: dict) -> dict | None:
+    """The first of a CPU's performance domain, frequency domain, clock or
+    power domain, as written in its tree: the property and the compatible of
+    the node it points to. PSCI power domains are idle states, not frequency,
+    and are passed over."""
+    for k in FREQ_PROPS:
+        if k not in props or len(props[k]) < 4:
+            continue
+        q = by_ph.get(_u32(props[k]))
+        while q and q != "/" and not nodes.get(q, {}).get("compatible"):
+            q = q.rsplit("/", 1)[0] or "/"
+        comp = (nodes.get(q, {}).get("compatible") or [None])[0] if q else None
+        if comp and "psci" not in comp:
+            return {"prop": k, "by": comp, "node": q}
+    return None
+
+
 def soc_spec(tree: dict, fm: dict, idx: dict, soc_paths: set, enabled: set | None = None) -> dict:
     """enabled: paths some board of this SoC enables. A shared .dtsi can carry
     a node the chip lacks (G12B's NPU on S922X), so only those count."""
@@ -87,8 +108,14 @@ def soc_spec(tree: dict, fm: dict, idx: dict, soc_paths: set, enabled: set | Non
             table = by_ph.get(_u32(n["props"]["operating-points-v2"]))
             hz = [_u64(c["props"]["opp-hz"]) for q, c in nodes.items() if table and q.startswith(table + "/") and "opp-hz" in c["props"]]
             mhz = max(hz) // 1_000_000 if hz else None
+        elif "operating-points" in n["props"]:  # v1: <kHz uV> pairs
+            raw = n["props"]["operating-points"]
+            khz = [int.from_bytes(raw[i:i + 4], "big") for i in range(0, len(raw) - 7, 8)]
+            mhz = max(khz) // 1000 if khz else None
         key = (core_name(n["compatible"][0]), mhz)
         r = rows.setdefault(key, {"core": key[0], "count": 0, "max_mhz": mhz, "node": p})
+        if mhz is None and "freq_by" not in r:
+            r["freq_by"] = freq_source(n["props"], nodes, by_ph)
         r["count"] += 1
         for k, lvl in (("d-cache-size", "L1d"), ("i-cache-size", "L1i")):
             if k in n["props"]:
