@@ -544,7 +544,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-03T01:08:05+00:00",
+ "generated": "2026-12-03T02:16:46+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -10594,6 +10594,18 @@
   ],
   "tegra186": [
    {
+    "id": "hdmi",
+    "name": "HDMI output",
+    "name_zh": "HDMI 显示",
+    "scope": "soc"
+   },
+   {
+    "id": "dp",
+    "name": "DisplayPort",
+    "name_zh": "DisplayPort",
+    "scope": "soc"
+   },
+   {
     "id": "dsi",
     "name": "MIPI DSI",
     "name_zh": "MIPI DSI",
@@ -10662,6 +10674,18 @@
   ],
   "tegra194": [
    {
+    "id": "hdmi",
+    "name": "HDMI output",
+    "name_zh": "HDMI 显示",
+    "scope": "soc"
+   },
+   {
+    "id": "dp",
+    "name": "DisplayPort",
+    "name_zh": "DisplayPort",
+    "scope": "soc"
+   },
+   {
     "id": "gpu",
     "name": "GPU",
     "name_zh": "GPU",
@@ -10717,6 +10741,18 @@
    }
   ],
   "tegra210": [
+   {
+    "id": "hdmi",
+    "name": "HDMI output",
+    "name_zh": "HDMI 显示",
+    "scope": "soc"
+   },
+   {
+    "id": "dp",
+    "name": "DisplayPort",
+    "name_zh": "DisplayPort",
+    "scope": "soc"
+   },
    {
     "id": "dsi",
     "name": "MIPI DSI",
@@ -22424,6 +22460,20 @@
    }
   },
   "tegra186": {
+   "hdmi": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 2,
+    "described": 2,
+    "first_board": "v6.1"
+   },
+   "dp": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 2,
+    "described": 2,
+    "first_board": "v6.1"
+   },
    "dsi": {
     "soc_dt": "v6.1",
     "driver": null,
@@ -22503,6 +22553,20 @@
    }
   },
   "tegra194": {
+   "hdmi": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 4,
+    "described": 3,
+    "first_board": "v6.1"
+   },
+   "dp": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 4,
+    "described": 3,
+    "first_board": "v6.1"
+   },
    "gpu": {
     "soc_dt": null,
     "driver": null,
@@ -22568,6 +22632,20 @@
    }
   },
   "tegra210": {
+   "hdmi": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 6,
+    "described": 3,
+    "first_board": "v6.1"
+   },
+   "dp": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 6,
+    "described": 1,
+    "first_board": "v6.1"
+   },
    "dsi": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
@@ -24946,7 +25024,7 @@
   "Mali-G925": "mesa-26.3.0"
  },
  "soc_spec": {
-  "code": "b19f325212d5",
+  "code": "b2b9fdc69164",
   "socs": {
    "a1": {
     "a1": {
@@ -50394,6 +50472,7 @@
      "id": "radxa-cubie-a5e",
      "name": "Cubie A5E",
      "vendor": "radxa",
+     "family": "sun55iw3",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -53002,6 +53081,7 @@
      "id": "avaota-a1",
      "name": "Avaota A1",
      "vendor": "yuzukihd",
+     "family": "sun55iw3",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -54372,6 +54452,7 @@
      "id": "orangepi-4a",
      "name": "Orange Pi 4A",
      "vendor": "xunlong",
+     "family": "sun55iw3",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -56184,6 +56265,7 @@
      "id": "bananapim64",
      "name": "Banana Pi M64",
      "vendor": "sinovoip",
+     "family": "sun50iw1",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -56888,6 +56970,7 @@
      "id": "nanopia64",
      "name": "NanoPi A64",
      "vendor": "friendlyelec",
+     "family": "sun50iw1",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -58131,6 +58214,7 @@
      "id": "lime-a64",
      "name": "A64 OLinuXino",
      "vendor": "olimex",
+     "family": "sun50iw1",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -59525,6 +59609,7 @@
      "id": "orangepiwin",
      "name": "Orange Pi Win",
      "vendor": "xunlong",
+     "family": "sun50iw1",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -60199,6 +60284,7 @@
      "id": "pine64",
      "name": "Pine A64 / A64+",
      "vendor": "pine64",
+     "family": "sun50iw1",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -62215,6 +62301,7 @@
      "id": "pine64so",
      "name": "SoPine A64",
      "vendor": "pine64",
+     "family": "sun50iw1",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -63582,6 +63669,7 @@
      "id": "sk-am62-lp",
      "name": "SK-AM62-LP",
      "vendor": "ti",
+     "family": "k3",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -64012,6 +64100,7 @@
      "id": "pocketbeagle2",
      "name": "PocketBeagle 2",
      "vendor": "beagleboard",
+     "family": "k3-beagle",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -64434,6 +64523,7 @@
      "id": "beagleplay",
      "name": "BeaglePlay",
      "vendor": "beagleboard",
+     "family": "k3",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -65233,6 +65323,7 @@
      "id": "sk-am62b",
      "name": "SK-AM62B",
      "vendor": "ti",
+     "family": "k3",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -70870,6 +70961,7 @@
      "id": "sk-am62-sip",
      "name": "SK-AM62-SIP",
      "vendor": "ti",
+     "family": "k3",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -72404,6 +72496,7 @@
      "id": "tmds62levm",
      "name": "TMDS62LEVM",
      "vendor": "ti",
+     "family": "k3",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -72813,6 +72906,7 @@
      "id": "sk-am62p",
      "name": "SK-AM62P",
      "vendor": "ti",
+     "family": "k3",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -78650,6 +78744,7 @@
      "id": "tmds64evm",
      "name": "TMDS64EVM",
      "vendor": "ti",
+     "family": "k3",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -80279,6 +80374,7 @@
      "id": "sk-am64b",
      "name": "SK-AM64B",
      "vendor": "ti",
+     "family": "k3",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -86221,6 +86317,7 @@
      "id": "rpi4b",
      "name": "Raspberry Pi",
      "vendor": "rpi-foundation",
+     "family": "bcm2711",
      "overlays": [
       "vc4-kms-v3d"
      ],
@@ -86735,6 +86832,7 @@
      "id": "rpi4b",
      "name": "Raspberry Pi",
      "vendor": "rpi-foundation",
+     "family": "bcm2711",
      "overlays": [
       "vc4-kms-v3d"
      ],
@@ -87253,6 +87351,7 @@
      "id": "rpi4b",
      "name": "Raspberry Pi",
      "vendor": "rpi-foundation",
+     "family": "bcm2711",
      "overlays": [
       "vc4-kms-v3d"
      ],
@@ -87758,6 +87857,7 @@
      "id": "rpi4b",
      "name": "Raspberry Pi",
      "vendor": "rpi-foundation",
+     "family": "bcm2711",
      "overlays": [
       "vc4-kms-v3d"
      ],
@@ -88244,6 +88344,7 @@
      "id": "rpi4b",
      "name": "Raspberry Pi",
      "vendor": "rpi-foundation",
+     "family": "bcm2711",
      "overlays": [
       "vc4-kms-v3d"
      ],
@@ -88682,6 +88783,7 @@
      "id": "rpi4b",
      "name": "Raspberry Pi",
      "vendor": "rpi-foundation",
+     "family": "bcm2711",
      "overlays": [
       "vc4-kms-v3d"
      ],
@@ -88990,6 +89092,7 @@
      "id": "rpi4b",
      "name": "Raspberry Pi",
      "vendor": "rpi-foundation",
+     "family": "bcm2711",
      "overlays": [
       "vc4-kms-v3d"
      ],
@@ -89317,6 +89420,7 @@
      "id": "rpi4b",
      "name": "Raspberry Pi",
      "vendor": "rpi-foundation",
+     "family": "bcm2711",
      "overlays": [
       "vc4-kms-v3d"
      ],
@@ -89654,6 +89758,7 @@
      "id": "rpi4b",
      "name": "Raspberry Pi",
      "vendor": "rpi-foundation",
+     "family": "bcm2711",
      "overlays": [
       "vc4-kms-v3d"
      ],
@@ -89980,6 +90085,7 @@
      "id": "rpi4b",
      "name": "Raspberry Pi",
      "vendor": "rpi-foundation",
+     "family": "bcm2711",
      "overlays": [
       "vc4-kms-v3d"
      ],
@@ -90294,6 +90400,7 @@
      "id": "rpi4b",
      "name": "Raspberry Pi",
      "vendor": "rpi-foundation",
+     "family": "bcm2711",
      "overlays": [
       "vc4-kms-v3d"
      ],
@@ -91787,6 +91894,7 @@
      "id": "radxa-zero",
      "name": "Zero",
      "vendor": "radxa",
+     "family": "meson-g12a",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -93636,6 +93744,7 @@
      "id": "bananapim2s",
      "name": "Banana Pi M2S",
      "vendor": "sinovoip",
+     "family": "meson-g12b",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -94270,6 +94379,7 @@
      "id": "khadas-vim3",
      "name": "VIM3",
      "vendor": "khadas",
+     "family": "meson-g12b",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -94545,7 +94655,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12b-a311d-khadas-vim3",
     "boot": {
-     "PASS": 217,
+     "PASS": 219,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -94866,6 +94976,7 @@
      "id": "aml-a311d-cc",
      "name": "Alta",
      "vendor": "libre-computer",
+     "family": "meson-g12b",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -95399,6 +95510,7 @@
      "id": "bananapicm4io",
      "name": "Banana Pi CM4IO",
      "vendor": "sinovoip",
+     "family": "meson-g12b",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -98403,6 +98515,7 @@
      "id": "odroidn2",
      "name": "Odroid N2",
      "vendor": "hardkernel",
+     "family": "meson-g12b",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -99445,6 +99558,7 @@
      "id": "odroidn2l",
      "name": "Odroid N2L",
      "vendor": "hardkernel",
+     "family": "meson-g12b",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -99998,6 +100112,7 @@
      "id": "radxa-zero2",
      "name": "Zero 2",
      "vendor": "radxa",
+     "family": "meson-g12b",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -102202,6 +102317,7 @@
      "id": "nanopik2-s905",
      "name": "NanoPi K2",
      "vendor": "friendlyelec",
+     "family": "meson-gxbb",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -102867,6 +102983,7 @@
      "id": "odroidc2",
      "name": "Odroid C2",
      "vendor": "hardkernel",
+     "family": "meson-gxbb",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -105375,6 +105492,7 @@
      "id": "lafrite",
      "name": "La Frite",
      "vendor": "libre-computer",
+     "family": "meson-gxl",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -110952,6 +111070,7 @@
      "id": "sweet-potato",
      "name": "Sweet Potato",
      "vendor": "libre-computer",
+     "family": "meson-gxl",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -111671,6 +111790,7 @@
      "id": "aml-s9xx-box",
      "name": "aml-s9xx-box",
      "vendor": "amlogic",
+     "family": "meson-gxl",
      "overlays": [],
      "board_overlays": null,
      "support": "tv box",
@@ -113160,6 +113280,7 @@
      "id": "khadas-vim2",
      "name": "VIM2",
      "vendor": "khadas",
+     "family": "meson-gxl",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -120076,6 +120197,7 @@
      "id": "nanopineoplus2",
      "name": "NanoPi Neo+ 2",
      "vendor": "friendlyelec",
+     "family": "sun50iw2",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -120659,6 +120781,7 @@
      "id": "nanopineo2",
      "name": "NanoPi Neo 2",
      "vendor": "friendlyelec",
+     "family": "sun50iw2",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -121247,6 +121370,7 @@
      "id": "nanopi-r1s-h5",
      "name": "NanoPi R1S H5",
      "vendor": "friendlyelec",
+     "family": "sun50iw2",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -121913,6 +122037,7 @@
      "id": "orangepipc2",
      "name": "Orange Pi PC2",
      "vendor": "xunlong",
+     "family": "sun50iw2",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -122613,6 +122738,7 @@
      "id": "orangepiprime",
      "name": "Orange Pi Prime",
      "vendor": "xunlong",
+     "family": "sun50iw2",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -123236,6 +123362,7 @@
      "id": "orangepizeroplus",
      "name": "Orange Pi Zero+",
      "vendor": "xunlong",
+     "family": "sun50iw2",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -124724,6 +124851,7 @@
      "id": "orangepi3",
      "name": "Orange Pi 3",
      "vendor": "xunlong",
+     "family": "sun50iw6",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -125451,6 +125579,7 @@
      "id": "orangepilite2",
      "name": "Orange Pi Lite 2",
      "vendor": "xunlong",
+     "family": "sun50iw6",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -126093,6 +126222,7 @@
      "id": "orangepioneplus",
      "name": "Orange Pi One+",
      "vendor": "xunlong",
+     "family": "sun50iw6",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -126793,6 +126923,7 @@
      "id": "pineh64",
      "name": "Pine H64",
      "vendor": "pine64",
+     "family": "sun50iw6",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -127478,6 +127609,7 @@
      "id": "pineh64-b",
      "name": "Pine H64 model B",
      "vendor": "pine64",
+     "family": "sun50iw6",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -128615,6 +128747,7 @@
      "id": "tanix-tx6",
      "name": "Tanix TX6",
      "vendor": "allwinner",
+     "family": "sun50iw6",
      "overlays": [],
      "board_overlays": null,
      "support": "tv box",
@@ -131905,6 +132038,7 @@
      "id": "orangepizero2",
      "name": "Orange Pi Zero2",
      "vendor": "xunlong",
+     "family": "sun50iw9",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -132795,6 +132929,7 @@
      "id": "x96-mate",
      "name": "X96 Mate",
      "vendor": "allwinner",
+     "family": "sun50iw9",
      "overlays": [],
      "board_overlays": null,
      "support": "tv box",
@@ -134010,6 +134145,7 @@
      "id": "orangepizero2w",
      "name": "Orange Pi Zero2W",
      "vendor": "xunlong",
+     "family": "sun50iw9",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -134676,6 +134812,7 @@
      "id": "orangepizero3",
      "name": "Orange Pi Zero3",
      "vendor": "xunlong",
+     "family": "sun50iw9",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -154505,6 +154642,7 @@
      "id": "verdin-imx8mm",
      "name": "Verdin iMX8M Mini",
      "vendor": "toradex",
+     "family": "imx8m",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -164077,6 +164215,7 @@
      "id": "debix-model-a",
      "name": "DEBIX Model A",
      "vendor": "polyhex",
+     "family": "imx8m",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -177596,6 +177735,7 @@
      "id": "mba8mpxl-ras314",
      "name": "MBa8MP-RAS314",
      "vendor": "tqgroup",
+     "family": "imx8m",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -178142,6 +178282,7 @@
      "id": "mba8mpxl",
      "name": "MBa8MPxL",
      "vendor": "tqgroup",
+     "family": "imx8m",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -178705,6 +178846,7 @@
      "id": "tq-smarc2-tqma8mpxs",
      "name": "TQ-SMARC2-TQMa8MPxS",
      "vendor": "tqgroup",
+     "family": "imx8m",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -226198,6 +226340,7 @@
      "id": "beaglebone-ai64",
      "name": "BeagleBone AI-64",
      "vendor": "beagleboard",
+     "family": "k3",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -227003,6 +227146,7 @@
      "id": "sk-tda4vm",
      "name": "SK-TDA4VM",
      "vendor": "ti",
+     "family": "k3",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -227924,6 +228068,7 @@
      "id": "sk-am68",
      "name": "SK-AM68",
      "vendor": "ti",
+     "family": "k3",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -228761,6 +228906,7 @@
      "id": "beagley-ai",
      "name": "BeagleY-AI",
      "vendor": "beagleboard",
+     "family": "k3-beagle",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -231001,6 +231147,7 @@
      "id": "sk-am69",
      "name": "SK-AM69",
      "vendor": "ti",
+     "family": "k3",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -252145,6 +252292,7 @@
      "id": "bananapir3mini",
      "name": "Banana Pi R3 Mini",
      "vendor": "sinovoip",
+     "family": "filogic",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -253530,6 +253678,7 @@
      "id": "bananapir4",
      "name": "Banana Pi R4",
      "vendor": "sinovoip",
+     "family": "filogic",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -260126,7 +260275,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8390-genio-700-evk",
     "boot": {
-     "PASS": 12,
+     "PASS": 13,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -262496,6 +262645,7 @@
      "id": "radxa-nio-12l",
      "name": "Nio 12L",
      "vendor": "radxa",
+     "family": "genio",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -268204,6 +268354,7 @@
      "id": "radxa-dragon-q6a",
      "name": "Dragon Q6A",
      "vendor": "radxa",
+     "family": "qcs6490",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -273649,6 +273800,7 @@
      "id": "rockpi-s",
      "name": "Rockpi S",
      "vendor": "radxa",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": "rk3308",
      "support": "standard",
@@ -274109,6 +274261,7 @@
      "id": "rock-s0",
      "name": "Rock S0",
      "vendor": "radxa",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": "rk3308",
      "support": "standard",
@@ -274528,6 +274681,7 @@
      "id": "sakurapi-rk3308b",
      "name": "Pi RK3308B",
      "vendor": "sakura",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": "rockchip-sakurapi-rk3308b rk3308",
      "support": "standard",
@@ -276230,6 +276384,7 @@
      "id": "nanopi-r2c",
      "name": "NanoPi R2C",
      "vendor": "friendlyelec",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -277366,6 +277521,7 @@
      "id": "nanopi-r2s",
      "name": "NanoPi R2S",
      "vendor": "friendlyelec",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -277956,6 +278112,7 @@
      "id": "nanopi-r2s-plus",
      "name": "NanoPi R2S+",
      "vendor": "friendlyelec",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -278615,6 +278772,7 @@
      "id": "orangepi-r1plus",
      "name": "Orange Pi R1+",
      "vendor": "xunlong",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -279223,6 +279381,7 @@
      "id": "orangepi-r1plus-lts",
      "name": "Orange Pi R1+ LTS",
      "vendor": "xunlong",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -279764,7 +279923,84 @@
      "since": "v6.1"
     }
    ],
-   "armbian": [],
+   "armbian": [
+    {
+     "id": "renegade",
+     "name": "Renegade",
+     "vendor": "libre-computer",
+     "family": "rockchip64",
+     "overlays": [],
+     "board_overlays": null,
+     "support": "standard",
+     "maintainers": [
+      "Tonymac32"
+     ],
+     "page": "https://armbian.com/boards/renegade",
+     "image": "https://cache.armbian.com/images/272/renegade.png",
+     "branches": {
+      "current": {
+       "package": "linux-image-current-rockchip64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "rk3328-roc-cc.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "usb3": "described",
+        "usb2": "described",
+        "usb_otg": "described",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "disabled",
+        "spi_flash": "absent",
+        "usbc_pd": "absent",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "disabled",
+        "audio_codec": "described"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3328-roc-cc.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi_audio": "described",
+        "gpu": "described",
+        "vdec": "described",
+        "ethernet": "described",
+        "usb3": "described",
+        "usb2": "described",
+        "usb_otg": "described",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "disabled",
+        "spi_flash": "absent",
+        "usbc_pd": "absent",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "disabled",
+        "audio_codec": "described"
+       }
+      }
+     },
+     "link": {
+      "tier": "override",
+      "boot_fdt_file": null
+     }
+    }
+   ],
    "coverage": {
     "state": "unknown",
     "why": "no_vendor"
@@ -280253,6 +280489,7 @@
      "id": "station-m1",
      "name": "Station M1",
      "vendor": "firefly",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -280820,6 +281057,7 @@
      "id": "rockpi-e",
      "name": "Rockpi E",
      "vendor": "radxa",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -281392,6 +281630,7 @@
      "id": "rock64",
      "name": "Rock 64",
      "vendor": "pine64",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -286021,6 +286260,7 @@
      "id": "firefly-rk3399",
      "name": "RK3399",
      "vendor": "firefly",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -288273,6 +288513,7 @@
      "id": "khadas-edge",
      "name": "Edge",
      "vendor": "khadas",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -288943,6 +289184,7 @@
      "id": "helios64",
      "name": "Helios64",
      "vendor": "kobol",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -289968,6 +290210,7 @@
      "id": "leez-p710",
      "name": "Leez P710",
      "vendor": "lenovo",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -290567,6 +290810,7 @@
      "id": "nanopct4",
      "name": "NanoPC T4",
      "vendor": "friendlyelec",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -291263,6 +291507,7 @@
      "id": "nanopim4",
      "name": "NanoPi M4",
      "vendor": "friendlyelec",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -292429,6 +292674,7 @@
      "id": "nanopineo4",
      "name": "NanoPi Neo 4",
      "vendor": "friendlyelec",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -293080,6 +293326,7 @@
      "id": "nanopi-r4s",
      "name": "NanoPi R4S",
      "vendor": "friendlyelec",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -293831,6 +294078,7 @@
      "id": "nanopi-r4se",
      "name": "NanoPi R4SE",
      "vendor": "friendlyelec",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -294601,6 +294849,7 @@
      "id": "orangepi-rk3399",
      "name": "Orange Pi RK3399",
      "vendor": "xunlong",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -296383,6 +296632,7 @@
      "id": "roc-rk3399-pc",
      "name": "Renegade Elite",
      "vendor": "firefly",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -297034,6 +297284,7 @@
      "id": "station-p1",
      "name": "Station P1",
      "vendor": "firefly",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -297659,6 +297910,7 @@
      "id": "rockpi-4cplus",
      "name": "Rockpi 4C+",
      "vendor": "radxa",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": "rockchip-rockpi4cplus",
      "support": "community",
@@ -298320,6 +298572,7 @@
      "id": "rock-4se",
      "name": "Rock 4SE",
      "vendor": "radxa",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -299054,6 +299307,7 @@
      "id": "rockpi-4a",
      "name": "Rockpi 4A",
      "vendor": "radxa",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -300430,6 +300684,7 @@
      "id": "rockpi-4b",
      "name": "Rockpi 4B",
      "vendor": "radxa",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -300798,7 +301053,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
     "boot": {
-     "PASS": 440,
+     "PASS": 442,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -301167,6 +301422,7 @@
      "id": "rockpi-4bplus",
      "name": "Rockpi 4B+",
      "vendor": "radxa",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -301876,6 +302132,7 @@
      "id": "rockpi-4c",
      "name": "Rockpi 4C",
      "vendor": "radxa",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -303130,6 +303387,7 @@
      "id": "rockpro64",
      "name": "RockPro 64",
      "vendor": "pine64",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": "rockchip-rockpro64",
      "support": "standard",
@@ -306107,6 +306365,7 @@
      "id": "rockpi-n10",
      "name": "Rockpi N10",
      "vendor": "radxa",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -306602,6 +306861,7 @@
      "id": "armsom-sige1",
      "name": "Sige1",
      "vendor": "armsom",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -307118,6 +307378,7 @@
      "id": "hinlink-h28k",
      "name": "H28k",
      "vendor": "hinlink",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -307718,6 +307979,7 @@
      "id": "nanopi-zero2",
      "name": "NanoPi Zero2",
      "vendor": "friendlyelec",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -308367,6 +308629,7 @@
      "id": "radxa-e20c",
      "name": "E20C",
      "vendor": "radxa",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -309008,6 +309271,7 @@
      "id": "rock-2a",
      "name": "ROCK 2A",
      "vendor": "radxa",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -309703,6 +309967,7 @@
      "id": "rock-2f",
      "name": "ROCK 2F",
      "vendor": "radxa",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -311706,6 +311971,7 @@
      "id": "bigtreetech-cb2",
      "name": "CB2",
      "vendor": "bigtreetech",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -312479,6 +312745,7 @@
      "id": "rk3566-box-demo",
      "name": "RK3566 BOX DEMO",
      "vendor": "rockchip",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -313242,6 +313509,7 @@
      "id": "lckfb-taishanpi",
      "name": "TaishanPi 1M",
      "vendor": "jlclab",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -314773,6 +315041,7 @@
      "id": "nanopi-r3s",
      "name": "NanoPi R3S",
      "vendor": "friendlyelec",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -315607,6 +315876,7 @@
      "id": "odroidm1s",
      "name": "ODROID M1S",
      "vendor": "hardkernel",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -317032,6 +317302,7 @@
      "id": "orangepi3b",
      "name": "Orange Pi 3B",
      "vendor": "xunlong",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -317910,6 +318181,7 @@
      "id": "orangepi3b",
      "name": "Orange Pi 3B",
      "vendor": "xunlong",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -319501,6 +319773,7 @@
      "id": "quartz64a",
      "name": "Pine Quartz64 A",
      "vendor": "pine64",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -320272,6 +320545,7 @@
      "id": "quartz64b",
      "name": "Pine Quartz64 B",
      "vendor": "pine64",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -321813,6 +322087,7 @@
      "id": "radxa-zero3",
      "name": "ZERO 3",
      "vendor": "radxa",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": "radxa-zero3 rk35xx",
      "support": "standard",
@@ -322721,6 +322996,7 @@
      "id": "radxa-zero3",
      "name": "ZERO 3",
      "vendor": "radxa",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": "radxa-zero3 rk35xx",
      "support": "standard",
@@ -323623,6 +323899,7 @@
      "id": "station-m2",
      "name": "Station M2",
      "vendor": "firefly",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -324480,6 +324757,7 @@
      "id": "rock-3c",
      "name": "Rock 3C",
      "vendor": "radxa",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -328891,6 +329169,7 @@
      "id": "9tripod-x3568-v4",
      "name": "X3568 v4",
      "vendor": "9tripod",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -329664,6 +329943,7 @@
      "id": "bananapir2pro",
      "name": "Banana Pi R2 Pro",
      "vendor": "sinovoip",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -330485,6 +330765,7 @@
      "id": "easepi-r1",
      "name": "EasePi-R1",
      "vendor": "linkease",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -333515,6 +333796,7 @@
      "id": "graperain-g3568-v2",
      "name": "G3568 v2",
      "vendor": "graperain",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -334264,6 +334546,7 @@
      "id": "hinlink-h66k",
      "name": "H66K",
      "vendor": "hinlink",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -335071,6 +335354,7 @@
      "id": "hinlink-h68k",
      "name": "H68K",
      "vendor": "hinlink",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -336555,6 +336839,7 @@
      "id": "lubancat2",
      "name": "Lubancat2",
      "vendor": "rockchip",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -337993,6 +338278,7 @@
      "id": "nanopi-r5c",
      "name": "NanoPi R5C",
      "vendor": "friendlyelec",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -338815,6 +339101,7 @@
      "id": "nanopi-r5s",
      "name": "NanoPi R5S",
      "vendor": "friendlyelec",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -339656,6 +339943,7 @@
      "id": "odroidm1",
      "name": "Odroid M1",
      "vendor": "hardkernel",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": "rockchip-rk3568-hk",
      "support": "standard",
@@ -342703,6 +342991,7 @@
      "id": "radxa-e25",
      "name": "E25",
      "vendor": "radxa",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -343591,6 +343880,7 @@
      "id": "station-p2",
      "name": "Station P2",
      "vendor": "firefly",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -344385,6 +344675,7 @@
      "id": "rock-3a",
      "name": "Rock 3A",
      "vendor": "radxa",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": "rock-3a",
      "support": "standard",
@@ -346766,6 +347057,7 @@
      "id": "dshanpi-a1",
      "name": "100ASK DShanPI A1",
      "vendor": "dongshanpi",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -347508,6 +347800,7 @@
      "id": "armsom-cm5-io",
      "name": "CM5 IO (RK3576)",
      "vendor": "armsom",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": "armsom-cm5-io",
      "support": "community",
@@ -348461,6 +348754,7 @@
      "id": "armsom-sige5",
      "name": "Sige5",
      "vendor": "armsom",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": "armsom-sige5",
      "support": "community",
@@ -348565,6 +348859,7 @@
      "id": "bananapim5pro",
      "name": "Banana Pi M5 Pro",
      "vendor": "sinovoip",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -351513,6 +351808,7 @@
      "id": "lckfb-taishanpi-3m",
      "name": "TaishanPi 3M",
      "vendor": "jlclab",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": "lckfb-tspi-3m",
      "support": "community",
@@ -353042,6 +353338,7 @@
      "id": "nanopi-m5",
      "name": "NanoPi M5",
      "vendor": "friendlyelec",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -354002,6 +354299,7 @@
      "id": "nanopi-r76s",
      "name": "NanoPi R76S",
      "vendor": "friendlyelec",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -355656,6 +355954,7 @@
      "id": "radxa-rock-4d",
      "name": "Rock 4D",
      "vendor": "radxa",
+     "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -356743,6 +357042,7 @@
      "id": "radxa-e52c",
      "name": "E52C",
      "vendor": "radxa",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -357996,6 +358296,7 @@
      "id": "armsom-sige7",
      "name": "Sige7",
      "vendor": "armsom",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": "armsom-sige7",
      "support": "community",
@@ -358168,6 +358469,7 @@
      "id": "bananapim7",
      "name": "Banana Pi M7",
      "vendor": "sinovoip",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -359414,6 +359716,7 @@
      "id": "armsom-w3",
      "name": "W3",
      "vendor": "armsom",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": "armsom-w3",
      "support": "community",
@@ -360568,6 +360871,7 @@
      "id": "coolpi-cm5",
      "name": "CM5 EVB",
      "vendor": "cool-pi",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -365899,6 +366203,7 @@
      "id": "firefly-itx-3588j",
      "name": "ITX-3588J",
      "vendor": "firefly",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -367071,6 +367376,7 @@
      "id": "cm3588-nas",
      "name": "CM3588 NAS",
      "vendor": "friendlyelec",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -370466,6 +370772,7 @@
      "id": "friendlyelec-rk3588",
      "name": "NanoPi R6/M6, NanoPC T6",
      "vendor": "friendlyelec",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -370645,6 +370952,7 @@
      "id": "nanopct6",
      "name": "NanoPC T6",
      "vendor": "friendlyelec",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": null,
      "support": "end of support",
@@ -371994,6 +372302,7 @@
      "id": "nanopct6-lts",
      "name": "NanoPC T6 LTS",
      "vendor": "friendlyelec",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": null,
      "support": "end of support",
@@ -374377,6 +374686,7 @@
      "id": "orangepi5-max",
      "name": "Orange Pi 5 Max",
      "vendor": "xunlong",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -375614,6 +375924,7 @@
      "id": "orangepi5-plus",
      "name": "Orange Pi 5+",
      "vendor": "xunlong",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": "orangepi-5-plus",
      "support": "standard",
@@ -376829,6 +377140,7 @@
      "id": "orangepi5-ultra",
      "name": "Orange Pi 5 Ultra",
      "vendor": "xunlong",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -380114,6 +380426,7 @@
      "id": "rock-5-itx",
      "name": "Rock 5 ITX",
      "vendor": "radxa",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": "rock-5-itx",
      "support": "standard",
@@ -381489,6 +381802,7 @@
      "id": "rock-5b",
      "name": "Rock 5B",
      "vendor": "radxa",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": "rock-5b",
      "support": "standard",
@@ -382326,7 +382640,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
     "boot": {
-     "PASS": 1891,
+     "PASS": 1892,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -382811,6 +383125,7 @@
      "id": "rock-5b-plus",
      "name": "Rock 5B+",
      "vendor": "radxa",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": "rock-5b-plus",
      "support": "standard",
@@ -384130,6 +384445,7 @@
      "id": "rock-5t",
      "name": "Rock 5T",
      "vendor": "radxa",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": "rock-5t",
      "support": "standard",
@@ -387641,6 +387957,7 @@
      "id": "turing-rk1",
      "name": "Turing RK1",
      "vendor": "rockchip",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": "turing-rk1",
      "support": "community",
@@ -390824,6 +391141,7 @@
      "id": "youyeetoo-yy3588",
      "name": "YY3588",
      "vendor": "youyeetoo",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": "youyeetoo-yy3588",
      "support": "standard",
@@ -394202,6 +394520,7 @@
      "id": "indiedroid-nova",
      "name": "Indiedroid Nova",
      "vendor": "rockchip",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -395381,6 +395700,7 @@
      "id": "khadas-edge2",
      "name": "Edge2",
      "vendor": "khadas",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": "khadas-edge2",
      "support": "standard",
@@ -396592,6 +396912,7 @@
      "id": "lubancat-4",
      "name": "LubanCat 4",
      "vendor": "embedfire",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -397696,6 +398017,7 @@
      "id": "friendlyelec-rk3588",
      "name": "NanoPi R6/M6, NanoPC T6",
      "vendor": "friendlyelec",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -397868,6 +398190,7 @@
      "id": "nanopi-r6c",
      "name": "NanoPi R6C",
      "vendor": "friendlyelec",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": null,
      "support": "end of support",
@@ -399213,6 +399536,7 @@
      "id": "friendlyelec-rk3588",
      "name": "NanoPi R6/M6, NanoPC T6",
      "vendor": "friendlyelec",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -399385,6 +399709,7 @@
      "id": "nanopi-r6s",
      "name": "NanoPi R6S",
      "vendor": "friendlyelec",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": null,
      "support": "end of support",
@@ -400722,6 +401047,7 @@
      "id": "odroidm2",
      "name": "Odroid M2",
      "vendor": "hardkernel",
+     "family": "rockchip64",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -401898,6 +402224,7 @@
      "id": "orangepi5",
      "name": "Orange Pi 5",
      "vendor": "xunlong",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": "orangepi-5",
      "support": "standard",
@@ -403139,6 +403466,7 @@
      "id": "orangepi5pro",
      "name": "Orange Pi 5 Pro",
      "vendor": "xunlong",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": "orangepi-5-pro",
      "support": "community",
@@ -404364,6 +404692,7 @@
      "id": "orangepi5b",
      "name": "Orange Pi 5B",
      "vendor": "xunlong",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -405526,6 +405855,7 @@
      "id": "orangepi-cm5",
      "name": "OrangePi CM5",
      "vendor": "xunlong",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": null,
      "support": "work in progress",
@@ -406596,6 +406926,7 @@
      "id": "radxa-cm5-io",
      "name": "CM5 IO",
      "vendor": "radxa",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": "radxa-cm5-io",
      "support": "standard",
@@ -406733,6 +407064,7 @@
      "id": "rock-5-cmio",
      "name": "CM5",
      "vendor": "radxa",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": "radxa-cm5-io",
      "support": "community",
@@ -407855,6 +408187,7 @@
      "id": "station-m3",
      "name": "Station M3",
      "vendor": "firefly",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": "rk3588s-roc-pc",
      "support": "community",
@@ -409133,6 +409466,7 @@
      "id": "rock-5a",
      "name": "Rock 5A",
      "vendor": "radxa",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": "rock-5a",
      "support": "standard",
@@ -410427,6 +410761,7 @@
      "id": "rock-5c",
      "name": "Rock 5C",
      "vendor": "radxa",
+     "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -412460,6 +412795,7 @@
      "id": "khadas-vim1s",
      "name": "VIM1S",
      "vendor": "khadas",
+     "family": "meson-s4t7",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -419664,6 +420000,7 @@
      "id": "bananapim2pro",
      "name": "Banana Pi M2Pro",
      "vendor": "sinovoip",
+     "family": "meson-sm1",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -420185,6 +420522,7 @@
      "id": "bananapim5",
      "name": "Banana Pi M5",
      "vendor": "sinovoip",
+     "family": "meson-sm1",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -421217,6 +421555,7 @@
      "id": "khadas-vim3l",
      "name": "VIM3L",
      "vendor": "khadas",
+     "family": "meson-sm1",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -421742,6 +422081,7 @@
      "id": "odroidc4",
      "name": "Odroid C4",
      "vendor": "hardkernel",
+     "family": "meson-sm1",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -422382,6 +422722,7 @@
      "id": "odroidhc4",
      "name": "Odroid HC4",
      "vendor": "hardkernel",
+     "family": "meson-sm1",
      "overlays": [],
      "board_overlays": null,
      "support": "standard",
@@ -423051,6 +423392,7 @@
      "id": "aml-s905d3-cc",
      "name": "Solitude",
      "vendor": "libre-computer",
+     "family": "meson-sm1",
      "overlays": [],
      "board_overlays": null,
      "support": "community",
@@ -427134,7 +427476,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sm8350-hdk",
     "boot": {
-     "PASS": 1154,
+     "PASS": 1155,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -431415,6 +431757,28 @@
    "first_tag": "v4.10",
    "first_tag_exact": true,
    "features": {
+    "hdmi": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "dp": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "dsi": {
      "level": "disabled",
      "since": null,
@@ -431681,6 +432045,28 @@
    "first_tag": "v5.15",
    "first_tag_exact": true,
    "features": {
+    "hdmi": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "dp": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "dsi": {
      "level": "disabled",
      "since": null,
@@ -431908,6 +432294,38 @@
    "first_tag": "v7.3",
    "first_tag_exact": true,
    "features": {
+    "hdmi": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v7.3",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "sor1"
+      }
+     ]
+    },
+    "dp": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v7.3",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "sor0"
+      }
+     ]
+    },
     "gpu": {
      "level": "described",
      "since": "v7.3",
@@ -432105,6 +432523,28 @@
    "first_tag": "v4.17",
    "first_tag_exact": true,
    "features": {
+    "hdmi": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "dp": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "gpu": {
      "level": "described",
      "since": "v6.1",
@@ -432358,6 +432798,28 @@
    "first_tag": "v5.9",
    "first_tag_exact": true,
    "features": {
+    "hdmi": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "dp": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "gpu": {
      "level": "described",
      "since": "v6.1",
@@ -432590,6 +433052,28 @@
    "first_tag": "v5.12",
    "first_tag_exact": true,
    "features": {
+    "hdmi": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "dp": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "gpu": {
      "level": "described",
      "since": "v6.1",
@@ -432823,6 +433307,38 @@
    "first_tag": "v4.5",
    "first_tag_exact": true,
    "features": {
+    "hdmi": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "sor1"
+      }
+     ]
+    },
+    "dp": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "sor0"
+      }
+     ]
+    },
     "dsi": {
      "level": "disabled",
      "since": null,
@@ -433065,6 +433581,33 @@
    "first_tag": "v4.5",
    "first_tag_exact": true,
    "features": {
+    "hdmi": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "dp": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "sor0"
+      }
+     ]
+    },
     "dsi": {
      "level": "described",
      "since": "v6.1",
@@ -433415,6 +433958,38 @@
    "first_tag": "v4.5",
    "first_tag_exact": true,
    "features": {
+    "hdmi": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "sor1"
+      }
+     ]
+    },
+    "dp": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "sor0"
+      }
+     ]
+    },
     "dsi": {
      "level": "disabled",
      "since": null,
@@ -433654,6 +434229,38 @@
    "first_tag": "v5.1",
    "first_tag_exact": true,
    "features": {
+    "hdmi": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "sor1"
+      }
+     ]
+    },
+    "dp": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "sor0"
+      }
+     ]
+    },
     "dsi": {
      "level": "disabled",
      "since": null,
@@ -433903,6 +434510,28 @@
    "first_tag": "v5.2",
    "first_tag_exact": true,
    "features": {
+    "hdmi": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "dp": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "dsi": {
      "level": "disabled",
      "since": null,
@@ -434162,6 +434791,33 @@
    "first_tag": "v6.19",
    "first_tag_exact": true,
    "features": {
+    "hdmi": {
+     "level": "described",
+     "since": "v6.19",
+     "changes": [
+      [
+       "v6.19",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "dp": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.19",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "sor0"
+      }
+     ]
+    },
     "dsi": {
      "level": "disabled",
      "since": null,
@@ -438041,6 +438697,7 @@
    "id": "aml-c400-plus",
    "name": "Magicsee C400+",
    "vendor": "amlogic",
+   "family": "meson-gxl",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -438080,6 +438737,7 @@
    "id": "aml-t95z-plus",
    "name": "T95Z+",
    "vendor": "generic",
+   "family": "meson-gxl",
    "overlays": [],
    "board_overlays": null,
    "support": "tv box",
@@ -438109,6 +438767,7 @@
    "id": "anbernic-rg-ds",
    "name": "RG DS",
    "vendor": "anbernic",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -438141,6 +438800,7 @@
    "id": "anbernic-rg-vita-pro",
    "name": "RG Vita Pro",
    "vendor": "anbernic",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -438173,6 +438833,7 @@
    "id": "armsom-aim7-io",
    "name": "AIM7 IO",
    "vendor": "armsom",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -438202,6 +438863,7 @@
    "id": "armsom-cm5-rpi-cm4-io",
    "name": "CM5 CM4 IO",
    "vendor": "armsom",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": "armsom-cm5-rpi",
    "support": "community",
@@ -438231,6 +438893,7 @@
    "id": "armsom-cm7s-io",
    "name": "CM7s IO",
    "vendor": "armsom",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -438262,6 +438925,7 @@
    "id": "armsom-sige3",
    "name": "Sige3",
    "vendor": "armsom",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -438293,6 +438957,7 @@
    "id": "armsom-sige6",
    "name": "Sige6",
    "vendor": "armsom",
+   "family": "sun60iw2",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -438325,6 +438990,7 @@
    "id": "armsom-sige7s",
    "name": "Sige7s",
    "vendor": "armsom",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -438354,6 +439020,7 @@
    "id": "ayn-odin2",
    "name": "Ayn Odin2",
    "vendor": "ayntec",
+   "family": "sm8550",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -438394,6 +439061,7 @@
    "id": "ayn-odin2mini",
    "name": "Ayn Odin2 Mini",
    "vendor": "ayntec",
+   "family": "sm8550",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -438432,6 +439100,7 @@
    "id": "ayn-odin2portal",
    "name": "Ayn Odin2 Portal",
    "vendor": "ayntec",
+   "family": "sm8550",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -438462,6 +439131,7 @@
    "id": "ayn-thor",
    "name": "Ayn Thor",
    "vendor": "ayntec",
+   "family": "sm8550",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -438500,6 +439170,7 @@
    "id": "bananapim4berry",
    "name": "BananaPi M4 Berry",
    "vendor": "sinovoip",
+   "family": "sun50iw9-bpi",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -438539,6 +439210,7 @@
    "id": "bananapim4zero",
    "name": "BananaPi BPI-M4-Zero",
    "vendor": "sinovoip",
+   "family": "sun50iw9-bpi",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -438579,6 +439251,7 @@
    "id": "beaglebadge",
    "name": "BeagleBadge",
    "vendor": "beagleboard",
+   "family": "k3",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -438618,6 +439291,7 @@
    "id": "bestv-r3300-l",
    "name": "R3300-L",
    "vendor": "bestv",
+   "family": "meson-gxl",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -438657,6 +439331,7 @@
    "id": "bigtreetech-cb1",
    "name": "CB1",
    "vendor": "bigtreetech",
+   "family": "sun50iw9",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -438696,6 +439371,7 @@
    "id": "boardcon-em3588",
    "name": "EM3588",
    "vendor": "boardcon",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -438727,6 +439403,7 @@
    "id": "boardcon-sbc3568",
    "name": "SBC3568",
    "vendor": "boardcon",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -438758,6 +439435,7 @@
    "id": "bobcat-29x",
    "name": "29X",
    "vendor": "bobcat",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -438795,6 +439473,7 @@
    "id": "cainiao-cniot-core",
    "name": "CNIoT-CORE",
    "vendor": "cainiao",
+   "family": "meson-g12b",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -438834,6 +439513,7 @@
    "id": "cherryba-m1",
    "name": "CherryBa M1",
    "vendor": "allwinner",
+   "family": "sun50iw9",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -438872,6 +439552,7 @@
    "id": "clockworkpi-a06",
    "name": "DevTerm A06",
    "vendor": "clockwork",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -438908,6 +439589,7 @@
    "id": "coolpi-genbook",
    "name": "GenBook",
    "vendor": "cool-pi",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -438948,6 +439630,7 @@
    "id": "cubie-a7z",
    "name": "Cubie A7Z",
    "vendor": "radxa",
+   "family": "sun60iw2",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -438980,6 +439663,7 @@
    "id": "cyber-aib-rk3588",
    "name": "Cyber Aib RK3588",
    "vendor": "rockchip",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -439017,6 +439701,7 @@
    "id": "dg-svr-865-tiny",
    "name": "DG SVR 865 Tiny",
    "vendor": "dg741a",
+   "family": "sm8250",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -439055,6 +439740,7 @@
    "id": "dshanpi-a1-cm5-waveshare-cm5-to-pi5-adapter",
    "name": "100ASK DshanPi A1 CM5 on Waveshare CM5-to-Pi5-Adapter",
    "vendor": "dongshanpi",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -439094,6 +439780,7 @@
    "id": "dshanpi-r1",
    "name": "100ASK DshanPi R1 / R1+",
    "vendor": "dongshanpi",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -439139,6 +439826,7 @@
    "id": "dusun-dsom-010r",
    "name": "Dusun DSOM 010R SoM",
    "vendor": "rockchip",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": "rockchip-dusun-010r",
    "support": "community",
@@ -439178,6 +439866,7 @@
    "id": "easepi-a2",
    "name": "EasePi-A2",
    "vendor": "linkease",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -439225,6 +439914,7 @@
    "id": "easepi-r2",
    "name": "EasePi-R2",
    "vendor": "linkease",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -439272,6 +439962,7 @@
    "id": "eltay-rm66",
    "name": "ELTAY RM66",
    "vendor": "elron",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -439319,6 +440010,7 @@
    "id": "fe-som-rk3399",
    "name": "FE SOM RK3399",
    "vendor": "friendlyelec",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": null,
    "support": "end of support",
@@ -439356,6 +440048,7 @@
    "id": "fine3399",
    "name": "Fine3399",
    "vendor": "rockchip",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -439395,6 +440088,7 @@
    "id": "fxblox-rk1",
    "name": "FxBlox RK1",
    "vendor": "rockchip",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -439426,6 +440120,7 @@
    "id": "gateway-dk",
    "name": "Gateway Development Kit",
    "vendor": "mono",
+   "family": "ls1046a",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -439458,6 +440153,7 @@
    "id": "gateway-gz80x",
    "name": "Gateway GZ80x",
    "vendor": "alfredsmart",
+   "family": "meson-axg",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -439497,6 +440193,7 @@
    "id": "gl-mt2500",
    "name": "GL-MT2500",
    "vendor": "gl.inet",
+   "family": "filogic",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -439528,6 +440225,7 @@
    "id": "gl-mt2500-v2",
    "name": "GL-MT2500 v2",
    "vendor": "gl.inet",
+   "family": "filogic",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -439559,6 +440257,7 @@
    "id": "h96-max-m9",
    "name": "H96 Max M9",
    "vendor": "rockchip",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "tv box",
@@ -439588,6 +440287,7 @@
    "id": "h96-tvbox-3566",
    "name": "h96-tvbox-3566",
    "vendor": "rockchip",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": null,
    "support": "tv box",
@@ -439627,6 +440327,7 @@
    "id": "hinlink-h88k",
    "name": "H88K",
    "vendor": "hinlink",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": "hinlink-h88k",
    "support": "community",
@@ -439664,6 +440365,7 @@
    "id": "hinlink-hnas",
    "name": "HNAS",
    "vendor": "hinlink",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -439701,6 +440403,7 @@
    "id": "hinlink-ht2",
    "name": "HT2",
    "vendor": "hinlink",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -439732,6 +440435,7 @@
    "id": "imb3588",
    "name": "IMB3588",
    "vendor": "rockchip",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -439763,6 +440467,7 @@
    "id": "inovato-quadra",
    "name": "Quadra",
    "vendor": "inovato",
+   "family": "sun50iw6",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -439802,6 +440507,7 @@
    "id": "jp-tvbox-3566",
    "name": "JP-TVbox-3566",
    "vendor": "rockchip",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "tv box",
@@ -439841,6 +440547,7 @@
    "id": "khadas-vim1",
    "name": "VIM1",
    "vendor": "khadas",
+   "family": "meson-gxl",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -439880,6 +440587,7 @@
    "id": "khadas-vim4",
    "name": "VIM4",
    "vendor": "khadas",
+   "family": "meson-s4t7",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -439920,6 +440628,7 @@
    "id": "kickpi-k2b-v2",
    "name": "K2B V2.2 DDR3",
    "vendor": "kickpi",
+   "family": "sun50iw9-bpi",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -439959,6 +440668,7 @@
    "id": "kickpi-k3b",
    "name": "K3B",
    "vendor": "kickpi",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": "rk3562-kickpi-k3b",
    "support": "standard",
@@ -439990,6 +440700,7 @@
    "id": "kickpik2b",
    "name": "K2B",
    "vendor": "kickpi",
+   "family": "sun50iw9-bpi",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -440029,6 +440740,7 @@
    "id": "lepotato",
    "name": "Le potato",
    "vendor": "libre-computer",
+   "family": "meson-gxl",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -440068,6 +440780,7 @@
    "id": "longanpi-3h",
    "name": "Longan Pi 3H",
    "vendor": "mangopi",
+   "family": "sun50iw9",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -440104,6 +440817,7 @@
    "id": "longanpi-4b",
    "name": "LonganPi 4B",
    "vendor": "mangopi",
+   "family": "sun55iw3-syterkit",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -440135,6 +440849,7 @@
    "id": "lubancat-3-v2",
    "name": "LubanCat 3 v2",
    "vendor": "embedfire",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -440182,6 +440897,7 @@
    "id": "lubancat-5io",
    "name": "LubanCat 5IO",
    "vendor": "embedfire",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -440221,6 +440937,7 @@
    "id": "luckfox-core3566",
    "name": "Core3566",
    "vendor": "luckfox",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -440250,6 +440967,7 @@
    "id": "luckfox-rk3308b-nova",
    "name": "Nova",
    "vendor": "luckfox",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": "rk3308",
    "support": "standard",
@@ -440289,6 +441007,7 @@
    "id": "mangopi-m28k",
    "name": "M28K",
    "vendor": "mangopi",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -440320,6 +441039,7 @@
    "id": "mekotronics-r58-4x4",
    "name": "R58-4X4",
    "vendor": "mekotronics",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -440359,6 +441079,7 @@
    "id": "mekotronics-r58-minipc",
    "name": "R58 MiniPC",
    "vendor": "mekotronics",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -440388,6 +441109,7 @@
    "id": "mekotronics-r58hd",
    "name": "R58HD",
    "vendor": "mekotronics",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -440419,6 +441141,7 @@
    "id": "mekotronics-r58s2",
    "name": "R58S2",
    "vendor": "mekotronics",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -440450,6 +441173,7 @@
    "id": "mekotronics-r58x",
    "name": "R58X",
    "vendor": "mekotronics",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -440479,6 +441203,7 @@
    "id": "mekotronics-r58x-4g",
    "name": "R58X-4G",
    "vendor": "mekotronics",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -440516,6 +441241,7 @@
    "id": "mekotronics-r58x-pro",
    "name": "R58X-Pro",
    "vendor": "mekotronics",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -440553,6 +441279,7 @@
    "id": "mellowflyc5",
    "name": "Fly-C5",
    "vendor": "mellow",
+   "family": "sun50iw9",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -440592,6 +441319,7 @@
    "id": "mixtile-blade3",
    "name": "Blade 3",
    "vendor": "mixtile",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": "mixtile-blade3",
    "support": "community",
@@ -440619,7 +441347,7 @@
     }
    },
    "link": {
-    "tier": "none",
+    "tier": "override",
     "boot_fdt_file": "rockchip/rk3588-mixtile-blade3.dtb",
     "why": {
      "kind": "own_tree",
@@ -440631,6 +441359,7 @@
    "id": "mixtile-core3588e",
    "name": "Core3588E",
    "vendor": "mixtile",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": "mixtile-core3588e",
    "support": "community",
@@ -440670,6 +441399,7 @@
    "id": "mixtile-edge2",
    "name": "Edge 2",
    "vendor": "mixtile",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": "mixtile-edge2",
    "support": "community",
@@ -440715,6 +441445,7 @@
    "id": "mksklipad50",
    "name": "mksklipad50",
    "vendor": "makerbase",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -440753,6 +441484,7 @@
    "id": "mkspi",
    "name": "mkspi",
    "vendor": "makerbase",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -440791,6 +441523,7 @@
    "id": "nanopi-m6",
    "name": "NanoPi M6",
    "vendor": "friendlyelec",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": "nanopi-m6",
    "support": "end of support",
@@ -440840,6 +441573,7 @@
    "id": "nanopi-neo3-plus",
    "name": "NanoPi NEO3+",
    "vendor": "friendlyelec",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -440879,6 +441613,7 @@
    "id": "nanopi-r28s",
    "name": "NanoPi R28S",
    "vendor": "friendlyelec",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -440910,6 +441645,7 @@
    "id": "nanopi-r3s-lts",
    "name": "NanoPi R3S LTS",
    "vendor": "friendlyelec",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -440949,6 +441685,7 @@
    "id": "nanopik1plus",
    "name": "NanoPi K1+",
    "vendor": "friendlyelec",
+   "family": "sun50iw2",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -440995,6 +441732,7 @@
    "id": "nanopim1plus2",
    "name": "NanoPi M1+ 2",
    "vendor": "friendlyelec",
+   "family": "sun50iw2",
    "overlays": [],
    "board_overlays": null,
    "support": "end of support",
@@ -441039,6 +441777,7 @@
    "id": "nanopim4v2",
    "name": "NanoPi M4V2",
    "vendor": "friendlyelec",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -441077,6 +441816,7 @@
    "id": "nanopineo2black",
    "name": "NanoPi Neo 2 Black",
    "vendor": "friendlyelec",
+   "family": "sun50iw2",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -441121,6 +441861,7 @@
    "id": "nanopineo3",
    "name": "NanoPi Neo 3",
    "vendor": "friendlyelec",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -441158,6 +441899,7 @@
    "id": "nanopineocore2",
    "name": "NanoPi Neo Core 2",
    "vendor": "friendlyelec",
+   "family": "sun50iw2",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -441202,6 +441944,7 @@
    "id": "norco-emb-3531",
    "name": "EMB-3531",
    "vendor": "norco",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -441241,6 +441984,7 @@
    "id": "olimex-teres-a64",
    "name": "Teres A64",
    "vendor": "olimex",
+   "family": "sun50iw1",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -441289,6 +442033,7 @@
    "id": "oneplus-kebab",
    "name": "Kebab",
    "vendor": "oneplus",
+   "family": "sm8250",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -441319,6 +442064,7 @@
    "id": "orangepi3-lts",
    "name": "OrangePi 3 LTS",
    "vendor": "xunlong",
+   "family": "sun50iw6",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -441366,6 +442112,7 @@
    "id": "orangepi4",
    "name": "Orange Pi 4",
    "vendor": "xunlong",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -441404,6 +442151,7 @@
    "id": "orangepi4-lts",
    "name": "Orange Pi 4 LTS",
    "vendor": "xunlong",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -441443,6 +442191,7 @@
    "id": "orangepi4pro",
    "name": "Orange Pi 4 Pro",
    "vendor": "xunlong",
+   "family": "sun60iw2",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -441475,6 +442224,7 @@
    "id": "orangepizero3w",
    "name": "Orange Pi Zero 3W",
    "vendor": "xunlong",
+   "family": "sun60iw2",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -441507,6 +442257,7 @@
    "id": "orangepizero4",
    "name": "Orange Pi Zero 4",
    "vendor": "xunlong",
+   "family": "sun60iw2",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -441537,6 +442288,7 @@
    "id": "orangepizeroplus2-h5",
    "name": "Orange Pi Zero+ 2 H5",
    "vendor": "xunlong",
+   "family": "sun50iw2",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -441582,6 +442334,7 @@
    "id": "panther-x2",
    "name": "X2",
    "vendor": "panther",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "end of support",
@@ -441619,6 +442372,7 @@
    "id": "pbstvstick",
    "name": "PBS TV Stick",
    "vendor": "shaghal",
+   "family": "sun50iw2",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -441657,6 +442411,7 @@
    "id": "photonicat2",
    "name": "Photonicat2",
    "vendor": "ariaboard",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -441688,6 +442443,7 @@
    "id": "pinebook-a64",
    "name": "Pinebook A64",
    "vendor": "pine64",
+   "family": "sun50iw1",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -441736,6 +442492,7 @@
    "id": "pinebook-pro",
    "name": "Pinebook Pro",
    "vendor": "pine64",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -441776,6 +442533,7 @@
    "id": "qidi-x6",
    "name": "Qidi-x6",
    "vendor": "makerbase",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -441814,6 +442572,7 @@
    "id": "quartz64-zero",
    "name": "Quartz64 Zero",
    "vendor": "pine64",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -441851,6 +442610,7 @@
    "id": "radxa-cm4-io",
    "name": "CM4-IO",
    "vendor": "radxa",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -441882,6 +442642,7 @@
    "id": "radxa-e24c",
    "name": "E24C",
    "vendor": "radxa",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -441921,6 +442682,7 @@
    "id": "radxa-e54c",
    "name": "E54C",
    "vendor": "radxa",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -441953,6 +442715,7 @@
    "id": "recomputer-rk3576-devkit",
    "name": "reComputer RK3576",
    "vendor": "seeed-studio",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": "recomputer-rk3576-devkit",
    "support": "standard",
@@ -441993,6 +442756,7 @@
    "id": "recomputer-rk3576-industrial",
    "name": "reComputer RK3576 Industrial",
    "vendor": "seeed-studio",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -442024,6 +442788,7 @@
    "id": "recomputer-rk3576-module-devkit",
    "name": "reComputer RK3576 Module Dev Kit",
    "vendor": "seeed-studio",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -442055,6 +442820,7 @@
    "id": "recomputer-rk3588-devkit",
    "name": "reComputer RK3588",
    "vendor": "seeed-studio",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": "recomputer-rk3588-devkit",
    "support": "standard",
@@ -442096,6 +442862,7 @@
    "id": "recore",
    "name": "Iagent Recore",
    "vendor": "recore",
+   "family": "sun50iw1",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -442131,48 +442898,10 @@
    }
   },
   {
-   "id": "renegade",
-   "name": "Renegade",
-   "vendor": "libre-computer",
-   "overlays": [],
-   "board_overlays": null,
-   "support": "standard",
-   "maintainers": [
-    "Tonymac32"
-   ],
-   "page": "https://armbian.com/boards/renegade",
-   "image": "https://cache.armbian.com/images/272/renegade.png",
-   "branches": {
-    "current": {
-     "package": "linux-image-current-rockchip64",
-     "kernel": "6.18.65",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "6.18",
-     "mainline_tag": "v6.18",
-     "vendor_kernel": false
-    },
-    "edge": {
-     "package": "linux-image-edge-rockchip64",
-     "kernel": "7.3.6",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "7.3",
-     "mainline_tag": "v7.3",
-     "vendor_kernel": false
-    }
-   },
-   "link": {
-    "tier": "none",
-    "boot_fdt_file": null,
-    "why": {
-     "kind": "uboot_tree",
-     "tree": "rockchip/rk3328-roc-cc"
-    }
-   }
-  },
-  {
    "id": "retro-lite-cm5",
    "name": "Retro Lite CM5",
    "vendor": "retroid",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -442204,6 +442933,7 @@
    "id": "retroidpocket-rp5",
    "name": "Pocket RP5",
    "vendor": "retroid",
+   "family": "sm8250",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -442241,6 +442971,7 @@
    "id": "retroidpocket-rpmini",
    "name": "Pocket RPMini",
    "vendor": "retroid",
+   "family": "sm8250",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -442278,6 +443009,7 @@
    "id": "rk3318-box",
    "name": "RK3318 Box",
    "vendor": "rockchip",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": null,
    "support": "tv box",
@@ -442317,6 +443049,7 @@
    "id": "rk3328-heltec",
    "name": "RK3328-Heltec",
    "vendor": "rockchip",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -442356,6 +443089,7 @@
    "id": "rock-5-cm-rpi-cm4-io",
    "name": "CM5 on RPi CM4 IO",
    "vendor": "radxa",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -442385,6 +443119,7 @@
    "id": "smart-am40",
    "name": "AM40",
    "vendor": "smart",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -442424,6 +443159,7 @@
    "id": "sovol-sv08",
    "name": "SV08",
    "vendor": "sovol",
+   "family": "sun50iw9",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -442463,6 +443199,7 @@
    "id": "sovol-sv08-max",
    "name": "SV08 Max",
    "vendor": "sovol",
+   "family": "sun50iw9",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -442502,6 +443239,7 @@
    "id": "sovol-zero",
    "name": "Zero 3D Printer",
    "vendor": "sovol",
+   "family": "sun50iw9",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -442541,6 +443279,7 @@
    "id": "tanix-tx6s",
    "name": "Tanix TX6s",
    "vendor": "allwinner",
+   "family": "sun50iw9",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -442579,6 +443318,7 @@
    "id": "tanix-tx6s-axp313",
    "name": "Tanix TX6s AXP313",
    "vendor": "allwinner",
+   "family": "sun50iw9",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -442617,6 +443357,7 @@
    "id": "tinker-edge-r",
    "name": "Tinker Edge R",
    "vendor": "asus",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -442654,6 +443395,7 @@
    "id": "tinkerboard-2",
    "name": "Tinker Board 2",
    "vendor": "asus",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -442679,7 +443421,7 @@
     }
    },
    "link": {
-    "tier": "none",
+    "tier": "override",
     "boot_fdt_file": "rockchip/rk3399-tinker-2.dtb",
     "why": {
      "kind": "own_tree",
@@ -442691,6 +443433,7 @@
    "id": "torder-r10d",
    "name": "R10D",
    "vendor": "torder",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -442722,6 +443465,7 @@
    "id": "tritium-h5",
    "name": "Tritium H5",
    "vendor": "libre-computer",
+   "family": "sun50iw2",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -442769,6 +443513,7 @@
    "id": "walnutpi-1b",
    "name": "Pi 1B",
    "vendor": "walnut",
+   "family": "sun50iw9",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -442808,6 +443553,7 @@
    "id": "walnutpi-1b-ddr3",
    "name": "Pi 1B DDR3",
    "vendor": "walnut",
+   "family": "sun50iw9",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -442847,6 +443593,7 @@
    "id": "walnutpi-box",
    "name": "Pi Box",
    "vendor": "walnut",
+   "family": "sun50iw9",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -442886,6 +443633,7 @@
    "id": "walnutpi-zerow",
    "name": "Pi ZeroW",
    "vendor": "walnut",
+   "family": "sun50iw9",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -442925,6 +443673,7 @@
    "id": "x96q",
    "name": "X96Q TV Box",
    "vendor": "allwinner",
+   "family": "sun50iw9",
    "overlays": [],
    "board_overlays": null,
    "support": "tv box",
@@ -442955,6 +443704,7 @@
    "id": "xc3399fr",
    "name": "XC3399FR",
    "vendor": "proembed",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -442994,6 +443744,7 @@
    "id": "xiaobao-nas",
    "name": "xiaobao-nas",
    "vendor": "rockchip",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": null,
    "support": "community",
@@ -443033,6 +443784,7 @@
    "id": "xiaomi-elish",
    "name": "Elish",
    "vendor": "xiaomi",
+   "family": "sm8250",
    "overlays": [],
    "board_overlays": null,
    "support": "standard",
@@ -443071,6 +443823,7 @@
    "id": "youyeetoo-r1-v3",
    "name": "R1 v3",
    "vendor": "youyeetoo",
+   "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": "youyeetoo-r1",
    "support": "standard",
@@ -443118,6 +443871,7 @@
    "id": "yy3568",
    "name": "YY3568",
    "vendor": "youyeetoo",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": "yy3568",
    "support": "community",
@@ -443165,6 +443919,7 @@
    "id": "z28pro",
    "name": "Z28 PRO",
    "vendor": "rockchip",
+   "family": "rockchip64",
    "overlays": [],
    "board_overlays": null,
    "support": "tv box",
@@ -443194,6 +443949,7 @@
    "id": "ztl-a568",
    "name": "A568",
    "vendor": "ztl",
+   "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
    "support": "work in progress",

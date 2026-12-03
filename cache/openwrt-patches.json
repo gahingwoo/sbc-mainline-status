@@ -11,6 +11,9 @@
      "files": [
       "overlays"
      ],
+     "new": [
+      "overlays"
+     ],
      "status": {
       "where": "none"
      },
@@ -157,6 +160,9 @@
       "broadcom/Makefile",
       "broadcom/bcm2711-rpi-zero-3-w.dts"
      ],
+     "new": [
+      "broadcom/bcm2711-rpi-zero-3-w.dts"
+     ],
      "status": {
       "where": "none"
      },
@@ -166,6 +172,9 @@
      "file": "950-0927-ARM-dts-Add-Raspberry-Pi-4-A.patch",
      "files": [
       "broadcom/Makefile",
+      "broadcom/bcm2711-rpi-4-a.dts"
+     ],
+     "new": [
       "broadcom/bcm2711-rpi-4-a.dts"
      ],
      "status": {
@@ -186,6 +195,9 @@
      "file": "315-arm64-dts-Add-support-for-Olimex-i.MX8MP-SOM-EVB-boar.patch",
      "files": [
       "freescale/Makefile",
+      "freescale/imx8mp-olimex-som-evb.dts"
+     ],
+     "new": [
       "freescale/imx8mp-olimex-som-evb.dts"
      ],
      "status": {
@@ -276,6 +288,9 @@
       "freescale/Makefile",
       "freescale/fsl-ls1043a-watchguard-firebox-t40.dts"
      ],
+     "new": [
+      "freescale/fsl-ls1043a-watchguard-firebox-t40.dts"
+     ],
      "status": {
       "where": "none"
      },
@@ -309,6 +324,11 @@
       "mediatek/mt7988a-bananapi-bpi-r4-pro.dtsi",
       "mediatek/mt7988a.dtsi"
      ],
+     "new": [
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-4e.dts",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-8x.dts",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro.dtsi"
+     ],
      "status": {
       "how": "file",
       "tag": "v7.3",
@@ -323,6 +343,10 @@
       "mediatek/mt7988a-bananapi-bpi-r4-pro-cn15.dtso",
       "mediatek/mt7988a-bananapi-bpi-r4-pro-cn18.dtso"
      ],
+     "new": [
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-cn15.dtso",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-cn18.dtso"
+     ],
      "status": {
       "how": "file",
       "tag": "v7.3",
@@ -334,6 +358,10 @@
      "file": "048-v6.19-arm64-dts-mediatek-mt7988a-bpi-r4-pro-add-emmc-sd-overlay.patch",
      "files": [
       "mediatek/Makefile",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-emmc.dtso",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-sd.dtso"
+     ],
+     "new": [
       "mediatek/mt7988a-bananapi-bpi-r4-pro-emmc.dtso",
       "mediatek/mt7988a-bananapi-bpi-r4-pro-sd.dtso"
      ],
@@ -456,6 +484,10 @@
       "mediatek/mt7988a-bananapi-bpi-r4-pro-cn13.dtso",
       "mediatek/mt7988a-bananapi-bpi-r4-pro-cn14.dtso",
       "mediatek/mt7988a-bananapi-bpi-r4-pro.dtsi"
+     ],
+     "new": [
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-cn13.dtso",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-cn14.dtso"
      ],
      "status": {
       "how": "same",
@@ -763,6 +795,22 @@
       "mediatek/mt7988a-rfb-spim-nor.dtso",
       "mediatek/mt7988a-rfb.dts"
      ],
+     "new": [
+      "mediatek/mt7988a-rfb-emmc.dtso",
+      "mediatek/mt7988a-rfb-eth1-aqr.dtso",
+      "mediatek/mt7988a-rfb-eth1-i2p5g-phy.dtso",
+      "mediatek/mt7988a-rfb-eth1-mxl.dtso",
+      "mediatek/mt7988a-rfb-eth1-sfp.dtso",
+      "mediatek/mt7988a-rfb-eth2-aqr.dtso",
+      "mediatek/mt7988a-rfb-eth2-mxl.dtso",
+      "mediatek/mt7988a-rfb-eth2-sfp.dtso",
+      "mediatek/mt7988a-rfb-sd.dtso",
+      "mediatek/mt7988a-rfb-snfi-nand.dtso",
+      "mediatek/mt7988a-rfb-spim-nand-factory.dtso",
+      "mediatek/mt7988a-rfb-spim-nand.dtso",
+      "mediatek/mt7988a-rfb-spim-nor.dtso",
+      "mediatek/mt7988a-rfb.dts"
+     ],
      "status": {
       "where": "none"
      },
@@ -777,6 +825,9 @@
       "mediatek/mt7988a-bananapi-bpi-r4-sd.dtso",
       "mediatek/mt7988a-bananapi-bpi-r4.dts",
       "mediatek/mt7988a-bananapi-bpi-r4.dtsi"
+     ],
+     "new": [
+      "mediatek/mt7988a-bananapi-bpi-r4-rtc.dtso"
      ],
      "status": {
       "where": "none"
@@ -993,6 +1044,9 @@
       "mediatek/Makefile",
       "mediatek/mt7986a-bananapi-bpi-r3-respeaker-2mics.dtso"
      ],
+     "new": [
+      "mediatek/mt7986a-bananapi-bpi-r3-respeaker-2mics.dtso"
+     ],
      "status": {
       "where": "none"
      },
@@ -1004,6 +1058,10 @@
       "mediatek/mt7622-bananapi-bpi-r64-pcie1.dtso",
       "mediatek/mt7622-bananapi-bpi-r64-sata.dtso",
       "mediatek/mt7622-bananapi-bpi-r64.dts"
+     ],
+     "new": [
+      "mediatek/mt7622-bananapi-bpi-r64-pcie1.dtso",
+      "mediatek/mt7622-bananapi-bpi-r64-sata.dtso"
      ],
      "status": {
       "where": "none"
@@ -1033,6 +1091,9 @@
     {
      "file": "912-dts-mt7988a-bpi-r4-be14-wifi-eeprom.patch",
      "files": [
+      "mediatek/mt7988a-bananapi-bpi-r4-wifi-be14.dtso"
+     ],
+     "new": [
       "mediatek/mt7988a-bananapi-bpi-r4-wifi-be14.dtso"
      ],
      "status": {
@@ -1182,6 +1243,12 @@
       "mediatek/mt7988a-bananapi-bpi-r4-pro-8x-wan-phy.dtso",
       "mediatek/mt7988a-bananapi-bpi-r4-pro-8x-wan-sfp.dtso"
      ],
+     "new": [
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-8x-lan-phy.dtso",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-8x-lan-sfp.dtso",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-8x-wan-phy.dtso",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-8x-wan-sfp.dtso"
+     ],
      "status": {
       "where": "none"
      },
@@ -1194,6 +1261,10 @@
       "mediatek/mt7988a-bananapi-bpi-r4-pro-4e-wan-phy.dtso",
       "mediatek/mt7988a-bananapi-bpi-r4-pro-4e-wan-sfp.dtso",
       "mediatek/mt7988a-bananapi-bpi-r4-pro-4e.dts"
+     ],
+     "new": [
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-4e-wan-phy.dtso",
+      "mediatek/mt7988a-bananapi-bpi-r4-pro-4e-wan-sfp.dtso"
      ],
      "status": {
       "where": "none"
@@ -1480,6 +1551,9 @@
       "rockchip/Makefile",
       "rockchip/rk3568-easepi-r1.dts"
      ],
+     "new": [
+      "rockchip/rk3568-easepi-r1.dts"
+     ],
      "status": {
       "how": "file",
       "tag": "v7.3",
@@ -1535,6 +1609,9 @@
      "file": "052-v6.19-arm64-dts-rockchip-Add-devicetree-for-the-FriendlyElec-Na.patch",
      "files": [
       "rockchip/Makefile",
+      "rockchip/rk3576-nanopi-r76s.dts"
+     ],
+     "new": [
       "rockchip/rk3576-nanopi-r76s.dts"
      ],
      "status": {
@@ -1871,6 +1948,9 @@
      "file": "101-arm64-dts-rockchip-Add-HINLINK-H28K.patch",
      "files": [
       "rockchip/Makefile",
+      "rockchip/rk3528-hinlink-h28k.dts"
+     ],
+     "new": [
       "rockchip/rk3528-hinlink-h28k.dts"
      ],
      "status": {
