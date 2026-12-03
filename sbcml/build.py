@@ -11,6 +11,7 @@ import copy
 import datetime as dt
 import json
 import re
+import subprocess
 import sys
 import urllib.error
 import urllib.request
@@ -331,6 +332,10 @@ def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str
 
     loaded: dict[str, dict | None] = {}
     claimed = specific_roots(root / "features")
+    try:
+        rtc_map = rtc_cells(root / "work/linux", tags[-1], data[tags[-1]]["drivers"], cache)
+    except Exception:  # noqa: BLE001 - without it, an RTC is judged by its PMIC as before
+        rtc_map = {}
     # per package, each board tree with overlays of its own and their prefix
     own_ov: dict[str, set] = {}
     for dts, recs in armbian_by_dts.items():
@@ -399,6 +404,13 @@ def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str
                             break
                 if own:
                     v["by_overlay"] = own
+                # an RTC that is a PMIC's cell needs its own driver too
+                # (rk808-rtc): one this kernel does not build is partial
+                r = results.get("rtc")
+                if r and r["level"] == "described" and "platform" in pk and r.get("node") in board["nodes"]:
+                    cells = [c for comp in board["nodes"][r["node"]]["compatible"] for c in rtc_map.get(comp, [])]
+                    if cells and not set(cells) & set(pk["platform"]):
+                        results["rtc"] = {"level": "partial", "problems": [{"kind": "nortc", "node": r["node"], "compatible": cells[0]}]}
                 v["features"] = {fid: r["level"] for fid, r in results.items()}
                 # Why each Partial is partial, as mainline's features carry it;
                 # and where this tree lacks a feature mainline has, which node
@@ -840,6 +852,41 @@ def _patches_meta(cache: Path, name: str = "armbian-patches.json") -> dict:
         return {k: d.get(k) for k in ("armbian", "openwrt", "release", "next")}
     except (OSError, ValueError):
         return {}
+
+
+def rtc_cells(repo: Path, tag: str, drivers: dict[str, list], cache: Path) -> dict[str, list]:
+    """A PMIC's compatible -> the platform name of its RTC cell, where the
+    RTC is a cell of the PMIC's MFD driver (rockchip,rk808 -> rk808-rtc):
+    the cell names with "rtc" in the MFD driver's files (and the files
+    beside it sharing its prefix: rk8xx-i2c.c's cells are in rk8xx-core.c)
+    that a driver under drivers/rtc declares MODULE_ALIAS("platform:...")
+    for. Read from mainline's source at tag, kept by tag."""
+    path = cache / "rtc-cells.json"
+    try:
+        have = json.loads(path.read_text())
+        if have.get("tag") == tag:
+            return have["cells"]
+    except (OSError, ValueError):
+        pass
+    git = lambda *a: subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True).stdout
+    aliased = set(re.findall(r'MODULE_ALIAS\("platform:([^"]+)"\)', git("grep", "-h", "MODULE_ALIAS", tag, "--", "drivers/rtc/")))
+    text: dict[str, str] = {}
+    out: dict[str, list] = {}
+    for comp, files in drivers.items():
+        cells: set[str] = set()
+        for f in files:
+            if not f.startswith("drivers/mfd/"):
+                continue
+            prefix = re.split(r"[-_]", f.rsplit("/", 1)[-1])[0]
+            for g in git("ls-tree", "--name-only", tag, "drivers/mfd/").split():
+                if g.rsplit("/", 1)[-1].startswith(prefix):
+                    if g not in text:
+                        text[g] = git("show", f"{tag}:{g}")
+                    cells |= set(re.findall(r'\.name\s*=\s*"([\w.-]*rtc[\w.-]*)"', text[g]))
+        if cells & aliased:
+            out[comp] = sorted(cells & aliased)
+    path.write_text(json.dumps({"tag": tag, "cells": out}, indent=1, sort_keys=True) + "\n")
+    return out
 
 
 def driver_patches(cache: Path, data: dict, tag: str, armbian_by_dts: dict) -> dict[str, list]:

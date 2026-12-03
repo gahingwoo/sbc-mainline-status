@@ -94,9 +94,11 @@ def _problem(kind: str, where: str, compatible: str | None = None) -> dict:
 
 PROBLEM_TEXT = {
     "en": {"missing": "{node}: no such node", "disabled": "{node}: not enabled",
-           "nodriver": "{node}: no driver claims {compatible}", "nomatch": "nothing like mainline's {node}"},
+           "nodriver": "{node}: no driver claims {compatible}", "nomatch": "nothing like mainline's {node}",
+           "nortc": "{node}: this kernel does not build the PMIC's RTC driver ({compatible})"},
     "zh": {"missing": "{node}: 节点不存在", "disabled": "{node}: 未启用",
-           "nodriver": "{node}: 没有驱动匹配 {compatible}", "nomatch": "没有和主线 {node} 对应的节点"},
+           "nodriver": "{node}: 没有驱动匹配 {compatible}", "nomatch": "没有和主线 {node} 对应的节点",
+           "nortc": "{node}: 这个内核没有编 PMIC 的 RTC 驱动（{compatible}）"},
 }
 
 
@@ -108,11 +110,13 @@ PROBLEM_TEXT_VENDOR = {
     "en": {"missing": "{node}: the vendor tree has no such node; the vendor kernel may describe this hardware another way",
            "disabled": "{node}: not enabled in the vendor tree; the vendor kernel may use another node for this",
            "nodriver": "{node}: no driver in the vendor kernel claims {compatible}; the vendor kernel may drive this hardware through another node",
-           "nomatch": "the vendor tree has nothing like mainline's {node}"},
+           "nomatch": "the vendor tree has nothing like mainline's {node}",
+           "nortc": "{node}: the vendor kernel does not build the PMIC's RTC driver ({compatible})"},
     "zh": {"missing": "{node}: vendor 设备树里没有这个节点，vendor 内核可能用别的方式描述这个硬件",
            "disabled": "{node}: vendor 设备树里没启用这个节点，vendor 内核可能用另一个节点做这件事",
            "nodriver": "{node}: vendor 内核里没有驱动匹配 {compatible}，vendor 内核可能通过另一个节点驱动这个硬件",
-           "nomatch": "vendor 设备树里没有和主线 {node} 对应的节点"},
+           "nomatch": "vendor 设备树里没有和主线 {node} 对应的节点",
+           "nortc": "{node}: vendor 内核没有编 PMIC 的 RTC 驱动（{compatible}）"},
 }
 
 

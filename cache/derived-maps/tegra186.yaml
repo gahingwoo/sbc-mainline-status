@@ -10,6 +10,16 @@ root_compatible:
 - nvidia,tegra186
 derived: true
 features:
+- id: hdmi
+  name: HDMI output
+  name_zh: HDMI 显示
+  requires:
+  - sor1
+- id: dp
+  name: DisplayPort
+  name_zh: DisplayPort
+  requires:
+  - sor0
 - id: dsi
   name: MIPI DSI
   name_zh: MIPI DSI

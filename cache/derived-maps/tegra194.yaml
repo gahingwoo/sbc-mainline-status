@@ -12,6 +12,17 @@ root_compatible:
 - nvidia,tegra194
 derived: true
 features:
+- id: hdmi
+  name: HDMI output
+  name_zh: HDMI 显示
+  any_of:
+  - - sor1
+  - - sor2
+- id: dp
+  name: DisplayPort
+  name_zh: DisplayPort
+  requires:
+  - sor0
 - id: gpu
   name: GPU
   name_zh: GPU

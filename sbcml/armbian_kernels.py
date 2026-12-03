@@ -96,21 +96,32 @@ def packages_index(packages_gz: Path) -> dict[str, dict]:
     return best
 
 
+PLATFORM_RE = re.compile(r"platform:(\S+)$")
+# platform device names this kernel has a driver for (an MFD's RTC cell,
+# rk808-rtc), module or built in; read by _built into this set
+_PLATFORM: set[str] = set()
+
+
 def _built(tar: tarfile.TarFile) -> tuple[dict[str, str], dict[str, str]]:
     """(compatible -> module or builtin, kernel config) from the image package."""
     files = {m.name.lstrip("./"): m for m in tar.getmembers() if m.isfile()}
     idx: dict[str, str] = {}
+    _PLATFORM.clear()
     for name, m in files.items():
         if name.endswith("/modules.alias"):
             for line in tar.extractfile(m).read().decode("utf-8", "replace").splitlines():
                 parts = line.split()
                 if len(parts) == 3 and parts[0] == "alias" and (a := ALIAS_RE.match(parts[1])):
                     idx.setdefault(a.group(1), parts[2])
+                elif len(parts) == 3 and parts[0] == "alias" and (p := PLATFORM_RE.match(parts[1])):
+                    _PLATFORM.add(p.group(1))
         elif name.endswith("/modules.builtin.modinfo"):
             for rec in tar.extractfile(m).read().split(b"\0"):
                 mod, _, rest = rec.decode("utf-8", "replace").partition(".alias=")
                 if rest and (a := ALIAS_RE.match(rest)):
                     idx.setdefault(a.group(1), "builtin:" + mod)
+                elif rest and (p := PLATFORM_RE.match(rest)):
+                    _PLATFORM.add(p.group(1))
     config = next((m for n, m in files.items() if re.match(r"boot/config-", n)), None)
     cfg = parse_config(tar.extractfile(config).read().decode("utf-8", "replace")) if config is not None else {}
     return idx, cfg
@@ -277,6 +288,7 @@ def build_package_cache(cache_dir: Path, image: str, pkgs: dict, kernel_tree: Pa
     m = re.search(r"__(\d+\.\d+(?:\.\d+)?(?:-rc\d+)?)-", info["filename"])
     data = {"schema": SCHEMA, "code": armbian_code(), "package": image, "version": info["version"], "kernel": m.group(1) if m else None,
             "overlays": list(overlays), "board_overlays": [list(x) for x in board_overlays],
+            "platform": sorted(_PLATFORM),
             "drivers": dict(sorted(drivers.items())), "boards": boards}
     cache_dir.mkdir(parents=True, exist_ok=True)
     out.write_bytes(gzip.compress(json.dumps(data, sort_keys=True, separators=(",", ":")).encode(), mtime=0))

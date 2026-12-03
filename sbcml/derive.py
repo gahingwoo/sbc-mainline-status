@@ -99,6 +99,9 @@ SPEC_PROPS = {"device_type", "operating-points-v2", "opp-hz", "cache-size", "cac
 MMC_PROPS = {"non-removable", "no-sd", "no-sdio", "no-mmc", "cd-gpios", "broken-cd", "cap-sdio-irq", "mmc-pwrseq",
              "keep-power-in-suspend", "cap-mmc-highspeed", "cap-sd-highspeed", "mmc-hs200-1_8v", "mmc-hs400-1_8v",
              "mmc-ddr-1_8v", "sd-uhs-sdr50", "sd-uhs-sdr104"}
+# what a Tegra SOR drives, as the boards' trees wire it: an HDMI connector's
+# DDC bus and supply, or a DisplayPort AUX channel
+SOR_PROPS = {"nvidia,ddc-i2c-bus", "hdmi-supply", "nvidia,dpaux"}
 
 
 def tree_links(blob: bytes) -> dict:
@@ -142,7 +145,7 @@ def tree_links(blob: bytes) -> dict:
                 by_phandle[struct.unpack(">I", raw)[0]] = cur
             elif pname in ("phys", "remote-endpoint", "iommus") and length >= 4:
                 raw_links.append((cur, pname, raw))
-            if pname in SPEC_PROPS or pname in MMC_PROPS:
+            if pname in SPEC_PROPS or pname in MMC_PROPS or pname in SOR_PROPS:
                 nodes[cur]["props"][pname] = raw
         elif tok == 9:
             break
@@ -301,6 +304,8 @@ def derive_soc(soc_paths: set[str], trees: list[dict], idx: dict[str, str]) -> l
         if re.search(r"/(i2c|rsb|spi)@[^/]*/", p):
             continue  # a chip on a bus (the AXP PMIC's ADC): the board's, not the SoC's
         kind = classify(nodes[p]["compatible"], idx, p)
+        if kind == "display" and any(re.search(r"-sor\d*$", c) for c in nodes[p]["compatible"]):
+            kind = sor_role(p, trees)  # Tegra's SOR: HDMI or DisplayPort, by its board's wiring
         if not kind or kind in SUPPORT:
             continue
         # what a feature needs is support: display controllers, PHYs, IOMMUs.
@@ -328,6 +333,25 @@ def derive_soc(soc_paths: set[str], trees: list[dict], idx: dict[str, str]) -> l
         d["enabled"] = any(t["nodes"].get(p, {}).get("status") == "okay" for t in trees)
         out.append(d)
     return out
+
+
+def sor_role(path: str, trees: list[dict]) -> str | None:
+    """A Tegra SOR is HDMI where the boards that enable it give it a DDC bus
+    or an HDMI supply, DisplayPort where they give it a DP AUX channel only;
+    the role a quarter of those boards give, else none."""
+    from collections import Counter
+    votes = Counter()
+    for t in trees:
+        n = t["nodes"].get(path)
+        if not n or n["status"] != "okay":
+            continue
+        pr = n["props"]
+        if "nvidia,ddc-i2c-bus" in pr or "hdmi-supply" in pr:
+            votes["hdmi"] += 1
+        elif "nvidia,dpaux" in pr:
+            votes["dp"] += 1
+    roles = [r for r, n in votes.most_common() if n * 4 >= sum(votes.values())]
+    return roles[0] if roles else None
 
 
 def mmc_role(path: str, trees: list[dict]) -> str | None:
