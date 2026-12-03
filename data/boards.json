@@ -544,7 +544,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-03T18:25:42+00:00",
+ "generated": "2026-12-03T20:15:34+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -16481,7 +16481,7 @@
     "soc_dt": null,
     "driver": null,
     "boards": 4,
-    "described": 3,
+    "described": 4,
     "first_board": "v6.1"
    },
    "thermal": {
@@ -44267,7 +44267,7 @@
  },
  "openwrt_patches_meta": {
   "armbian": null,
-  "openwrt": "ae61105",
+  "openwrt": "e2c87fb",
   "release": "v7.3",
   "next": "next-20261202"
  },
@@ -66881,7 +66881,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.5",
      "since": "v6.5"
     },
     {
@@ -68385,7 +68385,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.5",
      "since": "v6.5"
     },
     {
@@ -69098,7 +69098,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.5",
      "since": "v6.5"
     },
     {
@@ -70637,7 +70637,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.5",
      "since": "v6.5"
     },
     {
@@ -86947,14 +86947,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/bcm2711-rpi-4-b",
     "boot": {
-     "PASS": 3392,
+     "PASS": 3415,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 254539,
-     "FAIL": 39889,
-     "INCONCLUSIVE": 229943
+     "PASS": 254715,
+     "FAIL": 39897,
+     "INCONCLUSIVE": 230122
     }
    }
   },
@@ -95013,7 +95013,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12b-a311d-khadas-vim3",
     "boot": {
-     "PASS": 233,
+     "PASS": 236,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -119711,14 +119711,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-h5-libretech-all-h3-cc",
     "boot": {
-     "PASS": 829,
+     "PASS": 835,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 37863,
-     "FAIL": 1852,
-     "INCONCLUSIVE": 58117
+     "PASS": 37904,
+     "FAIL": 1861,
+     "INCONCLUSIVE": 58142
     }
    }
   },
@@ -124028,8 +124028,8 @@
      "compatible": "mxicy,mx25l1606e",
      "bus": "spi",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.1",
      "since": "v6.1"
     }
    ],
@@ -144152,7 +144152,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mm-innocomm-wb15-evk",
     "boot": {
-     "PASS": 766,
+     "PASS": 772,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -145366,7 +145366,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -152505,7 +152505,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -152555,7 +152555,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -152565,7 +152565,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -152931,7 +152931,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -152981,7 +152981,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -152991,7 +152991,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -153343,7 +153343,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.13",
      "since": "v6.13"
     },
     {
@@ -153403,7 +153403,7 @@
      "bus": "i2c",
      "enabled": false,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.13",
      "since": "v6.13"
     },
     {
@@ -153413,7 +153413,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.13",
      "since": "v6.13"
     },
     {
@@ -153785,7 +153785,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.8",
      "since": "v6.8"
     },
     {
@@ -153825,7 +153825,7 @@
      "bus": "i2c",
      "enabled": false,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.8",
      "since": "v6.8"
     },
     {
@@ -153835,7 +153835,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.8",
      "since": "v6.8"
     },
     {
@@ -154201,7 +154201,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.3",
      "since": "v6.3"
     },
     {
@@ -154241,7 +154241,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.3",
      "since": "v6.3"
     },
     {
@@ -154251,7 +154251,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.3",
      "since": "v6.3"
     },
     {
@@ -155017,7 +155017,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -155067,7 +155067,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -155077,7 +155077,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -155438,7 +155438,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -155488,7 +155488,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -155498,7 +155498,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -155897,7 +155897,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.13",
      "since": "v6.13"
     },
     {
@@ -155957,7 +155957,7 @@
      "bus": "i2c",
      "enabled": false,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.13",
      "since": "v6.13"
     },
     {
@@ -155967,7 +155967,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.13",
      "since": "v6.13"
     },
     {
@@ -156334,7 +156334,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.8",
      "since": "v6.8"
     },
     {
@@ -156374,7 +156374,7 @@
      "bus": "i2c",
      "enabled": false,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.8",
      "since": "v6.8"
     },
     {
@@ -156384,7 +156384,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.8",
      "since": "v6.8"
     },
     {
@@ -156745,7 +156745,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.3",
      "since": "v6.3"
     },
     {
@@ -156785,7 +156785,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.3",
      "since": "v6.3"
     },
     {
@@ -156795,7 +156795,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.3",
      "since": "v6.3"
     },
     {
@@ -179327,7 +179327,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-tqma8mpql-mba8mpxl",
     "boot": {
-     "PASS": 803,
+     "PASS": 809,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -184484,7 +184484,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -184554,7 +184554,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -184564,7 +184564,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -185018,7 +185018,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -185088,7 +185088,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -185098,7 +185098,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -185499,7 +185499,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.13",
      "since": "v6.13"
     },
     {
@@ -185579,7 +185579,7 @@
      "bus": "i2c",
      "enabled": false,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.13",
      "since": "v6.13"
     },
     {
@@ -185589,7 +185589,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.13",
      "since": "v6.13"
     },
     {
@@ -186013,7 +186013,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.8",
      "since": "v6.8"
     },
     {
@@ -186073,7 +186073,7 @@
      "bus": "i2c",
      "enabled": false,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.8",
      "since": "v6.8"
     },
     {
@@ -186083,7 +186083,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.8",
      "since": "v6.8"
     },
     {
@@ -186504,7 +186504,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.3",
      "since": "v6.3"
     },
     {
@@ -186564,7 +186564,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.3",
      "since": "v6.3"
     },
     {
@@ -186574,7 +186574,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.3",
      "since": "v6.3"
     },
     {
@@ -187472,7 +187472,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -187542,7 +187542,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -187552,7 +187552,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -187996,7 +187996,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -188066,7 +188066,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -188076,7 +188076,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -188482,7 +188482,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.13",
      "since": "v6.13"
     },
     {
@@ -188562,7 +188562,7 @@
      "bus": "i2c",
      "enabled": false,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.13",
      "since": "v6.13"
     },
     {
@@ -188572,7 +188572,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.13",
      "since": "v6.13"
     },
     {
@@ -189001,7 +189001,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.8",
      "since": "v6.8"
     },
     {
@@ -189061,7 +189061,7 @@
      "bus": "i2c",
      "enabled": false,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.8",
      "since": "v6.8"
     },
     {
@@ -189071,7 +189071,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.8",
      "since": "v6.8"
     },
     {
@@ -189497,7 +189497,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.3",
      "since": "v6.3"
     },
     {
@@ -189557,7 +189557,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.3",
      "since": "v6.3"
     },
     {
@@ -189567,7 +189567,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.16",
+     "driver_since": "v6.3",
      "since": "v6.3"
     },
     {
@@ -206914,7 +206914,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx93-11x11-frdm",
     "boot": {
-     "PASS": 15,
+     "PASS": 22,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -213340,8 +213340,8 @@
      "compatible": "st,24c02",
      "bus": "i2c",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.19",
      "since": "v6.19"
     },
     {
@@ -238265,8 +238265,8 @@
      "compatible": "spansion,m25p80",
      "bus": "spi",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.1",
      "since": "v6.1"
     }
    ],
@@ -239744,8 +239744,8 @@
      "compatible": "spansion,m25p80",
      "bus": "spi",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -241448,21 +241448,15 @@
      "problems": []
     },
     "rtc": {
-     "level": "partial",
-     "since": null,
+     "level": "described",
+     "since": "v6.1",
      "changes": [
       [
        "v6.1",
-       "partial"
+       "described"
       ]
      ],
-     "problems": [
-      {
-       "kind": "nodriver",
-       "node": "/soc/i2c@2020000/rtc@32",
-       "compatible": "epson,rx8035"
-      }
-     ]
+     "problems": []
     },
     "thermal": {
      "level": "described",
@@ -241523,8 +241517,8 @@
      "compatible": "epson,rx8035",
      "bus": "i2c",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -241613,7 +241607,7 @@
       "emmc": "described",
       "ethernet": "partial",
       "pcie": "disabled",
-      "rtc": "partial",
+      "rtc": "described",
       "sata": "disabled",
       "spi_flash": "described",
       "thermal": "described",
@@ -242302,8 +242296,8 @@
      "compatible": "st,m25p80",
      "bus": "spi",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -242312,8 +242306,8 @@
      "compatible": "st,m25p80",
      "bus": "spi",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -242322,8 +242316,8 @@
      "compatible": "st,m25p80",
      "bus": "spi",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -242332,8 +242326,8 @@
      "compatible": "st,m25p80",
      "bus": "spi",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -242342,8 +242336,8 @@
      "compatible": "st,m25p80",
      "bus": "spi",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.1",
      "since": "v6.1"
     }
    ],
@@ -242691,8 +242685,8 @@
      "compatible": "st,m25p80",
      "bus": "spi",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.1",
      "since": "v6.1"
     }
    ],
@@ -243568,8 +243562,8 @@
      "compatible": "st,m25p80",
      "bus": "spi",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -243578,8 +243572,8 @@
      "compatible": "st,m25p80",
      "bus": "spi",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -243588,8 +243582,8 @@
      "compatible": "st,m25p80",
      "bus": "spi",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -243598,8 +243592,8 @@
      "compatible": "st,m25p80",
      "bus": "spi",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -243608,8 +243602,8 @@
      "compatible": "st,m25p80",
      "bus": "spi",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.1",
      "since": "v6.1"
     }
    ],
@@ -243997,8 +243991,8 @@
      "compatible": "st,m25p80",
      "bus": "spi",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.1",
      "since": "v6.1"
     }
    ],
@@ -245581,7 +245575,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.9",
+     "driver_since": "v6.2",
      "since": "v6.2"
     },
     {
@@ -245620,8 +245614,8 @@
      "compatible": "micron,m25p80",
      "bus": "spi",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -246104,8 +246098,8 @@
      "compatible": "micron,m25p80",
      "bus": "spi",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v7.2",
      "since": "v7.2"
     },
     {
@@ -246469,7 +246463,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.9",
+     "driver_since": "v6.2",
      "since": "v6.2"
     },
     {
@@ -246508,8 +246502,8 @@
      "compatible": "micron,m25p80",
      "bus": "spi",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -248137,7 +248131,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.9",
+     "driver_since": "v6.7",
      "since": "v6.7"
     },
     {
@@ -267027,7 +267021,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.9",
+     "driver_since": "v6.2",
      "since": "v6.2"
     },
     {
@@ -270132,14 +270126,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs6490-rb3gen2",
     "boot": {
-     "PASS": 154,
+     "PASS": 156,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 91465,
-     "FAIL": 9202,
-     "INCONCLUSIVE": 38742
+     "PASS": 91993,
+     "FAIL": 9253,
+     "INCONCLUSIVE": 39198
     }
    }
   },
@@ -283711,7 +283705,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.9",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -284818,7 +284812,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.12",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -296367,7 +296361,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.9",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -302023,7 +302017,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
     "boot": {
-     "PASS": 455,
+     "PASS": 458,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -306222,7 +306216,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.12",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -346275,7 +346269,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3568-rock3a",
     "boot": {
-     "PASS": 814,
+     "PASS": 821,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -357521,14 +357515,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1721,
+     "PASS": 1733,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 24877,
+     "PASS": 24910,
      "FAIL": 2,
-     "INCONCLUSIVE": 1657
+     "INCONCLUSIVE": 1660
     }
    }
   },
@@ -371036,7 +371030,7 @@
      "bus": "i2c",
      "enabled": true,
      "match": "driver",
-     "driver_since": "v6.9",
+     "driver_since": "v6.8",
      "since": "v6.8"
     },
     {
@@ -384200,7 +384194,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
     "boot": {
-     "PASS": 1951,
+     "PASS": 1966,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -416654,14 +416648,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/lemans-evk",
     "boot": {
-     "PASS": 133,
+     "PASS": 135,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 69374,
-     "FAIL": 9046,
-     "INCONCLUSIVE": 34408
+     "PASS": 70206,
+     "FAIL": 9164,
+     "INCONCLUSIVE": 34851
     }
    }
   },
@@ -427526,14 +427520,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs615-ride",
     "boot": {
-     "PASS": 135,
+     "PASS": 136,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 73826,
-     "FAIL": 6568,
-     "INCONCLUSIVE": 36897
+     "PASS": 74542,
+     "FAIL": 6625,
+     "INCONCLUSIVE": 37339
     }
    }
   },
@@ -429410,7 +429404,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sm8350-hdk",
     "boot": {
-     "PASS": 1191,
+     "PASS": 1197,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -435785,8 +435779,8 @@
      "compatible": "maxim,max77620",
      "bus": "i2c",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -436375,8 +436369,8 @@
      "compatible": "maxim,max77620",
      "bus": "i2c",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.1",
      "since": "v6.1"
     }
    ],
@@ -436643,8 +436637,8 @@
      "compatible": "maxim,max77620",
      "bus": "i2c",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.1",
      "since": "v6.1"
     },
     {
@@ -436928,8 +436922,8 @@
      "compatible": "maxim,max77620",
      "bus": "i2c",
      "enabled": true,
-     "match": "none",
-     "driver_since": null,
+     "match": "driver",
+     "driver_since": "v6.19",
      "since": "v6.19"
     },
     {

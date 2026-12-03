@@ -227449,6 +227449,28 @@
    },
    {
     "branches": [
+     "current 6.18",
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-6.18",
+    "file": "patches.megous/private-6.18/0004-mtd-spi-nor-Add-Alliance-memory-support.patch",
+    "files": [
+     "drivers/mtd/spi-nor/Makefile",
+     "drivers/mtd/spi-nor/alliance.c",
+     "drivers/mtd/spi-nor/core.c",
+     "drivers/mtd/spi-nor/core.h"
+    ],
+    "group": "drivers/mtd/spi-nor",
+    "new": [
+     "drivers/mtd/spi-nor/alliance.c"
+    ],
+    "status": {
+     "where": "none"
+    },
+    "subject": "mtd: spi-nor: Add Alliance memory support"
+   },
+   {
+    "branches": [
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
