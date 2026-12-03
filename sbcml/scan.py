@@ -23,9 +23,19 @@ from .fingerprint import scan_code
 SCHEMA = 2  # 2: per-board "model"
 
 
+# (cache file) tags a forced scan has already started over in this run: the
+# first vendor scanned starts the file anew, the others add to it
+_STARTED_OVER: set[Path] = set()
+
+
 def scan_tag(repo: Path, tag: str, vendor: str, socs: list[str], cache_dir: Path, force: bool = False) -> Path:
     out = cache_dir / f"{tag}.json.gz"
-    existing = json.loads(gzip.decompress(out.read_bytes())) if out.exists() and not force else None
+    # force: ignore what an earlier run cached, not what this run's earlier
+    # vendors wrote (each vendor is its own call into the same file)
+    fresh = force and out.resolve() not in _STARTED_OVER
+    if fresh:
+        _STARTED_OVER.add(out.resolve())
+    existing = json.loads(gzip.decompress(out.read_bytes())) if out.exists() and not fresh else None
     code = scan_code()
     if existing and existing.get("code") != code:
         # made by other code: never reuse or merge any of it
