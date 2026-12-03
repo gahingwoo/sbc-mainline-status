@@ -544,7 +544,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-03T09:59:21+00:00",
+ "generated": "2026-12-03T11:08:17+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -572,7 +572,7 @@
    "v7.3"
   ],
   "latest_tag": "v7.3",
-  "armbian_build": "9e59caa 2026-12-03",
+  "armbian_build": "44ea92a 2026-12-03",
   "armbian_apt": "apt.armbian.com apt-noble-Packages.gz"
  },
  "levels": {
@@ -44260,14 +44260,14 @@
   ]
  },
  "patches_meta": {
-  "armbian": "9e59caa",
+  "armbian": "44ea92a",
   "openwrt": null,
   "release": "v7.3",
   "next": "next-20261202"
  },
  "openwrt_patches_meta": {
   "armbian": null,
-  "openwrt": "8f4c921",
+  "openwrt": "e989c81",
   "release": "v7.3",
   "next": "next-20261202"
  },
@@ -86938,7 +86938,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/bcm2711-rpi-4-b",
     "boot": {
-     "PASS": 3325,
+     "PASS": 3331,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -95001,7 +95001,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12b-a311d-khadas-vim3",
     "boot": {
-     "PASS": 225,
+     "PASS": 226,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -119685,7 +119685,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-h5-libretech-all-h3-cc",
     "boot": {
-     "PASS": 793,
+     "PASS": 798,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -144108,7 +144108,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mm-innocomm-wb15-evk",
     "boot": {
-     "PASS": 751,
+     "PASS": 752,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -179279,7 +179279,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-tqma8mpql-mba8mpxl",
     "boot": {
-     "PASS": 787,
+     "PASS": 788,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -260923,7 +260923,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8390-genio-700-evk",
     "boot": {
-     "PASS": 19,
+     "PASS": 20,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -301928,7 +301928,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
     "boot": {
-     "PASS": 447,
+     "PASS": 448,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -323146,45 +323146,13 @@
     }
    ],
    "coverage": {
-    "state": "missing",
-    "basis": "vendor",
+    "state": "covers",
+    "basis": "patches",
     "branches": [
      "current",
-     "edge",
-     "vendor"
+     "edge"
     ],
-    "missing": [
-     {
-      "feature": "emmc",
-      "branches": [
-       "vendor"
-      ]
-     },
-     {
-      "feature": "rng",
-      "branches": [
-       "vendor"
-      ]
-     },
-     {
-      "feature": "sdio_wifi",
-      "branches": [
-       "vendor"
-      ]
-     },
-     {
-      "feature": "spi_flash",
-      "branches": [
-       "vendor"
-      ]
-     },
-     {
-      "feature": "usb2",
-      "branches": [
-       "vendor"
-      ]
-     }
-    ]
+    "missing": []
    },
    "includes": [
     "rockchip/rk3566-radxa-zero-3e.dts",
@@ -324056,39 +324024,13 @@
     }
    ],
    "coverage": {
-    "state": "missing",
-    "basis": "vendor",
+    "state": "covers",
+    "basis": "patches",
     "branches": [
      "current",
-     "edge",
-     "vendor"
+     "edge"
     ],
-    "missing": [
-     {
-      "feature": "ethernet",
-      "branches": [
-       "vendor"
-      ]
-     },
-     {
-      "feature": "rng",
-      "branches": [
-       "vendor"
-      ]
-     },
-     {
-      "feature": "spi_flash",
-      "branches": [
-       "vendor"
-      ]
-     },
-     {
-      "feature": "usb2",
-      "branches": [
-       "vendor"
-      ]
-     }
-    ]
+    "missing": []
    },
    "includes": [
     "rockchip/rk3566-radxa-zero-3w.dts",
@@ -346214,7 +346156,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3568-rock3a",
     "boot": {
-     "PASS": 798,
+     "PASS": 799,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -357460,7 +357402,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1686,
+     "PASS": 1688,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -384081,7 +384023,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
     "boot": {
-     "PASS": 1911,
+     "PASS": 1914,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -429280,7 +429222,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sm8350-hdk",
     "boot": {
-     "PASS": 1168,
+     "PASS": 1170,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
