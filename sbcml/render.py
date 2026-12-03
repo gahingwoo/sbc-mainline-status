@@ -65,7 +65,7 @@ T = {
         "json_button": "Download boards.json",
         "filter_soc": "SoC", "filter_vendor": "Vendor", "filter_armbian": "Armbian support", "filter_search": "Search",
         "filter_openwrt": "OpenWrt", "openwrt_yes": "Built by OpenWrt", "openwrt_no": "Not built by OpenWrt",
-        "filter_cover": "Mainline covers Armbian", "cover_opts": {"covers": "Covers", "missing": "Missing features", "unknown": "Vendor and upstream apart"},
+        "filter_cover": "Mainline covers Armbian", "cover_opts": {"covers": "Covers", "missing": "Missing features", "unknown": "Nothing to compare", "none": "Not in Armbian"},
         "cov_term": "Mainline covers Armbian",
         "ow": "OpenWrt", "ow_note": "OpenWrt devices (its main branch, the snapshot builds) that build this board's mainline tree, as OpenWrt's image definitions name it.",
         "ow_cols": ["Device", "Target", "Kernel", "Device tree"], "ow_own": "OpenWrt's own copy", "ow_mainline": "mainline",
@@ -146,13 +146,15 @@ T = {
         "spec_cores": "{n} cores", "spec_boards": "{n} boards",
         "m_cover": "Mainline covers Armbian",
         "m_cover_body": ["A board gets this when every feature that any Armbian branch (edge, current, vendor) describes for it is also described in mainline at the latest release. Mainline describing more than Armbian is not a difference: the question is whether mainline alone gives everything Armbian does.",
-                         "It is said only where Armbian builds a vendor kernel for the board that describes at least {n} features: the vendor tree is what shows which hardware the board has. Without one the page says “Vendor and upstream apart”: the vendor kernel and mainline go their own ways, and Armbian has nothing to hold mainline against. A board both sides describe little for does not get it.",
+                         "Two ways, and the page says which. Where Armbian builds a vendor kernel for the board whose tree describes at least {n} features, mainline is held against it and every branch: the vendor tree is what shows which hardware the board has. Without one (every Allwinner and Amlogic board), mainline is held against Armbian's mainline-based branches, current and edge, which are mainline plus Armbian's patches: the question is then whether mainline has what those patches add, not whether it has all the board's hardware. A board Armbian builds but ships no tree for reads “Nothing to compare”.",
                          "Where mainline lacks something, the page lists each feature and the branch it is in. Only device tree nodes and in-tree drivers are checked; Armbian's patches to the drivers' code are not seen."],
         "cov_yes": "Yes: every feature Armbian {branches} describes is also described in mainline {tag}.",
         "cov_no": "Not yet. Mainline {tag} still lacks: {items}.",
         "cov_item": "{feature} (only in {branches})",
-        "cov_unknown": "Vendor and upstream apart: Armbian has no vendor kernel for this board, so there is nothing to hold mainline against.",
-        "cov_too_few": "Armbian's vendor tree for this board describes fewer than {n} features, too few to hold mainline against.",
+        "cov_unknown": "Armbian builds this board but ships no device tree for it to read, so there is nothing to hold mainline against.",
+        "cov_yes_p": "Yes: every feature Armbian {branches} describes (mainline plus Armbian's patches) is also described in mainline {tag}.",
+        "cov_no_p": "Not yet. Mainline {tag} still lacks what Armbian's patches add: {items}.",
+        "cov_basis_p": "Armbian has no vendor kernel for this board, so this holds mainline against Armbian's patches, not against all the board's hardware.",
         "cov_scope": "Checks device tree nodes and drivers only; Armbian's patches to driver code are not seen.",
         "clear_filters": "Clear all filters", "remove_filter": "Remove filter",
         "sort_label": "Sort",
@@ -230,8 +232,8 @@ T = {
         "feed_release": "Linux {tag}", "feed_added": "In mainline from {tag}", "subscribe": "Follow (RSS)",
         "badge_says_covers": "Says: mainline {tag} covers Armbian (every feature Armbian describes for this board, mainline describes too).",
         "badge_says_missing": "Says: mainline {tag} lacks {n} that Armbian describes ({items}).",
-        "badge_says_since": "Says: in mainline since {since} (Armbian has no vendor kernel to compare with).",
-        "badge_note": "For the board's README or wiki: it says whether mainline describes everything Armbian does for this board (or what it lacks), and updates with each release. Where Armbian has no vendor kernel to compare with, it says which release the board arrived in.",
+        "badge_says_since": "Says: in mainline since {since} (nothing in Armbian to compare with).",
+        "badge_note": "For the board's README or wiki: it says whether mainline describes everything Armbian does for this board (or what it lacks), and updates with each release. Where Armbian has no vendor kernel, it holds mainline against Armbian's patches; where there is nothing to compare, it says which release the board arrived in.",
         "badge_alt": "{model} in mainline Linux", "vs_no_tree": "Armbian {branches}: its kernel package has no device tree for this board, so there is nothing to compare.", "vs_na": "not comparable", "vs_na_title": "The vendor tree has no node where mainline has one: it is written another way, so this says nothing either way", "why_link": "Why: go to the reason",
         "vs_partial": "Why Partial or not comparable", "vs_partial_note": "For each Armbian cell marked Partial, the node the feature needs that this branch's device tree leaves out or disables, or that no driver in its kernel claims. On edge and current, mainline-based kernels, that is a real gap in the tree. On a vendor kernel it only says the mainline description does not fit: vendor trees are written another way, so the hardware may well work there. Not comparable: mainline has the feature's node and the vendor tree has nothing at that place; the reason names the node and where mainline has it, so it can be looked for.",
         "view_source": "Show", "src_mainline": "Mainline {tag}", "src_branch": "Armbian {branch}",
@@ -342,7 +344,7 @@ T = {
         "json_button": "下载 boards.json",
         "filter_soc": "SoC", "filter_vendor": "厂商", "filter_armbian": "Armbian 支持", "filter_search": "搜索",
         "filter_openwrt": "OpenWrt", "openwrt_yes": "OpenWrt 支持", "openwrt_no": "OpenWrt 不支持",
-        "filter_cover": "主线覆盖 Armbian", "cover_opts": {"covers": "已覆盖", "missing": "还差功能", "unknown": "厂商与上游各自维护"},
+        "filter_cover": "主线覆盖 Armbian", "cover_opts": {"covers": "已覆盖", "missing": "还差功能", "unknown": "无法对照", "none": "不在 Armbian 里"},
         "cov_term": "主线覆盖 Armbian",
         "ow": "OpenWrt", "ow_note": "OpenWrt（主分支，即快照版本）里编译这块板子主线设备树的设备，依据是 OpenWrt 的镜像定义写的设备树名。",
         "ow_cols": ["设备", "平台", "内核", "设备树"], "ow_own": "OpenWrt 自己的一份", "ow_mainline": "主线",
@@ -423,13 +425,15 @@ T = {
         "spec_cores": "{n} 核", "spec_boards": "{n} 块板子",
         "m_cover": "主线覆盖 Armbian",
         "m_cover_body": ["Armbian 任一分支（edge、current、vendor）为这块板判为“已描述”的每个功能，在最新主线里也是“已描述”，就算主线覆盖 Armbian。主线比 Armbian 多出来的功能不算不一致：要回答的是只用主线能不能得到 Armbian 给的全部。",
-                         "只有 Armbian 为这块板打包了 vendor 内核、且 vendor 设备树至少描述了 {n} 个功能时才下这个结论：vendor 设备树说明板子实际有哪些硬件。没有的话页面写“厂商与上游各自维护”：vendor 内核和主线各走各的，Armbian 里没有可以拿来对照的。两边都几乎什么都没描述的板子拿不到它。",
+                         "有两种比法，页面上会写明是哪一种。Armbian 为这块板打包了 vendor 内核、且 vendor 设备树至少描述了 {n} 个功能的，拿主线和它以及所有分支比：vendor 设备树说明板子实际有哪些硬件。没有的（全志、Amlogic 的板子都是），拿主线和 Armbian 基于主线的分支（current、edge）比，这些分支就是主线加 Armbian 的补丁：这时问的是 Armbian 补丁加上的功能主线有没有，不是板子的全部硬件主线有没有。Armbian 有这块板子、但没有能读的设备树的，写“无法对照”。",
                          "主线还差的时候，页面逐项列出缺的功能和它在哪个分支里有。只检查设备树节点和内核自带的驱动，看不到 Armbian 对驱动代码本身打的补丁。"],
         "cov_yes": "是：Armbian {branches} 里已描述的功能，主线 {tag} 全都已描述。",
         "cov_no": "还没有。主线 {tag} 还差：{items}。",
         "cov_item": "{feature}（只在 {branches} 里有）",
-        "cov_unknown": "厂商与上游各自维护：Armbian 没有这块板的 vendor 内核，没有能和主线对照的。",
-        "cov_too_few": "Armbian 这块板的 vendor 设备树描述的功能不到 {n} 个，太少，没法拿来和主线对照。",
+        "cov_unknown": "Armbian 有这块板子，但它的内核包里没有能读的设备树，没有可以和主线对照的。",
+        "cov_yes_p": "是：Armbian {branches}（主线加 Armbian 的补丁）里已描述的功能，主线 {tag} 全都已描述。",
+        "cov_no_p": "还没有。主线 {tag} 还差 Armbian 补丁加上的：{items}。",
+        "cov_basis_p": "Armbian 没有这块板的 vendor 内核，所以这里比的是 Armbian 的补丁，不是板子的全部硬件。",
         "cov_scope": "只检查设备树节点和驱动在不在，看不到 Armbian 对驱动代码本身打的补丁。",
         "clear_filters": "清除全部筛选", "remove_filter": "移除筛选",
         "sort_label": "排序",
@@ -507,8 +511,8 @@ T = {
         "feed_release": "Linux {tag}", "feed_added": "{tag} 起进入主线", "subscribe": "订阅更新 (RSS)",
         "badge_says_covers": "显示的是：主线 {tag} 覆盖 Armbian（Armbian 为这块板描述的功能，主线全都描述了）。",
         "badge_says_missing": "显示的是：主线 {tag} 比 Armbian 少 {n} 项（{items}）。",
-        "badge_says_since": "显示的是：{since} 起在主线里（Armbian 没有 vendor 内核可以对照）。",
-        "badge_note": "可以贴到板子的 README 或 wiki 里：显示主线是否覆盖了 Armbian 为这块板描述的功能（或还差几项），随每个版本自动更新。Armbian 没有 vendor 内核可以对照时，显示板子从哪个版本进入主线。",
+        "badge_says_since": "显示的是：{since} 起在主线里（Armbian 里没有可对照的）。",
+        "badge_note": "可以贴到板子的 README 或 wiki 里：显示主线是否覆盖了 Armbian 为这块板描述的功能（或还差几项），随每个版本自动更新。Armbian 没有 vendor 内核时比的是 Armbian 的补丁；没有可对照的，显示板子从哪个版本进入主线。",
         "badge_alt": "{model} 的主线 Linux 支持", "vs_no_tree": "Armbian {branches}：内核包里没有这块板子的设备树，所以没有可对比的。", "vs_na": "无法对比", "vs_na_title": "主线有这个节点，vendor 设备树里没有：它的写法不同，所以说明不了有没有这个功能", "why_link": "原因：跳到下面的说明",
         "vs_partial": "为什么是部分或无法对比", "vs_partial_note": "Armbian 每个标为部分的格子：这个功能需要的节点，在这个分支的设备树里没有或没启用，或者它的内核里没有驱动匹配。edge 和 current 是基于主线的内核，这是设备树里真实的缺口；vendor 内核只说明主线的描述方式对不上，vendor 设备树的写法不同，硬件在那边很可能是能用的。无法对比：主线有这个功能的节点，vendor 设备树在对应位置什么也没有；原因里写出缺的节点和它在主线里的路径，可以自己去找。",
         "view_source": "查看", "src_mainline": "主线 {tag}", "src_branch": "Armbian {branch}",
@@ -1229,15 +1233,16 @@ class Site:
         t, c = T[lang], b.get("coverage") or {"state": "unknown"}
         names = {f["id"]: fname(f, lang) for f in self.d["features"][b["soc_family"]]}
         branches = lambda bs: t["list_sep"].join(sorted(bs, key=branch_key))
+        p = "_p" if c.get("basis") == "patches" else ""  # held against Armbian's patches, not a vendor tree
         if c["state"] == "covers":
-            text = f'<span class="level-text"><span class="status-icon cov-yes">{LEVEL_ICON["described"]}</span>{e(t["cov_yes"].format(branches=branches(c["branches"]), tag=self.tag))}</span>'
+            text = f'<span class="level-text"><span class="status-icon cov-yes">{LEVEL_ICON["described"]}</span>{e(t["cov_yes" + p].format(branches=branches(c["branches"]), tag=self.tag))}</span>'
         elif c["state"] == "missing":
             items = t["list_sep"].join(t["cov_item"].format(feature=names.get(m["feature"], m["feature"]), branches=branches(m["branches"])) for m in c["missing"])
-            text = e(t["cov_no"].format(tag=self.tag, items=items))
+            text = e(t["cov_no" + p].format(tag=self.tag, items=items, branches=branches({x for m in c["missing"] for x in m["branches"]})))
         else:
-            from .build import COVER_MIN
-            return e(t["cov_too_few"].format(n=COVER_MIN) if c.get("why") == "too_few" else t["cov_unknown"])
-        return text + f'<span class="meta">{e(t["cov_scope"])}</span>'
+            return e(t["cov_unknown"])
+        basis = f'<span class="meta">{e(t["cov_basis_p"])}</span>' if p else ""
+        return text + basis + f'<span class="meta">{e(t["cov_scope"])}</span>'
 
     def issue_url(self, b: dict, template: str, kind: str, feature: str = "", release: str = "") -> str:
         """An issue form opened with what the page knows filled in: the board's
@@ -1367,7 +1372,7 @@ class Site:
 {select('vendor', t['filter_vendor'], [(None, counted(vendors, 'vendor', str))])}
 {select('armbian', t['filter_armbian'], [(None, [("yes", t["armbian_yes"], n_arm), ("no", t["armbian_no"], len(boards) - n_arm)])])}
 {select('openwrt', t['filter_openwrt'], [(None, [("yes", t["openwrt_yes"], n_ow), ("no", t["openwrt_no"], len(boards) - n_ow)])])}
-{select('cover', t['filter_cover'], [(None, [(k, v, sum(1 for b in boards if (b.get("coverage") or {}).get("state", "unknown") == k)) for k, v in t["cover_opts"].items()])])}
+{select('cover', t['filter_cover'], [(None, [(k, v, n) for k, v in t["cover_opts"].items() if (n := sum(1 for b in boards if (b.get("coverage") or {}).get("state", "unknown") == k))])])}
 <div class="pf-v6-c-toolbar__item sort-item"><span class="pf-v6-c-form-control">
 <select aria-label="{e(t['sort_label'])}" id="board-sort">{''.join(f'<option value="{e(v)}">{e(t["sort_label"])}: {e(n)}</option>' for v, n in t["sorts"])}</select>
 <span class="pf-v6-c-form-control__utilities"><span class="pf-v6-c-form-control__toggle-icon">{ICON_ANGLE}</span></span></span></div>
@@ -2039,12 +2044,13 @@ class Site:
     def badge_result(self, lang: str, b: dict) -> str:
         """What the badge says, written out for the page beside it."""
         t, c = T[lang], b.get("coverage") or {}
+        basis = (" " + t["cov_basis_p"]) if c.get("basis") == "patches" else ""
         if c.get("state") == "covers":
-            return t["badge_says_covers"].format(tag=self.tag)
+            return t["badge_says_covers"].format(tag=self.tag) + basis
         if c.get("state") == "missing":
             names = {f["id"]: fname(f, lang) for f in self.d["features"][b["soc_family"]]}
             return t["badge_says_missing"].format(tag=self.tag, n=len(c["missing"]),
-                                                 items=t["list_sep"].join(names.get(m["feature"], m["feature"]) for m in c["missing"]))
+                                                 items=t["list_sep"].join(names.get(m["feature"], m["feature"]) for m in c["missing"])) + basis
         return t["badge_says_since"].format(tag=self.tag, since=self.since(lang, b["first_tag"], b.get("first_tag_exact")))
 
     def badge_md(self, lang: str, b: dict) -> str:
@@ -2853,12 +2859,13 @@ class Site:
             # the board arrived in. A count of features is not shown: its
             # denominator differs from SoC to SoC
             c, t, model = b.get("coverage") or {}, T["en"], b["model"] or b["id"]
+            what = "Armbian's patches describe" if c.get("basis") == "patches" else "Armbian describes"
             if c.get("state") == "covers":
-                value, title = "covers Armbian", f"{model}: every feature Armbian describes is also described in mainline {self.tag} (device tree and drivers)"
+                value, title = "covers Armbian", f"{model}: every feature {what} is also described in mainline {self.tag} (device tree and drivers)"
             elif c.get("state") == "missing":
                 value = f"{len(c['missing'])} missing vs Armbian"
                 names = {f["id"]: f["name"] for f in self.d["features"][b["soc_family"]]}
-                title = f"{model}: mainline {self.tag} lacks " + ", ".join(names.get(m["feature"], m["feature"]) for m in c["missing"]) + " that Armbian describes"
+                title = f"{model}: mainline {self.tag} lacks " + ", ".join(names.get(m["feature"], m["feature"]) for m in c["missing"]) + f" that {what}"
             else:
                 value = f"since {b['first_tag']}" + ("" if b.get("first_tag_exact") else " or earlier")
                 title = f"{model}: in mainline Linux since {b['first_tag']}"

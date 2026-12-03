@@ -734,20 +734,29 @@ COVER_MIN = 5
 def coverage(feats: dict, records: list) -> dict:
     """Does mainline, at the latest release, describe every feature some
     Armbian branch describes for this board? Mainline describing more is not a
-    difference. Said only when a vendor branch shows what the board has; the
-    check is device tree and driver, not Armbian's patches to driver code."""
+    difference. Held against two things, and which is said ("basis"):
+      * "vendor": a vendor kernel's tree (at least COVER_MIN features), which
+        shows what the board has; every branch counts;
+      * "patches": else Armbian's mainline-based branches (mainline plus
+        Armbian's patches): whether mainline has what those patches add.
+    The check is device tree and driver, not Armbian's patches to driver code."""
+    if not records:
+        return {"state": "none"}  # not in Armbian at all
     branches = [(br, v) for r in records for br, v in r.get("branches", {}).items() if v.get("features")]
     vendor = [v for _, v in branches if v.get("vendor_kernel")]
-    if not vendor:
-        return {"state": "unknown", "why": "no_vendor"}
-    if max(sum(l == "described" for l in v["features"].values()) for v in vendor) < COVER_MIN:
-        return {"state": "unknown", "why": "too_few"}
+    if vendor and max(sum(l == "described" for l in v["features"].values()) for v in vendor) >= COVER_MIN:
+        basis = "vendor"
+    else:
+        branches = [(br, v) for br, v in branches if not v.get("vendor_kernel")]
+        basis = "patches"
+    if not branches:
+        return {"state": "unknown", "why": "no_tree"}  # Armbian has the board but ships no tree to read
     missing: dict[str, list] = {}
     for br, v in branches:
         for fid, lvl in v["features"].items():
             if lvl == "described" and fid in feats and feats[fid]["level"] != "described" and br not in missing.get(fid, []):
                 missing.setdefault(fid, []).append(br)
-    return {"state": "missing" if missing else "covers",
+    return {"state": "missing" if missing else "covers", "basis": basis,
             "branches": sorted({br for br, _ in branches}),
             "missing": [{"feature": f, "branches": sorted(b)} for f, b in sorted(missing.items())]}
 
