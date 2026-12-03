@@ -127,3 +127,14 @@ class MergeMap(unittest.TestCase):
         self.assertIn("npu", by)  # added
         self.assertEqual(m["title"], "X")
         self.assertNotIn("base", m)
+
+
+class Spelling(unittest.TestCase):
+    def test_maker_spelling_and_prefix(self):
+        from sbcml.derive import spell
+        names = {"imx8mp": "i.MX8MP", "imx93": "i.MX93", "rk3588": "RK3588"}
+        self.assertEqual(spell("IMX8MP", names), "i.MX8MP")
+        # not written in the bindings: the prefix every other i.MX takes
+        self.assertEqual(spell("IMX93 / IMX93W", names), "i.MX93 / i.MX93W")
+        self.assertEqual(spell("RK3588 / RK3588S", names), "RK3588 / RK3588S")
+        self.assertEqual(spell("SM8650", names), "SM8650")

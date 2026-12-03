@@ -654,8 +654,23 @@ def chip_spellings(bindings: Path) -> dict[str, str]:
 
 
 def spell(title: str, names: dict[str, str]) -> str:
-    """A derived title with each chip as its maker writes it."""
-    return " / ".join(names.get(re.sub(r"[^a-z0-9]", "", p.lower()), p.strip()) for p in title.split("/"))
+    """A derived title with each chip as its maker writes it. A chip the
+    bindings never write (imx8dxp) takes the prefix written for every other
+    chip whose letters start the same way (i.MX8MP, i.MX93: imx -> i.MX)."""
+    prefixes: dict[str, set[str]] = {}
+    for k, v in names.items():
+        m = re.match(r"([^0-9]+)\d", v)
+        if m:
+            prefixes.setdefault(re.sub(r"[^a-z]", "", m.group(1).lower()), set()).add(m.group(1))
+
+    def one(p: str) -> str:
+        key = re.sub(r"[^a-z0-9]", "", p.lower())
+        if key in names:
+            return names[key]
+        m = re.match(r"([a-z]+)(\d.*)", key)
+        pre = m and prefixes.get(m.group(1))
+        return pre.copy().pop() + p.strip()[len(m.group(1)):] if pre and len(pre) == 1 else p.strip()
+    return " / ".join(one(p) for p in title.split("/"))
 
 
 RULES = ("requires", "any_of", "board_node")

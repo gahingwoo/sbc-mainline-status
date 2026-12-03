@@ -646,7 +646,7 @@
         a.textContent = r.b.model || r.b.id;
         // which tree the count is from: mainline, or the Armbian branch that fits
         var on = r.on ? tx.on.replace('{b}', r.on) + ' ' : '';
-        meta.textContent = r.b.soc.toUpperCase() + ', ' + on + tx.desc.replace('{a}', r.described).replace('{b}', r.relevant)
+        meta.textContent = r.b.soc + ', ' + on + tx.desc.replace('{a}', r.described).replace('{b}', r.relevant)
           + ', ' + (r.branches.length ? tx.arm.replace('{b}', r.branches.join(', ')) : tx.noarm);
       } else {
         a.href = r.only.page;

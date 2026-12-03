@@ -155,7 +155,8 @@ T = {
         "cov_yes_p": "Yes: every feature Armbian {branches} describes (mainline plus Armbian's patches) is also described in mainline {tag}.",
         "cov_no_p": "Not yet. Mainline {tag} still lacks what Armbian's patches add: {items}.",
         "cov_basis_p": "Armbian has no vendor kernel for this board, so this holds mainline against Armbian's patches, not against all the board's hardware.",
-        "cov_scope": "Checks device tree nodes and drivers only; Armbian's patches to driver code are not seen.",
+        "cov_scope": "Checks device tree nodes and drivers only; Armbian's patches to driver code are not counted here.",
+        "cov_scope_dp": "Checks device tree nodes and drivers only; Armbian's patches to driver code are not counted here but listed under Armbian's driver patches.",
         "clear_filters": "Clear all filters", "remove_filter": "Remove filter",
         "sort_label": "Sort",
         "sorts": [["name:asc", "Board, A to Z"], ["name:desc", "Board, Z to A"], ["soc:asc", "SoC"],
@@ -446,7 +447,8 @@ T = {
         "cov_yes_p": "是：Armbian {branches}（主线加 Armbian 的补丁）里已描述的功能，主线 {tag} 全都已描述。",
         "cov_no_p": "还没有。主线 {tag} 还差 Armbian 补丁加上的：{items}。",
         "cov_basis_p": "Armbian 没有这块板的 vendor 内核，所以这里比的是 Armbian 的补丁，不是板子的全部硬件。",
-        "cov_scope": "只检查设备树节点和驱动在不在，看不到 Armbian 对驱动代码本身打的补丁。",
+        "cov_scope": "只检查设备树节点和驱动在不在，Armbian 对驱动代码本身打的补丁不算在内。",
+        "cov_scope_dp": "只检查设备树节点和驱动在不在，Armbian 对驱动代码本身打的补丁不算在内，列在「Armbian 的驱动补丁」里。",
         "clear_filters": "清除全部筛选", "remove_filter": "移除筛选",
         "sort_label": "排序",
         "sorts": [["name:asc", "板子名，A 到 Z"], ["name:desc", "板子名，Z 到 A"], ["soc:asc", "SoC"],
@@ -870,6 +872,14 @@ class Site:
     def soc_name(self, soc: str) -> str:
         return self.d.get("socs", {}).get(soc) or SOC_NAMES.get(soc, soc.upper())
 
+    def chip(self, soc: str) -> str:
+        """One chip's name as its family's title writes it (imx8mp -> i.MX8MP),
+        else in capitals."""
+        if not hasattr(self, "_chips"):
+            self._chips = {re.sub(r"[^a-z0-9]", "", p.lower()): p.strip()
+                           for title in self.d.get("socs", {}).values() for p in title.split("/")}
+        return self._chips.get(re.sub(r"[^a-z0-9]", "", soc.lower()), soc.upper())
+
     def date(self, lang: str) -> str:
         y, m, d = (int(x) for x in self.d["generated"][:10].split("-"))
         if lang == "zh":
@@ -1037,7 +1047,7 @@ class Site:
             out.append({"t": r["tag"], "u": url("releases/") + "#r-" + r["tag"].replace(".", "-"), "p": t["releases"], "x": ""})
         for b in d["boards"]:
             arm = [a.get("name") or a["id"] for a in b.get("armbian") or []]
-            out.append({"t": b["model"] or b["id"], "u": url(f"board/{b['id']}/"), "p": f"{t['col_board']} · {b['soc'].upper()}",
+            out.append({"t": b["model"] or b["id"], "u": url(f"board/{b['id']}/"), "p": f"{t['col_board']} · {self.chip(b['soc'])}",
                         "s": ("Armbian: " + ", ".join(arm)) if arm else "",
                         "x": f"{b['id']} {b.get('vendor') or ''} {' '.join(b['compatible'])} {' '.join(a['id'] + ' ' + (a.get('vendor') or '') for a in b.get('armbian') or [])}"})
         for a in d.get("armbian_only", []):
@@ -1266,7 +1276,8 @@ class Site:
         else:
             return e(t["cov_unknown"])
         basis = f'<span class="meta">{e(t["cov_basis_p"])}</span>' if p else ""
-        return text + basis + f'<span class="meta">{e(t["cov_scope"])}</span>'
+        scope = t["cov_scope_dp"] if self.dp.get("boards", {}).get(b["id"]) else t["cov_scope"]
+        return text + basis + f'<span class="meta">{e(scope)}</span>'
 
     def issue_url(self, b: dict, template: str, kind: str, feature: str = "", release: str = "") -> str:
         """An issue form opened with what the page knows filled in: the board's
@@ -1384,7 +1395,7 @@ class Site:
         # SoCs under their chip maker, makers and SoCs newest first as elsewhere
         soc_maker = {b["soc"]: self.soc_vendor(b["soc_family"]) for b in boards}
         soc_fam = {b["soc"]: b["soc_family"] for b in boards}
-        soc_groups = [(VENDOR_NAMES.get(m, m.title()), counted(sorted((x for x in socs if soc_maker[x] == m), key=lambda x: (soc_order(soc_fam[x]), x)), "soc", str.upper))
+        soc_groups = [(VENDOR_NAMES.get(m, m.title()), counted(sorted((x for x in socs if soc_maker[x] == m), key=lambda x: (soc_order(soc_fam[x]), x)), "soc", self.chip))
                       for m in self.vendors() if any(soc_maker[x] == m for x in socs)]
         n_arm = sum(1 for b in boards if b["armbian"])
         n_ow = sum(1 for b in boards if b.get("openwrt"))
@@ -1423,7 +1434,7 @@ class Site:
                 f' data-k-openwrt="{max([_vkey(o.get("kernel")) for o in b.get("openwrt") or []] or [-1])}">'
                 f'<td class="pf-v6-c-table__td" data-label="{e(t["col_board"])}"><a href="{e(link)}">{e(b["model"] or b["id"])}</a>'
                 + (f'<span class="hint">{e(b["id"])}</span>' if self.shared_name(b) else "") + '</td>'
-                f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_soc"])}">{e(b["soc"].upper())}</td>'
+                f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_soc"])}">{e(self.chip(b["soc"]))}</td>'
                 f'<td class="pf-v6-c-table__td" data-label="{e(t["col_since"])}">{e(self.since(lang, b["first_tag"], b.get("first_tag_exact")))}</td>'
                 f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_described"])}">{e(t["of"].format(a=described, b=relevant))}</td>'
                 f'<td class="pf-v6-c-table__td" data-label="{e(t["col_armbian"])}">{self.armbian_summary(lang, b["armbian"])}</td>'
@@ -1570,7 +1581,7 @@ class Site:
 
         photo = next((a["image"] for a in b["armbian"] if a.get("image")), None)
         summary = self.kv([
-            (t["soc"], e(b["soc"].upper())),
+            (t["soc"], e(self.chip(b["soc"]))),
             (t["vendor"], e(b["vendor"])),
             (t["dts"], f'<a href="{e(b["dts_url"])}"><code>{e(b["dts"])}</code></a>'),
             (t["since"], e(self.since(lang, b["first_tag"], b.get("first_tag_exact")))),
@@ -1615,7 +1626,7 @@ class Site:
         if sum(1 for x in self.d["boards"] if (x["model"] or x["id"]) == title) > 1:
             title = f'{title} ({b["id"]})'
         # The board's name and SoC, as anyone would type them into Google.
-        query = urllib.parse.quote_plus(f'{b["model"] or b["id"]} {b["soc"].upper()}')
+        query = urllib.parse.quote_plus(f'{b["model"] or b["id"]} {self.chip(b["soc"])}')
         search = (f'<a class="pf-v6-c-button pf-m-secondary" href="https://www.google.com/search?q={query}" rel="noopener" target="_blank">'
                   f'<span class="pf-v6-c-button__icon pf-m-start">{ICON_SEARCH}</span><span class="pf-v6-c-button__text">{e(t["search_web"])}</span></a>')
         feed = (f'<a class="pf-v6-c-button pf-m-secondary" href="{e(self.up(lang, rel))}{self.page_path(lang, "feed/")}{e(b["id"])}.xml">'
@@ -1624,7 +1635,7 @@ class Site:
                    f' data-on="{e(t["cl_added"])}" data-off="{e(t["cl_add"])}" aria-pressed="false">'
                    f'<span class="pf-v6-c-button__text">{e(t["cl_add"])}</span></button>')
         self.feed_link = (f'{self.up(lang, rel)}{self.page_path(lang, "feed/")}{b["id"]}.xml', t["feed_title"].format(model=b["model"] or b["id"]))
-        body = self.head(title, t["board_sub"].format(soc=b["soc"].upper(), since=self.since(lang, b["first_tag"], b.get("first_tag_exact"))), action=compare + search + feed) + self.card("summary", t["summary"], summary) \
+        body = self.head(title, t["board_sub"].format(soc=self.chip(b["soc"]), since=self.since(lang, b["first_tag"], b.get("first_tag_exact"))), action=compare + search + feed) + self.card("summary", t["summary"], summary) \
             + self.card("profile", t["prof"], self.profile(lang, b)) \
             + (self.card("io", t["io"], self.interfaces(lang, b)) if b.get("io") else "") \
             + self.card("life", t["life"], self.lifecycle(lang, b)) \
@@ -1829,7 +1840,7 @@ class Site:
         rail_items.append(("report", t["report_title"]))
         rail_items.append(("badge", t["badge"]))
         feats = b["features"]
-        desc = t["meta_board"].format(model=title, soc=b["soc"].upper(), tag=self.tag, since=self.since(lang, b["first_tag"], b.get("first_tag_exact")),
+        desc = t["meta_board"].format(model=title, soc=self.chip(b["soc"]), tag=self.tag, since=self.since(lang, b["first_tag"], b.get("first_tag_exact")),
                                       n=sum(1 for v in feats.values() if v["level"] == "described"), total=len(feats))
         branches = {br: (v.get("kernel") or "") for r in b.get("armbian") or [] for br, v in r.get("branches", {}).items()}
         if branches:
@@ -2161,7 +2172,7 @@ class Site:
 
     def name_hint(self, b: dict) -> str:
         """The line under a board's name: its tree where the name is shared, else its SoC."""
-        return b["id"] if self.shared_name(b) else b["soc"].upper()
+        return b["id"] if self.shared_name(b) else self.chip(b["soc"])
 
     def openwrt_card(self, lang: str, b: dict) -> str:
         t, ds = T[lang], b.get("openwrt") or []
@@ -2334,7 +2345,7 @@ class Site:
             spec = self.board_spec(b)
             cov = b.get("coverage") or {}
             cells = {
-                "soc": e(b["soc"].upper()), "vendor": e(b["vendor"] or ""),
+                "soc": e(self.chip(b["soc"])), "vendor": e(b["vendor"] or ""),
                 "since": e(self.since(lang, b["first_tag"], b.get("first_tag_exact"))),
                 "cover": e({"covers": t["cover_opts"]["covers"], "missing": t["cover_opts"]["missing"] + (
                     "：" if lang == "zh" else ": ") + t["list_sep"].join(fnames.get(m["feature"], m["feature"]) for m in cov.get("missing", []))}
@@ -2361,7 +2372,7 @@ class Site:
                        "pcie2": "pcie", "pcie3": "pcie"}
             nc = sorted("f:" + k for k in fnames if k not in lv and present and kind_of.get(k, k) not in present
                         and kind_of.get(k, k) in KIND_NAMES)
-            out[b["id"]] = {"nc": nc, "arm": arm, "armv": armv, "name": b["model"] or b["id"], "soc": self.name_hint(b) if self.shared_name(b) else b["soc"].upper(), "maker": VENDOR_NAMES.get(self.soc_vendor(b["soc_family"]), ""),
+            out[b["id"]] = {"nc": nc, "arm": arm, "armv": armv, "name": b["model"] or b["id"], "soc": self.name_hint(b) if self.shared_name(b) else self.chip(b["soc"]), "maker": VENDOR_NAMES.get(self.soc_vendor(b["soc_family"]), ""),
                             "url": self.page_path(lang, f"board/{b['id']}/"), "cells": cells, "levels": levels}
         secs = [{"key": k, "title": t["compare_sec"][k].format(tag=self.tag), "rows": [[rk, rl] for rk, rl in v]} for k, v in rows.items()]
         return {"sections": secs, "boards": out, "icons": LEVEL_ICON,
@@ -2374,7 +2385,7 @@ class Site:
         boards = sorted(self.d["boards"], key=lambda b: (self.soc_vendor(b["soc_family"]), soc_order(b["soc_family"]), b["soc"], (b["model"] or b["id"]).lower()))
         groups: dict[str, list] = {}
         for b in boards:
-            groups.setdefault(f'{VENDOR_NAMES.get(self.soc_vendor(b["soc_family"]), "")} {b["soc"].upper()}', []).append(b)
+            groups.setdefault(f'{VENDOR_NAMES.get(self.soc_vendor(b["soc_family"]), "")} {self.chip(b["soc"])}', []).append(b)
         opts = "".join(f'<optgroup label="{e(g)}">' + "".join(f'<option value="{e(b["id"])}">{e(b["model"] or b["id"])}{" (" + e(b["id"]) + ")" if self.shared_name(b) else ""}</option>' for b in bs) + "</optgroup>"
                        for g, bs in groups.items())
         slots = "".join(
@@ -2477,7 +2488,7 @@ class Site:
                     cells.append(cell(str(c["count"]) if c else "", c["nodes"] if c else []))
             if any(">—<" not in c for c in cells):
                 rows.append(row(k, cells))
-        head = "".join(f'<th class="pf-v6-c-table__th" scope="col">{e(x.upper())}<span class="hint">{e(t["spec_boards"].format(n=specs[x]["boards"]))}</span></th>' for x in names)
+        head = "".join(f'<th class="pf-v6-c-table__th" scope="col">{e(self.chip(x))}<span class="hint">{e(t["spec_boards"].format(n=specs[x]["boards"]))}</span></th>' for x in names)
         first = specs[names[0]]["board"].rsplit("/", 1)[-1].removesuffix(".dts")
         tag = (self.d.get("soc_spec") or {}).get("tag", self.tag)
         return (f'<p class="card-note">{e(t["spec_note"].format(tag=tag, board=first))}</p>{self.nodes_switch(lang, "spec")}'
