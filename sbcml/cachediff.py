@@ -17,6 +17,20 @@ from pathlib import Path
 
 # fields that say which code or run made a file, not what it holds
 FINGERPRINTS = ("code",)
+# fields that name the revision of a live source a file was made from: when
+# one moved, the file follows that source, and a change is news
+SOURCES = ("openwrt", "armbian")
+
+
+def is_news(old, new) -> bool:
+    """A change that is not a rescan disagreeing: the file's source moved on
+    (its OpenWrt or Armbian revision), or it only gained entries (a cache of
+    answers that grows: patch arrival, release history)."""
+    if isinstance(old, dict) and isinstance(new, dict):
+        if any(k in old and k in new and old[k] != new[k] for k in SOURCES):
+            return True
+        return set(old) <= set(new) and all(old[k] == new[k] for k in old)
+    return False
 
 
 def _load(raw: bytes, name: str):
@@ -44,7 +58,7 @@ def changed(root: Path, exclude: list[str]) -> list[str]:
         except (ValueError, OSError):
             out.append(name)  # unreadable either side: report it
             continue
-        if old != new:
+        if old != new and not is_news(old, new):
             out.append(name)
     return out
 

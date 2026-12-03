@@ -25,3 +25,13 @@ class CacheDiff(unittest.TestCase):
             (r / "cache/v2.json.gz").write_bytes(gz({"code": "b", "boards": {"x": 2}}))  # really differs
             (r / "cache/news.json").write_text('{"armbian": "2"}')
             self.assertEqual(changed(r, ["cache/news.json"]), ["cache/v2.json.gz"])
+
+
+class News(unittest.TestCase):
+    def test_moved_source_or_only_added_is_news(self):
+        from sbcml.cachediff import is_news
+        self.assertTrue(is_news({"openwrt": "a", "boards": {"x": 1}}, {"openwrt": "b", "boards": {"x": 2}}))
+        self.assertTrue(is_news({"k1": 1}, {"k1": 1, "k2": 2}))  # only gained an entry
+        # same OpenWrt revision, another result: a rescan that disagrees
+        self.assertFalse(is_news({"openwrt": "a", "boards": {"x": 1}}, {"openwrt": "a", "boards": {"x": 2}}))
+        self.assertFalse(is_news({"k1": 1}, {"k1": 2, "k2": 2}))
