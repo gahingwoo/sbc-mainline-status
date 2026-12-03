@@ -1,6 +1,6 @@
 {
  "next": {
-  "tag": "next-20261202",
+  "tag": "next-20261203",
   "boards": {
    "sun50i-h5-orangepi-zero-plus2": [
     {
@@ -410,6 +410,12 @@
     "dts": "qcom/lemans-sa8255p-ride.dts"
    },
    {
+    "id": "lemans-vicharak-axon-pro",
+    "model": "Vicharak Axon Pro",
+    "soc_family": "sa8775p",
+    "dts": "qcom/lemans-vicharak-axon-pro.dts"
+   },
+   {
     "id": "mahua-qcb",
     "model": "Qualcomm Technologies, Inc. Mahua QCB",
     "soc_family": null,
@@ -544,7 +550,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-03T20:15:34+00:00",
+ "generated": "2026-12-03T22:17:20+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -44263,13 +44269,13 @@
   "armbian": "0aacb28",
   "openwrt": null,
   "release": "v7.3",
-  "next": "next-20261202"
+  "next": "next-20261203"
  },
  "openwrt_patches_meta": {
   "armbian": null,
-  "openwrt": "e2c87fb",
+  "openwrt": "22c74e2",
   "release": "v7.3",
-  "next": "next-20261202"
+  "next": "next-20261203"
  },
  "releases": [
   {
@@ -86869,7 +86875,8 @@
       "950-0792-arm64-dts-rp1-Mux-SPI-chip-select-pins-as-GPIO.patch",
       "950-0824-arm64-dts-broadcom-bcm2712-rpi.dtsi-add-light-DMAs.patch",
       "950-0833-DT-rp1-remove-dwc3-parkmode-disable-hs-quirk.patch",
-      "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch"
+      "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch",
+      "950-0979-arm64-dts-bcm2712-Drop-the-upstream-v3d-node.patch"
      ],
      "features": {
       "dsi": "disabled",
@@ -86904,7 +86911,8 @@
       "950-0792-arm64-dts-rp1-Mux-SPI-chip-select-pins-as-GPIO.patch",
       "950-0824-arm64-dts-broadcom-bcm2712-rpi.dtsi-add-light-DMAs.patch",
       "950-0833-DT-rp1-remove-dwc3-parkmode-disable-hs-quirk.patch",
-      "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch"
+      "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch",
+      "950-0979-arm64-dts-bcm2712-Drop-the-upstream-v3d-node.patch"
      ],
      "features": {
       "dsi": "disabled",
@@ -86947,14 +86955,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/bcm2711-rpi-4-b",
     "boot": {
-     "PASS": 3415,
+     "PASS": 3427,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 254715,
-     "FAIL": 39897,
-     "INCONCLUSIVE": 230122
+     "PASS": 254949,
+     "FAIL": 39911,
+     "INCONCLUSIVE": 230286
     }
    }
   },
@@ -87390,7 +87398,8 @@
       "950-0792-arm64-dts-rp1-Mux-SPI-chip-select-pins-as-GPIO.patch",
       "950-0824-arm64-dts-broadcom-bcm2712-rpi.dtsi-add-light-DMAs.patch",
       "950-0833-DT-rp1-remove-dwc3-parkmode-disable-hs-quirk.patch",
-      "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch"
+      "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch",
+      "950-0979-arm64-dts-bcm2712-Drop-the-upstream-v3d-node.patch"
      ],
      "features": {
       "dsi": "disabled",
@@ -87425,7 +87434,8 @@
       "950-0792-arm64-dts-rp1-Mux-SPI-chip-select-pins-as-GPIO.patch",
       "950-0824-arm64-dts-broadcom-bcm2712-rpi.dtsi-add-light-DMAs.patch",
       "950-0833-DT-rp1-remove-dwc3-parkmode-disable-hs-quirk.patch",
-      "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch"
+      "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch",
+      "950-0979-arm64-dts-bcm2712-Drop-the-upstream-v3d-node.patch"
      ],
      "features": {
       "dsi": "disabled",
@@ -87919,7 +87929,8 @@
       "950-0792-arm64-dts-rp1-Mux-SPI-chip-select-pins-as-GPIO.patch",
       "950-0824-arm64-dts-broadcom-bcm2712-rpi.dtsi-add-light-DMAs.patch",
       "950-0833-DT-rp1-remove-dwc3-parkmode-disable-hs-quirk.patch",
-      "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch"
+      "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch",
+      "950-0979-arm64-dts-bcm2712-Drop-the-upstream-v3d-node.patch"
      ],
      "features": {
       "dsi": "disabled",
@@ -87954,7 +87965,8 @@
       "950-0792-arm64-dts-rp1-Mux-SPI-chip-select-pins-as-GPIO.patch",
       "950-0824-arm64-dts-broadcom-bcm2712-rpi.dtsi-add-light-DMAs.patch",
       "950-0833-DT-rp1-remove-dwc3-parkmode-disable-hs-quirk.patch",
-      "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch"
+      "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch",
+      "950-0979-arm64-dts-bcm2712-Drop-the-upstream-v3d-node.patch"
      ],
      "features": {
       "dsi": "disabled",
@@ -88409,6 +88421,20 @@
     {
      "subject": "[PATCH] Revert \"arm64: dts: Revert to upstream\"",
      "file": "950-0702-Revert-arm64-dts-Revert-to-upstream.patch",
+     "dir": "bcm27xx/patches-6.18",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "bcm27xx 6.18"
+     ],
+     "files": [
+      "broadcom/bcm2712.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH] arm64: dts: bcm2712: Drop the upstream v3d node",
+     "file": "950-0979-arm64-dts-bcm2712-Drop-the-upstream-v3d-node.patch",
      "dir": "bcm27xx/patches-6.18",
      "status": {
       "where": "none"
@@ -88892,6 +88918,20 @@
     {
      "subject": "[PATCH] Revert \"arm64: dts: Revert to upstream\"",
      "file": "950-0702-Revert-arm64-dts-Revert-to-upstream.patch",
+     "dir": "bcm27xx/patches-6.18",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "bcm27xx 6.18"
+     ],
+     "files": [
+      "broadcom/bcm2712.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH] arm64: dts: bcm2712: Drop the upstream v3d node",
+     "file": "950-0979-arm64-dts-bcm2712-Drop-the-upstream-v3d-node.patch",
      "dir": "bcm27xx/patches-6.18",
      "status": {
       "where": "none"
@@ -95013,14 +95053,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12b-a311d-khadas-vim3",
     "boot": {
-     "PASS": 236,
+     "PASS": 241,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 6343,
+     "PASS": 6378,
      "FAIL": 161,
-     "INCONCLUSIVE": 559
+     "INCONCLUSIVE": 562
     }
    }
   },
@@ -119711,7 +119751,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-h5-libretech-all-h3-cc",
     "boot": {
-     "PASS": 835,
+     "PASS": 836,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -130994,7 +131034,7 @@
      "dir": "archive/sunxi-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -131489,7 +131529,7 @@
      "dir": "archive/sunxi-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -132051,7 +132091,7 @@
      "dir": "archive/sunxi-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -132607,7 +132647,7 @@
      "dir": "archive/sunxi-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -133507,7 +133547,7 @@
      "dir": "archive/sunxi-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -134207,7 +134247,7 @@
      "dir": "archive/sunxi-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -134809,7 +134849,7 @@
      "dir": "archive/sunxi-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -135435,7 +135475,7 @@
      "dir": "archive/sunxi-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -136254,7 +136294,7 @@
      "dir": "archive/sunxi-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -136851,7 +136891,7 @@
      "dir": "archive/sunxi-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -137396,7 +137436,7 @@
      "dir": "archive/sunxi-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -144152,7 +144192,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mm-innocomm-wb15-evk",
     "boot": {
-     "PASS": 772,
+     "PASS": 775,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -179327,7 +179367,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-tqma8mpql-mba8mpxl",
     "boot": {
-     "PASS": 809,
+     "PASS": 811,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -206914,7 +206954,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx93-11x11-frdm",
     "boot": {
-     "PASS": 22,
+     "PASS": 25,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -223652,7 +223692,7 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
       "version": 1,
       "where": "next"
@@ -224071,7 +224111,7 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
       "version": 1,
       "where": "next"
@@ -224552,7 +224592,7 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
       "version": 1,
       "where": "next"
@@ -225015,7 +225055,7 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
       "version": 1,
       "where": "next"
@@ -225467,7 +225507,7 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
       "version": 1,
       "where": "next"
@@ -225903,7 +225943,7 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
       "version": 1,
       "where": "next"
@@ -226338,7 +226378,7 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
       "version": 1,
       "where": "next"
@@ -260983,14 +261023,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8390-genio-700-evk",
     "boot": {
-     "PASS": 24,
+     "PASS": 29,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 25171,
+     "PASS": 25333,
      "FAIL": 0,
-     "INCONCLUSIVE": 1697
+     "INCONCLUSIVE": 1707
     }
    }
   },
@@ -262221,9 +262261,9 @@
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 26086,
+     "PASS": 26249,
      "FAIL": 0,
-     "INCONCLUSIVE": 1752
+     "INCONCLUSIVE": 1763
     }
    }
   },
@@ -270126,14 +270166,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs6490-rb3gen2",
     "boot": {
-     "PASS": 156,
+     "PASS": 157,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 91993,
-     "FAIL": 9253,
-     "INCONCLUSIVE": 39198
+     "PASS": 92389,
+     "FAIL": 9301,
+     "INCONCLUSIVE": 39273
     }
    }
   },
@@ -272992,7 +273032,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs8300-ride",
     "boot": {
-     "PASS": 62,
+     "PASS": 63,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -274733,7 +274773,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "audio_codec": "disabled",
@@ -277365,7 +277407,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "disabled",
       "audio_codec": "disabled",
@@ -277905,7 +277949,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "disabled",
       "audio_codec": "disabled",
@@ -278507,7 +278553,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "disabled",
       "audio_codec": "disabled",
@@ -279130,7 +279178,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -279158,7 +279206,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "disabled",
       "audio_codec": "disabled",
@@ -279763,7 +279813,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "disabled",
       "audio_codec": "disabled",
@@ -280378,7 +280430,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "disabled",
       "audio_codec": "disabled",
@@ -280950,7 +281004,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "disabled",
       "audio_codec": "described",
@@ -282083,7 +282139,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "audio_codec": "described",
@@ -282615,7 +282673,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "disabled",
       "audio_codec": "described",
@@ -290354,7 +290414,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -290440,7 +290500,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -291998,7 +292058,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "disabled",
@@ -294553,7 +294615,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "disabled",
@@ -295309,7 +295373,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "disabled",
@@ -299102,7 +299168,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "disabled",
@@ -299761,7 +299829,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -299793,7 +299861,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -299837,7 +299905,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "disabled",
@@ -300502,7 +300572,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -300534,7 +300604,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -300607,7 +300677,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "disabled",
@@ -301170,7 +301242,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -301202,7 +301274,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -301884,7 +301956,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -301916,7 +301988,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -302017,14 +302089,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
     "boot": {
-     "PASS": 458,
+     "PASS": 463,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 24561,
+     "PASS": 24695,
      "FAIL": 5,
-     "INCONCLUSIVE": 2015
+     "INCONCLUSIVE": 2026
     }
    }
   },
@@ -302630,7 +302702,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -302662,7 +302734,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -303344,7 +303416,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -303376,7 +303448,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -304721,7 +304793,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "disabled",
@@ -308706,7 +308780,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "emmc": "described",
@@ -309998,7 +310074,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "emmc": "described",
@@ -310706,7 +310784,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "emmc": "described",
@@ -311417,7 +311497,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "emmc": "described",
@@ -316461,7 +316543,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "disabled",
       "camera": "absent",
@@ -322658,7 +322742,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "absent",
@@ -323558,7 +323644,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "absent",
@@ -324437,7 +324525,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "absent",
@@ -326118,7 +326208,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "absent",
@@ -331292,7 +331384,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "absent",
@@ -332167,7 +332261,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "absent",
@@ -333617,7 +333713,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "absent",
@@ -335930,7 +336028,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "absent",
@@ -336744,7 +336844,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "absent",
@@ -339678,7 +339780,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "absent",
@@ -340244,7 +340348,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -340525,7 +340629,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "absent",
@@ -344482,7 +344588,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "absent",
@@ -346191,7 +346299,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "absent",
@@ -346269,7 +346379,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3568-rock3a",
     "boot": {
-     "PASS": 821,
+     "PASS": 824,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -346960,7 +347070,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "absent",
@@ -348323,7 +348435,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -349005,7 +349117,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -349192,7 +349304,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -350164,7 +350276,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -350926,7 +351038,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -351606,7 +351718,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -352312,7 +352424,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -353160,7 +353272,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -353829,7 +353941,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -354725,7 +354837,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -354850,7 +354962,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -354906,7 +355018,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "dp": "absent",
@@ -355597,7 +355711,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -355757,7 +355871,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -355799,7 +355913,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "dp": "absent",
@@ -356433,7 +356549,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -357302,7 +357418,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -357453,7 +357569,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "disabled",
       "dp": "absent",
@@ -357515,14 +357633,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1733,
+     "PASS": 1742,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 24910,
+     "PASS": 25015,
      "FAIL": 2,
-     "INCONCLUSIVE": 1660
+     "INCONCLUSIVE": 1667
     }
    }
   },
@@ -358407,7 +358525,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -358423,7 +358541,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -358771,7 +358889,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "disabled",
@@ -359863,7 +359983,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -359879,7 +359999,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -360227,7 +360347,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "disabled",
@@ -361059,7 +361181,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -361075,7 +361197,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -362172,7 +362294,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -362188,7 +362310,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -363294,7 +363416,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -363310,7 +363432,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -364387,7 +364509,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -364403,7 +364525,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -365441,7 +365563,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -365457,7 +365579,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -366457,7 +366579,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -366473,7 +366595,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -367655,7 +367777,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -367671,7 +367793,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -368891,7 +369013,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -368907,7 +369029,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -368986,7 +369108,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -370113,7 +370235,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -370129,7 +370251,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -371268,7 +371390,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -371284,7 +371406,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -372712,7 +372834,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -372728,7 +372850,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -372822,7 +372944,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "url": "https://lore.kernel.org/r/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-1-91f1efefba0b@pardini.net",
       "version": 6,
       "where": "next"
@@ -373142,7 +373264,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "disabled",
@@ -374076,7 +374200,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -374092,7 +374216,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -374186,7 +374310,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "url": "https://lore.kernel.org/r/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-1-91f1efefba0b@pardini.net",
       "version": 6,
       "where": "next"
@@ -375273,7 +375397,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -375289,7 +375413,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -376483,7 +376607,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -376499,7 +376623,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -377755,7 +377879,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -377771,7 +377895,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -378976,7 +379100,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -378992,7 +379116,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -380053,7 +380177,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -380069,7 +380193,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -381044,7 +381168,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -381060,7 +381184,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -382303,7 +382427,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -382319,7 +382443,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -382404,7 +382528,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -382683,7 +382807,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "disabled",
@@ -383710,7 +383836,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -383726,7 +383852,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -383826,7 +383952,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -384108,7 +384234,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "disabled",
@@ -384194,14 +384322,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
     "boot": {
-     "PASS": 1966,
+     "PASS": 1976,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 28602,
+     "PASS": 28766,
      "FAIL": 0,
-     "INCONCLUSIVE": 1918
+     "INCONCLUSIVE": 1929
     }
    }
   },
@@ -385041,7 +385169,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -385057,7 +385185,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -385157,7 +385285,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -385453,7 +385581,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "disabled",
@@ -386370,7 +386500,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -386386,7 +386516,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -386486,7 +386616,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -386768,7 +386898,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "disabled",
@@ -387546,7 +387678,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -387562,7 +387694,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -388649,7 +388781,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -388665,7 +388797,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -389933,7 +390065,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -389949,7 +390081,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -390943,7 +391075,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -390959,7 +391091,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -392005,7 +392137,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -392021,7 +392153,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -393157,7 +393289,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -393173,7 +393305,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -394293,7 +394425,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -394309,7 +394441,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -395287,7 +395419,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -395303,7 +395435,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -396459,7 +396591,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -396475,7 +396607,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -397743,7 +397875,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -397759,7 +397891,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -398892,7 +399024,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -398908,7 +399040,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -400258,7 +400390,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -400274,7 +400406,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -400359,7 +400491,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -400729,41 +400861,6 @@
      "vendor": "FriendlyARM"
     }
    ],
-   "openwrt_judged": {
-    "rockchip/armv8": {
-     "base": "v6.18",
-     "failed": [],
-     "features": {
-      "adc": "described",
-      "camera": "disabled",
-      "dp": "disabled",
-      "dsi": "disabled",
-      "edp": "disabled",
-      "emmc": "described",
-      "ethernet": "described",
-      "gpu": "described",
-      "hdmi": "described",
-      "hdmi1": "absent",
-      "hdmi_audio": "described",
-      "hdmi_rx": "absent",
-      "npu": "described",
-      "pcie2": "described",
-      "pcie3": "absent",
-      "rng": "described",
-      "rtc": "described",
-      "sata": "disabled",
-      "sd": "described",
-      "sdio_wifi": "disabled",
-      "spi_flash": "disabled",
-      "thermal": "described",
-      "usb2": "described",
-      "usb3": "described",
-      "usbc_pd": "absent",
-      "vdec": "described",
-      "venc": "described"
-     }
-    }
-   },
    "io": {
     "ethernet": [
      {
@@ -401792,7 +401889,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -401808,7 +401905,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -402247,41 +402344,6 @@
      "vendor": "FriendlyARM"
     }
    ],
-   "openwrt_judged": {
-    "rockchip/armv8": {
-     "base": "v6.18",
-     "failed": [],
-     "features": {
-      "adc": "described",
-      "camera": "disabled",
-      "dp": "disabled",
-      "dsi": "disabled",
-      "edp": "disabled",
-      "emmc": "described",
-      "ethernet": "described",
-      "gpu": "described",
-      "hdmi": "described",
-      "hdmi1": "absent",
-      "hdmi_audio": "described",
-      "hdmi_rx": "absent",
-      "npu": "described",
-      "pcie2": "described",
-      "pcie3": "absent",
-      "rng": "described",
-      "rtc": "described",
-      "sata": "disabled",
-      "sd": "described",
-      "sdio_wifi": "disabled",
-      "spi_flash": "disabled",
-      "thermal": "described",
-      "usb2": "described",
-      "usb3": "described",
-      "usbc_pd": "absent",
-      "vdec": "described",
-      "venc": "described"
-     }
-    }
-   },
    "io": {
     "ethernet": [
      {
@@ -403071,7 +403133,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -403087,7 +403149,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -404376,7 +404438,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -404392,7 +404454,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -404477,7 +404539,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -405635,7 +405697,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -405651,7 +405713,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -406823,7 +406885,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -406839,7 +406901,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -406924,7 +406986,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -407957,7 +408019,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -407973,7 +408035,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -409216,7 +409278,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -409232,7 +409294,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -410372,7 +410434,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -410388,7 +410450,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -411725,7 +411787,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -411741,7 +411803,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -412089,7 +412151,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "disabled",
@@ -413005,7 +413069,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -413021,7 +413085,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -413384,7 +413448,9 @@
    "openwrt_judged": {
     "rockchip/armv8": {
      "base": "v6.18",
-     "failed": [],
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
      "features": {
       "adc": "described",
       "camera": "disabled",
@@ -416648,14 +416714,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/lemans-evk",
     "boot": {
-     "PASS": 135,
+     "PASS": 136,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 70206,
-     "FAIL": 9164,
-     "INCONCLUSIVE": 34851
+     "PASS": 71041,
+     "FAIL": 9281,
+     "INCONCLUSIVE": 35294
     }
    }
   },
@@ -424873,7 +424939,7 @@
      "dir": "archive/meson64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -427520,13 +427586,13 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs615-ride",
     "boot": {
-     "PASS": 136,
+     "PASS": 137,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 74542,
-     "FAIL": 6625,
+     "PASS": 74777,
+     "FAIL": 6647,
      "INCONCLUSIVE": 37339
     }
    }
@@ -429404,7 +429470,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sm8350-hdk",
     "boot": {
-     "PASS": 1197,
+     "PASS": 1205,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -432733,7 +432799,7 @@
      "dir": "archive/meson-s4t7-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -432749,7 +432815,7 @@
      "dir": "archive/meson-s4t7-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -432807,7 +432873,7 @@
      "dir": "archive/meson-s4t7-7.3",
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "url": "https://lore.kernel.org/r/20261016-add-thermal-t7-vim4-v7-3-6eede5450fd4@aliel.fr",
       "version": 7,
       "where": "next"
@@ -433054,7 +433120,7 @@
      "dir": "archive/meson-s4t7-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -433248,7 +433314,7 @@
      "dir": "archive/meson-s4t7-7.3",
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "url": "https://lore.kernel.org/r/20261016-add-thermal-t7-vim4-v7-4-6eede5450fd4@aliel.fr",
       "version": 7,
       "where": "next"
@@ -433412,7 +433478,7 @@
      "dir": "archive/meson-s4t7-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -433428,7 +433494,7 @@
      "dir": "archive/meson-s4t7-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [
@@ -433486,7 +433552,7 @@
      "dir": "archive/meson-s4t7-7.3",
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "url": "https://lore.kernel.org/r/20261016-add-thermal-t7-vim4-v7-3-6eede5450fd4@aliel.fr",
       "version": 7,
       "where": "next"
@@ -433643,7 +433709,7 @@
      "dir": "archive/meson-s4t7-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "branches": [

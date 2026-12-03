@@ -181,6 +181,16 @@
       "where": "none"
      },
      "subject": "[PATCH] ARM: dts: Add Raspberry Pi 4 A"
+    },
+    {
+     "file": "950-0979-arm64-dts-bcm2712-Drop-the-upstream-v3d-node.patch",
+     "files": [
+      "broadcom/bcm2712.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: bcm2712: Drop the upstream v3d node"
     }
    ],
    "vendor": "broadcom"
@@ -222,10 +232,8 @@
      ],
      "status": {
       "how": "same",
-      "since": "v7.1",
-      "since_or_earlier": false,
-      "tag": "v7.3",
-      "where": "release"
+      "tag": "next-20261203",
+      "where": "next"
      },
      "subject": "arm64: dts: imx8mp-kontron: Use GPIO/IRQ defines in DL devicetree"
     }
@@ -1307,7 +1315,7 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
       "version": 1,
       "where": "next"
@@ -1870,7 +1878,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "subject": "[PATCH] arm64: dts: rockchip: add maskrom and recovery ADC buttons to NanoPi M5"
@@ -1882,7 +1890,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "subject": "[PATCH] arm64: dts: rockchip: add maskrom ADC button to NanoPi R76S"
@@ -1928,7 +1936,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
+      "tag": "next-20261203",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Enable SDIO Wi-Fi on NanoPi R2S Plus"
@@ -3172,7 +3180,7 @@
    "vendor": "allwinner"
   }
  },
- "next": "next-20261202",
- "openwrt": "e2c87fb",
+ "next": "next-20261203",
+ "openwrt": "22c74e2",
  "release": "v7.3"
 }

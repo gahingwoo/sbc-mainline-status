@@ -17,7 +17,8 @@
      "950-0792-arm64-dts-rp1-Mux-SPI-chip-select-pins-as-GPIO.patch",
      "950-0824-arm64-dts-broadcom-bcm2712-rpi.dtsi-add-light-DMAs.patch",
      "950-0833-DT-rp1-remove-dwc3-parkmode-disable-hs-quirk.patch",
-     "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch"
+     "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch",
+     "950-0979-arm64-dts-bcm2712-Drop-the-upstream-v3d-node.patch"
     ],
     "features": {
      "dsi": "disabled",
@@ -52,7 +53,8 @@
      "950-0792-arm64-dts-rp1-Mux-SPI-chip-select-pins-as-GPIO.patch",
      "950-0824-arm64-dts-broadcom-bcm2712-rpi.dtsi-add-light-DMAs.patch",
      "950-0833-DT-rp1-remove-dwc3-parkmode-disable-hs-quirk.patch",
-     "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch"
+     "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch",
+     "950-0979-arm64-dts-bcm2712-Drop-the-upstream-v3d-node.patch"
     ],
     "features": {
      "dsi": "disabled",
@@ -89,7 +91,8 @@
      "950-0792-arm64-dts-rp1-Mux-SPI-chip-select-pins-as-GPIO.patch",
      "950-0824-arm64-dts-broadcom-bcm2712-rpi.dtsi-add-light-DMAs.patch",
      "950-0833-DT-rp1-remove-dwc3-parkmode-disable-hs-quirk.patch",
-     "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch"
+     "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch",
+     "950-0979-arm64-dts-bcm2712-Drop-the-upstream-v3d-node.patch"
     ],
     "features": {
      "dsi": "disabled",
@@ -124,7 +127,8 @@
      "950-0792-arm64-dts-rp1-Mux-SPI-chip-select-pins-as-GPIO.patch",
      "950-0824-arm64-dts-broadcom-bcm2712-rpi.dtsi-add-light-DMAs.patch",
      "950-0833-DT-rp1-remove-dwc3-parkmode-disable-hs-quirk.patch",
-     "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch"
+     "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch",
+     "950-0979-arm64-dts-bcm2712-Drop-the-upstream-v3d-node.patch"
     ],
     "features": {
      "dsi": "disabled",
@@ -161,7 +165,8 @@
      "950-0792-arm64-dts-rp1-Mux-SPI-chip-select-pins-as-GPIO.patch",
      "950-0824-arm64-dts-broadcom-bcm2712-rpi.dtsi-add-light-DMAs.patch",
      "950-0833-DT-rp1-remove-dwc3-parkmode-disable-hs-quirk.patch",
-     "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch"
+     "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch",
+     "950-0979-arm64-dts-bcm2712-Drop-the-upstream-v3d-node.patch"
     ],
     "features": {
      "dsi": "disabled",
@@ -196,7 +201,8 @@
      "950-0792-arm64-dts-rp1-Mux-SPI-chip-select-pins-as-GPIO.patch",
      "950-0824-arm64-dts-broadcom-bcm2712-rpi.dtsi-add-light-DMAs.patch",
      "950-0833-DT-rp1-remove-dwc3-parkmode-disable-hs-quirk.patch",
-     "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch"
+     "950-0852-arm64-dts-broadcom-bcm2712-rpi-Add-PHY-led-modes.patch",
+     "950-0979-arm64-dts-bcm2712-Drop-the-upstream-v3d-node.patch"
     ],
     "features": {
      "dsi": "disabled",
@@ -620,7 +626,9 @@
   "rk3308-rock-pi-s": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "audio_codec": "disabled",
@@ -639,7 +647,9 @@
   "rk3328-nanopi-r2c": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "disabled",
      "audio_codec": "disabled",
@@ -664,7 +674,9 @@
   "rk3328-nanopi-r2c-plus": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "disabled",
      "audio_codec": "disabled",
@@ -689,7 +701,9 @@
   "rk3328-nanopi-r2s": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "disabled",
      "audio_codec": "disabled",
@@ -714,7 +728,9 @@
   "rk3328-nanopi-r2s-plus": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "disabled",
      "audio_codec": "disabled",
@@ -739,7 +755,9 @@
   "rk3328-orangepi-r1-plus": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "disabled",
      "audio_codec": "disabled",
@@ -764,7 +782,9 @@
   "rk3328-orangepi-r1-plus-lts": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "disabled",
      "audio_codec": "disabled",
@@ -789,7 +809,9 @@
   "rk3328-roc-cc": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "disabled",
      "audio_codec": "described",
@@ -814,7 +836,9 @@
   "rk3328-rock-pi-e": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "audio_codec": "described",
@@ -839,7 +863,9 @@
   "rk3328-rock64": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "disabled",
      "audio_codec": "described",
@@ -864,7 +890,9 @@
   "rk3399-nanopc-t4": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "disabled",
@@ -892,7 +920,9 @@
   "rk3399-nanopi-r4s": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "disabled",
@@ -920,7 +950,9 @@
   "rk3399-nanopi-r4s-enterprise": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "disabled",
@@ -948,7 +980,9 @@
   "rk3399-rock-4c-plus": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "disabled",
@@ -976,7 +1010,9 @@
   "rk3399-rock-4se": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "disabled",
@@ -1004,7 +1040,9 @@
   "rk3399-rock-pi-4a": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "disabled",
@@ -1032,7 +1070,9 @@
   "rk3399-rockpro64": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "disabled",
@@ -1060,7 +1100,9 @@
   "rk3528-hinlink-h28k": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "emmc": "described",
@@ -1080,7 +1122,9 @@
   "rk3528-radxa-e20c": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "emmc": "described",
@@ -1100,7 +1144,9 @@
   "rk3528-rock-2a": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "emmc": "described",
@@ -1120,7 +1166,9 @@
   "rk3528-rock-2f": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "emmc": "described",
@@ -1140,7 +1188,9 @@
   "rk3566-nanopi-r3s": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "disabled",
      "camera": "absent",
@@ -1171,7 +1221,9 @@
   "rk3566-radxa-cm3-io": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "absent",
@@ -1202,7 +1254,9 @@
   "rk3566-radxa-zero-3e": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "absent",
@@ -1233,7 +1287,9 @@
   "rk3566-radxa-zero-3w": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "absent",
@@ -1264,7 +1320,9 @@
   "rk3566-rock-3c": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "absent",
@@ -1295,7 +1353,9 @@
   "rk3568-bpi-r2-pro": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "absent",
@@ -1326,7 +1386,9 @@
   "rk3568-easepi-r1": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "absent",
@@ -1357,7 +1419,9 @@
   "rk3568-fastrhino-r66s": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "absent",
@@ -1388,7 +1452,9 @@
   "rk3568-hinlink-h66k": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "absent",
@@ -1419,7 +1485,9 @@
   "rk3568-hinlink-h68k": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "absent",
@@ -1450,7 +1518,9 @@
   "rk3568-nanopi-r5c": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "absent",
@@ -1481,7 +1551,9 @@
   "rk3568-nanopi-r5s": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "absent",
@@ -1512,7 +1584,9 @@
   "rk3568-radxa-e25": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "absent",
@@ -1543,7 +1617,9 @@
   "rk3568-rock-3a": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "absent",
@@ -1574,7 +1650,9 @@
   "rk3568-rock-3b": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "absent",
@@ -1605,7 +1683,9 @@
   "rk3576-nanopi-m5": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "dp": "absent",
@@ -1636,7 +1716,9 @@
   "rk3576-nanopi-r76s": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "dp": "absent",
@@ -1667,7 +1749,9 @@
   "rk3576-rock-4d": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "disabled",
      "dp": "absent",
@@ -1698,7 +1782,9 @@
   "rk3582-radxa-e52c": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "disabled",
@@ -1733,7 +1819,9 @@
   "rk3588-armsom-sige7": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "disabled",
@@ -1768,7 +1856,9 @@
   "rk3588-nanopc-t6": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "disabled",
@@ -1803,7 +1893,9 @@
   "rk3588-rock-5-itx": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "disabled",
@@ -1838,7 +1930,9 @@
   "rk3588-rock-5b": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "disabled",
@@ -1873,7 +1967,9 @@
   "rk3588-rock-5b-plus": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "disabled",
@@ -1908,7 +2004,9 @@
   "rk3588-rock-5t": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "disabled",
@@ -1940,80 +2038,12 @@
     }
    }
   },
-  "rk3588s-nanopi-r6c": {
-   "rockchip/armv8": {
-    "base": "v6.18",
-    "failed": [],
-    "features": {
-     "adc": "described",
-     "camera": "disabled",
-     "dp": "disabled",
-     "dsi": "disabled",
-     "edp": "disabled",
-     "emmc": "described",
-     "ethernet": "described",
-     "gpu": "described",
-     "hdmi": "described",
-     "hdmi1": "absent",
-     "hdmi_audio": "described",
-     "hdmi_rx": "absent",
-     "npu": "described",
-     "pcie2": "described",
-     "pcie3": "absent",
-     "rng": "described",
-     "rtc": "described",
-     "sata": "disabled",
-     "sd": "described",
-     "sdio_wifi": "disabled",
-     "spi_flash": "disabled",
-     "thermal": "described",
-     "usb2": "described",
-     "usb3": "described",
-     "usbc_pd": "absent",
-     "vdec": "described",
-     "venc": "described"
-    }
-   }
-  },
-  "rk3588s-nanopi-r6s": {
-   "rockchip/armv8": {
-    "base": "v6.18",
-    "failed": [],
-    "features": {
-     "adc": "described",
-     "camera": "disabled",
-     "dp": "disabled",
-     "dsi": "disabled",
-     "edp": "disabled",
-     "emmc": "described",
-     "ethernet": "described",
-     "gpu": "described",
-     "hdmi": "described",
-     "hdmi1": "absent",
-     "hdmi_audio": "described",
-     "hdmi_rx": "absent",
-     "npu": "described",
-     "pcie2": "described",
-     "pcie3": "absent",
-     "rng": "described",
-     "rtc": "described",
-     "sata": "disabled",
-     "sd": "described",
-     "sdio_wifi": "disabled",
-     "spi_flash": "disabled",
-     "thermal": "described",
-     "usb2": "described",
-     "usb3": "described",
-     "usbc_pd": "absent",
-     "vdec": "described",
-     "venc": "described"
-    }
-   }
-  },
   "rk3588s-rock-5a": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "disabled",
@@ -2048,7 +2078,9 @@
   "rk3588s-rock-5c": {
    "rockchip/armv8": {
     "base": "v6.18",
-    "failed": [],
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
     "features": {
      "adc": "described",
      "camera": "disabled",
@@ -2440,6 +2472,6 @@
    }
   }
  },
- "key": "4368bf12ef5d0908",
- "openwrt": "e2c87fb5e52b"
+ "key": "51e8f86ae2020cf8",
+ "openwrt": "22c74e201ccc"
 }
