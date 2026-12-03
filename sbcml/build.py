@@ -735,6 +735,18 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
 COVER_MIN = 5
 
 
+def _level_at(changes: list, tag: str | None) -> str | None:
+    """A feature's mainline level at a release, from its list of changes."""
+    from .kernel import tag_key
+    if not tag:
+        return None
+    level = None
+    for t, lvl in changes:
+        if tag_key(t) <= tag_key(tag):
+            level = lvl
+    return level
+
+
 def coverage(feats: dict, records: list) -> dict:
     """Does mainline, at the latest release, describe every feature some
     Armbian branch describes for this board? Mainline describing more is not a
@@ -742,7 +754,9 @@ def coverage(feats: dict, records: list) -> dict:
       * "vendor": a vendor kernel's tree (at least COVER_MIN features), which
         shows what the board has; every branch counts;
       * "patches": else Armbian's mainline-based branches (mainline plus
-        Armbian's patches): whether mainline has what those patches add.
+        Armbian's patches): whether mainline has what those patches add; a
+        feature mainline itself described at the branch's base release is
+        not one of those.
     The check is device tree and driver, not Armbian's patches to driver code."""
     if not records:
         return {"state": "none"}  # not in Armbian at all
@@ -758,8 +772,14 @@ def coverage(feats: dict, records: list) -> dict:
     missing: dict[str, list] = {}
     for br, v in branches:
         for fid, lvl in v["features"].items():
-            if lvl == "described" and fid in feats and feats[fid]["level"] != "described" and br not in missing.get(fid, []):
-                missing.setdefault(fid, []).append(br)
+            if lvl != "described" or fid not in feats or feats[fid]["level"] == "described" or br in missing.get(fid, []):
+                continue
+            if basis == "patches" and _level_at(feats[fid].get("changes") or [], v.get("mainline_tag")) == "described":
+                # mainline itself described it at the branch's base and has
+                # since stopped (R4S's HDMI, disabled in v7.2: no connector):
+                # not something Armbian's patches add
+                continue
+            missing.setdefault(fid, []).append(br)
     return {"state": "missing" if missing else "covers", "basis": basis,
             "branches": sorted({br for br, _ in branches}),
             "missing": [{"feature": f, "branches": sorted(b)} for f, b in sorted(missing.items())]}

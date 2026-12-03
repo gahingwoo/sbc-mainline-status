@@ -30,6 +30,15 @@ class Coverage(unittest.TestCase):
         c = coverage(ML, rec(vendor=few, edge=FULL))
         self.assertEqual((c["state"], c["basis"], c["branches"]), ("covers", "patches", ["edge"]))
 
+    def test_what_mainline_had_at_the_base_is_not_a_patch(self):
+        # R4S: mainline described HDMI until v7.2 (no connector); Armbian
+        # current on v6.18 still has it from mainline, not from its patches
+        ml = ML | {"hdmi": {"level": "disabled", "changes": [["v6.1", "described"], ["v7.2", "disabled"]]}}
+        r = [{"branches": {"current": {"vendor_kernel": False, "mainline_tag": "v6.18", "features": {"hdmi": "described"}}}}]
+        self.assertEqual(coverage(ml, r)["state"], "covers")
+        r[0]["branches"]["current"]["mainline_tag"] = "v6.0"  # before mainline had it: Armbian's own
+        self.assertEqual(coverage(ml, r)["missing"], [{"feature": "hdmi", "branches": ["current"]}])
+
     def test_nothing_to_hold(self):
         self.assertEqual(coverage(ML, [])["state"], "none")
         self.assertEqual(coverage(ML, rec(vendor={"a": "described"}))["state"], "unknown")
