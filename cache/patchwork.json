@@ -1984,7 +1984,7 @@
  },
  "131:arm64: dts: rockchip: update led properties for radxa": {
   "asked": "2026-12-03",
-  "hash": "338cd3ceb383f6ffe43c5845b7e6486a9a9fe08d",
+  "hash": "eb230983d986dad8cbfbf9dfdb867e9802a146be",
   "hit": null
  },
  "131:arm64: dts: rockchip: update led properties for radxa rock 5a": {
@@ -2481,7 +2481,7 @@
  },
  "131:improve sd card compatibility on radxa e25 (#5165)": {
   "asked": "2026-12-03",
-  "hash": "e2d570e7fc3bcd6867284afaa63de6276d95fe6f",
+  "hash": "05ebe9519100e6cf87dd5adc0d0ce74bddff9842",
   "hit": null
  },
  "131:increase performance with rk3399-dev": {
@@ -2967,7 +2967,7 @@
  },
  "131:rk3588 add hdmi sound, add support for opi5 max #7884": {
   "asked": "2026-12-03",
-  "hash": "65db422b18f784e41917d2fbcb83644ac083c1fa",
+  "hash": "48bbbdb692100ad47652db3a7c18a8a0d633a91e",
   "hit": null
  },
  "131:rk3588 rock 5b plus: add gpio-line-names": {
@@ -3096,7 +3096,7 @@
  },
  "131:rockchip64: rock-2: enable usb and power the wi-fi module (6.18)": {
   "asked": "2026-12-03",
-  "hash": "168009295de41327fbc9fb124057684fbd69bbdd",
+  "hash": "678815f8d6131914ac57797b9133837375ef8e51",
   "hit": null
  },
  "131:rockchip64: rock-2: run the sd card at 50 mhz": {
@@ -3228,7 +3228,7 @@
  },
  "131:update rockchip64 edge to 5.19 (#4039)": {
   "asked": "2026-12-03",
-  "hash": "fef007633100db52505bd6e2e208717d8d023de6",
+  "hash": "80b76ca0b7e62a006bc5afcff1772731a0902f51",
   "hit": null
  },
  "131:usb3 reset properties": {
@@ -3432,6 +3432,1756 @@
     1
    ]
   }
+ },
+ "21:drm/panfrost: gate the rk3399 gpu clocks in runtime suspend": {
+  "asked": "2026-12-03",
+  "hash": "49dcbf4fe65a3225f4852d49e493df54381275f0",
+  "hit": {
+   "date": "2026-10-30",
+   "dts": null,
+   "latest": {
+    "date": "2026-10-30",
+    "id": 1196828,
+    "url": "https://patchwork.kernel.org/series/1196828/",
+    "version": 1
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-23",
+    "dts": null,
+    "match": "same",
+    "name": "drm/panfrost: Enable GPU_PM_RT for RK3399",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261123-panfrost-rk3399-pm-rt-v3-1-04c7c58d1140@iav.lv",
+    "version": 3
+   },
+   "series": "drm/panfrost: Gate the RK3399 GPU clock in runtime suspend",
+   "state": "new",
+   "subject": "drm/panfrost: Gate the RK3399 GPU clock in runtime suspend",
+   "url": "https://lore.kernel.org/r/20261030-panfrost-rk3399-pm-rt-v1-1-e94437159a9d@iav.lv",
+   "version": 1,
+   "versions": [
+    1,
+    2,
+    3
+   ]
+  }
+ },
+ "21:drm/rockchip: add rk3562 mipi dsi support": {
+  "asked": "2026-12-03",
+  "hash": "05a8bcdfe0af556e73c1b7fa3667800d546cb34a",
+  "hit": null
+ },
+ "21:drm/rockchip: add rk3562 vop2 support": {
+  "asked": "2026-12-03",
+  "hash": "ac6cd0bc453764d83ca4684e55d38ad169dd0b3f",
+  "hit": null
+ },
+ "21:drm/rockchip: dw-hdmi-qp: support inverted hpd": {
+  "asked": "2026-12-03",
+  "hash": "c3774d87c287b3b5a122d692e83c98ab6cfd2dc9",
+  "hit": null
+ },
+ "21:drm/rockchip: dw-mipi-dsi-rockchip: fix isp1 phy initialization": {
+  "asked": "2026-12-03",
+  "hash": "f31596463c56cfa21e88f3bc8959d4285296fda5",
+  "hit": {
+   "date": "2024-07-17",
+   "dts": null,
+   "latest": {
+    "date": "2024-07-17",
+    "id": 871857,
+    "url": "https://patchwork.kernel.org/series/871857/",
+    "version": 1
+   },
+   "match": "content",
+   "now": {
+    "date": "2024-07-17",
+    "dts": null,
+    "match": "same",
+    "name": "drm/rockchip: dsi: Reset ISP1 DPHY before powering it on",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/6e0ce232acfe952970e9b37402fe08a3678aa43a.1721196758.git.dsimic@manjaro.org",
+    "version": 1
+   },
+   "series": "drm/rockchip: dsi: Reset ISP1 DPHY before powering it on",
+   "state": "new",
+   "subject": "drm/rockchip: dsi: Reset ISP1 DPHY before powering it on",
+   "url": "https://lore.kernel.org/r/6e0ce232acfe952970e9b37402fe08a3678aa43a.1721196758.git.dsimic@manjaro.org",
+   "version": 1,
+   "versions": [
+    1
+   ]
+  }
+ },
+ "21:drm/rockchip: dw-mipi-dsi: fix hsclk calculation for non-burst video modes": {
+  "asked": "2026-12-03",
+  "hash": "c094650262b6bf2bab60292e15a005645f4e83ab",
+  "hit": null
+ },
+ "21:drm/rockchip: dw_hdmi_qp: avoid spurious hpd irq thread wakeups": {
+  "asked": "2026-12-03",
+  "hash": "35ff8c2e457c801ee4977cc4594eaef0888a2e82",
+  "hit": {
+   "date": "2026-07-23",
+   "dts": null,
+   "latest": {
+    "date": "2026-10-05",
+    "id": 1179343,
+    "url": "https://patchwork.kernel.org/series/1179343/",
+    "version": 12
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-10-05",
+    "dts": null,
+    "match": "same",
+    "name": "drm/rockchip: dw_hdmi_qp: Avoid spurious HPD IRQ thread wakeups",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261005-dw-hdmi-qp-scramb-v12-10-195157ba0b40@collabora.com",
+    "version": 12
+   },
+   "series": "Add HDMI 2.0 support to DW HDMI QP TX",
+   "state": "new",
+   "subject": "drm/rockchip: dw_hdmi_qp: Avoid spurious HPD IRQ thread wakeups",
+   "url": "https://lore.kernel.org/r/20260723-dw-hdmi-qp-scramb-v9-27-4fb12ea22ac9@collabora.com",
+   "version": 9,
+   "versions": [
+    9,
+    10,
+    11,
+    12
+   ]
+  }
+ },
+ "21:drm/rockchip: dw_hdmi_qp: control the hpd irq line via the bridge hpd ops": {
+  "asked": "2026-12-03",
+  "hash": "a98b17c0dea38eab7c692cf7fca4e7c6ec2da01b",
+  "hit": {
+   "date": "2026-10-05",
+   "dts": null,
+   "latest": {
+    "date": "2026-10-05",
+    "id": 1179343,
+    "url": "https://patchwork.kernel.org/series/1179343/",
+    "version": 12
+   },
+   "match": "subject",
+   "now": {
+    "date": "2026-10-05",
+    "dts": null,
+    "match": "same",
+    "name": "drm/rockchip: dw_hdmi_qp: Control the HPD IRQ line via the bridge HPD ops",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261005-dw-hdmi-qp-scramb-v12-14-195157ba0b40@collabora.com",
+    "version": 12
+   },
+   "series": "Add HDMI 2.0 support to DW HDMI QP TX",
+   "state": "new",
+   "subject": "drm/rockchip: dw_hdmi_qp: Control the HPD IRQ line via the bridge HPD ops",
+   "url": "https://lore.kernel.org/r/20261005-dw-hdmi-qp-scramb-v12-14-195157ba0b40@collabora.com",
+   "version": 12,
+   "versions": [
+    12
+   ]
+  }
+ },
+ "21:drm/rockchip: dw_hdmi_qp: do not send hpd events for all connectors": {
+  "asked": "2026-12-03",
+  "hash": "f1e608ba3eb6932b481f83a9e2ffc613607d3e18",
+  "hit": {
+   "date": "2026-03-23",
+   "dts": null,
+   "latest": {
+    "date": "2026-10-05",
+    "id": 1179343,
+    "url": "https://patchwork.kernel.org/series/1179343/",
+    "version": 12
+   },
+   "match": "subject",
+   "now": null,
+   "series": "Add HDMI 2.0 support to DW HDMI QP TX",
+   "state": "new",
+   "subject": "drm/rockchip: dw_hdmi_qp: Do not send HPD events for all connectors",
+   "url": "https://lore.kernel.org/r/20260323-dw-hdmi-qp-scramb-v4-4-1d99df84883e@collabora.com",
+   "version": 4,
+   "versions": [
+    4
+   ]
+  }
+ },
+ "21:drm/rockchip: dw_hdmi_qp: factor out hpd interrupt (un)mask helpers": {
+  "asked": "2026-12-03",
+  "hash": "dbc95ae6860c415289fa8753c98f44150465afad",
+  "hit": {
+   "date": "2026-07-23",
+   "dts": null,
+   "latest": {
+    "date": "2026-10-05",
+    "id": 1179343,
+    "url": "https://patchwork.kernel.org/series/1179343/",
+    "version": 12
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-10-05",
+    "dts": null,
+    "match": "same",
+    "name": "drm/rockchip: dw_hdmi_qp: Factor out HPD interrupt (un)mask helpers",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261005-dw-hdmi-qp-scramb-v12-13-195157ba0b40@collabora.com",
+    "version": 12
+   },
+   "series": "Add HDMI 2.0 support to DW HDMI QP TX",
+   "state": "new",
+   "subject": "drm/rockchip: dw_hdmi_qp: Factor out HPD interrupt (un)mask helpers",
+   "url": "https://lore.kernel.org/r/20260723-dw-hdmi-qp-scramb-v9-30-4fb12ea22ac9@collabora.com",
+   "version": 9,
+   "versions": [
+    9,
+    10,
+    11,
+    12
+   ]
+  }
+ },
+ "21:drm/rockchip: dw_hdmi_qp: implement .{enable,disable}_hpd() phy ops": {
+  "asked": "2026-12-03",
+  "hash": "0a62e6e73f1407cad4bbf4a301b99f8d85aa27a8",
+  "hit": {
+   "date": "2026-07-23",
+   "dts": null,
+   "latest": {
+    "date": "2026-10-05",
+    "id": 1179343,
+    "url": "https://patchwork.kernel.org/series/1179343/",
+    "version": 12
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-10-05",
+    "dts": null,
+    "match": "same",
+    "name": "drm/rockchip: dw_hdmi_qp: Implement .{enable,disable}_hpd() PHY ops",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261005-dw-hdmi-qp-scramb-v12-12-195157ba0b40@collabora.com",
+    "version": 12
+   },
+   "series": "Add HDMI 2.0 support to DW HDMI QP TX",
+   "state": "new",
+   "subject": "drm/rockchip: dw_hdmi_qp: Implement .{enable,disable}_hpd() PHY ops",
+   "url": "https://lore.kernel.org/r/20260723-dw-hdmi-qp-scramb-v9-29-4fb12ea22ac9@collabora.com",
+   "version": 9,
+   "versions": [
+    9,
+    10,
+    11,
+    12
+   ]
+  }
+ },
+ "21:drm/rockchip: dw_hdmi_qp: mask rk3576 hpd irq in io_init": {
+  "asked": "2026-12-03",
+  "hash": "7b6094b2fd1833a2c6a99d0c175c6a91b9fa3715",
+  "hit": {
+   "date": "2026-07-02",
+   "dts": null,
+   "latest": {
+    "date": "2026-10-05",
+    "id": 1179343,
+    "url": "https://patchwork.kernel.org/series/1179343/",
+    "version": 12
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-10-05",
+    "dts": null,
+    "match": "same",
+    "name": "drm/rockchip: dw_hdmi_qp: Mask RK3576 HPD IRQ in io_init",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261005-dw-hdmi-qp-scramb-v12-11-195157ba0b40@collabora.com",
+    "version": 12
+   },
+   "series": "Add HDMI 2.0 support to DW HDMI QP TX",
+   "state": "new",
+   "subject": "drm/rockchip: dw_hdmi_qp: Mask RK3576 HPD IRQ in io_init",
+   "url": "https://lore.kernel.org/r/20260702-dw-hdmi-qp-scramb-v8-25-d79890d00b6a@collabora.com",
+   "version": 8,
+   "versions": [
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  }
+ },
+ "21:drm/rockchip: dw_hdmi_qp: use local dev variable consistently in bind()": {
+  "asked": "2026-12-03",
+  "hash": "a080eca4c22fb9806c25eb0d01f10c6ceac6caa2",
+  "hit": {
+   "date": "2026-10-05",
+   "dts": null,
+   "latest": {
+    "date": "2026-10-05",
+    "id": 1179343,
+    "url": "https://patchwork.kernel.org/series/1179343/",
+    "version": 12
+   },
+   "match": "subject",
+   "now": {
+    "date": "2026-10-05",
+    "dts": null,
+    "match": "same",
+    "name": "drm/rockchip: dw_hdmi_qp: Use local dev variable consistently in bind()",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261005-dw-hdmi-qp-scramb-v12-9-195157ba0b40@collabora.com",
+    "version": 12
+   },
+   "series": "Add HDMI 2.0 support to DW HDMI QP TX",
+   "state": "new",
+   "subject": "drm/rockchip: dw_hdmi_qp: Use local dev variable consistently in bind()",
+   "url": "https://lore.kernel.org/r/20261005-dw-hdmi-qp-scramb-v12-9-195157ba0b40@collabora.com",
+   "version": 12,
+   "versions": [
+    12
+   ]
+  }
+ },
+ "21:drm/rockchip: fix panic on reboot when drm device fails to bind": {
+  "asked": "2026-12-03",
+  "hash": "099770ee7f84ef8e9aeeeeeaa88d55976c0a7f84",
+  "hit": null
+ },
+ "21:drm/rockchip: set dma mask to 64 bit": {
+  "asked": "2026-12-03",
+  "hash": "2e9e84133bc6f33206c2e05e78629c91933459a6",
+  "hit": {
+   "date": "2024-09-20",
+   "dts": null,
+   "latest": {
+    "date": "2025-03-03",
+    "id": 939430,
+    "url": "https://patchwork.kernel.org/series/939430/",
+    "version": 16
+   },
+   "match": "content",
+   "now": null,
+   "series": "VOP Support for rk3576",
+   "state": "new",
+   "subject": "drm/rockchip: Set dma mask to 64 bit",
+   "url": "https://lore.kernel.org/r/20240920082036.6623-1-andyshrk@163.com",
+   "version": 3,
+   "versions": [
+    3
+   ]
+  }
+ },
+ "21:drm/rockchip: vop2: fix gamma lut port select on rk3576": {
+  "asked": "2026-12-03",
+  "hash": "2df4c7529227b8d601290f9a0d6353f6e36f548f",
+  "hit": null
+ },
+ "21:drm/rockchip: vop2: give rk3576 vp2 a primary plane": {
+  "asked": "2026-12-03",
+  "hash": "110d475ca9d552d11a336e87c8c95cb2443d7dc9",
+  "hit": {
+   "date": "2026-07-29",
+   "dts": null,
+   "latest": {
+    "date": "2026-07-29",
+    "id": 1137172,
+    "url": "https://patchwork.kernel.org/series/1137172/",
+    "version": 1
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-08-01",
+    "dts": null,
+    "match": "same",
+    "name": "drm/rockchip: vop2: give rk3576 VP2 a primary plane",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20260801223520.8661-1-jack@supremeoverlordjabs.co",
+    "version": 2
+   },
+   "series": "drm/rockchip: vop2: give rk3576 VP2 a primary plane",
+   "state": "new",
+   "subject": "drm/rockchip: vop2: give rk3576 VP2 a primary plane",
+   "url": "https://lore.kernel.org/r/20260729232450.13797-1-jack@supremeoverlordjabs.co",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: add compatible for h616 display engine": {
+  "asked": "2026-12-03",
+  "hash": "1ca6891ce31ea9eb8a3ca5f9ee88128a2b2d4d0d",
+  "hit": {
+   "date": "2026-11-26",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-26",
+    "id": 1223767,
+    "url": "https://patchwork.kernel.org/series/1223767/",
+    "version": 1
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-26",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: Add compatible for H616 display engine",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261126214433.3562326-10-jernej.skrabec@gmail.com",
+    "version": 1
+   },
+   "series": "drm/sun4i: Add H616 display pipeline support",
+   "state": "new",
+   "subject": "drm/sun4i: Add compatible for H616 display engine",
+   "url": "https://lore.kernel.org/r/20261126214433.3562326-10-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1
+   ]
+  }
+ },
+ "21:drm/sun4i: add h616 tcon tv support": {
+  "asked": "2026-12-03",
+  "hash": "0e178391bb1bb444299e54935c6db7c39099c273",
+  "hit": {
+   "date": "2026-11-26",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-26",
+    "id": 1223767,
+    "url": "https://patchwork.kernel.org/series/1223767/",
+    "version": 1
+   },
+   "match": "subject",
+   "now": {
+    "date": "2026-11-26",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: Add H616 TCON TV support",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261126214433.3562326-8-jernej.skrabec@gmail.com",
+    "version": 1
+   },
+   "series": "drm/sun4i: Add H616 display pipeline support",
+   "state": "new",
+   "subject": "drm/sun4i: Add H616 TCON TV support",
+   "url": "https://lore.kernel.org/r/20261126214433.3562326-8-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1
+   ]
+  }
+ },
+ "21:drm/sun4i: add support for h616 hdmi phy": {
+  "asked": "2026-12-03",
+  "hash": "6f9e1931493b0745da764e2d36a5fd637683c477",
+  "hit": {
+   "date": "2026-11-26",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-26",
+    "id": 1223767,
+    "url": "https://patchwork.kernel.org/series/1223767/",
+    "version": 1
+   },
+   "match": "subject",
+   "now": {
+    "date": "2026-11-26",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: Add support for H616 HDMI PHY",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261126214433.3562326-9-jernej.skrabec@gmail.com",
+    "version": 1
+   },
+   "series": "drm/sun4i: Add H616 display pipeline support",
+   "state": "new",
+   "subject": "drm/sun4i: Add support for H616 HDMI PHY",
+   "url": "https://lore.kernel.org/r/20261126214433.3562326-9-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1
+   ]
+  }
+ },
+ "21:drm/sun4i: add support for h616 tcon top": {
+  "asked": "2026-12-03",
+  "hash": "d502c8b3e4a761396e17280a10b835ae2d5f4bde",
+  "hit": {
+   "date": "2026-11-26",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-26",
+    "id": 1223767,
+    "url": "https://patchwork.kernel.org/series/1223767/",
+    "version": 1
+   },
+   "match": "subject",
+   "now": {
+    "date": "2026-11-26",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: Add support for H616 TCON TOP",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261126214433.3562326-4-jernej.skrabec@gmail.com",
+    "version": 1
+   },
+   "series": "drm/sun4i: Add H616 display pipeline support",
+   "state": "new",
+   "subject": "drm/sun4i: Add support for H616 TCON TOP",
+   "url": "https://lore.kernel.org/r/20261126214433.3562326-4-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1
+   ]
+  }
+ },
+ "21:drm/sun4i: csc: simplify arguments with taking plane state": {
+  "asked": "2026-12-03",
+  "hash": "5c445ebb7b6346ad26cff2c98e29ae26f65ed68d",
+  "hit": {
+   "date": "2025-10-12",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: csc: Simplify arguments with taking plane state",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-13-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: csc: Simplify arguments with taking plane state",
+   "url": "https://lore.kernel.org/r/20251012192330.6903-13-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: csc: use layer arg instead of mixer": {
+  "asked": "2026-12-03",
+  "hash": "d923e56396b548436d88d6b05df01f6cadfd8827",
+  "hit": {
+   "date": "2025-10-12",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: csc: use layer arg instead of mixer",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-22-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: csc: use layer arg instead of mixer",
+   "url": "https://lore.kernel.org/r/20251012192330.6903-22-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: de2/de3: move plane type determination to mixer": {
+  "asked": "2026-12-03",
+  "hash": "14940547e3d2175245774cd904df5f6206671eaf",
+  "hit": {
+   "date": "2025-10-12",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: de2/de3: Move plane type determination to mixer",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-14-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: de2/de3: Move plane type determination to mixer",
+   "url": "https://lore.kernel.org/r/20251012192330.6903-14-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: de2/de3: simplify csc config interface": {
+  "asked": "2026-12-03",
+  "hash": "6b4d5ef336f81afd4cafe781775cbc148a2acb81",
+  "hit": {
+   "date": "2025-11-04",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "subject",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: de2/de3: Simplify CSC config interface",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-12-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: de2/de3: Simplify CSC config interface",
+   "url": "https://lore.kernel.org/r/20251104180942.61538-12-jernej.skrabec@gmail.com",
+   "version": 2,
+   "versions": [
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: de2: initialize layer fields earlier": {
+  "asked": "2026-12-03",
+  "hash": "3b782ffcae5bda774dd3fda45d698b91956d2c4b",
+  "hit": {
+   "date": "2025-10-12",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: de2: Initialize layer fields earlier",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-4-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: de2: Initialize layer fields earlier",
+   "url": "https://lore.kernel.org/r/20251012192330.6903-4-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: dw-hdmi: add a80 support": {
+  "asked": "2026-12-03",
+  "hash": "b5fe258ed8b73bb2e0bca1f5b09d25f9ac8ed914",
+  "hit": null
+ },
+ "21:drm/sun4i: fix null deref when unbinding the tv encoder": {
+  "asked": "2026-12-03",
+  "hash": "33b500267959c2638ba95e0a8289c920e8dcc7a5",
+  "hit": null
+ },
+ "21:drm/sun4i: frontend: fix the source offset, filters and throughput of video planes": {
+  "asked": "2026-12-03",
+  "hash": "a47285987839642c9de795f31a3241e01a0108fd",
+  "hit": null
+ },
+ "21:drm/sun4i: implement gamma correction": {
+  "asked": "2026-12-03",
+  "hash": "b280f1bfd50414acd4a6af2096817731c47012c1",
+  "hit": {
+   "date": "2019-03-14",
+   "dts": null,
+   "latest": {
+    "date": "2019-03-14",
+    "id": 91379,
+    "url": "https://patchwork.kernel.org/series/91379/",
+    "version": 1
+   },
+   "match": "subject",
+   "now": {
+    "date": "2019-03-14",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: Implement gamma correction",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20190314025838.5867-1-anarsoul@gmail.com",
+    "version": 1
+   },
+   "series": "[RFC] drm/sun4i: Implement gamma correction",
+   "state": "new",
+   "subject": "drm/sun4i: Implement gamma correction",
+   "url": "https://lore.kernel.org/r/20190314025838.5867-1-anarsoul@gmail.com",
+   "version": 1,
+   "versions": [
+    1
+   ]
+  }
+ },
+ "21:drm/sun4i: layer: move num of planes calc out of layer code": {
+  "asked": "2026-12-03",
+  "hash": "e0b2531601886e37af0f37c8cb9f5ed76764a960",
+  "hit": {
+   "date": "2025-10-12",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: layer: move num of planes calc out of layer code",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-16-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: layer: move num of planes calc out of layer code",
+   "url": "https://lore.kernel.org/r/20251012192330.6903-16-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: layer: replace mixer with layer struct": {
+  "asked": "2026-12-03",
+  "hash": "db48cc3054e14d5718927c7d7a8f33683a8d21ed",
+  "hit": {
+   "date": "2025-10-12",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: layer: replace mixer with layer struct",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-29-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: layer: replace mixer with layer struct",
+   "url": "https://lore.kernel.org/r/20251012192330.6903-29-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: layers: add physical index arg": {
+  "asked": "2026-12-03",
+  "hash": "93ee12c0c2ff18d07621261384273ed29e88c04e",
+  "hit": {
+   "date": "2025-10-12",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: layers: add physical index arg",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-23-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: layers: add physical index arg",
+   "url": "https://lore.kernel.org/r/20251012192330.6903-23-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: layers: make atomic commit functions void": {
+  "asked": "2026-12-03",
+  "hash": "2eca90484c77a9a94524e89175f67edc42eac634",
+  "hit": {
+   "date": "2025-10-12",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: layers: Make atomic commit functions void",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-7-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: layers: Make atomic commit functions void",
+   "url": "https://lore.kernel.org/r/20251012192330.6903-7-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: layers: make regmap for layers configurable": {
+  "asked": "2026-12-03",
+  "hash": "a92790cdb278a26cf8a447d02f2c7fa66526458f",
+  "hit": {
+   "date": "2025-10-12",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: layers: Make regmap for layers configurable",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-21-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: layers: Make regmap for layers configurable",
+   "url": "https://lore.kernel.org/r/20251012192330.6903-21-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: mark one of the ui planes as a cursor one": {
+  "asked": "2026-12-03",
+  "hash": "cf842aad074e90da6291be25b4675ddc24b7e9d3",
+  "hit": null
+ },
+ "21:drm/sun4i: mixer: add quirk for number of vi scalers": {
+  "asked": "2026-12-03",
+  "hash": "8483b85cf549313da837c4e99c89b03993a9f071",
+  "hit": {
+   "date": "2025-11-04",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: mixer: Add quirk for number of VI scalers",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-27-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: mixer: Add quirk for number of VI scalers",
+   "url": "https://lore.kernel.org/r/20251104180942.61538-27-jernej.skrabec@gmail.com",
+   "version": 2,
+   "versions": [
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: mixer: convert heuristics to quirk": {
+  "asked": "2026-12-03",
+  "hash": "5f63fd7492515f73e705ba20fd833246fcf556fd",
+  "hit": {
+   "date": "2025-11-04",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "subject",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: mixer: Convert heuristics to quirk",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-25-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: mixer: Convert heuristics to quirk",
+   "url": "https://lore.kernel.org/r/20251104180942.61538-25-jernej.skrabec@gmail.com",
+   "version": 2,
+   "versions": [
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: mixer: fix up de33 channel macros": {
+  "asked": "2026-12-03",
+  "hash": "1cc47089def5842c555522135705010fe34243e2",
+  "hit": {
+   "date": "2025-10-12",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: mixer: Fix up DE33 channel macros",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-2-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: mixer: Fix up DE33 channel macros",
+   "url": "https://lore.kernel.org/r/20251012192330.6903-2-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: mixer: move layer enabling to atomic_update": {
+  "asked": "2026-12-03",
+  "hash": "a0ce34e068cb7ff3fcdd881377cdc3b649f588b9",
+  "hit": {
+   "date": "2025-11-04",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: mixer: Move layer enabling to atomic_update",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-11-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: mixer: Move layer enabling to atomic_update",
+   "url": "https://lore.kernel.org/r/20251104180942.61538-11-jernej.skrabec@gmail.com",
+   "version": 2,
+   "versions": [
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: mixer: remove ccsc cfg for >= de3": {
+  "asked": "2026-12-03",
+  "hash": "bf74fe85c372e9235fcf6c0b51f5e34a5d3c5ea4",
+  "hit": {
+   "date": "2025-10-12",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: mixer: Remove ccsc cfg for >= DE3",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-3-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: mixer: Remove ccsc cfg for >= DE3",
+   "url": "https://lore.kernel.org/r/20251012192330.6903-3-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: mixer: split out layer config": {
+  "asked": "2026-12-03",
+  "hash": "6412b56935f99d02b4b4115f4c81ccdbd2ea08d6",
+  "hit": {
+   "date": "2025-11-04",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: mixer: split out layer config",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-28-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: mixer: split out layer config",
+   "url": "https://lore.kernel.org/r/20251104180942.61538-28-jernej.skrabec@gmail.com",
+   "version": 2,
+   "versions": [
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: move blender config from layers to mixer": {
+  "asked": "2026-12-03",
+  "hash": "b6ccc13186c7665d80b63b5c3a0b9c9ac3795991",
+  "hit": {
+   "date": "2025-10-12",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: Move blender config from layers to mixer",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-8-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: Move blender config from layers to mixer",
+   "url": "https://lore.kernel.org/r/20251012192330.6903-8-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: report page flip after vsync is complete, not in the middle": {
+  "asked": "2026-12-03",
+  "hash": "987ec9ebcd9ce70ebd7b0513b33580790d542b6f",
+  "hit": null
+ },
+ "21:drm/sun4i: share the de33 dma address space": {
+  "asked": "2026-12-03",
+  "hash": "b2bb5b3b21ae064dd73db2cc313e9d1461ee2e4b",
+  "hit": null
+ },
+ "21:drm/sun4i: support taking over display pipeline state from p-boot": {
+  "asked": "2026-12-03",
+  "hash": "ed60337f339850d3970da158612962d02ae85d25",
+  "hit": null
+ },
+ "21:drm/sun4i: support the h3 and h5 tv encoders": {
+  "asked": "2026-12-03",
+  "hash": "c524c8d56a5cbae12db423d4c45e245397d100ef",
+  "hit": null
+ },
+ "21:drm/sun4i: switch de33 to new bindings": {
+  "asked": "2026-12-03",
+  "hash": "f8cd9ad9c4515de58d2425ad58895ed4b6a9d767",
+  "hit": {
+   "date": "2026-05-09",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-19",
+    "id": 1216483,
+    "url": "https://patchwork.kernel.org/series/1216483/",
+    "version": 4
+   },
+   "match": "subject",
+   "now": {
+    "date": "2026-11-19",
+    "dts": null,
+    "match": "files",
+    "name": "drm/sun4i: Switch DE33 to split plane bindings",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261119175437.2520400-6-jernej.skrabec@gmail.com",
+    "version": 4
+   },
+   "series": "drm/sun4i: update DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: switch DE33 to new bindings",
+   "url": "https://lore.kernel.org/r/20260509190015.79086-9-jernej.skrabec@siol.net",
+   "version": 2,
+   "versions": [
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: tcon: add support for r40 lcd": {
+  "asked": "2026-12-03",
+  "hash": "fa92c7cf2209e8e6daf7c2fb085cb1c0b3143202",
+  "hit": {
+   "date": "2025-05-07",
+   "dts": null,
+   "latest": {
+    "date": "2025-05-28",
+    "id": 966941,
+    "url": "https://patchwork.kernel.org/series/966941/",
+    "version": 12
+   },
+   "match": "content",
+   "now": null,
+   "series": "drm: sun4i: add Display Engine 3.3 (DE33) support",
+   "state": "new",
+   "subject": "drm/sun4i: tcon: Add support for R40 LCD",
+   "url": "https://lore.kernel.org/r/20250507201943.330111-20-macroalpha82@gmail.com",
+   "version": 9,
+   "versions": [
+    9
+   ]
+  }
+ },
+ "21:drm/sun4i: tcon: support keeping dclk rate upon ancestor clock changes": {
+  "asked": "2026-12-03",
+  "hash": "1105a7aa0d42698eeaef0b621048fe5b7c259bd2",
+  "hit": {
+   "date": "2024-03-10",
+   "dts": null,
+   "latest": {
+    "date": "2024-03-10",
+    "id": 834114,
+    "url": "https://patchwork.kernel.org/series/834114/",
+    "version": 1
+   },
+   "match": "subject",
+   "now": {
+    "date": "2024-03-10",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: tcon: Support keeping dclk rate upon ancestor clock changes",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20240310-tcon_keep_stable_rate-v1-1-0296b0a85c02@oltmanns.dev",
+    "version": 1
+   },
+   "series": "drm/sun4i: tcon: Support keeping dclk rate upon ancestor clock changes",
+   "state": "new",
+   "subject": "drm/sun4i: tcon: Support keeping dclk rate upon ancestor clock changes",
+   "url": "https://lore.kernel.org/r/20240310-tcon_keep_stable_rate-v1-1-0296b0a85c02@oltmanns.dev",
+   "version": 1,
+   "versions": [
+    1
+   ]
+  }
+ },
+ "21:drm/sun4i: ui layer: write attributes in one go": {
+  "asked": "2026-12-03",
+  "hash": "ea67f5db7455228c5351f4e396078d42f6749919",
+  "hit": {
+   "date": "2025-10-12",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: ui layer: Write attributes in one go",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-9-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: ui layer: Write attributes in one go",
+   "url": "https://lore.kernel.org/r/20251012192330.6903-9-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: ui_layer: change index meaning": {
+  "asked": "2026-12-03",
+  "hash": "4ad037b8cd10f9a8dc12918f00ddd98ee2566a44",
+  "hit": {
+   "date": "2025-10-12",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: ui_layer: Change index meaning",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-15-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: ui_layer: Change index meaning",
+   "url": "https://lore.kernel.org/r/20251012192330.6903-15-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: ui_layer: move check from update to check callback": {
+  "asked": "2026-12-03",
+  "hash": "ae61904d27b01cfb13120b41b7e39a15f594d885",
+  "hit": {
+   "date": "2025-10-12",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: ui_layer: Move check from update to check callback",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-5-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: ui_layer: Move check from update to check callback",
+   "url": "https://lore.kernel.org/r/20251012192330.6903-5-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: ui_layer: use layer struct instead of multiple args": {
+  "asked": "2026-12-03",
+  "hash": "faf7095f7eb58f378e2218f44edb9b6c5ab8ff29",
+  "hit": {
+   "date": "2025-10-12",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: ui_layer: use layer struct instead of multiple args",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-17-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: ui_layer: use layer struct instead of multiple args",
+   "url": "https://lore.kernel.org/r/20251012192330.6903-17-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: ui_scaler: drop sanity checks": {
+  "asked": "2026-12-03",
+  "hash": "53b903faed1ef0e765f30c513a4b73b79de373ee",
+  "hit": {
+   "date": "2025-10-12",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: ui_scaler: drop sanity checks",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-26-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: ui_scaler: drop sanity checks",
+   "url": "https://lore.kernel.org/r/20251012192330.6903-26-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: ui_scaler: use layer instead of mixer for args": {
+  "asked": "2026-12-03",
+  "hash": "ea6ca4fb174aab975716d9fbea03669118a3839c",
+  "hit": {
+   "date": "2025-10-12",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: ui_scaler: use layer instead of mixer for args",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-19-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: ui_scaler: use layer instead of mixer for args",
+   "url": "https://lore.kernel.org/r/20251012192330.6903-19-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: vi layer: write attributes in one go": {
+  "asked": "2026-12-03",
+  "hash": "0e03c928c0420fb1d497c85e896febb1a3931c1d",
+  "hit": {
+   "date": "2025-10-12",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: vi layer: Write attributes in one go",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-10-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: vi layer: Write attributes in one go",
+   "url": "https://lore.kernel.org/r/20251012192330.6903-10-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: vi_layer: limit formats for de33": {
+  "asked": "2026-12-03",
+  "hash": "c1f2ab44e0d7ceaae2868753022b321644dbb3db",
+  "hit": {
+   "date": "2026-05-09",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-19",
+    "id": 1216483,
+    "url": "https://patchwork.kernel.org/series/1216483/",
+    "version": 4
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-19",
+    "dts": null,
+    "match": "files",
+    "name": "drm/sun4i: Reject fractional source coordinates without scaler",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261119175437.2520400-2-jernej.skrabec@gmail.com",
+    "version": 4
+   },
+   "series": "drm/sun4i: update DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: vi_layer: Limit formats for DE33",
+   "url": "https://lore.kernel.org/r/20260509190015.79086-5-jernej.skrabec@siol.net",
+   "version": 2,
+   "versions": [
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: vi_layer: move check from update to check callback": {
+  "asked": "2026-12-03",
+  "hash": "0066055fff1e80e9b0c80df7bd4a7ae4c3ba24b2",
+  "hit": {
+   "date": "2025-10-12",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: vi_layer: Move check from update to check callback",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-6-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: vi_layer: Move check from update to check callback",
+   "url": "https://lore.kernel.org/r/20251012192330.6903-6-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: vi_layer: use layer struct instead of multiple args": {
+  "asked": "2026-12-03",
+  "hash": "de4e2758b1b918bcadfc89b4b48b20a051fce5a6",
+  "hit": {
+   "date": "2025-10-12",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: vi_layer: use layer struct instead of multiple args",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-18-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: vi_layer: use layer struct instead of multiple args",
+   "url": "https://lore.kernel.org/r/20251012192330.6903-18-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: vi_scaler: find mixer from crtc": {
+  "asked": "2026-12-03",
+  "hash": "7ad65c6843eea9abe8fea0e675fda03bba855c1e",
+  "hit": {
+   "date": "2025-10-12",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: vi_scaler: Find mixer from crtc",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-30-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: vi_scaler: Find mixer from crtc",
+   "url": "https://lore.kernel.org/r/20251012192330.6903-30-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: vi_scaler: update de33 base calculation": {
+  "asked": "2026-12-03",
+  "hash": "47ac756288c6fb42c05858de0f07572ab55e4ef0",
+  "hit": {
+   "date": "2025-10-12",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: vi_scaler: Update DE33 base calculation",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-24-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: vi_scaler: Update DE33 base calculation",
+   "url": "https://lore.kernel.org/r/20251012192330.6903-24-jernej.skrabec@gmail.com",
+   "version": 1,
+   "versions": [
+    1,
+    2
+   ]
+  }
+ },
+ "21:drm/sun4i: vi_scaler: use layer instead of mixer for args": {
+  "asked": "2026-12-03",
+  "hash": "ca0a313fdf4f782f77d29a121aba6ba05a7e54bc",
+  "hit": {
+   "date": "2025-11-04",
+   "dts": null,
+   "latest": {
+    "date": "2025-11-04",
+    "id": 1019579,
+    "url": "https://patchwork.kernel.org/series/1019579/",
+    "version": 2
+   },
+   "match": "subject",
+   "now": {
+    "date": "2025-11-04",
+    "dts": null,
+    "match": "same",
+    "name": "drm/sun4i: vi_scaler: use layer instead of mixer for args",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20251104180942.61538-20-jernej.skrabec@gmail.com",
+    "version": 2
+   },
+   "series": "drm/sun4i: Refactor layer code for proper DE33 support",
+   "state": "new",
+   "subject": "drm/sun4i: vi_scaler: use layer instead of mixer for args",
+   "url": "https://lore.kernel.org/r/20251104180942.61538-20-jernej.skrabec@gmail.com",
+   "version": 2,
+   "versions": [
+    2
+   ]
+  }
+ },
+ "21:drm/tiny/ili9486: add support for waveshare,rpi-lcd-35-b": {
+  "asked": "2026-12-03",
+  "hash": "01d0a634046408df561a0209ef8c949969fb2e51",
+  "hit": null
+ },
+ "21:drm: add drm notifier support": {
+  "asked": "2026-12-03",
+  "hash": "7f231125691e0a8504138573df9e00da6bb1a746",
+  "hit": null
+ },
+ "21:drm: bridge: dw-hdmi: allow to accept hpd status from other drivers": {
+  "asked": "2026-12-03",
+  "hash": "188900fbcf982d3cfc4ea63d13638900bb6683df",
+  "hit": null
+ },
+ "21:drm: bridge: dw-hdmi: report hdmi hotplug events": {
+  "asked": "2026-12-03",
+  "hash": "837800c422b490416805620231029f193421bbc6",
+  "hit": null
+ },
+ "21:drm: dsi: emit panel turn on/off signal to touchscreen": {
+  "asked": "2026-12-03",
+  "hash": "564b1243258f02e3e3e927d9aefd924f35783f81",
+  "hit": null
+ },
+ "21:drm: panel: add ddic ch13726a panel signed-off-by: teguh sobirin <teguh@sobir.in>": {
+  "asked": "2026-12-03",
+  "hash": "d9809142ecdeab7b53d50b6abd0255dca6e6d1ed",
+  "hit": null
+ },
+ "21:drm: panel: jd9365da-h3: add enable callback": {
+  "asked": "2026-12-03",
+  "hash": "4d52443fe9d35fddc196696a4e389c89a100cfc1",
+  "hit": null
+ },
+ "21:drm: panel: jd9365da: add 2lane configuration for radxa_display_8hd_ad002": {
+  "asked": "2026-12-03",
+  "hash": "1d4ed0e7fcb3a8258cd01793703ce09f7e94aee6",
+  "hit": null
+ },
+ "21:drm: panel: jd9365da: modify timing of radxa,display-8hd-ad002": {
+  "asked": "2026-12-03",
+  "hash": "125e086bc601d250cedcfa55a1a33a85670aa5a3",
+  "hit": null
+ },
+ "21:drm: rockchip: dw-mipi-dsi-rockchip: fix isp1 phy initialization": {
+  "asked": "2026-12-03",
+  "hash": "f31596463c56cfa21e88f3bc8959d4285296fda5",
+  "hit": {
+   "date": "2024-07-17",
+   "dts": null,
+   "latest": {
+    "date": "2024-07-17",
+    "id": 871857,
+    "url": "https://patchwork.kernel.org/series/871857/",
+    "version": 1
+   },
+   "match": "content",
+   "now": {
+    "date": "2024-07-17",
+    "dts": null,
+    "match": "same",
+    "name": "drm/rockchip: dsi: Reset ISP1 DPHY before powering it on",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/6e0ce232acfe952970e9b37402fe08a3678aa43a.1721196758.git.dsimic@manjaro.org",
+    "version": 1
+   },
+   "series": "drm/rockchip: dsi: Reset ISP1 DPHY before powering it on",
+   "state": "new",
+   "subject": "drm/rockchip: dsi: Reset ISP1 DPHY before powering it on",
+   "url": "https://lore.kernel.org/r/6e0ce232acfe952970e9b37402fe08a3678aa43a.1721196758.git.dsimic@manjaro.org",
+   "version": 1,
+   "versions": [
+    1
+   ]
+  }
+ },
+ "21:drm: rockchip: fix panic on reboot when drm device fails to bind": {
+  "asked": "2026-12-03",
+  "hash": "099770ee7f84ef8e9aeeeeeaa88d55976c0a7f84",
+  "hit": null
+ },
+ "21:drm:msm remove driver_syncobj_timeline": {
+  "asked": "2026-12-03",
+  "hash": "7c792f93a2d10011de36cff2f08cf4aae1eb56fa",
+  "hit": null
+ },
+ "21:drv:gpu:drm: panel-simple add compability olinuxino lcd": {
+  "asked": "2026-12-03",
+  "hash": "2a37f2d4b0b12c1a882fd78155e46b57c4743fca",
+  "hit": null
+ },
+ "21:drv:gpu:drm:sun4i: add hdmi audio support": {
+  "asked": "2026-12-03",
+  "hash": "4868962a91c97772ed795df925548ccb58dc2353",
+  "hit": null
  },
  "21:fixup! drm/meson: encoder_hdmi: fix undefined err_put_node label": {
   "asked": "2026-12-03",
@@ -4487,6 +6237,66 @@
  "21:pending: drm/tidss: power up attached pm domains on probe": {
   "asked": "2026-12-03",
   "hash": "ba26dbc88d905deee95a1c850c2b36286c7a1bba",
+  "hit": null
+ },
+ "21:revert \"drm/sun4i: lvds: invert the lvds polarity\"": {
+  "asked": "2026-12-03",
+  "hash": "ada140eacc7dde776095dde80c02f55cd6c89afc",
+  "hit": null
+ },
+ "21:revert \"misc: fastrpc: add support for multiple pd from one process\"": {
+  "asked": "2026-12-03",
+  "hash": "38a0420f78ef5cd72ac491bce26e35271cc8df6e",
+  "hit": null
+ },
+ "21:revert \"misc: fastrpc: rename tgid and pid to client_id\"": {
+  "asked": "2026-12-03",
+  "hash": "7679e912e64447b2310baa89399161ad7a688910",
+  "hit": null
+ },
+ "21:rfc: drm/lima: do not set clk rate when device is suspended": {
+  "asked": "2026-12-03",
+  "hash": "730f0b5964a2c0256c3ad176f4831a1b21e1d0ba",
+  "hit": null
+ },
+ "21:rfc: drm/panfrost: do not set clk rate when device is suspended": {
+  "asked": "2026-12-03",
+  "hash": "d484163e5fc6c25dc5ea03ac4bd2d05089084237",
+  "hit": null
+ },
+ "21:rfc: drm/panthor: add support for a bus clk": {
+  "asked": "2026-12-03",
+  "hash": "cd7a62ac058510cca89bbc12c0f7744d7f77aeee",
+  "hit": null
+ },
+ "21:rfc: drm/panthor: do not set clk rate when device is suspended": {
+  "asked": "2026-12-03",
+  "hash": "dfa696bb6d2b3ba1d2204a805a0bd54e6c30cc43",
+  "hit": null
+ },
+ "21:rk3308: rk3308 vop output": {
+  "asked": "2026-12-03",
+  "hash": "a9a147f82ea28c0a3ef4e8afe8a9df3d3d060388",
+  "hit": null
+ },
+ "21:rk3308: set pinmux for internal rgb output": {
+  "asked": "2026-12-03",
+  "hash": "cf960abf07a66879e4813b9f6a8783a3451ddeb0",
+  "hit": null
+ },
+ "21:srm/sun4i: add support for h616 hdmi phy": {
+  "asked": "2026-12-03",
+  "hash": "6f9e1931493b0745da764e2d36a5fd637683c477",
+  "hit": null
+ },
+ "21:sun55iw3: hdmi display pipeline (de33/rcq), pcie/nvme on u-boot 2026.07 and board support (#10587)": {
+  "asked": "2026-12-03",
+  "hash": "73c857c2c9c77072c04131cd6d5c0935e285a894",
+  "hit": null
+ },
+ "21:sunxi: use dev_err_probe to handle eprobe_defer errors": {
+  "asked": "2026-12-03",
+  "hash": "c2dd0a9b8371208f91a7de4b2e3c308a290e7541",
   "hit": null
  },
  "21:temp: drm: dw-hdmi: call hdmi_set_cts_n after clock is enabled": {
@@ -5627,6 +7437,196 @@
   "hash": "f26ef00905f74ce442fcb7256dd4ff0735ea780b",
   "hit": null
  },
+ "331:clk: qcom: gcc-sc7280: add missing gdsc flags": {
+  "asked": "2026-12-03",
+  "hash": "f937135def291a45830281eb838d6e764297db1b",
+  "hit": null
+ },
+ "331:clk: qcom: gcc-sc7280: add runtime pm": {
+  "asked": "2026-12-03",
+  "hash": "eab9fa93ab0237e355f0c4af8831f06b32f933d0",
+  "hit": null
+ },
+ "331:clk: rk3399: export sclk_cif_out_src to device tree": {
+  "asked": "2026-12-03",
+  "hash": "18deed5c9639103095f6ac10d0ac2bfb41f5e52b",
+  "hit": null
+ },
+ "331:clk: rockchip: add rk3562 sai0 mclk grf gate": {
+  "asked": "2026-12-03",
+  "hash": "d767eacc5376a6d3ed462bd68750fbafd6ad6a5b",
+  "hit": null
+ },
+ "331:clk: rockchip: complete the rk3562 vdpu bus clock tree": {
+  "asked": "2026-12-03",
+  "hash": "a2f8bb1f21509f6444156a84076d84bbceafda0a",
+  "hit": null
+ },
+ "331:clk: rockchip: fix rk3562 vop clock hierarchy": {
+  "asked": "2026-12-03",
+  "hash": "32006f9d3f28f65b0d09c053611d726f0d01bf8a",
+  "hit": null
+ },
+ "331:clk: rockchip: keep the rk3562 vio interconnect clock enabled": {
+  "asked": "2026-12-03",
+  "hash": "59b743950a4f10b363f191358cb77e704a7d4ec3",
+  "hit": null
+ },
+ "331:clk: rockchip: register the missing rk3562 rga biu gate": {
+  "asked": "2026-12-03",
+  "hash": "5c67443b4bb61463f580ddc4c5fb480869c13796",
+  "hit": null
+ },
+ "331:clk: rockchip: rk3399: don't allow to reparent dclk_vop0 to frac clock": {
+  "asked": "2026-12-03",
+  "hash": "85c38a46ce035a95672a19d8b1281e41f185eb76",
+  "hit": null
+ },
+ "331:clk: rockchip: rk3568: add 31.5 mhz hdmi clock": {
+  "asked": "2026-12-03",
+  "hash": "7ee2546e0755ff78768893c504f172d759e7a173",
+  "hit": null
+ },
+ "331:clk: rockchip: rk3576: mark pclk_gpu_root as critical": {
+  "asked": "2026-12-03",
+  "hash": "cc57f7c6af504c2d0b3aea8fdbb05fe87b822ac7",
+  "hit": null
+ },
+ "331:clk: sunxi-ng: a31: gate then ungate pll cpu after rate change": {
+  "asked": "2026-12-03",
+  "hash": "6f43bdbd9c95110bef2ccec0350b1d2e84a4e263",
+  "hit": null
+ },
+ "331:clk: sunxi-ng: a64: allow pll-mipi down to 432 mhz": {
+  "asked": "2026-12-03",
+  "hash": "038a26690819176e2ee1bd8056c23b8bfe947431",
+  "hit": null
+ },
+ "331:clk: sunxi-ng: a64: increase pll_audio base frequency": {
+  "asked": "2026-12-03",
+  "hash": "3820dec6bf7d853bea4277234a48c9e5272bef58",
+  "hit": null
+ },
+ "331:clk: sunxi-ng: a64: set cpux pll constraints per the datasheet": {
+  "asked": "2026-12-03",
+  "hash": "1d2c49850b07de1c4de6a77672e7b18911b9eee0",
+  "hit": null
+ },
+ "331:clk: sunxi-ng: a80: fix the audio pll": {
+  "asked": "2026-12-03",
+  "hash": "d9b733efea9bf9f4983a8506e1fc78e54b31bede",
+  "hit": null
+ },
+ "331:clk: sunxi-ng: a80: prepare the cpu clusters for cpufreq": {
+  "asked": "2026-12-03",
+  "hash": "679bf623fe2af1c794c732aff74c4032f9e97cdd",
+  "hit": null
+ },
+ "331:clk: sunxi-ng: a83t: export clk_dram for devfreq": {
+  "asked": "2026-12-03",
+  "hash": "609252e94e57298f0a34eaba7d584d6b916c1562",
+  "hit": null
+ },
+ "331:clk: sunxi-ng: a83t: keep the hardware spinlock clock on": {
+  "asked": "2026-12-03",
+  "hash": "8cee5a8c512138db6faa3c190f37e2a2f6348f45",
+  "hit": null
+ },
+ "331:clk: sunxi-ng: add a523 usb3 clocks": {
+  "asked": "2026-12-03",
+  "hash": "79a326f0ff06fdebb2c03b62dc8a6a739c6413af",
+  "hit": null
+ },
+ "331:clk: sunxi-ng: add a523 usb3 ref clock and reset": {
+  "asked": "2026-12-03",
+  "hash": "45ae5f96cdd029be1e197b2cde0b1b3c5c130a5a",
+  "hit": null
+ },
+ "331:clk: sunxi-ng: add update_bits field (minimal backport of 'generalise update bit')": {
+  "asked": "2026-12-03",
+  "hash": "3e4a8c652a3ca6f97856f3aff79453e58e69f0db",
+  "hit": null
+ },
+ "331:clk: sunxi-ng: allow to run cpu clock change notifiers once": {
+  "asked": "2026-12-03",
+  "hash": "906faaac18a79ab371f9b6c82ff669e2f27f1e04",
+  "hit": null
+ },
+ "331:clk: sunxi-ng: ccu_common: replace ktime-dependent lock wait loop with udelay (#10119)": {
+  "asked": "2026-12-03",
+  "hash": "61c956110ee2894b5ee6184adc84f41ee2094acf",
+  "hit": null
+ },
+ "331:clk: sunxi-ng: don't use cpu pll gating and cpux reparenting to hosc": {
+  "asked": "2026-12-03",
+  "hash": "707cef2a73b72746d4202e78ae93ca7666155744",
+  "hit": null
+ },
+ "331:clk: sunxi-ng: export clk_dram for devfreq": {
+  "asked": "2026-12-03",
+  "hash": "609252e94e57298f0a34eaba7d584d6b916c1562",
+  "hit": null
+ },
+ "331:clk: sunxi-ng: h3: add the tve clock": {
+  "asked": "2026-12-03",
+  "hash": "6444ef2c6f0b657587cd3654e1920b424ce56d02",
+  "hit": null
+ },
+ "331:clk: sunxi-ng: h3: set cpux pll constraints per the datasheet": {
+  "asked": "2026-12-03",
+  "hash": "ca97427c23c74b7b0425562460880b4fda7f3485",
+  "hit": null
+ },
+ "331:clk: sunxi-ng: mark twd clocks as critical": {
+  "asked": "2026-12-03",
+  "hash": "f3cd95e6b47a67f81a144420041007ec55709fcf",
+  "hit": null
+ },
+ "331:clk: sunxi-ng: set maximum p and m factors to 1 for h3 pll-cpux clock": {
+  "asked": "2026-12-03",
+  "hash": "aa99a1e9f14d5469fe30d994e6b119f49b5a9705",
+  "hit": null
+ },
+ "331:clk: sunxi-ng: shorten wait time for pll lock": {
+  "asked": "2026-12-03",
+  "hash": "69d31f7de8e6d1a9c53a3e821858a0cfa1f778a3",
+  "hit": null
+ },
+ "331:clk: sunxi-ng: sun50i-a64: switch parent of mipi-dsi to periph0(1x)": {
+  "asked": "2026-12-03",
+  "hash": "718d83a76d391a887df1a345e3fee54693268f18",
+  "hit": null
+ },
+ "331:fixed sound from rt5651 on orangepi 4 (#1870)": {
+  "asked": "2026-12-03",
+  "hash": "1fe9643c51d5a8223d679c438904a8602f5a0e9b",
+  "hit": null
+ },
+ "331:patching kernel rockchip64 files drivers/clk/rockchip/clk-rk3568.c: add 164.82mhz fractional pll rate for hdmi": {
+  "asked": "2026-12-03",
+  "hash": "909cf98da04e24bf9ca8f8db2ed7aac269f37059",
+  "hit": null
+ },
+ "331:patching kernel rockchip64 files drivers/clk/rockchip/clk-rk3568.c: add 51.2mhz pll rate for hdmi": {
+  "asked": "2026-12-03",
+  "hash": "ae6e99bc4d768ee0dc6944995f55611d369ecd5f",
+  "hit": null
+ },
+ "331:qcom: dispcc-sm8550: fix disp_cc_mdss_mdp_clk_src": {
+  "asked": "2026-12-03",
+  "hash": "8aac0ec24bbe262057c249d40a9e0cc23e543d54",
+  "hit": null
+ },
+ "331:sun50i-h616: hdmi audio clocking and analog lineout half-rate": {
+  "asked": "2026-12-03",
+  "hash": "ecb3f2147b6ef55df25c393108277a4c86b24218",
+  "hit": null
+ },
+ "331:sun55iw3: hdmi display pipeline (de33/rcq), pcie/nvme on u-boot 2026.07 and board support (#10587)": {
+  "asked": "2026-12-03",
+  "hash": "36a629a2516bd32c4537c48edec5fd13de8f68e3",
+  "hit": null
+ },
  "335:fortify: disable colored diagnostics in test_fortify.sh": {
   "asked": "2026-12-03",
   "hash": "a13af384eb81c0af2cb0e0b26a3914cf05b32f75",
@@ -5666,7 +7666,7 @@
  },
  "337:add missing cpu opp values for clocking g12b / n2+ higher": {
   "asked": "2026-12-03",
-  "hash": "4b63ecc3c25b971f19be1f761246c094630707d6",
+  "hash": "43b4453bd0b11da61e86ff8ea4fdaadebf811d19",
   "hit": null
  },
  "337:add radxa zero gpio names to support libgpiod (#7563)": {
@@ -7144,6 +9144,115 @@
   "hash": "8c0d508ccb745f1db589a4d56883941c54578cc4",
   "hit": null
  },
+ "341:sunxi-7.1: add e906 risc-v remoteproc support": {
+  "asked": "2026-12-03",
+  "hash": "2d51984e90f073f4f09a5299bd17f79c060046ff",
+  "hit": null
+ },
+ "357:tpm: add qualcomm qsee tpm transport driver": {
+  "asked": "2026-12-03",
+  "hash": "c8720d257466ef50c6444681f06d721f55411627",
+  "hit": null
+ },
+ "359:counter: fix rockchip-pwm-capture for new device flag accessors": {
+  "asked": "2026-12-03",
+  "hash": "923ad6d1970d575fbd818fd0736517c3793c2582",
+  "hit": null
+ },
+ "359:drv:iio:adc:axp20x_adc arm64:dts:axp803 hwmon enable thermal": {
+  "asked": "2026-12-03",
+  "hash": "b7a65bf129dc6849b79d706f4a30c2ea52a50752",
+  "hit": null
+ },
+ "359:iio: accel: bma180: prefer asynchronous probe": {
+  "asked": "2026-12-03",
+  "hash": "769049fdf65072d7d8c00c647f624d04f44f7258",
+  "hit": null
+ },
+ "359:iio: adc: axp20x_adc: allow to set ts pin to gpadc mode": {
+  "asked": "2026-12-03",
+  "hash": "d1c6f3ac9972b03f936323d9c449c861aec05dde",
+  "hit": null
+ },
+ "359:iio: adc: qcom-spmi-adc5: add adc7 gpio1-gpio4": {
+  "asked": "2026-12-03",
+  "hash": "9d0bc745f25d9d80fc3a412c1b7c5db45fdd06ba",
+  "hit": null
+ },
+ "359:iio: adc: sun4i-gpadc-iio: allow to use sun5i-a13-gpadc-iio from dt": {
+  "asked": "2026-12-03",
+  "hash": "6129e9f6cf451c11d5e87483a3cfe0b92b55e021",
+  "hit": null
+ },
+ "359:iio: adc: sun4i-gpadc: don't busy-wait 100ms on every temperature read": {
+  "asked": "2026-12-03",
+  "hash": "905ce67af7d223271c14e1872e618f5cede9ad4b",
+  "hit": null
+ },
+ "359:iio: light: stk3310: add support for i2c regulator": {
+  "asked": "2026-12-03",
+  "hash": "bb0ea7cb99a5ee4b264d8312f48774ee841e3d74",
+  "hit": null
+ },
+ "359:iio: light: stk3310: implement vdd supply and power it off during suspend": {
+  "asked": "2026-12-03",
+  "hash": "0a0760b8e69ee75b2e9bf175c7c8784c12dca628",
+  "hit": {
+   "date": "2024-04-23",
+   "dts": null,
+   "latest": {
+    "date": "2025-02-08",
+    "id": 931939,
+    "url": "https://patchwork.kernel.org/series/931939/",
+    "version": 5
+   },
+   "match": "subject",
+   "now": null,
+   "series": "iio: light: stk3310: support powering off during suspend",
+   "state": "changes-requested",
+   "subject": "iio: light: stk3310: Implement vdd supply and power it off during suspend",
+   "url": "https://lore.kernel.org/r/20240423223309.1468198-4-aren@peacevolution.org",
+   "version": 2,
+   "versions": [
+    2
+   ]
+  }
+ },
+ "359:iio: magn: st_magn: add spi ids matching the -magn compatibles": {
+  "asked": "2026-12-03",
+  "hash": "22270cb46ff44f726dbf94bdf8b57eec6aad70a8",
+  "hit": null
+ },
+ "359:iio: st_sensors: don't report error when the device is not present on i2c bus": {
+  "asked": "2026-12-03",
+  "hash": "3adc914ba1beb0fa0db22ffa912766eae9121c04",
+  "hit": null
+ },
+ "359:iio: stk3310: fix regulator disable/enable order": {
+  "asked": "2026-12-03",
+  "hash": "6dc6cbf0a2dde9718b4ffe90935d0fdeab13681b",
+  "hit": null
+ },
+ "359:mark some slow drivers for async probe with probe_prefer_asynchronous": {
+  "asked": "2026-12-03",
+  "hash": "e1110e60507f2535baa89db0efffb3456f32d3a7",
+  "hit": null
+ },
+ "363:": {
+  "asked": "2026-12-03",
+  "hash": "b4712f1c45fe0c10619351792213598a8e24fe8c",
+  "hit": null
+ },
+ "363:debug: usb: typec: tcpm/fusb302: console pd tracing for blade 3 (do not upstream)": {
+  "asked": "2026-12-03",
+  "hash": "f1113f845c523321eac13a9458dba020d574bb9a",
+  "hit": null
+ },
+ "363:drv:usb:gadget:composite rename gadget serial console manufacturer": {
+  "asked": "2026-12-03",
+  "hash": "7518669115689c638d38be6bb60bb3a1b50666a9",
+  "hit": null
+ },
  "363:local: usb: hub: disable autosuspend for genesys logic hubs": {
   "asked": "2026-12-03",
   "hash": "f42fcf7c6333e6833450f7762869e3960dfbf54a",
@@ -7199,6 +9308,26 @@
  "399:drivers: net: ethernet: mediatek: disable asp fsm parity": {
   "asked": "2026-12-03",
   "hash": "252a70347781a088c006b219b6e56fbfe5d6b22b",
+  "hit": null
+ },
+ "399:drv: net: phy: add maxio mae0621 phy driver": {
+  "asked": "2026-12-03",
+  "hash": "288c4b62727461e3a948d1b39e65c06beef7edb4",
+  "hit": null
+ },
+ "399:drv: net: phy: add maxio phys driver": {
+  "asked": "2026-12-03",
+  "hash": "957c373a21c89d62cdf1371a9e912038ec1b25a2",
+  "hit": null
+ },
+ "399:drv:net:stmmac:dwmac-sun8i: reset the emac when opening, not probing": {
+  "asked": "2026-12-03",
+  "hash": "51728633a4e9918b44cf030669b1be22b312a155",
+  "hit": null
+ },
+ "399:drv:net:stmmac:dwmac-sun8i: second emac clock register": {
+  "asked": "2026-12-03",
+  "hash": "061e0938b7064f6337a4c229eab80458848d89b5",
   "hit": null
  },
  "399:enable debugfs": {
@@ -7393,7 +9522,7 @@
  },
  "399:net: pcs: add driver for mediatek usxgmii pcs": {
   "asked": "2026-12-03",
-  "hash": "d63d16e739a32cf0cbcae9113cfb00b66a741931",
+  "hash": "3e95ccddc88cc24f03a141bb0b99c691edd65413",
   "hit": {
    "date": "2023-12-12",
    "dts": null,
@@ -7425,9 +9554,9 @@
  },
  "399:net: pcs: airoha: add pcs driver for airoha soc": {
   "asked": "2026-12-03",
-  "hash": "cad7efaac34be8f2d5306a265e1729b25127de41",
+  "hash": "c5d923ecc08619449657bfd70ba59caaef0cb3b2",
   "hit": {
-   "date": "2026-05-05",
+   "date": "2025-04-06",
    "dts": null,
    "latest": {
     "date": "2026-11-29",
@@ -7435,7 +9564,7 @@
     "url": "https://patchwork.kernel.org/series/1226070/",
     "version": 23
    },
-   "match": "subject",
+   "match": "content",
    "now": {
     "date": "2026-11-29",
     "dts": null,
@@ -7448,10 +9577,10 @@
    "series": "net: pcs: Introduce support for fwnode PCS",
    "state": "rfc",
    "subject": "net: pcs: airoha: add PCS driver for Airoha SoC",
-   "url": "https://lore.kernel.org/r/20260505182713.27644-10-ansuelsmth@gmail.com",
-   "version": 5,
+   "url": "https://lore.kernel.org/r/20250406221423.9723-10-ansuelsmth@gmail.com",
+   "version": 2,
    "versions": [
-    5
+    2
    ]
   }
  },
@@ -7514,7 +9643,7 @@
  },
  "399:net: pcs: pcs-mtk-lynxi: add platform driver for mt7988": {
   "asked": "2026-12-03",
-  "hash": "64c8cc89d173761a7ffee14ba87efb4308f22531",
+  "hash": "a555c91b76be6a6284c4eb2f612ec9cdf143ab32",
   "hit": {
    "date": "2023-12-12",
    "dts": null,
@@ -7595,7 +9724,7 @@
  },
  "399:net: phylink: add phylink_release_pcs() to externally release a pcs": {
   "asked": "2026-12-03",
-  "hash": "1253b7a4ce5a69da8dcac90c0bffc557cadd52ff",
+  "hash": "9210378e3a91152c935ab14b2fb9243d160f807f",
   "hit": {
    "date": "2026-07-30",
    "dts": null,
@@ -7743,6 +9872,133 @@
   "hash": "39437ca94c02f4089c26f06a55932547719abd4f",
   "hit": null
  },
+ "399:net: stmmac: sun8i: add support for enabling a regulator for phy i/o pins": {
+  "asked": "2026-12-03",
+  "hash": "8a183c6cceef5c6b9b538f6154a361bd385ec0b9",
+  "hit": null
+ },
+ "399:net: stmmac: sun8i: rename phy regulator variable to regulator_phy": {
+  "asked": "2026-12-03",
+  "hash": "0d1dabcd1474db5a9148e3ed556c9e77a4361bc2",
+  "hit": null
+ },
+ "399:net: stmmac: sun8i: use devm_regulator_get for phy regulator": {
+  "asked": "2026-12-03",
+  "hash": "38ba56567c7abdd197d4730fabd536fa1c322d91",
+  "hit": null
+ },
+ "399:net: stmmac: take ownership of saved rx state at poll entry": {
+  "asked": "2026-12-03",
+  "hash": "f88fdd002a09fa69906fcf763dc4a90c043d856a",
+  "hit": {
+   "date": "2026-10-27",
+   "dts": null,
+   "latest": {
+    "date": "2026-10-27",
+    "id": 1194652,
+    "url": "https://patchwork.kernel.org/series/1194652/",
+    "version": 2
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-10-27",
+    "dts": null,
+    "match": "same",
+    "name": "net: stmmac: take ownership of saved RX state at poll entry",
+    "state": "accepted",
+    "url": "https://lore.kernel.org/r/20261027-stmmac-xdp-fixes-v2-1-10eae8a093a8@oss.qualcomm.com",
+    "version": 2
+   },
+   "series": "net: stmmac: XDP path fixes",
+   "state": "accepted",
+   "subject": "net: stmmac: take ownership of saved RX state at poll entry",
+   "url": "https://lore.kernel.org/r/20261027-stmmac-xdp-fixes-v2-1-10eae8a093a8@oss.qualcomm.com",
+   "version": 2,
+   "versions": [
+    2
+   ]
+  }
+ },
+ "399:net: usb: qmi_wwan: re-assert dtr after a bus reset": {
+  "asked": "2026-12-03",
+  "hash": "9bfd6830169ad48183d9889d6c93cdf19089de05",
+  "hit": null
+ },
+ "399:net: usb: r8152: add led configuration from of": {
+  "asked": "2026-12-03",
+  "hash": "48bcb174afbb0fd009042874030c827347eed7d0",
+  "hit": null
+ },
+ "399:nfc: nxp-nci: temp: trace mifare classic read-response path": {
+  "asked": "2026-12-03",
+  "hash": "9068330459b23e36b5fdf521ac451c0ff5210496",
+  "hit": null
+ },
+ "399:r8169: remove the check of a register to enable aspm on radxa dragon q6a": {
+  "asked": "2026-12-03",
+  "hash": "b28f7fc43d0281530b1fb1fd4a6c3fccfc0f39cc",
+  "hit": null
+ },
+ "399:rk3308: fix 10mbit ethernet": {
+  "asked": "2026-12-03",
+  "hash": "97d7c1fb881f6c1e2edc4bfa2e3a522d1c073768",
+  "hit": null
+ },
+ "399:wip: net: stmmac: dwmac-rk: allow use of rx/tx delayline for rgmii-id modes": {
+  "asked": "2026-12-03",
+  "hash": "4ff41d254fa1f329d8b2b04a0d01e3474f5039b7",
+  "hit": null
+ },
+ "399:wip: net: stmmac: dwmac-rk: use cru as default tx clk source for rgmii modes": {
+  "asked": "2026-12-03",
+  "hash": "204bc767b1cc47a147c993c9984931840a1b100c",
+  "hit": null
+ },
+ "399:workaround for rockchip gigabit ethernet not able to init dma": {
+  "asked": "2026-12-03",
+  "hash": "ef4a083220cc3f9232469e2ce6990b7e94786f78",
+  "hit": null
+ },
+ "401:add rockchip innosilicon usb3 phy driver": {
+  "asked": "2026-12-03",
+  "hash": "94edd6448e190405fc65cd5f6ba11d117adcd619",
+  "hit": null
+ },
+ "401:drivers: use dev_err_probe() to handle eprobe_defer errors": {
+  "asked": "2026-12-03",
+  "hash": "c7c8a973d3e938b806c5be4cd6b8061746a152be",
+  "hit": null
+ },
+ "401:drv:phy: sun4i-usb: allow reset line to be shared": {
+  "asked": "2026-12-03",
+  "hash": "0c11817d3cda5c2c13392b57859ad46c32ca5506",
+  "hit": null
+ },
+ "401:increase timeout for usb3 type c phy init": {
+  "asked": "2026-12-03",
+  "hash": "e1147620c755b31b89b5a4cb204f8c12af4760eb",
+  "hit": null
+ },
+ "401:mfd: add support for x-powers ac200 ephy syscon": {
+  "asked": "2026-12-03",
+  "hash": "163dc8232dc12bcebea976f1cf162ba418c7cc0b",
+  "hit": null
+ },
+ "401:phy: allwinner: add inno pcie/usb3 combo phy driver": {
+  "asked": "2026-12-03",
+  "hash": "4b18eee1e00eab35277a59e6182782e353872a04",
+  "hit": null
+ },
+ "401:phy: allwinner: sun4i-usb: add a523 configuration": {
+  "asked": "2026-12-03",
+  "hash": "1b74d4c36157f874903eee685bdeced6bd602019",
+  "hit": null
+ },
+ "401:phy: allwinner: sun4i-usb: add support for usb_role_switch": {
+  "asked": "2026-12-03",
+  "hash": "2ba3db6d2cf61eea24e2f5238c172dfcb1ce227f",
+  "hit": null
+ },
  "401:phy: amlogic: meson-g12a-usb2: add support for meson s4": {
   "asked": "2026-12-03",
   "hash": "27066afe5c0c72a941e911747b7982d24fc91a54",
@@ -7765,7 +10021,7 @@
  },
  "421:arm64: dts: freescale: enable symbols in debix model a dtb": {
   "asked": "2026-12-03",
-  "hash": "1abf8bd757f6af1472b0a864613163b391a43c37",
+  "hash": "b2daf5cd0f897893e7dc72eb8daf5c4ad99d6b98",
   "hit": null
  },
  "421:arm64: dts: freescale: enable symbols in tq dtb's": {
@@ -8073,7 +10329,7 @@
  },
  "62:": {
   "asked": "2026-12-03",
-  "hash": "7e870c0f7d89aa02fd78ac8e1f3712451ac6ad16",
+  "hash": "399ad5d8ab0bbd2c8035e24b58b58c64a5fccdb0",
   "hit": null
  },
  "62:add bananapi bpi-m4-zero pinctrl": {
@@ -9741,7 +11997,7 @@
  },
  "62:arm64: dts: allwinner: sun55i: add thermal sensors": {
   "asked": "2026-12-03",
-  "hash": "1bc938279bc29b507ff79e569cfb60ef463dc95f",
+  "hash": "e697864cd46f49c9d413acd270f24b67ad9a5b93",
   "hit": {
    "date": "2026-09-13",
    "dts": {
@@ -9757,7 +12013,7 @@
     "url": "https://patchwork.kernel.org/series/1163886/",
     "version": 6
    },
-   "match": "content",
+   "match": "subject",
    "now": {
     "date": "2026-09-13",
     "dts": {
@@ -11238,6 +13494,11 @@
   "hash": "8cee5a8c512138db6faa3c190f37e2a2f6348f45",
   "hit": null
  },
+ "62:clk: sunxi-ng: add a523 usb3 clocks": {
+  "asked": "2026-12-03",
+  "hash": "79a326f0ff06fdebb2c03b62dc8a6a739c6413af",
+  "hit": null
+ },
  "62:clk: sunxi-ng: add a523 usb3 ref clock and reset": {
   "asked": "2026-12-03",
   "hash": "45ae5f96cdd029be1e197b2cde0b1b3c5c130a5a",
@@ -11717,7 +13978,7 @@
  },
  "62:drv: net: phy: add maxio mae0621 phy driver": {
   "asked": "2026-12-03",
-  "hash": "50767fe76278966b5bf549d93f5c4e651ddbb18c",
+  "hash": "288c4b62727461e3a948d1b39e65c06beef7edb4",
   "hit": null
  },
  "62:drv:clocksource:arm_arch_timer fix a64 timejump": {
@@ -12550,6 +14811,46 @@
   "hash": "407e10c2759163cbd0b327c194a3ef5f3a2c137a",
   "hit": null
  },
+ "62:pci: portdrv: work around its timeouts on poweroff/reboot on orange pi 5 plus": {
+  "asked": "2026-12-03",
+  "hash": "fe7a26fb1404eeb46c5e5c4b365162442376d502",
+  "hit": null
+ },
+ "62:pci: rockchip-host: bring the link up again when it keeps entering recovery": {
+  "asked": "2026-12-03",
+  "hash": "6ee526a08590b6e9d94f280409fac4994ce1c857",
+  "hit": null
+ },
+ "62:pci: sunxi: add sun55i pcie rc and dma support": {
+  "asked": "2026-12-03",
+  "hash": "de3f393361b9cf83bf12c51b2bcb4f5f3f72419f",
+  "hit": null
+ },
+ "62:pci: sunxi: reset the endpoint when the inherited link does not answer": {
+  "asked": "2026-12-03",
+  "hash": "a3410f4d17517187fb5f611e7afc1c2074d5c065",
+  "hit": null
+ },
+ "62:pci: workaround its timeouts on poweroff/reboot on orange pi 5 plus": {
+  "asked": "2026-12-03",
+  "hash": "fe7a26fb1404eeb46c5e5c4b365162442376d502",
+  "hit": null
+ },
+ "62:phy: allwinner: add inno pcie/usb3 combo phy driver": {
+  "asked": "2026-12-03",
+  "hash": "4b18eee1e00eab35277a59e6182782e353872a04",
+  "hit": null
+ },
+ "62:phy: allwinner: sun4i-usb: add a523 configuration": {
+  "asked": "2026-12-03",
+  "hash": "1b74d4c36157f874903eee685bdeced6bd602019",
+  "hit": null
+ },
+ "62:phy: allwinner: sun4i-usb: add support for usb_role_switch": {
+  "asked": "2026-12-03",
+  "hash": "2ba3db6d2cf61eea24e2f5238c172dfcb1ce227f",
+  "hit": null
+ },
  "62:phy: amlogic: meson-g12a-usb2: add support for meson s4": {
   "asked": "2026-12-03",
   "hash": "27066afe5c0c72a941e911747b7982d24fc91a54",
@@ -12711,7 +15012,7 @@
  },
  "62:sunxi-7.1: add e906 risc-v remoteproc support": {
   "asked": "2026-12-03",
-  "hash": "398068f5c921e6d952a702a20d968d22c6c0b426",
+  "hash": "2d51984e90f073f4f09a5299bd17f79c060046ff",
   "hit": null
  },
  "62:sunxi: pin mmc and i2c controllers to active to break circular pm deadlock (#10120)": {
@@ -13902,7 +16203,7 @@
  },
  "92:arm64: dts: qcom: sm8550: describe gpu_cc power plumbing requirements": {
   "asked": "2026-12-03",
-  "hash": "a44b112522874e149d4e1397c0b95636325e5a18",
+  "hash": "5be7fc2181640fd7c25454cb8462ad4f7a1e9ca3",
   "hit": {
    "date": "2025-07-28",
    "dts": {
@@ -13918,7 +16219,7 @@
     "url": "https://patchwork.kernel.org/series/986477/",
     "version": 1
    },
-   "match": "subject",
+   "match": "content",
    "now": {
     "date": "2025-07-28",
     "dts": {
@@ -14310,7 +16611,7 @@
  },
  "92:drm: panel: add ddic ch13726a panel signed-off-by: teguh sobirin <teguh@sobir.in>": {
   "asked": "2026-12-03",
-  "hash": "682ee7874e98befbd2faac8e86e663d18851b533",
+  "hash": "d9809142ecdeab7b53d50b6abd0255dca6e6d1ed",
   "hit": null
  },
  "92:drm: panel: jd9365da-h3: add enable callback": {
@@ -14986,12 +17287,12 @@
  },
  "92:revert \"misc: fastrpc: add support for multiple pd from one process\"": {
   "asked": "2026-12-03",
-  "hash": "b1c173d84854a7d35d17779c1714be67ab3d2e71",
+  "hash": "38a0420f78ef5cd72ac491bce26e35271cc8df6e",
   "hit": null
  },
  "92:revert \"misc: fastrpc: rename tgid and pid to client_id\"": {
   "asked": "2026-12-03",
-  "hash": "c30e6f4a1c86da9243736511e98cc344c4e45607",
+  "hash": "7679e912e64447b2310baa89399161ad7a688910",
   "hit": null
  },
  "92:rmi4: silence spam irq errors": {
