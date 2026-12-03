@@ -546,7 +546,10 @@ def clockless_rtcs(repo: Path, tag: str) -> list[str]:
     Layerscape FlexTimer alarm). Read from drivers/rtc at tag."""
     git = lambda *a: subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True).stdout
     out: set[str] = set()
-    for f in git("ls-tree", "--name-only", tag, "drivers/rtc/").split():
+    files = git("ls-tree", "--name-only", tag, "drivers/rtc/").split()
+    if not files:  # nothing read: an empty list would let every alarm count
+        raise RuntimeError(f"drivers/rtc at {tag} not readable")
+    for f in files:
         if not f.endswith(".c"):
             continue
         text = git("show", f"{tag}:{f}")

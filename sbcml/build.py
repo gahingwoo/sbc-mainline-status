@@ -336,7 +336,8 @@ def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str
     claimed = specific_roots(root / "features")
     try:
         rtc_map = rtc_cells(root / "work/linux", tags[-1], data[tags[-1]]["drivers"], cache)
-    except Exception:  # noqa: BLE001 - without it, an RTC is judged by its PMIC as before
+    except Exception as ex:  # noqa: BLE001 - without it, an RTC is judged by its PMIC as before
+        warn(f"PMIC RTC cells not read ({type(ex).__name__}: {ex}); RTCs judged by their PMIC alone")
         rtc_map = {}
     # per package, each board tree with overlays of its own and their prefix
     own_ov: dict[str, set] = {}
@@ -915,7 +916,11 @@ def rtc_cells(repo: Path, tag: str, drivers: dict[str, list], cache: Path) -> di
     except (OSError, ValueError):
         pass
     git = lambda *a: subprocess.run(["git", "-C", str(repo), *a], capture_output=True, text=True).stdout
+    from . import kernel as K
+    K.fetch_tag(repo, tag)  # a run that scanned nothing new has not fetched it
     aliased = set(re.findall(r'MODULE_ALIAS\("platform:([^"]+)"\)', git("grep", "-h", "MODULE_ALIAS", tag, "--", "drivers/rtc/")))
+    if not aliased:  # nothing read: never cache that as the answer
+        raise RuntimeError(f"drivers/rtc at {tag} not readable")
     text: dict[str, str] = {}
     out: dict[str, list] = {}
     for comp, files in drivers.items():
