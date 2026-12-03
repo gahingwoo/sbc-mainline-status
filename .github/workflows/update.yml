@@ -95,14 +95,15 @@ jobs:
         if: env.FULL == 'true'
         run: |
           # only files that existed and were rewritten with other content: a
-          # new release, a new Armbian package (old one pruned), U-Boot answers
-          # and the release history are news, not a rescan that disagrees
-          changed=$(git diff --name-only --diff-filter=M -- cache ':!cache/uboot-defconfigs.json' ':!cache/dts-history.json')
-          if [ -n "$changed" ]; then
-            echo "::warning::Full rescan differs from the cache in: $(echo $changed | tr '\n' ' '). The fresh result replaces it."
-          else
-            echo "Full rescan matches the cache."
-          fi
+          # new release, a new Armbian package (old one pruned), U-Boot answers,
+          # the release history, and what follows live sources (Armbian's and
+          # OpenWrt's patches at their newest commit, patchwork's states) are
+          # news, not a rescan that disagrees. Compared by content: a file
+          # rewritten only because the code that made it changed (its "code"
+          # fingerprint) is not a difference.
+          python -m sbcml cachediff --exclude cache/uboot-defconfigs.json --exclude cache/dts-history.json \
+            --exclude cache/armbian-patches.json --exclude cache/armbian-driver-patches.json \
+            --exclude cache/openwrt-patches.json --exclude cache/patchwork.json
 
       - name: Commit data
         id: data

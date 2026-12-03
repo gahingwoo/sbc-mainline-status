@@ -16,6 +16,8 @@ it ships its own copy rather than mainline's.
 
 from __future__ import annotations
 
+from .log import warn
+
 import re
 import subprocess
 from pathlib import Path
@@ -275,8 +277,17 @@ def judge(root: Path, cache: Path, pairs: dict, maps: dict[str, dict], kernel_tr
         tname = target.split("/")[0]
         with tempfile.TemporaryDirectory() as td:
             src = Path(td)
+            # the release's tag may not be here: a run that scans nothing new
+            # fetches no older tag (every target was skipped, 2026-12-03)
+            try:
+                from . import kernel as K
+                K.fetch_tag(linux, tag)
+            except Exception as ex:  # noqa: BLE001
+                warn(f"OpenWrt {target}: {tag} not fetched ({type(ex).__name__}); its trees are not judged this run")
+                continue
             tar = subprocess.run(["git", "-C", str(linux), "archive", tag, *SOURCES], capture_output=True, timeout=1800)
             if tar.returncode:
+                warn(f"OpenWrt {target}: sources of {tag} not read ({tar.stderr.decode(errors='replace').strip()[-200:]})")
                 continue
             subprocess.run(["tar", "-x", "-C", str(src)], input=tar.stdout, check=True)
             failed, failed_files = [], set()

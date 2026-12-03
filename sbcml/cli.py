@@ -8,6 +8,7 @@
     python -m sbcml kcheck   --image DIR --tag v7.3 [--dtb DIR]
     python -m sbcml build    --armbian ~/build      # -> data/boards.json
     python -m sbcml render                          # -> site/
+    python -m sbcml cachediff                       # after a full rescan
 """
 
 from __future__ import annotations
@@ -226,6 +227,9 @@ def main(argv: list[str] | None = None) -> int:
     dv.add_argument("--emit", metavar="VENDOR", help="write derived maps for a vendor directory's SoC families to features/")
     dv.set_defaults(fn=lambda a: (__import__("sbcml.derive", fromlist=["run_emit"]).run_emit(ROOT, CACHE, a.emit) if a.emit
                                   else __import__("sbcml.derive", fromlist=["run_derive"]).run_derive(ROOT, CACHE)))
+    cd = sub.add_parser("cachediff", help="after a full rescan: cache files whose content differs from HEAD")
+    cd.add_argument("--exclude", action="append", default=[], help="a cache path to leave out (news, not a rescan)")
+    cd.set_defaults(fn=lambda a: __import__("sbcml.cachediff", fromlist=["run"]).run(ROOT, a.exclude))
     r = sub.add_parser("render", help="render the static site from data/boards.json")
     r.add_argument("--out", help="output directory (default: site/)")
     r.add_argument("--report-url", help="where readers report a wrong result (e.g. the repo's new-issue URL)")
