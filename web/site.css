@@ -774,3 +774,11 @@ body.has-compare-tray .pf-v6-c-back-to-top { inset-block-end: calc(var(--pf-t--g
 .ow-id { display: block; font-size: var(--pf-t--global--font--size--body--sm); color: var(--pf-t--global--text--color--subtle); }
 code.nowrap { white-space: nowrap; }
 .nowrap { white-space: nowrap; }
+
+/* Armbian's driver patches: a fold per driver directory */
+.dp-group { border-block-start: var(--pf-t--global--border--width--regular) solid var(--pf-t--global--border--color--default); }
+.dp-group > summary { cursor: pointer; padding-block: var(--pf-t--global--spacer--sm); display: flex; flex-wrap: wrap; gap: var(--pf-t--global--spacer--sm); align-items: baseline; }
+.dp-group > summary .meta { color: var(--pf-t--global--text--color--subtle); }
+.dp-group > table { margin-block-end: var(--pf-t--global--spacer--md); }
+
+.badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pf-t--global--spacer--sm) var(--pf-t--global--spacer--md); }

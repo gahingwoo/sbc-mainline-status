@@ -19,3 +19,15 @@ bananapim7: rockchip/rk3588-armsom-sige7.dts
 # Banana Pi BPI-M5 Pro (RK3576) is the same board as ArmSoM Sige5.  Not the
 # Amlogic BPI-M5.  Confirmed by Woo 2026-12-01.
 bananapim5pro: rockchip/rk3576-armsom-sige5.dts
+
+# Libre Computer Renegade is Firefly's ROC-RK3328-CC under Libre Computer's
+# name: Armbian builds it with U-Boot's roc-cc-rk3328_defconfig and names no
+# tree of its own, so it boots mainline's rk3328-roc-cc.  Checked 2026-12-03.
+renegade: rockchip/rk3328-roc-cc.dts
+
+# Checked 2026-12-03 (grep in v7.3 and next-20261201): neither tree is in
+# mainline or linux-next; Armbian ships its own (rk3588-mixtile-blade3.dtb,
+# rk3399-tinker-2.dtb).  Mainline's rk3566-soquartz-blade and
+# rk3566-tinker-board-3 are other boards.
+mixtile-blade3: null
+tinkerboard-2: null

@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -150,6 +151,9 @@ def cmd_build(a: argparse.Namespace) -> int:
     data = build_boards(ROOT, CACHE, Path(a.armbian) if a.armbian else WORK / "armbian-build", apt, socs,
                         force_armbian=a.force_armbian)
     out = ROOT / "data/boards.json"
+    dp = data.pop("driver_patches", None)
+    if dp is not None:
+        (ROOT / "data/driver-patches.json").write_text(json.dumps(dp, indent=1, sort_keys=True) + "\n")
     prev = write_boards(out, data)
     if prev is None:
         print("boards.json unchanged")

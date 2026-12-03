@@ -106,6 +106,7 @@ def _armbian_record(board: str, info: dict, armbian: Path, kv: dict, tags: list[
         branches[br] = rec
     from .armbian import default_overlays
     return {"id": board, "name": v.get("BOARD_NAME"), "vendor": v.get("BOARD_VENDOR"),
+            "family": v.get("BOARDFAMILY"),
             "overlays": default_overlays(armbian, str(v.get("BOARDFAMILY", ""))),
             # overlays made for this board alone (its screens, its slots)
             "board_overlays": v.get("OVERLAY_PREFIX_BOARD") or None,
@@ -593,6 +594,12 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
             patches_update(root, cache, armbian, {v: f for v, f in ARMBIAN_FAMILIES.items() if v in VENDORS}, tags)
         except Exception as ex:  # noqa: BLE001
             warn(f"Armbian patches not followed ({type(ex).__name__}: {ex}); keeping the last result")
+        # and their patches to drivers, on the lists MAINTAINERS names
+        try:
+            from .patches import update_drivers
+            update_drivers(root, cache, armbian, {v: f for v, f in ARMBIAN_FAMILIES.items() if v in VENDORS}, tags)
+        except Exception as ex:  # noqa: BLE001
+            warn(f"Armbian driver patches not followed ({type(ex).__name__}: {ex}); keeping the last result")
     patch_index = _patch_index(cache)
     # OpenWrt's devices that build a mainline board's tree (openwrt.py); the
     # last result stands if OpenWrt cannot be read this run
@@ -700,6 +707,10 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
         "releases": releases(boards, tags),
         "boards": sorted(boards, key=lambda r: (r["soc_family"], r["id"])),
         "armbian_only": sorted(armbian_only, key=lambda r: r["id"]),
+        # written apart (data/driver-patches.json): the pages that load
+        # boards.json in the browser do not need them
+        "driver_patches": {"meta": _patches_meta(cache, "armbian-driver-patches.json"),
+                           "boards": driver_patches(cache, data, tags[-1], armbian_by_dts)},
     }
 
 
@@ -829,6 +840,46 @@ def _patches_meta(cache: Path, name: str = "armbian-patches.json") -> dict:
         return {k: d.get(k) for k in ("armbian", "openwrt", "release", "next")}
     except (OSError, ValueError):
         return {}
+
+
+def driver_patches(cache: Path, data: dict, tag: str, armbian_by_dts: dict) -> dict[str, list]:
+    """Per board, the Armbian patches of its own families' kernels that
+    change the source of a driver its mainline tree enables a node for
+    (the driver of a compatible, as the scan found it), each with the
+    driver's directory it is grouped under; one row per patch and standing,
+    naming every branch that carries it."""
+    try:
+        dp = json.loads((cache / "armbian-driver-patches.json").read_text())
+    except (OSError, ValueError):
+        return {}
+    srcs = data[tag]["drivers"]
+    out: dict[str, list] = {}
+    for dts, recs in armbian_by_dts.items():
+        b = data[tag]["boards"].get(dts)
+        fams = {r.get("family") for r in recs} - {None}
+        if not b or not fams:
+            continue
+        mine = {f for n in b["nodes"].values() if n.get("status") == "okay" for c in n["compatible"] for f in srcs.get(c, [])}
+        rows: dict[tuple, dict] = {}
+        for d, info in dp.get("dirs", {}).items():
+            if not fams & set(info.get("families", [])):
+                continue
+            for p in info["patches"]:
+                hit = sorted(set(p["files"]) & mine)
+                if not hit:
+                    continue
+                st = p["status"]
+                k = (p["subject"] or p.get("file"), st.get("where"), st.get("tag"), st.get("url"))
+                row = rows.setdefault(k, {"subject": p["subject"], "file": p.get("file") or "", "dir": d,
+                                          "group": hit[0].rsplit("/", 1)[0], "status": st, "branches": [], "files": p["files"],
+                                          **({"new": p["new"]} if p.get("new") else {})})
+                for br in info["branches"]:
+                    label = f"{br} {info['kernel']}"
+                    if label not in row["branches"]:
+                        row["branches"].append(label)
+        if rows:
+            out[Path(dts).stem] = list(rows.values())
+    return out
 
 
 def _patch_index(cache: Path, name: str = "armbian-patches.json") -> dict[str, list]:

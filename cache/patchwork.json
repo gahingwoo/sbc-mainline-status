@@ -3091,6 +3091,61 @@
   "hash": "ea470158638e65e450cf1cec520b000c1c5a7bd0",
   "hit": null
  },
+ "221:net: ethernet: mtk_eth_soc: add more dma monitor for mt7988": {
+  "asked": "2026-12-03",
+  "hash": "f3e3de37f751de156623993fb125a2f0f515c0b3",
+  "hit": null
+ },
+ "221:net: ethernet: mtk_eth_soc: do not save uninitialized tdma state": {
+  "asked": "2026-12-03",
+  "hash": "08c4d4eba7cb38ac5afdbd3799329eaa33f597ed",
+  "hit": null
+ },
+ "221:net: ethernet: mtk_eth_soc: fix immutable string irq setup": {
+  "asked": "2026-12-03",
+  "hash": "dd8ed3ce7f751f8a19b302699321c2e8e653419b",
+  "hit": null
+ },
+ "221:net: ethernet: mtk_eth_soc: free the lro slot of a replaced rule": {
+  "asked": "2026-12-03",
+  "hash": "40a3862dc13de881153612ebf082c3a759144ff1",
+  "hit": null
+ },
+ "221:net: pcs: mtk-lynxi: return null from mtk_pcs_lynxi_create() on failure": {
+  "asked": "2026-12-03",
+  "hash": "1687d3b4e4ba606c75a57fa281b912a116e1ba0e",
+  "hit": null
+ },
+ "221:net: pcs: try to fix unmet depency": {
+  "asked": "2026-12-03",
+  "hash": "f5365a1b3f05c6008981cc45b34f2ee6dbd8ba57",
+  "hit": null
+ },
+ "221:net: pcs: use is_reachable() for the fwnode pcs stubs": {
+  "asked": "2026-12-03",
+  "hash": "841ab1c99242b166550246d395faf2ade84e01c6",
+  "hit": null
+ },
+ "221:net: phy: ensure inband is not none for 10gbase-r": {
+  "asked": "2026-12-03",
+  "hash": "992751829dab517becf699d1aa96321e40a1eb76",
+  "hit": null
+ },
+ "221:net: phylink: track the pcs list owner": {
+  "asked": "2026-12-03",
+  "hash": "5c3c5ad2e0a43d9f92bae545b6d11d4d9f78d3b2",
+  "hit": null
+ },
+ "221:net: phylink: unregister the pcs notifier on destroy": {
+  "asked": "2026-12-03",
+  "hash": "0e02421a3e307344c0d3e8dc92c3f77acedd0028",
+  "hit": null
+ },
+ "221:net: sfp: fixup for oem sfp-2.5g-t(-r-rm) module": {
+  "asked": "2026-12-03",
+  "hash": "0bdddbd1a3127d1209ae25e00f1475f9d3ea34a2",
+  "hit": null
+ },
  "221:pci: pcie-mediatek: add support for coherent dma": {
   "asked": "2026-12-02",
   "hash": "166629f11f7cf35aa891984d03d74c81a63b094b",
@@ -3106,10 +3161,52 @@
   "hash": "c6e8076281b54d6e1510e149fde3ac2af248ac53",
   "hit": null
  },
+ "221:usb: xhci-mtk: halt xhci controller on shutdown": {
+  "asked": "2026-12-03",
+  "hash": "9d06607215f241745e0314fb03fdab29d0076a87",
+  "hit": null
+ },
+ "221:usb: xhci-mtk: resume the controller before shutdown": {
+  "asked": "2026-12-03",
+  "hash": "044a453a12142bd6204000e7391fb37bdc383855",
+  "hit": null
+ },
  "221:wip: add bpi-r4": {
   "asked": "2026-12-02",
   "hash": "0275c9cc62874d4e5868a95b742725fc264eed32",
   "hit": null
+ },
+ "335:fortify: disable colored diagnostics in test_fortify.sh": {
+  "asked": "2026-12-03",
+  "hash": "a13af384eb81c0af2cb0e0b26a3914cf05b32f75",
+  "hit": {
+   "date": "2026-09-24",
+   "dts": null,
+   "latest": {
+    "date": "2026-09-24",
+    "id": 1173402,
+    "url": "https://patchwork.kernel.org/series/1173402/",
+    "version": 1
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-09-24",
+    "dts": null,
+    "match": "same",
+    "name": "fortify: Disable colored diagnostics in test_fortify.sh",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20260924-fortify-test-color-v1-1-37f6d50e31ec@iav.lv",
+    "version": 1
+   },
+   "series": "fortify: Disable colored diagnostics in test_fortify.sh",
+   "state": "new",
+   "subject": "fortify: Disable colored diagnostics in test_fortify.sh",
+   "url": "https://lore.kernel.org/r/20260924-fortify-test-color-v1-1-37f6d50e31ec@iav.lv",
+   "version": 1,
+   "versions": [
+    1
+   ]
+  }
  },
  "337:add higher clocks for sm1 family": {
   "asked": "2026-12-02",
@@ -3940,6 +4037,449 @@
  "337:wip: arm64: dts: meson: set p212/p23x/q20x sdio to 100mhz + add uhs sdio capabilities": {
   "asked": "2026-12-02",
   "hash": "bad4468fc11922537dc7ad776eff50d24090f59d",
+  "hit": null
+ },
+ "363:usb: xhci-mtk: halt xhci controller on shutdown": {
+  "asked": "2026-12-03",
+  "hash": "9d06607215f241745e0314fb03fdab29d0076a87",
+  "hit": null
+ },
+ "363:usb: xhci-mtk: resume the controller before shutdown": {
+  "asked": "2026-12-03",
+  "hash": "044a453a12142bd6204000e7391fb37bdc383855",
+  "hit": null
+ },
+ "399:net: ethernet: mtk_eth_soc: add lro support": {
+  "asked": "2026-12-03",
+  "hash": "1eaae8f5788a4ef1f9f21747e0282433d21e834e",
+  "hit": {
+   "date": "2026-05-09",
+   "dts": null,
+   "latest": {
+    "date": "2026-05-09",
+    "id": 1092106,
+    "url": "https://patchwork.kernel.org/series/1092106/",
+    "version": 8
+   },
+   "match": "subject",
+   "now": {
+    "date": "2026-05-09",
+    "dts": null,
+    "match": "same",
+    "name": "net: ethernet: mtk_eth_soc: Add LRO support",
+    "state": "changes-requested",
+    "url": "https://lore.kernel.org/r/20260509190938.169290-4-linux@fw-web.de",
+    "version": 8
+   },
+   "series": "Add RSS and LRO support",
+   "state": "changes-requested",
+   "subject": "net: ethernet: mtk_eth_soc: Add LRO support",
+   "url": "https://lore.kernel.org/r/20260509190938.169290-4-linux@fw-web.de",
+   "version": 8,
+   "versions": [
+    8
+   ]
+  }
+ },
+ "399:net: ethernet: mtk_eth_soc: add more dma monitor for mt7988": {
+  "asked": "2026-12-03",
+  "hash": "f3e3de37f751de156623993fb125a2f0f515c0b3",
+  "hit": null
+ },
+ "399:net: ethernet: mtk_eth_soc: add paths and serdes modes for mt7988": {
+  "asked": "2026-12-03",
+  "hash": "2671164cfa75394354168f3f8c3197258fde9a6a",
+  "hit": {
+   "date": "2023-12-12",
+   "dts": null,
+   "latest": {
+    "date": "2023-12-12",
+    "id": 809041,
+    "url": "https://patchwork.kernel.org/series/809041/",
+    "version": 3
+   },
+   "match": "subject",
+   "now": {
+    "date": "2023-12-12",
+    "dts": null,
+    "match": "same",
+    "name": "net: ethernet: mtk_eth_soc: add paths and SerDes modes for MT7988",
+    "state": "rfc",
+    "url": "https://lore.kernel.org/r/f8a62fcccacfd1f94d4ef84a104095d352bf252c.1702352117.git.daniel@makrotopia.org",
+    "version": 3
+   },
+   "series": "Add support for 10G Ethernet SerDes on MT7988",
+   "state": "rfc",
+   "subject": "net: ethernet: mtk_eth_soc: add paths and SerDes modes for MT7988",
+   "url": "https://lore.kernel.org/r/f8a62fcccacfd1f94d4ef84a104095d352bf252c.1702352117.git.daniel@makrotopia.org",
+   "version": 3,
+   "versions": [
+    3
+   ]
+  }
+ },
+ "399:net: ethernet: mtk_eth_soc: add register definitions for rss and lro": {
+  "asked": "2026-12-03",
+  "hash": "e6677781ebbe46aed7a0e2c94293478e336e1080",
+  "hit": {
+   "date": "2025-11-08",
+   "dts": null,
+   "latest": {
+    "date": "2026-05-09",
+    "id": 1092106,
+    "url": "https://patchwork.kernel.org/series/1092106/",
+    "version": 8
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-05-09",
+    "dts": null,
+    "match": "same",
+    "name": "net: ethernet: mtk_eth_soc: Add register definitions for RSS and LRO",
+    "state": "changes-requested",
+    "url": "https://lore.kernel.org/r/20260509190938.169290-2-linux@fw-web.de",
+    "version": 8
+   },
+   "series": "Add RSS and LRO support",
+   "state": "rfc",
+   "subject": "net: ethernet: mtk_eth_soc: Add register definitions for RSS and LRO",
+   "url": "https://lore.kernel.org/r/20251108113926.102054-2-linux@fw-web.de",
+   "version": 1,
+   "versions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  }
+ },
+ "399:net: ethernet: mtk_eth_soc: add rss support": {
+  "asked": "2026-12-03",
+  "hash": "0498beeaa412d3a5a274d49be936b89008e640e4",
+  "hit": {
+   "date": "2026-05-09",
+   "dts": null,
+   "latest": {
+    "date": "2026-05-09",
+    "id": 1092106,
+    "url": "https://patchwork.kernel.org/series/1092106/",
+    "version": 8
+   },
+   "match": "subject",
+   "now": {
+    "date": "2026-05-09",
+    "dts": null,
+    "match": "same",
+    "name": "net: ethernet: mtk_eth_soc: Add RSS support",
+    "state": "changes-requested",
+    "url": "https://lore.kernel.org/r/20260509190938.169290-3-linux@fw-web.de",
+    "version": 8
+   },
+   "series": "Add RSS and LRO support",
+   "state": "changes-requested",
+   "subject": "net: ethernet: mtk_eth_soc: Add RSS support",
+   "url": "https://lore.kernel.org/r/20260509190938.169290-3-linux@fw-web.de",
+   "version": 8,
+   "versions": [
+    8
+   ]
+  }
+ },
+ "399:net: ethernet: mtk_eth_soc: do not save uninitialized tdma state": {
+  "asked": "2026-12-03",
+  "hash": "08c4d4eba7cb38ac5afdbd3799329eaa33f597ed",
+  "hit": null
+ },
+ "399:net: ethernet: mtk_eth_soc: fix immutable string irq setup": {
+  "asked": "2026-12-03",
+  "hash": "dd8ed3ce7f751f8a19b302699321c2e8e653419b",
+  "hit": null
+ },
+ "399:net: ethernet: mtk_eth_soc: free the lro slot of a replaced rule": {
+  "asked": "2026-12-03",
+  "hash": "40a3862dc13de881153612ebf082c3a759144ff1",
+  "hit": null
+ },
+ "399:net: pcs: add driver for mediatek usxgmii pcs": {
+  "asked": "2026-12-03",
+  "hash": "3e95ccddc88cc24f03a141bb0b99c691edd65413",
+  "hit": {
+   "date": "2023-12-12",
+   "dts": null,
+   "latest": {
+    "date": "2023-12-12",
+    "id": 809041,
+    "url": "https://patchwork.kernel.org/series/809041/",
+    "version": 3
+   },
+   "match": "subject",
+   "now": {
+    "date": "2023-12-12",
+    "dts": null,
+    "match": "same",
+    "name": "net: pcs: add driver for MediaTek USXGMII PCS",
+    "state": "rfc",
+    "url": "https://lore.kernel.org/r/07845ec900ba41ff992875dce12c622277592c32.1702352117.git.daniel@makrotopia.org",
+    "version": 3
+   },
+   "series": "Add support for 10G Ethernet SerDes on MT7988",
+   "state": "rfc",
+   "subject": "net: pcs: add driver for MediaTek USXGMII PCS",
+   "url": "https://lore.kernel.org/r/07845ec900ba41ff992875dce12c622277592c32.1702352117.git.daniel@makrotopia.org",
+   "version": 3,
+   "versions": [
+    3
+   ]
+  }
+ },
+ "399:net: pcs: airoha: add pcs driver for airoha soc": {
+  "asked": "2026-12-03",
+  "hash": "c5d923ecc08619449657bfd70ba59caaef0cb3b2",
+  "hit": {
+   "date": "2025-04-06",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-29",
+    "id": 1226070,
+    "url": "https://patchwork.kernel.org/series/1226070/",
+    "version": 23
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-29",
+    "dts": null,
+    "match": "files",
+    "name": "net: pcs: implement Firmware node support for PCS driver",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261129230558.612526-5-ansuelsmth@gmail.com",
+    "version": 23
+   },
+   "series": "net: pcs: Introduce support for fwnode PCS",
+   "state": "rfc",
+   "subject": "net: pcs: airoha: add PCS driver for Airoha SoC",
+   "url": "https://lore.kernel.org/r/20250406221423.9723-10-ansuelsmth@gmail.com",
+   "version": 2,
+   "versions": [
+    2
+   ]
+  }
+ },
+ "399:net: pcs: implement firmware node support for pcs driver": {
+  "asked": "2026-12-03",
+  "hash": "bdf0939778a2850e953ff351af8d5831a636e6d2",
+  "hit": {
+   "date": "2025-04-06",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-29",
+    "id": 1226070,
+    "url": "https://patchwork.kernel.org/series/1226070/",
+    "version": 23
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-29",
+    "dts": null,
+    "match": "subject",
+    "name": "net: pcs: implement Firmware node support for PCS driver",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261129230558.612526-5-ansuelsmth@gmail.com",
+    "version": 23
+   },
+   "series": "net: pcs: Introduce support for fwnode PCS",
+   "state": "rfc",
+   "subject": "net: pcs: implement Firmware node support for PCS driver",
+   "url": "https://lore.kernel.org/r/20250406221423.9723-7-ansuelsmth@gmail.com",
+   "version": 2,
+   "versions": [
+    2
+   ]
+  }
+ },
+ "399:net: pcs: mtk-lynxi: return null from mtk_pcs_lynxi_create() on failure": {
+  "asked": "2026-12-03",
+  "hash": "1687d3b4e4ba606c75a57fa281b912a116e1ba0e",
+  "hit": null
+ },
+ "399:net: pcs: pcs-mtk-lynxi: add platform driver for mt7988": {
+  "asked": "2026-12-03",
+  "hash": "a555c91b76be6a6284c4eb2f612ec9cdf143ab32",
+  "hit": {
+   "date": "2023-12-12",
+   "dts": null,
+   "latest": {
+    "date": "2023-12-12",
+    "id": 809041,
+    "url": "https://patchwork.kernel.org/series/809041/",
+    "version": 3
+   },
+   "match": "subject",
+   "now": {
+    "date": "2023-12-12",
+    "dts": null,
+    "match": "same",
+    "name": "net: pcs: pcs-mtk-lynxi: add platform driver for MT7988",
+    "state": "rfc",
+    "url": "https://lore.kernel.org/r/8aa905080bdb6760875d62cb3b2b41258837f80e.1702352117.git.daniel@makrotopia.org",
+    "version": 3
+   },
+   "series": "Add support for 10G Ethernet SerDes on MT7988",
+   "state": "rfc",
+   "subject": "net: pcs: pcs-mtk-lynxi: add platform driver for MT7988",
+   "url": "https://lore.kernel.org/r/8aa905080bdb6760875d62cb3b2b41258837f80e.1702352117.git.daniel@makrotopia.org",
+   "version": 3,
+   "versions": [
+    3
+   ]
+  }
+ },
+ "399:net: pcs: try to fix unmet depency": {
+  "asked": "2026-12-03",
+  "hash": "f5365a1b3f05c6008981cc45b34f2ee6dbd8ba57",
+  "hit": null
+ },
+ "399:net: phy: ensure inband is not none for 10gbase-r": {
+  "asked": "2026-12-03",
+  "hash": "992751829dab517becf699d1aa96321e40a1eb76",
+  "hit": null
+ },
+ "399:net: phylink: add phylink_release_pcs() to externally release a pcs": {
+  "asked": "2026-12-03",
+  "hash": "9210378e3a91152c935ab14b2fb9243d160f807f",
+  "hit": {
+   "date": "2026-07-30",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-29",
+    "id": 1226070,
+    "url": "https://patchwork.kernel.org/series/1226070/",
+    "version": 23
+   },
+   "match": "subject",
+   "now": null,
+   "series": "net: pcs: Introduce support for fwnode PCS",
+   "state": "superseded",
+   "subject": "net: phylink: add phylink_release_pcs() to externally release a PCS",
+   "url": "https://lore.kernel.org/r/20260730102444.1967900-4-ansuelsmth@gmail.com",
+   "version": 10,
+   "versions": [
+    10
+   ]
+  }
+ },
+ "399:net: phylink: introduce internal phylink pcs handling": {
+  "asked": "2026-12-03",
+  "hash": "368cc36baf67aa4ac837d8bcc5d2c2579d8c6692",
+  "hit": {
+   "date": "2026-11-29",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-29",
+    "id": 1226070,
+    "url": "https://patchwork.kernel.org/series/1226070/",
+    "version": 23
+   },
+   "match": "subject",
+   "now": {
+    "date": "2026-11-29",
+    "dts": null,
+    "match": "same",
+    "name": "net: phylink: introduce internal phylink PCS handling",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261129230558.612526-4-ansuelsmth@gmail.com",
+    "version": 23
+   },
+   "series": "net: pcs: Introduce support for fwnode PCS",
+   "state": "new",
+   "subject": "net: phylink: introduce internal phylink PCS handling",
+   "url": "https://lore.kernel.org/r/20261129230558.612526-4-ansuelsmth@gmail.com",
+   "version": 23,
+   "versions": [
+    23
+   ]
+  }
+ },
+ "399:net: phylink: keep and use mac supported_interfaces in phylink struct": {
+  "asked": "2026-12-03",
+  "hash": "db1975d6e3986ce80ea1f008a3b8cdf98e25eb18",
+  "hit": {
+   "date": "2026-11-29",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-29",
+    "id": 1226070,
+    "url": "https://patchwork.kernel.org/series/1226070/",
+    "version": 23
+   },
+   "match": "subject",
+   "now": {
+    "date": "2026-11-29",
+    "dts": null,
+    "match": "same",
+    "name": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261129230558.612526-3-ansuelsmth@gmail.com",
+    "version": 23
+   },
+   "series": "net: pcs: Introduce support for fwnode PCS",
+   "state": "new",
+   "subject": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
+   "url": "https://lore.kernel.org/r/20261129230558.612526-3-ansuelsmth@gmail.com",
+   "version": 23,
+   "versions": [
+    23
+   ]
+  }
+ },
+ "399:net: phylink: support late pcs provider attach": {
+  "asked": "2026-12-03",
+  "hash": "3c75e322d53b1bfb7e01ee762154a975f52b81ed",
+  "hit": {
+   "date": "2025-04-06",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-29",
+    "id": 1226070,
+    "url": "https://patchwork.kernel.org/series/1226070/",
+    "version": 23
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-29",
+    "dts": null,
+    "match": "subject",
+    "name": "net: phylink: support late PCS provider attach",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261129230558.612526-10-ansuelsmth@gmail.com",
+    "version": 23
+   },
+   "series": "net: pcs: Introduce support for fwnode PCS",
+   "state": "rfc",
+   "subject": "net: phylink: support late PCS provider attach",
+   "url": "https://lore.kernel.org/r/20250406221423.9723-8-ansuelsmth@gmail.com",
+   "version": 2,
+   "versions": [
+    2
+   ]
+  }
+ },
+ "399:net: phylink: track the pcs list owner": {
+  "asked": "2026-12-03",
+  "hash": "5c3c5ad2e0a43d9f92bae545b6d11d4d9f78d3b2",
+  "hit": null
+ },
+ "399:net: phylink: unregister the pcs notifier on destroy": {
+  "asked": "2026-12-03",
+  "hash": "0e02421a3e307344c0d3e8dc92c3f77acedd0028",
+  "hit": null
+ },
+ "399:net: sfp: fixup for oem sfp-2.5g-t(-r-rm) module": {
+  "asked": "2026-12-03",
+  "hash": "0bdddbd1a3127d1209ae25e00f1475f9d3ea34a2",
   "hit": null
  },
  "421:": {
@@ -6451,6 +6991,16 @@
  "62:update wifi patch on radxa cubie a5e": {
   "asked": "2026-12-02",
   "hash": "812c7d2f585ed075a9799bf98b6f49335132057b",
+  "hit": null
+ },
+ "62:usb: xhci-mtk: halt xhci controller on shutdown": {
+  "asked": "2026-12-03",
+  "hash": "9d06607215f241745e0314fb03fdab29d0076a87",
+  "hit": null
+ },
+ "62:usb: xhci-mtk: resume the controller before shutdown": {
+  "asked": "2026-12-03",
+  "hash": "044a453a12142bd6204000e7391fb37bdc383855",
   "hit": null
  },
  "92:": {

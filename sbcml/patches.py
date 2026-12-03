@@ -58,16 +58,17 @@ def read_patch(path: Path) -> dict | None:
     return parse_patch(path.read_text(errors="replace"), path.name)
 
 
-def read_patches(path: Path) -> list[dict]:
-    """Each patch in the file that touches a device tree. A file can hold a
-    whole series (`git format-patch --stdout`: Armbian's rk3576-npu-v14.patch
-    is 14 patches): each is followed on its own, under its own subject."""
+def read_patches(path: Path, kind: str = "dts") -> list[dict]:
+    """Each patch in the file that touches a device tree (kind "dts") or
+    anything else, drivers mostly (kind "driver"). A file can hold a whole
+    series (`git format-patch --stdout`: Armbian's rk3576-npu-v14.patch is
+    14 patches): each is followed on its own, under its own subject."""
     text = path.read_text(errors="replace")
     parts = re.split(r"(?m)^(?=From [0-9a-f]{40} )", text)
     parts = [x for x in parts if x.strip()] if len(parts) > 2 else [text]
     out = []
     for i, x in enumerate(parts, 1):
-        p = parse_patch(x, path.name if len(parts) == 1 else f"{path.name} ({i}/{len(parts)})")
+        p = parse_patch(x, path.name if len(parts) == 1 else f"{path.name} ({i}/{len(parts)})", kind)
         if p:
             out.append(p)
     return out
@@ -78,18 +79,23 @@ def all_files(text: str) -> set[str]:
     return set(re.findall(r"(?m)^\+\+\+ b/(\S+)", text))
 
 
-def parse_patch(text: str, name: str = "") -> dict | None:
+# what is not a driver change: device trees, their binding headers, docs
+NOT_DRIVER = (DTS, "include/dt-bindings/", "Documentation/")
+
+
+def parse_patch(text: str, name: str = "", kind: str = "dts") -> dict | None:
     msg = email.message_from_string(text.split("\n---\n", 1)[0] if "\n---\n" in text else text)
     subject = " ".join((msg.get("Subject") or "").split())
+    want = (lambda f: f.startswith(DTS)) if kind == "dts" else (lambda f: not f.startswith(NOT_DRIVER))
     if re.search(r"(?m)^diff --git ", text):
         parts = re.split(r"(?m)^(?=diff --git )", text)
-        dt_parts = [x for x in parts[1:] if x.startswith(f"diff --git a/{DTS}")]
+        dt_parts = [x for x in parts[1:] if (m := re.match(r"diff --git a/(\S+)", x)) and want(m.group(1))]
         files = sorted(set(re.findall(r"^diff --git a/(\S+) b/", "".join(dt_parts), re.M)))
         new = sorted(set(re.findall(r"^diff --git a/(\S+) b/\S+\nnew file mode", "".join(dt_parts), re.M)))
     else:
         # quilt (OpenWrt): each file starts at its --- line, the path on +++
         parts = re.split(r"(?m)^(?=--- (?:a/|/dev/null))", text)
-        dt_parts = [x for x in parts[1:] if re.search(rf"(?m)^\+\+\+ b/{re.escape(DTS)}", x)]
+        dt_parts = [x for x in parts[1:] if (m := re.search(r"(?m)^(?:\+\+\+|---) (?:[ab]/)(\S+)", x)) and want(m.group(1))]
         files = sorted(set(re.findall(r"(?m)^\+\+\+ b/(\S+)", "".join(dt_parts))))
         new = sorted(set(re.findall(r"(?m)^--- /dev/null\s*\n\+\+\+ b/(\S+)", "".join(dt_parts))))
     if not dt_parts:
@@ -177,9 +183,105 @@ def arrived(repo: Path, tags: list[str], p: dict, known: dict) -> tuple[str, boo
     return first, first == tags[0]
 
 
+# ------------------------------------------------- which list, which project --
+
+def maintainers(repo: Path, tag: str) -> list[dict]:
+    """MAINTAINERS at a release, section by section: its file patterns (F),
+    the ones it excludes (X), its lists (L) and patchwork (Q)."""
+    text = (_show(repo, tag, "MAINTAINERS") or b"").decode("utf-8", "replace")
+    out = []
+    for block in re.split(r"\n\s*\n", text):
+        sec: dict[str, list] = {"F": [], "X": [], "L": [], "Q": []}
+        for line in block.splitlines():
+            m = re.match(r"^([FXLQ]):\s*(\S+)", line)
+            if m:
+                sec[m.group(1)].append(m.group(2))
+        if sec["F"] and (sec["L"] or sec["Q"]):
+            out.append(sec)
+    return out
+
+
+def _covers(pattern: str, path: str) -> bool:
+    """MAINTAINERS' F: rules: a trailing / is a directory and all below it,
+    shell wildcards match within the path, else the file or directory."""
+    import fnmatch
+    if pattern.endswith("/"):
+        return path.startswith(pattern)
+    if any(c in pattern for c in "*?["):
+        return fnmatch.fnmatch(path, pattern) or fnmatch.fnmatch(path, pattern + "/*")
+    return path == pattern or path.startswith(pattern + "/")
+
+
+PW_PROJECTS = "https://patchwork.kernel.org/api/1.3/projects/?per_page=250"
+# lists whose patchwork project goes by another list's address
+PW_LIST_ALIAS = {"netdev@vger.kernel.org": "netdevbpf"}
+
+
+def pw_projects(cache: Path) -> dict[str, int]:
+    """patchwork.kernel.org's projects by list address and by name, read
+    once a month (cache/patchwork-projects.json)."""
+    path = cache / "patchwork-projects.json"
+    try:
+        have = json.loads(path.read_text())
+        if dt.date.fromisoformat(have["asked"]) > dt.date.today() - dt.timedelta(days=30):
+            return have["projects"]
+    except (OSError, ValueError, KeyError):
+        have = None
+    try:
+        items, url = [], PW_PROJECTS
+        while url:
+            with urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                items += json.load(r)
+                m = re.search(r'<([^>]+)>; rel="next"', r.headers.get("Link") or "")
+                url = m.group(1) if m else None
+    except Exception:  # noqa: BLE001 - patchwork down: the last list, or none
+        return have["projects"] if have else {}
+    projects = {p["list_email"].lower(): p["id"] for p in items if p.get("list_email")}
+    projects |= {"link:" + p["link_name"]: p["id"] for p in items}
+    path.write_text(json.dumps({"asked": dt.date.today().isoformat(), "projects": projects}, indent=1, sort_keys=True) + "\n")
+    return projects
+
+
+def projects_for(files: list[str], sections: list[dict], projects: dict[str, int], fallback: int | None) -> list[int]:
+    """The patchwork projects a change to these files is posted to, most
+    specific first: the MAINTAINERS sections covering them (the longest
+    pattern first), each its patchwork (Q) and its lists' projects (L); the
+    vendor's own project last. At most three."""
+    hits = []
+    for sec in sections:
+        # the catch-all section (F: *, LKML) says nothing about where
+        best = max((len(p) for p in sec["F"] if p != "*" for f in files if _covers(p, f)
+                    and not any(_covers(x, f) for x in sec["X"])), default=0)
+        if best:
+            hits.append((best, sec))
+    out: list[int] = []
+    for _, sec in sorted(hits, key=lambda h: -h[0]):
+        for q in sec["Q"]:
+            m = re.match(r"https?://patchwork\.kernel\.org/project/([^/]+)", q)
+            if m and (pid := projects.get("link:" + m.group(1))) and pid not in out:
+                out.append(pid)
+        for addr in sec["L"]:
+            addr = addr.lower()
+            if addr == "linux-kernel@vger.kernel.org":
+                continue  # LKML, which one patchwork project wrongly claims as its list
+            pid = projects.get("link:" + PW_LIST_ALIAS[addr]) if addr in PW_LIST_ALIAS else projects.get(addr)
+            if pid and pid not in out:
+                out.append(pid)
+    if fallback and fallback not in out:
+        out.append(fallback)
+    return out[:3]
+
+
 def _get(url: str):
     with urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
         return json.load(r)
+
+
+def _fresh(cache: dict, project: int, p: dict) -> bool:
+    """Whether on_patchwork would answer from its cache, asking nothing."""
+    got = cache.get(f"{project}:{p['key']}")
+    return bool(got) and dt.date.fromisoformat(got["asked"]) > dt.date.today() - dt.timedelta(days=7) \
+        and got.get("hash") == p.get("hash") and (not got.get("hit") or "versions" in got["hit"])
 
 
 def on_patchwork(project: int, p: dict, cache: dict) -> dict | None:
@@ -288,11 +390,29 @@ def counterpart(project: int, latest: dict, p: dict) -> dict | None:
             "match": how, "dts": _dts(detail.get("diff") or "")}
 
 
-def update(root: Path, cache: Path, armbian: Path, families: dict[str, set], tags: list[str]) -> dict:
-    """cache/armbian-patches.json: each mainline-based Armbian patch
-    directory of the families paired here, its device tree patches and where
-    each stands. Fails loudly when a directory armbian/build names is not
-    there or nothing parses, rather than publishing nothing."""
+DRIVER_BUDGET = 300  # new patchwork queries a run spends on driver patches (each can take several requests)
+
+
+def update_drivers(root: Path, cache: Path, armbian: Path, families: dict[str, set], tags: list[str]) -> dict:
+    """cache/armbian-driver-patches.json: the same directories' patches to
+    everything but device trees (drivers mostly), followed as the device
+    tree ones are, each on the lists MAINTAINERS names for its files. New
+    patchwork queries are shared out over runs (DRIVER_BUDGET a run); a
+    patch not asked yet says so."""
+    dirs = armbian_dirs(armbian, families)
+    out, total, nxt = follow(root, cache, armbian / "patch/kernel", dirs, tags, kind="driver", budget=DRIVER_BUDGET)
+    if not total:
+        raise RuntimeError("no Armbian driver patch parsed: armbian/build may have moved its patches")
+    data = {"armbian": subprocess.run(["git", "-C", str(armbian), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip(),
+            "release": tags[-1], "next": nxt,
+            "dirs": {d: {**v, "families": sorted(dirs[d]["families"])} for d, v in out.items()}}
+    (cache / "armbian-driver-patches.json").write_text(json.dumps(data, indent=1, sort_keys=True) + "\n")
+    return data
+
+
+def armbian_dirs(armbian: Path, families: dict[str, set]) -> dict[str, dict]:
+    """Each mainline-based Armbian patch directory of the families paired
+    here: {dir: {"vendor", "branches", "kernel", "families"}}."""
     from .armbian import family_branch, patch_dir
     from .build import vendor_kernel
     dirs: dict[str, dict] = {}
@@ -304,8 +424,10 @@ def update(root: Path, cache: Path, armbian: Path, families: dict[str, set], tag
                     continue  # no such branch, or a vendor (BSP) kernel
                 d = patch_dir(armbian, fam, br)
                 if d:
-                    rec = dirs.setdefault(d, {"vendor": vendor, "branches": set(), "kernel": fb.get("KERNEL_MAJOR_MINOR")})
+                    rec = dirs.setdefault(d, {"vendor": vendor, "branches": set(), "kernel": fb.get("KERNEL_MAJOR_MINOR"),
+                                              "families": set()})
                     rec["branches"].add(br)
+                    rec["families"].add(fam)
     # the patch directories only: armbian/build is a sparse checkout
     subprocess.run(["git", "-C", str(armbian), "sparse-checkout", "add", *[f"patch/kernel/{d}" for d in dirs]],
                    capture_output=True, timeout=1800)
@@ -316,6 +438,15 @@ def update(root: Path, cache: Path, armbian: Path, families: dict[str, set], tag
         raise RuntimeError(f"no Armbian patch directory found: {', '.join(missing)}")
     for d in missing:
         dirs.pop(d)
+    return dirs
+
+
+def update(root: Path, cache: Path, armbian: Path, families: dict[str, set], tags: list[str]) -> dict:
+    """cache/armbian-patches.json: each mainline-based Armbian patch
+    directory of the families paired here, its device tree patches and where
+    each stands. Fails loudly when a directory armbian/build names is not
+    there or nothing parses, rather than publishing nothing."""
+    dirs = armbian_dirs(armbian, families)
     out, total, nxt = follow(root, cache, armbian / "patch/kernel", dirs, tags)
     if not total:
         raise RuntimeError("no Armbian device tree patch parsed: armbian/build may have moved its patches")
@@ -325,7 +456,8 @@ def update(root: Path, cache: Path, armbian: Path, families: dict[str, set], tag
     return data
 
 
-def follow(root: Path, cache: Path, base: Path, dirs: dict[str, dict], tags: list[str]) -> tuple[dict, int, str | None]:
+def follow(root: Path, cache: Path, base: Path, dirs: dict[str, dict], tags: list[str],
+           kind: str = "dts", budget: int | None = None) -> tuple[dict, int, str | None]:
     """Each device tree patch of each directory (relative to base) and where
     it stands. dirs: {dir: {"vendor", "branches", "kernel"}}. Shared by
     Armbian's patches and OpenWrt's; patchwork's answers kept in
@@ -338,6 +470,9 @@ def follow(root: Path, cache: Path, base: Path, dirs: dict[str, dict], tags: lis
         pw = json.loads(pw_path.read_text())
     except (OSError, ValueError):
         pw = {}
+    if kind != "dts":
+        sections = maintainers(repo, tags[-1])
+        pw_ids = pw_projects(cache)
     arr_path = cache / "patch-arrival.json"
     try:
         arr = json.loads(arr_path.read_text())
@@ -346,7 +481,7 @@ def follow(root: Path, cache: Path, base: Path, dirs: dict[str, dict], tags: lis
     out, total = {}, 0
     for d, info in sorted(dirs.items()):
         items = []
-        for f, p in ((f, p) for f in sorted((base / d).rglob("*.patch")) for p in read_patches(f)):
+        for f, p in ((f, p) for f in sorted((base / d).rglob("*.patch")) for p in read_patches(f, kind)):
             if (how := in_tree(repo, tags[-1], p)):
                 st = {"where": "release", "tag": tags[-1], "how": how}
                 if how == "same":
@@ -354,12 +489,25 @@ def follow(root: Path, cache: Path, base: Path, dirs: dict[str, dict], tags: lis
             elif nxt and (how := in_tree(repo, nxt, p)):
                 st = {"where": "next", "tag": nxt, "how": how}
             else:
-                try:
-                    hit = on_patchwork(PROJECTS.get(info["vendor"], 62), p, pw)
-                except Exception as ex:  # noqa: BLE001 - patchwork down: say nothing about the list this run
-                    warn(f"patchwork not asked ({type(ex).__name__}: {ex})")
-                    hit = None
-                st = {"where": "list", **hit} if hit else {"where": "none"}
+                vendor_pw = PROJECTS.get(info["vendor"], 62)
+                # a device tree patch goes to the vendor's list; a driver
+                # patch to its subsystem's, as MAINTAINERS says
+                cands = [vendor_pw] if kind == "dts" else projects_for(p["files"], sections, pw_ids, vendor_pw)
+                hit, unasked = None, False
+                for proj in cands:
+                    if budget is not None and not _fresh(pw, proj, p):
+                        if budget <= 0:
+                            unasked = True  # over this run's share of queries: asked on a later run
+                            break
+                        budget -= 1
+                    try:
+                        hit = on_patchwork(proj, p, pw)
+                    except Exception as ex:  # noqa: BLE001 - patchwork down: say nothing about the list this run
+                        warn(f"patchwork not asked ({type(ex).__name__}: {ex})")
+                        hit = None
+                    if hit:
+                        break
+                st = {"where": "list", **hit} if hit else {"where": "unasked" if unasked else "none"}
                 # the list's own version of it (newest first) may be in
                 # mainline or linux-next where Armbian's copy no longer applies
                 for c in ((hit.get("now") or {}), hit) if hit else ():
@@ -379,7 +527,8 @@ def follow(root: Path, cache: Path, base: Path, dirs: dict[str, dict], tags: lis
             if isinstance(st.get("now"), dict):
                 st["now"] = {k: v for k, v in st["now"].items() if k != "dts"}
             items.append({"file": str(f.relative_to(base / d)) + p["file"].removeprefix(f.name), "subject": p["subject"],
-                          "files": [x.removeprefix(DTS) for x in p["files"]], "status": st})
+                          "files": [x.removeprefix(DTS) for x in p["files"]],
+                          **({"new": [x.removeprefix(DTS) for x in p["new"]]} if p.get("new") else {}), "status": st})
         total += len(items)
         out[d] = {"vendor": info["vendor"], "branches": sorted(info["branches"]), "kernel": info["kernel"], "patches": items}
     pw_path.write_text(json.dumps(pw, indent=1, sort_keys=True) + "\n")

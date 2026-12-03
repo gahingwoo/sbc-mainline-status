@@ -73,11 +73,15 @@ T = {
         "opt": "OpenWrt's device tree patches", "opt_cols": ["Patch", "OpenWrt", "Where it stands"],
         "opt_note": "Patches OpenWrt's targets apply to the device tree files this board uses (openwrt {rev}, target/linux/<target>/patches-<kernel>), and where each stands, as each source states it, in the same way as Armbian's above.",
         "pt": "Armbian's device tree patches",
+        "dpt": "Armbian's driver patches",
+        "dpt_note": "Patches Armbian's mainline-based kernels for this board apply to the source of drivers this board's mainline tree uses (armbian/build {rev}), grouped by the driver's directory, and where each stands as each source states it: in a mainline release, in linux-next, on the lists MAINTAINERS names for its files (patchwork), or in Armbian only.",
+        "dpt_count": {"release": "{n} in mainline", "next": "{n} in linux-next", "list": "{n} on the lists", "unasked": "{n} not asked yet", "none": "{n} in Armbian only"},
+        "pt_unasked": "Not looked up on the lists yet; a later update will",
         "pt_note": "Patches Armbian's mainline-based kernels apply to the device tree files this board uses (armbian/build {rev}), and where each stands, as each source states it: in a mainline release when its change is already in that release's files, in linux-next likewise, on a mailing list when patchwork.kernel.org has the same patch (same content, else same subject), shown at the series' newest version, and merged when the list's version is in mainline or linux-next; otherwise only in Armbian. Nothing here says whether a patch will be merged.",
         "pt_cols": ["Patch", "Armbian", "Where it stands"],
         "pt_release": "Merged in mainline {tag}", "pt_release_list": "Merged in mainline {tag} (as posted in v{v})",
-        "pt_since": "since {tag}", "pt_since_earlier": "{tag} or earlier", "pt_next_list": "Merged in linux-next ({tag}, as posted in v{v})", "pt_release_file": "Mainline {tag} has this file, in another form",
-        "pt_next": "Merged in linux-next ({tag})", "pt_next_file": "linux-next ({tag}) has this file, in another form",
+        "pt_since": "since {tag}", "pt_since_earlier": "{tag} or earlier", "pt_next_list": "Merged in linux-next ({tag}, as posted in v{v})", "pt_release_file": "Mainline {tag} has a file it adds, in another form",
+        "pt_next": "Merged in linux-next ({tag})", "pt_next_file": "linux-next ({tag}) has a file it adds, in another form",
         "pt_list": "On the list: v{v}, patchwork state {state}, last activity {date}", "pt_none": "Only in Armbian", "opt_none": "Only in OpenWrt",
         "pt_reworded": "posted under the subject “{s}”", "pt_carried": "the copy carried here {mine}",
         "pt_files": "in v{v} the patch touching the same files is “{s}”; the copy carried here {mine}",
@@ -224,6 +228,9 @@ T = {
         "feed_title": "{model}: mainline Linux and Armbian", "feed_desc": "Changes to what mainline Linux describes for this board, release by release, and to Armbian's kernels for it.",
         "feed_level": "{feature}: {level}", "feed_kernel": "Armbian {branch}: Linux {kernel}", "feed_kernel_gone": "Armbian {branch}: no longer built", "feed_day": "Changes on {date}",
         "feed_release": "Linux {tag}", "feed_added": "In mainline from {tag}", "subscribe": "Follow (RSS)",
+        "badge_says_covers": "Says: mainline {tag} covers Armbian (every feature Armbian describes for this board, mainline describes too).",
+        "badge_says_missing": "Says: mainline {tag} lacks {n} that Armbian describes ({items}).",
+        "badge_says_since": "Says: in mainline since {since} (Armbian has no vendor kernel to compare with).",
         "badge_note": "For the board's README or wiki: it says whether mainline describes everything Armbian does for this board (or what it lacks), and updates with each release. Where Armbian has no vendor kernel to compare with, it says which release the board arrived in.",
         "badge_alt": "{model} in mainline Linux", "vs_no_tree": "Armbian {branches}: its kernel package has no device tree for this board, so there is nothing to compare.", "vs_na": "not comparable", "vs_na_title": "The vendor tree has no node where mainline has one: it is written another way, so this says nothing either way", "why_link": "Why: go to the reason",
         "vs_partial": "Why Partial or not comparable", "vs_partial_note": "For each Armbian cell marked Partial, the node the feature needs that this branch's device tree leaves out or disables, or that no driver in its kernel claims. On edge and current, mainline-based kernels, that is a real gap in the tree. On a vendor kernel it only says the mainline description does not fit: vendor trees are written another way, so the hardware may well work there. Not comparable: mainline has the feature's node and the vendor tree has nothing at that place; the reason names the node and where mainline has it, so it can be looked for.",
@@ -242,7 +249,8 @@ T = {
         "yes": "Yes", "no": "No", "drv_since": "Since {tag}", "drv_id": "Matched by chip ID", "drv_none": "No driver in mainline", "drv_bus": "Bound by its bus ID (USB, PCI, SDIO)",
         "soc_support_note": "For each feature: the first release whose SoC device tree has its node, the first release in which a driver claims that node (counted from when the node exists), and how many boards describe it in {tag}.",
         "col_soc_dt": "In SoC device tree", "col_driver": "Driver matches", "col_boards_desc": "Boards describing it",
-        "col_first_board": "First board", "not_yet": "Not yet", "or_earlier": "{tag} or earlier", "board_level": "Board level",
+        "col_first_board": "First board", "not_yet": "Not yet", "or_earlier": "{tag} or earlier",
+        "since_scan_note": "Features are followed release by release from {first}, the first release scanned, so “{first} or earlier” means the feature was already described then; it may go back further. The board's own tree is followed through every release, which is how it is known to be in mainline since {board}.", "board_level": "Board level",
         "matrix_cells_note": "A cell gives the release in which that board's feature was first described; Partial and Not enabled are as of {tag}.",
         "soc_note": "Every board with this SoC, at mainline {tag}. Described means the device tree enables the feature and a driver claims it, not that it works.",
         "on_this_page": "On this page", "toggle_jump": "On this page",
@@ -342,11 +350,15 @@ T = {
         "opt": "OpenWrt 的设备树补丁", "opt_cols": ["补丁", "OpenWrt", "现在在哪里"],
         "opt_note": "OpenWrt 各平台给这块板子用到的设备树文件打的补丁（openwrt {rev}，target/linux/<平台>/patches-<内核版本>），以及每个补丁现在在哪里，判定方式和上面的 Armbian 一样，照各来源的说法。",
         "pt": "Armbian 的设备树补丁",
+        "dpt": "Armbian 的驱动补丁",
+        "dpt_note": "Armbian 给这块板子的主线内核打的、改动这块板子主线设备树用到的驱动源码的补丁（armbian/build {rev}），按驱动目录分组，以及每个补丁现在在哪里，照各来源的说法：已合入主线、在 linux-next、在 MAINTAINERS 为这些文件指定的邮件列表上（patchwork），或只在 Armbian 里。",
+        "dpt_count": {"release": "{n} 个已合入主线", "next": "{n} 个在 linux-next", "list": "{n} 个在邮件列表上", "unasked": "{n} 个还没查", "none": "{n} 个只在 Armbian 里"},
+        "pt_unasked": "还没去邮件列表查，之后的更新会查",
         "pt_note": "Armbian 基于主线的内核给这块板子用到的设备树文件打的补丁（armbian/build {rev}），以及每个补丁现在在哪里，照各来源的说法：改动已经在某个正式版的文件里，就写在主线那个版本；在 linux-next 里同理；patchwork.kernel.org 上有这个补丁（先按内容，再按标题），就写在邮件列表上，显示系列最新一版；列表上的版本已经进了主线或 linux-next，就写已合入；都没有就是只在 Armbian 里。这里不判断补丁会不会被合并。",
         "pt_cols": ["补丁", "Armbian", "现在在哪里"],
         "pt_release": "已合入主线 {tag}", "pt_release_list": "已合入主线 {tag}（列表上 v{v} 的版本）",
-        "pt_since": "{tag} 起", "pt_since_earlier": "{tag} 或更早", "pt_next_list": "已合入 linux-next（{tag}，列表上 v{v} 的版本）", "pt_release_file": "主线 {tag} 有这个文件，内容不同",
-        "pt_next": "已合入 linux-next（{tag}）", "pt_next_file": "linux-next（{tag}）有这个文件，内容不同",
+        "pt_since": "{tag} 起", "pt_since_earlier": "{tag} 或更早", "pt_next_list": "已合入 linux-next（{tag}，列表上 v{v} 的版本）", "pt_release_file": "主线 {tag} 有它新加的文件，内容不同",
+        "pt_next": "已合入 linux-next（{tag}）", "pt_next_file": "linux-next（{tag}）有它新加的文件，内容不同",
         "pt_list": "在邮件列表上：v{v}，patchwork 状态 {state}，最后活动 {date}", "pt_none": "只在 Armbian 里", "opt_none": "只在 OpenWrt 里",
         "pt_reworded": "列表上的标题是“{s}”", "pt_carried": "这里带的{mine}",
         "pt_files": "v{v} 里改动同样文件的是“{s}”；这里带的{mine}",
@@ -493,6 +505,9 @@ T = {
         "feed_title": "{model}：主线 Linux 和 Armbian", "feed_desc": "主线 Linux 对这块板子的描述按版本的变化，以及 Armbian 内核的变化。",
         "feed_level": "{feature}：{level}", "feed_kernel": "Armbian {branch}：Linux {kernel}", "feed_kernel_gone": "Armbian {branch}：不再构建", "feed_day": "{date} 的变化",
         "feed_release": "Linux {tag}", "feed_added": "{tag} 起进入主线", "subscribe": "订阅更新 (RSS)",
+        "badge_says_covers": "显示的是：主线 {tag} 覆盖 Armbian（Armbian 为这块板描述的功能，主线全都描述了）。",
+        "badge_says_missing": "显示的是：主线 {tag} 比 Armbian 少 {n} 项（{items}）。",
+        "badge_says_since": "显示的是：{since} 起在主线里（Armbian 没有 vendor 内核可以对照）。",
         "badge_note": "可以贴到板子的 README 或 wiki 里：显示主线是否覆盖了 Armbian 为这块板描述的功能（或还差几项），随每个版本自动更新。Armbian 没有 vendor 内核可以对照时，显示板子从哪个版本进入主线。",
         "badge_alt": "{model} 的主线 Linux 支持", "vs_no_tree": "Armbian {branches}：内核包里没有这块板子的设备树，所以没有可对比的。", "vs_na": "无法对比", "vs_na_title": "主线有这个节点，vendor 设备树里没有：它的写法不同，所以说明不了有没有这个功能", "why_link": "原因：跳到下面的说明",
         "vs_partial": "为什么是部分或无法对比", "vs_partial_note": "Armbian 每个标为部分的格子：这个功能需要的节点，在这个分支的设备树里没有或没启用，或者它的内核里没有驱动匹配。edge 和 current 是基于主线的内核，这是设备树里真实的缺口；vendor 内核只说明主线的描述方式对不上，vendor 设备树的写法不同，硬件在那边很可能是能用的。无法对比：主线有这个功能的节点，vendor 设备树在对应位置什么也没有；原因里写出缺的节点和它在主线里的路径，可以自己去找。",
@@ -511,7 +526,8 @@ T = {
         "yes": "是", "no": "否", "drv_since": "{tag} 起", "drv_id": "按芯片 ID 匹配", "drv_none": "主线里没有驱动", "drv_bus": "靠总线 ID 匹配（USB、PCI、SDIO）",
         "soc_support_note": "每个功能：SoC 设备树从哪个版本开始有它的节点，驱动从哪个版本开始匹配这个节点（从节点出现时算起），以及 {tag} 里有多少块板子描述了它。",
         "col_soc_dt": "进入 SoC 设备树", "col_driver": "驱动匹配", "col_boards_desc": "描述了它的板子",
-        "col_first_board": "最早的板子", "not_yet": "还没有", "or_earlier": "{tag} 或更早", "board_level": "板级",
+        "col_first_board": "最早的板子", "not_yet": "还没有", "or_earlier": "{tag} 或更早",
+        "since_scan_note": "功能是从 {first} 开始逐个版本扫描的（之前的版本没扫），所以“{first} 或更早”是说那时已经描述了，实际可能更早。板子本身的设备树文件查了所有版本的历史，所以知道它从 {board} 起就在主线里。", "board_level": "板级",
         "matrix_cells_note": "格子里是这块板子的这个功能从哪个版本开始已描述；部分和未启用指 {tag} 的状态。",
         "soc_note": "这个 SoC 的所有板子在主线 {tag} 的状态。已描述指设备树启用了这个功能且有驱动匹配，不代表能用。",
         "on_this_page": "本页内容", "toggle_jump": "本页内容",
@@ -791,6 +807,11 @@ class Site:
         self.report_url = report_url
         self.tag = data["sources"]["latest_tag"]
         self.assets = {}
+        # Armbian's driver patches per board, kept apart from boards.json
+        try:
+            self.dp = json.loads((self.root_data / "driver-patches.json").read_text())
+        except (OSError, ValueError):
+            self.dp = {}
 
     def soc_vendor(self, soc: str) -> str:
         for b in self.d["boards"]:
@@ -1498,7 +1519,14 @@ class Site:
               f'<th class="pf-v6-c-table__th pf-m-fit-content nowrap-md" scope="col">{e(t["col_from"])}</th>'
               f'<th class="pf-v6-c-table__th" scope="col">{e(t["col_history"])}</th>'
               f'<th class="pf-v6-c-table__th pf-m-fit-content" scope="col"><span class="pf-v6-screen-reader">{e(t["report_row"])}</span></th>')
-        matrix = (f'<p class="card-note">{e(t["matrix_note"])}</p>'
+        # a feature "v6.1 or earlier" on a board in mainline since v4.19 is
+        # not a contradiction: features are followed from the first scanned
+        # release, the board's own tree back through the release history
+        first = self.d["sources"]["kernel_tags"][0]
+        early = b.get("first_tag_exact") and b.get("first_tag") and b["first_tag"] != first \
+            and any(st.get("since") == first for st in b["features"].values())
+        since_note = f'<p class="card-note">{e(t["since_scan_note"].format(first=first, board=b["first_tag"]))}</p>' if early else ""
+        matrix = (f'<p class="card-note">{e(t["matrix_note"])}</p>{since_note}'
                   f'<table class="pf-v6-c-table pf-m-compact pf-m-grid-md feature-table" aria-label="{e(t["features"])}">'
                   f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr">{th}</tr></thead>'
                   f'<tbody class="pf-v6-c-table__tbody">{"".join(rows)}</tbody></table>')
@@ -1721,7 +1749,8 @@ class Site:
         badge_url = f"{SITE_URL}badge/{b['id']}.svg"
         md = f"[![{t['badge_alt'].format(model=b['model'] or b['id'])}]({badge_url})]({page_url})"
         badge = (f'<p class="card-note">{e(t["badge_note"])}</p>'
-                 f'<p><img src="{e(self.up(lang, rel))}badge/{e(b["id"])}.svg" alt="{e(t["badge_alt"].format(model=b["model"] or b["id"]))}"></p>'
+                 f'<p class="badge-row"><img src="{e(self.up(lang, rel))}badge/{e(b["id"])}.svg" alt="{e(self.badge_result(lang, b))}">'
+                 f'<span>{e(self.badge_result(lang, b))}</span></p>'
                  f'<pre class="badge-code"><code>{e(md)}</code></pre>')
         if notes:
             body += self.card("notes", t["notes"], f'<p class="card-note">{e(t["partial_notes"].format(tag=self.tag))}</p>{self.kv_targets(notes)}')
@@ -1744,6 +1773,10 @@ class Site:
         if pc:
             body += self.card("patches", t["pt"], pc, str(len(b["patches"])))
             rail_items.append(("patches", t["pt"]))
+        dpc = self.patch_card(lang, b, "driver_patches")
+        if dpc:
+            body += self.card("driver-patches", t["dpt"], dpc, str(len(self.dp["boards"][b["id"]])))
+            rail_items.append(("driver-patches", t["dpt"]))
         opc = self.patch_card(lang, b, "openwrt_patches")
         if opc:
             body += self.card("openwrt-patches", t["opt"], opc, str(len(b["openwrt_patches"])))
@@ -1974,6 +2007,17 @@ class Site:
             rows.append((t["io_rows"][k], f'<span title="{e(nodes)}">{v}</span>' if nodes else v))
         return f'<p class="card-note">{e(t["io_note"].format(tag=self.tag))}</p>' + self.kv(rows)
 
+    def badge_result(self, lang: str, b: dict) -> str:
+        """What the badge says, written out for the page beside it."""
+        t, c = T[lang], b.get("coverage") or {}
+        if c.get("state") == "covers":
+            return t["badge_says_covers"].format(tag=self.tag)
+        if c.get("state") == "missing":
+            names = {f["id"]: fname(f, lang) for f in self.d["features"][b["soc_family"]]}
+            return t["badge_says_missing"].format(tag=self.tag, n=len(c["missing"]),
+                                                 items=t["list_sep"].join(names.get(m["feature"], m["feature"]) for m in c["missing"]))
+        return t["badge_says_since"].format(tag=self.tag, since=self.since(lang, b["first_tag"], b.get("first_tag_exact")))
+
     def badge_md(self, lang: str, b: dict) -> str:
         """The Markdown a README pastes: the badge, linking to the board's page."""
         alt = T[lang]["badge_alt"].format(model=b["model"] or b["id"])
@@ -2077,13 +2121,17 @@ class Site:
         """A distribution's device tree patches for this board's files and
         where each stands (patches.py): Armbian's (key "patches") or
         OpenWrt's ("openwrt_patches")."""
-        t, ps = T[lang], b.get(key) or []
+        t = T[lang]
+        drv = key == "driver_patches"
+        ps = (self.dp.get("boards", {}).get(b["id"]) if drv else b.get(key)) or []
         ow = key == "openwrt_patches"
         if not ps:
             return ""
-        order = {"release": 0, "next": 1, "list": 2, "none": 3}
+        order = {"release": 0, "next": 1, "list": 2, "unasked": 3, "none": 4}
 
-        def status(st, p_subject, p_files=()):
+        def status(st, p_subject, p_files=(), p_new=()):
+            # a driver patch names whole paths; a device tree one, paths under arch/arm64/boot/dts
+            full = (lambda f: f) if drv else (lambda f: f"arch/arm64/boot/dts/{f}")
             w = st.get("where")
 
             def link(text, url):
@@ -2096,13 +2144,14 @@ class Site:
                     return link(t["pt_" + w + "_list"].format(tag=st["tag"], v=st.get("version") or 1), st.get("url"))
                 repo = NEXT_GIT if w == "next" else MAINLINE_GIT
                 ref = st.get("_ref") or st["tag"]
-                if st.get("how") == "file":  # the file as that tree has it
-                    url = f'{repo}/tree/arch/arm64/boot/dts/{p_files[0]}?h={ref}' if p_files else None
+                if st.get("how") == "file":  # a file the patch adds, as that tree has it
+                    added = list(p_new) or list(p_files)
+                    url = f'{repo}/tree/{full(added[0])}?h={ref}' if added else None
                     return link(t[f"pt_{w}_file"].format(tag=st["tag"]), url)
                 # the commits to the patch's file up to that tag, this one near
                 # the top (a search of the whole log by title takes git.kernel.org
                 # most of a minute: browsers give up)
-                url = f'{repo}/log/arch/arm64/boot/dts/{p_files[0]}?h={ref}' if p_files else None
+                url = f'{repo}/log/{full(p_files[0])}?h={ref}' if p_files else None
                 return link(t[f"pt_{w}"].format(tag=st["tag"]), url)
             if w == "list":
                 # first line: where the patch stands now, in the series' newest
@@ -2128,9 +2177,11 @@ class Site:
                 if note and url is None and now and st.get("url") and now.get("version") not in vs:
                     url = st["url"]  # the copy carried here, on the list
                 return out + (f'<span class="meta">{link(note, url)}</span>' if note else "")
+            if w == "unasked":
+                return e(t["pt_unasked"])
             return e(t["opt_none" if ow else "pt_none"])
 
-        meta = self.d.get("openwrt_patches_meta" if ow else "patches_meta") or {}
+        meta = (self.dp.get("meta") if drv else self.d.get("openwrt_patches_meta" if ow else "patches_meta")) or {}
         rev = meta.get("openwrt" if ow else "armbian") or ""
 
         def name(p):
@@ -2142,17 +2193,32 @@ class Site:
                 return text
             url = (OPENWRT_BLOB if ow else ARMBIAN_BLOB).format(rev=rev, path=f'{p["dir"]}/{f}')
             return f'<a href="{e(url)}">{text}</a>'
-        rows = "".join(
-            f'<tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" data-label="{e(t["pt_cols"][0])}">{name(p)}</td>'
-            f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["pt_cols"][1])}">{"<br>".join(f'<span class="nowrap">{e(x)}</span>' for x in p["branches"])}</td>'
-            f'<td class="pf-v6-c-table__td" data-label="{e(t["pt_cols"][2])}">{status(p["status"], p["subject"], p.get("files") or ())}</td></tr>'
-            for p in sorted(ps, key=lambda p: (order.get(p["status"].get("where"), 9), (p["subject"] or p.get("file") or "").lower())))
+        def rows(ps):
+            return "".join(
+                f'<tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" data-label="{e(t["pt_cols"][0])}">{name(p)}</td>'
+                f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["pt_cols"][1])}">{"<br>".join(f'<span class="nowrap">{e(x)}</span>' for x in p["branches"])}</td>'
+                f'<td class="pf-v6-c-table__td" data-label="{e(t["pt_cols"][2])}">{status(p["status"], p["subject"], p.get("files") or (), p.get("new") or ())}</td></tr>'
+                for p in sorted(ps, key=lambda p: (order.get(p["status"].get("where"), 9), (p["subject"] or p.get("file") or "").lower())))
         cols = t["opt_cols"] if ow else t["pt_cols"]
         th = "".join(f'<th class="pf-v6-c-table__th" scope="col">{e(c)}</th>' for c in cols)
-        return (f'<p class="card-note">{e(t["opt_note" if ow else "pt_note"].format(rev=rev))}</p>'
-                f'<table class="pf-v6-c-table pf-m-compact pf-m-grid-md" aria-label="{e(t["opt" if ow else "pt"])}">'
-                f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr">{th}</tr></thead>'
-                f'<tbody class="pf-v6-c-table__tbody">{rows}</tbody></table>')
+
+        def table(ps, label):
+            return (f'<table class="pf-v6-c-table pf-m-compact pf-m-grid-md" aria-label="{e(label)}">'
+                    f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr">{th}</tr></thead>'
+                    f'<tbody class="pf-v6-c-table__tbody">{rows(ps)}</tbody></table>')
+        if not drv:
+            return f'<p class="card-note">{e(t["opt_note" if ow else "pt_note"].format(rev=rev))}</p>' + table(ps, t["opt" if ow else "pt"])
+        # driver patches: one fold per driver directory, its counts on the fold
+        groups: dict[str, list] = {}
+        for p in ps:
+            groups.setdefault(p.get("group") or "", []).append(p)
+        out = f'<p class="card-note">{e(t["dpt_note"].format(rev=rev))}</p>'
+        for g, gp in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+            n = {w: sum(1 for p in gp if p["status"].get("where") == w) for w in order}
+            counts = t["list_sep"].join(t["dpt_count"][w].format(n=n[w]) for w in order if n[w])
+            out += (f'<details class="dp-group"><summary><code>{e(g)}</code><span class="meta">{e(counts)}</span></summary>'
+                    + table(gp, g) + '</details>')
+        return out
 
     def board_spec(self, b: dict) -> dict:
         return ((self.d.get("soc_spec") or {}).get("socs", {}).get(b["soc_family"]) or {}).get(b["soc"]) or {}

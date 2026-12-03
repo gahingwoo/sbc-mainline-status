@@ -25,3 +25,25 @@ class PatchworkHash(unittest.TestCase):
         b = a.replace("@@ -10,3 +10,4 @@ node {", "@@ -99,3 +99,4 @@").replace("Subject: [PATCH] x", "Subject: [PATCH v2] y").replace("2.43.0", "2.50.1")
         self.assertEqual(pw_hash(a), pw_hash(b))
         self.assertNotEqual(pw_hash(a), pw_hash(a.replace("+b", "+c")))
+
+
+class DriverPatches(unittest.TestCase):
+    def test_parse_driver_part(self):
+        from sbcml.patches import parse_patch
+        text = ("Subject: [PATCH] accel/rocket: x\n\n---\n"
+                "diff --git a/drivers/accel/rocket/rocket_core.c b/drivers/accel/rocket/rocket_core.c\n--- a/x\n+++ b/x\n@@ -1 +1 @@\n-a\n+b\n"
+                "diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n--- a/y\n+++ b/y\n@@ -1 +1 @@\n-a\n+b\n")
+        self.assertEqual(parse_patch(text, "x.patch", "driver")["files"], ["drivers/accel/rocket/rocket_core.c"])
+        self.assertEqual(parse_patch(text, "x.patch")["files"], ["arch/arm64/boot/dts/rockchip/rk3576.dtsi"])
+
+    def test_projects_from_maintainers(self):
+        from sbcml.patches import _covers, projects_for
+        self.assertTrue(_covers("drivers/accel/", "drivers/accel/rocket/rocket_core.c"))
+        self.assertTrue(_covers("drivers/*/rockchip*", "drivers/phy/rockchip-x.c"))
+        self.assertFalse(_covers("drivers/acc", "drivers/accel/x.c"))
+        secs = [{"F": ["*"], "X": [], "L": ["linux-kernel@vger.kernel.org"], "Q": []},
+                {"F": ["drivers/accel/"], "X": [], "L": ["dri-devel@lists.freedesktop.org"], "Q": []},
+                {"F": ["drivers/accel/rocket/"], "X": [], "L": [], "Q": ["https://patchwork.kernel.org/project/rocket/list/"]}]
+        projects = {"dri-devel@lists.freedesktop.org": 21, "link:rocket": 7, "linux-kernel@vger.kernel.org": 15}
+        # the most specific section first, LKML never, the vendor's last
+        self.assertEqual(projects_for(["drivers/accel/rocket/rocket_core.c"], secs, projects, 131), [7, 21, 131])
