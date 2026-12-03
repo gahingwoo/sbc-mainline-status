@@ -1,5 +1,5 @@
 {
- "armbian": "4c5a184",
+ "armbian": "6c3fd66",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -10307,6 +10307,16 @@
      "subject": "drm/rockchip: dw_hdmi_qp: Do not send HPD events for all connectors"
     },
     {
+     "file": "rockchip-inno-usb2-keep-peripheral-phy-active-on-dcp.patch",
+     "files": [
+      "drivers/phy/rockchip/phy-rockchip-inno-usb2.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "phy: rockchip-inno-usb2: keep the peripheral PHY active on DCP"
+    },
+    {
      "file": "temporary-workaround-dma-reset.patch",
      "files": [
       "drivers/net/ethernet/stmicro/stmmac/stmmac_main.c"
@@ -14300,6 +14310,16 @@
       "where": "none"
      },
      "subject": "RFC: drm/panthor: Do not set clk rate when device is suspended"
+    },
+    {
+     "file": "rockchip-inno-usb2-keep-peripheral-phy-active-on-dcp.patch",
+     "files": [
+      "drivers/phy/rockchip/phy-rockchip-inno-usb2.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "phy: rockchip-inno-usb2: keep the peripheral PHY active on DCP"
     },
     {
      "file": "temporary-workaround-dma-reset.patch",

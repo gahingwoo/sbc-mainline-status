@@ -544,7 +544,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-03T06:26:47+00:00",
+ "generated": "2026-12-03T07:58:06+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -572,7 +572,7 @@
    "v7.3"
   ],
   "latest_tag": "v7.3",
-  "armbian_build": "4c5a184 2026-12-03",
+  "armbian_build": "6c3fd66 2026-12-03",
   "armbian_apt": "apt.armbian.com apt-noble-Packages.gz"
  },
  "levels": {
@@ -13056,8 +13056,8 @@
     "soc_dt": null,
     "driver": null,
     "boards": 5,
-    "described": 5,
-    "first_board": "v6.1"
+    "described": 0,
+    "first_board": null
    },
    "thermal": {
     "soc_dt": "v6.1",
@@ -13191,7 +13191,7 @@
     "soc_dt": null,
     "driver": null,
     "boards": 16,
-    "described": 16,
+    "described": 7,
     "first_board": "v6.1"
    },
    "thermal": {
@@ -16207,8 +16207,8 @@
     "soc_dt": null,
     "driver": null,
     "boards": 7,
-    "described": 7,
-    "first_board": "v6.11"
+    "described": 2,
+    "first_board": "v6.18"
    },
    "thermal": {
     "soc_dt": "v6.1",
@@ -16481,7 +16481,7 @@
     "soc_dt": null,
     "driver": null,
     "boards": 4,
-    "described": 4,
+    "described": 3,
     "first_board": "v6.1"
    },
    "thermal": {
@@ -16546,7 +16546,7 @@
     "soc_dt": null,
     "driver": null,
     "boards": 3,
-    "described": 3,
+    "described": 2,
     "first_board": "v6.1"
    },
    "thermal": {
@@ -20246,7 +20246,7 @@
     "soc_dt": null,
     "driver": null,
     "boards": 2,
-    "described": 2,
+    "described": 1,
     "first_board": "v6.16"
    },
    "adc": {
@@ -20408,7 +20408,7 @@
     "soc_dt": null,
     "driver": null,
     "boards": 2,
-    "described": 2,
+    "described": 1,
     "first_board": "v7.2"
    },
    "adc": {
@@ -21588,7 +21588,7 @@
     "soc_dt": null,
     "driver": null,
     "boards": 12,
-    "described": 12,
+    "described": 2,
     "first_board": "v6.1"
    },
    "thermal": {
@@ -25024,7 +25024,7 @@
   "Mali-G925": "mesa-26.3.0"
  },
  "soc_spec": {
-  "code": "119928c431cf",
+  "code": "d49001ce0864",
   "socs": {
    "a1": {
     "a1": {
@@ -44260,7 +44260,7 @@
   ]
  },
  "patches_meta": {
-  "armbian": "4c5a184",
+  "armbian": "6c3fd66",
   "openwrt": null,
   "release": "v7.3",
   "next": "next-20261202"
@@ -44543,10 +44543,6 @@
     {
      "board": "rk3588-rock-5-itx",
      "feature": "npu"
-    },
-    {
-     "board": "meson-s4-s805x2-aq222",
-     "feature": "rtc"
     },
     {
      "board": "meson-s4-s905y4-khadas-vim1s",
@@ -45644,10 +45640,6 @@
     {
      "board": "rk3588-friendlyelec-cm3588-nas",
      "feature": "hdmi_rx"
-    },
-    {
-     "board": "s32g274a-evb",
-     "feature": "rtc"
     },
     {
      "board": "qcs9100-ride-r3",
@@ -47245,34 +47237,6 @@
     {
      "board": "k3-j784s4-evm",
      "feature": "pcie"
-    },
-    {
-     "board": "fsl-ls1012a-frdm",
-     "feature": "rtc"
-    },
-    {
-     "board": "fsl-ls1012a-frwy",
-     "feature": "rtc"
-    },
-    {
-     "board": "fsl-ls1012a-oxalis",
-     "feature": "rtc"
-    },
-    {
-     "board": "fsl-ls1012a-qds",
-     "feature": "rtc"
-    },
-    {
-     "board": "fsl-ls1012a-rdb",
-     "feature": "rtc"
-    },
-    {
-     "board": "fsl-ls1088a-ten64",
-     "feature": "rtc"
-    },
-    {
-     "board": "fsl-ls2080a-simu",
-     "feature": "rtc"
     },
     {
      "board": "mt8395-radxa-nio-12l",
@@ -86974,7 +86938,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/bcm2711-rpi-4-b",
     "boot": {
-     "PASS": 3314,
+     "PASS": 3316,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -91732,12 +91696,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.9",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.9",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -92147,12 +92111,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.1",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.1",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -92297,7 +92261,7 @@
         "sdio_wifi": "described",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "thermal": "described",
         "adc": "described",
         "audio_codec": "disabled",
@@ -92327,7 +92291,7 @@
         "sdio_wifi": "described",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "thermal": "described",
         "adc": "described",
         "audio_codec": "disabled",
@@ -92733,12 +92697,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.1",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.1",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -93168,12 +93132,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.1",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.1",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -93582,12 +93546,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.1",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.1",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -94009,12 +93973,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.4",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.4",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -94150,7 +94114,7 @@
         "sdio_wifi": "disabled",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "thermal": "described",
         "adc": "described",
         "audio_codec": "disabled",
@@ -94180,7 +94144,7 @@
         "sdio_wifi": "disabled",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "thermal": "described",
         "adc": "described",
         "audio_codec": "disabled",
@@ -95037,7 +95001,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12b-a311d-khadas-vim3",
     "boot": {
-     "PASS": 223,
+     "PASS": 225,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -95246,12 +95210,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.7",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.7",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -95391,7 +95355,7 @@
         "sdio_wifi": "disabled",
         "spi_flash": "described",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "thermal": "described",
         "adc": "described",
         "audio_codec": "described",
@@ -95421,7 +95385,7 @@
         "sdio_wifi": "disabled",
         "spi_flash": "described",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "thermal": "described",
         "adc": "described",
         "audio_codec": "described",
@@ -95790,12 +95754,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.4",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.4",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -95930,7 +95894,7 @@
         "sdio_wifi": "described",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "thermal": "described",
         "adc": "described",
         "audio_codec": "disabled",
@@ -95960,7 +95924,7 @@
         "sdio_wifi": "described",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "thermal": "described",
         "adc": "described",
         "audio_codec": "disabled",
@@ -96388,12 +96352,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.11",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.11",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -96855,12 +96819,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.11",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.11",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -99852,12 +99816,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.3",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.3",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -99980,7 +99944,7 @@
         "sdio_wifi": "disabled",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "thermal": "described",
         "adc": "described",
         "audio_codec": "disabled",
@@ -100010,7 +99974,7 @@
         "sdio_wifi": "disabled",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "thermal": "described",
         "adc": "described",
         "audio_codec": "disabled",
@@ -100381,12 +100345,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.3",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.3",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -100539,7 +100503,7 @@
         "sdio_wifi": "described",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "thermal": "described",
         "adc": "described",
         "audio_codec": "disabled",
@@ -100569,7 +100533,7 @@
         "sdio_wifi": "described",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "thermal": "described",
         "adc": "described",
         "audio_codec": "disabled",
@@ -100951,12 +100915,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.4",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.4",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -101953,12 +101917,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.1",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.1",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -102743,7 +102707,7 @@
         "sdio_wifi": "described",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "adc": "described",
         "rng": "described"
        }
@@ -102767,7 +102731,7 @@
         "sdio_wifi": "described",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "adc": "described",
         "rng": "described"
        }
@@ -102789,13 +102753,6 @@
     "missing": [
      {
       "feature": "emmc",
-      "branches": [
-       "current",
-       "edge"
-      ]
-     },
-     {
-      "feature": "rtc",
       "branches": [
        "current",
        "edge"
@@ -103428,7 +103385,7 @@
         "sdio_wifi": "disabled",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "adc": "described",
         "rng": "described"
        }
@@ -103452,7 +103409,7 @@
         "sdio_wifi": "disabled",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "adc": "described",
         "rng": "described"
        }
@@ -103465,21 +103422,13 @@
     }
    ],
    "coverage": {
-    "state": "missing",
+    "state": "covers",
     "basis": "patches",
     "branches": [
      "current",
      "edge"
     ],
-    "missing": [
-     {
-      "feature": "rtc",
-      "branches": [
-       "current",
-       "edge"
-      ]
-     }
-    ]
+    "missing": []
    },
    "includes": [
     "amlogic/meson-gxbb-odroidc2.dts",
@@ -105944,7 +105893,7 @@
         "sdio_wifi": "disabled",
         "spi_flash": "described",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "adc": "described",
         "rng": "described"
        }
@@ -105969,7 +105918,7 @@
         "sdio_wifi": "disabled",
         "spi_flash": "described",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "adc": "described",
         "rng": "described"
        }
@@ -105982,21 +105931,13 @@
     }
    ],
    "coverage": {
-    "state": "missing",
+    "state": "covers",
     "basis": "patches",
     "branches": [
      "current",
      "edge"
     ],
-    "missing": [
-     {
-      "feature": "rtc",
-      "branches": [
-       "current",
-       "edge"
-      ]
-     }
-    ]
+    "missing": []
    },
    "includes": [
     "amlogic/meson-gxl-s805x-libretech-ac.dts",
@@ -111251,7 +111192,7 @@
         "sdio_wifi": "disabled",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "adc": "described",
         "rng": "described"
        }
@@ -111276,7 +111217,7 @@
         "sdio_wifi": "disabled",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "adc": "described",
         "rng": "described"
        }
@@ -111289,21 +111230,13 @@
     }
    ],
    "coverage": {
-    "state": "missing",
+    "state": "covers",
     "basis": "patches",
     "branches": [
      "current",
      "edge"
     ],
-    "missing": [
-     {
-      "feature": "rtc",
-      "branches": [
-       "current",
-       "edge"
-      ]
-     }
-    ]
+    "missing": []
    },
    "includes": [
     "amlogic/meson-gxl-s905x-libretech-cc.dts",
@@ -111682,7 +111615,7 @@
         "sdio_wifi": "disabled",
         "spi_flash": "described",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "adc": "described",
         "rng": "described"
        }
@@ -111707,7 +111640,7 @@
         "sdio_wifi": "disabled",
         "spi_flash": "described",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "adc": "described",
         "rng": "described"
        }
@@ -111720,21 +111653,13 @@
     }
    ],
    "coverage": {
-    "state": "missing",
+    "state": "covers",
     "basis": "patches",
     "branches": [
      "current",
      "edge"
     ],
-    "missing": [
-     {
-      "feature": "rtc",
-      "branches": [
-       "current",
-       "edge"
-      ]
-     }
-    ]
+    "missing": []
    },
    "includes": [
     "amlogic/meson-gxl-s905x-libretech-cc-v2.dts",
@@ -112414,7 +112339,7 @@
         "sdio_wifi": "described",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "adc": "described",
         "rng": "described"
        }
@@ -112439,7 +112364,7 @@
         "sdio_wifi": "described",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "adc": "described",
         "rng": "described"
        }
@@ -112452,21 +112377,13 @@
     }
    ],
    "coverage": {
-    "state": "missing",
+    "state": "covers",
     "basis": "patches",
     "branches": [
      "current",
      "edge"
     ],
-    "missing": [
-     {
-      "feature": "rtc",
-      "branches": [
-       "current",
-       "edge"
-      ]
-     }
-    ]
+    "missing": []
    },
    "includes": [
     "amlogic/meson-gxl-s905x-p212.dts",
@@ -134529,9 +134446,82 @@
      "since": "v6.9"
     }
    ],
-   "armbian": [],
+   "armbian": [
+    {
+     "id": "longanpi-3h",
+     "name": "Longan Pi 3H",
+     "vendor": "mangopi",
+     "family": "sun50iw9",
+     "overlays": [],
+     "board_overlays": null,
+     "support": "community",
+     "maintainers": [],
+     "page": "https://armbian.com/boards/longanpi-3h",
+     "image": "https://cache.armbian.com/images/272/longanpi-3h.png",
+     "branches": {
+      "current": {
+       "package": "linux-image-current-sunxi64",
+       "kernel": "6.18.65",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "dtb": "sun50i-h618-longanpi-3h.dtb",
+       "features": {
+        "gpu": "described",
+        "ethernet": "described",
+        "usb2": "described",
+        "usb_otg": "described",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "disabled",
+        "spi_flash": "absent",
+        "usbc_pd": "absent",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "disabled",
+        "audio_codec": "disabled"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-sunxi64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "sun50i-h618-longanpi-3h.dtb",
+       "features": {
+        "gpu": "described",
+        "ethernet": "described",
+        "usb2": "described",
+        "usb_otg": "described",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "disabled",
+        "spi_flash": "absent",
+        "usbc_pd": "absent",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "disabled",
+        "audio_codec": "disabled"
+       }
+      }
+     },
+     "link": {
+      "tier": "ua",
+      "boot_fdt_file": null
+     }
+    }
+   ],
    "coverage": {
-    "state": "none"
+    "state": "covers",
+    "basis": "patches",
+    "branches": [
+     "current",
+     "edge"
+    ],
+    "missing": []
    },
    "includes": [
     "allwinner/sun50i-h618-longanpi-3h.dts",
@@ -144118,7 +144108,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mm-innocomm-wb15-evk",
     "boot": {
-     "PASS": 749,
+     "PASS": 750,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -179289,7 +179279,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-tqma8mpql-mba8mpxl",
     "boot": {
-     "PASS": 785,
+     "PASS": 786,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -232659,16 +232649,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.11",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.1",
        "absent"
-      ],
-      [
-       "v6.11",
-       "described"
       ]
      ],
      "problems": []
@@ -232883,16 +232869,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.11",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.1",
        "absent"
-      ],
-      [
-       "v6.11",
-       "described"
       ]
      ],
      "problems": []
@@ -233084,16 +233066,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.11",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.1",
        "absent"
-      ],
-      [
-       "v6.11",
-       "described"
       ]
      ],
      "problems": []
@@ -233260,16 +233238,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.11",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.1",
        "absent"
-      ],
-      [
-       "v6.11",
-       "described"
       ]
      ],
      "problems": []
@@ -233495,16 +233469,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.11",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.1",
        "absent"
-      ],
-      [
-       "v6.11",
-       "described"
       ]
      ],
      "problems": []
@@ -241414,19 +241384,21 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.11",
+     "level": "partial",
+     "since": null,
      "changes": [
       [
        "v6.1",
        "partial"
-      ],
-      [
-       "v6.11",
-       "described"
       ]
      ],
-     "problems": []
+     "problems": [
+      {
+       "kind": "nodriver",
+       "node": "/soc/i2c@2020000/rtc@32",
+       "compatible": "epson,rx8035"
+      }
+     ]
     },
     "thermal": {
      "level": "described",
@@ -242900,16 +242872,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.11",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.1",
        "absent"
-      ],
-      [
-       "v6.11",
-       "described"
       ]
      ],
      "problems": []
@@ -260955,7 +260923,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8390-genio-700-evk",
     "boot": {
-     "PASS": 17,
+     "PASS": 19,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -294263,26 +294231,13 @@
     }
    ],
    "coverage": {
-    "state": "missing",
+    "state": "covers",
     "basis": "patches",
     "branches": [
      "current",
      "edge"
     ],
-    "missing": [
-     {
-      "feature": "hdmi",
-      "branches": [
-       "current"
-      ]
-     },
-     {
-      "feature": "hdmi_audio",
-      "branches": [
-       "current"
-      ]
-     }
-    ]
+    "missing": []
    },
    "includes": [
     "rockchip/rk3399-nanopi-r4s.dts",
@@ -295031,26 +294986,13 @@
     }
    ],
    "coverage": {
-    "state": "missing",
+    "state": "covers",
     "basis": "patches",
     "branches": [
      "current",
      "edge"
     ],
-    "missing": [
-     {
-      "feature": "hdmi",
-      "branches": [
-       "current"
-      ]
-     },
-     {
-      "feature": "hdmi_audio",
-      "branches": [
-       "current"
-      ]
-     }
-    ]
+    "missing": []
    },
    "includes": [
     "rockchip/rk3399-nanopi-r4s-enterprise.dts",
@@ -301986,7 +301928,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
     "boot": {
-     "PASS": 446,
+     "PASS": 447,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -346272,7 +346214,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3568-rock3a",
     "boot": {
-     "PASS": 796,
+     "PASS": 797,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -357518,7 +357460,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1680,
+     "PASS": 1684,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -384139,7 +384081,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
     "boot": {
-     "PASS": 1905,
+     "PASS": 1909,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -413486,16 +413428,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.17",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.1",
        "absent"
-      ],
-      [
-       "v6.17",
-       "described"
       ]
      ],
      "problems": []
@@ -414172,16 +414110,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v7.2",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.1",
        "absent"
-      ],
-      [
-       "v7.2",
-       "described"
       ]
      ],
      "problems": []
@@ -420904,12 +420838,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.1",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.1",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -421329,12 +421263,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.1",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.1",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -421755,12 +421689,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.3",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.3",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -421885,7 +421819,7 @@
         "sdio_wifi": "disabled",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "thermal": "described",
         "adc": "described",
         "audio_codec": "disabled",
@@ -421915,7 +421849,7 @@
         "sdio_wifi": "disabled",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "thermal": "described",
         "adc": "described",
         "audio_codec": "disabled",
@@ -422287,12 +422221,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.1",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.1",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -422412,7 +422346,7 @@
         "sdio_wifi": "disabled",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "thermal": "described",
         "adc": "described",
         "audio_codec": "described",
@@ -422442,7 +422376,7 @@
         "sdio_wifi": "disabled",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "thermal": "described",
         "adc": "described",
         "audio_codec": "described",
@@ -422824,12 +422758,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.1",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.1",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -423850,12 +423784,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.1",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.1",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -423980,7 +423914,7 @@
         "sdio_wifi": "disabled",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "thermal": "described",
         "adc": "described",
         "audio_codec": "disabled",
@@ -424010,7 +423944,7 @@
         "sdio_wifi": "disabled",
         "spi_flash": "absent",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "thermal": "described",
         "adc": "described",
         "audio_codec": "disabled",
@@ -425156,12 +425090,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.7",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.7",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -425301,7 +425235,7 @@
         "sdio_wifi": "disabled",
         "spi_flash": "described",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "thermal": "described",
         "adc": "described",
         "audio_codec": "described",
@@ -425331,7 +425265,7 @@
         "sdio_wifi": "disabled",
         "spi_flash": "described",
         "usbc_pd": "absent",
-        "rtc": "described",
+        "rtc": "absent",
         "thermal": "described",
         "adc": "described",
         "audio_codec": "described",
@@ -425682,12 +425616,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.1",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.1",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -426122,12 +426056,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.1",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.1",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -426547,12 +426481,12 @@
      "problems": []
     },
     "rtc": {
-     "level": "described",
-     "since": "v6.1",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.1",
-       "described"
+       "absent"
       ]
      ],
      "problems": []
@@ -429346,7 +429280,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sm8350-hdk",
     "boot": {
-     "PASS": 1164,
+     "PASS": 1167,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -441380,7 +441314,8 @@
     "tier": "none",
     "boot_fdt_file": null,
     "why": {
-     "kind": "none"
+     "kind": "uboot_missing",
+     "tree": "sun50i-h618-cherryba-m1.dtb"
     }
    }
   },
@@ -441417,7 +441352,8 @@
     "tier": "none",
     "boot_fdt_file": null,
     "why": {
-     "kind": "none"
+     "kind": "uboot_missing",
+     "tree": "rk3399-clockworkpi-a06.dtb"
     }
    }
   },
@@ -442495,43 +442431,6 @@
    }
   },
   {
-   "id": "longanpi-3h",
-   "name": "Longan Pi 3H",
-   "vendor": "mangopi",
-   "family": "sun50iw9",
-   "overlays": [],
-   "board_overlays": null,
-   "support": "community",
-   "maintainers": [],
-   "page": "https://armbian.com/boards/longanpi-3h",
-   "image": "https://cache.armbian.com/images/272/longanpi-3h.png",
-   "branches": {
-    "current": {
-     "package": "linux-image-current-sunxi64",
-     "kernel": "6.18.65",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "6.18",
-     "mainline_tag": "v6.18",
-     "vendor_kernel": false
-    },
-    "edge": {
-     "package": "linux-image-edge-sunxi64",
-     "kernel": "7.3.6",
-     "armbian_version": "26.11.4",
-     "kernel_major_minor": "7.3",
-     "mainline_tag": "v7.3",
-     "vendor_kernel": false
-    }
-   },
-   "link": {
-    "tier": "none",
-    "boot_fdt_file": null,
-    "why": {
-     "kind": "none"
-    }
-   }
-  },
-  {
    "id": "longanpi-4b",
    "name": "LonganPi 4B",
    "vendor": "mangopi",
@@ -443194,7 +443093,8 @@
     "tier": "none",
     "boot_fdt_file": null,
     "why": {
-     "kind": "none"
+     "kind": "uboot_missing",
+     "tree": "rk3328-mksklipad50.dtb"
     }
    }
   },
@@ -443442,7 +443342,8 @@
     "tier": "none",
     "boot_fdt_file": null,
     "why": {
-     "kind": "none"
+     "kind": "uboot_missing",
+     "tree": "sun50i-h5-nanopi-k1-plus.dtb"
     }
    }
   },
@@ -443487,7 +443388,8 @@
     "tier": "none",
     "boot_fdt_file": null,
     "why": {
-     "kind": "none"
+     "kind": "uboot_missing",
+     "tree": "sun50i-h5-nanopi-m1-plus2.dtb"
     }
    }
   },
@@ -443526,7 +443428,8 @@
     "tier": "none",
     "boot_fdt_file": null,
     "why": {
-     "kind": "none"
+     "kind": "uboot_missing",
+     "tree": "rk3399-nanopi-m4v2.dtb"
     }
    }
   },
@@ -443571,7 +443474,8 @@
     "tier": "none",
     "boot_fdt_file": null,
     "why": {
-     "kind": "none"
+     "kind": "uboot_missing",
+     "tree": "sun50i-h5-nanopi-neo-core2.dtb"
     }
    }
   },
@@ -443654,7 +443558,8 @@
     "tier": "none",
     "boot_fdt_file": null,
     "why": {
-     "kind": "none"
+     "kind": "uboot_missing",
+     "tree": "sun50i-h5-nanopi-neo-core2.dtb"
     }
    }
   },
@@ -443861,7 +443766,8 @@
     "tier": "none",
     "boot_fdt_file": null,
     "why": {
-     "kind": "none"
+     "kind": "uboot_missing",
+     "tree": "rk3399-orangepi-4.dtb"
     }
    }
   },
@@ -444075,7 +443981,8 @@
     "tier": "none",
     "boot_fdt_file": null,
     "why": {
-     "kind": "none"
+     "kind": "uboot_missing",
+     "tree": "sun50i-h5-pbstvstick.dtb"
     }
    }
   },
@@ -444236,7 +444143,8 @@
     "tier": "none",
     "boot_fdt_file": null,
     "why": {
-     "kind": "none"
+     "kind": "uboot_missing",
+     "tree": "rk3328-qidi-x6.dtb"
     }
    }
   },
@@ -444565,7 +444473,8 @@
     "tier": "none",
     "boot_fdt_file": null,
     "why": {
-     "kind": "none"
+     "kind": "uboot_missing",
+     "tree": "sun50i-a64-recore.dtb"
     }
    }
   },
@@ -444982,7 +444891,8 @@
     "tier": "none",
     "boot_fdt_file": null,
     "why": {
-     "kind": "none"
+     "kind": "uboot_missing",
+     "tree": "sun50i-h616-tanix-tx6s.dtb"
     }
    }
   },
@@ -445320,7 +445230,8 @@
     "tier": "none",
     "boot_fdt_file": null,
     "why": {
-     "kind": "none"
+     "kind": "uboot_missing",
+     "tree": "sun50i-h313-x96q-lpddr3.dtb"
     }
    }
   },
