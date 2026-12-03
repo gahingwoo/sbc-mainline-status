@@ -233,6 +233,7 @@ T = {
         "badge_says_covers": "Says: mainline {tag} covers Armbian (every feature Armbian describes for this board, mainline describes too).",
         "badge_says_missing": "Says: mainline {tag} lacks {n} that Armbian describes ({items}).",
         "badge_says_since": "Says: in mainline since {since} (nothing in Armbian to compare with).",
+        "badge_says_since_none": "Says: in mainline since {since} (the board is not in Armbian).",
         "badge_note": "For the board's README or wiki: it says whether mainline describes everything Armbian does for this board (or what it lacks), and updates with each release. Where Armbian has no vendor kernel, it holds mainline against Armbian's patches; where there is nothing to compare, it says which release the board arrived in.",
         "badge_alt": "{model} in mainline Linux", "vs_no_tree": "Armbian {branches}: its kernel package has no device tree for this board, so there is nothing to compare.", "vs_na": "not comparable", "vs_na_title": "The vendor tree has no node where mainline has one: it is written another way, so this says nothing either way", "why_link": "Why: go to the reason",
         "vs_partial": "Why Partial or not comparable", "vs_partial_note": "For each Armbian cell marked Partial, the node the feature needs that this branch's device tree leaves out or disables, or that no driver in its kernel claims. On edge and current, mainline-based kernels, that is a real gap in the tree. On a vendor kernel it only says the mainline description does not fit: vendor trees are written another way, so the hardware may well work there. Not comparable: mainline has the feature's node and the vendor tree has nothing at that place; the reason names the node and where mainline has it, so it can be looked for.",
@@ -251,7 +252,7 @@ T = {
         "yes": "Yes", "no": "No", "drv_since": "Since {tag}", "drv_id": "Matched by chip ID", "drv_none": "No driver in mainline", "drv_bus": "Bound by its bus ID (USB, PCI, SDIO)",
         "soc_support_note": "For each feature: the first release whose SoC device tree has its node, the first release in which a driver claims that node (counted from when the node exists), and how many boards describe it in {tag}.",
         "col_soc_dt": "In SoC device tree", "col_driver": "Driver matches", "col_boards_desc": "Boards describing it",
-        "col_first_board": "First board", "not_yet": "Not yet", "or_earlier": "{tag} or earlier", "show_nodes": "Show the device tree node each value comes from",
+        "col_first_board": "First board", "not_yet": "Not yet", "or_earlier": "{tag} or earlier", "show_nodes": "Show the device tree node each value comes from", "see_method": "How since is read (Method)",
         "since_scan_note": "Features are followed release by release from {first}, the first release scanned, so “{first} or earlier” means the feature was already described then; it may go back further. The board's own tree is followed through every release, which is how it is known to be in mainline since {board}.", "board_level": "Board level",
         "matrix_cells_note": "A cell gives the release in which that board's feature was first described; Partial and Not enabled are as of {tag}.",
         "soc_note": "Every board with this SoC, at mainline {tag}. Described means the device tree enables the feature and a driver claims it, not that it works.",
@@ -284,6 +285,17 @@ T = {
             ("Not comparable", "A vendor kernel's tree has nothing where mainline has the feature's node. Vendor trees are written another way, so this says nothing either way; the reason names the node to look for."),
             ("Marked cell", "Differs from mainline: edge and current against mainline at their base release, vendor against the latest."),
         ],
+        "m_patches": "Where patch states come from", "m_patches_body": [
+            "The patches are Armbian's (armbian/build, patch/kernel/archive/<family>-<version>) and OpenWrt's (target/linux/<target>/patches-<kernel>), as each source's commit read in that build has them; each patch links to its file at that commit. A device tree patch belongs to the boards whose tree files it changes; a driver patch to the boards whose mainline tree enables a node that driver claims, from their own Armbian family's kernels.",
+            "Whether a change is in mainline or linux-next comes from kernel.org's git: the patch is applied in reverse to the files of the newest release and of the newest linux-next tag, and applies when its change is already there. Going back release by release, the oldest of the unbroken run it applies to is the release it arrived in. No history is needed, and nothing here guesses whether a patch will be merged.",
+            "Whether it is on a mailing list comes from patchwork.kernel.org's REST API: first by patchwork's own hash of the diff (so a reworded subject still matches), else by subject; for a driver, in the projects of the lists the kernel's MAINTAINERS names for its files, the vendor's last. State, version and date are patchwork's; the series' newest version is found and shown first. The lore link is made from the Message-ID patchwork gives: lore's pages are not fetched, by the build or otherwise.",
+            "The build runs twice a day. Patchwork's answers are kept a week before being asked again; the release a change arrived in is kept for good, as releases do not change."],
+        "m_patch_states": [
+            ["Merged in mainline since vX", "The change is in that release and every one after; linked to the file's history at that release."],
+            ["Merged in linux-next (next-YYYYMMDD)", "In the newest linux-next tag, not in a release yet."],
+            ["… has a file it adds, in another form", "A file the patch adds is in that tree, its content differs: merged another way or reworked."],
+            ["On the list: vN, patchwork state, last activity", "On patchwork, in the series' newest version; the line below says how the copy carried here differs (the versions with the same content, or only the same subject). A list quiet for six months reads its month only."],
+            ["Only in Armbian (or OpenWrt)", "None of the above found."]],
         "m_accuracy": "How it is checked", "m_accuracy_body": [
             "Unit tests cover the judging rules, the matching tiers (with the cases that went wrong before: sibling U-Boots, other makers' boards of the same name), the kernel image reader and the cache.",
             "Every cache file carries a fingerprint of the code that made it; other code re-extracts it. Once a week everything is extracted again from nothing and compared with the cache; a difference is a warning on the run.",
@@ -512,6 +524,7 @@ T = {
         "badge_says_covers": "显示的是：主线 {tag} 覆盖 Armbian（Armbian 为这块板描述的功能，主线全都描述了）。",
         "badge_says_missing": "显示的是：主线 {tag} 比 Armbian 少 {n} 项（{items}）。",
         "badge_says_since": "显示的是：{since} 起在主线里（Armbian 里没有可对照的）。",
+        "badge_says_since_none": "显示的是：{since} 起在主线里（这块板子不在 Armbian 里）。",
         "badge_note": "可以贴到板子的 README 或 wiki 里：显示主线是否覆盖了 Armbian 为这块板描述的功能（或还差几项），随每个版本自动更新。Armbian 没有 vendor 内核时比的是 Armbian 的补丁；没有可对照的，显示板子从哪个版本进入主线。",
         "badge_alt": "{model} 的主线 Linux 支持", "vs_no_tree": "Armbian {branches}：内核包里没有这块板子的设备树，所以没有可对比的。", "vs_na": "无法对比", "vs_na_title": "主线有这个节点，vendor 设备树里没有：它的写法不同，所以说明不了有没有这个功能", "why_link": "原因：跳到下面的说明",
         "vs_partial": "为什么是部分或无法对比", "vs_partial_note": "Armbian 每个标为部分的格子：这个功能需要的节点，在这个分支的设备树里没有或没启用，或者它的内核里没有驱动匹配。edge 和 current 是基于主线的内核，这是设备树里真实的缺口；vendor 内核只说明主线的描述方式对不上，vendor 设备树的写法不同，硬件在那边很可能是能用的。无法对比：主线有这个功能的节点，vendor 设备树在对应位置什么也没有；原因里写出缺的节点和它在主线里的路径，可以自己去找。",
@@ -530,7 +543,7 @@ T = {
         "yes": "是", "no": "否", "drv_since": "{tag} 起", "drv_id": "按芯片 ID 匹配", "drv_none": "主线里没有驱动", "drv_bus": "靠总线 ID 匹配（USB、PCI、SDIO）",
         "soc_support_note": "每个功能：SoC 设备树从哪个版本开始有它的节点，驱动从哪个版本开始匹配这个节点（从节点出现时算起），以及 {tag} 里有多少块板子描述了它。",
         "col_soc_dt": "进入 SoC 设备树", "col_driver": "驱动匹配", "col_boards_desc": "描述了它的板子",
-        "col_first_board": "最早的板子", "not_yet": "还没有", "or_earlier": "{tag} 或更早", "show_nodes": "显示每个值来自哪个设备树节点",
+        "col_first_board": "最早的板子", "not_yet": "还没有", "or_earlier": "{tag} 或更早", "show_nodes": "显示每个值来自哪个设备树节点", "see_method": "“自”怎么判定（方法说明）",
         "since_scan_note": "功能是从 {first} 开始逐个版本扫描的（之前的版本没扫），所以“{first} 或更早”是说那时已经描述了，实际可能更早。板子本身的设备树文件查了所有版本的历史，所以知道它从 {board} 起就在主线里。", "board_level": "板级",
         "matrix_cells_note": "格子里是这块板子的这个功能从哪个版本开始已描述；部分和未启用指 {tag} 的状态。",
         "soc_note": "这个 SoC 的所有板子在主线 {tag} 的状态。已描述指设备树启用了这个功能且有驱动匹配，不代表能用。",
@@ -563,6 +576,17 @@ T = {
             ("无法对比", "vendor 内核的设备树在主线放这个功能节点的地方什么也没有。vendor 设备树写法不同，所以说明不了有没有；原因写出该去找的节点。"),
             ("标记的格子", "和主线不同：edge 和 current 对照它们所基于的主线版本，vendor 对照最新主线。"),
         ],
+        "m_patches": "补丁状态从哪来", "m_patches_body": [
+            "补丁来自 Armbian（armbian/build 的 patch/kernel/archive/<系列>-<版本>）和 OpenWrt（target/linux/<目标>/patches-<内核版本>），读的是那次构建时各自仓库的提交，每个补丁都链接到那个提交里的文件。设备树补丁归到改了其设备树文件的板子；驱动补丁归到主线设备树里启用了这个驱动所匹配节点的板子，而且只算这块板子所属 Armbian 系列的内核。",
+            "在不在主线、在不在 linux-next，看 kernel.org 的 git：把补丁反向套用到最新发布版和最新 linux-next 标签的文件上，能套上说明改动已经在了。再逐个版本往回套，连续能套上的最老那个版本，就是它合入的版本。不需要历史记录，这里也不判断补丁会不会被合并。",
+            "在不在邮件列表上，看 patchwork.kernel.org 的 REST API：先按 patchwork 自己对改动内容算的哈希找（标题改了也认得出），找不到再按标题；驱动补丁在内核 MAINTAINERS 为这些文件指定的邮件列表对应的项目里找，厂商的项目放最后。状态、版本、日期都是 patchwork 给的；会找到这个系列的最新版本，先显示它。lore 链接是用 patchwork 给的 Message-ID 拼出来的：构建不抓取 lore 的页面。",
+            "构建每天跑两次。patchwork 的回答保存一周再重新查；合入版本永久保存，因为发布版不会再变。"],
+        "m_patch_states": [
+            ["已合入主线 vX 起", "改动在这个版本以及之后的每个版本里；链接到那个版本时这个文件的提交历史。"],
+            ["已合入 linux-next（next-YYYYMMDD）", "在最新的 linux-next 标签里，还没进发布版。"],
+            ["……有它新加的文件，内容不同", "补丁新加的文件在那棵树里有了，但内容不同：换了个方式合入，或者改写过。"],
+            ["在邮件列表上：vN，patchwork 状态，最后活动", "在 patchwork 上，显示这个系列的最新版本；下面一行说明这里带的这份和它有什么不同（哪些版本内容相同，或者只是标题相同）。半年没动静的只写到月份。"],
+            ["只在 Armbian 里（或 OpenWrt 里）", "上面几种都没找到。"]],
         "m_accuracy": "怎么检查", "m_accuracy_body": [
             "单元测试覆盖判定规则、配对规则（包括以前出过错的情况：借用相近板子的 U-Boot、不同厂商的同名板子）、内核镜像的读取和缓存。",
             "每份缓存都记录生成它的代码的指纹，代码一变就重新提取。每周一次从零重新提取全部数据并和缓存对比，有差异就在运行记录里报警告。",
@@ -1537,7 +1561,8 @@ class Site:
         first = self.d["sources"]["kernel_tags"][0]
         early = b.get("first_tag_exact") and b.get("first_tag") and b["first_tag"] != first \
             and any(st.get("since") == first for st in b["features"].values())
-        since_note = f'<p class="card-note">{e(t["since_scan_note"].format(first=first, board=b["first_tag"]))}</p>' if early else ""
+        since_note = (f'<p class="card-note">{e(t["since_scan_note"].format(first=first, board=b["first_tag"]))} '
+                      f'<a href="{e(self.href(lang, rel, "about/"))}#since">{e(t["see_method"])}</a></p>') if early else ""
         matrix = (f'<p class="card-note">{e(t["matrix_note"])}</p>{since_note}'
                   f'<table class="pf-v6-c-table pf-m-compact pf-m-grid-md feature-table" aria-label="{e(t["features"])}">'
                   f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr">{th}</tr></thead>'
@@ -2051,7 +2076,8 @@ class Site:
             names = {f["id"]: fname(f, lang) for f in self.d["features"][b["soc_family"]]}
             return t["badge_says_missing"].format(tag=self.tag, n=len(c["missing"]),
                                                  items=t["list_sep"].join(names.get(m["feature"], m["feature"]) for m in c["missing"])) + basis
-        return t["badge_says_since"].format(tag=self.tag, since=self.since(lang, b["first_tag"], b.get("first_tag_exact")))
+        key = "badge_says_since_none" if c.get("state") == "none" or not b.get("armbian") else "badge_says_since"
+        return t[key].format(tag=self.tag, since=self.since(lang, b["first_tag"], b.get("first_tag_exact")))
 
     def badge_md(self, lang: str, b: dict) -> str:
         """The Markdown a README pastes: the badge, linking to the board's page."""
@@ -2738,13 +2764,15 @@ class Site:
         accuracy = "".join(f"<p>{e(p)}</p>" for p in t["m_accuracy_body"])
         from .build import COVER_MIN
         cover = "".join(f"<p>{e(p.format(n=COVER_MIN))}</p>" for p in t["m_cover_body"])
+        patches = "".join(f"<p>{e(p)}</p>" for p in t["m_patches_body"]) + self.kv([(k, e(v)) for k, v in t["m_patch_states"]])
         body = (self.head(t["about_title"]) + self.card("rules", t["rules"], rules) + self.card("terms", t["m_terms"], terms)
                 + self.card("since", t["m_since"], since) + self.card("denominators", t["m_denom"], denom)
-                + self.card("pairing", t["m_pair"], pair) + self.card("cover", t["m_cover"], cover) + self.card("accuracy", t["m_accuracy"], accuracy)
+                + self.card("pairing", t["m_pair"], pair) + self.card("cover", t["m_cover"], cover) + self.card("patches", t["m_patches"], patches)
+                + self.card("accuracy", t["m_accuracy"], accuracy)
                 + self.card("sources", t["sources"], sources) + self.card("data", t["data"], self.kv(data_rows)))
         self.write(lang, rel, self.shell(lang, rel, t["about_title"], body,
                                          rail=self.rail(lang, [("rules", t["rules"]), ("terms", t["m_terms"]), ("since", t["m_since"]),
-                                                               ("denominators", t["m_denom"]), ("pairing", t["m_pair"]), ("cover", t["m_cover"]),
+                                                               ("denominators", t["m_denom"]), ("pairing", t["m_pair"]), ("cover", t["m_cover"]), ("patches", t["m_patches"]),
                                                                ("accuracy", t["m_accuracy"]), ("sources", t["sources"]), ("data", t["data"])]),
                                          description=t["meta_about"]))
 

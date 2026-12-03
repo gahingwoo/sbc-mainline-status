@@ -31,3 +31,16 @@ renegade: rockchip/rk3328-roc-cc.dts
 # rk3566-tinker-board-3 are other boards.
 mixtile-blade3: null
 tinkerboard-2: null
+
+# Same boards under another name, as Armbian builds them: U-Boot's defconfig
+# for the mainline board and no tree of their own, so they boot that tree.
+# Checked 2026-12-03 against Armbian's configs and mainline's model lines.
+khadas-vim1: amlogic/meson-gxl-s905x-khadas-vim.dts                  # "Khadas VIM"; khadas-vim_defconfig
+lepotato: amlogic/meson-gxl-s905x-libretech-cc.dts                   # "Libre Computer AML-S905X-CC"; libretech-cc_defconfig
+orangepizeroplus2-h5: allwinner/sun50i-h5-orangepi-zero-plus2.dts    # "OrangePi Zero Plus2"; orangepi_zero_plus2_defconfig
+tritium-h5: allwinner/sun50i-h5-libretech-all-h3-cc.dts              # "Libre Computer Board ALL-H3-CC H5"; libretech_all_h3_cc_h5_defconfig
+
+# FriendlyElec's SOM-RK3399 is not the NanoPC-T4, but Armbian builds it with
+# nanopc-t4-rk3399_defconfig and its own tree commented out
+# (#BOOT_FDT_FILE="rockchip/fe-som-rk3399.dtb"), so it boots NanoPC-T4's.
+fe-som-rk3399: rockchip/rk3399-nanopc-t4.dts
