@@ -639,6 +639,25 @@ def families(latest: dict, vendor: str, skip: set[str]) -> list[dict]:
     return out
 
 
+def chip_spellings(bindings: Path) -> dict[str, str]:
+    """How a chip maker writes its chips' names, from the board bindings'
+    own descriptions (arm/fsl.yaml: "i.MX8MP based Boards"): a name with a
+    dot in it, by its letters and digits (imx8mp -> i.MX8MP). Names written
+    as plain capitals (RK3588, SM8650, AM625) need nothing."""
+    from collections import Counter, defaultdict
+    seen: dict[str, Counter] = defaultdict(Counter)
+    for f in (bindings / "arm").rglob("*.yaml"):
+        for m in re.finditer(r"(?m)^\s*-?\s*description:\s*(.+)$", f.read_text(errors="replace")):
+            for tok in re.findall(r"[A-Za-z][A-Za-z0-9]*\.[A-Za-z0-9.]*\d[A-Za-z0-9]*", m.group(1)):
+                seen[re.sub(r"[^a-z0-9]", "", tok.lower())][tok] += 1
+    return {k: c.most_common(1)[0][0] for k, c in seen.items()}
+
+
+def spell(title: str, names: dict[str, str]) -> str:
+    """A derived title with each chip as its maker writes it."""
+    return " / ".join(names.get(re.sub(r"[^a-z0-9]", "", p.lower()), p.strip()) for p in title.split("/"))
+
+
 RULES = ("requires", "any_of", "board_node")
 
 
@@ -769,7 +788,12 @@ def update(root: Path, cache: Path, force: bool = False) -> None:
         old.unlink()
     if groups:
         K.checkout(root / "work/linux", tag)
-        idx = bindings_index(bindings_checkout(root / "work/bindings", tag))
+        bdir = bindings_checkout(root / "work/bindings", tag)
+        idx = bindings_index(bdir)
+        names = chip_spellings(bdir)
+        for g in groups:
+            if not g.get("override"):  # a map in features/ keeps its own title
+                g["title"] = spell(g["title"], names)
     for g in sorted(groups, key=lambda g: g["soc"]):
         trees = []
         for dts in g["boards"]:

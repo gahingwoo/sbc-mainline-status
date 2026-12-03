@@ -1160,3 +1160,12 @@
   window.compareList = { load: load, save: save };
   sync();
 })();
+
+// A card's switch writes each value's device tree nodes under it (phones have no hover)
+document.addEventListener('change', function (ev) {
+  var t = ev.target;
+  if (t && t.hasAttribute && t.hasAttribute('data-show-nodes')) {
+    var card = t.closest('.pf-v6-c-card');
+    if (card) card.classList.toggle('show-nodes', t.checked);
+  }
+});

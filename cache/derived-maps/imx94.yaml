@@ -1,9 +1,9 @@
-# IMX94 / IMX943 feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# i.MX94 / IMX943 feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
 # each SoC node's kind from its binding, the nodes it needs from its phys,
 # iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
 
 soc: imx94
-title: IMX94 / IMX943
+title: i.MX94 / IMX943
 root_compatible:
 - fsl,imx94
 - fsl,imx943-evk

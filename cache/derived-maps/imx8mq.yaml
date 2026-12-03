@@ -1,9 +1,9 @@
-# IMX8MQ feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# i.MX8MQ feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
 # each SoC node's kind from its binding, the nodes it needs from its phys,
 # iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
 
 soc: imx8mq
-title: IMX8MQ
+title: i.MX8MQ
 root_compatible:
 - fsl,imx8mq
 - fsl,imx8mq-evk

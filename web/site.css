@@ -782,3 +782,8 @@ code.nowrap { white-space: nowrap; }
 .dp-group > table { margin-block-end: var(--pf-t--global--spacer--md); }
 
 .badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pf-t--global--spacer--sm) var(--pf-t--global--spacer--md); }
+
+/* each value's device tree nodes, under it while the card's switch is on */
+.node-src { display: none; font-family: var(--pf-t--global--font--family--mono); font-size: var(--pf-t--global--font--size--xs); color: var(--pf-t--global--text--color--subtle); overflow-wrap: anywhere; }
+.show-nodes .node-src { display: block; }
+.nodes-switch { margin-block-end: var(--pf-t--global--spacer--md); }

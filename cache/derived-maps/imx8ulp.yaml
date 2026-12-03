@@ -1,9 +1,9 @@
-# IMX8ULP feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# i.MX8ULP feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
 # each SoC node's kind from its binding, the nodes it needs from its phys,
 # iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
 
 soc: imx8ulp
-title: IMX8ULP
+title: i.MX8ULP
 root_compatible:
 - fsl,imx8ulp
 - fsl,imx8ulp-9x9-evk

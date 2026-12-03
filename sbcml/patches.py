@@ -277,13 +277,6 @@ def _get(url: str):
         return json.load(r)
 
 
-def _fresh(cache: dict, project: int, p: dict) -> bool:
-    """Whether on_patchwork would answer from its cache, asking nothing."""
-    got = cache.get(f"{project}:{p['key']}")
-    return bool(got) and dt.date.fromisoformat(got["asked"]) > dt.date.today() - dt.timedelta(days=7) \
-        and got.get("hash") == p.get("hash") and (not got.get("hit") or "versions" in got["hit"])
-
-
 def on_patchwork(project: int, p: dict, cache: dict) -> dict | None:
     """Patchwork's newest patch in the project with this patch's content
     (patchwork's own hash of the diff, so a reworded subject still matches),
@@ -390,17 +383,15 @@ def counterpart(project: int, latest: dict, p: dict) -> dict | None:
             "match": how, "dts": _dts(detail.get("diff") or "")}
 
 
-DRIVER_BUDGET = 300  # new patchwork queries a run spends on driver patches (each can take several requests)
+PATCHWORK_WORKERS = 8  # patchwork queries at a time
 
 
 def update_drivers(root: Path, cache: Path, armbian: Path, families: dict[str, set], tags: list[str]) -> dict:
     """cache/armbian-driver-patches.json: the same directories' patches to
     everything but device trees (drivers mostly), followed as the device
-    tree ones are, each on the lists MAINTAINERS names for its files. New
-    patchwork queries are shared out over runs (DRIVER_BUDGET a run); a
-    patch not asked yet says so."""
+    tree ones are, each on the lists MAINTAINERS names for its files."""
     dirs = armbian_dirs(armbian, families)
-    out, total, nxt = follow(root, cache, armbian / "patch/kernel", dirs, tags, kind="driver", budget=DRIVER_BUDGET)
+    out, total, nxt = follow(root, cache, armbian / "patch/kernel", dirs, tags, kind="driver")
     if not total:
         raise RuntimeError("no Armbian driver patch parsed: armbian/build may have moved its patches")
     data = {"armbian": subprocess.run(["git", "-C", str(armbian), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip(),
@@ -457,7 +448,7 @@ def update(root: Path, cache: Path, armbian: Path, families: dict[str, set], tag
 
 
 def follow(root: Path, cache: Path, base: Path, dirs: dict[str, dict], tags: list[str],
-           kind: str = "dts", budget: int | None = None) -> tuple[dict, int, str | None]:
+           kind: str = "dts") -> tuple[dict, int, str | None]:
     """Each device tree patch of each directory (relative to base) and where
     it stands. dirs: {dir: {"vendor", "branches", "kernel"}}. Shared by
     Armbian's patches and OpenWrt's; patchwork's answers kept in
@@ -478,9 +469,9 @@ def follow(root: Path, cache: Path, base: Path, dirs: dict[str, dict], tags: lis
         arr = json.loads(arr_path.read_text())
     except (OSError, ValueError):
         arr = {}
-    out, total = {}, 0
+    # 1. where each patch is by the trees alone (local git, one by one)
+    work = []
     for d, info in sorted(dirs.items()):
-        items = []
         for f, p in ((f, p) for f in sorted((base / d).rglob("*.patch")) for p in read_patches(f, kind)):
             if (how := in_tree(repo, tags[-1], p)):
                 st = {"where": "release", "tag": tags[-1], "how": how}
@@ -492,45 +483,58 @@ def follow(root: Path, cache: Path, base: Path, dirs: dict[str, dict], tags: lis
                 vendor_pw = PROJECTS.get(info["vendor"], 62)
                 # a device tree patch goes to the vendor's list; a driver
                 # patch to its subsystem's, as MAINTAINERS says
-                cands = [vendor_pw] if kind == "dts" else projects_for(p["files"], sections, pw_ids, vendor_pw)
-                hit, unasked = None, False
-                for proj in cands:
-                    if budget is not None and not _fresh(pw, proj, p):
-                        if budget <= 0:
-                            unasked = True  # over this run's share of queries: asked on a later run
-                            break
-                        budget -= 1
-                    try:
-                        hit = on_patchwork(proj, p, pw)
-                    except Exception as ex:  # noqa: BLE001 - patchwork down: say nothing about the list this run
-                        warn(f"patchwork not asked ({type(ex).__name__}: {ex})")
-                        hit = None
-                    if hit:
-                        break
-                st = {"where": "list", **hit} if hit else {"where": "unasked" if unasked else "none"}
-                # the list's own version of it (newest first) may be in
-                # mainline or linux-next where Armbian's copy no longer applies
-                for c in ((hit.get("now") or {}), hit) if hit else ():
-                    if not c.get("dts"):
-                        continue
-                    if (how := in_tree(repo, tags[-1], c["dts"])):
-                        st = {"where": "release", "tag": tags[-1], "how": "list", "version": c["version"], "url": c["url"]}
-                        if how == "same":
-                            st["since"], st["since_or_earlier"] = arrived(repo, tags, c["dts"], arr)
-                    elif nxt and (how := in_tree(repo, nxt, c["dts"])):
-                        st = {"where": "next", "tag": nxt, "how": "list", "version": c["version"], "url": c["url"]}
-                    else:
-                        continue
-                    break
-            # the diffs stay in the patchwork cache, not in the published data
-            st = {k: v for k, v in st.items() if k != "dts"}
-            if isinstance(st.get("now"), dict):
-                st["now"] = {k: v for k, v in st["now"].items() if k != "dts"}
-            items.append({"file": str(f.relative_to(base / d)) + p["file"].removeprefix(f.name), "subject": p["subject"],
-                          "files": [x.removeprefix(DTS) for x in p["files"]],
-                          **({"new": [x.removeprefix(DTS) for x in p["new"]]} if p.get("new") else {}), "status": st})
-        total += len(items)
-        out[d] = {"vendor": info["vendor"], "branches": sorted(info["branches"]), "kernel": info["kernel"], "patches": items}
+                st = {"cands": [vendor_pw] if kind == "dts" else projects_for(p["files"], sections, pw_ids, vendor_pw)}
+            work.append((d, info, f, p, st))
+
+    # 2. the rest on patchwork, several at a time (the time is spent waiting
+    # on the network), each change once though current and edge both carry it
+    def ask(job):
+        p, cands = job
+        for proj in cands:
+            try:
+                if (hit := on_patchwork(proj, p, pw)):
+                    return hit
+            except Exception as ex:  # noqa: BLE001 - patchwork down: say nothing about the list this run
+                warn(f"patchwork not asked ({type(ex).__name__}: {ex})")
+                return None
+        return None
+    jobs = {}
+    for _, _, _, p, st in work:
+        if "cands" in st:
+            jobs.setdefault((p["key"], p.get("hash"), tuple(st["cands"])), (p, st["cands"]))
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=PATCHWORK_WORKERS) as pool:
+        answers = dict(zip(jobs, pool.map(ask, jobs.values())))
+
+    # 3. a list version may itself be merged where Armbian's copy no longer applies
+    out, total = {}, 0
+    for d, info, f, p, st in work:
+        if "cands" in st:
+            hit = answers[(p["key"], p.get("hash"), tuple(st["cands"]))]
+            st = {"where": "list", **hit} if hit else {"where": "none"}
+            # the list's own version of it (newest first) may be in
+            # mainline or linux-next where Armbian's copy no longer applies
+            for c in ((hit.get("now") or {}), hit) if hit else ():
+                if not c.get("dts"):
+                    continue
+                if (how := in_tree(repo, tags[-1], c["dts"])):
+                    st = {"where": "release", "tag": tags[-1], "how": "list", "version": c["version"], "url": c["url"]}
+                    if how == "same":
+                        st["since"], st["since_or_earlier"] = arrived(repo, tags, c["dts"], arr)
+                elif nxt and (how := in_tree(repo, nxt, c["dts"])):
+                    st = {"where": "next", "tag": nxt, "how": "list", "version": c["version"], "url": c["url"]}
+                else:
+                    continue
+                break
+        # the diffs stay in the patchwork cache, not in the published data
+        st = {k: v for k, v in st.items() if k != "dts"}
+        if isinstance(st.get("now"), dict):
+            st["now"] = {k: v for k, v in st["now"].items() if k != "dts"}
+        rec = out.setdefault(d, {"vendor": info["vendor"], "branches": sorted(info["branches"]), "kernel": info["kernel"], "patches": []})
+        rec["patches"].append({"file": str(f.relative_to(base / d)) + p["file"].removeprefix(f.name), "subject": p["subject"],
+                               "files": [x.removeprefix(DTS) for x in p["files"]],
+                               **({"new": [x.removeprefix(DTS) for x in p["new"]]} if p.get("new") else {}), "status": st})
+        total += 1
     pw_path.write_text(json.dumps(pw, indent=1, sort_keys=True) + "\n")
     arr_path.write_text(json.dumps(arr, indent=1, sort_keys=True) + "\n")
     return out, total, nxt

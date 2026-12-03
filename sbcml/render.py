@@ -249,7 +249,7 @@ T = {
         "yes": "Yes", "no": "No", "drv_since": "Since {tag}", "drv_id": "Matched by chip ID", "drv_none": "No driver in mainline", "drv_bus": "Bound by its bus ID (USB, PCI, SDIO)",
         "soc_support_note": "For each feature: the first release whose SoC device tree has its node, the first release in which a driver claims that node (counted from when the node exists), and how many boards describe it in {tag}.",
         "col_soc_dt": "In SoC device tree", "col_driver": "Driver matches", "col_boards_desc": "Boards describing it",
-        "col_first_board": "First board", "not_yet": "Not yet", "or_earlier": "{tag} or earlier",
+        "col_first_board": "First board", "not_yet": "Not yet", "or_earlier": "{tag} or earlier", "show_nodes": "Show the device tree node each value comes from",
         "since_scan_note": "Features are followed release by release from {first}, the first release scanned, so “{first} or earlier” means the feature was already described then; it may go back further. The board's own tree is followed through every release, which is how it is known to be in mainline since {board}.", "board_level": "Board level",
         "matrix_cells_note": "A cell gives the release in which that board's feature was first described; Partial and Not enabled are as of {tag}.",
         "soc_note": "Every board with this SoC, at mainline {tag}. Described means the device tree enables the feature and a driver claims it, not that it works.",
@@ -526,7 +526,7 @@ T = {
         "yes": "是", "no": "否", "drv_since": "{tag} 起", "drv_id": "按芯片 ID 匹配", "drv_none": "主线里没有驱动", "drv_bus": "靠总线 ID 匹配（USB、PCI、SDIO）",
         "soc_support_note": "每个功能：SoC 设备树从哪个版本开始有它的节点，驱动从哪个版本开始匹配这个节点（从节点出现时算起），以及 {tag} 里有多少块板子描述了它。",
         "col_soc_dt": "进入 SoC 设备树", "col_driver": "驱动匹配", "col_boards_desc": "描述了它的板子",
-        "col_first_board": "最早的板子", "not_yet": "还没有", "or_earlier": "{tag} 或更早",
+        "col_first_board": "最早的板子", "not_yet": "还没有", "or_earlier": "{tag} 或更早", "show_nodes": "显示每个值来自哪个设备树节点",
         "since_scan_note": "功能是从 {first} 开始逐个版本扫描的（之前的版本没扫），所以“{first} 或更早”是说那时已经描述了，实际可能更早。板子本身的设备树文件查了所有版本的历史，所以知道它从 {board} 起就在主线里。", "board_level": "板级",
         "matrix_cells_note": "格子里是这块板子的这个功能从哪个版本开始已描述；部分和未启用指 {tag} 的状态。",
         "soc_note": "这个 SoC 的所有板子在主线 {tag} 的状态。已描述指设备树启用了这个功能且有驱动匹配，不代表能用。",
@@ -753,6 +753,13 @@ SORT_INDICATOR = (
     _SORT["arrows-alt-v"].replace('class="pf-v6-svg"', 'class="pf-v6-svg sort-none"', 1)
     + _SORT["long-arrow-alt-up"].replace('class="pf-v6-svg"', 'class="pf-v6-svg sort-asc"', 1)
     + _SORT["long-arrow-alt-down"].replace('class="pf-v6-svg"', 'class="pf-v6-svg sort-desc"', 1))
+
+
+def node_src(nodes) -> str:
+    """The device tree nodes a value comes from, shown when the card's
+    switch is on (nodes_switch)."""
+    nodes = [n for n in nodes if n]
+    return f'<span class="node-src">{"<br>".join(e(n) for n in nodes)}</span>' if nodes else ""
 
 
 def _feature_rank(fid: str) -> int:
@@ -2004,8 +2011,30 @@ class Site:
             else:
                 v = e(counted(fmt(x) for x in items))
             nodes = "\n".join(x["node"] for x in items)
-            rows.append((t["io_rows"][k], f'<span title="{e(nodes)}">{v}</span>' if nodes else v))
-        return f'<p class="card-note">{e(t["io_note"].format(tag=self.tag))}</p>' + self.kv(rows)
+            rows.append((t["io_rows"][k], f'<span title="{e(nodes)}">{v}</span>{node_src(nodes.split(chr(10)))}' if nodes else v))
+        return f'<p class="card-note">{e(t["io_note"].format(tag=self.tag))}</p>{self.nodes_switch(lang, "io")}' + self.kv(rows)
+
+    def nodes_switch(self, lang: str, key: str) -> str:
+        """A switch that writes each value's device tree nodes under it: the
+        hover title says them too, but a phone has no hover."""
+        t = T[lang]
+        return (f'<div class="pf-v6-c-check nodes-switch"><input class="pf-v6-c-check__input" type="checkbox" id="nodes-{key}" data-show-nodes>'
+                f'<label class="pf-v6-c-check__label" for="nodes-{key}">{e(t["show_nodes"])}</label></div>')
+
+    def activity(self, lang: str, date: str | None) -> str:
+        """A list's last activity: the day, or only the month once it has
+        been quiet for six months (a day says less than how long ago)."""
+        if not date:
+            return ""
+        import datetime as _dt
+        try:
+            d = _dt.date.fromisoformat(date[:10])
+            now = _dt.date.fromisoformat(self.d["generated"][:10])
+        except ValueError:
+            return date
+        if (now - d).days < 183:
+            return date
+        return f"{d.year} 年 {d.month} 月" if lang == "zh" else d.strftime("%B %Y")
 
     def badge_result(self, lang: str, b: dict) -> str:
         """What the badge says, written out for the page beside it."""
@@ -2163,7 +2192,7 @@ class Site:
                 mine = t["pt_same" if st.get("match") == "content" else "pt_subject_only"].format(
                     vs=t["pt_and"].join(f"v{v}" for v in vs))
                 cur = now or st
-                out = link(t["pt_list"].format(v=cur.get("version") or 1, state=cur.get("state") or "", date=cur.get("date") or ""), cur.get("url"))
+                out = link(t["pt_list"].format(v=cur.get("version") or 1, state=cur.get("state") or "", date=self.activity(lang, cur.get("date"))), cur.get("url"))
                 note, url = "", None
                 if now is None and (st.get("latest") or {}).get("version"):
                     lt = st["latest"]
@@ -2352,7 +2381,7 @@ class Site:
 
         def cell(text, nodes=()):
             title = f' title="{e(chr(10).join(nodes))}"' if nodes else ""
-            return f'<td class="pf-v6-c-table__td"{title}>{text or "—"}</td>'
+            return f'<td class="pf-v6-c-table__td"{title}>{text or "—"}{node_src(nodes)}</td>'
 
         def row(key, cells):
             return (f'<tr class="pf-v6-c-table__tr"><th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="row">'
@@ -2419,7 +2448,7 @@ class Site:
         head = "".join(f'<th class="pf-v6-c-table__th" scope="col">{e(x.upper())}<span class="hint">{e(t["spec_boards"].format(n=specs[x]["boards"]))}</span></th>' for x in names)
         first = specs[names[0]]["board"].rsplit("/", 1)[-1].removesuffix(".dts")
         tag = (self.d.get("soc_spec") or {}).get("tag", self.tag)
-        return (f'<p class="card-note">{e(t["spec_note"].format(tag=tag, board=first))}</p>'
+        return (f'<p class="card-note">{e(t["spec_note"].format(tag=tag, board=first))}</p>{self.nodes_switch(lang, "spec")}'
                 f'<div class="pf-v6-c-scroll-outer-wrapper matrix-wrap"><div class="pf-v6-c-scroll-inner-wrapper">'
                 f'<table class="pf-v6-c-table pf-m-compact matrix spec-table" aria-label="{e(t["spec"])}">'
                 f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr"><th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="col"></th>{head}</tr></thead>'
