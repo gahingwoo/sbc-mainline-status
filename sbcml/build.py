@@ -648,6 +648,16 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
     except (OSError, ValueError, KeyError):
         owrt_judged = {}
     io = _soc_spec(cache).get("boards", {})  # spec.py: each board's interfaces
+    # a vendor kernel's tree that several of the site's boards get (Radxa
+    # Zero 3E and 3W both boot rk3566-radxa-zero3.dtb) describes the line,
+    # not one board, so it shows no one board's hardware
+    by_vendor_dtb: dict[tuple, set] = {}
+    for d, recs in armbian_by_dts.items():
+        for r in recs:
+            for v in r.get("branches", {}).values():
+                if v.get("vendor_kernel") and v.get("dtb"):
+                    by_vendor_dtb.setdefault((v.get("package"), v["dtb"]), set()).add(d)
+    shared_vendor = {k for k, ds in by_vendor_dtb.items() if len(ds) > 1}
     boards = []
     for soc, res in judged.items():
         fm = feature_maps[soc]
@@ -682,7 +692,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
                 "first_tag": first, "first_tag_exact": exact, "features": feats,
                 "peripherals": peripherals(dts, present, data),
                 "armbian": sorted(armbian_by_dts.get(dts, []), key=lambda r: r["id"]),
-                "coverage": coverage(feats, armbian_by_dts.get(dts, [])),
+                "coverage": coverage(feats, armbian_by_dts.get(dts, []), shared_vendor),
                 **({"includes": includes[dts]} if dts in includes else {}),
                 **({"patches": ps} if (ps := _board_patches(patch_index, includes.get(dts))) else {}),
                 **({"openwrt_patches": ops} if (ops := _board_patches(owrt_index, includes.get(dts))) else {}),
@@ -747,7 +757,7 @@ def _level_at(changes: list, tag: str | None) -> str | None:
     return level
 
 
-def coverage(feats: dict, records: list) -> dict:
+def coverage(feats: dict, records: list, shared_vendor: set | frozenset = frozenset()) -> dict:
     """Does mainline, at the latest release, describe every feature some
     Armbian branch describes for this board? Mainline describing more is not a
     difference. Held against two things, and which is said ("basis"):
@@ -757,10 +767,13 @@ def coverage(feats: dict, records: list) -> dict:
         Armbian's patches): whether mainline has what those patches add; a
         feature mainline itself described at the branch's base release is
         not one of those.
+    A vendor tree several boards share (shared_vendor: (package, dtb)) shows
+    none of them and is left out.
     The check is device tree and driver, not Armbian's patches to driver code."""
     if not records:
         return {"state": "none"}  # not in Armbian at all
-    branches = [(br, v) for r in records for br, v in r.get("branches", {}).items() if v.get("features")]
+    branches = [(br, v) for r in records for br, v in r.get("branches", {}).items() if v.get("features")
+                and not (v.get("vendor_kernel") and (v.get("package"), v.get("dtb")) in shared_vendor)]
     vendor = [v for _, v in branches if v.get("vendor_kernel")]
     if vendor and max(sum(l == "described" for l in v["features"].values()) for v in vendor) >= COVER_MIN:
         basis = "vendor"
