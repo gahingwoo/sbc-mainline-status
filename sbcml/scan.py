@@ -12,11 +12,12 @@ from __future__ import annotations
 
 import gzip
 import json
+import re
 import sys
 from pathlib import Path
 
 from . import kernel as K
-from .drivers import index_drivers
+from .drivers import bus_name_match, index_drivers
 from .dts import board_dts_files, compile_dts
 from .fingerprint import scan_code
 
@@ -75,6 +76,14 @@ def scan_tag(repo: Path, tag: str, vendor: str, socs: list[str], cache_dir: Path
     used = {c for b in boards.values() for n in b["nodes"].values() for c in n["compatible"]}
     full = index_drivers(repo)
     drivers = {c: full[c] for c in sorted(used) if c in full}
+    # a node on an I2C or SPI bus with no of_device_id entry binds a driver
+    # whose id table has its name (drivers.bus_name_match)
+    for b in boards.values():
+        for path, n in b["nodes"].items():
+            bus = re.match(r"(i2c|spi)(@|$)", path.rsplit("/", 2)[-2] if path.count("/") > 1 else "")
+            for c in n["compatible"]:
+                if c not in drivers and bus and (hit := bus_name_match(c, full, bus.group(1))):
+                    drivers[c] = hit
 
     scopes = sorted(set((existing or {}).get("scopes", [])) | {wanted_key})
     data = {"schema": SCHEMA, "code": code, "tag": tag, "scopes": scopes, "drivers": drivers, "boards": boards,
