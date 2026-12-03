@@ -1,0 +1,50 @@
+name: A board is missing or paired with the wrong tree
+description: A board with a device tree in mainline, Armbian or OpenWrt is not on the site, or is shown against another board's tree.
+title: "[board] <board>"
+labels: ["board"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Boards are found and paired automatically: every board .dts in the arm64 device tree directories the site covers (Rockchip, Allwinner, Amlogic, Broadcom, MediaTek, TI, NXP, CIX, Qualcomm, NVIDIA), and every board Armbian builds, matched by the device tree it boots (OpenWrt's boards are matched to these by their tree). Phones, laptops and tablets are left out by their chassis type. The matching can miss a board or pair it with the wrong tree; this form is for that.
+
+        A board is added or paired only when public source shows where its tree is. A link to that source is what lets anyone check it.
+  - type: input
+    id: board
+    attributes:
+      label: Board
+      description: Maker and model, as printed on the board or its product page.
+      placeholder: Radxa ROCK 4D
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What is wrong
+      options:
+        - Not on the site at all
+        - Listed as only in Armbian, but mainline has its tree
+        - Shown against another board's tree
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Board page on this site, if there is one
+      placeholder: https://sbc-mainline.gahingwoo.com/board/rk3576-rock-4d/
+  - type: textarea
+    id: source
+    attributes:
+      label: Where its device tree is
+      description: |
+        Link to the board's .dts in mainline (git.kernel.org or elixir.bootlin.com, with the tag), its Armbian board config (armbian/build config/boards/), or its OpenWrt target. If the board boots another board's tree, say which and link where that is stated (for example the Armbian config's BOOT_FDT_FILE).
+      placeholder: |
+        https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts?h=v7.3
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else (optional)
+      description: Other names the board is sold under, hardware revisions, or a patch series on the lists that adds its tree.
