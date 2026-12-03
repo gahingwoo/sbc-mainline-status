@@ -21524,7 +21524,7 @@
    "usb3": []
   }
  },
- "code": "4dbd805ee981",
+ "code": "119928c431cf",
  "socs": {
   "a1": {
    "a1": {
@@ -21583,6 +21583,7 @@
      {
       "core": "Cortex-A35",
       "count": 2,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -21687,6 +21688,7 @@
      {
       "core": "Cortex-A53",
       "count": 4,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -21707,6 +21709,7 @@
      {
       "core": "Cortex-A55",
       "count": 4,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -21754,6 +21757,7 @@
      {
       "core": "Cortex-A55",
       "count": 8,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -21809,6 +21813,7 @@
      {
       "core": "Cortex-A55",
       "count": 8,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -21872,6 +21877,7 @@
      {
       "core": "Cortex-A55",
       "count": 8,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -22014,12 +22020,14 @@
      {
       "core": "Cortex-A55",
       "count": 6,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      },
      {
       "core": "Cortex-A78",
       "count": 2,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@600"
      }
@@ -22469,6 +22477,7 @@
      {
       "core": "Cortex-A53",
       "count": 2,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -22553,6 +22562,7 @@
      {
       "core": "Cortex-A53",
       "count": 2,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -22900,6 +22910,11 @@
      {
       "core": "Cortex-A53",
       "count": 4,
+      "freq_by": {
+       "by": "arm,scpi-dvfs-clocks",
+       "node": "/scpi/clocks/clocks-0",
+       "prop": "clocks"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -22990,6 +23005,7 @@
      {
       "core": "Cortex-A72",
       "count": 4,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -23091,6 +23107,7 @@
      {
       "core": "Cortex-A76",
       "count": 4,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -23174,6 +23191,7 @@
      {
       "core": "Cortex-A53",
       "count": 4,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -23246,6 +23264,7 @@
      {
       "core": "Cortex-A35",
       "count": 2,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -23284,18 +23303,33 @@
      {
       "core": "Cortex-A520",
       "count": 3,
+      "freq_by": {
+       "by": "qcom,eliza-cpufreq-epss",
+       "node": "/soc@0/cpufreq@17d91000",
+       "prop": "qcom,freq-domain"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      },
      {
       "core": "Cortex-A720",
       "count": 4,
+      "freq_by": {
+       "by": "qcom,eliza-cpufreq-epss",
+       "node": "/soc@0/cpufreq@17d91000",
+       "prop": "qcom,freq-domain"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@300"
      },
      {
       "core": "Cortex-X3",
       "count": 1,
+      "freq_by": {
+       "by": "qcom,eliza-cpufreq-epss",
+       "node": "/soc@0/cpufreq@17d91000",
+       "prop": "qcom,freq-domain"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@700"
      }
@@ -23779,6 +23813,11 @@
      {
       "core": "Cortex-A53",
       "count": 4,
+      "freq_by": {
+       "by": "arm,scpi-dvfs-clocks",
+       "node": "/scpi/clocks/clocks-0",
+       "prop": "clocks"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -23879,6 +23918,11 @@
      {
       "core": "Cortex-A53",
       "count": 4,
+      "freq_by": {
+       "by": "arm,scpi-dvfs-clocks",
+       "node": "/scpi/clocks/clocks-0",
+       "prop": "clocks"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -23972,6 +24016,11 @@
      {
       "core": "Cortex-A53",
       "count": 4,
+      "freq_by": {
+       "by": "arm,scpi-dvfs-clocks",
+       "node": "/scpi/clocks/clocks-0",
+       "prop": "clocks"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -24072,6 +24121,11 @@
      {
       "core": "Cortex-A53",
       "count": 4,
+      "freq_by": {
+       "by": "arm,scpi-dvfs-clocks",
+       "node": "/scpi/clocks/clocks-0",
+       "prop": "clocks"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -24172,6 +24226,11 @@
      {
       "core": "Cortex-A53",
       "count": 4,
+      "freq_by": {
+       "by": "arm,scpi-dvfs-clocks",
+       "node": "/scpi/clocks/clocks-0",
+       "prop": "clocks"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -24271,6 +24330,11 @@
      {
       "core": "Cortex-A53",
       "count": 4,
+      "freq_by": {
+       "by": "arm,scpi-dvfs-clocks",
+       "node": "/scpi/clocks/clocks-0",
+       "prop": "clocks"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -24373,6 +24437,11 @@
      {
       "core": "Cortex-A53",
       "count": 4,
+      "freq_by": {
+       "by": "arm,scpi-dvfs-clocks",
+       "node": "/scpi/clocks/clocks-0",
+       "prop": "clocks"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -24475,6 +24544,11 @@
      {
       "core": "Cortex-A53",
       "count": 8,
+      "freq_by": {
+       "by": "arm,scpi-dvfs-clocks",
+       "node": "/scpi/clocks/clocks-0",
+       "prop": "clocks"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -25885,6 +25959,7 @@
      {
       "core": "Cortex-A35",
       "count": 2,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -25942,6 +26017,7 @@
      {
       "core": "Cortex-A55",
       "count": 1,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -26029,6 +26105,7 @@
      {
       "core": "Cortex-A55",
       "count": 2,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -26117,6 +26194,11 @@
      {
       "core": "Cortex-A55",
       "count": 4,
+      "freq_by": {
+       "by": "arm,scmi",
+       "node": "/firmware/scmi",
+       "prop": "power-domains"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -26219,6 +26301,11 @@
      {
       "core": "Cortex-A55",
       "count": 6,
+      "freq_by": {
+       "by": "arm,scmi",
+       "node": "/firmware/scmi",
+       "prop": "power-domains"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -26309,6 +26396,11 @@
      {
       "core": "Cortex-A55",
       "count": 4,
+      "freq_by": {
+       "by": "arm,scmi",
+       "node": "/firmware/scmi",
+       "prop": "power-domains"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -26398,6 +26490,7 @@
      {
       "core": "Cortex-A53",
       "count": 4,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -26563,6 +26656,7 @@
      {
       "core": "Cortex-A53",
       "count": 4,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -26667,12 +26761,14 @@
      {
       "core": "Cortex-A55",
       "count": 4,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      },
      {
       "core": "Cortex-A78",
       "count": 1,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@400"
      }
@@ -26733,6 +26829,7 @@
      {
       "core": "Cortex-A72",
       "count": 2,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -26818,6 +26915,7 @@
      {
       "core": "Cortex-A72",
       "count": 2,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -26918,6 +27016,7 @@
      {
       "core": "Cortex-A72",
       "count": 2,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -27013,6 +27112,11 @@
      {
       "core": "Cortex-A53",
       "count": 4,
+      "freq_by": {
+       "by": "ti,k2g-sci-clk",
+       "node": "/bus@f0000/system-controller@44043000/clock-controller",
+       "prop": "clocks"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -27110,6 +27214,7 @@
      {
       "core": "Cortex-A72",
       "count": 4,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -27212,6 +27317,7 @@
      {
       "core": "Cortex-A72",
       "count": 8,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -27285,6 +27391,11 @@
      {
       "core": "Cortex-A53",
       "count": 1,
+      "freq_by": {
+       "by": "fsl,ls1012a-clockgen",
+       "node": "/soc/clocking@1ee1000",
+       "prop": "clocks"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -27372,6 +27483,11 @@
      {
       "core": "Cortex-A72",
       "count": 2,
+      "freq_by": {
+       "by": "fsl,ls1028a-clockgen",
+       "node": "/soc/clock-controller@1300000",
+       "prop": "clocks"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -27438,6 +27554,11 @@
      {
       "core": "Cortex-A53",
       "count": 4,
+      "freq_by": {
+       "by": "fsl,ls1043a-clockgen",
+       "node": "/soc/clocking@1ee1000",
+       "prop": "clocks"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -27493,6 +27614,11 @@
      {
       "core": "Cortex-A72",
       "count": 4,
+      "freq_by": {
+       "by": "fsl,ls1046a-clockgen",
+       "node": "/soc/clocking@1ee1000",
+       "prop": "clocks"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -27557,6 +27683,11 @@
      {
       "core": "Cortex-A53",
       "count": 8,
+      "freq_by": {
+       "by": "fsl,ls1088a-clockgen",
+       "node": "/soc/clocking@1300000",
+       "prop": "clocks"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -27629,6 +27760,11 @@
      {
       "core": "Cortex-A57",
       "count": 8,
+      "freq_by": {
+       "by": "fsl,ls2080a-clockgen",
+       "node": "/soc/clocking@1300000",
+       "prop": "clocks"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -27701,6 +27837,11 @@
      {
       "core": "Cortex-A72",
       "count": 8,
+      "freq_by": {
+       "by": "fsl,ls2080a-clockgen",
+       "node": "/soc/clocking@1300000",
+       "prop": "clocks"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -27773,6 +27914,11 @@
      {
       "core": "Cortex-A72",
       "count": 8,
+      "freq_by": {
+       "by": "fsl,ls2080a-clockgen",
+       "node": "/soc/clocking@1300000",
+       "prop": "clocks"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -27872,6 +28018,11 @@
      {
       "core": "Cortex-A72",
       "count": 16,
+      "freq_by": {
+       "by": "fsl,lx2160a-clockgen",
+       "node": "/soc/clock-controller@1300000",
+       "prop": "clocks"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -27996,6 +28147,11 @@
      {
       "core": "Cortex-A53",
       "count": 8,
+      "freq_by": {
+       "by": "qcom,msm8939-apcs-kpss-global",
+       "node": "/soc@0/mailbox@b111000",
+       "prop": "clocks"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -28082,6 +28238,7 @@
      {
       "core": "Cortex-A53",
       "count": 8,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -28102,12 +28259,14 @@
      {
       "core": "Cortex-A55",
       "count": 6,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      },
      {
       "core": "Cortex-A75",
       "count": 2,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@6"
      }
@@ -28150,6 +28309,7 @@
      {
       "core": "Cortex-A53",
       "count": 8,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -28176,12 +28336,14 @@
      {
       "core": "Cortex-A53",
       "count": 8,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      },
      {
       "core": "Cortex-A72",
       "count": 2,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@200"
      }
@@ -28288,6 +28450,7 @@
      {
       "core": "Cortex-A53",
       "count": 2,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -28334,6 +28497,7 @@
      {
       "core": "Cortex-A53",
       "count": 4,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -28382,6 +28546,7 @@
      {
       "core": "Cortex-A53",
       "count": 4,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -28889,12 +29054,22 @@
      {
       "core": "Cortex-A55",
       "count": 6,
+      "freq_by": {
+       "by": "mediatek,cpufreq-hw",
+       "node": "/soc/performance-controller@11bc10",
+       "prop": "performance-domains"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      },
      {
       "core": "Cortex-A78",
       "count": 2,
+      "freq_by": {
+       "by": "mediatek,cpufreq-hw",
+       "node": "/soc/performance-controller@11bc10",
+       "prop": "performance-domains"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@600"
      }
@@ -28997,12 +29172,22 @@
      {
       "core": "Cortex-A55",
       "count": 4,
+      "freq_by": {
+       "by": "mediatek,cpufreq-hw",
+       "node": "/soc/performance-controller@11bc10",
+       "prop": "performance-domains"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      },
      {
       "core": "Cortex-A76",
       "count": 4,
+      "freq_by": {
+       "by": "mediatek,cpufreq-hw",
+       "node": "/soc/performance-controller@11bc10",
+       "prop": "performance-domains"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@400"
      }
@@ -29135,12 +29320,22 @@
      {
       "core": "Cortex-A55",
       "count": 4,
+      "freq_by": {
+       "by": "mediatek,cpufreq-hw",
+       "node": "/performance-controller@11bc10",
+       "prop": "performance-domains"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      },
      {
       "core": "Cortex-A78",
       "count": 4,
+      "freq_by": {
+       "by": "mediatek,cpufreq-hw",
+       "node": "/performance-controller@11bc10",
+       "prop": "performance-domains"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@400"
      }
@@ -29353,12 +29548,22 @@
      {
       "core": "Cortex-A55",
       "count": 4,
+      "freq_by": {
+       "by": "mediatek,cpufreq-hw",
+       "node": "/soc/performance-controller@11bc10",
+       "prop": "performance-domains"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      },
      {
       "core": "Cortex-A78",
       "count": 2,
+      "freq_by": {
+       "by": "mediatek,cpufreq-hw",
+       "node": "/soc/performance-controller@11bc10",
+       "prop": "performance-domains"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@600"
      }
@@ -29501,12 +29706,22 @@
      {
       "core": "Cortex-A55",
       "count": 6,
+      "freq_by": {
+       "by": "mediatek,cpufreq-hw",
+       "node": "/soc/performance-controller@11bc10",
+       "prop": "performance-domains"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      },
      {
       "core": "Cortex-A78",
       "count": 2,
+      "freq_by": {
+       "by": "mediatek,cpufreq-hw",
+       "node": "/soc/performance-controller@11bc10",
+       "prop": "performance-domains"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@600"
      }
@@ -29661,12 +29876,22 @@
      {
       "core": "Cortex-A55",
       "count": 4,
+      "freq_by": {
+       "by": "mediatek,cpufreq-hw",
+       "node": "/performance-controller@11bc10",
+       "prop": "performance-domains"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      },
      {
       "core": "Cortex-A78",
       "count": 4,
+      "freq_by": {
+       "by": "mediatek,cpufreq-hw",
+       "node": "/performance-controller@11bc10",
+       "prop": "performance-domains"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@400"
      }
@@ -29942,6 +30167,11 @@
      {
       "core": "Cortex-A53",
       "count": 4,
+      "freq_by": {
+       "by": "qcom,qcm2290-cpufreq-hw",
+       "node": "/soc@0/cpufreq@f521000",
+       "prop": "qcom,freq-domain"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -30272,6 +30502,11 @@
      {
       "core": "Cortex-A55",
       "count": 4,
+      "freq_by": {
+       "by": "qcom,qdu1000-cpufreq-epss",
+       "node": "/soc@0/cpufreq@17d90000",
+       "prop": "qcom,freq-domain"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -30312,6 +30547,11 @@
      {
       "core": "Cortex-A55",
       "count": 4,
+      "freq_by": {
+       "by": "qcom,qdu1000-cpufreq-epss",
+       "node": "/soc@0/cpufreq@17d90000",
+       "prop": "qcom,freq-domain"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -30666,6 +30906,7 @@
      {
       "core": "Cortex-A53",
       "count": 8,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -31913,6 +32154,7 @@
      {
       "core": "Cortex-A53",
       "count": 4,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -31951,6 +32193,11 @@
      {
       "core": "Cortex-A53",
       "count": 8,
+      "freq_by": {
+       "by": "arm,scmi-smc",
+       "node": "/firmware/scmi",
+       "prop": "clocks"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -31998,6 +32245,7 @@
      {
       "core": "Cortex-A78AE",
       "count": 8,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -32021,6 +32269,7 @@
      {
       "core": "Cortex-A53",
       "count": 4,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -32054,6 +32303,7 @@
      {
       "core": "Cortex-A35",
       "count": 4,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -32098,6 +32348,7 @@
      {
       "core": "Cortex-A35",
       "count": 4,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -32123,6 +32374,7 @@
      {
       "core": "Cortex-A510",
       "count": 4,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -32165,6 +32417,7 @@
      {
       "core": "Cortex-A55",
       "count": 4,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -32185,6 +32438,7 @@
      {
       "core": "Cortex-A55",
       "count": 4,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -32509,6 +32763,11 @@
      {
       "core": "Cortex-A55",
       "count": 4,
+      "freq_by": {
+       "by": "qcom,sar2130p-cpufreq-epss",
+       "node": "/soc@0/cpufreq@17d91000",
+       "prop": "qcom,freq-domain"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -32820,6 +33079,7 @@
      {
       "core": "Kryo260",
       "count": 8,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -32963,6 +33223,11 @@
      {
       "core": "Cortex-A55",
       "count": 4,
+      "freq_by": {
+       "by": "qcom,sdx75-cpufreq-epss",
+       "node": "/soc@0/cpufreq@17d91000",
+       "prop": "qcom,freq-domain"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -33042,12 +33307,22 @@
      {
       "core": "Cortex-A520",
       "count": 4,
+      "freq_by": {
+       "by": "arm,scmi",
+       "node": "/firmware/scmi",
+       "prop": "power-domains"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      },
      {
       "core": "Cortex-A720",
       "count": 8,
+      "freq_by": {
+       "by": "arm,scmi",
+       "node": "/firmware/scmi",
+       "prop": "power-domains"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@400"
      }
@@ -33243,6 +33518,11 @@
      {
       "core": "Kryo240",
       "count": 8,
+      "freq_by": {
+       "by": "qcom,sm6115-cpufreq-hw",
+       "node": "/soc@0/cpufreq@f521000",
+       "prop": "qcom,freq-domain"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -33275,12 +33555,22 @@
      {
       "core": "Cortex-A55",
       "count": 6,
+      "freq_by": {
+       "by": "qcom,sm4450-cpufreq-epss",
+       "node": "/soc@0/cpufreq@17d91000",
+       "prop": "qcom,freq-domain"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      },
      {
       "core": "Cortex-A78",
       "count": 2,
+      "freq_by": {
+       "by": "qcom,sm4450-cpufreq-epss",
+       "node": "/soc@0/cpufreq@17d91000",
+       "prop": "qcom,freq-domain"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@600"
      }
@@ -33665,18 +33955,33 @@
      {
       "core": "Cortex-A55",
       "count": 4,
+      "freq_by": {
+       "by": "qcom,sm8350-cpufreq-epss",
+       "node": "/soc@0/cpufreq@18591000",
+       "prop": "qcom,freq-domain"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      },
      {
       "core": "Cortex-A78",
       "count": 3,
+      "freq_by": {
+       "by": "qcom,sm8350-cpufreq-epss",
+       "node": "/soc@0/cpufreq@18591000",
+       "prop": "qcom,freq-domain"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@400"
      },
      {
       "core": "Cortex-X1",
       "count": 1,
+      "freq_by": {
+       "by": "qcom,sm8350-cpufreq-epss",
+       "node": "/soc@0/cpufreq@18591000",
+       "prop": "qcom,freq-domain"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@700"
      }
@@ -33760,6 +34065,11 @@
      {
       "core": "Kryo780",
       "count": 8,
+      "freq_by": {
+       "by": "qcom,sm8450-cpufreq-epss",
+       "node": "/soc@0/cpufreq@17d91000",
+       "prop": "qcom,freq-domain"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -34251,12 +34561,14 @@
      {
       "core": "Cortex-A73",
       "count": 4,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      },
      {
       "core": "Cortex-A53",
       "count": 4,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@100"
      }
@@ -34336,12 +34648,14 @@
      {
       "core": "Tegra186-Denver",
       "count": 2,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      },
      {
       "core": "Cortex-A57",
       "count": 4,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@2"
      }
@@ -34416,6 +34730,7 @@
      {
       "core": "Tegra194-Carmel",
       "count": 8,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -34500,6 +34815,11 @@
      {
       "core": "Cortex-A57",
       "count": 4,
+      "freq_by": {
+       "by": "nvidia,tegra210-car",
+       "node": "/clock@60006000",
+       "prop": "clocks"
+      },
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -34665,6 +34985,7 @@
      {
       "core": "Neoverse-V3AE",
       "count": 14,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -34731,6 +35052,7 @@
      {
       "core": "Oryon",
       "count": 12,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -34822,6 +35144,7 @@
      {
       "core": "Oryon",
       "count": 12,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }
@@ -34920,6 +35243,7 @@
      {
       "core": "Oryon",
       "count": 8,
+      "freq_by": null,
       "max_mhz": null,
       "node": "/cpus/cpu@0"
      }

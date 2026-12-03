@@ -544,7 +544,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-03T05:10:46+00:00",
+ "generated": "2026-12-03T06:26:47+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -572,7 +572,7 @@
    "v7.3"
   ],
   "latest_tag": "v7.3",
-  "armbian_build": "18efe0f 2026-12-03",
+  "armbian_build": "4c5a184 2026-12-03",
   "armbian_apt": "apt.armbian.com apt-noble-Packages.gz"
  },
  "levels": {
@@ -11131,7 +11131,7 @@
   "h616": "H616 / H618 / H700",
   "imx8dx": "i.MX8DX",
   "imx8dxl": "i.MX8DXL",
-  "imx8dxp": "IMX8DXP",
+  "imx8dxp": "i.MX8DXP",
   "imx8mm": "i.MX8MM",
   "imx8mn": "i.MX8MN",
   "imx8mp": "i.MX8MP",
@@ -11141,8 +11141,8 @@
   "imx8qxp": "i.MX8QXP",
   "imx8ulp": "i.MX8ULP",
   "imx91": "i.MX91",
-  "imx93": "i.MX93 / IMX93W",
-  "imx94": "i.MX94 / IMX943",
+  "imx93": "i.MX93 / i.MX93W",
+  "imx94": "i.MX94 / i.MX943",
   "imx95": "i.MX95",
   "imx952": "i.MX952",
   "ipq5018": "IPQ5018",
@@ -25024,7 +25024,7 @@
   "Mali-G925": "mesa-26.3.0"
  },
  "soc_spec": {
-  "code": "4dbd805ee981",
+  "code": "119928c431cf",
   "socs": {
    "a1": {
     "a1": {
@@ -25083,6 +25083,7 @@
       {
        "core": "Cortex-A35",
        "count": 2,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -25187,6 +25188,7 @@
       {
        "core": "Cortex-A53",
        "count": 4,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -25207,6 +25209,7 @@
       {
        "core": "Cortex-A55",
        "count": 4,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -25254,6 +25257,7 @@
       {
        "core": "Cortex-A55",
        "count": 8,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -25309,6 +25313,7 @@
       {
        "core": "Cortex-A55",
        "count": 8,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -25372,6 +25377,7 @@
       {
        "core": "Cortex-A55",
        "count": 8,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -25514,12 +25520,14 @@
       {
        "core": "Cortex-A55",
        "count": 6,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       },
       {
        "core": "Cortex-A78",
        "count": 2,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@600"
       }
@@ -25969,6 +25977,7 @@
       {
        "core": "Cortex-A53",
        "count": 2,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -26053,6 +26062,7 @@
       {
        "core": "Cortex-A53",
        "count": 2,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -26400,6 +26410,11 @@
       {
        "core": "Cortex-A53",
        "count": 4,
+       "freq_by": {
+        "by": "arm,scpi-dvfs-clocks",
+        "node": "/scpi/clocks/clocks-0",
+        "prop": "clocks"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -26490,6 +26505,7 @@
       {
        "core": "Cortex-A72",
        "count": 4,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -26591,6 +26607,7 @@
       {
        "core": "Cortex-A76",
        "count": 4,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -26674,6 +26691,7 @@
       {
        "core": "Cortex-A53",
        "count": 4,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -26746,6 +26764,7 @@
       {
        "core": "Cortex-A35",
        "count": 2,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -26784,18 +26803,33 @@
       {
        "core": "Cortex-A520",
        "count": 3,
+       "freq_by": {
+        "by": "qcom,eliza-cpufreq-epss",
+        "node": "/soc@0/cpufreq@17d91000",
+        "prop": "qcom,freq-domain"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       },
       {
        "core": "Cortex-A720",
        "count": 4,
+       "freq_by": {
+        "by": "qcom,eliza-cpufreq-epss",
+        "node": "/soc@0/cpufreq@17d91000",
+        "prop": "qcom,freq-domain"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@300"
       },
       {
        "core": "Cortex-X3",
        "count": 1,
+       "freq_by": {
+        "by": "qcom,eliza-cpufreq-epss",
+        "node": "/soc@0/cpufreq@17d91000",
+        "prop": "qcom,freq-domain"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@700"
       }
@@ -27279,6 +27313,11 @@
       {
        "core": "Cortex-A53",
        "count": 4,
+       "freq_by": {
+        "by": "arm,scpi-dvfs-clocks",
+        "node": "/scpi/clocks/clocks-0",
+        "prop": "clocks"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -27379,6 +27418,11 @@
       {
        "core": "Cortex-A53",
        "count": 4,
+       "freq_by": {
+        "by": "arm,scpi-dvfs-clocks",
+        "node": "/scpi/clocks/clocks-0",
+        "prop": "clocks"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -27472,6 +27516,11 @@
       {
        "core": "Cortex-A53",
        "count": 4,
+       "freq_by": {
+        "by": "arm,scpi-dvfs-clocks",
+        "node": "/scpi/clocks/clocks-0",
+        "prop": "clocks"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -27572,6 +27621,11 @@
       {
        "core": "Cortex-A53",
        "count": 4,
+       "freq_by": {
+        "by": "arm,scpi-dvfs-clocks",
+        "node": "/scpi/clocks/clocks-0",
+        "prop": "clocks"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -27672,6 +27726,11 @@
       {
        "core": "Cortex-A53",
        "count": 4,
+       "freq_by": {
+        "by": "arm,scpi-dvfs-clocks",
+        "node": "/scpi/clocks/clocks-0",
+        "prop": "clocks"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -27771,6 +27830,11 @@
       {
        "core": "Cortex-A53",
        "count": 4,
+       "freq_by": {
+        "by": "arm,scpi-dvfs-clocks",
+        "node": "/scpi/clocks/clocks-0",
+        "prop": "clocks"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -27873,6 +27937,11 @@
       {
        "core": "Cortex-A53",
        "count": 4,
+       "freq_by": {
+        "by": "arm,scpi-dvfs-clocks",
+        "node": "/scpi/clocks/clocks-0",
+        "prop": "clocks"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -27975,6 +28044,11 @@
       {
        "core": "Cortex-A53",
        "count": 8,
+       "freq_by": {
+        "by": "arm,scpi-dvfs-clocks",
+        "node": "/scpi/clocks/clocks-0",
+        "prop": "clocks"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -29385,6 +29459,7 @@
       {
        "core": "Cortex-A35",
        "count": 2,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -29442,6 +29517,7 @@
       {
        "core": "Cortex-A55",
        "count": 1,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -29529,6 +29605,7 @@
       {
        "core": "Cortex-A55",
        "count": 2,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -29617,6 +29694,11 @@
       {
        "core": "Cortex-A55",
        "count": 4,
+       "freq_by": {
+        "by": "arm,scmi",
+        "node": "/firmware/scmi",
+        "prop": "power-domains"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -29719,6 +29801,11 @@
       {
        "core": "Cortex-A55",
        "count": 6,
+       "freq_by": {
+        "by": "arm,scmi",
+        "node": "/firmware/scmi",
+        "prop": "power-domains"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -29809,6 +29896,11 @@
       {
        "core": "Cortex-A55",
        "count": 4,
+       "freq_by": {
+        "by": "arm,scmi",
+        "node": "/firmware/scmi",
+        "prop": "power-domains"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -29898,6 +29990,7 @@
       {
        "core": "Cortex-A53",
        "count": 4,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -30063,6 +30156,7 @@
       {
        "core": "Cortex-A53",
        "count": 4,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -30167,12 +30261,14 @@
       {
        "core": "Cortex-A55",
        "count": 4,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       },
       {
        "core": "Cortex-A78",
        "count": 1,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@400"
       }
@@ -30233,6 +30329,7 @@
       {
        "core": "Cortex-A72",
        "count": 2,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -30318,6 +30415,7 @@
       {
        "core": "Cortex-A72",
        "count": 2,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -30418,6 +30516,7 @@
       {
        "core": "Cortex-A72",
        "count": 2,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -30513,6 +30612,11 @@
       {
        "core": "Cortex-A53",
        "count": 4,
+       "freq_by": {
+        "by": "ti,k2g-sci-clk",
+        "node": "/bus@f0000/system-controller@44043000/clock-controller",
+        "prop": "clocks"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -30610,6 +30714,7 @@
       {
        "core": "Cortex-A72",
        "count": 4,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -30712,6 +30817,7 @@
       {
        "core": "Cortex-A72",
        "count": 8,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -30785,6 +30891,11 @@
       {
        "core": "Cortex-A53",
        "count": 1,
+       "freq_by": {
+        "by": "fsl,ls1012a-clockgen",
+        "node": "/soc/clocking@1ee1000",
+        "prop": "clocks"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -30872,6 +30983,11 @@
       {
        "core": "Cortex-A72",
        "count": 2,
+       "freq_by": {
+        "by": "fsl,ls1028a-clockgen",
+        "node": "/soc/clock-controller@1300000",
+        "prop": "clocks"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -30938,6 +31054,11 @@
       {
        "core": "Cortex-A53",
        "count": 4,
+       "freq_by": {
+        "by": "fsl,ls1043a-clockgen",
+        "node": "/soc/clocking@1ee1000",
+        "prop": "clocks"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -30993,6 +31114,11 @@
       {
        "core": "Cortex-A72",
        "count": 4,
+       "freq_by": {
+        "by": "fsl,ls1046a-clockgen",
+        "node": "/soc/clocking@1ee1000",
+        "prop": "clocks"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -31057,6 +31183,11 @@
       {
        "core": "Cortex-A53",
        "count": 8,
+       "freq_by": {
+        "by": "fsl,ls1088a-clockgen",
+        "node": "/soc/clocking@1300000",
+        "prop": "clocks"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -31129,6 +31260,11 @@
       {
        "core": "Cortex-A57",
        "count": 8,
+       "freq_by": {
+        "by": "fsl,ls2080a-clockgen",
+        "node": "/soc/clocking@1300000",
+        "prop": "clocks"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -31201,6 +31337,11 @@
       {
        "core": "Cortex-A72",
        "count": 8,
+       "freq_by": {
+        "by": "fsl,ls2080a-clockgen",
+        "node": "/soc/clocking@1300000",
+        "prop": "clocks"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -31273,6 +31414,11 @@
       {
        "core": "Cortex-A72",
        "count": 8,
+       "freq_by": {
+        "by": "fsl,ls2080a-clockgen",
+        "node": "/soc/clocking@1300000",
+        "prop": "clocks"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -31372,6 +31518,11 @@
       {
        "core": "Cortex-A72",
        "count": 16,
+       "freq_by": {
+        "by": "fsl,lx2160a-clockgen",
+        "node": "/soc/clock-controller@1300000",
+        "prop": "clocks"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -31496,6 +31647,11 @@
       {
        "core": "Cortex-A53",
        "count": 8,
+       "freq_by": {
+        "by": "qcom,msm8939-apcs-kpss-global",
+        "node": "/soc@0/mailbox@b111000",
+        "prop": "clocks"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -31582,6 +31738,7 @@
       {
        "core": "Cortex-A53",
        "count": 8,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -31602,12 +31759,14 @@
       {
        "core": "Cortex-A55",
        "count": 6,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       },
       {
        "core": "Cortex-A75",
        "count": 2,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@6"
       }
@@ -31650,6 +31809,7 @@
       {
        "core": "Cortex-A53",
        "count": 8,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -31676,12 +31836,14 @@
       {
        "core": "Cortex-A53",
        "count": 8,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       },
       {
        "core": "Cortex-A72",
        "count": 2,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@200"
       }
@@ -31788,6 +31950,7 @@
       {
        "core": "Cortex-A53",
        "count": 2,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -31834,6 +31997,7 @@
       {
        "core": "Cortex-A53",
        "count": 4,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -31882,6 +32046,7 @@
       {
        "core": "Cortex-A53",
        "count": 4,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -32389,12 +32554,22 @@
       {
        "core": "Cortex-A55",
        "count": 6,
+       "freq_by": {
+        "by": "mediatek,cpufreq-hw",
+        "node": "/soc/performance-controller@11bc10",
+        "prop": "performance-domains"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       },
       {
        "core": "Cortex-A78",
        "count": 2,
+       "freq_by": {
+        "by": "mediatek,cpufreq-hw",
+        "node": "/soc/performance-controller@11bc10",
+        "prop": "performance-domains"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@600"
       }
@@ -32497,12 +32672,22 @@
       {
        "core": "Cortex-A55",
        "count": 4,
+       "freq_by": {
+        "by": "mediatek,cpufreq-hw",
+        "node": "/soc/performance-controller@11bc10",
+        "prop": "performance-domains"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       },
       {
        "core": "Cortex-A76",
        "count": 4,
+       "freq_by": {
+        "by": "mediatek,cpufreq-hw",
+        "node": "/soc/performance-controller@11bc10",
+        "prop": "performance-domains"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@400"
       }
@@ -32635,12 +32820,22 @@
       {
        "core": "Cortex-A55",
        "count": 4,
+       "freq_by": {
+        "by": "mediatek,cpufreq-hw",
+        "node": "/performance-controller@11bc10",
+        "prop": "performance-domains"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       },
       {
        "core": "Cortex-A78",
        "count": 4,
+       "freq_by": {
+        "by": "mediatek,cpufreq-hw",
+        "node": "/performance-controller@11bc10",
+        "prop": "performance-domains"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@400"
       }
@@ -32853,12 +33048,22 @@
       {
        "core": "Cortex-A55",
        "count": 4,
+       "freq_by": {
+        "by": "mediatek,cpufreq-hw",
+        "node": "/soc/performance-controller@11bc10",
+        "prop": "performance-domains"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       },
       {
        "core": "Cortex-A78",
        "count": 2,
+       "freq_by": {
+        "by": "mediatek,cpufreq-hw",
+        "node": "/soc/performance-controller@11bc10",
+        "prop": "performance-domains"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@600"
       }
@@ -33001,12 +33206,22 @@
       {
        "core": "Cortex-A55",
        "count": 6,
+       "freq_by": {
+        "by": "mediatek,cpufreq-hw",
+        "node": "/soc/performance-controller@11bc10",
+        "prop": "performance-domains"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       },
       {
        "core": "Cortex-A78",
        "count": 2,
+       "freq_by": {
+        "by": "mediatek,cpufreq-hw",
+        "node": "/soc/performance-controller@11bc10",
+        "prop": "performance-domains"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@600"
       }
@@ -33161,12 +33376,22 @@
       {
        "core": "Cortex-A55",
        "count": 4,
+       "freq_by": {
+        "by": "mediatek,cpufreq-hw",
+        "node": "/performance-controller@11bc10",
+        "prop": "performance-domains"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       },
       {
        "core": "Cortex-A78",
        "count": 4,
+       "freq_by": {
+        "by": "mediatek,cpufreq-hw",
+        "node": "/performance-controller@11bc10",
+        "prop": "performance-domains"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@400"
       }
@@ -33442,6 +33667,11 @@
       {
        "core": "Cortex-A53",
        "count": 4,
+       "freq_by": {
+        "by": "qcom,qcm2290-cpufreq-hw",
+        "node": "/soc@0/cpufreq@f521000",
+        "prop": "qcom,freq-domain"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -33772,6 +34002,11 @@
       {
        "core": "Cortex-A55",
        "count": 4,
+       "freq_by": {
+        "by": "qcom,qdu1000-cpufreq-epss",
+        "node": "/soc@0/cpufreq@17d90000",
+        "prop": "qcom,freq-domain"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -33812,6 +34047,11 @@
       {
        "core": "Cortex-A55",
        "count": 4,
+       "freq_by": {
+        "by": "qcom,qdu1000-cpufreq-epss",
+        "node": "/soc@0/cpufreq@17d90000",
+        "prop": "qcom,freq-domain"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -34166,6 +34406,7 @@
       {
        "core": "Cortex-A53",
        "count": 8,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -35413,6 +35654,7 @@
       {
        "core": "Cortex-A53",
        "count": 4,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -35451,6 +35693,11 @@
       {
        "core": "Cortex-A53",
        "count": 8,
+       "freq_by": {
+        "by": "arm,scmi-smc",
+        "node": "/firmware/scmi",
+        "prop": "clocks"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -35498,6 +35745,7 @@
       {
        "core": "Cortex-A78AE",
        "count": 8,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -35521,6 +35769,7 @@
       {
        "core": "Cortex-A53",
        "count": 4,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -35554,6 +35803,7 @@
       {
        "core": "Cortex-A35",
        "count": 4,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -35598,6 +35848,7 @@
       {
        "core": "Cortex-A35",
        "count": 4,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -35623,6 +35874,7 @@
       {
        "core": "Cortex-A510",
        "count": 4,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -35665,6 +35917,7 @@
       {
        "core": "Cortex-A55",
        "count": 4,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -35685,6 +35938,7 @@
       {
        "core": "Cortex-A55",
        "count": 4,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -36009,6 +36263,11 @@
       {
        "core": "Cortex-A55",
        "count": 4,
+       "freq_by": {
+        "by": "qcom,sar2130p-cpufreq-epss",
+        "node": "/soc@0/cpufreq@17d91000",
+        "prop": "qcom,freq-domain"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -36320,6 +36579,7 @@
       {
        "core": "Kryo260",
        "count": 8,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -36463,6 +36723,11 @@
       {
        "core": "Cortex-A55",
        "count": 4,
+       "freq_by": {
+        "by": "qcom,sdx75-cpufreq-epss",
+        "node": "/soc@0/cpufreq@17d91000",
+        "prop": "qcom,freq-domain"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -36542,12 +36807,22 @@
       {
        "core": "Cortex-A520",
        "count": 4,
+       "freq_by": {
+        "by": "arm,scmi",
+        "node": "/firmware/scmi",
+        "prop": "power-domains"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       },
       {
        "core": "Cortex-A720",
        "count": 8,
+       "freq_by": {
+        "by": "arm,scmi",
+        "node": "/firmware/scmi",
+        "prop": "power-domains"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@400"
       }
@@ -36743,6 +37018,11 @@
       {
        "core": "Kryo240",
        "count": 8,
+       "freq_by": {
+        "by": "qcom,sm6115-cpufreq-hw",
+        "node": "/soc@0/cpufreq@f521000",
+        "prop": "qcom,freq-domain"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -36775,12 +37055,22 @@
       {
        "core": "Cortex-A55",
        "count": 6,
+       "freq_by": {
+        "by": "qcom,sm4450-cpufreq-epss",
+        "node": "/soc@0/cpufreq@17d91000",
+        "prop": "qcom,freq-domain"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       },
       {
        "core": "Cortex-A78",
        "count": 2,
+       "freq_by": {
+        "by": "qcom,sm4450-cpufreq-epss",
+        "node": "/soc@0/cpufreq@17d91000",
+        "prop": "qcom,freq-domain"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@600"
       }
@@ -37165,18 +37455,33 @@
       {
        "core": "Cortex-A55",
        "count": 4,
+       "freq_by": {
+        "by": "qcom,sm8350-cpufreq-epss",
+        "node": "/soc@0/cpufreq@18591000",
+        "prop": "qcom,freq-domain"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       },
       {
        "core": "Cortex-A78",
        "count": 3,
+       "freq_by": {
+        "by": "qcom,sm8350-cpufreq-epss",
+        "node": "/soc@0/cpufreq@18591000",
+        "prop": "qcom,freq-domain"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@400"
       },
       {
        "core": "Cortex-X1",
        "count": 1,
+       "freq_by": {
+        "by": "qcom,sm8350-cpufreq-epss",
+        "node": "/soc@0/cpufreq@18591000",
+        "prop": "qcom,freq-domain"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@700"
       }
@@ -37260,6 +37565,11 @@
       {
        "core": "Kryo780",
        "count": 8,
+       "freq_by": {
+        "by": "qcom,sm8450-cpufreq-epss",
+        "node": "/soc@0/cpufreq@17d91000",
+        "prop": "qcom,freq-domain"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -37751,12 +38061,14 @@
       {
        "core": "Cortex-A73",
        "count": 4,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       },
       {
        "core": "Cortex-A53",
        "count": 4,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@100"
       }
@@ -37836,12 +38148,14 @@
       {
        "core": "Tegra186-Denver",
        "count": 2,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       },
       {
        "core": "Cortex-A57",
        "count": 4,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@2"
       }
@@ -37916,6 +38230,7 @@
       {
        "core": "Tegra194-Carmel",
        "count": 8,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -38000,6 +38315,11 @@
       {
        "core": "Cortex-A57",
        "count": 4,
+       "freq_by": {
+        "by": "nvidia,tegra210-car",
+        "node": "/clock@60006000",
+        "prop": "clocks"
+       },
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -38165,6 +38485,7 @@
       {
        "core": "Neoverse-V3AE",
        "count": 14,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -38231,6 +38552,7 @@
       {
        "core": "Oryon",
        "count": 12,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -38322,6 +38644,7 @@
       {
        "core": "Oryon",
        "count": 12,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -38420,6 +38743,7 @@
       {
        "core": "Oryon",
        "count": 8,
+       "freq_by": null,
        "max_mhz": null,
        "node": "/cpus/cpu@0"
       }
@@ -43936,7 +44260,7 @@
   ]
  },
  "patches_meta": {
-  "armbian": "18efe0f",
+  "armbian": "4c5a184",
   "openwrt": null,
   "release": "v7.3",
   "next": "next-20261202"
@@ -50634,10 +50958,12 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "since": "v7.3",
+      "since_or_earlier": false,
+      "tag": "v7.3",
       "url": "https://lore.kernel.org/r/20260728024916.993224-3-utilityemal77@gmail.com",
       "version": 4,
-      "where": "next"
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -50652,10 +50978,12 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "since": "v7.3",
+      "since_or_earlier": false,
+      "tag": "v7.3",
       "url": "https://lore.kernel.org/r/20260728024916.993224-5-utilityemal77@gmail.com",
       "version": 4,
-      "where": "next"
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -50932,8 +51260,10 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -51145,8 +51475,10 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -51377,8 +51709,10 @@
      "dir": "sunxi/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "sunxi 6.18"
@@ -51584,8 +51918,10 @@
      "dir": "sunxi/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "sunxi 6.18"
@@ -51614,8 +51950,10 @@
      "dir": "sunxi/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "sunxi 6.18"
@@ -52066,10 +52404,12 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "since": "v7.3",
+      "since_or_earlier": false,
+      "tag": "v7.3",
       "url": "https://lore.kernel.org/r/20260728024916.993224-3-utilityemal77@gmail.com",
       "version": 4,
-      "where": "next"
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -52084,10 +52424,12 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "since": "v7.3",
+      "since_or_earlier": false,
+      "tag": "v7.3",
       "url": "https://lore.kernel.org/r/20260728024916.993224-5-utilityemal77@gmail.com",
       "version": 4,
-      "where": "next"
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -52364,8 +52706,10 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -52592,8 +52936,10 @@
      "dir": "sunxi/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "sunxi 6.18"
@@ -52799,8 +53145,10 @@
      "dir": "sunxi/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "sunxi 6.18"
@@ -53215,10 +53563,12 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "since": "v7.3",
+      "since_or_earlier": false,
+      "tag": "v7.3",
       "url": "https://lore.kernel.org/r/20260728024916.993224-3-utilityemal77@gmail.com",
       "version": 4,
-      "where": "next"
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -53233,10 +53583,12 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "since": "v7.3",
+      "since_or_earlier": false,
+      "tag": "v7.3",
       "url": "https://lore.kernel.org/r/20260728024916.993224-5-utilityemal77@gmail.com",
       "version": 4,
-      "where": "next"
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -53513,8 +53865,10 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -53822,8 +54176,10 @@
      "dir": "sunxi/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "sunxi 6.18"
@@ -54029,8 +54385,10 @@
      "dir": "sunxi/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "sunxi 6.18"
@@ -54090,8 +54448,10 @@
      "dir": "sunxi/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "sunxi 6.18"
@@ -54576,10 +54936,12 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "since": "v7.3",
+      "since_or_earlier": false,
+      "tag": "v7.3",
       "url": "https://lore.kernel.org/r/20260728024916.993224-3-utilityemal77@gmail.com",
       "version": 4,
-      "where": "next"
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -54594,10 +54956,12 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "since": "v7.3",
+      "since_or_earlier": false,
+      "tag": "v7.3",
       "url": "https://lore.kernel.org/r/20260728024916.993224-5-utilityemal77@gmail.com",
       "version": 4,
-      "where": "next"
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -54874,8 +55238,10 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -54959,8 +55325,10 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -55133,8 +55501,10 @@
      "dir": "sunxi/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "sunxi 6.18"
@@ -55340,8 +55710,10 @@
      "dir": "sunxi/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "sunxi 6.18"
@@ -55370,8 +55742,10 @@
      "dir": "sunxi/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "sunxi 6.18"
@@ -86600,14 +86974,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/bcm2711-rpi-4-b",
     "boot": {
-     "PASS": 3300,
+     "PASS": 3314,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 247789,
-     "FAIL": 39611,
-     "INCONCLUSIVE": 226031
+     "PASS": 251000,
+     "FAIL": 39752,
+     "INCONCLUSIVE": 228217
     }
    }
   },
@@ -94663,7 +95037,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12b-a311d-khadas-vim3",
     "boot": {
-     "PASS": 222,
+     "PASS": 223,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -100341,8 +100715,10 @@
      "dir": "archive/meson64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18",
@@ -119392,14 +119768,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-h5-libretech-all-h3-cc",
     "boot": {
-     "PASS": 792,
+     "PASS": 793,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 36873,
-     "FAIL": 1814,
-     "INCONCLUSIVE": 56462
+     "PASS": 37358,
+     "FAIL": 1830,
+     "INCONCLUSIVE": 57273
     }
    }
   },
@@ -143742,7 +144118,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mm-innocomm-wb15-evk",
     "boot": {
-     "PASS": 747,
+     "PASS": 749,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -178913,7 +179289,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-tqma8mpql-mba8mpxl",
     "boot": {
-     "PASS": 782,
+     "PASS": 785,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -223376,8 +223752,10 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.3",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "qualcommbe 6.18"
@@ -223793,8 +224171,10 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.3",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "qualcommbe 6.18"
@@ -224272,8 +224652,10 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.3",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "qualcommbe 6.18"
@@ -224733,8 +225115,10 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.3",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "qualcommbe 6.18"
@@ -225183,8 +225567,10 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.3",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "qualcommbe 6.18"
@@ -225617,8 +226003,10 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.3",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "qualcommbe 6.18"
@@ -226050,8 +226438,10 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.3",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "qualcommbe 6.18"
@@ -252164,8 +252554,10 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "mediatek 6.18"
@@ -254131,8 +254523,10 @@
      "dir": "archive/filogic-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -254237,8 +254631,8 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "file",
-      "tag": "next-20261202",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "mediatek 6.18"
@@ -254646,8 +255040,10 @@
      "dir": "archive/filogic-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -254824,8 +255220,8 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "file",
-      "tag": "next-20261202",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "mediatek 6.18"
@@ -255239,8 +255635,10 @@
      "dir": "archive/filogic-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -255288,8 +255686,8 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "file",
-      "tag": "next-20261202",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "mediatek 6.18"
@@ -255308,8 +255706,10 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "mediatek 6.18"
@@ -255342,8 +255742,10 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "mediatek 6.18"
@@ -255358,8 +255760,10 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "mediatek 6.18"
@@ -255374,8 +255778,10 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "mediatek 6.18"
@@ -255389,9 +255795,11 @@
      "file": "097-v7.1-arm64-dts-mediatek-mt7988a-bpi-r4pro-rework-pcie-gpio-hog-handling.patch",
      "dir": "mediatek/patches-6.18",
      "status": {
-      "how": "file",
-      "tag": "next-20261202",
-      "where": "next"
+      "how": "same",
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "mediatek 6.18"
@@ -255853,8 +256261,10 @@
      "dir": "archive/filogic-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -255902,8 +256312,8 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "file",
-      "tag": "next-20261202",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "mediatek 6.18"
@@ -255922,8 +256332,10 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "mediatek 6.18"
@@ -255953,8 +256365,10 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "mediatek 6.18"
@@ -255969,8 +256383,10 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "mediatek 6.18"
@@ -255985,8 +256401,10 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "mediatek 6.18"
@@ -256000,9 +256418,11 @@
      "file": "097-v7.1-arm64-dts-mediatek-mt7988a-bpi-r4pro-rework-pcie-gpio-hog-handling.patch",
      "dir": "mediatek/patches-6.18",
      "status": {
-      "how": "file",
-      "tag": "next-20261202",
-      "where": "next"
+      "how": "same",
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "mediatek 6.18"
@@ -260535,7 +260955,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8390-genio-700-evk",
     "boot": {
-     "PASS": 16,
+     "PASS": 17,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -269682,9 +270102,9 @@
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 91166,
-     "FAIL": 9173,
-     "INCONCLUSIVE": 38741
+     "PASS": 91462,
+     "FAIL": 9195,
+     "INCONCLUSIVE": 38742
     }
    }
   },
@@ -301566,7 +301986,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
     "boot": {
-     "PASS": 445,
+     "PASS": 446,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -307646,8 +308066,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -307662,8 +308084,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -308115,8 +308539,8 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "file",
-      "tag": "next-20261202",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -308185,8 +308609,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -308201,8 +308627,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -308856,8 +309284,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -308872,8 +309302,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -309367,8 +309799,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -309383,8 +309817,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -309465,8 +309901,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -309481,8 +309919,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -310169,8 +310609,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -310185,8 +310627,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -310876,8 +311320,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -310892,8 +311338,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -311351,8 +311799,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -311918,8 +312368,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -312716,8 +313168,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -313488,8 +313942,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -314323,8 +314779,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -314983,8 +315441,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -315824,8 +316284,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -316619,8 +317081,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -317290,8 +317754,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -318137,8 +318603,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -319000,8 +319468,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -319743,8 +320213,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -320511,8 +320983,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -321286,8 +321760,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -322002,8 +322478,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -322931,8 +323409,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -323833,8 +324313,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -324725,8 +325207,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -325509,8 +325993,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -326264,8 +326750,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -326984,8 +327472,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -327688,8 +328178,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -328420,8 +328912,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -329140,8 +329634,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -329906,8 +330402,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -330667,8 +331165,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -331508,8 +332008,8 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "file",
-      "tag": "next-20261202",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -331539,8 +332039,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -332274,8 +332776,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -332985,8 +333489,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -333745,8 +334251,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -334533,8 +335041,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -335290,8 +335800,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -336101,8 +336613,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -336816,8 +337330,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -337533,8 +338049,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -338248,8 +338766,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -339025,8 +339545,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -339869,8 +340391,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -340769,8 +341293,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -341499,8 +342025,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -342237,8 +342765,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -342960,8 +343490,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -343815,8 +344347,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -344628,8 +345162,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -345519,8 +346055,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -345734,7 +346272,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3568-rock3a",
     "boot": {
-     "PASS": 793,
+     "PASS": 796,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -346286,8 +346824,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -347034,8 +347574,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -354035,8 +354577,10 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -355181,8 +355725,8 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "file",
-      "tag": "next-20261202",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -355197,31 +355741,11 @@
      "file": "053-v6.19-arm64-dts-rockchip-Fix-SD-card-support-for-RK3576-Na.patch",
      "dir": "rockchip/patches-6.18",
      "status": {
-      "date": "2026-01-16",
-      "latest": {
-       "date": "2026-01-16",
-       "id": 1043053,
-       "url": "https://patchwork.kernel.org/series/1043053/",
-       "version": 4
-      },
-      "match": "content",
-      "now": {
-       "date": "2026-01-16",
-       "match": "same",
-       "name": "arm64: dts: rockchip: Fix SD card support for RK3576 Nanopi R76s",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/1768524932-163929-6-git-send-email-shawn.lin@rock-chips.com",
-       "version": 4
-      },
-      "series": "Fix sd card support for RK3576 platform",
-      "state": "new",
-      "subject": "arm64: dts: rockchip: Fix SD card support for RK3576 Nanopi R76s",
-      "url": "https://lore.kernel.org/r/1768524932-163929-6-git-send-email-shawn.lin@rock-chips.com",
-      "version": 4,
-      "versions": [
-       4
-      ],
-      "where": "list"
+      "how": "same",
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -356994,7 +357518,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1673,
+     "PASS": 1680,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -357913,6 +358437,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -357989,8 +358527,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -358091,8 +358631,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -358107,8 +358649,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -358161,8 +358705,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -359347,6 +359893,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -359423,8 +359983,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -359525,8 +360087,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -359541,8 +360105,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -359595,8 +360161,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -360521,6 +361089,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -360583,8 +361165,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -360685,8 +361269,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -360701,8 +361287,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -360755,8 +361343,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -361611,6 +362201,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -361673,8 +362277,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -361775,8 +362381,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -361791,8 +362399,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -361845,8 +362455,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -362711,6 +363323,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -362773,8 +363399,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -362875,8 +363503,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -362891,8 +363521,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -362945,8 +363577,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -363782,6 +364416,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -363805,8 +364453,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -363907,8 +364557,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -363923,8 +364575,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -363977,8 +364631,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -364814,6 +365470,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -364876,8 +365546,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -364978,8 +365650,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -364994,8 +365668,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -365048,8 +365724,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -365808,6 +366486,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -365870,8 +366562,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -365972,8 +366666,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -365988,8 +366684,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -366042,8 +366740,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -366984,6 +367684,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -367046,8 +367760,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -367148,8 +367864,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -367164,8 +367882,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -367218,8 +367938,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -368198,6 +368920,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -368234,8 +368970,10 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -368307,8 +369045,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -368409,8 +369149,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -368425,8 +369167,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -368479,8 +369223,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -369112,9 +369858,111 @@
      "since": "v6.14"
     }
    ],
-   "armbian": [],
+   "armbian": [
+    {
+     "id": "h96-max-v58",
+     "name": "H96 Max V58",
+     "vendor": "rockchip",
+     "family": "rockchip-rk3588",
+     "overlays": [],
+     "board_overlays": null,
+     "support": "tv box",
+     "maintainers": [],
+     "page": "https://armbian.com/boards/h96-max-v58",
+     "image": "https://cache.armbian.com/images/272/h96-max-v58.png",
+     "branches": {
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.6",
+       "armbian_version": "26.11.4",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "dtb": "rk3588-h96-max-v58.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi1": "disabled",
+        "hdmi_audio": "disabled",
+        "hdmi_rx": "disabled",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "disabled",
+        "camera": "disabled",
+        "ethernet": "described",
+        "pcie3": "disabled",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "disabled",
+        "emmc": "described",
+        "sd": "disabled",
+        "sdio_wifi": "disabled",
+        "spi_flash": "disabled",
+        "usbc_pd": "absent",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "described"
+       }
+      },
+      "bleedingedge": {
+       "package": "linux-image-bleedingedge-rockchip64",
+       "kernel": "7.3-rc5",
+       "armbian_version": "26.8.8",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "note": "armbian/build checkout says 7.4, apt has 7.3: checkout is stale",
+       "dtb": "rk3588-h96-max-v58.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi1": "disabled",
+        "hdmi_audio": "disabled",
+        "hdmi_rx": "disabled",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "disabled",
+        "camera": "disabled",
+        "ethernet": "described",
+        "pcie3": "disabled",
+        "pcie2": "described",
+        "sata": "disabled",
+        "usb3": "described",
+        "usb2": "disabled",
+        "emmc": "described",
+        "sd": "disabled",
+        "sdio_wifi": "disabled",
+        "spi_flash": "disabled",
+        "usbc_pd": "absent",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "described"
+       }
+      }
+     },
+     "link": {
+      "tier": "1",
+      "boot_fdt_file": "rockchip/rk3588-h96-max-v58.dtb"
+     }
+    }
+   ],
    "coverage": {
-    "state": "none"
+    "state": "covers",
+    "basis": "patches",
+    "branches": [
+     "bleedingedge",
+     "edge"
+    ],
+    "missing": []
    },
    "includes": [
     "rockchip/rk3588-h96-max-v58.dts",
@@ -369293,6 +370141,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -369306,6 +370168,48 @@
       "rockchip/rk3588-base.dtsi",
       "rockchip/rk3588-opp.dtsi",
       "rockchip/rk3588j.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: correct the V58 RTC alarm interrupt",
+     "file": "board-h96-max-v58-01-rtc-alarm-irq.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-h96-max-v58.dts"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: support V58 reboot to MaskROM",
+     "file": "board-h96-max-v58-02-reboot-to-maskrom.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-h96-max-v58.dts"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: let PCIe enable WLAN on the H96 Max V58",
+     "file": "board-h96-max-v58-03-wlan-pcie-supply.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-h96-max-v58.dts"
      ]
     },
     {
@@ -369355,8 +370259,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -369457,8 +370363,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -369473,8 +370381,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -369527,8 +370437,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -370328,6 +371240,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -370390,8 +371316,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -370492,8 +371420,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -370508,8 +371438,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -370562,8 +371494,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -371750,6 +372684,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -371801,8 +372749,10 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -371876,8 +372826,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -371978,8 +372930,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -371994,8 +372948,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -372048,8 +373004,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -373090,6 +374048,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -373141,8 +374113,10 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -373216,8 +374190,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -373318,8 +374294,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -373334,8 +374312,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -373388,8 +374368,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -374263,6 +375245,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -374325,8 +375321,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -374427,8 +375425,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -374443,8 +375443,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -374497,8 +375499,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -375451,6 +376455,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -375542,8 +376560,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -375644,8 +376664,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -375660,8 +376682,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -375714,8 +376738,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -376701,6 +377727,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -376763,8 +377803,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -376865,8 +377907,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -376881,8 +377925,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -376935,8 +377981,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -377900,6 +378948,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -377992,8 +379054,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -378094,8 +379158,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -378110,8 +379176,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -378164,8 +379232,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -378955,6 +380025,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -379017,8 +380101,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -379119,8 +380205,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -379135,8 +380223,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -379189,8 +380279,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -379924,6 +381016,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -379986,8 +381092,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -380088,8 +381196,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -380104,8 +381214,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -380158,8 +381270,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -381161,6 +382275,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -381239,8 +382367,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -381341,8 +382471,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -381357,8 +382489,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -381411,8 +382545,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -382546,6 +383682,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -382640,8 +383790,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -382742,8 +383894,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -382758,8 +383912,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -382812,8 +383968,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -382981,7 +384139,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
     "boot": {
-     "PASS": 1898,
+     "PASS": 1905,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -383855,6 +385013,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -383963,8 +385135,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -384065,8 +385239,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -384081,8 +385257,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -384135,8 +385313,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -385162,6 +386342,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -385256,8 +386450,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -385358,8 +386554,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -385374,8 +386572,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -385428,8 +386628,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -386316,6 +387518,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -386378,8 +387594,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -386480,8 +387698,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -386496,8 +387716,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -386550,8 +387772,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -387397,6 +388621,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -387459,8 +388697,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -387561,8 +388801,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -387577,8 +388819,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -387631,8 +388875,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -388659,6 +389905,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -388734,8 +389994,10 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -388752,8 +390014,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -388854,8 +390118,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -388870,8 +390136,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -388924,8 +390192,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -389645,6 +390915,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -389707,8 +390991,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -389809,8 +391095,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -389825,8 +391113,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -389879,8 +391169,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -390685,6 +391977,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -390747,8 +392053,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -390849,8 +392157,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -390865,8 +392175,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -390919,8 +392231,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -391815,6 +393129,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -391991,8 +393319,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -392093,8 +393423,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -392109,8 +393441,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -392163,8 +393497,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -392929,6 +394265,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -392991,8 +394341,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -393093,8 +394445,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -393109,8 +394463,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -393163,8 +394519,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -393901,6 +395259,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -393963,8 +395335,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -394065,8 +395439,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -394081,8 +395457,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -394135,8 +395513,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -395050,6 +396430,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -395112,8 +396506,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -395214,8 +396610,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -395230,8 +396628,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -395284,8 +396684,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -396312,6 +397714,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -396443,8 +397859,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -396545,8 +397963,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -396561,8 +397981,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -396615,8 +398037,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -397438,6 +398862,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -397500,8 +398938,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -397602,8 +399042,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -397618,8 +399060,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -397672,8 +399116,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -398782,6 +400228,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -398860,8 +400320,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -398962,8 +400424,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -398978,8 +400442,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -399032,8 +400498,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -400294,6 +401762,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -400356,8 +401838,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -400458,8 +401942,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -400474,8 +401960,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -400528,8 +402016,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -401550,6 +403040,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -401672,8 +403176,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -401774,8 +403280,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -401790,8 +403298,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -401844,8 +403354,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -402833,6 +404345,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -402955,8 +404481,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -403057,8 +404585,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -403073,8 +404603,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -403127,8 +404659,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -404070,6 +405604,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -404147,8 +405695,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -404249,8 +405799,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -404265,8 +405817,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -404319,8 +405873,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -405236,6 +406792,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -405343,8 +406913,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -405445,8 +407017,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -405461,8 +407035,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -405515,8 +407091,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -406347,6 +407925,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -406409,8 +408001,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -406511,8 +408105,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -406527,8 +408123,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -406581,8 +408179,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -407584,6 +409184,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -407646,8 +409260,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -407748,8 +409364,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -407764,8 +409382,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -407818,8 +409438,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -408718,6 +410340,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -408825,8 +410461,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -408927,8 +410565,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -408943,8 +410583,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -408997,8 +410639,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -410049,6 +411693,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -410111,8 +411769,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -410213,8 +411873,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -410229,8 +411891,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -410283,8 +411947,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -411307,6 +412973,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF",
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ]
+    },
+    {
      "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock",
      "file": "rk35xx-panthor-1GHz.patch (10/11)",
      "dir": "archive/rockchip64-7.3",
@@ -411384,8 +413064,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -411486,8 +413168,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -411502,8 +413186,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -411556,8 +413242,10 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "rockchip 6.18"
@@ -414913,7 +416601,7 @@
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 69359,
+     "PASS": 69374,
      "FAIL": 9046,
      "INCONCLUSIVE": 34408
     }
@@ -415299,14 +416987,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs9100-ride",
     "boot": {
-     "PASS": 114,
+     "PASS": 115,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 64743,
-     "FAIL": 7993,
-     "INCONCLUSIVE": 28885
+     "PASS": 64907,
+     "FAIL": 8009,
+     "INCONCLUSIVE": 28898
     }
    }
   },
@@ -418386,8 +420074,10 @@
      "dir": "archive/sm8550-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -422446,8 +424136,10 @@
      "dir": "archive/meson64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -423090,8 +424782,10 @@
      "dir": "archive/meson64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -425768,14 +427462,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs615-ride",
     "boot": {
-     "PASS": 129,
+     "PASS": 131,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 70149,
-     "FAIL": 6263,
-     "INCONCLUSIVE": 35126
+     "PASS": 71872,
+     "FAIL": 6414,
+     "INCONCLUSIVE": 36013
     }
    }
   },
@@ -426777,8 +428471,10 @@
      "dir": "archive/sm8250-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -426793,8 +428489,10 @@
      "dir": "archive/sm8250-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -427207,8 +428905,10 @@
      "dir": "archive/sm8250-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -427223,8 +428923,10 @@
      "dir": "archive/sm8250-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -427644,7 +429346,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sm8350-hdk",
     "boot": {
-     "PASS": 1159,
+     "PASS": 1164,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -428345,8 +430047,10 @@
      "dir": "archive/sm8550-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -428427,10 +430131,12 @@
      "dir": "archive/sm8550-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
       "url": "https://lore.kernel.org/r/20260212-sm8550-uart15-v3-1-b90405f94bec@gmail.com",
       "version": 3,
-      "where": "next"
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -428891,8 +430597,10 @@
      "dir": "archive/sm8550-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -428973,10 +430681,12 @@
      "dir": "archive/sm8550-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
       "url": "https://lore.kernel.org/r/20260212-sm8550-uart15-v3-1-b90405f94bec@gmail.com",
       "version": 3,
-      "where": "next"
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -429421,8 +431131,10 @@
      "dir": "archive/sm8550-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -429503,10 +431215,12 @@
      "dir": "archive/sm8550-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
       "url": "https://lore.kernel.org/r/20260212-sm8550-uart15-v3-1-b90405f94bec@gmail.com",
       "version": 3,
-      "where": "next"
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -429963,8 +431677,10 @@
      "dir": "archive/sm8550-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -430337,8 +432053,10 @@
      "dir": "archive/sm8550-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"
@@ -430748,8 +432466,10 @@
      "dir": "archive/sm8550-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "branches": [
       "current 6.18"

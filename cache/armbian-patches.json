@@ -1,5 +1,5 @@
 {
- "armbian": "18efe0f",
+ "armbian": "4c5a184",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -65,8 +65,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH] arm64: dts: mediatek: mt7988: Disable 2.5G phy and enable at board layer"
     },
@@ -1245,8 +1247,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "Eliminate Odroid HC4 power glitches during boot."
     },
@@ -1437,8 +1441,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: amlogic: Enable the npu node for Radxa Zero 2"
     },
@@ -1945,8 +1951,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: amlogic: Enable the npu node for Radxa Zero 2"
     },
@@ -2576,8 +2584,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: rockchip: Enable HDMI sound on FriendlyElec NanoPi M5"
     },
@@ -3809,8 +3819,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: rockchip: Enable the NPU on NanoPC T6(-LTS)"
     },
@@ -3821,8 +3833,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: rockchip: Enable the NPU on CM3588"
     },
@@ -3833,8 +3847,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: rockchip: Enable the NPU on Turing RK1"
     },
@@ -3964,6 +3980,36 @@
       "where": "none"
      },
      "subject": "[ARCHEOLOGY] firefly-rk3399: move to rockchip64 family"
+    },
+    {
+     "file": "board-h96-max-v58-01-rtc-alarm-irq.patch",
+     "files": [
+      "rockchip/rk3588-h96-max-v58.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: correct the V58 RTC alarm interrupt"
+    },
+    {
+     "file": "board-h96-max-v58-02-reboot-to-maskrom.patch",
+     "files": [
+      "rockchip/rk3588-h96-max-v58.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: support V58 reboot to MaskROM"
+    },
+    {
+     "file": "board-h96-max-v58-03-wlan-pcie-supply.patch",
+     "files": [
+      "rockchip/rk3588-h96-max-v58.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: let PCIe enable WLAN on the H96 Max V58"
     },
     {
      "file": "board-helios64-01-buttons.patch",
@@ -5913,6 +5959,16 @@
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base"
     },
     {
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF"
+    },
+    {
      "file": "rk3588-rock-5b-plus-add-gpio-line-names.patch",
      "files": [
       "rockchip/rk3588-rock-5b-plus.dts"
@@ -6231,8 +6287,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH 45/62] arm64: dts: qcom: sm8250: add refgen regulator and use it for DSI"
     },
@@ -6243,8 +6301,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH 46/62] arm64: dts: qcom: sm8250: Add MDSS_CORE reset to mdss"
     },
@@ -6843,8 +6903,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": ""
     },
@@ -6909,10 +6971,12 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
       "url": "https://lore.kernel.org/r/20260212-sm8550-uart15-v3-1-b90405f94bec@gmail.com",
       "version": 3,
-      "where": "next"
+      "where": "release"
      },
      "subject": "[PATCH] arm64: dts: qcom: sm8550: add UART15"
     },
@@ -7367,10 +7431,12 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "since": "v7.3",
+      "since_or_earlier": false,
+      "tag": "v7.3",
       "url": "https://lore.kernel.org/r/20260728024916.993224-3-utilityemal77@gmail.com",
       "version": 4,
-      "where": "next"
+      "where": "release"
      },
      "subject": "arm64: dts: allwinner: a523: add IR receiver nodes"
     },
@@ -7382,10 +7448,12 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261202",
+      "since": "v7.3",
+      "since_or_earlier": false,
+      "tag": "v7.3",
       "url": "https://lore.kernel.org/r/20260728024916.993224-5-utilityemal77@gmail.com",
       "version": 4,
-      "where": "next"
+      "where": "release"
      },
      "subject": "arm64: dts: allwinner: a523: enable IR on the Avaota A1"
     },
@@ -8327,8 +8395,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: allwinner: a523: Add device nodes for I2S controllers"
     },
@@ -8339,8 +8409,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: allwinner: a527: cubie-a5e: Enable second Ethernet port"
     },
@@ -8383,8 +8455,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261202",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: allwinner: t527: orangepi-4a: Enable Ethernet port"
     },
