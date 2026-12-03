@@ -159,6 +159,8 @@ T = {
         "cov_yes_p": "Yes: every feature Armbian {branches} describes (mainline plus Armbian's patches) is also described in mainline {tag}.",
         "cov_no_p": "Not yet. Mainline {tag} still lacks what Armbian's patches add: {items}.",
         "cov_basis_p": "Armbian has no vendor kernel for this board, so this holds mainline against Armbian's patches, not against all the board's hardware.",
+        "cov_basis_p_thin": "Armbian's vendor kernel tree for this board describes too little to show its hardware, so this holds mainline against Armbian's patches, not against all the board's hardware.",
+        "cov_basis_p_shared": "Armbian's vendor kernel gives this board a tree it shares with another board ({dtb}), which shows neither, so this holds mainline against Armbian's patches, not against all the board's hardware.",
         "cov_scope": "Checks device tree nodes and drivers only; Armbian's patches to driver code are not counted here.",
         "cov_scope_dp": "Checks device tree nodes and drivers only; Armbian's patches to driver code are not counted here but listed under Armbian's driver patches.",
         "clear_filters": "Clear all filters", "remove_filter": "Remove filter",
@@ -457,6 +459,8 @@ T = {
         "cov_yes_p": "是：Armbian {branches}（主线加 Armbian 的补丁）里已描述的功能，主线 {tag} 全都已描述。",
         "cov_no_p": "还没有。主线 {tag} 还差 Armbian 补丁加上的：{items}。",
         "cov_basis_p": "Armbian 没有这块板的 vendor 内核，所以这里比的是 Armbian 的补丁，不是板子的全部硬件。",
+        "cov_basis_p_thin": "Armbian 这块板的 vendor 内核设备树描述的东西太少，看不出板子的硬件，所以这里比的是 Armbian 的补丁，不是板子的全部硬件。",
+        "cov_basis_p_shared": "Armbian 的 vendor 内核给这块板用的是和别的板子共用的设备树（{dtb}），看不出是哪块板的硬件，所以这里比的是 Armbian 的补丁，不是板子的全部硬件。",
         "cov_scope": "只检查设备树节点和驱动在不在，Armbian 对驱动代码本身打的补丁不算在内。",
         "cov_scope_dp": "只检查设备树节点和驱动在不在，Armbian 对驱动代码本身打的补丁不算在内，列在「Armbian 的驱动补丁」里。",
         "clear_filters": "清除全部筛选", "remove_filter": "移除筛选",
@@ -1287,7 +1291,7 @@ class Site:
             text = e(t["cov_no" + p].format(tag=self.tag, items=items, branches=branches({x for m in c["missing"] for x in m["branches"]})))
         else:
             return e(t["cov_unknown"])
-        basis = f'<span class="meta">{e(t["cov_basis_p"])}</span>' if p else ""
+        basis = f'<span class="meta">{e(self.basis_note(t, b))}</span>' if p else ""
         scope = t["cov_scope_dp"] if self.dp.get("boards", {}).get(b["id"]) else t["cov_scope"]
         return text + basis + f'<span class="meta">{e(scope)}</span>'
 
@@ -2089,10 +2093,20 @@ class Site:
             return date
         return f"{d.year} 年 {d.month} 月" if lang == "zh" else d.strftime("%B %Y")
 
+    @staticmethod
+    def basis_note(t: dict, b: dict) -> str:
+        """Why mainline is held against Armbian's patches here."""
+        why = (b.get("coverage") or {}).get("no_vendor")
+        if why == "shared":
+            dtb = next((v["dtb"] for a in b.get("armbian") or [] for v in a.get("branches", {}).values()
+                        if v.get("vendor_kernel") and v.get("dtb")), "")
+            return t["cov_basis_p_shared"].format(dtb=dtb)
+        return t["cov_basis_p_thin"] if why == "thin" else t["cov_basis_p"]
+
     def badge_result(self, lang: str, b: dict) -> str:
         """What the badge says, written out for the page beside it."""
         t, c = T[lang], b.get("coverage") or {}
-        basis = (" " + t["cov_basis_p"]) if c.get("basis") == "patches" else ""
+        basis = (" " + self.basis_note(t, b)) if c.get("basis") == "patches" else ""
         if c.get("state") == "covers":
             return t["badge_says_covers"].format(tag=self.tag) + basis
         if c.get("state") == "missing":

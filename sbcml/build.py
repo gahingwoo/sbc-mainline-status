@@ -773,12 +773,16 @@ def coverage(feats: dict, records: list, shared_vendor: set | frozenset = frozen
     The check is device tree and driver, not Armbian's patches to driver code."""
     if not records:
         return {"state": "none"}  # not in Armbian at all
-    branches = [(br, v) for r in records for br, v in r.get("branches", {}).items() if v.get("features")
-                and not (v.get("vendor_kernel") and (v.get("package"), v.get("dtb")) in shared_vendor)]
+    every = [(br, v) for r in records for br, v in r.get("branches", {}).items() if v.get("features")]
+    shared = any(v.get("vendor_kernel") and (v.get("package"), v.get("dtb")) in shared_vendor for _, v in every)
+    branches = [(br, v) for br, v in every
+                if not (v.get("vendor_kernel") and (v.get("package"), v.get("dtb")) in shared_vendor)]
     vendor = [v for _, v in branches if v.get("vendor_kernel")]
+    why = None  # why not against a vendor tree: none, too thin, or one several boards share
     if vendor and max(sum(l == "described" for l in v["features"].values()) for v in vendor) >= COVER_MIN:
         basis = "vendor"
     else:
+        why = "shared" if shared else "thin" if vendor else "none"
         branches = [(br, v) for br, v in branches if not v.get("vendor_kernel")]
         basis = "patches"
     if not branches:
@@ -794,7 +798,7 @@ def coverage(feats: dict, records: list, shared_vendor: set | frozenset = frozen
                 # not something Armbian's patches add
                 continue
             missing.setdefault(fid, []).append(br)
-    return {"state": "missing" if missing else "covers", "basis": basis,
+    return {"state": "missing" if missing else "covers", "basis": basis, **({"no_vendor": why} if why else {}),
             "branches": sorted({br for br, _ in branches}),
             "missing": [{"feature": f, "branches": sorted(b)} for f, b in sorted(missing.items())]}
 
