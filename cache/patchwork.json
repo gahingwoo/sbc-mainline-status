@@ -2969,7 +2969,7 @@
  },
  "131:arm64: dts: rockchip: update led properties for radxa": {
   "asked": "2026-12-03",
-  "hash": "338cd3ceb383f6ffe43c5845b7e6486a9a9fe08d",
+  "hash": "eb230983d986dad8cbfbf9dfdb867e9802a146be",
   "hit": null
  },
  "131:arm64: dts: rockchip: update led properties for radxa rock 5a": {
@@ -4424,7 +4424,7 @@
  },
  "131:improve sd card compatibility on radxa e25 (#5165)": {
   "asked": "2026-12-03",
-  "hash": "e2d570e7fc3bcd6867284afaa63de6276d95fe6f",
+  "hash": "05ebe9519100e6cf87dd5adc0d0ce74bddff9842",
   "hit": null
  },
  "131:increase performance with rk3399-dev": {
@@ -6049,7 +6049,7 @@
  },
  "131:rk3588 add hdmi sound, add support for opi5 max #7884": {
   "asked": "2026-12-03",
-  "hash": "65db422b18f784e41917d2fbcb83644ac083c1fa",
+  "hash": "48bbbdb692100ad47652db3a7c18a8a0d633a91e",
   "hit": null
  },
  "131:rk3588 rock 5b plus: add gpio-line-names": {
@@ -6178,7 +6178,7 @@
  },
  "131:rockchip64: rock-2: enable usb and power the wi-fi module (6.18)": {
   "asked": "2026-12-03",
-  "hash": "168009295de41327fbc9fb124057684fbd69bbdd",
+  "hash": "678815f8d6131914ac57797b9133837375ef8e51",
   "hit": null
  },
  "131:rockchip64: rock-2: run the sd card at 50 mhz": {
@@ -6310,7 +6310,7 @@
  },
  "131:update rockchip64 edge to 5.19 (#4039)": {
   "asked": "2026-12-03",
-  "hash": "fef007633100db52505bd6e2e208717d8d023de6",
+  "hash": "80b76ca0b7e62a006bc5afcff1772731a0902f51",
   "hit": null
  },
  "131:usb3 reset properties": {
@@ -6930,6 +6930,38 @@
    ]
   }
  },
+ "21:accel/rocket: fix drm_mm uaf on close vs in-flight job": {
+  "asked": "2026-12-03",
+  "hash": "d299f84631ea1cc3409b63669c4146e05eff339f",
+  "hit": {
+   "date": "2026-11-01",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-01",
+    "id": 1197996,
+    "url": "https://patchwork.kernel.org/series/1197996/",
+    "version": 2
+   },
+   "match": "subject",
+   "now": {
+    "date": "2026-11-01",
+    "dts": null,
+    "match": "same",
+    "name": "accel/rocket: Fix drm_mm UAF on close vs in-flight job",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261101073700.1261966-1-gye976@gmail.com",
+    "version": 2
+   },
+   "series": "[v2] accel/rocket: Fix drm_mm UAF on close vs in-flight job",
+   "state": "new",
+   "subject": "accel/rocket: Fix drm_mm UAF on close vs in-flight job",
+   "url": "https://lore.kernel.org/r/20261101073700.1261966-1-gye976@gmail.com",
+   "version": 2,
+   "versions": [
+    2
+   ]
+  }
+ },
  "21:accel/rocket: let the core suspend after a reset": {
   "asked": "2026-12-03",
   "hash": "5e685d23129168cfb68f61778f6966e0d2e9daa2",
@@ -6965,6 +6997,38 @@
     13,
     14,
     15
+   ]
+  }
+ },
+ "21:accel/rocket: put iommu domain on bo creation failure": {
+  "asked": "2026-12-03",
+  "hash": "1c48067251d01223a4bf4bd0021c32420661ca5d",
+  "hit": {
+   "date": "2026-07-08",
+   "dts": null,
+   "latest": {
+    "date": "2026-07-08",
+    "id": 1123819,
+    "url": "https://patchwork.kernel.org/series/1123819/",
+    "version": 1
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-07-08",
+    "dts": null,
+    "match": "same",
+    "name": "accel/rocket: put IOMMU domain on BO creation failure",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20260708114354.753817-1-lgs201920130244@gmail.com",
+    "version": 1
+   },
+   "series": "accel/rocket: put IOMMU domain on BO creation failure",
+   "state": "new",
+   "subject": "accel/rocket: put IOMMU domain on BO creation failure",
+   "url": "https://lore.kernel.org/r/20260708114354.753817-1-lgs201920130244@gmail.com",
+   "version": 1,
+   "versions": [
+    1
    ]
   }
  },
@@ -9771,7 +9835,7 @@
  },
  "21:drm: panel: add ddic ch13726a panel signed-off-by: teguh sobirin <teguh@sobir.in>": {
   "asked": "2026-12-03",
-  "hash": "682ee7874e98befbd2faac8e86e663d18851b533",
+  "hash": "d9809142ecdeab7b53d50b6abd0255dca6e6d1ed",
   "hit": null
  },
  "21:drm: panel: jd9365da-h3: add enable callback": {
@@ -10949,12 +11013,12 @@
  },
  "21:revert \"misc: fastrpc: add support for multiple pd from one process\"": {
   "asked": "2026-12-03",
-  "hash": "38a0420f78ef5cd72ac491bce26e35271cc8df6e",
+  "hash": "b1c173d84854a7d35d17779c1714be67ab3d2e71",
   "hit": null
  },
  "21:revert \"misc: fastrpc: rename tgid and pid to client_id\"": {
   "asked": "2026-12-03",
-  "hash": "7679e912e64447b2310baa89399161ad7a688910",
+  "hash": "c30e6f4a1c86da9243736511e98cc344c4e45607",
   "hit": null
  },
  "21:rfc: drm/lima: do not set clk rate when device is suspended": {
@@ -13100,7 +13164,7 @@
  },
  "337:add missing cpu opp values for clocking g12b / n2+ higher": {
   "asked": "2026-12-03",
-  "hash": "4b63ecc3c25b971f19be1f761246c094630707d6",
+  "hash": "43b4453bd0b11da61e86ff8ea4fdaadebf811d19",
   "hit": null
  },
  "337:add radxa zero gpio names to support libgpiod (#7563)": {
@@ -15986,7 +16050,7 @@
  },
  "341:sunxi-7.1: add e906 risc-v remoteproc support": {
   "asked": "2026-12-03",
-  "hash": "398068f5c921e6d952a702a20d968d22c6c0b426",
+  "hash": "2d51984e90f073f4f09a5299bd17f79c060046ff",
   "hit": null
  },
  "357:tpm: add qualcomm qsee tpm transport driver": {
@@ -16760,7 +16824,7 @@
  },
  "399:net: ethernet: mtk_eth_soc: add lro support": {
   "asked": "2026-12-03",
-  "hash": "1eaae8f5788a4ef1f9f21747e0282433d21e834e",
+  "hash": "60cf212561ffcfb659a9dcfb65bdacd9c65b7895",
   "hit": {
    "date": "2026-05-09",
    "dts": null,
@@ -16770,7 +16834,7 @@
     "url": "https://patchwork.kernel.org/series/1092106/",
     "version": 8
    },
-   "match": "subject",
+   "match": "content",
    "now": {
     "date": "2026-05-09",
     "dts": null,
@@ -16797,7 +16861,7 @@
  },
  "399:net: ethernet: mtk_eth_soc: add paths and serdes modes for mt7988": {
   "asked": "2026-12-03",
-  "hash": "2671164cfa75394354168f3f8c3197258fde9a6a",
+  "hash": "325d681850198ccfec19b88e50ba68a4609e0f9a",
   "hit": {
    "date": "2023-12-12",
    "dts": null,
@@ -16868,7 +16932,7 @@
  },
  "399:net: ethernet: mtk_eth_soc: add rss support": {
   "asked": "2026-12-03",
-  "hash": "0498beeaa412d3a5a274d49be936b89008e640e4",
+  "hash": "3f55b6fca5b445967fe43e71ea3e350849b409b1",
   "hit": {
    "date": "2026-05-09",
    "dts": null,
@@ -16940,7 +17004,7 @@
  },
  "399:net: pcs: add driver for mediatek usxgmii pcs": {
   "asked": "2026-12-03",
-  "hash": "d63d16e739a32cf0cbcae9113cfb00b66a741931",
+  "hash": "3e95ccddc88cc24f03a141bb0b99c691edd65413",
   "hit": {
    "date": "2023-12-12",
    "dts": null,
@@ -16972,9 +17036,9 @@
  },
  "399:net: pcs: airoha: add pcs driver for airoha soc": {
   "asked": "2026-12-03",
-  "hash": "cad7efaac34be8f2d5306a265e1729b25127de41",
+  "hash": "c5d923ecc08619449657bfd70ba59caaef0cb3b2",
   "hit": {
-   "date": "2026-05-05",
+   "date": "2025-04-06",
    "dts": null,
    "latest": {
     "date": "2026-11-29",
@@ -16982,7 +17046,7 @@
     "url": "https://patchwork.kernel.org/series/1226070/",
     "version": 23
    },
-   "match": "subject",
+   "match": "content",
    "now": {
     "date": "2026-11-29",
     "dts": null,
@@ -16995,10 +17059,10 @@
    "series": "net: pcs: Introduce support for fwnode PCS",
    "state": "rfc",
    "subject": "net: pcs: airoha: add PCS driver for Airoha SoC",
-   "url": "https://lore.kernel.org/r/20260505182713.27644-10-ansuelsmth@gmail.com",
-   "version": 5,
+   "url": "https://lore.kernel.org/r/20250406221423.9723-10-ansuelsmth@gmail.com",
+   "version": 2,
    "versions": [
-    5
+    2
    ]
   }
  },
@@ -17061,7 +17125,7 @@
  },
  "399:net: pcs: pcs-mtk-lynxi: add platform driver for mt7988": {
   "asked": "2026-12-03",
-  "hash": "64c8cc89d173761a7ffee14ba87efb4308f22531",
+  "hash": "a555c91b76be6a6284c4eb2f612ec9cdf143ab32",
   "hit": {
    "date": "2023-12-12",
    "dts": null,
@@ -17152,7 +17216,7 @@
  },
  "399:net: phylink: add phylink_release_pcs() to externally release a pcs": {
   "asked": "2026-12-03",
-  "hash": "1253b7a4ce5a69da8dcac90c0bffc557cadd52ff",
+  "hash": "9210378e3a91152c935ab14b2fb9243d160f807f",
   "hit": {
    "date": "2026-07-30",
    "dts": null,
@@ -17181,7 +17245,7 @@
  },
  "399:net: phylink: introduce internal phylink pcs handling": {
   "asked": "2026-12-03",
-  "hash": "368cc36baf67aa4ac837d8bcc5d2c2579d8c6692",
+  "hash": "fae101b9daffc8bd449081f7e1bdbd1a6125d4a7",
   "hit": {
    "date": "2026-11-29",
    "dts": null,
@@ -17213,7 +17277,44 @@
  },
  "399:net: phylink: keep and use mac supported_interfaces in phylink struct": {
   "asked": "2026-12-03",
-  "hash": "db1975d6e3986ce80ea1f008a3b8cdf98e25eb18",
+  "hash": "044f352d9a05c0d3ba5b16afdbf6aa776c4b609d",
+  "hit": {
+   "date": "2026-05-05",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-29",
+    "id": 1226070,
+    "url": "https://patchwork.kernel.org/series/1226070/",
+    "version": 23
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-29",
+    "dts": null,
+    "match": "subject",
+    "name": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261129230558.612526-3-ansuelsmth@gmail.com",
+    "version": 23
+   },
+   "series": "net: pcs: Introduce support for fwnode PCS",
+   "state": "rfc",
+   "subject": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
+   "url": "https://lore.kernel.org/r/20260505182713.27644-2-ansuelsmth@gmail.com",
+   "version": 5,
+   "versions": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ },
+ "399:net: phylink: support late pcs provider attach": {
+  "asked": "2026-12-03",
+  "hash": "d1de0ccbf5bd42147451270dd13aa722faad5682",
   "hit": {
    "date": "2026-11-29",
    "dts": null,
@@ -17228,50 +17329,18 @@
     "date": "2026-11-29",
     "dts": null,
     "match": "same",
-    "name": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
-    "state": "new",
-    "url": "https://lore.kernel.org/r/20261129230558.612526-3-ansuelsmth@gmail.com",
-    "version": 23
-   },
-   "series": "net: pcs: Introduce support for fwnode PCS",
-   "state": "new",
-   "subject": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
-   "url": "https://lore.kernel.org/r/20261129230558.612526-3-ansuelsmth@gmail.com",
-   "version": 23,
-   "versions": [
-    23
-   ]
-  }
- },
- "399:net: phylink: support late pcs provider attach": {
-  "asked": "2026-12-03",
-  "hash": "3c75e322d53b1bfb7e01ee762154a975f52b81ed",
-  "hit": {
-   "date": "2025-04-06",
-   "dts": null,
-   "latest": {
-    "date": "2026-11-29",
-    "id": 1226070,
-    "url": "https://patchwork.kernel.org/series/1226070/",
-    "version": 23
-   },
-   "match": "content",
-   "now": {
-    "date": "2026-11-29",
-    "dts": null,
-    "match": "subject",
     "name": "net: phylink: support late PCS provider attach",
     "state": "new",
     "url": "https://lore.kernel.org/r/20261129230558.612526-10-ansuelsmth@gmail.com",
     "version": 23
    },
    "series": "net: pcs: Introduce support for fwnode PCS",
-   "state": "rfc",
+   "state": "new",
    "subject": "net: phylink: support late PCS provider attach",
-   "url": "https://lore.kernel.org/r/20250406221423.9723-8-ansuelsmth@gmail.com",
-   "version": 2,
+   "url": "https://lore.kernel.org/r/20261129230558.612526-10-ansuelsmth@gmail.com",
+   "version": 23,
    "versions": [
-    2
+    23
    ]
   }
  },
@@ -17556,7 +17625,7 @@
  },
  "421:arm64: dts: freescale: enable symbols in debix model a dtb": {
   "asked": "2026-12-03",
-  "hash": "1abf8bd757f6af1472b0a864613163b391a43c37",
+  "hash": "b2daf5cd0f897893e7dc72eb8daf5c4ad99d6b98",
   "hit": null
  },
  "421:arm64: dts: freescale: enable symbols in tq dtb's": {
@@ -18998,6 +19067,11 @@
  "4:media: rc: add keytable for the blue sunvell t95z plus remote": {
   "asked": "2026-12-03",
   "hash": "ef3901836598982d2dbbcb4324c985fe698ee0a9",
+  "hit": null
+ },
+ "4:media: rc: add the infrared handset supplied with the h96 max v58": {
+  "asked": "2026-12-03",
+  "hash": "b1dc0bbfa1bb7ed4ba42daf3d2f2e1e8e9935250",
   "hit": null
  },
  "4:media: rga: add rk3562 rga2e support": {
@@ -20709,7 +20783,7 @@
  },
  "62:": {
   "asked": "2026-12-03",
-  "hash": "7e870c0f7d89aa02fd78ac8e1f3712451ac6ad16",
+  "hash": "399ad5d8ab0bbd2c8035e24b58b58c64a5fccdb0",
   "hit": null
  },
  "62:add bananapi bpi-m4-zero pinctrl": {
@@ -22377,7 +22451,7 @@
  },
  "62:arm64: dts: allwinner: sun55i: add thermal sensors": {
   "asked": "2026-12-03",
-  "hash": "1bc938279bc29b507ff79e569cfb60ef463dc95f",
+  "hash": "e697864cd46f49c9d413acd270f24b67ad9a5b93",
   "hit": {
    "date": "2026-09-13",
    "dts": {
@@ -22393,7 +22467,7 @@
     "url": "https://patchwork.kernel.org/series/1163886/",
     "version": 6
    },
-   "match": "content",
+   "match": "subject",
    "now": {
     "date": "2026-09-13",
     "dts": {
@@ -29040,7 +29114,7 @@
  },
  "62:soc: amlogic: meson-gx-socinfo: move common code to header file": {
   "asked": "2026-12-03",
-  "hash": "c71414cbf836c3894dd5fa035a98912ca52355b3",
+  "hash": "fbd032e74d3c0b40a6a23832eaf0ffa964aad9cd",
   "hit": {
    "date": "2024-06-10",
    "dts": null,
@@ -29179,7 +29253,7 @@
  },
  "62:sunxi-7.1: add e906 risc-v remoteproc support": {
   "asked": "2026-12-03",
-  "hash": "398068f5c921e6d952a702a20d968d22c6c0b426",
+  "hash": "2d51984e90f073f4f09a5299bd17f79c060046ff",
   "hit": null
  },
  "62:sunxi: pin mmc and i2c controllers to active to break circular pm deadlock (#10120)": {
@@ -29626,7 +29700,7 @@
  },
  "92:": {
   "asked": "2026-12-03",
-  "hash": "ffd4e003c2a0243fea64fd086bd5b18f0f291262",
+  "hash": "b4712f1c45fe0c10619351792213598a8e24fe8c",
   "hit": null
  },
  "92:arm64: dts: qcom: add aqr nvmem node for ipq9574 rdp433 board": {
@@ -30522,7 +30596,7 @@
  },
  "92:arm64: dts: qcom: sm8550: describe gpu_cc power plumbing requirements": {
   "asked": "2026-12-03",
-  "hash": "a44b112522874e149d4e1397c0b95636325e5a18",
+  "hash": "5be7fc2181640fd7c25454cb8462ad4f7a1e9ca3",
   "hit": {
    "date": "2025-07-28",
    "dts": {
@@ -30538,7 +30612,7 @@
     "url": "https://patchwork.kernel.org/series/986477/",
     "version": 1
    },
-   "match": "subject",
+   "match": "content",
    "now": {
     "date": "2025-07-28",
     "dts": {
@@ -31000,7 +31074,7 @@
  },
  "92:drm: panel: add ddic ch13726a panel signed-off-by: teguh sobirin <teguh@sobir.in>": {
   "asked": "2026-12-03",
-  "hash": "d9809142ecdeab7b53d50b6abd0255dca6e6d1ed",
+  "hash": "682ee7874e98befbd2faac8e86e663d18851b533",
   "hit": null
  },
  "92:drm: panel: jd9365da-h3: add enable callback": {
@@ -31784,7 +31858,7 @@
  },
  "92:revert \"misc: fastrpc: add support for multiple pd from one process\"": {
   "asked": "2026-12-03",
-  "hash": "b1c173d84854a7d35d17779c1714be67ab3d2e71",
+  "hash": "38a0420f78ef5cd72ac491bce26e35271cc8df6e",
   "hit": null
  },
  "92:revert \"misc: fastrpc: rename tgid and pid to client_id\"": {
