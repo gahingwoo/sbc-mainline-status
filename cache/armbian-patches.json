@@ -1,5 +1,5 @@
 {
- "armbian": "a341309",
+ "armbian": "0aacb28",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -3994,6 +3994,46 @@
       "where": "none"
      },
      "subject": "arm64: dts: rockchip: let PCIe enable WLAN on the H96 Max V58"
+    },
+    {
+     "file": "board-h96-max-v58-hdmi.patch",
+     "files": [
+      "rockchip/rk3588-h96-max-v58.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: fix H96 Max V58 HDMI DDC and enable audio"
+    },
+    {
+     "file": "board-h96-max-v58-ir-03-dts-select-handset.patch",
+     "files": [
+      "rockchip/rk3588-h96-max-v58.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: select the H96 Max V58 infrared keymap"
+    },
+    {
+     "file": "board-h96-max-v58-npu.patch",
+     "files": [
+      "rockchip/rk3588-h96-max-v58.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: enable the H96 Max V58 NPU"
+    },
+    {
+     "file": "board-h96-max-v58-panel.patch",
+     "files": [
+      "rockchip/rk3588-h96-max-v58.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: wire the H96 Max V58 FD6551 display"
     },
     {
      "file": "board-helios64-01-buttons.patch",

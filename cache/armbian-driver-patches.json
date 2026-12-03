@@ -1,5 +1,5 @@
 {
- "armbian": "a341309",
+ "armbian": "0aacb28",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -9700,6 +9700,21 @@
      "subject": "net: phy: motorcomm: add support for YT8512B"
     },
     {
+     "file": "board-h96-max-v58-ir-01-media-rc-keymap.patch",
+     "files": [
+      "drivers/media/rc/keymaps/Makefile",
+      "drivers/media/rc/keymaps/rc-h96-max-v58.c",
+      "include/media/rc-map.h"
+     ],
+     "new": [
+      "drivers/media/rc/keymaps/rc-h96-max-v58.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "media: rc: add the infrared handset supplied with the H96 Max V58"
+    },
+    {
      "file": "board-nanopi-m4v2-dts-add-sound-card.patch",
      "files": [
       "sound/soc/codecs/Kconfig"
@@ -13316,6 +13331,79 @@
       "where": "none"
      },
      "subject": "RFC: drm/panthor: Do not set clk rate when device is suspended"
+    },
+    {
+     "file": "rk35xx-rocket-01-put-domain-on-bo-failure.patch",
+     "files": [
+      "drivers/accel/rocket/rocket_gem.c"
+     ],
+     "status": {
+      "date": "2026-08-14",
+      "latest": {
+       "date": "2026-08-14",
+       "id": 1145787,
+       "url": "https://patchwork.kernel.org/series/1145787/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-08-14",
+       "match": "same",
+       "name": "accel/rocket: Fix the IOMMU domain leak in rocket_ioctl_create_bo",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260814022453.437-2-kernel@airkyi.com",
+       "version": 1
+      },
+      "series": "accel/rocket: resource leak and stability improvements",
+      "state": "new",
+      "subject": "accel/rocket: Fix the IOMMU domain leak in rocket_ioctl_create_bo",
+      "url": "https://lore.kernel.org/r/20260814022453.437-2-kernel@airkyi.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "accel/rocket: put IOMMU domain on BO creation failure"
+    },
+    {
+     "file": "rk35xx-rocket-02-keep-vm-through-job-release.patch",
+     "files": [
+      "drivers/accel/rocket/rocket_drv.c",
+      "drivers/accel/rocket/rocket_drv.h",
+      "drivers/accel/rocket/rocket_gem.c",
+      "drivers/accel/rocket/rocket_gem.h",
+      "drivers/accel/rocket/rocket_job.c",
+      "drivers/accel/rocket/rocket_job.h"
+     ],
+     "status": {
+      "date": "2026-11-01",
+      "latest": {
+       "date": "2026-11-01",
+       "id": 1197997,
+       "url": "https://patchwork.kernel.org/series/1197997/",
+       "version": 2
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-01",
+       "match": "same",
+       "name": "accel/rocket: Fix drm_mm UAF on close vs in-flight job",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261101073700.1261966-1-gye976@gmail.com",
+       "version": 2
+      },
+      "series": "[v2] accel/rocket: Fix drm_mm UAF on close vs in-flight job",
+      "state": "new",
+      "subject": "accel/rocket: Fix drm_mm UAF on close vs in-flight job",
+      "url": "https://lore.kernel.org/r/20261101073700.1261966-1-gye976@gmail.com",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "accel/rocket: Fix drm_mm UAF on close vs in-flight job"
     },
     {
      "file": "rockchip-inno-usb2-keep-peripheral-phy-active-on-dcp.patch",
