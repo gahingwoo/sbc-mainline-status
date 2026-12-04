@@ -1,5 +1,5 @@
 {
- "armbian": "e5cd631",
+ "armbian": "1b7b414",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -9451,131 +9451,38 @@
      "subject": "can: rockchip: add RK3588 CAN support"
     },
     {
-     "file": "rk3588-1301-drm-dw-hdmi-qp-HDMI-2.0-scrambling.patch (1/5)",
-     "files": [
-      "drivers/gpu/drm/drm_bridge.c",
-      "include/drm/drm_bridge.h"
-     ],
-     "status": {
-      "date": "2025-12-03",
-      "latest": {
-       "date": "2026-10-05",
-       "id": 1179342,
-       "url": "https://patchwork.kernel.org/series/1179342/",
-       "version": 12
-      },
-      "match": "content",
-      "now": null,
-      "series": "Add HDMI 2.0 support to DW HDMI QP TX",
-      "state": "new",
-      "subject": "drm/bridge: Add ->detect_ctx hook and drm_bridge_detect_ctx()",
-      "url": "https://lore.kernel.org/r/20251203-dw-hdmi-qp-scramb-v1-1-836fe7401a69@collabora.com",
-      "version": 1,
-      "versions": [
-       1,
-       2,
-       3,
-       4
-      ],
-      "where": "list"
-     },
-     "subject": "drm/bridge: Add ->detect_ctx hook and drm_bridge_detect_ctx()"
-    },
-    {
-     "file": "rk3588-1301-drm-dw-hdmi-qp-HDMI-2.0-scrambling.patch (2/5)",
-     "files": [
-      "drivers/gpu/drm/display/drm_bridge_connector.c"
-     ],
-     "status": {
-      "date": "2025-12-03",
-      "latest": {
-       "date": "2026-10-05",
-       "id": 1179342,
-       "url": "https://patchwork.kernel.org/series/1179342/",
-       "version": 12
-      },
-      "match": "content",
-      "now": null,
-      "series": "Add HDMI 2.0 support to DW HDMI QP TX",
-      "state": "new",
-      "subject": "drm/bridge-connector: Switch to using ->detect_ctx hook",
-      "url": "https://lore.kernel.org/r/20251203-dw-hdmi-qp-scramb-v1-2-836fe7401a69@collabora.com",
-      "version": 1,
-      "versions": [
-       1,
-       2,
-       3,
-       4
-      ],
-      "where": "list"
-     },
-     "subject": "drm/bridge-connector: Switch to using ->detect_ctx hook"
-    },
-    {
-     "file": "rk3588-1301-drm-dw-hdmi-qp-HDMI-2.0-scrambling.patch (3/5)",
-     "files": [
-      "drivers/gpu/drm/display/drm_bridge_connector.c"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
-     },
-     "subject": "drm/display: bridge_connector: Use cached connector status in .get_modes()"
-    },
-    {
-     "file": "rk3588-1301-drm-dw-hdmi-qp-HDMI-2.0-scrambling.patch (4/5)",
-     "files": [
-      "drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c"
-     ],
-     "status": {
-      "date": "2026-03-23",
-      "latest": {
-       "date": "2026-10-05",
-       "id": 1179342,
-       "url": "https://patchwork.kernel.org/series/1179342/",
-       "version": 12
-      },
-      "match": "subject",
-      "now": null,
-      "series": "Add HDMI 2.0 support to DW HDMI QP TX",
-      "state": "new",
-      "subject": "drm/bridge: dw-hdmi-qp: Add high TMDS clock ratio and scrambling support",
-      "url": "https://lore.kernel.org/r/20260323-dw-hdmi-qp-scramb-v4-3-1d99df84883e@collabora.com",
-      "version": 4,
-      "versions": [
-       4
-      ],
-      "where": "list"
-     },
-     "subject": "drm/bridge: dw-hdmi-qp: Add high TMDS clock ratio and scrambling support"
-    },
-    {
-     "file": "rk3588-1301-drm-dw-hdmi-qp-HDMI-2.0-scrambling.patch (5/5)",
+     "file": "rk3588-Revert-drm-rockchip-dw_hdmi_qp-remove-attach-encoder-call.patch",
      "files": [
       "drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c"
      ],
      "status": {
-      "date": "2026-03-23",
+      "date": "2026-11-29",
       "latest": {
-       "date": "2026-10-05",
-       "id": 1179342,
-       "url": "https://patchwork.kernel.org/series/1179342/",
-       "version": 12
+       "date": "2026-11-29",
+       "id": 1226075,
+       "url": "https://patchwork.kernel.org/series/1226075/",
+       "version": 1
       },
       "match": "subject",
-      "now": null,
-      "series": "Add HDMI 2.0 support to DW HDMI QP TX",
+      "now": {
+       "date": "2026-11-29",
+       "match": "same",
+       "name": "Revert \"drm/rockchip: dw_hdmi_qp: remove now-redundant call to drm_connector_attach_encoder()\"",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261129232003.1013697-1-samuel@sholland.org",
+       "version": 1
+      },
+      "series": "[6.18] Revert \"drm/rockchip: dw_hdmi_qp: remove now-redundant call to drm_connector_attach_encoder()\"",
       "state": "new",
-      "subject": "drm/rockchip: dw_hdmi_qp: Do not send HPD events for all connectors",
-      "url": "https://lore.kernel.org/r/20260323-dw-hdmi-qp-scramb-v4-4-1d99df84883e@collabora.com",
-      "version": 4,
+      "subject": "Revert \"drm/rockchip: dw_hdmi_qp: remove now-redundant call to drm_connector_attach_encoder()\"",
+      "url": "https://lore.kernel.org/r/20261129232003.1013697-1-samuel@sholland.org",
+      "version": 1,
       "versions": [
-       4
+       1
       ],
       "where": "list"
      },
-     "subject": "drm/rockchip: dw_hdmi_qp: Do not send HPD events for all connectors"
+     "subject": "Revert \"drm/rockchip: dw_hdmi_qp: remove now-redundant call to drm_connector_attach_encoder()\""
     },
     {
      "file": "rockchip-inno-usb2-keep-peripheral-phy-active-on-dcp.patch",
