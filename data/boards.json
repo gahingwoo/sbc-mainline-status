@@ -550,7 +550,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-04T05:02:36+00:00",
+ "generated": "2026-12-04T11:11:19+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -578,7 +578,7 @@
    "v7.3"
   ],
   "latest_tag": "v7.3",
-  "armbian_build": "0aacb28 2026-12-03",
+  "armbian_build": "e5cd631 2026-12-04",
   "armbian_apt": "apt.armbian.com apt-noble-Packages.gz"
  },
  "levels": {
@@ -44266,14 +44266,14 @@
   ]
  },
  "patches_meta": {
-  "armbian": "0aacb28",
+  "armbian": "e5cd631",
   "openwrt": null,
   "release": "v7.3",
   "next": "next-20261203"
  },
  "openwrt_patches_meta": {
   "armbian": null,
-  "openwrt": "22c74e2",
+  "openwrt": "a396f38",
   "release": "v7.3",
   "next": "next-20261203"
  },
@@ -51242,35 +51242,34 @@
      "file": "patches.backports/10-Allwinner-A523-add-support-for-A523-THS0-1-controllers.patch (5/5)",
      "dir": "archive/sunxi-6.18",
      "status": {
-      "date": "2026-09-13",
+      "date": "2026-12-04",
       "latest": {
-       "date": "2026-09-13",
-       "id": 1163886,
-       "url": "https://patchwork.kernel.org/series/1163886/",
-       "version": 6
+       "date": "2026-12-04",
+       "id": 1231875,
+       "url": "https://patchwork.kernel.org/series/1231875/",
+       "version": 7
       },
       "match": "subject",
       "now": {
-       "date": "2026-09-13",
+       "date": "2026-12-04",
        "match": "same",
        "name": "arm64: dts: allwinner: sun55i: add thermal sensors",
        "state": "new",
-       "url": "https://lore.kernel.org/r/20260913145527.18148-6-iuncuim@gmail.com",
-       "version": 6
+       "url": "https://lore.kernel.org/r/662a31b046d756f60cd58253bc06cc519b35a6af.1796378254.git.iuncuim@gmail.com",
+       "version": 7
       },
       "series": "Allwinner: A523: add support for A523 THS0/1 controllers",
       "state": "new",
       "subject": "arm64: dts: allwinner: sun55i: add thermal sensors",
-      "url": "https://lore.kernel.org/r/20260913145527.18148-6-iuncuim@gmail.com",
-      "version": 6,
+      "url": "https://lore.kernel.org/r/662a31b046d756f60cd58253bc06cc519b35a6af.1796378254.git.iuncuim@gmail.com",
+      "version": 7,
       "versions": [
-       6
+       7
       ],
       "where": "list"
      },
      "branches": [
-      "current 6.18",
-      "edge 7.3"
+      "current 6.18"
      ],
      "files": [
       "allwinner/sun55i-a523.dtsi"
@@ -51289,6 +51288,45 @@
      "files": [
       "allwinner/sun55i-a523.dtsi",
       "allwinner/sun55i-t527-orangepi-4a.dts"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: sun55i: add thermal sensors",
+     "file": "patches.backports/10-Allwinner-A523-add-support-for-A523-THS0-1-controllers.patch (5/5)",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "date": "2026-09-13",
+      "latest": {
+       "date": "2026-12-04",
+       "id": 1231875,
+       "url": "https://patchwork.kernel.org/series/1231875/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-04",
+       "match": "same",
+       "name": "arm64: dts: allwinner: sun55i: add thermal sensors",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/662a31b046d756f60cd58253bc06cc519b35a6af.1796378254.git.iuncuim@gmail.com",
+       "version": 7
+      },
+      "series": "Allwinner: A523: add support for A523 THS0/1 controllers",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: sun55i: add thermal sensors",
+      "url": "https://lore.kernel.org/r/20260913145527.18148-6-iuncuim@gmail.com",
+      "version": 6,
+      "versions": [
+       6,
+       7
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun55i-a523.dtsi"
      ]
     },
     {
@@ -52674,35 +52712,34 @@
      "file": "patches.backports/10-Allwinner-A523-add-support-for-A523-THS0-1-controllers.patch (5/5)",
      "dir": "archive/sunxi-6.18",
      "status": {
-      "date": "2026-09-13",
+      "date": "2026-12-04",
       "latest": {
-       "date": "2026-09-13",
-       "id": 1163886,
-       "url": "https://patchwork.kernel.org/series/1163886/",
-       "version": 6
+       "date": "2026-12-04",
+       "id": 1231875,
+       "url": "https://patchwork.kernel.org/series/1231875/",
+       "version": 7
       },
       "match": "subject",
       "now": {
-       "date": "2026-09-13",
+       "date": "2026-12-04",
        "match": "same",
        "name": "arm64: dts: allwinner: sun55i: add thermal sensors",
        "state": "new",
-       "url": "https://lore.kernel.org/r/20260913145527.18148-6-iuncuim@gmail.com",
-       "version": 6
+       "url": "https://lore.kernel.org/r/662a31b046d756f60cd58253bc06cc519b35a6af.1796378254.git.iuncuim@gmail.com",
+       "version": 7
       },
       "series": "Allwinner: A523: add support for A523 THS0/1 controllers",
       "state": "new",
       "subject": "arm64: dts: allwinner: sun55i: add thermal sensors",
-      "url": "https://lore.kernel.org/r/20260913145527.18148-6-iuncuim@gmail.com",
-      "version": 6,
+      "url": "https://lore.kernel.org/r/662a31b046d756f60cd58253bc06cc519b35a6af.1796378254.git.iuncuim@gmail.com",
+      "version": 7,
       "versions": [
-       6
+       7
       ],
       "where": "list"
      },
      "branches": [
-      "current 6.18",
-      "edge 7.3"
+      "current 6.18"
      ],
      "files": [
       "allwinner/sun55i-a523.dtsi"
@@ -52721,6 +52758,45 @@
      "files": [
       "allwinner/sun55i-a523.dtsi",
       "allwinner/sun55i-t527-orangepi-4a.dts"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: sun55i: add thermal sensors",
+     "file": "patches.backports/10-Allwinner-A523-add-support-for-A523-THS0-1-controllers.patch (5/5)",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "date": "2026-09-13",
+      "latest": {
+       "date": "2026-12-04",
+       "id": 1231875,
+       "url": "https://patchwork.kernel.org/series/1231875/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-04",
+       "match": "same",
+       "name": "arm64: dts: allwinner: sun55i: add thermal sensors",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/662a31b046d756f60cd58253bc06cc519b35a6af.1796378254.git.iuncuim@gmail.com",
+       "version": 7
+      },
+      "series": "Allwinner: A523: add support for A523 THS0/1 controllers",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: sun55i: add thermal sensors",
+      "url": "https://lore.kernel.org/r/20260913145527.18148-6-iuncuim@gmail.com",
+      "version": 6,
+      "versions": [
+       6,
+       7
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun55i-a523.dtsi"
      ]
     },
     {
@@ -53824,35 +53900,34 @@
      "file": "patches.backports/10-Allwinner-A523-add-support-for-A523-THS0-1-controllers.patch (5/5)",
      "dir": "archive/sunxi-6.18",
      "status": {
-      "date": "2026-09-13",
+      "date": "2026-12-04",
       "latest": {
-       "date": "2026-09-13",
-       "id": 1163886,
-       "url": "https://patchwork.kernel.org/series/1163886/",
-       "version": 6
+       "date": "2026-12-04",
+       "id": 1231875,
+       "url": "https://patchwork.kernel.org/series/1231875/",
+       "version": 7
       },
       "match": "subject",
       "now": {
-       "date": "2026-09-13",
+       "date": "2026-12-04",
        "match": "same",
        "name": "arm64: dts: allwinner: sun55i: add thermal sensors",
        "state": "new",
-       "url": "https://lore.kernel.org/r/20260913145527.18148-6-iuncuim@gmail.com",
-       "version": 6
+       "url": "https://lore.kernel.org/r/662a31b046d756f60cd58253bc06cc519b35a6af.1796378254.git.iuncuim@gmail.com",
+       "version": 7
       },
       "series": "Allwinner: A523: add support for A523 THS0/1 controllers",
       "state": "new",
       "subject": "arm64: dts: allwinner: sun55i: add thermal sensors",
-      "url": "https://lore.kernel.org/r/20260913145527.18148-6-iuncuim@gmail.com",
-      "version": 6,
+      "url": "https://lore.kernel.org/r/662a31b046d756f60cd58253bc06cc519b35a6af.1796378254.git.iuncuim@gmail.com",
+      "version": 7,
       "versions": [
-       6
+       7
       ],
       "where": "list"
      },
      "branches": [
-      "current 6.18",
-      "edge 7.3"
+      "current 6.18"
      ],
      "files": [
       "allwinner/sun55i-a523.dtsi"
@@ -53871,6 +53946,45 @@
      "files": [
       "allwinner/sun55i-a523.dtsi",
       "allwinner/sun55i-t527-orangepi-4a.dts"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: sun55i: add thermal sensors",
+     "file": "patches.backports/10-Allwinner-A523-add-support-for-A523-THS0-1-controllers.patch (5/5)",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "date": "2026-09-13",
+      "latest": {
+       "date": "2026-12-04",
+       "id": 1231875,
+       "url": "https://patchwork.kernel.org/series/1231875/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-04",
+       "match": "same",
+       "name": "arm64: dts: allwinner: sun55i: add thermal sensors",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/662a31b046d756f60cd58253bc06cc519b35a6af.1796378254.git.iuncuim@gmail.com",
+       "version": 7
+      },
+      "series": "Allwinner: A523: add support for A523 THS0/1 controllers",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: sun55i: add thermal sensors",
+      "url": "https://lore.kernel.org/r/20260913145527.18148-6-iuncuim@gmail.com",
+      "version": 6,
+      "versions": [
+       6,
+       7
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun55i-a523.dtsi"
      ]
     },
     {
@@ -55186,35 +55300,34 @@
      "file": "patches.backports/10-Allwinner-A523-add-support-for-A523-THS0-1-controllers.patch (5/5)",
      "dir": "archive/sunxi-6.18",
      "status": {
-      "date": "2026-09-13",
+      "date": "2026-12-04",
       "latest": {
-       "date": "2026-09-13",
-       "id": 1163886,
-       "url": "https://patchwork.kernel.org/series/1163886/",
-       "version": 6
+       "date": "2026-12-04",
+       "id": 1231875,
+       "url": "https://patchwork.kernel.org/series/1231875/",
+       "version": 7
       },
       "match": "subject",
       "now": {
-       "date": "2026-09-13",
+       "date": "2026-12-04",
        "match": "same",
        "name": "arm64: dts: allwinner: sun55i: add thermal sensors",
        "state": "new",
-       "url": "https://lore.kernel.org/r/20260913145527.18148-6-iuncuim@gmail.com",
-       "version": 6
+       "url": "https://lore.kernel.org/r/662a31b046d756f60cd58253bc06cc519b35a6af.1796378254.git.iuncuim@gmail.com",
+       "version": 7
       },
       "series": "Allwinner: A523: add support for A523 THS0/1 controllers",
       "state": "new",
       "subject": "arm64: dts: allwinner: sun55i: add thermal sensors",
-      "url": "https://lore.kernel.org/r/20260913145527.18148-6-iuncuim@gmail.com",
-      "version": 6,
+      "url": "https://lore.kernel.org/r/662a31b046d756f60cd58253bc06cc519b35a6af.1796378254.git.iuncuim@gmail.com",
+      "version": 7,
       "versions": [
-       6
+       7
       ],
       "where": "list"
      },
      "branches": [
-      "current 6.18",
-      "edge 7.3"
+      "current 6.18"
      ],
      "files": [
       "allwinner/sun55i-a523.dtsi"
@@ -55233,6 +55346,45 @@
      "files": [
       "allwinner/sun55i-a523.dtsi",
       "allwinner/sun55i-t527-orangepi-4a.dts"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: sun55i: add thermal sensors",
+     "file": "patches.backports/10-Allwinner-A523-add-support-for-A523-THS0-1-controllers.patch (5/5)",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "date": "2026-09-13",
+      "latest": {
+       "date": "2026-12-04",
+       "id": 1231875,
+       "url": "https://patchwork.kernel.org/series/1231875/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-04",
+       "match": "same",
+       "name": "arm64: dts: allwinner: sun55i: add thermal sensors",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/662a31b046d756f60cd58253bc06cc519b35a6af.1796378254.git.iuncuim@gmail.com",
+       "version": 7
+      },
+      "series": "Allwinner: A523: add support for A523 THS0/1 controllers",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: sun55i: add thermal sensors",
+      "url": "https://lore.kernel.org/r/20260913145527.18148-6-iuncuim@gmail.com",
+      "version": 6,
+      "versions": [
+       6,
+       7
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun55i-a523.dtsi"
      ]
     },
     {
@@ -86905,14 +87057,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/bcm2711-rpi-4-b",
     "boot": {
-     "PASS": 3372,
+     "PASS": 3405,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 248805,
-     "FAIL": 37083,
-     "INCONCLUSIVE": 221095
+     "PASS": 251815,
+     "FAIL": 37283,
+     "INCONCLUSIVE": 223085
     }
    }
   },
@@ -95003,7 +95155,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12b-a311d-khadas-vim3",
     "boot": {
-     "PASS": 248,
+     "PASS": 249,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -119699,7 +119851,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-h5-libretech-all-h3-cc",
     "boot": {
-     "PASS": 817,
+     "PASS": 821,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -144140,7 +144292,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mm-innocomm-wb15-evk",
     "boot": {
-     "PASS": 765,
+     "PASS": 771,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -179315,7 +179467,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-tqma8mpql-mba8mpxl",
     "boot": {
-     "PASS": 800,
+     "PASS": 805,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -206902,7 +207054,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx93-11x11-frdm",
     "boot": {
-     "PASS": 33,
+     "PASS": 39,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -270070,14 +270222,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs6490-rb3gen2",
     "boot": {
-     "PASS": 152,
+     "PASS": 153,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 89397,
-     "FAIL": 8994,
-     "INCONCLUSIVE": 37884
+     "PASS": 90038,
+     "FAIL": 9022,
+     "INCONCLUSIVE": 37916
     }
    }
   },
@@ -301993,7 +302145,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
     "boot": {
-     "PASS": 466,
+     "PASS": 467,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -346165,7 +346317,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3568-rock3a",
     "boot": {
-     "PASS": 812,
+     "PASS": 818,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -357433,7 +357585,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1713,
+     "PASS": 1724,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -383940,7 +384092,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
     "boot": {
-     "PASS": 1944,
+     "PASS": 1957,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -416138,14 +416290,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/lemans-evk",
     "boot": {
-     "PASS": 131,
+     "PASS": 132,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 68541,
-     "FAIL": 8930,
-     "INCONCLUSIVE": 33969
+     "PASS": 69624,
+     "FAIL": 8989,
+     "INCONCLUSIVE": 34469
     }
    }
   },
@@ -416529,14 +416681,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs9100-ride",
     "boot": {
-     "PASS": 111,
+     "PASS": 113,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 63885,
-     "FAIL": 7897,
-     "INCONCLUSIVE": 28444
+     "PASS": 64699,
+     "FAIL": 8013,
+     "INCONCLUSIVE": 28884
     }
    }
   },
@@ -427004,14 +427156,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs615-ride",
     "boot": {
-     "PASS": 133,
+     "PASS": 135,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 74436,
-     "FAIL": 6591,
-     "INCONCLUSIVE": 36905
+     "PASS": 75281,
+     "FAIL": 6648,
+     "INCONCLUSIVE": 37392
     }
    }
   },
@@ -428880,7 +429032,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sm8350-hdk",
     "boot": {
-     "PASS": 1184,
+     "PASS": 1191,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
