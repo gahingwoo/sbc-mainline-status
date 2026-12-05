@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 from . import kernel as K
-from .drivers import bus_name_match, index_drivers
+from .drivers import bus_name_match, child_walk_match, index_drivers
 from .dts import board_dts_files, compile_dts
 from .fingerprint import scan_code
 
@@ -84,6 +84,11 @@ def scan_tag(repo: Path, tag: str, vendor: str, socs: list[str], cache_dir: Path
             for c in n["compatible"]:
                 if c not in drivers and bus and (hit := bus_name_match(c, full, bus.group(1))):
                     drivers[c] = hit
+            # nor one a driver takes by finding its parent by name and walking
+            # the children (dpaa2-mac.c and "dpmacs")
+            if (hit := child_walk_match(path, full)):
+                for c in n["compatible"]:
+                    drivers.setdefault(c, hit)
 
     scopes = sorted(set((existing or {}).get("scopes", [])) | {wanted_key})
     data = {"schema": SCHEMA, "code": code, "tag": tag, "scopes": scopes, "drivers": drivers, "boards": boards,
