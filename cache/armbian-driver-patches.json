@@ -1,5 +1,5 @@
 {
- "armbian": "1b7b414",
+ "armbian": "31f19c4",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -629,9 +629,7 @@
       "drivers/net/pcs/pcs-mtk-lynxi.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "[PATCH] net: pcs: mtk-lynxi: fix link-flapping"
     },
@@ -1746,9 +1744,31 @@
       "drivers/gpu/drm/meson/meson_vclk.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-11-02",
+      "latest": {
+       "date": "2026-11-02",
+       "id": 1199516,
+       "url": "https://patchwork.kernel.org/series/1199516/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-01-09",
+       "match": "same",
+       "name": "drm/meson: add support for higher bandwidth HDMI DTDs",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260109204836.790096-1-martin.blumenstingl@googlemail.com",
+       "version": 1
+      },
+      "series": "[re-send] drm/meson: add support for higher bandwidth HDMI DTDs",
+      "state": "new",
+      "subject": "drm/meson: add support for higher bandwidth HDMI DTDs",
+      "url": "https://lore.kernel.org/r/20261102212843.1213021-1-martin.blumenstingl@googlemail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "[PATCH 013/210] FROMLIST(v1): drm/meson: add support for higher bandwidth DMT modes"
     },
@@ -3521,9 +3541,31 @@
       "drivers/mmc/host/meson-gx-mmc.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-09-05",
+      "latest": {
+       "date": "2026-09-05",
+       "id": 1158779,
+       "url": "https://patchwork.kernel.org/series/1158779/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-09-05",
+       "match": "same",
+       "name": "mmc: meson-gx: enable the bus pipeline clock on T7",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260905153234.133217-3-tanure@linux.com",
+       "version": 2
+      },
+      "series": "amlogic: t7: give the MMC bus pipeline clock real consumers",
+      "state": "new",
+      "subject": "mmc: meson-gx: enable the bus pipeline clock on T7",
+      "url": "https://lore.kernel.org/r/20260905153234.133217-3-tanure@linux.com",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
      },
      "subject": "[PATCH 128/135] mmc: meson-gx: enable the bus pipeline clock on T7"
     },
@@ -3533,9 +3575,32 @@
       "drivers/clk/meson/t7-peripherals.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-09-03",
+      "latest": {
+       "date": "2026-09-05",
+       "id": 1158779,
+       "url": "https://patchwork.kernel.org/series/1158779/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-09-05",
+       "match": "same",
+       "name": "clk: meson: t7: don't mark sys_ampipe_nand as critical",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260905153234.133217-5-tanure@linux.com",
+       "version": 2
+      },
+      "series": "amlogic: t7: give the MMC bus pipeline clock real consumers",
+      "state": "superseded",
+      "subject": "clk: meson: t7: don't mark sys_ampipe_nand as critical",
+      "url": "https://lore.kernel.org/r/20260903225921.2290441-5-tanure@linux.com",
+      "version": 1,
+      "versions": [
+       1,
+       2
+      ],
+      "where": "list"
      },
      "subject": "[PATCH 130/135] clk: meson: t7: don't mark sys_ampipe_nand as critical"
     },
@@ -3792,9 +3857,32 @@
       "drivers/irqchip/irq-meson-gpio.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-10-07",
+      "latest": {
+       "date": "2026-10-07",
+       "id": 1181152,
+       "url": "https://patchwork.kernel.org/series/1181152/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-10",
+       "match": "same",
+       "name": "irqchip/meson-gpio: Allow the GPIO interrupts to wake the system",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261010-meson-gpio-wake-v2-1-790ecc6df792@iav.lv",
+       "version": 2
+      },
+      "series": "irqchip/meson-gpio: Allow the GPIO interrupts to wake the system",
+      "state": "superseded",
+      "subject": "irqchip/meson-gpio: Allow the GPIO interrupts to wake the system",
+      "url": "https://lore.kernel.org/r/20261008-meson-gpio-wake-v1-1-fec8a1f5d830@iav.lv",
+      "version": 1,
+      "versions": [
+       1,
+       2
+      ],
+      "where": "list"
      },
      "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
     },
@@ -3956,9 +4044,31 @@
       "drivers/staging/media/meson/vdec/codec_h264.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-10-24",
+      "latest": {
+       "date": "2026-10-24",
+       "id": 1192752,
+       "url": "https://patchwork.kernel.org/series/1192752/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-24",
+       "match": "same",
+       "name": "media: meson: vdec: reset the VLD before H.264 decoding",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261024174436.1835068-1-johnocallaghan@gmail.com",
+       "version": 1
+      },
+      "series": "media: meson: vdec: reset the VLD before H.264 decoding",
+      "state": "new",
+      "subject": "media: meson: vdec: reset the VLD before H.264 decoding",
+      "url": "https://lore.kernel.org/r/20261024174436.1835068-1-johnocallaghan@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "media: meson: vdec: reset the VLD before H.264 decoding"
     },
@@ -4685,9 +4795,32 @@
       "drivers/irqchip/irq-meson-gpio.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-10-07",
+      "latest": {
+       "date": "2026-10-07",
+       "id": 1181152,
+       "url": "https://patchwork.kernel.org/series/1181152/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-10",
+       "match": "same",
+       "name": "irqchip/meson-gpio: Allow the GPIO interrupts to wake the system",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261010-meson-gpio-wake-v2-1-790ecc6df792@iav.lv",
+       "version": 2
+      },
+      "series": "irqchip/meson-gpio: Allow the GPIO interrupts to wake the system",
+      "state": "superseded",
+      "subject": "irqchip/meson-gpio: Allow the GPIO interrupts to wake the system",
+      "url": "https://lore.kernel.org/r/20261008-meson-gpio-wake-v1-1-fec8a1f5d830@iav.lv",
+      "version": 1,
+      "versions": [
+       1,
+       2
+      ],
+      "where": "list"
      },
      "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
     },
@@ -4849,9 +4982,31 @@
       "drivers/staging/media/meson/vdec/codec_h264.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-10-24",
+      "latest": {
+       "date": "2026-10-24",
+       "id": 1192752,
+       "url": "https://patchwork.kernel.org/series/1192752/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-24",
+       "match": "same",
+       "name": "media: meson: vdec: reset the VLD before H.264 decoding",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261024174436.1835068-1-johnocallaghan@gmail.com",
+       "version": 1
+      },
+      "series": "media: meson: vdec: reset the VLD before H.264 decoding",
+      "state": "new",
+      "subject": "media: meson: vdec: reset the VLD before H.264 decoding",
+      "url": "https://lore.kernel.org/r/20261024174436.1835068-1-johnocallaghan@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "media: meson: vdec: reset the VLD before H.264 decoding"
     },
@@ -5611,9 +5766,31 @@
       "drivers/clk/qcom/gcc-sc7280.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-10-28",
+      "latest": {
+       "date": "2026-10-28",
+       "id": 1195769,
+       "url": "https://patchwork.kernel.org/series/1195769/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-01-02",
+       "match": "same",
+       "name": "clk: qcom: gcc-sc7280: Do not turn off PCIe GDSCs during gdsc_disable()",
+       "state": "changes-requested",
+       "url": "https://lore.kernel.org/r/20260102-pci_gdsc_fix-v1-1-b17ed3d175bc@oss.qualcomm.com",
+       "version": 1
+      },
+      "series": "clk: qcom: gcc-sc7280: Use retention for PCIe0 power domain",
+      "state": "in-next",
+      "subject": "clk: qcom: gcc-sc7280: Use retention for PCIe0 power domain",
+      "url": "https://lore.kernel.org/r/20261028223444.2683120-1-m.szyprowski@samsung.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "clk: qcom: gcc-sc7280: Allow PCIe_0 GDSC to enter retention state"
     },
@@ -5653,9 +5830,31 @@
       "drivers/pci/controller/dwc/pcie-qcom.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-09-07",
+      "latest": {
+       "date": "2026-09-07",
+       "id": 1159826,
+       "url": "https://patchwork.kernel.org/series/1159826/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-09-07",
+       "match": "same",
+       "name": "PCI: qcom: Honor IOMMU provider's #iommu-cells in qcom_pcie_config_sid_1_9_0()",
+       "state": "mainlined",
+       "url": "https://lore.kernel.org/r/20260907143349.317495-1-mani@kernel.org",
+       "version": 1
+      },
+      "series": "PCI: qcom: Honor IOMMU provider's #iommu-cells in qcom_pcie_config_sid_1_9_0()",
+      "state": "mainlined",
+      "subject": "PCI: qcom: Honor IOMMU provider's #iommu-cells in qcom_pcie_config_sid_1_9_0()",
+      "url": "https://lore.kernel.org/r/20260907143349.317495-1-mani@kernel.org",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "PCI: qcom: Honor IOMMU provider's #iommu-cells in qcom_pcie_config_sid_1_9_0()"
     },
@@ -5852,9 +6051,31 @@
       "drivers/gpu/drm/msm/dp/dp_debug.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-09-30",
+      "latest": {
+       "date": "2026-10-09",
+       "id": 1182019,
+       "url": "https://patchwork.kernel.org/series/1182019/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-09",
+       "match": "files",
+       "name": "drm/msm/dp: Serialize video test state changes",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261009-msm-dp-hdr10-v2-19-1835d4966da3@radxa.com",
+       "version": 2
+      },
+      "series": "drm/msm/dp: Add static HDR support for DP and eDP",
+      "state": "mainlined",
+      "subject": "drm/msm/dp: Initialize the debugfs connector pointer",
+      "url": "https://lore.kernel.org/r/20260930-msm-dp-hdr10-v1-11-dbbf8b2b42bc@radxa.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "drm/msm/dp: Initialize the debugfs connector pointer"
     },
@@ -5864,9 +6085,31 @@
       "drivers/gpu/drm/msm/dp/dp_ctrl.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-09-25",
+      "latest": {
+       "date": "2026-09-25",
+       "id": 1173754,
+       "url": "https://patchwork.kernel.org/series/1173754/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-09-25",
+       "match": "same",
+       "name": "drm/msm/dp: don't report link training success after a reinit",
+       "state": "mainlined",
+       "url": "https://lore.kernel.org/r/20260925125314.16563-1-okerixx@gmail.com",
+       "version": 1
+      },
+      "series": "drm/msm/dp: don't report link training success after a reinit",
+      "state": "mainlined",
+      "subject": "drm/msm/dp: don't report link training success after a reinit",
+      "url": "https://lore.kernel.org/r/20260925125314.16563-1-okerixx@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "drm/msm/dp: don't report link training success after a reinit"
     },
@@ -5876,9 +6119,24 @@
       "drivers/gpu/drm/msm/dp/dp_display.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-09-30",
+      "latest": {
+       "date": "2026-10-09",
+       "id": 1182019,
+       "url": "https://patchwork.kernel.org/series/1182019/",
+       "version": 2
+      },
+      "match": "content",
+      "now": null,
+      "series": "drm/msm/dp: Add static HDR support for DP and eDP",
+      "state": "mainlined",
+      "subject": "drm/msm/dp: Serialize HPD state updates",
+      "url": "https://lore.kernel.org/r/20260930-msm-dp-hdr10-v1-4-dbbf8b2b42bc@radxa.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "drm/msm/dp: Serialize HPD state updates"
     },
@@ -5888,9 +6146,32 @@
       "drivers/media/platform/qcom/iris/iris_vidc.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-08-01",
+      "latest": {
+       "date": "2026-08-18",
+       "id": 1147954,
+       "url": "https://patchwork.kernel.org/series/1147954/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-08-18",
+       "match": "same",
+       "name": "media: iris: Fix frame interval enumeration for non-divisor framerates",
+       "state": "changes-requested",
+       "url": "https://lore.kernel.org/r/20260818-iris-fixes-dma-pseq-fint-v2-5-8dc8c4b3880e@oss.qualcomm.com",
+       "version": 2
+      },
+      "series": "media: iris: Fix DMA coherency, power-off ordering, and frame interval issues",
+      "state": "superseded",
+      "subject": "media: iris: Fix frame interval enumeration for non-divisor framerates",
+      "url": "https://lore.kernel.org/r/20260801-iris-fixes-dma-pseq-fint-v1-4-aba0cb22f6ab@oss.qualcomm.com",
+      "version": 1,
+      "versions": [
+       1,
+       2
+      ],
+      "where": "list"
      },
      "subject": "media: iris: Fix frame interval enumeration for non-divisor framerates"
     },
@@ -5900,9 +6181,32 @@
       "drivers/media/platform/qcom/iris/iris_vpu_common.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-08-01",
+      "latest": {
+       "date": "2026-08-18",
+       "id": 1147954,
+       "url": "https://patchwork.kernel.org/series/1147954/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-08-18",
+       "match": "same",
+       "name": "media: iris: Fix power-off ordering to disable power domain after clocks",
+       "state": "changes-requested",
+       "url": "https://lore.kernel.org/r/20260818-iris-fixes-dma-pseq-fint-v2-4-8dc8c4b3880e@oss.qualcomm.com",
+       "version": 2
+      },
+      "series": "media: iris: Fix DMA coherency, power-off ordering, and frame interval issues",
+      "state": "superseded",
+      "subject": "media: iris: Fix power-off ordering to disable power domain after clocks",
+      "url": "https://lore.kernel.org/r/20260801-iris-fixes-dma-pseq-fint-v1-3-aba0cb22f6ab@oss.qualcomm.com",
+      "version": 1,
+      "versions": [
+       1,
+       2
+      ],
+      "where": "list"
      },
      "subject": "media: iris: Fix power-off ordering to disable power domain after clocks"
     },
@@ -5912,9 +6216,32 @@
       "drivers/media/platform/qcom/iris/iris_vdec.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-07-07",
+      "latest": {
+       "date": "2026-07-10",
+       "id": 1125080,
+       "url": "https://patchwork.kernel.org/series/1125080/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-07-10",
+       "match": "same",
+       "name": "media: iris: avoid bit depth validation for capture formats",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20260710-qc10c_fix_and_disable_time_delta_based_rc-v2-1-701d6dfd1ac1@oss.qualcomm.com",
+       "version": 2
+      },
+      "series": "media: iris: fix QC10C format handling and disable time-delta-based rate control",
+      "state": "superseded",
+      "subject": "media: iris: avoid bit depth validation for capture formats",
+      "url": "https://lore.kernel.org/r/20260707-qc10c_fix_and_disable_time_delta_based_rc-v1-1-33fa130bc535@oss.qualcomm.com",
+      "version": 1,
+      "versions": [
+       1,
+       2
+      ],
+      "where": "list"
      },
      "subject": "media: iris: avoid bit depth validation for capture formats"
     },
@@ -6254,9 +6581,32 @@
       "sound/soc/qcom/qdsp6/q6apm.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-10-16",
+      "latest": {
+       "date": "2026-10-21",
+       "id": 1190184,
+       "url": "https://patchwork.kernel.org/series/1190184/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-21",
+       "match": "same",
+       "name": "ASoC: qcom: q6apm: Unmap DSP buffers before removing the topology",
+       "state": "mainlined",
+       "url": "https://lore.kernel.org/r/20261021041044.2080369-4-shengchao.guo@oss.qualcomm.com",
+       "version": 2
+      },
+      "series": "ASoC: qcom: q6apm: Fix shared memory unmap",
+      "state": "superseded",
+      "subject": "ASoC: qcom: q6apm: Unmap DSP buffers before removing the topology",
+      "url": "https://lore.kernel.org/r/20261016141153.1346219-4-shengchao.guo@oss.qualcomm.com",
+      "version": 1,
+      "versions": [
+       1,
+       2
+      ],
+      "where": "list"
      },
      "subject": "ASoC: qcom: q6apm: Unmap DSP buffers before removing the topology"
     },
@@ -6266,9 +6616,34 @@
       "sound/soc/qcom/qdsp6/q6apm.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-09-18",
+      "latest": {
+       "date": "2026-09-23",
+       "id": 1172421,
+       "url": "https://patchwork.kernel.org/series/1172421/",
+       "version": 6
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-09-23",
+       "match": "same",
+       "name": "ASoC: qcom: q6apm: clear g_apm on driver removal",
+       "state": "mainlined",
+       "url": "https://lore.kernel.org/r/20260923-vmid-v4-v6-1-3d61a0319b1c@oss.qualcomm.com",
+       "version": 6
+      },
+      "series": "ASoC: qcom: enable audio on stage-2 protected DSPs (mDSP)",
+      "state": "superseded",
+      "subject": "ASoC: qcom: q6apm: clear g_apm on driver removal",
+      "url": "https://lore.kernel.org/r/20260918-vmid-v3-v3-1-f1cbf47bf173@oss.qualcomm.com",
+      "version": 3,
+      "versions": [
+       3,
+       4,
+       5,
+       6
+      ],
+      "where": "list"
      },
      "subject": "ASoC: qcom: q6apm: clear g_apm on driver removal"
     },
@@ -6278,9 +6653,31 @@
       "sound/soc/qcom/qdsp6/q6apm-dai.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-10-14",
+      "latest": {
+       "date": "2026-10-14",
+       "id": 1185732,
+       "url": "https://patchwork.kernel.org/series/1185732/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-14",
+       "match": "same",
+       "name": "ASoC: qcom: q6apm-dai: wrap the position of a full ring to 0",
+       "state": "mainlined",
+       "url": "https://lore.kernel.org/r/20261014162703.10172-2-tvlad744@gmail.com",
+       "version": 1
+      },
+      "series": "ASoC: qcom: qdsp6: report the position of a drained buffer",
+      "state": "mainlined",
+      "subject": "ASoC: qcom: q6apm-dai: wrap the position of a full ring to 0",
+      "url": "https://lore.kernel.org/r/20261014162703.10172-2-tvlad744@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "ASoC: qcom: q6apm-dai: wrap the position of a full ring to 0"
     },
@@ -6290,9 +6687,31 @@
       "sound/soc/qcom/qdsp6/q6apm.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-10-14",
+      "latest": {
+       "date": "2026-10-14",
+       "id": 1185732,
+       "url": "https://patchwork.kernel.org/series/1185732/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-14",
+       "match": "same",
+       "name": "ASoC: qcom: q6apm: reset the hw pointer with the fragment queue",
+       "state": "mainlined",
+       "url": "https://lore.kernel.org/r/20261014162703.10172-3-tvlad744@gmail.com",
+       "version": 1
+      },
+      "series": "ASoC: qcom: qdsp6: report the position of a drained buffer",
+      "state": "mainlined",
+      "subject": "ASoC: qcom: q6apm: reset the hw pointer with the fragment queue",
+      "url": "https://lore.kernel.org/r/20261014162703.10172-3-tvlad744@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "ASoC: qcom: q6apm: reset the hw pointer with the fragment queue"
     },
@@ -6302,9 +6721,31 @@
       "sound/soc/qcom/qdsp6/topology.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-10-23",
+      "latest": {
+       "date": "2026-10-23",
+       "id": 1192291,
+       "url": "https://patchwork.kernel.org/series/1192291/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-23",
+       "match": "same",
+       "name": "ASoC: qcom: audioreach: fix module cfg blob size handling",
+       "state": "mainlined",
+       "url": "https://lore.kernel.org/r/20261023171316.819857-2-srinivas.kandagatla@oss.qualcomm.com",
+       "version": 1
+      },
+      "series": "ASoC: qcom: AudioReach and WSA88xx fixes",
+      "state": "mainlined",
+      "subject": "ASoC: qcom: audioreach: fix module cfg blob size handling",
+      "url": "https://lore.kernel.org/r/20261023171316.819857-2-srinivas.kandagatla@oss.qualcomm.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "ASoC: qcom: audioreach: fix module cfg blob size handling"
     },
@@ -6315,9 +6756,31 @@
       "sound/soc/codecs/lpass-wsa-macro.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-09-08",
+      "latest": {
+       "date": "2026-09-08",
+       "id": 1160283,
+       "url": "https://patchwork.kernel.org/series/1160283/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-09-08",
+       "match": "same",
+       "name": "ASoC: codecs: lpass-{rx,wsa}-macro: sort reg_defaults before regmap init",
+       "state": "mainlined",
+       "url": "https://lore.kernel.org/r/20260908082806.648797-3-srinivas.kandagatla@oss.qualcomm.com",
+       "version": 1
+      },
+      "series": "ASoC: codecs: lpass-macros: switch regcache to REGCACHE_MAPLE",
+      "state": "mainlined",
+      "subject": "ASoC: codecs: lpass-{rx,wsa}-macro: sort reg_defaults before regmap init",
+      "url": "https://lore.kernel.org/r/20260908082806.648797-3-srinivas.kandagatla@oss.qualcomm.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "ASoC: codecs: lpass-{rx,wsa}-macro: sort reg_defaults before regmap init"
     },
@@ -6823,9 +7286,7 @@
       "drivers/net/phy/motorcomm.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "net: phy: motorcomm: Support YT8531S PHY in YT6801 Ethernet controller"
     },
@@ -6842,9 +7303,7 @@
       "drivers/net/ethernet/stmicro/stmmac/stmmac_libpci.h"
      ],
      "status": {
-      "how": "file",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "net: stmmac: Add generic suspend/resume helper for PCI-based controllers"
     },
@@ -6859,9 +7318,7 @@
       "drivers/net/ethernet/stmicro/stmmac/dwmac-motorcomm.c"
      ],
      "status": {
-      "how": "file",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "net: stmmac: Add glue driver for Motorcomm YT6801 ethernet controller"
     },
@@ -7165,9 +7622,7 @@
       "drivers/auxdisplay/line-display.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "auxdisplay: linedisp: add num_chars sysfs attribute"
     },
@@ -7354,9 +7809,7 @@
       "drivers/watchdog/dw_wdt.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "watchdog: dw_wdt: clean up error paths in resume function"
     },
@@ -7376,9 +7829,7 @@
       "drivers/watchdog/dw_wdt.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "watchdog: dw_wdt: fail suspend when the reset cannot be asserted"
     },
@@ -7526,9 +7977,7 @@
       "drivers/base/power/runtime-test.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "PM: runtime: Stop checking pm_runtime_barrier() return code"
     },
@@ -7549,9 +7998,7 @@
       "drivers/base/power/runtime.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "PM: runtime: Only set runtime_error on suspend callback failures"
     },
@@ -7582,9 +8029,33 @@
       "drivers/clk/rockchip/clk.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-03-16",
+      "latest": {
+       "date": "2026-03-20",
+       "id": 1069824,
+       "url": "https://patchwork.kernel.org/series/1069824/",
+       "version": 3
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-03-20",
+       "match": "same",
+       "name": "clk: rockchip: allow grf_type_sys lookup in aux_grf_table",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260320-rk3588-mclk-gate-grf-v3-2-980338eacd2c@superkali.me",
+       "version": 3
+      },
+      "series": "clk: rockchip: rk3588: add I2S MCLK output gate clocks",
+      "state": "new",
+      "subject": "clk: rockchip: allow grf_type_sys lookup in aux_grf_table",
+      "url": "https://lore.kernel.org/r/20260316-rk3588-mclk-gate-grf-v1-2-66fb9a246718@superkali.me",
+      "version": 1,
+      "versions": [
+       1,
+       2,
+       3
+      ],
+      "where": "list"
      },
      "subject": "clk: rockchip: allow grf_type_sys lookup in aux_grf_table"
     },
@@ -7594,9 +8065,31 @@
       "include/soc/rockchip/rk3588_grf.h"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-03-20",
+      "latest": {
+       "date": "2026-03-20",
+       "id": 1069824,
+       "url": "https://patchwork.kernel.org/series/1069824/",
+       "version": 3
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-03-20",
+       "match": "same",
+       "name": "soc: rockchip: rk3588: add SYS_GRF SOC_CON6 register offset",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260320-rk3588-mclk-gate-grf-v3-3-980338eacd2c@superkali.me",
+       "version": 3
+      },
+      "series": "clk: rockchip: rk3588: add I2S MCLK output gate clocks",
+      "state": "new",
+      "subject": "soc: rockchip: rk3588: add SYS_GRF SOC_CON6 register offset",
+      "url": "https://lore.kernel.org/r/20260320-rk3588-mclk-gate-grf-v3-3-980338eacd2c@superkali.me",
+      "version": 3,
+      "versions": [
+       3
+      ],
+      "where": "list"
      },
      "subject": "soc: rockchip: rk3588: add SYS_GRF SOC_CON6 register offset"
     },
@@ -7640,9 +8133,31 @@
       "drivers/clk/rockchip/clk-rk3588.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-06-24",
+      "latest": {
+       "date": "2026-06-24",
+       "id": 1115893,
+       "url": "https://patchwork.kernel.org/series/1115893/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-06-24",
+       "match": "same",
+       "name": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260624123914.1767374-1-hello@superkali.me",
+       "version": 1
+      },
+      "series": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates",
+      "state": "new",
+      "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates",
+      "url": "https://lore.kernel.org/r/20260624123914.1767374-1-hello@superkali.me",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
     },
@@ -7963,9 +8478,33 @@
       "arch/arm/boot/dts/rockchip/rk3288.dtsi"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2023-11-05",
+      "latest": {
+       "date": "2025-09-05",
+       "id": 999504,
+       "url": "https://patchwork.kernel.org/series/999504/",
+       "version": 3
+      },
+      "match": "content",
+      "now": {
+       "date": "2025-09-05",
+       "match": "same",
+       "name": "ARM: dts: rockchip: Add vdec node for RK3288",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20250905161942.3759717-8-jonas@kwiboo.se",
+       "version": 3
+      },
+      "series": "media: rkvdec: Add HEVC backend",
+      "state": "new",
+      "subject": "ARM: dts: rockchip: Add vdec node for RK3288",
+      "url": "https://lore.kernel.org/r/20231105233630.3927502-8-jonas@kwiboo.se",
+      "version": 1,
+      "versions": [
+       1,
+       2,
+       3
+      ],
+      "where": "list"
      },
      "subject": "ARM: dts: rockchip: Add vdec node for RK3288"
     },
@@ -8145,9 +8684,31 @@
       "drivers/media/platform/rockchip/rkvdec/rkvdec-h264-common.h"
      ],
      "status": {
-      "how": "file",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-01-20",
+      "latest": {
+       "date": "2026-01-20",
+       "id": 1044883,
+       "url": "https://patchwork.kernel.org/series/1044883/",
+       "version": 9
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-01-20",
+       "match": "same",
+       "name": "media: rkvdec: Move h264 functions to common file",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260120222018.404741-8-detlev.casanova@collabora.com",
+       "version": 9
+      },
+      "series": "media: rkvdec: Add support for VDPU381 and VDPU383",
+      "state": "new",
+      "subject": "media: rkvdec: Move h264 functions to common file",
+      "url": "https://lore.kernel.org/r/20260120222018.404741-8-detlev.casanova@collabora.com",
+      "version": 9,
+      "versions": [
+       9
+      ],
+      "where": "list"
      },
      "subject": "media: rkvdec: Move h264 functions to common file"
     },
@@ -8163,9 +8724,31 @@
       "drivers/media/platform/rockchip/rkvdec/rkvdec-hevc-common.h"
      ],
      "status": {
-      "how": "file",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-01-20",
+      "latest": {
+       "date": "2026-01-20",
+       "id": 1044883,
+       "url": "https://patchwork.kernel.org/series/1044883/",
+       "version": 9
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-01-20",
+       "match": "same",
+       "name": "media: rkvdec: Move hevc functions to common file",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260120222018.404741-9-detlev.casanova@collabora.com",
+       "version": 9
+      },
+      "series": "media: rkvdec: Add support for VDPU381 and VDPU383",
+      "state": "new",
+      "subject": "media: rkvdec: Move hevc functions to common file",
+      "url": "https://lore.kernel.org/r/20260120222018.404741-9-detlev.casanova@collabora.com",
+      "version": 9,
+      "versions": [
+       9
+      ],
+      "where": "list"
      },
      "subject": "media: rkvdec: Move hevc functions to common file"
     },
@@ -8211,9 +8794,31 @@
       "drivers/media/platform/rockchip/rkvdec/rkvdec-rcb.h"
      ],
      "status": {
-      "how": "file",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-01-20",
+      "latest": {
+       "date": "2026-01-20",
+       "id": 1044883,
+       "url": "https://patchwork.kernel.org/series/1044883/",
+       "version": 9
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-01-20",
+       "match": "same",
+       "name": "media: rkvdec: Add RCB and SRAM support",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260120222018.404741-11-detlev.casanova@collabora.com",
+       "version": 9
+      },
+      "series": "media: rkvdec: Add support for VDPU381 and VDPU383",
+      "state": "new",
+      "subject": "media: rkvdec: Add RCB and SRAM support",
+      "url": "https://lore.kernel.org/r/20260120222018.404741-11-detlev.casanova@collabora.com",
+      "version": 9,
+      "versions": [
+       9
+      ],
+      "where": "list"
      },
      "subject": "media: rkvdec: Add RCB and SRAM support"
     },
@@ -8304,9 +8909,31 @@
       "drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-regs.h"
      ],
      "status": {
-      "how": "file",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-01-20",
+      "latest": {
+       "date": "2026-01-20",
+       "id": 1044883,
+       "url": "https://patchwork.kernel.org/series/1044883/",
+       "version": 9
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-01-20",
+       "match": "same",
+       "name": "media: rkvdec: Add H264 support for the VDPU381 variant",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260120222018.404741-15-detlev.casanova@collabora.com",
+       "version": 9
+      },
+      "series": "media: rkvdec: Add support for VDPU381 and VDPU383",
+      "state": "new",
+      "subject": "media: rkvdec: Add H264 support for the VDPU381 variant",
+      "url": "https://lore.kernel.org/r/20260120222018.404741-15-detlev.casanova@collabora.com",
+      "version": 9,
+      "versions": [
+       9
+      ],
+      "where": "list"
      },
      "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
     },
@@ -8330,9 +8957,31 @@
       "drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-regs.h"
      ],
      "status": {
-      "how": "file",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-01-20",
+      "latest": {
+       "date": "2026-01-20",
+       "id": 1044883,
+       "url": "https://patchwork.kernel.org/series/1044883/",
+       "version": 9
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-01-20",
+       "match": "same",
+       "name": "media: rkvdec: Add H264 support for the VDPU383 variant",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260120222018.404741-16-detlev.casanova@collabora.com",
+       "version": 9
+      },
+      "series": "media: rkvdec: Add support for VDPU381 and VDPU383",
+      "state": "new",
+      "subject": "media: rkvdec: Add H264 support for the VDPU383 variant",
+      "url": "https://lore.kernel.org/r/20260120222018.404741-16-detlev.casanova@collabora.com",
+      "version": 9,
+      "versions": [
+       9
+      ],
+      "where": "list"
      },
      "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
     },
@@ -8349,9 +8998,31 @@
       "drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-hevc.c"
      ],
      "status": {
-      "how": "file",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-01-20",
+      "latest": {
+       "date": "2026-01-20",
+       "id": 1044883,
+       "url": "https://patchwork.kernel.org/series/1044883/",
+       "version": 9
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-01-20",
+       "match": "same",
+       "name": "media: rkvdec: Add HEVC support for the VDPU383 variant",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260120222018.404741-18-detlev.casanova@collabora.com",
+       "version": 9
+      },
+      "series": "media: rkvdec: Add support for VDPU381 and VDPU383",
+      "state": "new",
+      "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant",
+      "url": "https://lore.kernel.org/r/20260120222018.404741-18-detlev.casanova@collabora.com",
+      "version": 9,
+      "versions": [
+       9
+      ],
+      "where": "list"
      },
      "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
     },
@@ -9444,9 +10115,31 @@
       "drivers/net/can/rockchip/rockchip_canfd.h"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-07-30",
+      "latest": {
+       "date": "2026-07-30",
+       "id": 1137497,
+       "url": "https://patchwork.kernel.org/series/1137497/",
+       "version": 6
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-07-30",
+       "match": "same",
+       "name": "can: rockchip: add RK3588 CAN support",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/tencent_207E464D12344B3228096E23A001D6882508@qq.com",
+       "version": 6
+      },
+      "series": "[v6,1/4] dt-bindings: can: rockchip: add rk3588 CAN-FD compatible",
+      "state": "new",
+      "subject": "can: rockchip: add RK3588 CAN support",
+      "url": "https://lore.kernel.org/r/tencent_207E464D12344B3228096E23A001D6882508@qq.com",
+      "version": 6,
+      "versions": [
+       6
+      ],
+      "where": "list"
      },
      "subject": "can: rockchip: add RK3588 CAN support"
     },
@@ -10081,9 +10774,7 @@
       "drivers/watchdog/dw_wdt.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "watchdog: dw_wdt: clean up error paths in resume function"
     },
@@ -10103,9 +10794,7 @@
       "drivers/watchdog/dw_wdt.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "watchdog: dw_wdt: fail suspend when the reset cannot be asserted"
     },
@@ -10969,9 +11658,31 @@
       "drivers/pci/controller/pcie-rockchip-host.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-11-03",
+      "latest": {
+       "date": "2026-11-03",
+       "id": 1199804,
+       "url": "https://patchwork.kernel.org/series/1199804/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-03",
+       "match": "same",
+       "name": "PCI: rockchip-host: Enable async probe by default",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261103-rockchip-pcie-async-v1-1-4dcadb94af64@iav.lv",
+       "version": 1
+      },
+      "series": "PCI: rockchip-host: Enable async probe by default",
+      "state": "new",
+      "subject": "PCI: rockchip-host: Enable async probe by default",
+      "url": "https://lore.kernel.org/r/20261103-rockchip-pcie-async-v1-1-4dcadb94af64@iav.lv",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "PCI: rockchip-host: Enable async probe by default"
     },
@@ -11486,9 +12197,34 @@
       "drivers/pci/controller/dwc/pcie-dw-rockchip.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-09-08",
+      "latest": {
+       "date": "2026-11-05",
+       "id": 1203165,
+       "url": "https://patchwork.kernel.org/series/1203165/",
+       "version": 9
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-05",
+       "match": "same",
+       "name": "PCI: dw-rockchip: Fix LTSSM set functions",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261105-rockchip-pcie-system-suspend-v9-1-a2e55846649e@collabora.com",
+       "version": 9
+      },
+      "series": "PCI: dw-rockchip: add system suspend support",
+      "state": "new",
+      "subject": "PCI: dw-rockchip: Fix LTSSM set functions",
+      "url": "https://lore.kernel.org/r/20260908-rockchip-pcie-system-suspend-v6-1-fbabcca9921b@collabora.com",
+      "version": 6,
+      "versions": [
+       6,
+       7,
+       8,
+       9
+      ],
+      "where": "list"
      },
      "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
     },
@@ -11534,9 +12270,33 @@
       "drivers/pci/controller/dwc/pcie-dw-rockchip.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-11-04",
+      "latest": {
+       "date": "2026-11-05",
+       "id": 1203165,
+       "url": "https://patchwork.kernel.org/series/1203165/",
+       "version": 9
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-05",
+       "match": "same",
+       "name": "PCI: dw-rockchip: Move devm_phy_get out of phy_init",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261105-rockchip-pcie-system-suspend-v9-3-a2e55846649e@collabora.com",
+       "version": 9
+      },
+      "series": "PCI: dw-rockchip: add system suspend support",
+      "state": "new",
+      "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init",
+      "url": "https://lore.kernel.org/r/20261104-rockchip-pcie-system-suspend-v7-3-6ae6875939a2@collabora.com",
+      "version": 7,
+      "versions": [
+       7,
+       8,
+       9
+      ],
+      "where": "list"
      },
      "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
     },
@@ -11615,9 +12375,31 @@
       "drivers/pci/controller/dwc/pcie-dw-rockchip.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-11-05",
+      "latest": {
+       "date": "2026-11-05",
+       "id": 1203165,
+       "url": "https://patchwork.kernel.org/series/1203165/",
+       "version": 9
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-05",
+       "match": "same",
+       "name": "PCI: dw-rockchip: Add helper function for DLL interrupts",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261105-rockchip-pcie-system-suspend-v9-6-a2e55846649e@collabora.com",
+       "version": 9
+      },
+      "series": "PCI: dw-rockchip: add system suspend support",
+      "state": "new",
+      "subject": "PCI: dw-rockchip: Add helper function for DLL interrupts",
+      "url": "https://lore.kernel.org/r/20261105-rockchip-pcie-system-suspend-v9-6-a2e55846649e@collabora.com",
+      "version": 9,
+      "versions": [
+       9
+      ],
+      "where": "list"
      },
      "subject": "PCI: dw-rockchip: Add helper function for DLL interrupts"
     },
@@ -11663,9 +12445,33 @@
       "drivers/pci/controller/dwc/pcie-dw-rockchip.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-11-04",
+      "latest": {
+       "date": "2026-11-05",
+       "id": 1203165,
+       "url": "https://patchwork.kernel.org/series/1203165/",
+       "version": 9
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-05",
+       "match": "same",
+       "name": "PCI: dw-rockchip: Set broken L1SS resume flag",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261105-rockchip-pcie-system-suspend-v9-8-a2e55846649e@collabora.com",
+       "version": 9
+      },
+      "series": "PCI: dw-rockchip: add system suspend support",
+      "state": "new",
+      "subject": "PCI: dw-rockchip: Set broken L1SS resume flag",
+      "url": "https://lore.kernel.org/r/20261104-rockchip-pcie-system-suspend-v7-8-6ae6875939a2@collabora.com",
+      "version": 7,
+      "versions": [
+       7,
+       8,
+       9
+      ],
+      "where": "list"
      },
      "subject": "PCI: dw-rockchip: Set broken L1SS resume flag"
     },
@@ -11855,9 +12661,41 @@
       "drivers/accel/rocket/rocket_job.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-08-12",
+      "latest": {
+       "date": "2026-11-24",
+       "id": 1220202,
+       "url": "https://patchwork.kernel.org/series/1220202/",
+       "version": 18
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-24",
+       "match": "files",
+       "name": "accel/rocket: factor the completion tail out of the IRQ handler",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/ae95aed747f543e38e49c3d07fd7fa50382ae803.1795478392.git.gahing@gahingwoo.com",
+       "version": 18
+      },
+      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+      "state": "new",
+      "subject": "accel/rocket: take the completion register writes under job_lock",
+      "url": "https://lore.kernel.org/r/20260812094106.1391698-2-gahing@gahingwoo.com",
+      "version": 7,
+      "versions": [
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ],
+      "where": "list"
      },
      "subject": "accel/rocket: take the completion register writes under job_lock"
     },
@@ -12426,9 +13264,27 @@
       "include/linux/hdmi.h"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-07-02",
+      "latest": {
+       "date": "2026-10-05",
+       "id": 1179342,
+       "url": "https://patchwork.kernel.org/series/1179342/",
+       "version": 12
+      },
+      "match": "content",
+      "now": null,
+      "series": "Add HDMI 2.0 support to DW HDMI QP TX",
+      "state": "new",
+      "subject": "video/hdmi: Introduce HDMI version enum",
+      "url": "https://lore.kernel.org/r/20260702-dw-hdmi-qp-scramb-v8-1-d79890d00b6a@collabora.com",
+      "version": 8,
+      "versions": [
+       8,
+       9,
+       10,
+       11
+      ],
+      "where": "list"
      },
      "subject": "video/hdmi: Introduce HDMI version enum"
     },
@@ -12532,9 +13388,24 @@
       "include/drm/drm_modeset_helper_vtables.h"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-09-01",
+      "latest": {
+       "date": "2026-10-05",
+       "id": 1179342,
+       "url": "https://patchwork.kernel.org/series/1179342/",
+       "version": 12
+      },
+      "match": "content",
+      "now": null,
+      "series": "Add HDMI 2.0 support to DW HDMI QP TX",
+      "state": "new",
+      "subject": "drm/probe-helper: Introduce .force_ctx() connector callback",
+      "url": "https://lore.kernel.org/r/20260901-dw-hdmi-qp-scramb-v11-6-bc12954a0688@collabora.com",
+      "version": 11,
+      "versions": [
+       11
+      ],
+      "where": "list"
      },
      "subject": "drm/probe-helper: Introduce .force_ctx() connector callback"
     },
@@ -12657,9 +13528,26 @@
       "drivers/gpu/drm/display/drm_hdmi_helper.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-07-23",
+      "latest": {
+       "date": "2026-10-05",
+       "id": 1179342,
+       "url": "https://patchwork.kernel.org/series/1179342/",
+       "version": 12
+      },
+      "match": "content",
+      "now": null,
+      "series": "Add HDMI 2.0 support to DW HDMI QP TX",
+      "state": "new",
+      "subject": "drm/display: hdmi: Advertise SCDC source version when scrambling",
+      "url": "https://lore.kernel.org/r/20260723-dw-hdmi-qp-scramb-v9-9-4fb12ea22ac9@collabora.com",
+      "version": 9,
+      "versions": [
+       9,
+       10,
+       11
+      ],
+      "where": "list"
      },
      "subject": "drm/display: hdmi: Advertise SCDC source version when scrambling"
     },
@@ -12702,9 +13590,27 @@
       "include/drm/drm_bridge.h"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-07-02",
+      "latest": {
+       "date": "2026-10-05",
+       "id": 1179342,
+       "url": "https://patchwork.kernel.org/series/1179342/",
+       "version": 12
+      },
+      "match": "content",
+      "now": null,
+      "series": "Add HDMI 2.0 support to DW HDMI QP TX",
+      "state": "new",
+      "subject": "drm/bridge: Add bridge ops for source-side HDMI 2.0 scrambling",
+      "url": "https://lore.kernel.org/r/20260702-dw-hdmi-qp-scramb-v8-13-d79890d00b6a@collabora.com",
+      "version": 8,
+      "versions": [
+       8,
+       9,
+       10,
+       11
+      ],
+      "where": "list"
      },
      "subject": "drm/bridge: Add bridge ops for source-side HDMI 2.0 scrambling"
     },
@@ -12714,9 +13620,29 @@
       "drivers/gpu/drm/display/drm_bridge_connector.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-05-20",
+      "latest": {
+       "date": "2026-10-05",
+       "id": 1179342,
+       "url": "https://patchwork.kernel.org/series/1179342/",
+       "version": 12
+      },
+      "match": "content",
+      "now": null,
+      "series": "Add HDMI 2.0 support to DW HDMI QP TX",
+      "state": "new",
+      "subject": "drm/display: bridge_connector: Use cached connector status in .get_modes()",
+      "url": "https://lore.kernel.org/r/20260520-dw-hdmi-qp-scramb-v6-8-24b74603b782@collabora.com",
+      "version": 6,
+      "versions": [
+       6,
+       7,
+       8,
+       9,
+       10,
+       11
+      ],
+      "where": "list"
      },
      "subject": "drm/display: bridge_connector: Use cached connector status in .get_modes()"
     },
@@ -12755,9 +13681,26 @@
       "drivers/gpu/drm/display/drm_bridge_connector.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-07-23",
+      "latest": {
+       "date": "2026-10-05",
+       "id": 1179342,
+       "url": "https://patchwork.kernel.org/series/1179342/",
+       "version": 12
+      },
+      "match": "content",
+      "now": null,
+      "series": "Add HDMI 2.0 support to DW HDMI QP TX",
+      "state": "new",
+      "subject": "drm/display: bridge_connector: Wire up HDMI 2.0 scrambler callbacks",
+      "url": "https://lore.kernel.org/r/20260723-dw-hdmi-qp-scramb-v9-14-4fb12ea22ac9@collabora.com",
+      "version": 9,
+      "versions": [
+       9,
+       10,
+       11
+      ],
+      "where": "list"
      },
      "subject": "drm/display: bridge_connector: Wire up HDMI 2.0 scrambler callbacks"
     },
@@ -12767,9 +13710,26 @@
       "drivers/gpu/drm/display/drm_hdmi_state_helper.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-07-23",
+      "latest": {
+       "date": "2026-10-05",
+       "id": 1179342,
+       "url": "https://patchwork.kernel.org/series/1179342/",
+       "version": 12
+      },
+      "match": "content",
+      "now": null,
+      "series": "Add HDMI 2.0 support to DW HDMI QP TX",
+      "state": "new",
+      "subject": "drm/display: hdmi-state-helper: Add source TMDS rate validation",
+      "url": "https://lore.kernel.org/r/20260723-dw-hdmi-qp-scramb-v9-15-4fb12ea22ac9@collabora.com",
+      "version": 9,
+      "versions": [
+       9,
+       10,
+       11
+      ],
+      "where": "list"
      },
      "subject": "drm/display: hdmi-state-helper: Add source TMDS rate validation"
     },
@@ -12810,9 +13770,24 @@
       "include/drm/display/drm_hdmi_state_helper.h"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-09-01",
+      "latest": {
+       "date": "2026-10-05",
+       "id": 1179342,
+       "url": "https://patchwork.kernel.org/series/1179342/",
+       "version": 12
+      },
+      "match": "content",
+      "now": null,
+      "series": "Add HDMI 2.0 support to DW HDMI QP TX",
+      "state": "new",
+      "subject": "drm/display: hdmi-state-helper: Add drm_atomic_helper_connector_hdmi_force_ctx()",
+      "url": "https://lore.kernel.org/r/20260901-dw-hdmi-qp-scramb-v11-22-bc12954a0688@collabora.com",
+      "version": 11,
+      "versions": [
+       11
+      ],
+      "where": "list"
      },
      "subject": "drm/display: hdmi-state-helper: Add drm_atomic_helper_connector_hdmi_force_ctx()"
     },
@@ -12822,9 +13797,24 @@
       "drivers/gpu/drm/display/drm_hdmi_state_helper.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-09-01",
+      "latest": {
+       "date": "2026-10-05",
+       "id": 1179342,
+       "url": "https://patchwork.kernel.org/series/1179342/",
+       "version": 12
+      },
+      "match": "content",
+      "now": null,
+      "series": "Add HDMI 2.0 support to DW HDMI QP TX",
+      "state": "new",
+      "subject": "drm/display: hdmi-state-helper: Sync SCDC state on hotplug",
+      "url": "https://lore.kernel.org/r/20260901-dw-hdmi-qp-scramb-v11-23-bc12954a0688@collabora.com",
+      "version": 11,
+      "versions": [
+       11
+      ],
+      "where": "list"
      },
      "subject": "drm/display: hdmi-state-helper: Sync SCDC state on hotplug"
     },
@@ -12834,9 +13824,26 @@
       "drivers/gpu/drm/display/drm_hdmi_state_helper.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-07-23",
+      "latest": {
+       "date": "2026-10-05",
+       "id": 1179342,
+       "url": "https://patchwork.kernel.org/series/1179342/",
+       "version": 12
+      },
+      "match": "content",
+      "now": null,
+      "series": "Add HDMI 2.0 support to DW HDMI QP TX",
+      "state": "new",
+      "subject": "drm/display: hdmi-state-helper: Set HDMI scrambling requirement",
+      "url": "https://lore.kernel.org/r/20260723-dw-hdmi-qp-scramb-v9-18-4fb12ea22ac9@collabora.com",
+      "version": 9,
+      "versions": [
+       9,
+       10,
+       11
+      ],
+      "where": "list"
      },
      "subject": "drm/display: hdmi-state-helper: Set HDMI scrambling requirement"
     },
@@ -12846,9 +13853,25 @@
       "drivers/gpu/drm/display/drm_bridge_connector.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-07-31",
+      "latest": {
+       "date": "2026-10-05",
+       "id": 1179342,
+       "url": "https://patchwork.kernel.org/series/1179342/",
+       "version": 12
+      },
+      "match": "content",
+      "now": null,
+      "series": "Add HDMI 2.0 support to DW HDMI QP TX",
+      "state": "new",
+      "subject": "drm/display: bridge_connector: Switch to .force_ctx() connector helper",
+      "url": "https://lore.kernel.org/r/20260731-dw-hdmi-qp-scramb-v10-18-294364b2cf15@collabora.com",
+      "version": 10,
+      "versions": [
+       10,
+       11
+      ],
+      "where": "list"
      },
      "subject": "drm/display: bridge_connector: Switch to .force_ctx() connector helper"
     },
@@ -12858,9 +13881,31 @@
       "drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-10-05",
+      "latest": {
+       "date": "2026-10-05",
+       "id": 1179342,
+       "url": "https://patchwork.kernel.org/series/1179342/",
+       "version": 12
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-05",
+       "match": "same",
+       "name": "drm/bridge: dw-hdmi-qp: Demote i2c bus error messages to debug level",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261005-dw-hdmi-qp-scramb-v12-1-195157ba0b40@collabora.com",
+       "version": 12
+      },
+      "series": "Add HDMI 2.0 support to DW HDMI QP TX",
+      "state": "new",
+      "subject": "drm/bridge: dw-hdmi-qp: Demote i2c bus error messages to debug level",
+      "url": "https://lore.kernel.org/r/20261005-dw-hdmi-qp-scramb-v12-1-195157ba0b40@collabora.com",
+      "version": 12,
+      "versions": [
+       12
+      ],
+      "where": "list"
      },
      "subject": "drm/bridge: dw-hdmi-qp: Demote i2c bus error messages to debug level"
     },
@@ -12979,9 +14024,31 @@
       "include/drm/bridge/dw_hdmi_qp.h"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-10-05",
+      "latest": {
+       "date": "2026-10-05",
+       "id": 1179342,
+       "url": "https://patchwork.kernel.org/series/1179342/",
+       "version": 12
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-05",
+       "match": "same",
+       "name": "drm/bridge: dw-hdmi-qp: Provide dw_hdmi_qp_hpd_notify() helper",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261005-dw-hdmi-qp-scramb-v12-5-195157ba0b40@collabora.com",
+       "version": 12
+      },
+      "series": "Add HDMI 2.0 support to DW HDMI QP TX",
+      "state": "new",
+      "subject": "drm/bridge: dw-hdmi-qp: Provide dw_hdmi_qp_hpd_notify() helper",
+      "url": "https://lore.kernel.org/r/20261005-dw-hdmi-qp-scramb-v12-5-195157ba0b40@collabora.com",
+      "version": 12,
+      "versions": [
+       12
+      ],
+      "where": "list"
      },
      "subject": "drm/bridge: dw-hdmi-qp: Provide dw_hdmi_qp_hpd_notify() helper"
     },
@@ -13208,9 +14275,34 @@
       "drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-07-02",
+      "latest": {
+       "date": "2026-10-05",
+       "id": 1179342,
+       "url": "https://patchwork.kernel.org/series/1179342/",
+       "version": 12
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-05",
+       "match": "same",
+       "name": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261005-dw-hdmi-qp-scramb-v12-15-195157ba0b40@collabora.com",
+       "version": 12
+      },
+      "series": "Add HDMI 2.0 support to DW HDMI QP TX",
+      "state": "new",
+      "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports",
+      "url": "https://lore.kernel.org/r/20260702-dw-hdmi-qp-scramb-v8-27-d79890d00b6a@collabora.com",
+      "version": 8,
+      "versions": [
+       8,
+       10,
+       11,
+       12
+      ],
+      "where": "list"
      },
      "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
     },
@@ -13221,9 +14313,35 @@
       "include/drm/bridge/dw_hdmi_qp.h"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-07-02",
+      "latest": {
+       "date": "2026-10-05",
+       "id": 1179342,
+       "url": "https://patchwork.kernel.org/series/1179342/",
+       "version": 12
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-05",
+       "match": "same",
+       "name": "drm/bridge: dw-hdmi-qp: Drop unused .setup_hpd() phy op",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261005-dw-hdmi-qp-scramb-v12-16-195157ba0b40@collabora.com",
+       "version": 12
+      },
+      "series": "Add HDMI 2.0 support to DW HDMI QP TX",
+      "state": "new",
+      "subject": "drm/bridge: dw-hdmi-qp: Drop unused .setup_hpd() phy op",
+      "url": "https://lore.kernel.org/r/20260702-dw-hdmi-qp-scramb-v8-28-d79890d00b6a@collabora.com",
+      "version": 8,
+      "versions": [
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "where": "list"
      },
      "subject": "drm/bridge: dw-hdmi-qp: Drop unused .setup_hpd() phy op"
     },
@@ -13640,9 +14758,7 @@
       "sound/soc/codecs/cs35l45.h"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "[PATCH 33/62] Revert \"ASoC: cs35l45: disable power managerment\""
     },
@@ -14068,9 +15184,7 @@
       "sound/soc/codecs/cs35l45.h"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "[PATCH 33/62] Revert \"ASoC: cs35l45: disable power managerment\""
     },
@@ -14543,9 +15657,7 @@
       "drivers/gpu/drm/panel/panel-chipone-icna35xx.c"
      ],
      "status": {
-      "how": "file",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "[PATCH] drm/panel: Add panel driver for Chipone ICNA35XX based panels"
     },
@@ -14600,9 +15712,7 @@
       "drivers/video/backlight/sy7758.c"
      ],
      "status": {
-      "how": "file",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "[PATCH] Add Silergy SY7758 backlight driver"
     },
@@ -14617,9 +15727,7 @@
       "drivers/regulator/sgm3804-regulator.c"
      ],
      "status": {
-      "how": "file",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "[PATCH] regulator: add sgm3804 i2c regulator for panel power management."
     },
@@ -15058,9 +16166,7 @@
       "drivers/gpu/drm/panel/panel-chipone-icna35xx.c"
      ],
      "status": {
-      "how": "file",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "[PATCH] drm/panel: Add panel driver for Chipone ICNA35XX based panels"
     },
@@ -15115,9 +16221,7 @@
       "drivers/video/backlight/sy7758.c"
      ],
      "status": {
-      "how": "file",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "[PATCH] Add Silergy SY7758 backlight driver"
     },
@@ -15512,9 +16616,7 @@
       "drivers/mfd/ac200.c"
      ],
      "status": {
-      "how": "file",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "mfd: Add support for X-Powers AC200"
     },
@@ -16515,9 +17617,32 @@
       "drivers/gpu/drm/drm_prime.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-03-10",
+      "latest": {
+       "date": "2026-03-11",
+       "id": 1064935,
+       "url": "https://patchwork.kernel.org/series/1064935/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-03-11",
+       "match": "same",
+       "name": "drm/prime: Limit scatter list size with dedicated DMA device",
+       "state": "accepted",
+       "url": "https://lore.kernel.org/r/20260311094929.3393338-2-wenst@chromium.org",
+       "version": 2
+      },
+      "series": "drm/gem-dma: Support dedicated DMA device for allocation",
+      "state": "superseded",
+      "subject": "drm/prime: Limit scatter list size with dedicated DMA device",
+      "url": "https://lore.kernel.org/r/20260310032511.2545500-2-wenst@chromium.org",
+      "version": 1,
+      "versions": [
+       1,
+       2
+      ],
+      "where": "list"
      },
      "subject": "drm/prime: Limit scatter list size with dedicated DMA device"
     },
@@ -16582,9 +17707,31 @@
       "drivers/gpu/drm/sun4i/sun8i_mixer.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-03-11",
+      "latest": {
+       "date": "2026-03-11",
+       "id": 1064935,
+       "url": "https://patchwork.kernel.org/series/1064935/",
+       "version": 2
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-03-11",
+       "match": "same",
+       "name": "drm/sun4i: Use backend/mixer as dedicated DMA device",
+       "state": "accepted",
+       "url": "https://lore.kernel.org/r/20260311094929.3393338-5-wenst@chromium.org",
+       "version": 2
+      },
+      "series": "drm/gem-dma: Support dedicated DMA device for allocation",
+      "state": "accepted",
+      "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device",
+      "url": "https://lore.kernel.org/r/20260311094929.3393338-5-wenst@chromium.org",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
      },
      "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
     },
@@ -16609,9 +17756,7 @@
       "sound/soc/generic/simple-card-utils.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "ASoC: simple-card-utils: Check value of is_playback_only and is_capture_only"
     },
@@ -18960,9 +20105,26 @@
       "drivers/gpu/drm/sun4i/sun8i_csc.h"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2025-11-15",
+      "latest": {
+       "date": "2026-11-19",
+       "id": 1216487,
+       "url": "https://patchwork.kernel.org/series/1216487/",
+       "version": 4
+      },
+      "match": "content",
+      "now": null,
+      "series": "drm/sun4i: update DE33 support",
+      "state": "new",
+      "subject": "drm/sun4i: Add support for DE33 CSC",
+      "url": "https://lore.kernel.org/r/20251115141347.13087-2-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1,
+       2,
+       3
+      ],
+      "where": "list"
      },
      "subject": "drm/sun4i: Add support for DE33 CSC"
     },
@@ -19040,9 +20202,31 @@
       "drivers/gpu/drm/sun4i/sun50i_planes.h"
      ],
      "status": {
-      "how": "file",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2025-11-15",
+      "latest": {
+       "date": "2026-11-19",
+       "id": 1216487,
+       "url": "https://patchwork.kernel.org/series/1216487/",
+       "version": 4
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-19",
+       "match": "files",
+       "name": "drm/sun4i: Add DE33 shared plane driver",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261119175437.2520400-4-jernej.skrabec@gmail.com",
+       "version": 4
+      },
+      "series": "drm/sun4i: update DE33 support",
+      "state": "new",
+      "subject": "drm/sun4i: Add planes driver",
+      "url": "https://lore.kernel.org/r/20251115141347.13087-6-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "drm/sun4i: Add planes driver"
     },
@@ -19384,9 +20568,7 @@
       "drivers/media/i2c/gc2145.c"
      ],
      "status": {
-      "how": "file",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "media: gc2145: Galaxycore camera module driver"
     },
@@ -22129,9 +23311,7 @@
       "drivers/mfd/ac200.c"
      ],
      "status": {
-      "how": "file",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "mfd: Add support for X-Powers AC200"
     },
@@ -23009,9 +24189,31 @@
       "drivers/clk/sunxi-ng/ccu-sun50i-h616.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-11-10",
+      "latest": {
+       "date": "2026-11-10",
+       "id": 1206813,
+       "url": "https://patchwork.kernel.org/series/1206813/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-10",
+       "match": "same",
+       "name": "clk: sunxi-ng: h616: Fix the EMAC 25 MHz clock parent and divider",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261110-h616-clk-emac-spdif-v1-1-e5e36e8963e4@gmail.com",
+       "version": 1
+      },
+      "series": "clk: sunxi-ng: h616: Fix the EMAC 25 MHz and S/PDIF clocks",
+      "state": "new",
+      "subject": "clk: sunxi-ng: h616: Fix the EMAC 25 MHz clock parent and divider",
+      "url": "https://lore.kernel.org/r/20261110-h616-clk-emac-spdif-v1-1-e5e36e8963e4@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "clk: sunxi-ng: h616: Fix the EMAC 25 MHz clock parent and divider"
     },
@@ -23021,9 +24223,31 @@
       "drivers/clk/sunxi-ng/ccu-sun50i-h616.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-11-10",
+      "latest": {
+       "date": "2026-11-10",
+       "id": 1206813,
+       "url": "https://patchwork.kernel.org/series/1206813/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-10",
+       "match": "same",
+       "name": "clk: sunxi-ng: h616: Let the S/PDIF clock set the audio PLL rate",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261110-h616-clk-emac-spdif-v1-2-e5e36e8963e4@gmail.com",
+       "version": 1
+      },
+      "series": "clk: sunxi-ng: h616: Fix the EMAC 25 MHz and S/PDIF clocks",
+      "state": "new",
+      "subject": "clk: sunxi-ng: h616: Let the S/PDIF clock set the audio PLL rate",
+      "url": "https://lore.kernel.org/r/20261110-h616-clk-emac-spdif-v1-2-e5e36e8963e4@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "clk: sunxi-ng: h616: Let the S/PDIF clock set the audio PLL rate"
     },
@@ -23136,9 +24360,32 @@
       "drivers/gpu/drm/drm_prime.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-03-10",
+      "latest": {
+       "date": "2026-03-11",
+       "id": 1064935,
+       "url": "https://patchwork.kernel.org/series/1064935/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-03-11",
+       "match": "same",
+       "name": "drm/prime: Limit scatter list size with dedicated DMA device",
+       "state": "accepted",
+       "url": "https://lore.kernel.org/r/20260311094929.3393338-2-wenst@chromium.org",
+       "version": 2
+      },
+      "series": "drm/gem-dma: Support dedicated DMA device for allocation",
+      "state": "superseded",
+      "subject": "drm/prime: Limit scatter list size with dedicated DMA device",
+      "url": "https://lore.kernel.org/r/20260310032511.2545500-2-wenst@chromium.org",
+      "version": 1,
+      "versions": [
+       1,
+       2
+      ],
+      "where": "list"
      },
      "subject": "drm/prime: Limit scatter list size with dedicated DMA device"
     },
@@ -23203,9 +24450,31 @@
       "drivers/gpu/drm/sun4i/sun8i_mixer.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-03-11",
+      "latest": {
+       "date": "2026-03-11",
+       "id": 1064935,
+       "url": "https://patchwork.kernel.org/series/1064935/",
+       "version": 2
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-03-11",
+       "match": "same",
+       "name": "drm/sun4i: Use backend/mixer as dedicated DMA device",
+       "state": "accepted",
+       "url": "https://lore.kernel.org/r/20260311094929.3393338-5-wenst@chromium.org",
+       "version": 2
+      },
+      "series": "drm/gem-dma: Support dedicated DMA device for allocation",
+      "state": "accepted",
+      "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device",
+      "url": "https://lore.kernel.org/r/20260311094929.3393338-5-wenst@chromium.org",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
      },
      "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
     },
@@ -23710,9 +24979,31 @@
       "drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-09-17",
+      "latest": {
+       "date": "2026-09-17",
+       "id": 1167440,
+       "url": "https://patchwork.kernel.org/series/1167440/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-09-17",
+       "match": "same",
+       "name": "net: stmmac: dwmac-sun8i: Fix EPHY clock leak in get_ephy_nodes()",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260917113654.2149268-1-vulab@iscas.ac.cn",
+       "version": 1
+      },
+      "series": "net: stmmac: dwmac-sun8i: Fix EPHY clock leak in get_ephy_nodes()",
+      "state": "new",
+      "subject": "net: stmmac: dwmac-sun8i: Fix EPHY clock leak in get_ephy_nodes()",
+      "url": "https://lore.kernel.org/r/20260917113654.2149268-1-vulab@iscas.ac.cn",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "net: stmmac: dwmac-sun8i: Fix EPHY clock leak in get_ephy_nodes()"
     },
@@ -23732,9 +25023,33 @@
       "drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-09-20",
+      "latest": {
+       "date": "2026-09-27",
+       "id": 1174655,
+       "url": "https://patchwork.kernel.org/series/1174655/",
+       "version": 6
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-09-27",
+       "match": "same",
+       "name": "net: stmmac: sun8i: reset the MAC after PHY initialization",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260927-submit-h616-emac1-v1-v6-1-e64971f4e414@gmail.com",
+       "version": 6
+      },
+      "series": "net: stmmac: add Allwinner H616 EMAC1 support",
+      "state": "new",
+      "subject": "net: stmmac: sun8i: reset the MAC after PHY initialization",
+      "url": "https://lore.kernel.org/r/20260920-submit-h616-emac1-v1-v4-4-8347dfe2eb7d@gmail.com",
+      "version": 4,
+      "versions": [
+       4,
+       5,
+       6
+      ],
+      "where": "list"
      },
      "subject": "net: stmmac: sun8i: reset the MAC after PHY initialization"
     },
@@ -23744,9 +25059,31 @@
       "drivers/net/ethernet/stmicro/stmmac/stmmac_main.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-11-13",
+      "latest": {
+       "date": "2026-11-13",
+       "id": 1210806,
+       "url": "https://patchwork.kernel.org/series/1210806/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-13",
+       "match": "same",
+       "name": "net: stmmac: drop the rest of the frame when napi_build_skb() fails",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261113-stmmac-rx-skb-fail-v1-1-fcaae89f2d2c@gmail.com",
+       "version": 1
+      },
+      "series": "[net] net: stmmac: drop the rest of the frame when napi_build_skb() fails",
+      "state": "new",
+      "subject": "net: stmmac: drop the rest of the frame when napi_build_skb() fails",
+      "url": "https://lore.kernel.org/r/20261113-stmmac-rx-skb-fail-v1-1-fcaae89f2d2c@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "[PATCH] net: stmmac: drop the rest of the frame when napi_build_skb() fails"
     },
@@ -23976,9 +25313,32 @@
       "drivers/spi/spi-sun6i.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-11-10",
+      "latest": {
+       "date": "2026-11-16",
+       "id": 1212292,
+       "url": "https://patchwork.kernel.org/series/1212292/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-16",
+       "match": "same",
+       "name": "spi: sun6i: Add dual read support for the H616",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261116-spi-sun6i-h616-dual-read-v2-2-e0c66eb71e20@gmail.com",
+       "version": 2
+      },
+      "series": "spi: sun6i: Add dual read support for the H616",
+      "state": "new",
+      "subject": "spi: sun6i: Add dual read support for the H616",
+      "url": "https://lore.kernel.org/r/20261110-spi-sun6i-h616-dual-read-v1-1-59bea5a897d4@gmail.com",
+      "version": 1,
+      "versions": [
+       1,
+       2
+      ],
+      "where": "list"
      },
      "subject": "spi: sun6i: Add dual read support for the H616"
     },
@@ -24130,9 +25490,7 @@
       "drivers/base/power/main.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "PM: sleep: Add DPM watchdog to prepare/late/early/noirq/complete phases"
     },
@@ -24525,9 +25883,26 @@
       "drivers/gpu/drm/sun4i/sun8i_csc.h"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2025-11-15",
+      "latest": {
+       "date": "2026-11-19",
+       "id": 1216487,
+       "url": "https://patchwork.kernel.org/series/1216487/",
+       "version": 4
+      },
+      "match": "content",
+      "now": null,
+      "series": "drm/sun4i: update DE33 support",
+      "state": "new",
+      "subject": "drm/sun4i: Add support for DE33 CSC",
+      "url": "https://lore.kernel.org/r/20251115141347.13087-2-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1,
+       2,
+       3
+      ],
+      "where": "list"
      },
      "subject": "drm/sun4i: Add support for DE33 CSC"
     },
@@ -24604,9 +25979,31 @@
       "drivers/gpu/drm/sun4i/sun50i_planes.h"
      ],
      "status": {
-      "how": "file",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-05-09",
+      "latest": {
+       "date": "2026-11-19",
+       "id": 1216487,
+       "url": "https://patchwork.kernel.org/series/1216487/",
+       "version": 4
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-19",
+       "match": "files",
+       "name": "drm/sun4i: Add DE33 shared plane driver",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261119175437.2520400-4-jernej.skrabec@gmail.com",
+       "version": 4
+      },
+      "series": "drm/sun4i: update DE33 support",
+      "state": "new",
+      "subject": "drm/sun4i: Add planes driver",
+      "url": "https://lore.kernel.org/r/20260509190015.79086-7-jernej.skrabec@siol.net",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
      },
      "subject": "drm/sun4i: Add planes driver"
     },
@@ -25353,9 +26750,7 @@
       "drivers/media/i2c/gc2145.c"
      ],
      "status": {
-      "how": "file",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "media: gc2145: Galaxycore camera module driver"
     },
@@ -27066,9 +28461,7 @@
       "drivers/clk/sunxi-ng/ccu-sun50i-a64.c"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "clk: sunxi-ng: a64: Don't skip the 24MHz oscillator during switch"
     },
@@ -29318,6 +30711,6 @@
    "vendor": "allwinner"
   }
  },
- "next": "next-20261203",
+ "next": null,
  "release": "v7.3"
 }

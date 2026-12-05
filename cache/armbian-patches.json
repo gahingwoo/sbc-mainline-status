@@ -1,5 +1,5 @@
 {
- "armbian": "1b7b414",
+ "armbian": "31f19c4",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -64,9 +64,31 @@
       "mediatek/mt7988a.dtsi"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2025-11-05",
+      "latest": {
+       "date": "2025-11-05",
+       "id": 1020060,
+       "url": "https://patchwork.kernel.org/series/1020060/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2025-11-05",
+       "match": "same",
+       "name": "arm64: dts: mediatek: mt7988: Disable 2.5G phy and enable at board layer",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20251105195007.199229-3-linux@fw-web.de",
+       "version": 2
+      },
+      "series": "Add Bananapi R4 Pro support",
+      "state": "new",
+      "subject": "arm64: dts: mediatek: mt7988: Disable 2.5G phy and enable at board layer",
+      "url": "https://lore.kernel.org/r/20251105195007.199229-3-linux@fw-web.de",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
      },
      "subject": "[PATCH] arm64: dts: mediatek: mt7988: Disable 2.5G phy and enable at board layer"
     },
@@ -700,9 +722,42 @@
       "amlogic/amlogic-t7.dtsi"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-04-02",
+      "latest": {
+       "date": "2026-09-17",
+       "id": 1167185,
+       "url": "https://patchwork.kernel.org/series/1167185/",
+       "version": 12
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-09-17",
+       "match": "same",
+       "name": "arm64: dts: amlogic: t7: Add i2c controller node",
+       "state": "under-review",
+       "url": "https://lore.kernel.org/r/20260917-add-mcu-fan-khadas-vim4-v12-5-497cd543a148@aliel.fr",
+       "version": 12
+      },
+      "series": "Add VIM4 MCU/FAN support",
+      "state": "superseded",
+      "subject": "arm64: dts: amlogic: t7: Add i2c controller node",
+      "url": "https://lore.kernel.org/r/20260402-add-mcu-fan-khadas-vim4-v1-7-2b12eb4ac7b0@aliel.fr",
+      "version": 1,
+      "versions": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "where": "list"
      },
      "subject": "[PATCH 63/91] arm64: dts: amlogic: t7: Add i2c controller node"
     },
@@ -757,9 +812,37 @@
       "amlogic/amlogic-t7.dtsi"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-04-10",
+      "latest": {
+       "date": "2026-10-16",
+       "id": 1187553,
+       "url": "https://patchwork.kernel.org/series/1187553/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-16",
+       "match": "same",
+       "name": "arm64: dts: amlogic: t7: Add cooling cells to all CPUs",
+       "state": "accepted",
+       "url": "https://lore.kernel.org/r/20261016-add-thermal-t7-vim4-v7-1-6eede5450fd4@aliel.fr",
+       "version": 7
+      },
+      "series": "arm64: amlogic: T7 thermal support",
+      "state": "superseded",
+      "subject": "arm64: dts: amlogic: t7: Add cooling cells to all CPUs",
+      "url": "https://lore.kernel.org/r/20260410-add-thermal-t7-vim4-v1-5-19f2b8da74d7@aliel.fr",
+      "version": 1,
+      "versions": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "where": "list"
      },
      "subject": "[PATCH 69/91] arm64: dts: amlogic: t7: Add cooling cells to all CPUs"
     },
@@ -807,11 +890,31 @@
       "amlogic/amlogic-t7.dtsi"
      ],
      "status": {
-      "how": "list",
-      "tag": "next-20261203",
-      "url": "https://lore.kernel.org/r/20261016-add-thermal-t7-vim4-v7-3-6eede5450fd4@aliel.fr",
-      "version": 7,
-      "where": "next"
+      "date": "2026-10-15",
+      "latest": {
+       "date": "2026-10-16",
+       "id": 1187553,
+       "url": "https://patchwork.kernel.org/series/1187553/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-16",
+       "match": "subject",
+       "name": "arm64: dts: amlogic: t7: Add thermal zones",
+       "state": "accepted",
+       "url": "https://lore.kernel.org/r/20261016-add-thermal-t7-vim4-v7-3-6eede5450fd4@aliel.fr",
+       "version": 7
+      },
+      "series": "arm64: amlogic: T7 thermal support",
+      "state": "superseded",
+      "subject": "arm64: dts: amlogic: t7: Add thermal zones",
+      "url": "https://lore.kernel.org/r/20261015-add-thermal-t7-vim4-v6-3-37d1c954390c@aliel.fr",
+      "version": 6,
+      "versions": [
+       6
+      ],
+      "where": "list"
      },
      "subject": "[PATCH 71/91] arm64: dts: amlogic: t7: Add thermal zones"
     },
@@ -821,11 +924,31 @@
       "amlogic/amlogic-t7-a311d2-khadas-vim4.dts"
      ],
      "status": {
-      "how": "list",
-      "tag": "next-20261203",
+      "date": "2026-10-16",
+      "latest": {
+       "date": "2026-10-16",
+       "id": 1187553,
+       "url": "https://patchwork.kernel.org/series/1187553/",
+       "version": 7
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-10-16",
+       "match": "same",
+       "name": "arm64: dts: amlogic: t7: khadas-vim4: Add fan cooling to thermal zones",
+       "state": "accepted",
+       "url": "https://lore.kernel.org/r/20261016-add-thermal-t7-vim4-v7-4-6eede5450fd4@aliel.fr",
+       "version": 7
+      },
+      "series": "arm64: amlogic: T7 thermal support",
+      "state": "accepted",
+      "subject": "arm64: dts: amlogic: t7: khadas-vim4: Add fan cooling to thermal zones",
       "url": "https://lore.kernel.org/r/20261016-add-thermal-t7-vim4-v7-4-6eede5450fd4@aliel.fr",
       "version": 7,
-      "where": "next"
+      "versions": [
+       7
+      ],
+      "where": "list"
      },
      "subject": "[PATCH 72/91] arm64: dts: amlogic: t7: khadas-vim4: Add fan cooling to thermal zones"
     },
@@ -1048,9 +1171,32 @@
       "amlogic/amlogic-t7.dtsi"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-09-03",
+      "latest": {
+       "date": "2026-09-05",
+       "id": 1158779,
+       "url": "https://patchwork.kernel.org/series/1158779/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-09-05",
+       "match": "same",
+       "name": "arm64: dts: amlogic: t7: add the pipeline clock to the MMC controllers",
+       "state": "accepted",
+       "url": "https://lore.kernel.org/r/20260905153234.133217-4-tanure@linux.com",
+       "version": 2
+      },
+      "series": "amlogic: t7: give the MMC bus pipeline clock real consumers",
+      "state": "superseded",
+      "subject": "arm64: dts: amlogic: t7: add the pipeline clock to the MMC controllers",
+      "url": "https://lore.kernel.org/r/20260903225921.2290441-4-tanure@linux.com",
+      "version": 1,
+      "versions": [
+       1,
+       2
+      ],
+      "where": "list"
      },
      "subject": "[PATCH 129/135] arm64: dts: amlogic: t7: add the pipeline clock to the MMC controllers"
     },
@@ -1244,9 +1390,31 @@
       "amlogic/meson-sm1-odroid.dtsi"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-01-17",
+      "latest": {
+       "date": "2026-01-17",
+       "id": 1043602,
+       "url": "https://patchwork.kernel.org/series/1043602/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-01-17",
+       "match": "same",
+       "name": "Eliminate Odroid HC4 power glitches during boot.",
+       "state": "accepted",
+       "url": "https://lore.kernel.org/r/20260116-odroid-hc4-dts-v1-1-459b601cd5cf@linuxdev.slmail.me",
+       "version": 1
+      },
+      "series": "Eliminate Odroid HC4 power glitches during boot.",
+      "state": "accepted",
+      "subject": "Eliminate Odroid HC4 power glitches during boot.",
+      "url": "https://lore.kernel.org/r/20260116-odroid-hc4-dts-v1-1-459b601cd5cf@linuxdev.slmail.me",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "Eliminate Odroid HC4 power glitches during boot."
     },
@@ -1340,9 +1508,31 @@
       "amlogic/meson-sm1-odroid-hc4.dts"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-10-19",
+      "latest": {
+       "date": "2026-10-19",
+       "id": 1189280,
+       "url": "https://patchwork.kernel.org/series/1189280/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-19",
+       "match": "same",
+       "name": "arm64: dts: amlogic: meson-sm1-odroid-hc4: wire the RTC alarm interrupt",
+       "state": "accepted",
+       "url": "https://lore.kernel.org/r/20261019-hc4-rtc-alarm-irq-v1-1-078fc79e596f@iav.lv",
+       "version": 1
+      },
+      "series": "arm64: dts: amlogic: meson-sm1-odroid-hc4: wire the RTC alarm interrupt",
+      "state": "accepted",
+      "subject": "arm64: dts: amlogic: meson-sm1-odroid-hc4: wire the RTC alarm interrupt",
+      "url": "https://lore.kernel.org/r/20261019-hc4-rtc-alarm-irq-v1-1-078fc79e596f@iav.lv",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: meson: odroid-hc4: wire the RTC alarm interrupt"
     },
@@ -1436,9 +1626,31 @@
       "amlogic/meson-g12b-radxa-zero2.dts"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-01-14",
+      "latest": {
+       "date": "2026-01-14",
+       "id": 1042526,
+       "url": "https://patchwork.kernel.org/series/1042526/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-01-14",
+       "match": "same",
+       "name": "arm64: dts: amlogic: Enable the npu node on Radxa Zero 2",
+       "state": "accepted",
+       "url": "https://lore.kernel.org/r/20260114-arm64-dts-amlogic-radxa-zero2-additions-v1-1-8b5cdf328fde@pardini.net",
+       "version": 1
+      },
+      "series": "NPU and i2c3 + FUSB302 addition for Radxa Zero 2",
+      "state": "accepted",
+      "subject": "arm64: dts: amlogic: Enable the npu node on Radxa Zero 2",
+      "url": "https://lore.kernel.org/r/20260114-arm64-dts-amlogic-radxa-zero2-additions-v1-1-8b5cdf328fde@pardini.net",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: amlogic: Enable the npu node for Radxa Zero 2"
     },
@@ -1848,9 +2060,31 @@
       "amlogic/meson-sm1-odroid-hc4.dts"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-10-19",
+      "latest": {
+       "date": "2026-10-19",
+       "id": 1189280,
+       "url": "https://patchwork.kernel.org/series/1189280/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-19",
+       "match": "same",
+       "name": "arm64: dts: amlogic: meson-sm1-odroid-hc4: wire the RTC alarm interrupt",
+       "state": "accepted",
+       "url": "https://lore.kernel.org/r/20261019-hc4-rtc-alarm-irq-v1-1-078fc79e596f@iav.lv",
+       "version": 1
+      },
+      "series": "arm64: dts: amlogic: meson-sm1-odroid-hc4: wire the RTC alarm interrupt",
+      "state": "accepted",
+      "subject": "arm64: dts: amlogic: meson-sm1-odroid-hc4: wire the RTC alarm interrupt",
+      "url": "https://lore.kernel.org/r/20261019-hc4-rtc-alarm-irq-v1-1-078fc79e596f@iav.lv",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: meson: odroid-hc4: wire the RTC alarm interrupt"
     },
@@ -1944,9 +2178,31 @@
       "amlogic/meson-g12b-radxa-zero2.dts"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-01-14",
+      "latest": {
+       "date": "2026-01-14",
+       "id": 1042526,
+       "url": "https://patchwork.kernel.org/series/1042526/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-01-14",
+       "match": "same",
+       "name": "arm64: dts: amlogic: Enable the npu node on Radxa Zero 2",
+       "state": "accepted",
+       "url": "https://lore.kernel.org/r/20260114-arm64-dts-amlogic-radxa-zero2-additions-v1-1-8b5cdf328fde@pardini.net",
+       "version": 1
+      },
+      "series": "NPU and i2c3 + FUSB302 addition for Radxa Zero 2",
+      "state": "accepted",
+      "subject": "arm64: dts: amlogic: Enable the npu node on Radxa Zero 2",
+      "url": "https://lore.kernel.org/r/20260114-arm64-dts-amlogic-radxa-zero2-additions-v1-1-8b5cdf328fde@pardini.net",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: amlogic: Enable the npu node for Radxa Zero 2"
     },
@@ -2575,9 +2831,31 @@
       "rockchip/rk3576-nanopi-m5.dts"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2025-12-29",
+      "latest": {
+       "date": "2025-12-29",
+       "id": 1037069,
+       "url": "https://patchwork.kernel.org/series/1037069/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2025-12-29",
+       "match": "same",
+       "name": "arm64: dts: rockchip: Enable HDMI sound on FriendlyElec NanoPi M5",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20251229-rk3576-sound-v1-4-2f59ef0d19b1@gmail.com",
+       "version": 1
+      },
+      "series": "arm64: dts: rockchip: Sound fixes and additions on RK3576 boards",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: Enable HDMI sound on FriendlyElec NanoPi M5",
+      "url": "https://lore.kernel.org/r/20251229-rk3576-sound-v1-4-2f59ef0d19b1@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: rockchip: Enable HDMI sound on FriendlyElec NanoPi M5"
     },
@@ -2915,9 +3193,31 @@
       "rockchip/rk3399-rock-pi-4.dtsi"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-10-25",
+      "latest": {
+       "date": "2026-10-25",
+       "id": 1193225,
+       "url": "https://patchwork.kernel.org/series/1193225/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-25",
+       "match": "same",
+       "name": "arm64: dts: rockchip: Describe the Ethernet PHY on ROCK Pi 4",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261025-rockpi4-gmac-phy-v1-1-69ce4d677189@iav.lv",
+       "version": 1
+      },
+      "series": "arm64: dts: rockchip: Describe the Ethernet PHY on ROCK Pi 4",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: Describe the Ethernet PHY on ROCK Pi 4",
+      "url": "https://lore.kernel.org/r/20261025-rockpi4-gmac-phy-v1-1-69ce4d677189@iav.lv",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: rockchip: rock-pi-4: describe the Ethernet PHY"
     },
@@ -3808,9 +4108,31 @@
       "rockchip/rk3588-nanopc-t6.dtsi"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2025-12-30",
+      "latest": {
+       "date": "2026-01-01",
+       "id": 1037760,
+       "url": "https://patchwork.kernel.org/series/1037760/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-01-01",
+       "match": "files",
+       "name": "arm64: dts: rockchip: Enable the NPU on NanoPC T6/T6-LTS",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260101-arm64-dts-rockchip-rk3588-npu-enablements-v2-1-013cf5d5c39d@pardini.net",
+       "version": 2
+      },
+      "series": "arm64: dts: rockchip: Enable the NPU on some rk3588 boards",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: Enable the NPU on NanoPC T6/T6-LTS",
+      "url": "https://lore.kernel.org/r/20251230-arm64-dts-rockchip-rk3588-npu-enablements-v1-1-d38b182a59e3@pardini.net",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: rockchip: Enable the NPU on NanoPC T6(-LTS)"
     },
@@ -3820,9 +4142,31 @@
       "rockchip/rk3588-friendlyelec-cm3588.dtsi"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2025-12-30",
+      "latest": {
+       "date": "2026-01-01",
+       "id": 1037760,
+       "url": "https://patchwork.kernel.org/series/1037760/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-01-01",
+       "match": "files",
+       "name": "arm64: dts: rockchip: Enable the NPU on FriendlyElec CM3588",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260101-arm64-dts-rockchip-rk3588-npu-enablements-v2-2-013cf5d5c39d@pardini.net",
+       "version": 2
+      },
+      "series": "arm64: dts: rockchip: Enable the NPU on some rk3588 boards",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: Enable the NPU on FriendlyElec CM3588",
+      "url": "https://lore.kernel.org/r/20251230-arm64-dts-rockchip-rk3588-npu-enablements-v1-2-d38b182a59e3@pardini.net",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: rockchip: Enable the NPU on CM3588"
     },
@@ -3832,9 +4176,31 @@
       "rockchip/rk3588-turing-rk1.dtsi"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2025-12-30",
+      "latest": {
+       "date": "2026-01-01",
+       "id": 1037760,
+       "url": "https://patchwork.kernel.org/series/1037760/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-01-01",
+       "match": "subject",
+       "name": "arm64: dts: rockchip: Enable the NPU on Turing RK1",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260101-arm64-dts-rockchip-rk3588-npu-enablements-v2-3-013cf5d5c39d@pardini.net",
+       "version": 2
+      },
+      "series": "arm64: dts: rockchip: Enable the NPU on some rk3588 boards",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: Enable the NPU on Turing RK1",
+      "url": "https://lore.kernel.org/r/20251230-arm64-dts-rockchip-rk3588-npu-enablements-v1-3-d38b182a59e3@pardini.net",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: rockchip: Enable the NPU on Turing RK1"
     },
@@ -3884,9 +4250,31 @@
       "rockchip/rk3588-base.dtsi"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-07-30",
+      "latest": {
+       "date": "2026-07-30",
+       "id": 1137497,
+       "url": "https://patchwork.kernel.org/series/1137497/",
+       "version": 6
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-07-30",
+       "match": "same",
+       "name": "can: rockchip: add RK3588 CAN support",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/tencent_207E464D12344B3228096E23A001D6882508@qq.com",
+       "version": 6
+      },
+      "series": "[v6,1/4] dt-bindings: can: rockchip: add rk3588 CAN-FD compatible",
+      "state": "new",
+      "subject": "can: rockchip: add RK3588 CAN support",
+      "url": "https://lore.kernel.org/r/tencent_207E464D12344B3228096E23A001D6882508@qq.com",
+      "version": 6,
+      "versions": [
+       6
+      ],
+      "where": "list"
      },
      "subject": "can: rockchip: add RK3588 CAN support"
     }
@@ -3905,9 +4293,31 @@
       "rockchip/rk3576-armsom-cm5-io.dts"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-10-24",
+      "latest": {
+       "date": "2026-10-24",
+       "id": 1192581,
+       "url": "https://patchwork.kernel.org/series/1192581/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-24",
+       "match": "same",
+       "name": "arm64: dts: rockchip: let TCPM own the USB-C VBUS on CM5-IO",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261024083942.148860-1-gahing@gahingwoo.com",
+       "version": 1
+      },
+      "series": "[RESEND] arm64: dts: rockchip: let TCPM own the USB-C VBUS on CM5-IO",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: let TCPM own the USB-C VBUS on CM5-IO",
+      "url": "https://lore.kernel.org/r/20261024083942.148860-1-gahing@gahingwoo.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: rockchip: rk3576-armsom-cm5-io: let TCPM own the USB-C VBUS"
     },
@@ -4121,9 +4531,31 @@
       "rockchip/rk3399-kobol-helios64.dts"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-10-10",
+      "latest": {
+       "date": "2026-10-10",
+       "id": 1183114,
+       "url": "https://patchwork.kernel.org/series/1183114/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-10",
+       "match": "same",
+       "name": "arm64: dts: rockchip: Enable HS400 enhanced strobe on Kobol Helios64 eMMC",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261011-b4-helios64-emmc-hs400-v1-1-36951d319229@iav.lv",
+       "version": 1
+      },
+      "series": "arm64: dts: rockchip: Enable HS400 enhanced strobe on Kobol Helios64 eMMC",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: Enable HS400 enhanced strobe on Kobol Helios64 eMMC",
+      "url": "https://lore.kernel.org/r/20261011-b4-helios64-emmc-hs400-v1-1-36951d319229@iav.lv",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: rockchip: helios64: enable eMMC HS400 enhanced strobe"
     },
@@ -4183,9 +4615,7 @@
       "rockchip/rk3399-kobol-helios64.dts"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "arm64: dts: rockchip: helios64: keep all CPU OPPs"
     },
@@ -4555,9 +4985,31 @@
       "rockchip/rk3588s-orangepi-5-5b.dtsi"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-08-22",
+      "latest": {
+       "date": "2026-08-22",
+       "id": 1150249,
+       "url": "https://patchwork.kernel.org/series/1150249/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-08-22",
+       "match": "same",
+       "name": "arm64: dts: rockchip: route ES8388 MCLK to the IO pin on Orange Pi 5/5B",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260822194730.526392-1-richard.defrese@proton.me",
+       "version": 1
+      },
+      "series": "arm64: dts: rockchip: route ES8388 MCLK to the IO pin on Orange Pi 5/5B",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: route ES8388 MCLK to the IO pin on Orange Pi 5/5B",
+      "url": "https://lore.kernel.org/r/20260822194730.526392-1-richard.defrese@proton.me",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: rockchip: rk3588s-orangepi-5: route ES8388 MCLK to the IO pin"
     },
@@ -4834,9 +5286,31 @@
       "rockchip/rk3399-rock-pi-4.dtsi"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-10-25",
+      "latest": {
+       "date": "2026-10-25",
+       "id": 1193225,
+       "url": "https://patchwork.kernel.org/series/1193225/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-25",
+       "match": "same",
+       "name": "arm64: dts: rockchip: Describe the Ethernet PHY on ROCK Pi 4",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261025-rockpi4-gmac-phy-v1-1-69ce4d677189@iav.lv",
+       "version": 1
+      },
+      "series": "arm64: dts: rockchip: Describe the Ethernet PHY on ROCK Pi 4",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: Describe the Ethernet PHY on ROCK Pi 4",
+      "url": "https://lore.kernel.org/r/20261025-rockpi4-gmac-phy-v1-1-69ce4d677189@iav.lv",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: rockchip: rock-pi-4: describe the Ethernet PHY"
     },
@@ -4846,9 +5320,31 @@
       "rockchip/rk3399-rock-pi-4.dtsi"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-11-03",
+      "latest": {
+       "date": "2026-11-03",
+       "id": 1199809,
+       "url": "https://patchwork.kernel.org/series/1199809/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-03",
+       "match": "same",
+       "name": "arm64: dts: rockchip: Enable SD UHS-I modes on ROCK Pi 4",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261103-rockpi4-sd-uhs-v1-1-fa394d2046e1@iav.lv",
+       "version": 1
+      },
+      "series": "arm64: dts: rockchip: Enable SD UHS-I modes on ROCK Pi 4",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: Enable SD UHS-I modes on ROCK Pi 4",
+      "url": "https://lore.kernel.org/r/20261103-rockpi4-sd-uhs-v1-1-fa394d2046e1@iav.lv",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: rockchip: Enable SD UHS-I modes on ROCK Pi 4"
     },
@@ -5553,9 +6049,7 @@
       "rockchip/rk3576.dtsi"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "where": "none"
      },
      "subject": "arm64: dts: rockchip: label the RK3576 GPU power domain"
     },
@@ -5891,11 +6385,31 @@
       "rockchip/rk3588-nanopc-t6.dtsi"
      ],
      "status": {
-      "how": "list",
-      "tag": "next-20261203",
+      "date": "2026-11-09",
+      "latest": {
+       "date": "2026-11-09",
+       "id": 1206036,
+       "url": "https://patchwork.kernel.org/series/1206036/",
+       "version": 6
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-09",
+       "match": "same",
+       "name": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPC-T6",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-1-91f1efefba0b@pardini.net",
+       "version": 6
+      },
+      "series": "describe RTL8125 PCIe NICs on Rockchip boards",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPC-T6",
       "url": "https://lore.kernel.org/r/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-1-91f1efefba0b@pardini.net",
       "version": 6,
-      "where": "next"
+      "versions": [
+       6
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPC-T6"
     },
@@ -5906,9 +6420,32 @@
       "rockchip/rk3588-rock-5t.dts"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-09-10",
+      "latest": {
+       "date": "2026-09-10",
+       "id": 1162340,
+       "url": "https://patchwork.kernel.org/series/1162340/",
+       "version": 5
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-09",
+       "match": "same",
+       "name": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on ROCK 5 family",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-2-91f1efefba0b@pardini.net",
+       "version": 6
+      },
+      "series": "describe RTL8125 PCIe NICs on Rockchip boards (and add DT binding)",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on ROCK 5 family",
+      "url": "https://lore.kernel.org/r/20260910-rk3588-dts-rtl-eth-describe-dt-alias-v5-3-c1b9e5f10cd6@pardini.net",
+      "version": 5,
+      "versions": [
+       5,
+       6
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on ROCK 5 family"
     },
@@ -5918,9 +6455,31 @@
       "rockchip/rk3588-friendlyelec-cm3588.dtsi"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-11-09",
+      "latest": {
+       "date": "2026-11-09",
+       "id": 1206036,
+       "url": "https://patchwork.kernel.org/series/1206036/",
+       "version": 6
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-09",
+       "match": "same",
+       "name": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on CM3588",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-3-91f1efefba0b@pardini.net",
+       "version": 6
+      },
+      "series": "describe RTL8125 PCIe NICs on Rockchip boards",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on CM3588",
+      "url": "https://lore.kernel.org/r/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-3-91f1efefba0b@pardini.net",
+      "version": 6,
+      "versions": [
+       6
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on CM3588"
     },
@@ -5930,9 +6489,31 @@
       "rockchip/rk3568-nanopi-r5s.dts"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-11-09",
+      "latest": {
+       "date": "2026-11-09",
+       "id": 1206036,
+       "url": "https://patchwork.kernel.org/series/1206036/",
+       "version": 6
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-09",
+       "match": "same",
+       "name": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPi R5S",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-4-91f1efefba0b@pardini.net",
+       "version": 6
+      },
+      "series": "describe RTL8125 PCIe NICs on Rockchip boards",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPi R5S",
+      "url": "https://lore.kernel.org/r/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-4-91f1efefba0b@pardini.net",
+      "version": 6,
+      "versions": [
+       6
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPi R5S"
     },
@@ -5942,9 +6523,31 @@
       "rockchip/rk3588s-nanopi-r6c.dts"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-11-09",
+      "latest": {
+       "date": "2026-11-09",
+       "id": 1206036,
+       "url": "https://patchwork.kernel.org/series/1206036/",
+       "version": 6
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-09",
+       "match": "same",
+       "name": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPi R6C",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-5-91f1efefba0b@pardini.net",
+       "version": 6
+      },
+      "series": "describe RTL8125 PCIe NICs on Rockchip boards",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPi R6C",
+      "url": "https://lore.kernel.org/r/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-5-91f1efefba0b@pardini.net",
+      "version": 6,
+      "versions": [
+       6
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPi R6C"
     },
@@ -5954,9 +6557,31 @@
       "rockchip/rk3588-rock-5-itx.dts"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-11-09",
+      "latest": {
+       "date": "2026-11-09",
+       "id": 1206036,
+       "url": "https://patchwork.kernel.org/series/1206036/",
+       "version": 6
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-09",
+       "match": "same",
+       "name": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on ROCK 5 ITX",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-6-91f1efefba0b@pardini.net",
+       "version": 6
+      },
+      "series": "describe RTL8125 PCIe NICs on Rockchip boards",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on ROCK 5 ITX",
+      "url": "https://lore.kernel.org/r/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-6-91f1efefba0b@pardini.net",
+      "version": 6,
+      "versions": [
+       6
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on ROCK 5 ITX"
     },
@@ -5976,9 +6601,35 @@
       "rockchip/rk3588-base.dtsi"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-07-02",
+      "latest": {
+       "date": "2026-07-02",
+       "id": 1120521,
+       "url": "https://patchwork.kernel.org/series/1120521/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-07-30",
+       "match": "same",
+       "name": "arm64: dts: rockchip: add CAN-FD nodes for RK3588",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/tencent_95532630016C2421000111DBAFADA99A8605@qq.com",
+       "version": 6
+      },
+      "series": "[v2,1/4] dt-bindings: can: rockchip: add rk3588 CAN-FD compatible",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add CAN-FD nodes for RK3588",
+      "url": "https://lore.kernel.org/r/tencent_DA47F002A610FBFDE89B9A697C649412FA09@qq.com",
+      "version": 2,
+      "versions": [
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base"
     },
@@ -6310,9 +6961,31 @@
       "qcom/sm8250.dtsi"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2025-09-21",
+      "latest": {
+       "date": "2025-09-21",
+       "id": 1004607,
+       "url": "https://patchwork.kernel.org/series/1004607/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2025-09-21",
+       "match": "same",
+       "name": "arm64: dts: qcom: sm8250: add refgen regulator and use it for DSI",
+       "state": "mainlined",
+       "url": "https://lore.kernel.org/r/20250921-refgen-v1-11-9d93e64133ea@oss.qualcomm.com",
+       "version": 1
+      },
+      "series": "arm64: dts: qcom: add refgen regulators where applicable",
+      "state": "mainlined",
+      "subject": "arm64: dts: qcom: sm8250: add refgen regulator and use it for DSI",
+      "url": "https://lore.kernel.org/r/20250921-refgen-v1-11-9d93e64133ea@oss.qualcomm.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "[PATCH 45/62] arm64: dts: qcom: sm8250: add refgen regulator and use it for DSI"
     },
@@ -6322,9 +6995,31 @@
       "qcom/sm8250.dtsi"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2025-09-30",
+      "latest": {
+       "date": "2025-09-30",
+       "id": 1007313,
+       "url": "https://patchwork.kernel.org/series/1007313/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2025-09-30",
+       "match": "same",
+       "name": "arm64: dts: qcom: sm8250: Add MDSS_CORE reset to mdss",
+       "state": "mainlined",
+       "url": "https://lore.kernel.org/r/20250930-sm8250-mdss-reset-v1-1-a64522d91f12@fairphone.com",
+       "version": 1
+      },
+      "series": "[RFT] arm64: dts: qcom: sm8250: Add MDSS_CORE reset to mdss",
+      "state": "mainlined",
+      "subject": "arm64: dts: qcom: sm8250: Add MDSS_CORE reset to mdss",
+      "url": "https://lore.kernel.org/r/20250930-sm8250-mdss-reset-v1-1-a64522d91f12@fairphone.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": "[PATCH 46/62] arm64: dts: qcom: sm8250: Add MDSS_CORE reset to mdss"
     },
@@ -6922,9 +7617,31 @@
       "qcom/pmk8550.dtsi"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-02-08",
+      "latest": {
+       "date": "2026-02-08",
+       "id": 1051940,
+       "url": "https://patchwork.kernel.org/series/1051940/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2024-04-24",
+       "match": "same",
+       "name": "arm64: dts: qcom: pmk8550: Add PWM controller",
+       "state": "changes-requested",
+       "url": "https://lore.kernel.org/r/20240424-ayn-odin2-initial-v1-5-e0aa05c991fd@gmail.com",
+       "version": 1
+      },
+      "series": "arm64: dts: qcom: pmk8550: Add PWM controller",
+      "state": "mainlined",
+      "subject": "arm64: dts: qcom: pmk8550: Add PWM controller",
+      "url": "https://lore.kernel.org/r/20260207-pmk8550-pwm-v1-1-f2b26ab98d8b@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
      },
      "subject": ""
     },
@@ -6988,11 +7705,31 @@
       "qcom/sm8550.dtsi"
      ],
      "status": {
-      "how": "list",
-      "tag": "next-20261203",
+      "date": "2026-02-12",
+      "latest": {
+       "date": "2026-02-12",
+       "id": 1053602,
+       "url": "https://patchwork.kernel.org/series/1053602/",
+       "version": 3
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-02-12",
+       "match": "same",
+       "name": "arm64: dts: qcom: sm8550: Add UART15",
+       "state": "mainlined",
+       "url": "https://lore.kernel.org/r/20260212-sm8550-uart15-v3-1-b90405f94bec@gmail.com",
+       "version": 3
+      },
+      "series": "[v3] arm64: dts: qcom: sm8550: Add UART15",
+      "state": "mainlined",
+      "subject": "arm64: dts: qcom: sm8550: Add UART15",
       "url": "https://lore.kernel.org/r/20260212-sm8550-uart15-v3-1-b90405f94bec@gmail.com",
       "version": 3,
-      "where": "next"
+      "versions": [
+       3
+      ],
+      "where": "list"
      },
      "subject": "[PATCH] arm64: dts: qcom: sm8550: add UART15"
     },
@@ -7049,11 +7786,31 @@
       "qcom/qcs8550-ayn-common.dtsi"
      ],
      "status": {
-      "how": "list",
-      "tag": "next-20261203",
+      "date": "2026-07-28",
+      "latest": {
+       "date": "2026-07-28",
+       "id": 1135499,
+       "url": "https://patchwork.kernel.org/series/1135499/",
+       "version": 9
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-07-28",
+       "match": "same",
+       "name": "arm64: dts: qcom: Add AYN QCS8550 Common",
+       "state": "mainlined",
+       "url": "https://lore.kernel.org/r/20260727-ayn-qcs8550-v9-3-e3db456e10e5@gmail.com",
+       "version": 9
+      },
+      "series": "arm64: dts: qcom: Support AYN QCS8550 Devices",
+      "state": "mainlined",
+      "subject": "arm64: dts: qcom: Add AYN QCS8550 Common",
       "url": "https://lore.kernel.org/r/20260727-ayn-qcs8550-v9-3-e3db456e10e5@gmail.com",
       "version": 9,
-      "where": "next"
+      "versions": [
+       9
+      ],
+      "where": "list"
      },
      "subject": "[PATCH] arm64: dts: qcom: Add AYN QCS8550 Common"
     },
@@ -7109,11 +7866,31 @@
       "qcom/qcs8550-ayn-thor.dts"
      ],
      "status": {
-      "how": "list",
-      "tag": "next-20261203",
+      "date": "2026-07-28",
+      "latest": {
+       "date": "2026-07-28",
+       "id": 1135499,
+       "url": "https://patchwork.kernel.org/series/1135499/",
+       "version": 9
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-07-28",
+       "match": "same",
+       "name": "arm64: dts: qcom: Add AYN Thor",
+       "state": "mainlined",
+       "url": "https://lore.kernel.org/r/20260727-ayn-qcs8550-v9-6-e3db456e10e5@gmail.com",
+       "version": 9
+      },
+      "series": "arm64: dts: qcom: Support AYN QCS8550 Devices",
+      "state": "mainlined",
+      "subject": "arm64: dts: qcom: Add AYN Thor",
       "url": "https://lore.kernel.org/r/20260727-ayn-qcs8550-v9-6-e3db456e10e5@gmail.com",
       "version": 9,
-      "where": "next"
+      "versions": [
+       9
+      ],
+      "where": "list"
      },
      "subject": "[PATCH] arm64: dts: qcom: Add AYN Thor"
     },
@@ -7446,11 +8223,31 @@
       "allwinner/sun55i-a523.dtsi"
      ],
      "status": {
-      "how": "list",
-      "tag": "next-20261203",
+      "date": "2026-07-28",
+      "latest": {
+       "date": "2026-07-28",
+       "id": 1135551,
+       "url": "https://patchwork.kernel.org/series/1135551/",
+       "version": 4
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-07-28",
+       "match": "same",
+       "name": "arm64: dts: allwinner: a523: add IR receiver nodes",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260728024916.993224-3-utilityemal77@gmail.com",
+       "version": 4
+      },
+      "series": "media: rc: sunxi-cir: support the A523/H728/T527 IR receiver",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: a523: add IR receiver nodes",
       "url": "https://lore.kernel.org/r/20260728024916.993224-3-utilityemal77@gmail.com",
       "version": 4,
-      "where": "next"
+      "versions": [
+       4
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: allwinner: a523: add IR receiver nodes"
     },
@@ -7461,11 +8258,31 @@
       "allwinner/sun55i-t527-avaota-a1.dts"
      ],
      "status": {
-      "how": "list",
-      "tag": "next-20261203",
+      "date": "2026-07-28",
+      "latest": {
+       "date": "2026-07-28",
+       "id": 1135551,
+       "url": "https://patchwork.kernel.org/series/1135551/",
+       "version": 4
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-07-28",
+       "match": "same",
+       "name": "arm64: dts: allwinner: a523: enable IR on the Avaota A1",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260728024916.993224-5-utilityemal77@gmail.com",
+       "version": 4
+      },
+      "series": "media: rc: sunxi-cir: support the A523/H728/T527 IR receiver",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: a523: enable IR on the Avaota A1",
       "url": "https://lore.kernel.org/r/20260728024916.993224-5-utilityemal77@gmail.com",
       "version": 4,
-      "where": "next"
+      "versions": [
+       4
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: allwinner: a523: enable IR on the Avaota A1"
     },
@@ -8406,9 +9223,32 @@
       "allwinner/sun55i-a523.dtsi"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2025-10-20",
+      "latest": {
+       "date": "2025-10-27",
+       "id": 1016262,
+       "url": "https://patchwork.kernel.org/series/1016262/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2025-10-27",
+       "match": "same",
+       "name": "arm64: dts: allwinner: a523: Add device nodes for I2S controllers",
+       "state": "accepted",
+       "url": "https://lore.kernel.org/r/20251027125655.793277-8-wens@kernel.org",
+       "version": 2
+      },
+      "series": "allwinner: a523: Enable I2S and SPDIF TX",
+      "state": "superseded",
+      "subject": "arm64: dts: allwinner: a523: Add device nodes for I2S controllers",
+      "url": "https://lore.kernel.org/r/20251020171059.2786070-10-wens@kernel.org",
+      "version": 1,
+      "versions": [
+       1,
+       2
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: allwinner: a523: Add device nodes for I2S controllers"
     },
@@ -8418,9 +9258,29 @@
       "allwinner/sun55i-a527-cubie-a5e.dts"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2025-08-13",
+      "latest": {
+       "date": "2025-09-25",
+       "id": 1006335,
+       "url": "https://patchwork.kernel.org/series/1006335/",
+       "version": 8
+      },
+      "match": "content",
+      "now": null,
+      "series": "net: stmmac: Add support for Allwinner A523 GMAC200",
+      "state": "superseded",
+      "subject": "arm64: dts: allwinner: a527: cubie-a5e: Enable second Ethernet port",
+      "url": "https://lore.kernel.org/r/20250813145540.2577789-8-wens@kernel.org",
+      "version": 2,
+      "versions": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: allwinner: a527: cubie-a5e: Enable second Ethernet port"
     },
@@ -8462,9 +9322,29 @@
       "allwinner/sun55i-t527-orangepi-4a.dts"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2025-08-13",
+      "latest": {
+       "date": "2025-09-25",
+       "id": 1006335,
+       "url": "https://patchwork.kernel.org/series/1006335/",
+       "version": 8
+      },
+      "match": "content",
+      "now": null,
+      "series": "net: stmmac: Add support for Allwinner A523 GMAC200",
+      "state": "superseded",
+      "subject": "arm64: dts: allwinner: t527: orangepi-4a: Enable Ethernet port",
+      "url": "https://lore.kernel.org/r/20250813145540.2577789-11-wens@kernel.org",
+      "version": 2,
+      "versions": [
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: allwinner: t527: orangepi-4a: Enable Ethernet port"
     },
@@ -9938,9 +10818,32 @@
       "allwinner/sun50i-h616.dtsi"
      ],
      "status": {
-      "how": "same",
-      "tag": "next-20261203",
-      "where": "next"
+      "date": "2026-07-11",
+      "latest": {
+       "date": "2026-07-12",
+       "id": 1125988,
+       "url": "https://patchwork.kernel.org/series/1125988/",
+       "version": 3
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-07-12",
+       "match": "same",
+       "name": "arm64: dts: allwinner: sun50i-h616: Add video engine",
+       "state": "accepted",
+       "url": "https://lore.kernel.org/r/20260712030011.3778169-8-wens@kernel.org",
+       "version": 3
+      },
+      "series": "arm64: allwinner: h616: Support Video Engine",
+      "state": "superseded",
+      "subject": "arm64: dts: allwinner: sun50i-h616: Add video engine",
+      "url": "https://lore.kernel.org/r/20260711135959.3616919-8-wens@kernel.org",
+      "version": 2,
+      "versions": [
+       2,
+       3
+      ],
+      "where": "list"
      },
      "subject": "arm64: dts: allwinner: sun50i-h616: Add video engine"
     },
@@ -11206,6 +12109,6 @@
    "vendor": "allwinner"
   }
  },
- "next": "next-20261203",
+ "next": null,
  "release": "v7.3"
 }
