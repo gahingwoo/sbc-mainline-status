@@ -226,8 +226,11 @@ def armbian_uboot_trees(armbian: Path, defconfigs: set[str]) -> dict[str, str]:
     import subprocess
     if not defconfigs or not (armbian / ".git").exists():
         return {}
-    subprocess.run(["git", "-C", str(armbian), "sparse-checkout", "add", "patch/u-boot"],
-                   check=False, capture_output=True)
+    try:
+        subprocess.run(["git", "-C", str(armbian), "sparse-checkout", "add", "patch/u-boot"],
+                       check=False, capture_output=True, timeout=1800)
+    except subprocess.TimeoutExpired as ex:
+        raise RuntimeError("armbian/build patch/u-boot could not be fetched") from ex
     base = armbian / "patch/u-boot"
     found: dict[str, set[str]] = {}
     hunk = re.compile(r"^\+\+\+ b/configs/(\S+_defconfig)\n(.*?)(?=^diff |^\+\+\+ |\Z)", re.M | re.S)

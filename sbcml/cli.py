@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -181,6 +182,13 @@ def cmd_render(a: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    # The kernel, armbian/build and OpenWrt checkouts are blobless: git show
+    # and git archive fetch a missing file on demand, with no timeout of
+    # ours. One such fetch stalled for two hours (run 47650804510) until the
+    # job timed out. Git aborts an HTTP transfer slower than this for this
+    # long, so a stall fails the call instead of the run.
+    os.environ.setdefault("GIT_HTTP_LOW_SPEED_LIMIT", "1000")  # bytes/s
+    os.environ.setdefault("GIT_HTTP_LOW_SPEED_TIME", "120")  # seconds
     p = argparse.ArgumentParser(prog="sbcml")
     sub = p.add_subparsers(dest="cmd", required=True)
 
