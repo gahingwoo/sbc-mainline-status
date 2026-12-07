@@ -556,7 +556,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-07T05:15:18+00:00",
+ "generated": "2026-12-07T17:04:20+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -584,7 +584,7 @@
    "v7.3"
   ],
   "latest_tag": "v7.3",
-  "armbian_build": "4225044 2026-12-07",
+  "armbian_build": "76fde3f 2026-12-07",
   "armbian_apt": "apt.armbian.com apt-noble-Packages.gz"
  },
  "levels": {
@@ -44272,14 +44272,14 @@
   ]
  },
  "patches_meta": {
-  "armbian": "4225044",
+  "armbian": "76fde3f",
   "openwrt": null,
   "release": "v7.3",
   "next": "next-20261204"
  },
  "openwrt_patches_meta": {
   "armbian": null,
-  "openwrt": "e4f7579",
+  "openwrt": "44b3d1e",
   "release": "v7.3",
   "next": "next-20261204"
  },
@@ -50907,7 +50907,8 @@
       "where": "none"
      },
      "branches": [
-      "current 6.18"
+      "current 6.18",
+      "edge 7.3"
      ],
      "files": [
       "allwinner/sun55i-a523.dtsi"
@@ -51343,7 +51344,8 @@
       "where": "none"
      },
      "branches": [
-      "current 6.18"
+      "current 6.18",
+      "edge 7.3"
      ],
      "files": [
       "allwinner/sun55i-a527-cubie-a5e.dts"
@@ -52377,7 +52379,8 @@
       "where": "none"
      },
      "branches": [
-      "current 6.18"
+      "current 6.18",
+      "edge 7.3"
      ],
      "files": [
       "allwinner/sun55i-a523.dtsi"
@@ -53565,7 +53568,8 @@
       "where": "none"
      },
      "branches": [
-      "current 6.18"
+      "current 6.18",
+      "edge 7.3"
      ],
      "files": [
       "allwinner/sun55i-a523.dtsi"
@@ -54965,7 +54969,8 @@
       "where": "none"
      },
      "branches": [
-      "current 6.18"
+      "current 6.18",
+      "edge 7.3"
      ],
      "files": [
       "allwinner/sun55i-a523.dtsi"
@@ -62531,14 +62536,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-a64-pine64-plus",
     "boot": {
-     "PASS": 759,
+     "PASS": 776,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 95377,
-     "FAIL": 2534,
-     "INCONCLUSIVE": 57975
+     "PASS": 95979,
+     "FAIL": 2544,
+     "INCONCLUSIVE": 58375
     }
    }
   },
@@ -87063,14 +87068,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/bcm2711-rpi-4-b",
     "boot": {
-     "PASS": 3219,
+     "PASS": 3283,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 248316,
-     "FAIL": 34826,
-     "INCONCLUSIVE": 210579
+     "PASS": 253207,
+     "FAIL": 35124,
+     "INCONCLUSIVE": 213206
     }
    }
   },
@@ -94450,26 +94455,6 @@
      ]
     },
     {
-     "subject": "arm64: dts: amlogic: name the meson64-reboot GPIO properties *-gpios",
-     "file": "meson64-reboot-03-dt-gpios-properties.patch",
-     "dir": "archive/meson64-6.18",
-     "status": {
-      "where": "none"
-     },
-     "branches": [
-      "current 6.18",
-      "edge 7.3"
-     ],
-     "files": [
-      "amlogic/meson-g12b-a311d-bananapi-m2s.dts",
-      "amlogic/meson-g12b-bananapi-cm4-cm4io.dts",
-      "amlogic/meson-g12b-bananapi-cm4.dtsi",
-      "amlogic/meson-g12b-bananapi.dtsi",
-      "amlogic/meson-g12b-s922x-bananapi-m2s.dts",
-      "amlogic/meson-sm1-odroid.dtsi"
-     ]
-    },
-    {
      "subject": "Add missing CPU opp values for clocking g12b / N2+ higher",
      "file": "board-odroidn2plus-Add-missing-CPU-opp.patch",
      "dir": "archive/meson64-6.18",
@@ -95161,14 +95146,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12b-a311d-khadas-vim3",
     "boot": {
-     "PASS": 252,
+     "PASS": 256,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 6135,
+     "PASS": 6205,
      "FAIL": 99,
-     "INCONCLUSIVE": 535
+     "INCONCLUSIVE": 541
     }
    }
   },
@@ -96245,26 +96230,6 @@
      "files": [
       "amlogic/meson-g12b-bananapi-cm4-cm4io.dts",
       "amlogic/meson-g12b-bananapi-cm4.dtsi"
-     ]
-    },
-    {
-     "subject": "arm64: dts: amlogic: name the meson64-reboot GPIO properties *-gpios",
-     "file": "meson64-reboot-03-dt-gpios-properties.patch",
-     "dir": "archive/meson64-6.18",
-     "status": {
-      "where": "none"
-     },
-     "branches": [
-      "current 6.18",
-      "edge 7.3"
-     ],
-     "files": [
-      "amlogic/meson-g12b-a311d-bananapi-m2s.dts",
-      "amlogic/meson-g12b-bananapi-cm4-cm4io.dts",
-      "amlogic/meson-g12b-bananapi-cm4.dtsi",
-      "amlogic/meson-g12b-bananapi.dtsi",
-      "amlogic/meson-g12b-s922x-bananapi-m2s.dts",
-      "amlogic/meson-sm1-odroid.dtsi"
      ]
     },
     {
@@ -101305,26 +101270,6 @@
       "amlogic/meson-g12b-a311d-bananapi-m2s.dts",
       "amlogic/meson-g12b-bananapi.dtsi",
       "amlogic/meson-g12b-s922x-bananapi-m2s.dts"
-     ]
-    },
-    {
-     "subject": "arm64: dts: amlogic: name the meson64-reboot GPIO properties *-gpios",
-     "file": "meson64-reboot-03-dt-gpios-properties.patch",
-     "dir": "archive/meson64-6.18",
-     "status": {
-      "where": "none"
-     },
-     "branches": [
-      "current 6.18",
-      "edge 7.3"
-     ],
-     "files": [
-      "amlogic/meson-g12b-a311d-bananapi-m2s.dts",
-      "amlogic/meson-g12b-bananapi-cm4-cm4io.dts",
-      "amlogic/meson-g12b-bananapi-cm4.dtsi",
-      "amlogic/meson-g12b-bananapi.dtsi",
-      "amlogic/meson-g12b-s922x-bananapi-m2s.dts",
-      "amlogic/meson-sm1-odroid.dtsi"
      ]
     },
     {
@@ -119857,14 +119802,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-h5-libretech-all-h3-cc",
     "boot": {
-     "PASS": 766,
+     "PASS": 781,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 36836,
-     "FAIL": 1759,
-     "INCONCLUSIVE": 56609
+     "PASS": 37077,
+     "FAIL": 1768,
+     "INCONCLUSIVE": 57012
     }
    }
   },
@@ -125326,6 +125271,20 @@
      ]
     },
     {
+     "subject": "[PATCH 134/211] arm64: dts: allwinner: h6: Add display writeback",
+     "file": "0134-arm64-dts-allwinner-h6-Add-display-writeback.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h6.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: allwinner: h6: Add AC200 EPHY nodes",
      "file": "patches.armbian/0401-arm64-dts-sun50i-h6-add-ac200-ephy.patch",
      "dir": "archive/sunxi-6.18",
@@ -126087,6 +126046,20 @@
      ]
     },
     {
+     "subject": "[PATCH 134/211] arm64: dts: allwinner: h6: Add display writeback",
+     "file": "0134-arm64-dts-allwinner-h6-Add-display-writeback.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h6.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: allwinner: h6: Add AC200 EPHY nodes",
      "file": "patches.armbian/0401-arm64-dts-sun50i-h6-add-ac200-ephy.patch",
      "dir": "archive/sunxi-6.18",
@@ -126732,6 +126705,20 @@
      ]
     },
     {
+     "subject": "[PATCH 134/211] arm64: dts: allwinner: h6: Add display writeback",
+     "file": "0134-arm64-dts-allwinner-h6-Add-display-writeback.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h6.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: allwinner: h6: Add AC200 EPHY nodes",
      "file": "patches.armbian/0401-arm64-dts-sun50i-h6-add-ac200-ephy.patch",
      "dir": "archive/sunxi-6.18",
@@ -127364,6 +127351,20 @@
       "allwinner/sun50i-h6-orangepi-3.dts",
       "allwinner/sun50i-h6-orangepi.dtsi",
       "allwinner/sun50i-h6-pine-h64.dts"
+     ]
+    },
+    {
+     "subject": "[PATCH 134/211] arm64: dts: allwinner: h6: Add display writeback",
+     "file": "0134-arm64-dts-allwinner-h6-Add-display-writeback.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h6.dtsi"
      ]
     },
     {
@@ -128124,6 +128125,20 @@
      ]
     },
     {
+     "subject": "[PATCH 134/211] arm64: dts: allwinner: h6: Add display writeback",
+     "file": "0134-arm64-dts-allwinner-h6-Add-display-writeback.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h6.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: allwinner: h6: Add AC200 EPHY nodes",
      "file": "patches.armbian/0401-arm64-dts-sun50i-h6-add-ac200-ephy.patch",
      "dir": "archive/sunxi-6.18",
@@ -128831,6 +128846,20 @@
      ]
     },
     {
+     "subject": "[PATCH 134/211] arm64: dts: allwinner: h6: Add display writeback",
+     "file": "0134-arm64-dts-allwinner-h6-Add-display-writeback.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h6.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: allwinner: h6: Add AC200 EPHY nodes",
      "file": "patches.armbian/0401-arm64-dts-sun50i-h6-add-ac200-ephy.patch",
      "dir": "archive/sunxi-6.18",
@@ -129318,6 +129347,20 @@
       "allwinner/sun50i-a64-cpu-opp.dtsi",
       "allwinner/sun50i-h5-cpu-opp.dtsi",
       "allwinner/sun50i-h6-cpu-opp.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 134/211] arm64: dts: allwinner: h6: Add display writeback",
+     "file": "0134-arm64-dts-allwinner-h6-Add-display-writeback.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h6.dtsi"
      ]
     },
     {
@@ -129918,6 +129961,20 @@
      ]
     },
     {
+     "subject": "[PATCH 134/211] arm64: dts: allwinner: h6: Add display writeback",
+     "file": "0134-arm64-dts-allwinner-h6-Add-display-writeback.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h6.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: allwinner: h6: Add AC200 EPHY nodes",
      "file": "patches.armbian/0401-arm64-dts-sun50i-h6-add-ac200-ephy.patch",
      "dir": "archive/sunxi-6.18",
@@ -130410,6 +130467,20 @@
      ]
     },
     {
+     "subject": "[PATCH 134/211] arm64: dts: allwinner: h6: Add display writeback",
+     "file": "0134-arm64-dts-allwinner-h6-Add-display-writeback.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h6.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: allwinner: h6: Add AC200 EPHY nodes",
      "file": "patches.armbian/0401-arm64-dts-sun50i-h6-add-ac200-ephy.patch",
      "dir": "archive/sunxi-6.18",
@@ -130871,6 +130942,50 @@
    ],
    "patches": [
     {
+     "subject": "[PATCH 105/211] arm64: dts: allwinner: h616: Enable HDMI on several boards",
+     "file": "0105-arm64-dts-allwinner-h616-Enable-HDMI-on-several-boar.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "arm64: dts: allwinner: h616: Enable HDMI on several boards",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-12-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: h616: Enable HDMI on several boards",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-12-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h313-tanix-tx1.dts",
+      "allwinner/sun50i-h616-orangepi-zero.dtsi",
+      "allwinner/sun50i-h616-orangepi-zero2.dts",
+      "allwinner/sun50i-h616-x96-mate.dts",
+      "allwinner/sun50i-h618-orangepi-zero3.dts",
+      "allwinner/sun50i-h618-transpeed-8k618-t.dts",
+      "allwinner/sun50i-h618-yuzukihd-chameleon.dts"
+     ]
+    },
+    {
      "subject": "arm64: dts: allwinner: h616: Enable HDMI on several boards",
      "file": "patches.drm/0042-arm64-dts-allwinner-h616-Enable-HDMI-on-several-boar.patch",
      "dir": "archive/sunxi-6.18",
@@ -130913,6 +131028,72 @@
       "allwinner/sun50i-h618-orangepi-zero3.dts",
       "allwinner/sun50i-h618-transpeed-8k618-t.dts",
       "allwinner/sun50i-h618-yuzukihd-chameleon.dts"
+     ]
+    },
+    {
+     "subject": "[PATCH 104/211] arm64: dts: allwinner: h616: Add display pipeline",
+     "file": "0104-arm64-dts-allwinner-h616-Add-display-pipeline.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "arm64: dts: allwinner: h616: Add display pipeline",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: h616: Add display pipeline",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 108/211] arm64: dts: allwinner: h616: Add second Ethernet MAC",
+     "file": "0108-arm64-dts-allwinner-h616-Add-second-Ethernet-MAC.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 139/211] arm64: dts: allwinner: h616: Add display writeback",
+     "file": "0139-arm64-dts-allwinner-h616-Add-display-writeback.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
      ]
     },
     {
@@ -131410,6 +131591,72 @@
     ]
    ],
    "patches": [
+    {
+     "subject": "[PATCH 104/211] arm64: dts: allwinner: h616: Add display pipeline",
+     "file": "0104-arm64-dts-allwinner-h616-Add-display-pipeline.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "arm64: dts: allwinner: h616: Add display pipeline",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: h616: Add display pipeline",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 108/211] arm64: dts: allwinner: h616: Add second Ethernet MAC",
+     "file": "0108-arm64-dts-allwinner-h616-Add-second-Ethernet-MAC.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 139/211] arm64: dts: allwinner: h616: Add display writeback",
+     "file": "0139-arm64-dts-allwinner-h616-Add-display-writeback.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
     {
      "subject": "arm64: dts: sun50i-h616: Add EMAC1 and RMII pins",
      "file": "patches.armbian/0301-arm64-dts-sun50i-h616-add-emac1-rmii-pins.patch",
@@ -131973,6 +132220,72 @@
      ]
     },
     {
+     "subject": "[PATCH 104/211] arm64: dts: allwinner: h616: Add display pipeline",
+     "file": "0104-arm64-dts-allwinner-h616-Add-display-pipeline.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "arm64: dts: allwinner: h616: Add display pipeline",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: h616: Add display pipeline",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 108/211] arm64: dts: allwinner: h616: Add second Ethernet MAC",
+     "file": "0108-arm64-dts-allwinner-h616-Add-second-Ethernet-MAC.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 139/211] arm64: dts: allwinner: h616: Add display writeback",
+     "file": "0139-arm64-dts-allwinner-h616-Add-display-writeback.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: sun50i-h616: Add EMAC1 and RMII pins",
      "file": "patches.armbian/0301-arm64-dts-sun50i-h616-add-emac1-rmii-pins.patch",
      "dir": "archive/sunxi-6.18",
@@ -132526,6 +132839,72 @@
      ],
      "files": [
       "allwinner/sun50i-h616-bigtreetech-cb1.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 104/211] arm64: dts: allwinner: h616: Add display pipeline",
+     "file": "0104-arm64-dts-allwinner-h616-Add-display-pipeline.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "arm64: dts: allwinner: h616: Add display pipeline",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: h616: Add display pipeline",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 108/211] arm64: dts: allwinner: h616: Add second Ethernet MAC",
+     "file": "0108-arm64-dts-allwinner-h616-Add-second-Ethernet-MAC.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 139/211] arm64: dts: allwinner: h616: Add display writeback",
+     "file": "0139-arm64-dts-allwinner-h616-Add-display-writeback.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
      ]
     },
     {
@@ -133160,6 +133539,50 @@
    ],
    "patches": [
     {
+     "subject": "[PATCH 105/211] arm64: dts: allwinner: h616: Enable HDMI on several boards",
+     "file": "0105-arm64-dts-allwinner-h616-Enable-HDMI-on-several-boar.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "arm64: dts: allwinner: h616: Enable HDMI on several boards",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-12-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: h616: Enable HDMI on several boards",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-12-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h313-tanix-tx1.dts",
+      "allwinner/sun50i-h616-orangepi-zero.dtsi",
+      "allwinner/sun50i-h616-orangepi-zero2.dts",
+      "allwinner/sun50i-h616-x96-mate.dts",
+      "allwinner/sun50i-h618-orangepi-zero3.dts",
+      "allwinner/sun50i-h618-transpeed-8k618-t.dts",
+      "allwinner/sun50i-h618-yuzukihd-chameleon.dts"
+     ]
+    },
+    {
      "subject": "Sound for H616, H618 Allwinner SOCs",
      "file": "patches.armbian/0701-arm64-dts-sun50i-h616-orangepi-zero-enable-sound.patch",
      "dir": "archive/sunxi-6.18",
@@ -133442,6 +133865,72 @@
      ],
      "files": [
       "allwinner/sun50i-h616-orangepi-zero2.dts"
+     ]
+    },
+    {
+     "subject": "[PATCH 104/211] arm64: dts: allwinner: h616: Add display pipeline",
+     "file": "0104-arm64-dts-allwinner-h616-Add-display-pipeline.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "arm64: dts: allwinner: h616: Add display pipeline",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: h616: Add display pipeline",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 108/211] arm64: dts: allwinner: h616: Add second Ethernet MAC",
+     "file": "0108-arm64-dts-allwinner-h616-Add-second-Ethernet-MAC.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 139/211] arm64: dts: allwinner: h616: Add display writeback",
+     "file": "0139-arm64-dts-allwinner-h616-Add-display-writeback.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
      ]
     },
     {
@@ -134054,6 +134543,78 @@
    ],
    "patches": [
     {
+     "subject": "[PATCH 105/211] arm64: dts: allwinner: h616: Enable HDMI on several boards",
+     "file": "0105-arm64-dts-allwinner-h616-Enable-HDMI-on-several-boar.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "arm64: dts: allwinner: h616: Enable HDMI on several boards",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-12-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: h616: Enable HDMI on several boards",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-12-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h313-tanix-tx1.dts",
+      "allwinner/sun50i-h616-orangepi-zero.dtsi",
+      "allwinner/sun50i-h616-orangepi-zero2.dts",
+      "allwinner/sun50i-h616-x96-mate.dts",
+      "allwinner/sun50i-h618-orangepi-zero3.dts",
+      "allwinner/sun50i-h618-transpeed-8k618-t.dts",
+      "allwinner/sun50i-h618-yuzukihd-chameleon.dts"
+     ]
+    },
+    {
+     "subject": "[PATCH 109/211] arm64: dts: allwinner: x96-mate: Enable Ethernet",
+     "file": "0109-arm64-dts-allwinner-x96-mate-Enable-Ethernet.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616-x96-mate.dts"
+     ]
+    },
+    {
+     "subject": "[PATCH 110/211] arm64: dts: allwinner: x96-mate: Ignore microSD card detect",
+     "file": "0110-arm64-dts-allwinner-x96-mate-Ignore-microSD-card-det.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616-x96-mate.dts"
+     ]
+    },
+    {
      "subject": "arm64: dts: sun50i-h616-x96-mate: Enable EMAC1 with RMII PHY",
      "file": "patches.armbian/arm64-dts-sun50i-h616-x96-mate-enable-emac1.patch",
      "dir": "archive/sunxi-6.18",
@@ -134126,6 +134687,72 @@
      ],
      "files": [
       "allwinner/sun50i-h616-x96-mate.dts"
+     ]
+    },
+    {
+     "subject": "[PATCH 104/211] arm64: dts: allwinner: h616: Add display pipeline",
+     "file": "0104-arm64-dts-allwinner-h616-Add-display-pipeline.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "arm64: dts: allwinner: h616: Add display pipeline",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: h616: Add display pipeline",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 108/211] arm64: dts: allwinner: h616: Add second Ethernet MAC",
+     "file": "0108-arm64-dts-allwinner-h616-Add-second-Ethernet-MAC.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 139/211] arm64: dts: allwinner: h616: Add display writeback",
+     "file": "0139-arm64-dts-allwinner-h616-Add-display-writeback.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
      ]
     },
     {
@@ -134730,6 +135357,72 @@
     ]
    ],
    "patches": [
+    {
+     "subject": "[PATCH 104/211] arm64: dts: allwinner: h616: Add display pipeline",
+     "file": "0104-arm64-dts-allwinner-h616-Add-display-pipeline.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "arm64: dts: allwinner: h616: Add display pipeline",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: h616: Add display pipeline",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 108/211] arm64: dts: allwinner: h616: Add second Ethernet MAC",
+     "file": "0108-arm64-dts-allwinner-h616-Add-second-Ethernet-MAC.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 139/211] arm64: dts: allwinner: h616: Add display writeback",
+     "file": "0139-arm64-dts-allwinner-h616-Add-display-writeback.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
     {
      "subject": "arm64: dts: sun50i-h616: Add EMAC1 and RMII pins",
      "file": "patches.armbian/0301-arm64-dts-sun50i-h616-add-emac1-rmii-pins.patch",
@@ -135356,6 +136049,72 @@
     ]
    ],
    "patches": [
+    {
+     "subject": "[PATCH 104/211] arm64: dts: allwinner: h616: Add display pipeline",
+     "file": "0104-arm64-dts-allwinner-h616-Add-display-pipeline.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "arm64: dts: allwinner: h616: Add display pipeline",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: h616: Add display pipeline",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 108/211] arm64: dts: allwinner: h616: Add second Ethernet MAC",
+     "file": "0108-arm64-dts-allwinner-h616-Add-second-Ethernet-MAC.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 139/211] arm64: dts: allwinner: h616: Add display writeback",
+     "file": "0139-arm64-dts-allwinner-h616-Add-display-writeback.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
     {
      "subject": "arm64: dts: sun50i-h616: Add EMAC1 and RMII pins",
      "file": "patches.armbian/0301-arm64-dts-sun50i-h616-add-emac1-rmii-pins.patch",
@@ -136043,6 +136802,50 @@
    ],
    "patches": [
     {
+     "subject": "[PATCH 105/211] arm64: dts: allwinner: h616: Enable HDMI on several boards",
+     "file": "0105-arm64-dts-allwinner-h616-Enable-HDMI-on-several-boar.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "arm64: dts: allwinner: h616: Enable HDMI on several boards",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-12-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: h616: Enable HDMI on several boards",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-12-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h313-tanix-tx1.dts",
+      "allwinner/sun50i-h616-orangepi-zero.dtsi",
+      "allwinner/sun50i-h616-orangepi-zero2.dts",
+      "allwinner/sun50i-h616-x96-mate.dts",
+      "allwinner/sun50i-h618-orangepi-zero3.dts",
+      "allwinner/sun50i-h618-transpeed-8k618-t.dts",
+      "allwinner/sun50i-h618-yuzukihd-chameleon.dts"
+     ]
+    },
+    {
      "subject": "Sound for H616, H618 Allwinner SOCs",
      "file": "patches.armbian/0701-arm64-dts-sun50i-h616-orangepi-zero-enable-sound.patch",
      "dir": "archive/sunxi-6.18",
@@ -136189,6 +136992,72 @@
      ],
      "files": [
       "allwinner/sun50i-h616-orangepi-zero.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 104/211] arm64: dts: allwinner: h616: Add display pipeline",
+     "file": "0104-arm64-dts-allwinner-h616-Add-display-pipeline.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "arm64: dts: allwinner: h616: Add display pipeline",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: h616: Add display pipeline",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 108/211] arm64: dts: allwinner: h616: Add second Ethernet MAC",
+     "file": "0108-arm64-dts-allwinner-h616-Add-second-Ethernet-MAC.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 139/211] arm64: dts: allwinner: h616: Add display writeback",
+     "file": "0139-arm64-dts-allwinner-h616-Add-display-writeback.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
      ]
     },
     {
@@ -136773,6 +137642,72 @@
    ],
    "patches": [
     {
+     "subject": "[PATCH 104/211] arm64: dts: allwinner: h616: Add display pipeline",
+     "file": "0104-arm64-dts-allwinner-h616-Add-display-pipeline.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "arm64: dts: allwinner: h616: Add display pipeline",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: h616: Add display pipeline",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 108/211] arm64: dts: allwinner: h616: Add second Ethernet MAC",
+     "file": "0108-arm64-dts-allwinner-h616-Add-second-Ethernet-MAC.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 139/211] arm64: dts: allwinner: h616: Add display writeback",
+     "file": "0139-arm64-dts-allwinner-h616-Add-display-writeback.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: sun50i-h616: Add EMAC1 and RMII pins",
      "file": "patches.armbian/0301-arm64-dts-sun50i-h616-add-emac1-rmii-pins.patch",
      "dir": "archive/sunxi-6.18",
@@ -137047,6 +137982,50 @@
      ],
      "files": [
       "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 105/211] arm64: dts: allwinner: h616: Enable HDMI on several boards",
+     "file": "0105-arm64-dts-allwinner-h616-Enable-HDMI-on-several-boar.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "arm64: dts: allwinner: h616: Enable HDMI on several boards",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-12-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: h616: Enable HDMI on several boards",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-12-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h313-tanix-tx1.dts",
+      "allwinner/sun50i-h616-orangepi-zero.dtsi",
+      "allwinner/sun50i-h616-orangepi-zero2.dts",
+      "allwinner/sun50i-h616-x96-mate.dts",
+      "allwinner/sun50i-h618-orangepi-zero3.dts",
+      "allwinner/sun50i-h618-transpeed-8k618-t.dts",
+      "allwinner/sun50i-h618-yuzukihd-chameleon.dts"
      ]
     },
     {
@@ -137318,6 +138297,72 @@
    ],
    "patches": [
     {
+     "subject": "[PATCH 104/211] arm64: dts: allwinner: h616: Add display pipeline",
+     "file": "0104-arm64-dts-allwinner-h616-Add-display-pipeline.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "arm64: dts: allwinner: h616: Add display pipeline",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: h616: Add display pipeline",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 108/211] arm64: dts: allwinner: h616: Add second Ethernet MAC",
+     "file": "0108-arm64-dts-allwinner-h616-Add-second-Ethernet-MAC.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 139/211] arm64: dts: allwinner: h616: Add display writeback",
+     "file": "0139-arm64-dts-allwinner-h616-Add-display-writeback.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: sun50i-h616: Add EMAC1 and RMII pins",
      "file": "patches.armbian/0301-arm64-dts-sun50i-h616-add-emac1-rmii-pins.patch",
      "dir": "archive/sunxi-6.18",
@@ -137592,6 +138637,50 @@
      ],
      "files": [
       "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 105/211] arm64: dts: allwinner: h616: Enable HDMI on several boards",
+     "file": "0105-arm64-dts-allwinner-h616-Enable-HDMI-on-several-boar.patch",
+     "dir": "archive/sun60iw2-7.3",
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "arm64: dts: allwinner: h616: Enable HDMI on several boards",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-12-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: h616: Enable HDMI on several boards",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-12-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h313-tanix-tx1.dts",
+      "allwinner/sun50i-h616-orangepi-zero.dtsi",
+      "allwinner/sun50i-h616-orangepi-zero2.dts",
+      "allwinner/sun50i-h616-x96-mate.dts",
+      "allwinner/sun50i-h618-orangepi-zero3.dts",
+      "allwinner/sun50i-h618-transpeed-8k618-t.dts",
+      "allwinner/sun50i-h618-yuzukihd-chameleon.dts"
      ]
     },
     {
@@ -144298,7 +145387,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mm-innocomm-wb15-evk",
     "boot": {
-     "PASS": 739,
+     "PASS": 754,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -179473,7 +180562,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-tqma8mpql-mba8mpxl",
     "boot": {
-     "PASS": 770,
+     "PASS": 786,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -184879,9 +185968,9 @@
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 2905,
-     "FAIL": 102,
-     "INCONCLUSIVE": 780
+     "PASS": 3146,
+     "FAIL": 117,
+     "INCONCLUSIVE": 783
     }
    }
   },
@@ -207060,7 +208149,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx93-11x11-frdm",
     "boot": {
-     "PASS": 88,
+     "PASS": 105,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -260965,14 +262054,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8390-genio-700-evk",
     "boot": {
-     "PASS": 49,
+     "PASS": 50,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 24591,
+     "PASS": 24755,
      "FAIL": 0,
-     "INCONCLUSIVE": 1650
+     "INCONCLUSIVE": 1661
     }
    }
   },
@@ -262203,9 +263292,9 @@
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 24998,
+     "PASS": 25135,
      "FAIL": 0,
-     "INCONCLUSIVE": 1676
+     "INCONCLUSIVE": 1686
     }
    }
   },
@@ -270108,14 +271197,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs6490-rb3gen2",
     "boot": {
-     "PASS": 157,
+     "PASS": 159,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 94157,
-     "FAIL": 9398,
-     "INCONCLUSIVE": 40093
+     "PASS": 94709,
+     "FAIL": 9455,
+     "INCONCLUSIVE": 40549
     }
    }
   },
@@ -302031,14 +303120,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
     "boot": {
-     "PASS": 451,
+     "PASS": 455,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 23540,
-     "FAIL": 5,
-     "INCONCLUSIVE": 1932
+     "PASS": 23759,
+     "FAIL": 7,
+     "INCONCLUSIVE": 1951
     }
    }
   },
@@ -346220,7 +347309,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3568-rock3a",
     "boot": {
-     "PASS": 783,
+     "PASS": 800,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -357488,14 +358577,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1623,
+     "PASS": 1655,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 23956,
+     "PASS": 24120,
      "FAIL": 0,
-     "INCONCLUSIVE": 1597
+     "INCONCLUSIVE": 1608
     }
    }
   },
@@ -383995,14 +385084,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
     "boot": {
-     "PASS": 1855,
+     "PASS": 1891,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 27261,
+     "PASS": 27425,
      "FAIL": 0,
-     "INCONCLUSIVE": 1829
+     "INCONCLUSIVE": 1840
     }
    }
   },
@@ -416193,14 +417282,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/lemans-evk",
     "boot": {
-     "PASS": 145,
+     "PASS": 147,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 75137,
-     "FAIL": 9783,
-     "INCONCLUSIVE": 37649
+     "PASS": 75970,
+     "FAIL": 9901,
+     "INCONCLUSIVE": 38093
     }
    }
   },
@@ -416584,14 +417673,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs9100-ride",
     "boot": {
-     "PASS": 124,
+     "PASS": 130,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 71187,
-     "FAIL": 8891,
-     "INCONCLUSIVE": 31712
+     "PASS": 75012,
+     "FAIL": 9332,
+     "INCONCLUSIVE": 33484
     }
    }
   },
@@ -423801,26 +424890,6 @@
      ]
     },
     {
-     "subject": "arm64: dts: amlogic: name the meson64-reboot GPIO properties *-gpios",
-     "file": "meson64-reboot-03-dt-gpios-properties.patch",
-     "dir": "archive/meson64-6.18",
-     "status": {
-      "where": "none"
-     },
-     "branches": [
-      "current 6.18",
-      "edge 7.3"
-     ],
-     "files": [
-      "amlogic/meson-g12b-a311d-bananapi-m2s.dts",
-      "amlogic/meson-g12b-bananapi-cm4-cm4io.dts",
-      "amlogic/meson-g12b-bananapi-cm4.dtsi",
-      "amlogic/meson-g12b-bananapi.dtsi",
-      "amlogic/meson-g12b-s922x-bananapi-m2s.dts",
-      "amlogic/meson-sm1-odroid.dtsi"
-     ]
-    },
-    {
      "subject": "arm64: dts: amlogic: point meson64-reboot at the SD regulators",
      "file": "meson64-reboot-04-dt-regulator-supplies.patch",
      "dir": "archive/meson64-6.18",
@@ -424474,26 +425543,6 @@
       "edge 7.3"
      ],
      "files": [
-      "amlogic/meson-sm1-odroid.dtsi"
-     ]
-    },
-    {
-     "subject": "arm64: dts: amlogic: name the meson64-reboot GPIO properties *-gpios",
-     "file": "meson64-reboot-03-dt-gpios-properties.patch",
-     "dir": "archive/meson64-6.18",
-     "status": {
-      "where": "none"
-     },
-     "branches": [
-      "current 6.18",
-      "edge 7.3"
-     ],
-     "files": [
-      "amlogic/meson-g12b-a311d-bananapi-m2s.dts",
-      "amlogic/meson-g12b-bananapi-cm4-cm4io.dts",
-      "amlogic/meson-g12b-bananapi-cm4.dtsi",
-      "amlogic/meson-g12b-bananapi.dtsi",
-      "amlogic/meson-g12b-s922x-bananapi-m2s.dts",
       "amlogic/meson-sm1-odroid.dtsi"
      ]
     },
@@ -427059,14 +428108,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs615-ride",
     "boot": {
-     "PASS": 148,
+     "PASS": 149,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 82601,
-     "FAIL": 7406,
-     "INCONCLUSIVE": 40726
+     "PASS": 83773,
+     "FAIL": 7502,
+     "INCONCLUSIVE": 41160
     }
    }
   },
@@ -428935,7 +429984,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sm8350-hdk",
     "boot": {
-     "PASS": 1119,
+     "PASS": 1137,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -440375,13 +441424,12 @@
    "image": "https://cache.armbian.com/images/272/armsom-sige6.png",
    "branches": {
     "vendor": {
-     "package": null,
-     "kernel": null,
-     "armbian_version": null,
-     "kernel_major_minor": null,
+     "package": "linux-image-vendor-sun60iw2",
+     "kernel": "6.6.98",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.6",
      "mainline_tag": null,
-     "vendor_kernel": true,
-     "note": "no package found in the Armbian apt index"
+     "vendor_kernel": true
     }
    },
    "link": {
@@ -441050,13 +442098,12 @@
    "image": "https://cache.armbian.com/images/272/cubie-a7z.png",
    "branches": {
     "vendor": {
-     "package": null,
-     "kernel": null,
-     "armbian_version": null,
-     "kernel_major_minor": null,
+     "package": "linux-image-vendor-sun60iw2",
+     "kernel": "6.6.98",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.6",
      "mainline_tag": null,
-     "vendor_kernel": true,
-     "note": "no package found in the Armbian apt index"
+     "vendor_kernel": true
     }
    },
    "link": {
@@ -443463,13 +444510,12 @@
    "image": "https://cache.armbian.com/images/272/orangepi4pro.png",
    "branches": {
     "vendor": {
-     "package": null,
-     "kernel": null,
-     "armbian_version": null,
-     "kernel_major_minor": null,
+     "package": "linux-image-vendor-sun60iw2",
+     "kernel": "6.6.98",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.6",
      "mainline_tag": null,
-     "vendor_kernel": true,
-     "note": "no package found in the Armbian apt index"
+     "vendor_kernel": true
     }
    },
    "link": {
@@ -443496,13 +444542,12 @@
    "image": "https://cache.armbian.com/images/272/orangepizero3w.png",
    "branches": {
     "vendor": {
-     "package": null,
-     "kernel": null,
-     "armbian_version": null,
-     "kernel_major_minor": null,
+     "package": "linux-image-vendor-sun60iw2",
+     "kernel": "6.6.98",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.6",
      "mainline_tag": null,
-     "vendor_kernel": true,
-     "note": "no package found in the Armbian apt index"
+     "vendor_kernel": true
     }
    },
    "link": {
@@ -443527,13 +444572,12 @@
    "image": "https://cache.armbian.com/images/272/orangepizero4.png",
    "branches": {
     "vendor": {
-     "package": null,
-     "kernel": null,
-     "armbian_version": null,
-     "kernel_major_minor": null,
+     "package": "linux-image-vendor-sun60iw2",
+     "kernel": "6.6.98",
+     "armbian_version": "26.11.4",
+     "kernel_major_minor": "6.6",
      "mainline_tag": null,
-     "vendor_kernel": true,
-     "note": "no package found in the Armbian apt index"
+     "vendor_kernel": true
     }
    },
    "link": {
@@ -443852,6 +444896,39 @@
     "why": {
      "kind": "own_tree",
      "tree": "rockchip/rk3576-radxa-cm4-io.dtb"
+    }
+   }
+  },
+  {
+   "id": "radxa-cubie-a7a",
+   "name": "Cubie A7A",
+   "vendor": "radxa",
+   "family": "sun60iw2",
+   "overlays": [],
+   "board_overlays": null,
+   "support": "community",
+   "maintainers": [
+    "juanesf"
+   ],
+   "page": "https://armbian.com/boards/radxa-cubie-a7a",
+   "image": "https://cache.armbian.com/images/272/radxa-cubie-a7a.png",
+   "branches": {
+    "edge": {
+     "package": "linux-image-edge-sun60iw2",
+     "kernel": null,
+     "armbian_version": null,
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false,
+     "note": "no package found in the Armbian apt index"
+    }
+   },
+   "link": {
+    "tier": "none",
+    "boot_fdt_file": "allwinner/sun60i-a733-cubie-a7a.dtb",
+    "why": {
+     "kind": "own_tree",
+     "tree": "allwinner/sun60i-a733-cubie-a7a.dtb"
     }
    }
   },

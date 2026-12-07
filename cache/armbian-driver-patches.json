@@ -1,5 +1,5 @@
 {
- "armbian": "4225044",
+ "armbian": "76fde3f",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -9281,29 +9281,29 @@
       "drivers/counter/rockchip-pwm-capture.c"
      ],
      "status": {
-      "date": "2026-04-20",
+      "date": "2026-12-07",
       "latest": {
-       "date": "2026-04-20",
-       "id": 1083345,
-       "url": "https://patchwork.kernel.org/series/1083345/",
-       "version": 5
+       "date": "2026-12-07",
+       "id": 1234322,
+       "url": "https://patchwork.kernel.org/series/1234322/",
+       "version": 6
       },
       "match": "subject",
       "now": {
-       "date": "2026-04-20",
+       "date": "2026-12-07",
        "match": "same",
        "name": "counter: Add rockchip-pwm-capture driver",
        "state": "new",
-       "url": "https://lore.kernel.org/r/20260420-rk3576-pwm-v5-4-ae7cfbbe5427@collabora.com",
-       "version": 5
+       "url": "https://lore.kernel.org/r/20261207123026.2491912-5-damon.ding@rock-chips.com",
+       "version": 6
       },
-      "series": "Add Rockchip RK3576 PWM Support Through MFPWM",
+      "series": "Add support for Rockchip PWMv4",
       "state": "new",
       "subject": "counter: Add rockchip-pwm-capture driver",
-      "url": "https://lore.kernel.org/r/20260420-rk3576-pwm-v5-4-ae7cfbbe5427@collabora.com",
-      "version": 5,
+      "url": "https://lore.kernel.org/r/20261207123026.2491912-5-damon.ding@rock-chips.com",
+      "version": 6,
       "versions": [
-       5
+       6
       ],
       "where": "list"
      },
@@ -12251,29 +12251,29 @@
       "drivers/counter/rockchip-pwm-capture.c"
      ],
      "status": {
-      "date": "2026-04-20",
+      "date": "2026-12-07",
       "latest": {
-       "date": "2026-04-20",
-       "id": 1083345,
-       "url": "https://patchwork.kernel.org/series/1083345/",
-       "version": 5
+       "date": "2026-12-07",
+       "id": 1234322,
+       "url": "https://patchwork.kernel.org/series/1234322/",
+       "version": 6
       },
       "match": "subject",
       "now": {
-       "date": "2026-04-20",
+       "date": "2026-12-07",
        "match": "same",
        "name": "counter: Add rockchip-pwm-capture driver",
        "state": "new",
-       "url": "https://lore.kernel.org/r/20260420-rk3576-pwm-v5-4-ae7cfbbe5427@collabora.com",
-       "version": 5
+       "url": "https://lore.kernel.org/r/20261207123026.2491912-5-damon.ding@rock-chips.com",
+       "version": 6
       },
-      "series": "Add Rockchip RK3576 PWM Support Through MFPWM",
+      "series": "Add support for Rockchip PWMv4",
       "state": "new",
       "subject": "counter: Add rockchip-pwm-capture driver",
-      "url": "https://lore.kernel.org/r/20260420-rk3576-pwm-v5-4-ae7cfbbe5427@collabora.com",
-      "version": 5,
+      "url": "https://lore.kernel.org/r/20261207123026.2491912-5-damon.ding@rock-chips.com",
+      "version": 6,
       "versions": [
-       5
+       6
       ],
       "where": "list"
      },
@@ -15395,6 +15395,2336 @@
    ],
    "vendor": "qcom"
   },
+  "archive/sun60iw2-7.3": {
+   "branches": [
+    "edge"
+   ],
+   "families": [
+    "sun60iw2"
+   ],
+   "kernel": "7.3",
+   "patches": [
+    {
+     "file": "0002-clk-sunxi-ng-sdm-Add-dual-patterns-support.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu_sdm.c",
+      "drivers/clk/sunxi-ng/ccu_sdm.h"
+     ],
+     "status": {
+      "date": "2026-07-11",
+      "latest": {
+       "date": "2026-11-12",
+       "id": 1209157,
+       "url": "https://patchwork.kernel.org/series/1209157/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-12",
+       "match": "subject",
+       "name": "clk: sunxi-ng: sdm: Add dual patterns support",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261112-a733-clk-v7-2-db7c5451ffa2@pigmoral.tech",
+       "version": 7
+      },
+      "series": "clk: sunxi-ng: Add support for Allwinner A733 CCU and PRCM",
+      "state": "new",
+      "subject": "clk: sunxi-ng: sdm: Add dual patterns support",
+      "url": "https://lore.kernel.org/r/20260711-a733-clk-v2-2-974d188cbe0c@pigmoral.tech",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 002/211] clk: sunxi-ng: sdm: Add dual patterns support"
+    },
+    {
+     "file": "0003-clk-sunxi-ng-a733-Add-PRCM-CCU.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/Kconfig",
+      "drivers/clk/sunxi-ng/Makefile",
+      "drivers/clk/sunxi-ng/ccu-sun60i-a733-r.c"
+     ],
+     "new": [
+      "drivers/clk/sunxi-ng/ccu-sun60i-a733-r.c"
+     ],
+     "status": {
+      "how": "file",
+      "tag": "next-20261204",
+      "where": "next"
+     },
+     "subject": "[PATCH 003/211] clk: sunxi-ng: a733: Add PRCM CCU"
+    },
+    {
+     "file": "0004-clk-sunxi-ng-a733-Add-PLL-clocks-support.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/Kconfig",
+      "drivers/clk/sunxi-ng/Makefile",
+      "drivers/clk/sunxi-ng/ccu-sun60i-a733.c"
+     ],
+     "new": [
+      "drivers/clk/sunxi-ng/ccu-sun60i-a733.c"
+     ],
+     "status": {
+      "how": "file",
+      "tag": "next-20261204",
+      "where": "next"
+     },
+     "subject": "[PATCH 004/211] clk: sunxi-ng: a733: Add PLL clocks support"
+    },
+    {
+     "file": "0005-clk-sunxi-ng-a733-Add-bus-clocks-support.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun60i-a733.c"
+     ],
+     "status": {
+      "date": "2026-07-11",
+      "latest": {
+       "date": "2026-11-12",
+       "id": 1209157,
+       "url": "https://patchwork.kernel.org/series/1209157/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-12",
+       "match": "subject",
+       "name": "clk: sunxi-ng: a733: Add bus clocks support",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261112-a733-clk-v7-5-db7c5451ffa2@pigmoral.tech",
+       "version": 7
+      },
+      "series": "clk: sunxi-ng: Add support for Allwinner A733 CCU and PRCM",
+      "state": "new",
+      "subject": "clk: sunxi-ng: a733: Add bus clocks support",
+      "url": "https://lore.kernel.org/r/20260711-a733-clk-v2-5-974d188cbe0c@pigmoral.tech",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 005/211] clk: sunxi-ng: a733: Add bus clocks support"
+    },
+    {
+     "file": "0006-clk-sunxi-ng-a733-Add-mod-clocks-support.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun60i-a733.c"
+     ],
+     "status": {
+      "date": "2026-07-11",
+      "latest": {
+       "date": "2026-11-12",
+       "id": 1209157,
+       "url": "https://patchwork.kernel.org/series/1209157/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-12",
+       "match": "subject",
+       "name": "clk: sunxi-ng: a733: Add mod clocks support",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261112-a733-clk-v7-6-db7c5451ffa2@pigmoral.tech",
+       "version": 7
+      },
+      "series": "clk: sunxi-ng: Add support for Allwinner A733 CCU and PRCM",
+      "state": "new",
+      "subject": "clk: sunxi-ng: a733: Add mod clocks support",
+      "url": "https://lore.kernel.org/r/20260711-a733-clk-v2-6-974d188cbe0c@pigmoral.tech",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 006/211] clk: sunxi-ng: a733: Add mod clocks support"
+    },
+    {
+     "file": "0007-clk-sunxi-ng-a733-Add-bus-clock-gates.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun60i-a733.c"
+     ],
+     "status": {
+      "date": "2026-07-11",
+      "latest": {
+       "date": "2026-11-12",
+       "id": 1209157,
+       "url": "https://patchwork.kernel.org/series/1209157/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-12",
+       "match": "subject",
+       "name": "clk: sunxi-ng: a733: Add bus clock gates",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261112-a733-clk-v7-7-db7c5451ffa2@pigmoral.tech",
+       "version": 7
+      },
+      "series": "clk: sunxi-ng: Add support for Allwinner A733 CCU and PRCM",
+      "state": "new",
+      "subject": "clk: sunxi-ng: a733: Add bus clock gates",
+      "url": "https://lore.kernel.org/r/20260711-a733-clk-v2-7-974d188cbe0c@pigmoral.tech",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 007/211] clk: sunxi-ng: a733: Add bus clock gates"
+    },
+    {
+     "file": "0008-clk-sunxi-ng-a733-Add-reset-lines.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun60i-a733.c"
+     ],
+     "status": {
+      "date": "2026-07-11",
+      "latest": {
+       "date": "2026-11-12",
+       "id": 1209157,
+       "url": "https://patchwork.kernel.org/series/1209157/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-12",
+       "match": "subject",
+       "name": "clk: sunxi-ng: a733: Add reset lines",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261112-a733-clk-v7-8-db7c5451ffa2@pigmoral.tech",
+       "version": 7
+      },
+      "series": "clk: sunxi-ng: Add support for Allwinner A733 CCU and PRCM",
+      "state": "new",
+      "subject": "clk: sunxi-ng: a733: Add reset lines",
+      "url": "https://lore.kernel.org/r/20260711-a733-clk-v2-8-974d188cbe0c@pigmoral.tech",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 008/211] clk: sunxi-ng: a733: Add reset lines"
+    },
+    {
+     "file": "0012-pinctrl-sunxi-rename-SUNXI_PINCTRL_NEW_REG_LAYOUT.patch",
+     "files": [
+      "drivers/pinctrl/sunxi/pinctrl-sun20i-d1.c",
+      "drivers/pinctrl/sunxi/pinctrl-sun55i-a523-r.c",
+      "drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c",
+      "drivers/pinctrl/sunxi/pinctrl-sunxi.c",
+      "drivers/pinctrl/sunxi/pinctrl-sunxi.h"
+     ],
+     "status": {
+      "date": "2026-09-10",
+      "latest": {
+       "date": "2026-09-10",
+       "id": 1162098,
+       "url": "https://patchwork.kernel.org/series/1162098/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-09-10",
+       "match": "same",
+       "name": "pinctrl: sunxi: rename SUNXI_PINCTRL_NEW_REG_LAYOUT",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260910133519.459011-2-andre.przywara@arm.com",
+       "version": 1
+      },
+      "series": "pinctrl: sunxi: Add Allwinner A733 support",
+      "state": "new",
+      "subject": "pinctrl: sunxi: rename SUNXI_PINCTRL_NEW_REG_LAYOUT",
+      "url": "https://lore.kernel.org/r/20260910133519.459011-2-andre.przywara@arm.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 012/211] pinctrl: sunxi: rename SUNXI_PINCTRL_NEW_REG_LAYOUT"
+    },
+    {
+     "file": "0013-pinctrl-sunxi-only-use-PortK-special-handling-on-A52.patch",
+     "files": [
+      "drivers/pinctrl/sunxi/pinctrl-sunxi.c"
+     ],
+     "status": {
+      "date": "2026-09-10",
+      "latest": {
+       "date": "2026-09-10",
+       "id": 1162098,
+       "url": "https://patchwork.kernel.org/series/1162098/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2025-08-21",
+       "match": "same",
+       "name": "pinctrl: sunxi: only use PortK special handling on A523",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20250821004232.8134-4-andre.przywara@arm.com",
+       "version": 1
+      },
+      "series": "pinctrl: sunxi: Add Allwinner A733 support",
+      "state": "new",
+      "subject": "pinctrl: sunxi: only use PortK special handling on A523",
+      "url": "https://lore.kernel.org/r/20260910133519.459011-3-andre.przywara@arm.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 013/211] pinctrl: sunxi: only use PortK special handling on A523"
+    },
+    {
+     "file": "0014-pinctrl-sunxi-refactor-IRQ-register-accessors.patch",
+     "files": [
+      "drivers/pinctrl/sunxi/pinctrl-sunxi.c",
+      "drivers/pinctrl/sunxi/pinctrl-sunxi.h"
+     ],
+     "status": {
+      "date": "2026-09-10",
+      "latest": {
+       "date": "2026-09-10",
+       "id": 1162098,
+       "url": "https://patchwork.kernel.org/series/1162098/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-09-10",
+       "match": "same",
+       "name": "pinctrl: sunxi: refactor IRQ register accessors",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260910133519.459011-4-andre.przywara@arm.com",
+       "version": 1
+      },
+      "series": "pinctrl: sunxi: Add Allwinner A733 support",
+      "state": "new",
+      "subject": "pinctrl: sunxi: refactor IRQ register accessors",
+      "url": "https://lore.kernel.org/r/20260910133519.459011-4-andre.przywara@arm.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 014/211] pinctrl: sunxi: refactor IRQ register accessors"
+    },
+    {
+     "file": "0015-pinctrl-sunxi-support-A733-generation-MMIO-register-.patch",
+     "files": [
+      "drivers/pinctrl/sunxi/pinctrl-sunxi.c",
+      "drivers/pinctrl/sunxi/pinctrl-sunxi.h"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261204",
+      "where": "next"
+     },
+     "subject": "[PATCH 015/211] pinctrl: sunxi: support A733 generation MMIO register layout"
+    },
+    {
+     "file": "0016-pinctrl-sunxi-add-support-for-set-clear-regs.patch",
+     "files": [
+      "drivers/pinctrl/sunxi/pinctrl-sunxi.c",
+      "drivers/pinctrl/sunxi/pinctrl-sunxi.h"
+     ],
+     "status": {
+      "date": "2025-08-21",
+      "latest": {
+       "date": "2025-08-21",
+       "id": 993790,
+       "url": "https://patchwork.kernel.org/series/993790/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-08-21",
+       "match": "same",
+       "name": "pinctrl: sunxi: add support for set/clear regs",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20250821004232.8134-7-andre.przywara@arm.com",
+       "version": 1
+      },
+      "series": "pinctrl: sunxi: Allwinner A733 support",
+      "state": "new",
+      "subject": "pinctrl: sunxi: add support for set/clear regs",
+      "url": "https://lore.kernel.org/r/20250821004232.8134-7-andre.przywara@arm.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 016/211] pinctrl: sunxi: add support for set/clear regs"
+    },
+    {
+     "file": "0018-pinctrl-sunxi-a523-r-add-a733-r-compatible-string.patch",
+     "files": [
+      "drivers/pinctrl/sunxi/pinctrl-sun55i-a523-r.c"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261204",
+      "where": "next"
+     },
+     "subject": "[PATCH 018/211] pinctrl: sunxi: a523-r: add a733-r compatible string"
+    },
+    {
+     "file": "0019-pinctrl-sunxi-Add-support-for-the-Allwinner-A733.patch",
+     "files": [
+      "drivers/pinctrl/sunxi/Kconfig",
+      "drivers/pinctrl/sunxi/Makefile",
+      "drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c"
+     ],
+     "new": [
+      "drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c"
+     ],
+     "status": {
+      "how": "file",
+      "tag": "next-20261204",
+      "where": "next"
+     },
+     "subject": "[PATCH 019/211] pinctrl: sunxi: Add support for the Allwinner A733"
+    },
+    {
+     "file": "0021-pinctrl-sunxi-keep-the-new-disabled-mux-value-for-bo.patch",
+     "files": [
+      "drivers/pinctrl/sunxi/pinctrl-sunxi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 021/211] pinctrl: sunxi: keep the new disabled-mux value for both new layouts"
+    },
+    {
+     "file": "0025-clk-sunxi-ng-a733-mark-the-CPUS-bus-gate-as-critical.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun60i-a733.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 025/211] clk: sunxi-ng: a733: mark the CPUS bus gate as critical"
+    },
+    {
+     "file": "0026-pinctrl-sunxi-fix-EINT-bank-indexing-for-SoCs-with-e.patch",
+     "files": [
+      "drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c",
+      "drivers/pinctrl/sunxi/pinctrl-sunxi.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 026/211] pinctrl: sunxi: fix EINT bank indexing for SoCs with empty leading banks"
+    },
+    {
+     "file": "0028-dmaengine-sun6i-dma-Refactor-to-support-A733-interru.patch",
+     "files": [
+      "drivers/dma/sun6i-dma.c"
+     ],
+     "status": {
+      "date": "2026-08-26",
+      "latest": {
+       "date": "2026-08-26",
+       "id": 1151810,
+       "url": "https://patchwork.kernel.org/series/1151810/",
+       "version": 5
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-08-26",
+       "match": "same",
+       "name": "dmaengine: sun6i-dma: Refactor to support A733 interrupt and register handling",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260826-sun60i-a733-dma-v5-1-abc5229b441e@gmail.com",
+       "version": 5
+      },
+      "series": "dmaengine: sun6i-dma: Add support for Allwinner A733 DMA controller",
+      "state": "new",
+      "subject": "dmaengine: sun6i-dma: Refactor to support A733 interrupt and register handling",
+      "url": "https://lore.kernel.org/r/20260826-sun60i-a733-dma-v4-1-dc2f745f40dc@gmail.com",
+      "version": 4,
+      "versions": [
+       4,
+       5
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 028/211] dmaengine: sun6i-dma: Refactor to support A733 interrupt and register handling"
+    },
+    {
+     "file": "0029-dmaengine-sun6i-dma-Support-variable-address-widths-.patch",
+     "files": [
+      "drivers/dma/sun6i-dma.c"
+     ],
+     "status": {
+      "date": "2026-08-26",
+      "latest": {
+       "date": "2026-08-26",
+       "id": 1151810,
+       "url": "https://patchwork.kernel.org/series/1151810/",
+       "version": 5
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-08-26",
+       "match": "same",
+       "name": "dmaengine: sun6i-dma: Support variable address widths using masks",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260826-sun60i-a733-dma-v5-2-abc5229b441e@gmail.com",
+       "version": 5
+      },
+      "series": "dmaengine: sun6i-dma: Add support for Allwinner A733 DMA controller",
+      "state": "new",
+      "subject": "dmaengine: sun6i-dma: Support variable address widths using masks",
+      "url": "https://lore.kernel.org/r/20260826-sun60i-a733-dma-v5-2-abc5229b441e@gmail.com",
+      "version": 5,
+      "versions": [
+       5
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 029/211] dmaengine: sun6i-dma: Support variable address widths using masks"
+    },
+    {
+     "file": "0030-dmaengine-sun6i-dma-Add-num_channels_per_reg-for-fle.patch",
+     "files": [
+      "drivers/dma/sun6i-dma.c"
+     ],
+     "status": {
+      "date": "2026-08-26",
+      "latest": {
+       "date": "2026-08-26",
+       "id": 1151810,
+       "url": "https://patchwork.kernel.org/series/1151810/",
+       "version": 5
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-08-26",
+       "match": "same",
+       "name": "dmaengine: sun6i-dma: Add num_channels_per_reg for flexible interrupt mapping",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260826-sun60i-a733-dma-v5-3-abc5229b441e@gmail.com",
+       "version": 5
+      },
+      "series": "dmaengine: sun6i-dma: Add support for Allwinner A733 DMA controller",
+      "state": "new",
+      "subject": "dmaengine: sun6i-dma: Add num_channels_per_reg for flexible interrupt mapping",
+      "url": "https://lore.kernel.org/r/20260826-sun60i-a733-dma-v4-3-dc2f745f40dc@gmail.com",
+      "version": 4,
+      "versions": [
+       4,
+       5
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 030/211] dmaengine: sun6i-dma: Add num_channels_per_reg for flexible interrupt mapping"
+    },
+    {
+     "file": "0032-dmaengine-sun6i-dma-Implement-support-for-Allwinner-.patch",
+     "files": [
+      "drivers/dma/sun6i-dma.c"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261204",
+      "where": "next"
+     },
+     "subject": "[PATCH 032/211] dmaengine: sun6i-dma: Implement support for Allwinner A733 DMA controller"
+    },
+    {
+     "file": "0033-mfd-axp20x-Constify-axp313-and-axp717-cells.patch",
+     "files": [
+      "drivers/mfd/axp20x.c"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261204",
+      "where": "next"
+     },
+     "subject": "[PATCH 033/211] mfd: axp20x: Constify axp313 and axp717 cells"
+    },
+    {
+     "file": "0034-mfd-axp20x-i2c-Fix-i2c-instantiation.patch",
+     "files": [
+      "drivers/mfd/axp20x-i2c.c",
+      "drivers/mfd/axp20x-rsb.c",
+      "drivers/mfd/axp20x.c",
+      "include/linux/mfd/axp20x.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 034/211] mfd: axp20x-i2c: Fix i2c instantiation"
+    },
+    {
+     "file": "0036-mfd-axp20x-Add-support-for-AXP318W-PMIC.patch",
+     "files": [
+      "drivers/mfd/axp20x-i2c.c",
+      "drivers/mfd/axp20x.c",
+      "include/linux/mfd/axp20x.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 036/211] mfd: axp20x: Add support for AXP318W PMIC"
+    },
+    {
+     "file": "0037-regulator-axp20x-add-support-for-the-AXP318W.patch",
+     "files": [
+      "drivers/regulator/axp20x-regulator.c",
+      "include/linux/mfd/axp20x.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 037/211] regulator: axp20x: add support for the AXP318W"
+    },
+    {
+     "file": "0039-net-stmmac-Add-support-for-Allwinner-A733-GMAC210.patch",
+     "files": [
+      "drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c"
+     ],
+     "status": {
+      "date": "2026-07-31",
+      "latest": {
+       "date": "2026-09-23",
+       "id": 1172566,
+       "url": "https://patchwork.kernel.org/series/1172566/",
+       "version": 3
+      },
+      "match": "content",
+      "now": null,
+      "series": "net: stmmac: Add support for Allwinner A733 GMAC210",
+      "state": "new",
+      "subject": "net: stmmac: Add support for Allwinner A733 GMAC210",
+      "url": "https://lore.kernel.org/r/20260731-allwinner-a733-gmac-support-v1-2-d0a8732bfa82@baylibre.com",
+      "version": 1,
+      "versions": [
+       1,
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 039/211] net: stmmac: Add support for Allwinner A733 GMAC210"
+    },
+    {
+     "file": "0040-pinctrl-sunxi-a733-fix-the-GPIO-withstand-voltage-en.patch",
+     "files": [
+      "drivers/pinctrl/sunxi/pinctrl-sun55i-a523-r.c",
+      "drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c",
+      "drivers/pinctrl/sunxi/pinctrl-sunxi.c",
+      "drivers/pinctrl/sunxi/pinctrl-sunxi.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 040/211] pinctrl: sunxi: a733: fix the GPIO withstand voltage encoding"
+    },
+    {
+     "file": "0041-clk-sunxi-ng-a733-keep-the-MSI-Lite-bus-clocks-runni.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun60i-a733.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 041/211] clk: sunxi-ng: a733: keep the MSI-Lite bus clocks running"
+    },
+    {
+     "file": "0046-clk-sunxi-ng-a733-keep-the-USB-bus-fabric-clock-runn.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun60i-a733.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 046/211] clk: sunxi-ng: a733: keep the USB bus fabric clock running"
+    },
+    {
+     "file": "0047-clk-sunxi-ng-a733-the-USB-reference-clocks-have-a-ga.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun60i-a733.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 047/211] clk: sunxi-ng: a733: the USB reference clocks have a gate"
+    },
+    {
+     "file": "0049-clk-sunxi-ng-add-the-Allwinner-A733-SerDes-subsystem.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/Kconfig",
+      "drivers/clk/sunxi-ng/Makefile",
+      "drivers/clk/sunxi-ng/ccu-sun60i-a733-serdes.c"
+     ],
+     "new": [
+      "drivers/clk/sunxi-ng/ccu-sun60i-a733-serdes.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 049/211] clk: sunxi-ng: add the Allwinner A733 SerDes subsystem CCU"
+    },
+    {
+     "file": "0051-phy-sun4i-usb-request-the-PHY-resets-shared.patch",
+     "files": [
+      "drivers/phy/allwinner/phy-sun4i-usb.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 051/211] phy: sun4i-usb: request the PHY resets shared"
+    },
+    {
+     "file": "0054-usb-dwc3-of-simple-add-the-Allwinner-A733.patch",
+     "files": [
+      "drivers/usb/dwc3/dwc3-of-simple.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 054/211] usb: dwc3: of-simple: add the Allwinner A733"
+    },
+    {
+     "file": "0058-clk-sunxi-ng-sun60i-a733-serdes-add-the-PCIe-gate-an.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun60i-a733-serdes.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 058/211] clk: sunxi-ng: sun60i-a733-serdes: add the PCIe gate and register a syscon"
+    },
+    {
+     "file": "0060-phy-allwinner-add-the-A733-SerDes-combo-PHY-driver.patch",
+     "files": [
+      "drivers/phy/allwinner/Kconfig",
+      "drivers/phy/allwinner/Makefile",
+      "drivers/phy/allwinner/phy-sun60i-a733-combophy.c"
+     ],
+     "new": [
+      "drivers/phy/allwinner/phy-sun60i-a733-combophy.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 060/211] phy: allwinner: add the A733 SerDes combo PHY driver"
+    },
+    {
+     "file": "0062-PCI-dwc-add-the-Allwinner-A733-host-controller-glue.patch",
+     "files": [
+      "drivers/pci/controller/dwc/Kconfig",
+      "drivers/pci/controller/dwc/Makefile",
+      "drivers/pci/controller/dwc/pcie-sun60i-a733.c"
+     ],
+     "new": [
+      "drivers/pci/controller/dwc/pcie-sun60i-a733.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 062/211] PCI: dwc: add the Allwinner A733 host controller glue"
+    },
+    {
+     "file": "0065-clk-sunxi-ng-a733-feed-the-GPU-bus-gate-from-the-GPU.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun60i-a733.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 065/211] clk: sunxi-ng: a733: feed the GPU bus gate from the GPU AHB gate"
+    },
+    {
+     "file": "0070-clk-sunxi-ng-add-support-for-the-A733-CPU-clock-cont.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/Kconfig",
+      "drivers/clk/sunxi-ng/Makefile",
+      "drivers/clk/sunxi-ng/ccu-sun60i-a733-cpu.c"
+     ],
+     "new": [
+      "drivers/clk/sunxi-ng/ccu-sun60i-a733-cpu.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 070/211] clk: sunxi-ng: add support for the A733 CPU clock controller"
+    },
+    {
+     "file": "0073-cpufreq-sun50i-add-support-for-the-Allwinner-A733.patch",
+     "files": [
+      "drivers/cpufreq/cpufreq-dt-platdev.c",
+      "drivers/cpufreq/sun50i-cpufreq-nvmem.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 073/211] cpufreq: sun50i: add support for the Allwinner A733"
+    },
+    {
+     "file": "0078-mmc-sunxi-Use-readl_poll_timeout.patch",
+     "files": [
+      "drivers/mmc/host/sunxi-mmc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 078/211] mmc: sunxi: Use readl_poll_timeout()"
+    },
+    {
+     "file": "0079-mmc-sunxi-Name-cleared-IDMA-status-bits.patch",
+     "files": [
+      "drivers/mmc/host/sunxi-mmc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 079/211] mmc: sunxi: Name cleared IDMA status bits"
+    },
+    {
+     "file": "0080-mmc-sunxi-Propagate-clock-phase-errors.patch",
+     "files": [
+      "drivers/mmc/host/sunxi-mmc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 080/211] mmc: sunxi: Propagate clock phase errors"
+    },
+    {
+     "file": "0081-mmc-sunxi-Double-the-module-clock-for-UHS-DDR50.patch",
+     "files": [
+      "drivers/mmc/host/sunxi-mmc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 081/211] mmc: sunxi: Double the module clock for UHS DDR50"
+    },
+    {
+     "file": "0082-mmc-sunxi-Add-A523-clock-phases.patch",
+     "files": [
+      "drivers/mmc/host/sunxi-mmc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 082/211] mmc: sunxi: Add A523 clock phases"
+    },
+    {
+     "file": "0083-mmc-sunxi-Add-A523-delay-chain-tuning.patch",
+     "files": [
+      "drivers/mmc/host/sunxi-mmc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 083/211] mmc: sunxi: Add A523 delay-chain tuning"
+    },
+    {
+     "file": "0087-thermal-drivers-sun8i-add-support-for-the-Allwinner-.patch",
+     "files": [
+      "drivers/thermal/sun8i_thermal.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 087/211] thermal/drivers/sun8i: add support for the Allwinner A733"
+    },
+    {
+     "file": "0090-clk-sunxi-ng-de2-Fix-Display-Engine-3.3-definitions.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun8i-de2.c"
+     ],
+     "status": {
+      "date": "2026-05-09",
+      "latest": {
+       "date": "2026-11-19",
+       "id": 1216487,
+       "url": "https://patchwork.kernel.org/series/1216487/",
+       "version": 4
+      },
+      "match": "content",
+      "now": null,
+      "series": "drm/sun4i: update DE33 support",
+      "state": "new",
+      "subject": "clk: sunxi-ng: de2: Fix Display Engine 3.3 definitions",
+      "url": "https://lore.kernel.org/r/20260509190015.79086-2-jernej.skrabec@siol.net",
+      "version": 2,
+      "versions": [
+       2,
+       3
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 090/211] clk: sunxi-ng: de2: Fix Display Engine 3.3 definitions"
+    },
+    {
+     "file": "0091-clk-sunxi-ng-de2-Export-register-regmap-for-DE33.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun8i-de2.c"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261204",
+      "where": "next"
+     },
+     "subject": "[PATCH 091/211] clk: sunxi-ng: de2: Export register regmap for DE33"
+    },
+    {
+     "file": "0092-drm-sun4i-Add-support-for-DE33-CSC.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_csc.c",
+      "drivers/gpu/drm/sun4i/sun8i_csc.h"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261204",
+      "where": "next"
+     },
+     "subject": "[PATCH 092/211] drm/sun4i: Add support for DE33 CSC"
+    },
+    {
+     "file": "0093-drm-sun4i-vi_layer-Limit-formats-for-DE33.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_vi_layer.c"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261204",
+      "where": "next"
+     },
+     "subject": "[PATCH 093/211] drm/sun4i: vi_layer: Limit formats for DE33"
+    },
+    {
+     "file": "0095-drm-sun4i-Add-DE33-shared-plane-driver.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/Makefile",
+      "drivers/gpu/drm/sun4i/sun50i_planes.c",
+      "drivers/gpu/drm/sun4i/sun50i_planes.h"
+     ],
+     "new": [
+      "drivers/gpu/drm/sun4i/sun50i_planes.c",
+      "drivers/gpu/drm/sun4i/sun50i_planes.h"
+     ],
+     "status": {
+      "how": "file",
+      "tag": "next-20261204",
+      "where": "next"
+     },
+     "subject": "[PATCH 095/211] drm/sun4i: Add DE33 shared plane driver"
+    },
+    {
+     "file": "0097-drm-sun4i-Switch-DE33-to-split-plane-bindings.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.h"
+     ],
+     "status": {
+      "date": "2026-11-19",
+      "latest": {
+       "date": "2026-11-19",
+       "id": 1216487,
+       "url": "https://patchwork.kernel.org/series/1216487/",
+       "version": 4
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-19",
+       "match": "same",
+       "name": "drm/sun4i: Switch DE33 to split plane bindings",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261119175437.2520400-6-jernej.skrabec@gmail.com",
+       "version": 4
+      },
+      "series": "drm/sun4i: update DE33 support",
+      "state": "new",
+      "subject": "drm/sun4i: Switch DE33 to split plane bindings",
+      "url": "https://lore.kernel.org/r/20261119175437.2520400-6-jernej.skrabec@gmail.com",
+      "version": 4,
+      "versions": [
+       4
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 097/211] drm/sun4i: Switch DE33 to split plane bindings"
+    },
+    {
+     "file": "0099-drm-sun4i-Add-support-for-H616-TCON-TOP.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_tcon_top.c"
+     ],
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "drm/sun4i: Add support for H616 TCON TOP",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-4-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "drm/sun4i: Add support for H616 TCON TOP",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-4-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 099/211] drm/sun4i: Add support for H616 TCON TOP"
+    },
+    {
+     "file": "0100-drm-sun4i-tcon-Add-support-for-R40-LCD.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_tcon.c"
+     ],
+     "status": {
+      "date": "2025-02-16",
+      "latest": {
+       "date": "2025-07-20",
+       "id": 984067,
+       "url": "https://patchwork.kernel.org/series/984067/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2025-07-20",
+       "match": "content",
+       "name": "drm/sun4i: tcon: add support for R40",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20250720085047.5340-8-ryan@testtoast.com",
+       "version": 2
+      },
+      "series": "arm64: dts: allwinner: h616: add LCD timing controller and display engine support",
+      "state": "new",
+      "subject": "drm/sun4i: tcon: Add support for R40 LCD",
+      "url": "https://lore.kernel.org/r/20250216092827.15444-5-ryan@testtoast.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 100/211] drm/sun4i: tcon: Add support for R40 LCD"
+    },
+    {
+     "file": "0101-drm-sun4i-Add-H616-TCON-TV-support.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_tcon.c",
+      "drivers/gpu/drm/sun4i/sun4i_tcon.h"
+     ],
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "drm/sun4i: Add H616 TCON TV support",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-8-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "drm/sun4i: Add H616 TCON TV support",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-8-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 101/211] drm/sun4i: Add H616 TCON TV support"
+    },
+    {
+     "file": "0102-drm-sun4i-Add-support-for-H616-HDMI-PHY.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_hdmi_phy.c"
+     ],
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "drm/sun4i: Add support for H616 HDMI PHY",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-9-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "drm/sun4i: Add support for H616 HDMI PHY",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-9-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 102/211] drm/sun4i: Add support for H616 HDMI PHY"
+    },
+    {
+     "file": "0103-drm-sun4i-Add-compatible-for-H616-display-engine.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_drv.c"
+     ],
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "drm/sun4i: Add compatible for H616 display engine",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-10-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "drm/sun4i: Add compatible for H616 display engine",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-10-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 103/211] drm/sun4i: Add compatible for H616 display engine"
+    },
+    {
+     "file": "0107-net-stmmac-dwmac-sun8i-Add-support-for-H616-EMAC1.patch",
+     "files": [
+      "drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 107/211] net: stmmac: dwmac-sun8i: Add support for H616 EMAC1"
+    },
+    {
+     "file": "0111-drm-sun4i-scaler-Use-bulk-writes-for-coefficients.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_ui_scaler.c",
+      "drivers/gpu/drm/sun4i/sun8i_vi_scaler.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 111/211] drm/sun4i: scaler: Use bulk writes for coefficients"
+    },
+    {
+     "file": "0112-drm-sun4i-scaler-Refactor-coefficient-offset-calcula.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_ui_scaler.c",
+      "drivers/gpu/drm/sun4i/sun8i_vi_scaler.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 112/211] drm/sun4i: scaler: Refactor coefficient offset calculation"
+    },
+    {
+     "file": "0113-drm-sun4i-mixer-Configure-YUV-scanline-limits-per-ch.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun50i_planes.c",
+      "drivers/gpu/drm/sun4i/sun50i_planes.h",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.h",
+      "drivers/gpu/drm/sun4i/sun8i_vi_layer.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 113/211] drm/sun4i: mixer: Configure YUV scanline limits per channel"
+    },
+    {
+     "file": "0114-drm-sun4i-mixer-Add-RGB-scanline-sizes.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun50i_planes.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.h",
+      "drivers/gpu/drm/sun4i/sun8i_vi_layer.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 114/211] drm/sun4i: mixer: Add RGB scanline sizes"
+    },
+    {
+     "file": "0115-drm-sun4i-mixer-Describe-scaler-types-per-channel.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun50i_planes.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.h",
+      "drivers/gpu/drm/sun4i/sun8i_ui_layer.c",
+      "drivers/gpu/drm/sun4i/sun8i_vi_layer.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 115/211] drm/sun4i: mixer: Describe scaler types per channel"
+    },
+    {
+     "file": "0116-drm-sun4i-vi-scaler-Add-edge-detection-support.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun50i_planes.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.h",
+      "drivers/gpu/drm/sun4i/sun8i_vi_scaler.c",
+      "drivers/gpu/drm/sun4i/sun8i_vi_scaler.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 116/211] drm/sun4i: vi scaler: Add edge-detection support"
+    },
+    {
+     "file": "0117-drm-sun4i-vi-scaler-Add-support-for-VSU8-type.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_vi_scaler.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 117/211] drm/sun4i: vi scaler: Add support for VSU8 type"
+    },
+    {
+     "file": "0118-drm-sun4i-mixer-Remove-read-modify-write-operations.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 118/211] drm/sun4i: mixer: Remove read-modify-write operations"
+    },
+    {
+     "file": "0119-drm-sun4i-csc-Move-DE3-enable-control-to-the-mixer.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_csc.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 119/211] drm/sun4i: csc: Move DE3 enable control to the mixer"
+    },
+    {
+     "file": "0120-drm-sun4i-mixer-Simplify-initialization.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 120/211] drm/sun4i: mixer: Simplify initialization"
+    },
+    {
+     "file": "0121-drm-sun4i-Add-register-shadow-helper.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/Makefile",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.h",
+      "drivers/gpu/drm/sun4i/sun8i_rdma.c",
+      "drivers/gpu/drm/sun4i/sun8i_rdma.h"
+     ],
+     "new": [
+      "drivers/gpu/drm/sun4i/sun8i_rdma.c",
+      "drivers/gpu/drm/sun4i/sun8i_rdma.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 121/211] drm/sun4i: Add register shadow helper"
+    },
+    {
+     "file": "0122-drm-sun4i-Convert-VI-planes-to-register-shadows.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun50i_planes.c",
+      "drivers/gpu/drm/sun4i/sun50i_planes.h",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.h",
+      "drivers/gpu/drm/sun4i/sun8i_vi_layer.c",
+      "drivers/gpu/drm/sun4i/sun8i_vi_layer.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 122/211] drm/sun4i: Convert VI planes to register shadows"
+    },
+    {
+     "file": "0123-drm-sun4i-Convert-UI-planes-to-register-shadows.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun50i_planes.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c",
+      "drivers/gpu/drm/sun4i/sun8i_ui_layer.c",
+      "drivers/gpu/drm/sun4i/sun8i_ui_layer.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 123/211] drm/sun4i: Convert UI planes to register shadows"
+    },
+    {
+     "file": "0124-drm-sun4i-Convert-VI-processing-blocks-to-register-s.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_csc.c",
+      "drivers/gpu/drm/sun4i/sun8i_csc.h",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.h",
+      "drivers/gpu/drm/sun4i/sun8i_vi_layer.c",
+      "drivers/gpu/drm/sun4i/sun8i_vi_scaler.c",
+      "drivers/gpu/drm/sun4i/sun8i_vi_scaler.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 124/211] drm/sun4i: Convert VI processing blocks to register shadows"
+    },
+    {
+     "file": "0125-drm-sun4i-Convert-UI-scalers-to-register-shadows.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_ui_layer.c",
+      "drivers/gpu/drm/sun4i/sun8i_ui_scaler.c",
+      "drivers/gpu/drm/sun4i/sun8i_ui_scaler.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 125/211] drm/sun4i: Convert UI scalers to register shadows"
+    },
+    {
+     "file": "0126-drm-sun4i-Drop-layer-regmap-plumbing.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun50i_planes.c",
+      "drivers/gpu/drm/sun4i/sun50i_planes.h",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.h",
+      "drivers/gpu/drm/sun4i/sun8i_ui_layer.c",
+      "drivers/gpu/drm/sun4i/sun8i_ui_layer.h",
+      "drivers/gpu/drm/sun4i/sun8i_vi_layer.c",
+      "drivers/gpu/drm/sun4i/sun8i_vi_layer.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 126/211] drm/sun4i: Drop layer regmap plumbing"
+    },
+    {
+     "file": "0127-drm-sun4i-Add-hardware-RCQ-submission-for-DE33.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_csc.c",
+      "drivers/gpu/drm/sun4i/sun8i_csc.h",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.h",
+      "drivers/gpu/drm/sun4i/sun8i_rdma.c",
+      "drivers/gpu/drm/sun4i/sun8i_rdma.h",
+      "drivers/gpu/drm/sun4i/sun8i_ui_layer.c",
+      "drivers/gpu/drm/sun4i/sun8i_ui_scaler.c",
+      "drivers/gpu/drm/sun4i/sun8i_ui_scaler.h",
+      "drivers/gpu/drm/sun4i/sun8i_vi_layer.c",
+      "drivers/gpu/drm/sun4i/sun8i_vi_scaler.c",
+      "drivers/gpu/drm/sun4i/sun8i_vi_scaler.h",
+      "drivers/gpu/drm/sun4i/sunxi_engine.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 127/211] drm/sun4i: Add hardware RCQ submission for DE33"
+    },
+    {
+     "file": "0128-drm-sun4i-Drop-mixer-regmaps.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 128/211] drm/sun4i: Drop mixer regmaps"
+    },
+    {
+     "file": "0129-drm-sun4i-Enable-DE33-plane-scalers.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun50i_planes.c",
+      "drivers/gpu/drm/sun4i/sun8i_vi_layer.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 129/211] drm/sun4i: Enable DE33 plane scalers"
+    },
+    {
+     "file": "0130-drm-sun4i-Use-layer-alpha-for-VI-formats-without-pix.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_vi_layer.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 130/211] drm/sun4i: Use layer alpha for VI formats without pixel alpha"
+    },
+    {
+     "file": "0131-drm-sun4i-de3-Add-XRGB2101010-support.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c",
+      "drivers/gpu/drm/sun4i/sun8i_vi_layer.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 131/211] drm/sun4i: de3: Add XRGB2101010 support"
+    },
+    {
+     "file": "0133-drm-sun4i-Add-DE3-writeback-support.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/Makefile",
+      "drivers/gpu/drm/sun4i/sun4i_drv.c",
+      "drivers/gpu/drm/sun4i/sun4i_framebuffer.c",
+      "drivers/gpu/drm/sun4i/sun50i_wb.c"
+     ],
+     "new": [
+      "drivers/gpu/drm/sun4i/sun50i_wb.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 133/211] drm/sun4i: Add DE3 writeback support"
+    },
+    {
+     "file": "0136-clk-sunxi-ng-de2-Allow-H616-writeback-routing-regist.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun8i-de2.c",
+      "drivers/gpu/drm/sun4i/sun4i_drv.c",
+      "drivers/gpu/drm/sun4i/sun50i_wb.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 136/211] clk: sunxi-ng: de2: Allow H616 writeback routing register access"
+    },
+    {
+     "file": "0137-iommu-sun50i-Support-DRAM-above-4-GiB.patch",
+     "files": [
+      "drivers/iommu/sun50i-iommu.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 137/211] iommu: sun50i: Support DRAM above 4 GiB"
+    },
+    {
+     "file": "0138-drm-sun4i-Share-the-DE33-DMA-address-space.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun50i_planes.c",
+      "drivers/gpu/drm/sun4i/sun50i_wb.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 138/211] drm/sun4i: Share the DE33 DMA address space"
+    },
+    {
+     "file": "0140-drm-sun4i-Add-DE33-AYUV-plane-support.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c",
+      "drivers/gpu/drm/sun4i/sun8i_vi_layer.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 140/211] drm/sun4i: Add DE33 AYUV plane support"
+    },
+    {
+     "file": "0141-drm-sun4i-Use-layer-alpha-for-XRGB-UI-planes.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_ui_layer.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 141/211] drm/sun4i: Use layer alpha for XRGB UI planes"
+    },
+    {
+     "file": "0142-drm-sun4i-Align-VI-buffer-addresses-for-subsampled-f.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_vi_layer.c"
+     ],
+     "status": {
+      "date": "2026-09-08",
+      "latest": {
+       "date": "2026-09-08",
+       "id": 1160137,
+       "url": "https://patchwork.kernel.org/series/1160137/",
+       "version": 2
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-09-08",
+       "match": "same",
+       "name": "drm/sun4i: Align VI buffer addresses for subsampled formats",
+       "state": "superseded",
+       "url": "https://lore.kernel.org/r/20260908050229.754977-1-wenst@chromium.org",
+       "version": 2
+      },
+      "series": "[v2] drm/sun4i: Align VI buffer addresses for subsampled formats",
+      "state": "superseded",
+      "subject": "drm/sun4i: Align VI buffer addresses for subsampled formats",
+      "url": "https://lore.kernel.org/r/20260908050229.754977-1-wenst@chromium.org",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 142/211] drm/sun4i: Align VI buffer addresses for subsampled formats"
+    },
+    {
+     "file": "0143-drm-gem-Validate-AFBC-framebuffer-size-with-its-spar.patch",
+     "files": [
+      "drivers/gpu/drm/drm_gem_framebuffer_helper.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 143/211] drm/gem: Validate AFBC framebuffer size with its sparse layout"
+    },
+    {
+     "file": "0144-drm-gem-Use-effective-Y210-bpp-for-AFBC.patch",
+     "files": [
+      "drivers/gpu/drm/drm_gem_framebuffer_helper.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 144/211] drm/gem: Use effective Y210 bpp for AFBC"
+    },
+    {
+     "file": "0145-drm-sun4i-Allocate-AFBC-framebuffer-metadata.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_framebuffer.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 145/211] drm/sun4i: Allocate AFBC framebuffer metadata"
+    },
+    {
+     "file": "0146-drm-sun4i-Add-AFBC-decompressor-register-support.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/Makefile",
+      "drivers/gpu/drm/sun4i/sun50i_afbc.c",
+      "drivers/gpu/drm/sun4i/sun50i_afbc.h",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.h"
+     ],
+     "new": [
+      "drivers/gpu/drm/sun4i/sun50i_afbc.c",
+      "drivers/gpu/drm/sun4i/sun50i_afbc.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 146/211] drm/sun4i: Add AFBC decompressor register support"
+    },
+    {
+     "file": "0147-drm-sun4i-Add-AFBC-support-to-VI-planes.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_ui_layer.c",
+      "drivers/gpu/drm/sun4i/sun8i_vi_layer.c",
+      "drivers/gpu/drm/sun4i/sun8i_vi_scaler.c",
+      "drivers/gpu/drm/sun4i/sun8i_vi_scaler.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 147/211] drm/sun4i: Add AFBC support to VI planes"
+    },
+    {
+     "file": "0148-drm-sun4i-Enable-AFBC-on-H6.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 148/211] drm/sun4i: Enable AFBC on H6"
+    },
+    {
+     "file": "0149-drm-sun4i-Enable-AFBC-on-H616.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun50i_planes.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 149/211] drm/sun4i: Enable AFBC on H616"
+    },
+    {
+     "file": "0150-drm-sun4i-Handle-page-flips-without-TCON-vblank.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_crtc.c",
+      "drivers/gpu/drm/sun4i/sun4i_crtc.h",
+      "drivers/gpu/drm/sun4i/sun4i_tcon.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 150/211] drm/sun4i: Handle page flips without TCON vblank"
+    },
+    {
+     "file": "0151-drm-sun4i-Disable-planes-when-their-CRTC-gets-disabl.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_crtc.c",
+      "drivers/gpu/drm/sun4i/sun8i_ui_layer.c",
+      "drivers/gpu/drm/sun4i/sun8i_vi_layer.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 151/211] drm/sun4i: Disable planes when their CRTC gets disabled"
+    },
+    {
+     "file": "0152-drm-sun4i-Add-self-timed-DE33-writeback.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_crtc.c",
+      "drivers/gpu/drm/sun4i/sun50i_wb.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 152/211] drm/sun4i: Add self-timed DE33 writeback"
+    },
+    {
+     "file": "0153-drm-sun4i-Use-UI-scale-mode-for-packed-YUV-4-2-2.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_vi_scaler.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 153/211] drm/sun4i: Use UI scale mode for packed YUV 4:2:2"
+    },
+    {
+     "file": "0154-iommu-sun50i-Rate-limit-page-fault-messages.patch",
+     "files": [
+      "drivers/iommu/sun50i-iommu.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 154/211] iommu: sun50i: Rate-limit page fault messages"
+    },
+    {
+     "file": "0155-drm-bridge-dw-hdmi-Select-PHY-configuration-by-TMDS-.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 155/211] drm/bridge: dw-hdmi: Select PHY configuration by TMDS clock"
+    },
+    {
+     "file": "0156-drm-sun4i-dw-hdmi-Take-part-in-bus-format-negotiatio.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c",
+      "drivers/gpu/drm/sun4i/sun8i_dw_hdmi.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 156/211] drm/sun4i: dw-hdmi: Take part in bus format negotiation"
+    },
+    {
+     "file": "0157-drm-sun4i-Track-display-engine-output-format-and-enc.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_crtc.c",
+      "drivers/gpu/drm/sun4i/sun4i_crtc.h",
+      "drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c",
+      "drivers/gpu/drm/sun4i/sunxi_engine.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 157/211] drm/sun4i: Track display engine output format and encoding in CRTC state"
+    },
+    {
+     "file": "0158-drm-sun4i-de3-Make-channel-CSC-aware-of-the-output-f.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_csc.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.h",
+      "drivers/gpu/drm/sun4i/sun8i_ui_layer.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 158/211] drm/sun4i: de3: Make channel CSC aware of the output format and encoding"
+    },
+    {
+     "file": "0159-drm-bridge-dw-hdmi-Support-Colorspace-property-for-A.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 159/211] drm/bridge: dw-hdmi: Support Colorspace property for AVI colorimetry"
+    },
+    {
+     "file": "0160-drm-sun4i-dw-hdmi-Select-CSC-encoding-from-negotiate.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 160/211] drm/sun4i: dw-hdmi: Select CSC encoding from negotiated colorimetry"
+    },
+    {
+     "file": "0161-drm-sun4i-tcon-Halve-horizontal-timings-for-YUV-4-2-.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_tcon.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 161/211] drm/sun4i: tcon: Halve horizontal timings for YUV 4:2:0 output"
+    },
+    {
+     "file": "0162-drm-sun4i-wb-Handle-YUV-blender-output.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_framebuffer.c",
+      "drivers/gpu/drm/sun4i/sun50i_wb.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 162/211] drm/sun4i: wb: Handle YUV blender output"
+    },
+    {
+     "file": "0163-drm-sun4i-de3-Add-formatter-block-support.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/Makefile",
+      "drivers/gpu/drm/sun4i/sun50i_fmt.c",
+      "drivers/gpu/drm/sun4i/sun50i_fmt.h",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.h"
+     ],
+     "new": [
+      "drivers/gpu/drm/sun4i/sun50i_fmt.c",
+      "drivers/gpu/drm/sun4i/sun50i_fmt.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 163/211] drm/sun4i: de3: Add formatter block support"
+    },
+    {
+     "file": "0164-drm-sun4i-dw-hdmi-Enable-YUV-4-2-0-output-on-H6-and-.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c",
+      "drivers/gpu/drm/sun4i/sun8i_dw_hdmi.h",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c",
+      "drivers/gpu/drm/sun4i/sunxi_engine.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 164/211] drm/sun4i: dw-hdmi: Enable YUV 4:2:0 output on H6 and H616"
+    },
+    {
+     "file": "0165-drm-bridge-dw-hdmi-Select-PHY-resource-entry-by-outp.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 165/211] drm/bridge: dw-hdmi: Select PHY resource entry by output color depth"
+    },
+    {
+     "file": "0166-drm-atomic-helper-Restore-max_bpc-default-on-connect.patch",
+     "files": [
+      "drivers/gpu/drm/drm_atomic_state_helper.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 166/211] drm/atomic-helper: Restore max_bpc default on connector reset"
+    },
+    {
+     "file": "0167-drm-sun4i-de3-Fix-formatter-clamp-values.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun50i_fmt.c",
+      "drivers/gpu/drm/sun4i/sun50i_fmt.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 167/211] drm/sun4i: de3: Fix formatter clamp values"
+    },
+    {
+     "file": "0168-drm-sun4i-dw-hdmi-Enable-10-bit-YUV-4-2-0-output-on-.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_tcon.c",
+      "drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 168/211] drm/sun4i: dw-hdmi: Enable 10-bit YUV 4:2:0 output on H6 and H616"
+    },
+    {
+     "file": "0169-drm-bridge-dw-hdmi-Use-distinct-video-mapping-code-f.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c",
+      "drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c",
+      "include/drm/bridge/dw_hdmi.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 169/211] drm/bridge: dw-hdmi: Use distinct video mapping code for YUV 4:4:4"
+    },
+    {
+     "file": "0170-drm-bridge-dw-hdmi-Signal-AVMUTE-around-mode-changes.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c",
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 170/211] drm/bridge: dw-hdmi: Signal AVMUTE around mode changes"
+    },
+    {
+     "file": "0171-drm-bridge-dw-hdmi-Re-assert-PHY-clock-select-at-max.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c",
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.h",
+      "drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c",
+      "include/drm/bridge/dw_hdmi.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 171/211] drm/bridge: dw-hdmi: Re-assert PHY clock select at max TMDS rate"
+    },
+    {
+     "file": "0172-drm-sun4i-Add-A733-display-engine-support.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun50i_planes.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 172/211] drm/sun4i: Add A733 display engine support"
+    },
+    {
+     "file": "0175-clk-sunxi-ng-a733-keep-the-display-fabric-clocks-run.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun60i-a733.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 175/211] clk: sunxi-ng: a733: keep the display fabric clocks running"
+    },
+    {
+     "file": "0176-drm-sun4i-dw-hdmi-Follow-the-current-bridge-and-enco.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 176/211] drm/sun4i: dw-hdmi: Follow the current bridge and encoder API"
+    },
+    {
+     "file": "0177-drm-sun4i-Export-the-page-flip-completion-helper.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_crtc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 177/211] drm/sun4i: Export the page flip completion helper"
+    },
+    {
+     "file": "0179-clk-sunxi-ng-de2-Add-A733-display-clocks.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun8i-de2.c",
+      "drivers/gpu/drm/sun4i/sun4i_drv.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 179/211] clk: sunxi-ng: de2: Add A733 display clocks"
+    },
+    {
+     "file": "0180-drm-sun4i-de33-Describe-the-routing-registers-per-So.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun8i-de2.c",
+      "drivers/gpu/drm/sun4i/sun50i_planes.c",
+      "drivers/gpu/drm/sun4i/sun50i_planes.h",
+      "drivers/gpu/drm/sun4i/sun50i_wb.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 180/211] drm/sun4i: de33: Describe the routing registers per SoC"
+    },
+    {
+     "file": "0181-drm-sun4i-de33-Let-the-display-queue-carry-the-write.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun8i-de2.c",
+      "drivers/gpu/drm/sun4i/sun50i_wb.c",
+      "drivers/gpu/drm/sun4i/sun8i_rdma.c",
+      "drivers/gpu/drm/sun4i/sun8i_rdma.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 181/211] drm/sun4i: de33: Let the display queue carry the writeback"
+    },
+    {
+     "file": "0182-clk-sunxi-ng-sun60i-a733-Keep-the-video-output-regis.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun60i-a733.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 182/211] clk: sunxi-ng: sun60i-a733: Keep the video output register bus running"
+    },
+    {
+     "file": "0183-drm-sun4i-tcon-top-Add-A733-support.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_tcon_top.c",
+      "drivers/gpu/drm/sun4i/sun8i_tcon_top.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 183/211] drm/sun4i: tcon-top: Add A733 support"
+    },
+    {
+     "file": "0184-drm-sun4i-hdmi-phy-Add-the-A733-HDMI-PHY.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_hdmi_phy.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 184/211] drm/sun4i: hdmi-phy: Add the A733 HDMI PHY"
+    },
+    {
+     "file": "0185-drm-sun4i-dw-hdmi-Add-A733-support.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 185/211] drm/sun4i: dw-hdmi: Add A733 support"
+    },
+    {
+     "file": "0188-soc-sunxi-sram-Expose-the-HDMI-resistance-calibratio.patch",
+     "files": [
+      "drivers/soc/sunxi/sunxi_sram.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 188/211] soc: sunxi: sram: Expose the HDMI resistance calibration on the A733"
+    },
+    {
+     "file": "0189-drm-sun4i-hdmi-phy-Calibrate-the-A733-transmit-resis.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_dw_hdmi.h",
+      "drivers/gpu/drm/sun4i/sun8i_hdmi_phy.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 189/211] drm/sun4i: hdmi-phy: Calibrate the A733 transmit resistance"
+    },
+    {
+     "file": "0194-drm-bridge-synopsys-dw-hdmi-Export-the-SVSRET-helper.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c",
+      "include/drm/bridge/dw_hdmi.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 194/211] drm/bridge: synopsys: dw-hdmi: Export the SVSRET helper"
+    },
+    {
+     "file": "0195-drm-sun4i-hdmi-phy-Drive-the-A733-transmit-clock-fro.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_dw_hdmi.h",
+      "drivers/gpu/drm/sun4i/sun8i_hdmi_phy.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 195/211] drm/sun4i: hdmi-phy: Drive the A733 transmit clock from the wrapper PLL"
+    },
+    {
+     "file": "0196-drm-sun4i-tcon-top-Clock-the-A733-TCON-TV-from-the-H.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_tcon_top.c",
+      "drivers/gpu/drm/sun4i/sun8i_tcon_top.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 196/211] drm/sun4i: tcon-top: Clock the A733 TCON TV from the HDMI PHY"
+    },
+    {
+     "file": "0197-drm-sun4i-hdmi-phy-Hand-out-the-A733-PLL-as-a-clock.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_dw_hdmi.h",
+      "drivers/gpu/drm/sun4i/sun8i_hdmi_phy.c",
+      "drivers/gpu/drm/sun4i/sun8i_hdmi_phy_clk.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 197/211] drm/sun4i: hdmi-phy: Hand out the A733 PLL as a clock"
+    },
+    {
+     "file": "0201-drm-imagination-Mark-BXM-4-64-MC1-36.56.104.183-as-s.patch",
+     "files": [
+      "drivers/gpu/drm/imagination/pvr_device.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 201/211] drm/imagination: Mark BXM-4-64 MC1 36.56.104.183 as supported"
+    },
+    {
+     "file": "0203-clk-sunxi-ng-sun60i-a733-Let-the-GPU-clock-retune-it.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun60i-a733.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 203/211] clk: sunxi-ng: sun60i-a733: Let the GPU clock retune its PLL"
+    },
+    {
+     "file": "0206-drm-imagination-Add-frequency-scaling.patch",
+     "files": [
+      "drivers/gpu/drm/imagination/Kconfig",
+      "drivers/gpu/drm/imagination/Makefile",
+      "drivers/gpu/drm/imagination/pvr_devfreq.c",
+      "drivers/gpu/drm/imagination/pvr_devfreq.h",
+      "drivers/gpu/drm/imagination/pvr_device.h",
+      "drivers/gpu/drm/imagination/pvr_drv.c",
+      "drivers/gpu/drm/imagination/pvr_job.h",
+      "drivers/gpu/drm/imagination/pvr_power.c"
+     ],
+     "new": [
+      "drivers/gpu/drm/imagination/pvr_devfreq.c",
+      "drivers/gpu/drm/imagination/pvr_devfreq.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 206/211] drm/imagination: Add frequency scaling"
+    },
+    {
+     "file": "0207-drm-imagination-Force-a-hard-reset-when-the-GPU-will.patch",
+     "files": [
+      "drivers/gpu/drm/imagination/pvr_power.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 207/211] drm/imagination: Force a hard reset when the GPU will not idle"
+    },
+    {
+     "file": "0209-drm-imagination-Add-a-debugfs-trigger-for-GPU-resets.patch",
+     "files": [
+      "drivers/gpu/drm/imagination/pvr_debugfs.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 209/211] drm/imagination: Add a debugfs trigger for GPU resets"
+    },
+    {
+     "file": "0210-drm-imagination-Hard-reset-the-GPU-when-jobs-keep-ti.patch",
+     "files": [
+      "drivers/gpu/drm/imagination/pvr_device.h",
+      "drivers/gpu/drm/imagination/pvr_power.c",
+      "drivers/gpu/drm/imagination/pvr_queue.c",
+      "drivers/gpu/drm/imagination/pvr_queue.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 210/211] drm/imagination: Hard reset the GPU when jobs keep timing out"
+    },
+    {
+     "file": "0211-drm-imagination-Let-running-jobs-finish-before-unmap.patch",
+     "files": [
+      "drivers/gpu/drm/imagination/pvr_context.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 211/211] drm/imagination: Let running jobs finish before unmapping a closed file's VM"
+    },
+    {
+     "file": "0213-usb-a733-bring-up-dwc3-hub.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun60i-a733-serdes.c",
+      "drivers/phy/allwinner/phy-sun4i-usb.c",
+      "drivers/soc/sunxi/sunxi_sram.c",
+      "drivers/usb/dwc3/core.c",
+      "drivers/usb/dwc3/core.h",
+      "drivers/usb/dwc3/dwc3-of-simple.c",
+      "drivers/usb/dwc3/host.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] usb: a733: bring up the DWC3 USB2 hub path"
+    },
+    {
+     "file": "0214-phy-sun60i-a733-combophy-add-usb3-support.patch",
+     "files": [
+      "drivers/phy/allwinner/phy-sun60i-a733-combophy.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] phy: sun60i-a733-combophy: add USB 3.1 mode for combophy0"
+    },
+    {
+     "file": "0217-clk-sunxi-ng-a733-Fix-CCU-clock-definitions.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun60i-a733.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] clk: sunxi-ng: a733: Fix CCU clock definitions"
+    },
+    {
+     "file": "0219-drm-sun4i-Write-each-shadow-word-to-its-own-register.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_rdma.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] drm/sun4i: Write each shadow word to its own register"
+    },
+    {
+     "file": "0220-drm-sun4i-Limit-the-FCC-alpha-shadow-region.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_vi_layer.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] drm/sun4i: Limit the FCC alpha shadow region"
+    },
+    {
+     "file": "0221-drm-sun4i-Skip-UI-scaler-writes-without-a-scaler.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_ui_scaler.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] drm/sun4i: Skip UI scaler writes without a scaler"
+    },
+    {
+     "file": "0222-drm-sun4i-Reject-non-linear-writeback-buffers.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun50i_wb.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] drm/sun4i: Reject non-linear writeback buffers"
+    },
+    {
+     "file": "0223-drm-sun4i-dw-hdmi-Remove-manual-encoder-cleanup.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] drm/sun4i: dw-hdmi: Remove manual encoder cleanup"
+    },
+    {
+     "file": "0224-drm-imagination-Fix-reset-work-synchronization.patch",
+     "files": [
+      "drivers/gpu/drm/imagination/pvr_device.h",
+      "drivers/gpu/drm/imagination/pvr_power.c",
+      "drivers/gpu/drm/imagination/pvr_power.h",
+      "drivers/gpu/drm/imagination/pvr_queue.c",
+      "drivers/gpu/drm/imagination/pvr_test.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] drm/imagination: Fix reset work synchronization"
+    },
+    {
+     "file": "0225-usb-host-xhci-Add-W1C-port-change-quirk-for-Allwinn.patch",
+     "files": [
+      "drivers/usb/dwc3/host.c",
+      "drivers/usb/host/xhci-hub.c",
+      "drivers/usb/host/xhci-plat.c",
+      "drivers/usb/host/xhci.h"
+     ],
+     "status": {
+      "date": "2026-11-30",
+      "latest": {
+       "date": "2026-11-30",
+       "id": 1226301,
+       "url": "https://patchwork.kernel.org/series/1226301/",
+       "version": 2
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-30",
+       "match": "same",
+       "name": "usb: host: xhci: Add W1C port change quirk for Allwinner A733",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261130053428.253765-10-alastair@d-silva.org",
+       "version": 2
+      },
+      "series": "arm64: dts: allwinner: Add Allwinner A733 USB 3.0 support",
+      "state": "new",
+      "subject": "usb: host: xhci: Add W1C port change quirk for Allwinner A733",
+      "url": "https://lore.kernel.org/r/20261130053428.253765-10-alastair@d-silva.org",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] usb: host: xhci: Add W1C port change quirk for Allwinner A733"
+    },
+    {
+     "file": "0226-drm-sun4i-hdmi-phy-Do-not-hold-A733-wrapper-in-reset.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_hdmi_phy.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] drm/sun4i: hdmi-phy: do not hold A733 wrapper in reset"
+    },
+    {
+     "file": "0227-drm-sun4i-tcon-enable-A733-TV-data-output-pins.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_tcon.c",
+      "drivers/gpu/drm/sun4i/sun4i_tcon.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] drm/sun4i: tcon: enable A733 TV output pins and VT timing"
+    },
+    {
+     "file": "0228-clk-sunxi-ng-de2-Route-A733-disp0-to-TCON_TV0.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun8i-de2.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] clk: sunxi-ng: de2: route A733 disp0 to TCON_TV0"
+    },
+    {
+     "file": "0229-pmdomain-sunxi-pck600-set-pd-pck-pointer.patch",
+     "files": [
+      "drivers/pmdomain/sunxi/sun55i-pck600.c"
+     ],
+     "status": {
+      "date": "2026-11-27",
+      "latest": {
+       "date": "2026-11-27",
+       "id": 1224116,
+       "url": "https://patchwork.kernel.org/series/1224116/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-27",
+       "match": "same",
+       "name": "pmdomain: sunxi: pck600: Initialize pd->pck in probe",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261127080625.1982574-1-alastair@d-silva.org",
+       "version": 1
+      },
+      "series": "pmdomain: sunxi: pck600: Initialize pd->pck in probe",
+      "state": "new",
+      "subject": "pmdomain: sunxi: pck600: Initialize pd->pck in probe",
+      "url": "https://lore.kernel.org/r/20261127080625.1982574-1-alastair@d-silva.org",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] pmdomain: sunxi: pck600: initialize pd->pck in probe"
+    }
+   ],
+   "vendor": "allwinner"
+  },
   "archive/sunxi-6.18": {
    "branches": [
     "current"
@@ -15853,6 +18183,17 @@
       "where": "none"
      },
      "subject": "ARM: dts: sun7i: cubietruck: run the RTC from the 32k crystal"
+    },
+    {
+     "file": "patches.armbian/arm-dts-sun7i-a20-cubietruck-vga-output-and-the-tv-encoders.patch",
+     "files": [
+      "arch/arm/boot/dts/allwinner/sun7i-a20-cubietruck.dts",
+      "arch/arm/boot/dts/allwinner/sun7i-a20.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "ARM: dts: sun7i: add the TV encoders and the Cubietruck VGA output"
     },
     {
      "file": "patches.armbian/arm-dts-sun7i-a20-olimex-som-204-evb-olinuxino-micro-decrease-d.patch",
@@ -16415,6 +18756,18 @@
      "subject": "[ARCHEOLOGY] sun55iw3: HDMI display pipeline (DE33/RCQ), PCIe/NVMe on U-Boot 2026.07 and board support (#10587)"
     },
     {
+     "file": "patches.armbian/drm-sun4i-backend-route-the-frontend-of-a-second-pipeline.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_backend.c",
+      "drivers/gpu/drm/sun4i/sun4i_backend.h",
+      "drivers/gpu/drm/sun4i/sun4i_frontend.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "drm/sun4i: backend: route the frontend of a second pipeline"
+    },
+    {
      "file": "patches.armbian/drm-sun4i-dw-hdmi-add-A80-support.patch",
      "files": [
       "drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c"
@@ -16457,6 +18810,28 @@
       "where": "none"
      },
      "subject": "drm/sun4i: support the H3 and H5 TV encoders"
+    },
+    {
+     "file": "patches.armbian/drm-sun4i-tcon-support-the-TV-encoder-as-VGA-output-on-A10-A20.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_tcon.c",
+      "drivers/gpu/drm/sun4i/sun4i_tcon.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "drm/sun4i: tcon: support the TV encoder as VGA output on A10/A20"
+    },
+    {
+     "file": "patches.armbian/drm-sun4i-tv-add-VGA-output-for-A10-A20.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_drv.c",
+      "drivers/gpu/drm/sun4i/sun4i_tv.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "drm/sun4i: tv: add VGA output for A10/A20"
     },
     {
      "file": "patches.armbian/drm-sun4i-use-backend-mixer-as-dedicated-dma-device.patch",
@@ -22276,6 +24651,26 @@
      "subject": "ARM: dts: sun8i-h3-zeropi: drop the K1 power key"
     },
     {
+     "file": "patches.armbian/a5e-0001-clk-sunxi-ng-add-a523-usb3-clocks.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun55i-a523.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] clk: sunxi-ng: add A523 USB3 clocks"
+    },
+    {
+     "file": "patches.armbian/a5e-0002-phy-allwinner-add-a523-usb-phy-config.patch",
+     "files": [
+      "drivers/phy/allwinner/phy-sun4i-usb.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] phy: allwinner: sun4i-usb: add A523 configuration"
+    },
+    {
      "file": "patches.armbian/arch-arm-patch-flush-icache-earlier.patch",
      "files": [
       "arch/arm/kernel/patch.c"
@@ -22471,6 +24866,17 @@
       "where": "none"
      },
      "subject": "ARM: dts: sun7i: cubietruck: run the RTC from the 32k crystal"
+    },
+    {
+     "file": "patches.armbian/arm-dts-sun7i-a20-cubietruck-vga-output-and-the-tv-encoders.patch",
+     "files": [
+      "arch/arm/boot/dts/allwinner/sun7i-a20-cubietruck.dts",
+      "arch/arm/boot/dts/allwinner/sun7i-a20.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "ARM: dts: sun7i: add the TV encoders and the Cubietruck VGA output"
     },
     {
      "file": "patches.armbian/arm-dts-sun7i-a20-olimex-som-204-evb-olinuxino-micro-decrease-d.patch",
@@ -23092,6 +25498,18 @@
      "subject": "[ARCHEOLOGY] sun55iw3: HDMI display pipeline (DE33/RCQ), PCIe/NVMe on U-Boot 2026.07 and board support (#10587)"
     },
     {
+     "file": "patches.armbian/drm-sun4i-backend-route-the-frontend-of-a-second-pipeline.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_backend.c",
+      "drivers/gpu/drm/sun4i/sun4i_backend.h",
+      "drivers/gpu/drm/sun4i/sun4i_frontend.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "drm/sun4i: backend: route the frontend of a second pipeline"
+    },
+    {
      "file": "patches.armbian/drm-sun4i-dw-hdmi-add-A80-support.patch",
      "files": [
       "drivers/gpu/drm/sun4i/sun8i_dw_hdmi.c"
@@ -23134,6 +25552,28 @@
       "where": "none"
      },
      "subject": "drm/sun4i: support the H3 and H5 TV encoders"
+    },
+    {
+     "file": "patches.armbian/drm-sun4i-tcon-support-the-TV-encoder-as-VGA-output-on-A10-A20.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_tcon.c",
+      "drivers/gpu/drm/sun4i/sun4i_tcon.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "drm/sun4i: tcon: support the TV encoder as VGA output on A10/A20"
+    },
+    {
+     "file": "patches.armbian/drm-sun4i-tv-add-VGA-output-for-A10-A20.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_drv.c",
+      "drivers/gpu/drm/sun4i/sun4i_tv.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "drm/sun4i: tv: add VGA output for A10/A20"
     },
     {
      "file": "patches.armbian/drm-sun4i-use-backend-mixer-as-dedicated-dma-device.patch",

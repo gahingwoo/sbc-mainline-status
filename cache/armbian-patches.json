@@ -1,5 +1,5 @@
 {
- "armbian": "4225044",
+ "armbian": "76fde3f",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -1599,21 +1599,6 @@
      "subject": "Add higher clocks for SM1 family"
     },
     {
-     "file": "meson64-reboot-03-dt-gpios-properties.patch",
-     "files": [
-      "amlogic/meson-g12b-a311d-bananapi-m2s.dts",
-      "amlogic/meson-g12b-bananapi-cm4-cm4io.dts",
-      "amlogic/meson-g12b-bananapi-cm4.dtsi",
-      "amlogic/meson-g12b-bananapi.dtsi",
-      "amlogic/meson-g12b-s922x-bananapi-m2s.dts",
-      "amlogic/meson-sm1-odroid.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: amlogic: name the meson64-reboot GPIO properties *-gpios"
-    },
-    {
      "file": "meson64-reboot-04-dt-regulator-supplies.patch",
      "files": [
       "amlogic/meson-g12b-bananapi-cm4.dtsi",
@@ -2116,21 +2101,6 @@
       "where": "none"
      },
      "subject": "Add higher clocks for SM1 family"
-    },
-    {
-     "file": "meson64-reboot-03-dt-gpios-properties.patch",
-     "files": [
-      "amlogic/meson-g12b-a311d-bananapi-m2s.dts",
-      "amlogic/meson-g12b-bananapi-cm4-cm4io.dts",
-      "amlogic/meson-g12b-bananapi-cm4.dtsi",
-      "amlogic/meson-g12b-bananapi.dtsi",
-      "amlogic/meson-g12b-s922x-bananapi-m2s.dts",
-      "amlogic/meson-sm1-odroid.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: amlogic: name the meson64-reboot GPIO properties *-gpios"
     },
     {
      "file": "meson64-reboot-04-dt-regulator-supplies.patch",
@@ -7261,6 +7231,608 @@
    ],
    "vendor": "qcom"
   },
+  "archive/sun60iw2-7.3": {
+   "branches": [
+    "edge"
+   ],
+   "kernel": "7.3",
+   "patches": [
+    {
+     "file": "0010-arm64-dts-allwinner-add-Allwinner-A733-SoC.patch",
+     "files": [
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "new": [
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "status": {
+      "date": "2026-06-13",
+      "latest": {
+       "date": "2026-06-13",
+       "id": 1111015,
+       "url": "https://patchwork.kernel.org/series/1111015/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-06-13",
+       "match": "same",
+       "name": "arm64: dts: allwinner: add Allwinner A733 SoC",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260613-a733-dts-v1-public-ready-v1-3-7787c94681db@gmail.com",
+       "version": 1
+      },
+      "series": "arm64: dts: allwinner: add A733/Cubie A7S DTS support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: add Allwinner A733 SoC",
+      "url": "https://lore.kernel.org/r/20260613-a733-dts-v1-public-ready-v1-3-7787c94681db@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 010/211] arm64: dts: allwinner: add Allwinner A733 SoC"
+    },
+    {
+     "file": "0011-arm64-dts-allwinner-add-Radxa-Cubie-A7S.patch",
+     "files": [
+      "allwinner/Makefile",
+      "allwinner/sun60i-a733-cubie-a7s.dts"
+     ],
+     "new": [
+      "allwinner/sun60i-a733-cubie-a7s.dts"
+     ],
+     "status": {
+      "date": "2026-06-13",
+      "latest": {
+       "date": "2026-06-13",
+       "id": 1111015,
+       "url": "https://patchwork.kernel.org/series/1111015/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-06-13",
+       "match": "same",
+       "name": "arm64: dts: allwinner: add Radxa Cubie A7S",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260613-a733-dts-v1-public-ready-v1-4-7787c94681db@gmail.com",
+       "version": 1
+      },
+      "series": "arm64: dts: allwinner: add A733/Cubie A7S DTS support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: add Radxa Cubie A7S",
+      "url": "https://lore.kernel.org/r/20260613-a733-dts-v1-public-ready-v1-4-7787c94681db@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 011/211] arm64: dts: allwinner: add Radxa Cubie A7S"
+    },
+    {
+     "file": "0020-arm64-dts-allwinner-add-Radxa-Cubie-A7A.patch",
+     "files": [
+      "allwinner/Makefile",
+      "allwinner/sun60i-a733-cubie-a7a.dts"
+     ],
+     "new": [
+      "allwinner/sun60i-a733-cubie-a7a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 020/211] arm64: dts: allwinner: add Radxa Cubie A7A"
+    },
+    {
+     "file": "0022-arm64-dts-allwinner-a733-describe-the-26-MHz-crystal.patch",
+     "files": [
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 022/211] arm64: dts: allwinner: a733: describe the 26 MHz crystal"
+    },
+    {
+     "file": "0023-arm64-dts-allwinner-a733-give-the-mmc0-pins-their-mu.patch",
+     "files": [
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 023/211] arm64: dts: allwinner: a733: give the mmc0 pins their mux value"
+    },
+    {
+     "file": "0042-arm64-dts-allwinner-a733-add-the-RTC-and-the-PRCM-pe.patch",
+     "files": [
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 042/211] arm64: dts: allwinner: a733: add the RTC and the PRCM peripherals"
+    },
+    {
+     "file": "0043-arm64-dts-allwinner-a733-add-DMA-UART-I2C-and-SPI-co.patch",
+     "files": [
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 043/211] arm64: dts: allwinner: a733: add DMA, UART, I2C and SPI controllers"
+    },
+    {
+     "file": "0044-arm64-dts-allwinner-a733-add-MMC1-MMC2-and-GMAC0.patch",
+     "files": [
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 044/211] arm64: dts: allwinner: a733: add MMC1, MMC2 and GMAC0"
+    },
+    {
+     "file": "0045-arm64-dts-allwinner-a733-cubie-a7a-add-PMIC-storage-.patch",
+     "files": [
+      "allwinner/sun60i-a733-cubie-a7a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 045/211] arm64: dts: allwinner: a733: cubie-a7a: add PMIC, storage, Ethernet and RTC"
+    },
+    {
+     "file": "0055-arm64-dts-allwinner-a733-add-the-USB-controllers.patch",
+     "files": [
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 055/211] arm64: dts: allwinner: a733: add the USB controllers"
+    },
+    {
+     "file": "0056-arm64-dts-allwinner-a733-cubie-a7a-enable-USB-and-th.patch",
+     "files": [
+      "allwinner/sun60i-a733-cubie-a7a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 056/211] arm64: dts: allwinner: a733: cubie-a7a: enable USB and the Wi-Fi module"
+    },
+    {
+     "file": "0063-arm64-dts-allwinner-a733-add-the-PCIe-controller-and.patch",
+     "files": [
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 063/211] arm64: dts: allwinner: a733: add the PCIe controller and its PHY"
+    },
+    {
+     "file": "0064-arm64-dts-allwinner-a733-cubie-a7a-enable-the-PCIe-s.patch",
+     "files": [
+      "allwinner/sun60i-a733-cubie-a7a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 064/211] arm64: dts: allwinner: a733: cubie-a7a: enable the PCIe slot"
+    },
+    {
+     "file": "0067-arm64-dts-allwinner-a733-add-the-GPU-node.patch",
+     "files": [
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 067/211] arm64: dts: allwinner: a733: add the GPU node"
+    },
+    {
+     "file": "0068-arm64-dts-allwinner-a733-cubie-a7a-enable-the-GPU.patch",
+     "files": [
+      "allwinner/sun60i-a733-cubie-a7a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 068/211] arm64: dts: allwinner: a733: cubie-a7a: enable the GPU"
+    },
+    {
+     "file": "0074-arm64-dts-allwinner-a733-add-CPU-DVFS-support.patch",
+     "files": [
+      "allwinner/sun60i-a733-cpu-opp.dtsi",
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "new": [
+      "allwinner/sun60i-a733-cpu-opp.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 074/211] arm64: dts: allwinner: a733: add CPU DVFS support"
+    },
+    {
+     "file": "0075-arm64-dts-allwinner-a733-cubie-a7a-enable-CPU-DVFS.patch",
+     "files": [
+      "allwinner/sun60i-a733-cubie-a7a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 075/211] arm64: dts: allwinner: a733: cubie-a7a: enable CPU DVFS"
+    },
+    {
+     "file": "0077-arm64-dts-allwinner-a733-add-the-watchdog.patch",
+     "files": [
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 077/211] arm64: dts: allwinner: a733: add the watchdog"
+    },
+    {
+     "file": "0085-arm64-dts-allwinner-a733-fall-back-to-the-A523-MMC-c.patch",
+     "files": [
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 085/211] arm64: dts: allwinner: a733: fall back to the A523 MMC controller"
+    },
+    {
+     "file": "0088-arm64-dts-allwinner-a733-add-the-thermal-sensor.patch",
+     "files": [
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 088/211] arm64: dts: allwinner: a733: add the thermal sensor"
+    },
+    {
+     "file": "0089-arm64-dts-allwinner-a733-slow-the-CPUs-down-when-the.patch",
+     "files": [
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 089/211] arm64: dts: allwinner: a733: slow the CPUs down when they get hot"
+    },
+    {
+     "file": "0104-arm64-dts-allwinner-h616-Add-display-pipeline.patch",
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "arm64: dts: allwinner: h616: Add display pipeline",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: h616: Add display pipeline",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 104/211] arm64: dts: allwinner: h616: Add display pipeline"
+    },
+    {
+     "file": "0105-arm64-dts-allwinner-h616-Enable-HDMI-on-several-boar.patch",
+     "files": [
+      "allwinner/sun50i-h313-tanix-tx1.dts",
+      "allwinner/sun50i-h616-orangepi-zero.dtsi",
+      "allwinner/sun50i-h616-orangepi-zero2.dts",
+      "allwinner/sun50i-h616-x96-mate.dts",
+      "allwinner/sun50i-h618-orangepi-zero3.dts",
+      "allwinner/sun50i-h618-transpeed-8k618-t.dts",
+      "allwinner/sun50i-h618-yuzukihd-chameleon.dts"
+     ],
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "arm64: dts: allwinner: h616: Enable HDMI on several boards",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-12-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: h616: Enable HDMI on several boards",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-12-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 105/211] arm64: dts: allwinner: h616: Enable HDMI on several boards"
+    },
+    {
+     "file": "0108-arm64-dts-allwinner-h616-Add-second-Ethernet-MAC.patch",
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 108/211] arm64: dts: allwinner: h616: Add second Ethernet MAC"
+    },
+    {
+     "file": "0109-arm64-dts-allwinner-x96-mate-Enable-Ethernet.patch",
+     "files": [
+      "allwinner/sun50i-h616-x96-mate.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 109/211] arm64: dts: allwinner: x96-mate: Enable Ethernet"
+    },
+    {
+     "file": "0110-arm64-dts-allwinner-x96-mate-Ignore-microSD-card-det.patch",
+     "files": [
+      "allwinner/sun50i-h616-x96-mate.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 110/211] arm64: dts: allwinner: x96-mate: Ignore microSD card detect"
+    },
+    {
+     "file": "0134-arm64-dts-allwinner-h6-Add-display-writeback.patch",
+     "files": [
+      "allwinner/sun50i-h6.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 134/211] arm64: dts: allwinner: h6: Add display writeback"
+    },
+    {
+     "file": "0139-arm64-dts-allwinner-h616-Add-display-writeback.patch",
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 139/211] arm64: dts: allwinner: h616: Add display writeback"
+    },
+    {
+     "file": "0173-arm64-dts-allwinner-a733-add-the-display-engine-and-.patch",
+     "files": [
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 173/211] arm64: dts: allwinner: a733: add the display engine and the TV timing controller"
+    },
+    {
+     "file": "0174-arm64-dts-allwinner-a733-cubie-a7a-enable-the-displa.patch",
+     "files": [
+      "allwinner/sun60i-a733-cubie-a7a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 174/211] arm64: dts: allwinner: a733: cubie-a7a: enable the display engine"
+    },
+    {
+     "file": "0178-arm64-dts-allwinner-a733-add-display-writeback.patch",
+     "files": [
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 178/211] arm64: dts: allwinner: a733: add display writeback"
+    },
+    {
+     "file": "0179-clk-sunxi-ng-de2-Add-A733-display-clocks.patch",
+     "files": [
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 179/211] clk: sunxi-ng: de2: Add A733 display clocks"
+    },
+    {
+     "file": "0186-arm64-dts-allwinner-a733-Add-HDMI.patch",
+     "files": [
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 186/211] arm64: dts: allwinner: a733: Add HDMI"
+    },
+    {
+     "file": "0187-arm64-dts-allwinner-Enable-HDMI-on-the-Cubie-A7A.patch",
+     "files": [
+      "allwinner/sun60i-a733-cubie-a7a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 187/211] arm64: dts: allwinner: Enable HDMI on the Cubie A7A"
+    },
+    {
+     "file": "0190-arm64-dts-allwinner-a733-Add-the-system-controller.patch",
+     "files": [
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 190/211] arm64: dts: allwinner: a733: Add the system controller"
+    },
+    {
+     "file": "0198-arm64-dts-allwinner-a733-Clock-the-TCON-TV-from-the-.patch",
+     "files": [
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 198/211] arm64: dts: allwinner: a733: Clock the TCON TV from the HDMI PHY"
+    },
+    {
+     "file": "0200-arm64-dts-allwinner-cubie-a7a-Leave-the-LEDs-off.patch",
+     "files": [
+      "allwinner/sun60i-a733-cubie-a7a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 200/211] arm64: dts: allwinner: cubie-a7a: Leave the LEDs off"
+    },
+    {
+     "file": "0204-arm64-dts-allwinner-a733-Scale-the-GPU-with-load.patch",
+     "files": [
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 204/211] arm64: dts: allwinner: a733: Scale the GPU with load"
+    },
+    {
+     "file": "0205-arm64-dts-allwinner-cubie-a7a-Name-the-GPU-supply.patch",
+     "files": [
+      "allwinner/sun60i-a733-cubie-a7a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 205/211] arm64: dts: allwinner: cubie-a7a: Name the GPU supply"
+    },
+    {
+     "file": "0208-arm64-dts-allwinner-cubie-a7a-Keep-EEE-off-on-the-et.patch",
+     "files": [
+      "allwinner/sun60i-a733-cubie-a7a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 208/211] arm64: dts: allwinner: cubie-a7a: Keep EEE off on the ethernet PHY"
+    },
+    {
+     "file": "0212-arm64-dts-allwinner-a733-enable-usb-hub.patch",
+     "files": [
+      "allwinner/sun60i-a733-cubie-a7a.dts",
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: allwinner: a733: enable the Cubie A7A USB hub"
+    },
+    {
+     "file": "0215-arm64-dts-allwinner-a733-enable-usb3-combophy0.patch",
+     "files": [
+      "allwinner/sun60i-a733-cubie-a7a.dts",
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: allwinner: a733: enable USB 3.x via combophy0"
+    },
+    {
+     "file": "0216-arm64-dts-allwinner-a733-reserve-bl31.patch",
+     "files": [
+      "allwinner/sun60i-a733-cubie-a7a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: allwinner: a733: reserve BL31 DRAM region"
+    },
+    {
+     "file": "0218-arm64-dts-allwinner-a7s-Add-UART0-pinmux-value.patch",
+     "files": [
+      "allwinner/sun60i-a733-cubie-a7s.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: allwinner: a7s: Add UART0 pinmux value"
+    },
+    {
+     "file": "0225-usb-host-xhci-Add-W1C-port-change-quirk-for-Allwinn.patch",
+     "files": [
+      "allwinner/sun60i-a733.dtsi"
+     ],
+     "status": {
+      "date": "2026-11-30",
+      "latest": {
+       "date": "2026-11-30",
+       "id": 1226301,
+       "url": "https://patchwork.kernel.org/series/1226301/",
+       "version": 2
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-30",
+       "match": "same",
+       "name": "usb: host: xhci: Add W1C port change quirk for Allwinner A733",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261130053428.253765-10-alastair@d-silva.org",
+       "version": 2
+      },
+      "series": "arm64: dts: allwinner: Add Allwinner A733 USB 3.0 support",
+      "state": "new",
+      "subject": "usb: host: xhci: Add W1C port change quirk for Allwinner A733",
+      "url": "https://lore.kernel.org/r/20261130053428.253765-10-alastair@d-silva.org",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] usb: host: xhci: Add W1C port change quirk for Allwinner A733"
+    }
+   ],
+   "vendor": "allwinner"
+  },
   "archive/sunxi-6.18": {
    "branches": [
     "current"
@@ -9440,6 +10012,26 @@
       "where": "none"
      },
      "subject": "arm64: dts: allwinner: a523: HDMI audio through I2S2 and DW-HDMI"
+    },
+    {
+     "file": "patches.armbian/a5e-0003-arm64-dts-allwinner-a523-add-usb3-node.patch",
+     "files": [
+      "allwinner/sun55i-a523.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: allwinner: a523: add DWC3 USB3 node"
+    },
+    {
+     "file": "patches.armbian/a5e-0004-arm64-dts-allwinner-a527-cubie-a5e-add-usb3-mux.patch",
+     "files": [
+      "allwinner/sun55i-a527-cubie-a5e.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: allwinner: a527-cubie-a5e: add USB3 mux state"
     },
     {
      "file": "patches.armbian/arm-arm64-dts-axp209-axp22x-axp81x-axp803-add-led-charger.patch",
