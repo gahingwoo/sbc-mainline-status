@@ -232,7 +232,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
+      "tag": "next-20261208",
       "where": "next"
      },
      "subject": "arm64: dts: imx8mp-kontron: Use GPIO/IRQ defines in DL devicetree"
@@ -339,8 +339,8 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261207",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: mediatek: mt7988: Add devicetree for BananaPi R4 Pro"
     },
@@ -357,8 +357,8 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261207",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: mediatek: mt7988a-bpi-r4-pro: Add PCIe overlays"
     },
@@ -375,8 +375,8 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261207",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: mediatek: mt7988a-bpi-r4pro: Add mmc overlays"
     },
@@ -421,8 +421,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH] arm64: dts: mediatek: mt7986-bpi-r3: Change fan PWM value for mid speed"
     },
@@ -434,8 +436,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH] arm64: dts: mediatek: mt7988a-bpi-r4pro: fix model string"
     },
@@ -446,8 +450,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: mediatek: mt7988a-bpi-r4pro: rename mgmt port to lan5"
     },
@@ -458,8 +464,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: mediatek: mt7988a-bpi-r4pro: drop duplicate fan properties"
     },
@@ -470,8 +478,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: mediatek: mt7988a-bpi-r4pro: update gpio-leds"
     },
@@ -488,9 +498,11 @@
       "mediatek/mt7988a-bananapi-bpi-r4-pro-cn14.dtso"
      ],
      "status": {
-      "how": "file",
-      "tag": "next-20261207",
-      "where": "next"
+      "how": "same",
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: mediatek: mt7988a-bpi-r4pro: rework pcie gpio-hog handling"
     },
@@ -1303,7 +1315,7 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261207",
+      "tag": "next-20261208",
       "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
       "version": 1,
       "where": "next"
@@ -1471,8 +1483,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
-      "where": "next"
+      "since": "v7.3",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH] arm64: dts: qcom: ipq9574: add pwm node"
     },
@@ -1532,8 +1546,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH] arm64: dts: rockchip: add eMMC CQE support for rk3588"
     },
@@ -1548,8 +1564,8 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261207",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH] arm64: dts: rockchip: add LinkEase EasePi R1"
     },
@@ -1608,8 +1624,8 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261207",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH] arm64: dts: rockchip: Add devicetree for the FriendlyElec NanoPi R76S"
     },
@@ -1619,31 +1635,11 @@
       "rockchip/rk3576-nanopi-r76s.dts"
      ],
      "status": {
-      "date": "2026-01-16",
-      "latest": {
-       "date": "2026-01-16",
-       "id": 1043053,
-       "url": "https://patchwork.kernel.org/series/1043053/",
-       "version": 4
-      },
-      "match": "content",
-      "now": {
-       "date": "2026-01-16",
-       "match": "same",
-       "name": "arm64: dts: rockchip: Fix SD card support for RK3576 Nanopi R76s",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/1768524932-163929-6-git-send-email-shawn.lin@rock-chips.com",
-       "version": 4
-      },
-      "series": "Fix sd card support for RK3576 platform",
-      "state": "new",
-      "subject": "arm64: dts: rockchip: Fix SD card support for RK3576 Nanopi R76s",
-      "url": "https://lore.kernel.org/r/1768524932-163929-6-git-send-email-shawn.lin@rock-chips.com",
-      "version": 4,
-      "versions": [
-       4
-      ],
-      "where": "list"
+      "how": "same",
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH] arm64: dts: rockchip: Fix SD card support for RK3576 Nanopi R76s"
     },
@@ -1688,8 +1684,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH] arm64: dts: rockchip: Enable PCIe controller on Radxa E20C"
     },
@@ -1700,8 +1698,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK3562"
     },
@@ -1712,8 +1712,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK356x"
     },
@@ -1724,8 +1726,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH] arm64: dts: rockchip: Enable OTP controller for RK3528"
     },
@@ -1736,8 +1740,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH] arm64: dts: rockchip: Add USB nodes for RK3528"
     },
@@ -1748,8 +1754,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH] arm64: dts: rockchip: Enable USB 2.0 ports on Radxa E20C"
     },
@@ -1794,8 +1802,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH] arm64: dts: rockchip: add node name for RK3588_PD_RKVDEC0/1 and RK3588_PD_VENC0/1"
     },
@@ -1806,8 +1816,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH] arm64: dts: rockchip: Update vdec register blocks order on RK3588"
     },
@@ -1852,8 +1864,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
-      "where": "next"
+      "since": "v7.2",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH] arm64: dts: rockchip: add vicap node to rk3588"
     },
@@ -1864,7 +1878,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
+      "tag": "next-20261208",
       "where": "next"
      },
      "subject": "[PATCH] arm64: dts: rockchip: add maskrom and recovery ADC buttons to NanoPi M5"
@@ -1876,7 +1890,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
+      "tag": "next-20261208",
       "where": "next"
      },
      "subject": "[PATCH] arm64: dts: rockchip: add maskrom ADC button to NanoPi R76S"
@@ -1922,7 +1936,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
+      "tag": "next-20261208",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Enable SDIO Wi-Fi on NanoPi R2S Plus"
@@ -1938,7 +1952,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261207",
+      "tag": "next-20261208",
       "where": "next"
      },
      "subject": "[PATCH] arm64: dts: rockchip: Split out the common NanoPi RK3528 parts"
@@ -1954,7 +1968,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261207",
+      "tag": "next-20261208",
       "where": "next"
      },
      "subject": "[PATCH] arm64: dts: rockchip: Add devicetree for the FriendlyElec NanoPi R28S"
@@ -1981,8 +1995,8 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261207",
-      "where": "next"
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH] arm64: dts: rockchip: Add HINLINK H28K"
     },
@@ -2648,8 +2662,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH 5001/5039] arm64: dts: allwinner: a527: cubie-a5e: Enable second Ethernet port"
     },
@@ -2687,8 +2703,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH 5003/5039] arm64: dts: allwinner: t527: orangepi-4a: Enable Ethernet port"
     },
@@ -2769,8 +2787,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH 5010/5039] arm64: dts: allwinner: a523: Add device nodes for I2S controllers"
     },
@@ -2963,8 +2983,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH 5027/5039] arm64: dts: allwinner: sun55i-t527: avaota-a1: Enable LEDs"
     },
@@ -3083,8 +3105,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261207",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH 5028/5039] arm64: dts: allwinner: sun55i-a523: Add pinmux for spi0 on PJ pins"
     },
@@ -3208,7 +3232,7 @@
    "vendor": "allwinner"
   }
  },
- "next": "next-20261207",
- "openwrt": "e516585",
+ "next": "next-20261208",
+ "openwrt": "418f079",
  "release": "v7.3"
 }
