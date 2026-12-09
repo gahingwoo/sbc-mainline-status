@@ -37,14 +37,12 @@ features:
   name_zh: USB 3
   requires:
   - usb3
-  - smmu
   - usb3_phy
 - id: usb_otg
   name: USB OTG
   name_zh: USB OTG
   requires:
   - usb2
-  - smmu
 - id: emmc
   name: eMMC
   name_zh: eMMC

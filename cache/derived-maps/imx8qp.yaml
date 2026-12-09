@@ -31,9 +31,7 @@ features:
   name_zh: 以太网 (SoC MAC)
   any_of:
   - - fec1
-    - smmu
   - - fec2
-    - smmu
 - id: pcie
   name: PCIe
   name_zh: PCIe
@@ -58,15 +56,12 @@ features:
   name_zh: SD 卡
   any_of:
   - - usdhc2
-    - smmu
   - - usdhc3
-    - smmu
 - id: mmc
   name: SD, eMMC or SDIO
   name_zh: SD、eMMC 或 SDIO
   requires:
   - usdhc1
-  - smmu
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

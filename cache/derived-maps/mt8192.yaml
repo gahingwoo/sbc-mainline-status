@@ -25,7 +25,6 @@ features:
   name_zh: 视频解码
   requires:
   - vcodec_dec
-  - iommu0
   flags:
   - needs_userspace
 - id: venc
@@ -33,7 +32,6 @@ features:
   name_zh: 视频编码
   requires:
   - vcodec_enc
-  - iommu0
   flags:
   - needs_userspace
 - id: pcie

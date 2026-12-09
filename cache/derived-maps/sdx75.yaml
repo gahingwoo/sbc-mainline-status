@@ -14,7 +14,6 @@ features:
   name_zh: USB 3
   requires:
   - usb
-  - apps_smmu
   - usb_hsphy
   - usb_qmpphy
 - id: sd
@@ -22,7 +21,6 @@ features:
   name_zh: SD 卡
   requires:
   - sdhc
-  - apps_smmu
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

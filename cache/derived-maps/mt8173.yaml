@@ -30,7 +30,6 @@ features:
   name_zh: 视频解码
   any_of:
   - - vcodec_dec
-    - iommu
   - - vpu
   flags:
   - needs_userspace
@@ -39,9 +38,7 @@ features:
   name_zh: 视频编码
   any_of:
   - - vcodec_enc_avc
-    - iommu
   - - vcodec_enc_vp8
-    - iommu
   flags:
   - needs_userspace
 - id: usb3

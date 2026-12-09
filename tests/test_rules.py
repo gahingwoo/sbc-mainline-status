@@ -176,3 +176,36 @@ class NotCompatible(unittest.TestCase):
         self.assertEqual(_judge_board_node(spec, vrtc, drivers)["level"], "absent")
         both = {"nodes": {**vrtc["nodes"], "/soc/i2c@1000/rtc@51": {"compatible": ["haoyu,hym8563"], "status": "okay"}}}
         self.assertEqual(_judge_board_node(spec, both, drivers)["level"], "described")
+
+
+class DisabledParent(unittest.TestCase):
+    def test_node_under_a_disabled_node_is_off(self):
+        board = {"labels": {"csi": "/bus/shim@1/bridge@2", "dphy": "/bus/phy@3"},
+                 "nodes": {"/bus": {"status": "okay", "compatible": ["simple-bus"]},
+                           "/bus/shim@1": {"status": "disabled", "compatible": ["ti,j721e-csi2rx-shim"]},
+                           "/bus/shim@1/bridge@2": {"status": "okay", "compatible": ["cdns,csi2rx"]},
+                           "/bus/phy@3": {"status": "disabled", "compatible": ["cdns,dphy-rx"]}}}
+        drivers = {"cdns,csi2rx": ["x.c"], "cdns,dphy-rx": ["y.c"], "ti,j721e-csi2rx-shim": ["z.c"]}
+        r = judge_feature({"id": "camera", "requires": ["csi", "dphy"]}, board, drivers)
+        self.assertEqual(r["level"], "disabled")  # not partial: the bridge is never created
+        board["nodes"]["/bus/shim@1"]["status"] = "okay"
+        self.assertEqual(judge_feature({"id": "camera", "requires": ["csi", "dphy"]}, board, drivers)["level"], "partial")
+
+
+class NeverHad(unittest.TestCase):
+    board = {"labels": {"xhci0": "/usb@1", "xhci1": "/usb@2", "combphy1": "/phy@4"},
+             "nodes": {"/usb@1": {"status": "okay", "compatible": ["snps,dwc3"]},
+                       "/usb@2": {"status": "disabled", "compatible": ["snps,dwc3"]},
+                       "/phy@4": {"status": "okay", "compatible": ["rockchip,naneng-combphy"]}}}
+    feat = {"id": "usb3", "any_of": [["xhci0", "combphy0"], ["xhci1", "combphy1"]]}
+    drivers = {"snps,dwc3": ["a.c"], "rockchip,naneng-combphy": ["b.c"]}
+
+    def test_a_part_the_board_never_had_is_not_partial(self):
+        # RK3566: host0 is USB 2 only, there is no combphy0; host1 is off
+        self.assertEqual(judge_feature(self.feat, self.board, self.drivers, mainline=True)["level"], "disabled")
+
+    def test_another_tree_lacking_a_label_stays_partial(self):
+        # Armbian's or OpenWrt's tree may label it otherwise
+        self.assertEqual(judge_feature(self.feat, self.board, self.drivers)["level"], "partial")
+        r = judge_feature(self.feat, self.board, self.drivers, paths={"combphy0": "/phy@3"})
+        self.assertEqual(r["level"], "partial")

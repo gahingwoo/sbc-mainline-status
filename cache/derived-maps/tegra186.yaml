@@ -35,42 +35,34 @@ features:
   any_of:
   - - /gpu@17000000
   - - /host1x@13e00000/nvdec@15480000
-    - smmu
   - - /host1x@13e00000/nvenc@154c0000
-    - smmu
   - - /host1x@13e00000/nvjpg@15380000
-    - smmu
 - id: sata
   name: SATA
   name_zh: SATA
   requires:
   - /sata@3507000
-  - smmu
 - id: usb3
   name: USB 3
   name_zh: USB 3
   requires:
   - /usb@3530000
-  - smmu
   - padctl
 - id: emmc
   name: eMMC
   name_zh: eMMC
   requires:
   - sdmmc4
-  - smmu
 - id: sd
   name: SD card
   name_zh: SD 卡
   requires:
   - sdmmc1
-  - smmu
 - id: mmc
   name: SD, eMMC or SDIO
   name_zh: SD、eMMC 或 SDIO
   requires:
   - sdmmc3
-  - smmu
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

@@ -31,7 +31,6 @@ features:
   name_zh: GPU
   requires:
   - gpu
-  - adreno_smmu
 - id: pcie
   name: PCIe
   name_zh: PCIe
@@ -47,7 +46,6 @@ features:
   - - usb_1
     - usb_dp_qmpphy
   - - usb_1_dwc3
-    - apps_smmu
     - usb_1_hsphy
     - usb_dp_qmpphy
 - id: emmc
@@ -55,7 +53,6 @@ features:
   name_zh: eMMC
   requires:
   - sdhc_1
-  - apps_smmu
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

@@ -17,7 +17,6 @@ features:
     - dpi1
     - ethdr0
     - hdmi_phy
-    - vpp_iommu
     - merge5
   - - hdmi_ddc
 - id: dp
@@ -43,8 +42,6 @@ features:
     - dither0
     - mipi_tx_config0
     - gamma0
-    - vpp_iommu
-    - vdo_iommu
     - ovl0
     - postmask0
     - rdma0
@@ -60,7 +57,6 @@ features:
   name_zh: 视频解码
   requires:
   - video_decoder
-  - vpp_iommu
   flags:
   - needs_userspace
 - id: venc
@@ -68,7 +64,6 @@ features:
   name_zh: 视频编码
   requires:
   - video_encoder
-  - vdo_iommu
   flags:
   - needs_userspace
 - id: ethernet

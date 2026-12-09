@@ -23,19 +23,14 @@ features:
   name_zh: GPU
   requires:
   - /bus@0/host1x@13e00000/nvdec@15480000
-  - smmu_niso1
 - id: ethernet
   name: Ethernet (SoC MAC)
   name_zh: 以太网 (SoC MAC)
   any_of:
   - - /bus@0/ethernet@6800000
-    - smmu_niso0
   - - /bus@0/ethernet@6900000
-    - smmu_niso0
   - - /bus@0/ethernet@6a00000
-    - smmu_niso0
   - - /bus@0/ethernet@6b00000
-    - smmu_niso0
 - id: pcie
   name: PCIe
   name_zh: PCIe
@@ -75,20 +70,17 @@ features:
   name_zh: USB 3
   requires:
   - /bus@0/usb@3610000
-  - smmu_niso1
   - xusb_padctl
 - id: sd
   name: SD card
   name_zh: SD 卡
   requires:
   - /bus@0/mmc@3400000
-  - smmu_niso1
 - id: mmc
   name: SD, eMMC or SDIO
   name_zh: SD、eMMC 或 SDIO
   requires:
   - /bus@0/mmc@3460000
-  - smmu_niso1
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

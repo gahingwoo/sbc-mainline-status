@@ -35,23 +35,19 @@ features:
   - - mdss0_dsi0
     - mdss0_mdp
     - mdss0_dsi0_phy
-    - /soc@0/geniqup@8c0000/i2c@890000/i2c-mux@70/i2c@0/bridge@58
   - - mdss0_dsi1
     - mdss0_mdp
     - mdss0_dsi1_phy
-    - /soc@0/geniqup@8c0000/i2c@890000/i2c-mux@70/i2c@1/bridge@58
 - id: gpu
   name: GPU
   name_zh: GPU
   requires:
   - gpu
-  - adreno_smmu
 - id: vdec
   name: Video decode
   name_zh: 视频解码
   requires:
   - iris
-  - apps_smmu
   flags:
   - needs_userspace
 - id: ethernet
@@ -59,10 +55,8 @@ features:
   name_zh: 以太网 (SoC MAC)
   any_of:
   - - ethernet1
-    - apps_smmu
     - serdes1
   - - ethernet0
-    - apps_smmu
     - serdes0
 - id: pcie
   name: PCIe
@@ -77,14 +71,11 @@ features:
   name_zh: USB 3
   any_of:
   - - usb_2
-    - apps_smmu
     - usb_2_hsphy
   - - usb_0
-    - apps_smmu
     - usb_0_hsphy
     - usb_0_qmpphy
   - - usb_1
-    - apps_smmu
     - usb_1_hsphy
     - usb_1_qmpphy
 - id: sd
@@ -92,13 +83,11 @@ features:
   name_zh: SD 卡
   requires:
   - sdhc
-  - apps_smmu
 - id: ufs
   name: UFS
   name_zh: UFS
   requires:
   - ufs_mem_hc
-  - apps_smmu
   - ufs_mem_phy
 - id: spi_flash
   name: SPI flash

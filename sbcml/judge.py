@@ -128,7 +128,22 @@ def describe(problem: dict, lang: str = "zh", vendor: bool = False) -> str:
     return text
 
 
-def _node_state(label: str, board: dict, drivers: dict, paths: dict | None = None) -> tuple[str, dict | None]:
+def _status(path: str, board: dict) -> str:
+    """A node's status as the kernel sees it: a node under a disabled one is
+    off too (of_platform_bus_create skips a disabled node and all below it;
+    a bus controller that is off probes none of its children). AM62's
+    csi-bridge has no status of its own under a disabled ticsi2rx."""
+    nodes = board["nodes"]
+    parts = path.split("/")
+    for i in range(2, len(parts)):
+        up = nodes.get("/".join(parts[:i]))
+        if up and up["status"] != "okay":
+            return up["status"]
+    return nodes[path]["status"]
+
+
+def _node_state(label: str, board: dict, drivers: dict, paths: dict | None = None,
+                mainline: bool = False) -> tuple[str, dict | None]:
     """Return (state, problem) for one labelled node: ok / disabled / nodriver / missing.
 
     paths: label -> node path in the mainline tree of the same board. Another
@@ -154,25 +169,36 @@ def _node_state(label: str, board: dict, drivers: dict, paths: dict | None = Non
                 if len(hits) == 1:
                     path = hits[0]
                     break
-    if not path or path not in board["nodes"]:
+    if mainline and not path:
+        # no mainline tree of this board has ever had it (judge_soc gives a
+        # board the labels of every release) (judge_soc gives a board the
+        # labels of every release): the chip lacks the part, as RK3566 has
+        # no combphy0
+        return "never", _problem("missing", label)
+    if path not in board["nodes"]:
         return "missing", _problem("missing", label)
     node = board["nodes"][path]
-    if node["status"] != "okay":
+    if _status(path, board) != "okay":
         return "disabled", _problem("disabled", label)
     if not any(c in drivers for c in node["compatible"]):
         return "nodriver", _problem("nodriver", label, node["compatible"][0])
     return "ok", None
 
 
-def _judge_set(labels: list[str], board: dict, drivers: dict, paths: dict | None = None) -> dict:
+def _judge_set(labels: list[str], board: dict, drivers: dict, paths: dict | None = None,
+               mainline: bool = False) -> dict:
     """The first label is the feature's own node; the rest (VOP, PHYs, ...) are
     often shared with other features, so their being enabled says nothing
     about this one.  The primary node decides absent/disabled; only once it is
     enabled do the others decide described vs partial."""
-    states = [_node_state(l, board, drivers, paths) for l in labels]
+    states = [_node_state(l, board, drivers, paths, mainline) for l in labels]
     primary = states[0][0]
     problems = [p for _, p in states if p]
-    if primary == "missing":
+    if primary in ("missing", "never"):
+        return {"level": "absent", "problems": problems}
+    if any(st == "never" for st, _ in states[1:]):
+        # a part this board has never had: this set is not how it has the
+        # feature (RK3566's host0 is USB 2 only, with no combphy0)
         return {"level": "absent", "problems": problems}
     if primary == "disabled":
         return {"level": "disabled", "problems": problems}
@@ -199,7 +225,7 @@ def _judge_board_node(spec: dict, board: dict, drivers: dict) -> dict:
                [any(r.search(c) for c in node["compatible"]) for r in [c_re] if r]
         if not hits or not (all(hits) if want_all else any(hits)):
             continue
-        if node["status"] != "okay":
+        if _status(path, board) != "okay":
             cand = {"level": "disabled", "problems": [_problem("disabled", path)]}
         elif any(c in drivers for c in node["compatible"]):
             return {"level": "described", "problems": [], "node": path}
@@ -210,11 +236,15 @@ def _judge_board_node(spec: dict, board: dict, drivers: dict) -> dict:
     return best
 
 
-def judge_feature(feat: dict, board: dict, drivers: dict, paths: dict | None = None) -> dict:
+def judge_feature(feat: dict, board: dict, drivers: dict, paths: dict | None = None,
+                  mainline: bool = False) -> dict:
+    """mainline: board is a mainline tree with the labels of every release,
+    so a label it lacks is a part the chip does not have (see _node_state);
+    other trees (Armbian's, OpenWrt's) label nodes their own way."""
     if "requires" in feat:
-        return _judge_set(feat["requires"], board, drivers, paths)
+        return _judge_set(feat["requires"], board, drivers, paths, mainline)
     if "any_of" in feat:
-        results = [_judge_set(s, board, drivers, paths) for s in feat["any_of"]]
+        results = [_judge_set(s, board, drivers, paths, mainline) for s in feat["any_of"]]
         return min(results, key=lambda r: LEVELS.index(r["level"]))
     if "board_node" in feat:
         return _judge_board_node(feat["board_node"], board, drivers)
@@ -263,7 +293,7 @@ def judge_soc(cache: Path, features_path: Path) -> dict:
             b = {**board, "labels": {**known[name], **board["labels"]}}
             m = boards.setdefault(name, {})
             for feat in fm["features"]:
-                m.setdefault(feat["id"], {})[tag] = judge_feature(feat, b, d["drivers"])
+                m.setdefault(feat["id"], {})[tag] = judge_feature(feat, b, d["drivers"], mainline=True)
     return {"tags": tags, "features": fm["features"], "boards": boards}
 
 

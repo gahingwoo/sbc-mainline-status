@@ -15,17 +15,14 @@ features:
   - - mdss_dsi0
     - mdss_mdp
     - mdss_dsi0_phy
-    - apps_iommu
   - - mdss_dsi1
     - mdss_mdp
     - mdss_dsi1_phy
-    - apps_iommu
 - id: gpu
   name: GPU
   name_zh: GPU
   requires:
   - gpu
-  - gpu_iommu
 - id: ethernet
   name: Ethernet (SoC MAC)
   name_zh: 以太网 (SoC MAC)

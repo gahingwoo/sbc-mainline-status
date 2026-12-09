@@ -31,13 +31,11 @@ features:
   name_zh: GPU
   requires:
   - gpu
-  - adreno_smmu
 - id: vdec
   name: Video decode
   name_zh: 视频解码
   requires:
   - iris
-  - apps_smmu
   flags:
   - needs_userspace
 - id: pcie
@@ -53,24 +51,19 @@ features:
   name_zh: USB 3
   any_of:
   - - usb_1_ss2
-    - apps_smmu
     - usb_1_ss2_hsphy
     - usb_1_ss2_qmpphy
   - - usb_2
-    - apps_smmu
     - usb_2_hsphy
   - - usb_mp
-    - apps_smmu
     - usb_mp_hsphy0
     - usb_mp_hsphy1
     - usb_mp_qmpphy0
     - usb_mp_qmpphy1
   - - usb_1_ss0
-    - apps_smmu
     - usb_1_ss0_hsphy
     - usb_1_ss0_qmpphy
   - - usb_1_ss1
-    - apps_smmu
     - usb_1_ss1_hsphy
     - usb_1_ss1_qmpphy
 - id: sd
@@ -78,13 +71,11 @@ features:
   name_zh: SD 卡
   requires:
   - sdhc_2
-  - apps_smmu
 - id: ufs
   name: UFS
   name_zh: UFS
   requires:
   - ufs_mem_hc
-  - apps_smmu
   - ufs_mem_phy
 - id: spi_flash
   name: SPI flash

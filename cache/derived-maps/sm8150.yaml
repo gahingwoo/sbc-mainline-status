@@ -23,23 +23,19 @@ features:
   - - mdss_dsi0
     - mdss_mdp
     - mdss_dsi0_phy
-    - lt9611_codec
   - - mdss_dsi1
     - mdss_mdp
     - mdss_dsi1_phy
-    - lt9611_codec
 - id: gpu
   name: GPU
   name_zh: GPU
   requires:
   - gpu
-  - adreno_smmu
 - id: ethernet
   name: Ethernet (SoC MAC)
   name_zh: 以太网 (SoC MAC)
   requires:
   - ethernet
-  - apps_smmu
 - id: pcie
   name: PCIe
   name_zh: PCIe
@@ -55,12 +51,10 @@ features:
   - - usb_1
     - usb_1_qmpphy
   - - usb_1_dwc3
-    - apps_smmu
     - usb_1_hsphy
     - usb_1_qmpphy
   - - usb_2
   - - usb_2_dwc3
-    - apps_smmu
     - usb_2_hsphy
     - usb_2_qmpphy
 - id: ufs
@@ -68,7 +62,6 @@ features:
   name_zh: UFS
   requires:
   - ufs_mem_hc
-  - apps_smmu
   - ufs_mem_phy
 - id: spi_flash
   name: SPI flash

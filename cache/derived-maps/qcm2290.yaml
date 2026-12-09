@@ -22,13 +22,11 @@ features:
   name_zh: GPU
   requires:
   - gpu
-  - adreno_smmu
 - id: vdec
   name: Video decode
   name_zh: 视频解码
   requires:
   - venus
-  - apps_smmu
   flags:
   - needs_userspace
 - id: ethernet
@@ -36,7 +34,6 @@ features:
   name_zh: 以太网 (SoC MAC)
   requires:
   - ipa
-  - apps_smmu
 - id: usb3
   name: USB 3
   name_zh: USB 3
@@ -44,7 +41,6 @@ features:
   - - usb
     - usb_qmpphy
   - - usb_dwc3
-    - apps_smmu
     - usb_hsphy
     - usb_qmpphy
 - id: emmc
@@ -52,13 +48,11 @@ features:
   name_zh: eMMC
   requires:
   - sdhc_1
-  - apps_smmu
 - id: sd
   name: SD card
   name_zh: SD 卡
   requires:
   - sdhc_2
-  - apps_smmu
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

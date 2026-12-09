@@ -113,7 +113,7 @@ def tree_links(blob: bytes) -> dict:
     remote-endpoint as node paths (via phandle)."""
     (magic, _t, off_struct, off_strings, _r, _v, _l, _c, size_strings, size_struct) = struct.unpack_from(">10I", blob, 0)
     strings = blob[off_strings:off_strings + size_strings]
-    nodes, labels, by_phandle, raw_links = {}, {}, {}, []
+    nodes, labels, by_phandle, raw_links, ncells = {}, {}, {}, [], {}
     stack, off, end = [], off_struct, off_struct + size_struct
 
     def cstr(buf, o):
@@ -148,6 +148,8 @@ def tree_links(blob: bytes) -> dict:
                 by_phandle[struct.unpack(">I", raw)[0]] = cur
             elif pname in ("phys", "remote-endpoint", "iommus") and length >= 4:
                 raw_links.append((cur, pname, raw))
+            elif pname in ("#phy-cells", "#iommu-cells") and length == 4:
+                ncells[(cur, pname)] = struct.unpack(">I", raw)[0]
             if pname in SPEC_PROPS or pname in MMC_PROPS or pname in SOR_PROPS or pname in CPU_FREQ_PROPS:
                 nodes[cur]["props"][pname] = raw
         elif tok == 9:
@@ -157,8 +159,18 @@ def tree_links(blob: bytes) -> dict:
         if pname == "remote-endpoint":
             if cells[0] in by_phandle:
                 nodes[path]["remote"].append(by_phandle[cells[0]])
-        else:  # phys/iommus = <&node args...>: phandles are the cells naming a node
-            nodes[path]["phys"] += [by_phandle[c] for c in cells if c in by_phandle]
+        else:
+            # phys/iommus = <&node args...>, each phandle followed by as many
+            # arguments as its node's #phy-cells/#iommu-cells: an argument is
+            # not a phandle, though its number may be one (Tegra194 sdmmc4's
+            # stream ID is dpaux3's phandle)
+            key, i = "#phy-cells" if pname == "phys" else "#iommu-cells", 0
+            while i < len(cells):
+                target = by_phandle.get(cells[i])
+                if target is None or (target, key) not in ncells:
+                    break  # not a provider: the rest cannot be read
+                nodes[path]["phys"].append(target)
+                i += 1 + ncells[(target, key)]
     return {"nodes": nodes, "labels": labels}
 
 
@@ -294,6 +306,10 @@ def compile_blob(kernel: Path, dts: Path) -> bytes:
         return dtb.read_bytes()
 
 
+# a device on a bus the board wires: its chip, not the SoC's
+ON_BUS = re.compile(r"/(i2c|rsb|spi|dsi)(@[^/]*)?/")
+
+
 def derive_soc(soc_paths: set[str], trees: list[dict], idx: dict[str, str]) -> list[dict]:
     """Every feature node of the SoC (paths every board of it has), with
     the nodes it needs: its links on any of the SoC's boards (a board wires
@@ -304,14 +320,15 @@ def derive_soc(soc_paths: set[str], trees: list[dict], idx: dict[str, str]) -> l
     for p in sorted(soc_paths):
         if p not in nodes or not nodes[p]["compatible"]:
             continue
-        if re.search(r"/(i2c|rsb|spi)@[^/]*/", p):
+        if ON_BUS.search(p):
             continue  # a chip on a bus (the AXP PMIC's ADC): the board's, not the SoC's
         kind = classify(nodes[p]["compatible"], idx, p)
         if kind == "display" and any(re.search(r"-sor\d*$", c) for c in nodes[p]["compatible"]):
             kind = sor_role(p, trees)  # Tegra's SOR: HDMI or DisplayPort, by its board's wiring
         if not kind or kind in SUPPORT:
             continue
-        # what a feature needs is support: display controllers, PHYs, IOMMUs.
+        # what a feature needs is support: display controllers, PHYs (not an
+        # IOMMU: see below).
         # Through a display controller the chain reaches the other encoders
         # it drives too (HDMI and DSI on one VPU): those are not needs.
         need, todo = set(), [p]
@@ -322,6 +339,15 @@ def derive_soc(soc_paths: set[str], trees: list[dict], idx: dict[str, str]) -> l
                     for d in links_of(q, t["nodes"]) & soc_paths:
                         k = classify(t["nodes"][d]["compatible"], idx, d) if t["nodes"][d]["compatible"] else None
                         if d == p or d in need or k not in SUPPORT:
+                            continue
+                        if ON_BUS.search(d):
+                            # a chip on a bus is the board's (RB5's LT9611
+                            # HDMI bridge, a DSI panel): not a SoC need
+                            continue
+                        if k == "iommu":
+                            # an IOMMU that is off is no IOMMU: of_iommu_xlate
+                            # returns -ENODEV and the device probes without
+                            # translation (i.MX95's smmu, off on its boards)
                             continue
                         need.add(d)
                         if k == "display":

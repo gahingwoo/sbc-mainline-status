@@ -15,24 +15,19 @@ features:
   - - mdss_dsi0
     - mdp
     - mdss_dsi0_phy
-    - adv7533
-    - mmss_smmu
   - - mdss_dsi1
     - mdp
     - mdss_dsi1_phy
-    - mmss_smmu
 - id: gpu
   name: GPU
   name_zh: GPU
   requires:
   - adreno_gpu
-  - kgsl_smmu
 - id: vdec
   name: Video decode
   name_zh: 视频解码
   requires:
   - venus
-  - mmss_smmu
   flags:
   - needs_userspace
 - id: usb3

@@ -17,7 +17,6 @@ features:
   - mdss_hdmi
   - mdp
   - mdss_hdmi_phy
-  - mdp_smmu
 - id: dsi
   name: MIPI DSI
   name_zh: MIPI DSI
@@ -25,31 +24,19 @@ features:
   - - mdss_dsi0
     - mdp
     - mdss_dsi0_phy
-    - mdp_smmu
   - - mdss_dsi1
     - mdp
     - mdss_dsi1_phy
-    - mdp_smmu
 - id: gpu
   name: GPU
   name_zh: GPU
   requires:
   - gpu
-  - adreno_smmu
 - id: vdec
   name: Video decode
   name_zh: 视频解码
   requires:
   - venus
-  - mdss
-  - mdp
-  - mdss_dsi0_phy
-  - mdss_dsi1_phy
-  - adreno_smmu
-  - mdp_smmu
-  - venus_smmu
-  - pcie_phy
-  - ufsphy
   flags:
   - needs_userspace
 - id: pcie

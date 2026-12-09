@@ -15,7 +15,6 @@ features:
   name_zh: MIPI DSI
   requires:
   - mdss_dsi0
-  - lt9611_codec
   - mdp
   - mdss_dsi0_phy
 - id: gpu
@@ -23,13 +22,11 @@ features:
   name_zh: GPU
   requires:
   - gpu
-  - adreno_smmu
 - id: vdec
   name: Video decode
   name_zh: 视频解码
   requires:
   - venus
-  - apps_smmu
   flags:
   - needs_userspace
 - id: usb3
@@ -39,7 +36,6 @@ features:
   - - usb
     - usb_qmpphy
   - - usb_dwc3
-    - apps_smmu
     - usb_hsphy
     - usb_qmpphy
 - id: sd
@@ -47,20 +43,16 @@ features:
   name_zh: SD 卡
   requires:
   - sdhc_2
-  - apps_smmu
 - id: mmc
   name: SD, eMMC or SDIO
   name_zh: SD、eMMC 或 SDIO
   requires:
   - sdhc_1
-  - apps_smmu
-  - q6afedai
 - id: ufs
   name: UFS
   name_zh: UFS
   requires:
   - ufs_mem_hc
-  - apps_smmu
   - ufs_mem_phy
 - id: spi_flash
   name: SPI flash

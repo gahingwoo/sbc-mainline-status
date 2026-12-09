@@ -29,15 +29,10 @@ features:
   any_of:
   - - /bus@0/gpu@17000000
   - - /bus@0/host1x@13e00000/nvdec@15140000
-    - smmu
   - - /bus@0/host1x@13e00000/nvdec@15480000
-    - smmu
   - - /bus@0/host1x@13e00000/nvenc@154c0000
-    - smmu
   - - /bus@0/host1x@13e00000/nvenc@15a80000
-    - smmu
   - - /bus@0/host1x@13e00000/nvjpg@15380000
-    - smmu
 - id: pcie
   name: PCIe
   name_zh: PCIe
@@ -68,23 +63,18 @@ features:
   name_zh: USB 3
   requires:
   - /bus@0/usb@3610000
-  - smmu
   - xusb_padctl
 - id: emmc
   name: eMMC
   name_zh: eMMC
   requires:
   - sdmmc4
-  - dpaux3
-  - smmu
 - id: sd
   name: SD card
   name_zh: SD 卡
   any_of:
   - - sdmmc1
-    - smmu
   - - sdmmc3
-    - smmu
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

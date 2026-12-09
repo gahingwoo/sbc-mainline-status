@@ -15,19 +15,16 @@ features:
   - mdss_dsi0
   - mdss_mdp
   - mdss_dsi0_phy
-  - apps_iommu
 - id: gpu
   name: GPU
   name_zh: GPU
   requires:
   - gpu
-  - gpu_iommu
 - id: vdec
   name: Video decode
   name_zh: 视频解码
   requires:
   - venus
-  - apps_iommu
   flags:
   - needs_userspace
 - id: ethernet

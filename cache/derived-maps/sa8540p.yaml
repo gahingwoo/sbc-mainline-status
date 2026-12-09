@@ -59,13 +59,11 @@ features:
   name_zh: GPU
   requires:
   - gpu
-  - gpu_smmu
 - id: vdec
   name: Video decode
   name_zh: 视频解码
   requires:
   - iris
-  - apps_smmu
   flags:
   - needs_userspace
 - id: ethernet
@@ -73,9 +71,7 @@ features:
   name_zh: 以太网 (SoC MAC)
   any_of:
   - - ethernet0
-    - apps_smmu
   - - ethernet1
-    - apps_smmu
 - id: pcie
   name: PCIe
   name_zh: PCIe
@@ -91,7 +87,6 @@ features:
   any_of:
   - - usb_2
   - - usb_2_dwc3
-    - apps_smmu
     - usb_2_hsphy0
     - usb_2_hsphy1
     - usb_2_hsphy2
@@ -101,13 +96,11 @@ features:
   - - usb_0
     - usb_0_qmpphy
   - - usb_0_dwc3
-    - apps_smmu
     - usb_0_hsphy
     - usb_0_qmpphy
   - - usb_1
     - usb_1_qmpphy
   - - usb_1_dwc3
-    - apps_smmu
     - usb_1_hsphy
     - usb_1_qmpphy
 - id: ufs
@@ -115,10 +108,8 @@ features:
   name_zh: UFS
   any_of:
   - - ufs_mem_hc
-    - apps_smmu
     - ufs_mem_phy
   - - ufs_card_hc
-    - apps_smmu
     - ufs_card_phy
 - id: spi_flash
   name: SPI flash
