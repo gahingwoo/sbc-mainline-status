@@ -1,5 +1,974 @@
 [
  {
+  "date": "2026-12-09",
+  "latest_tag": "v7.3",
+  "boards_added": [],
+  "boards_removed": [],
+  "features": [
+   {
+    "board": "apq8096-db820c",
+    "feature": "vdec",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "apq8096-ifc6640",
+    "feature": "vdec",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "apq8096-ifc6640",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "apq8096sg-db820c",
+    "feature": "vdec",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx8mm-phg",
+    "feature": "spi_flash",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "imx8mp-ab2",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "imx8mp-libra-rdk-fpsc",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "imx8mp-navqp",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "imx8mp-nitrogen-smarc-universal-board",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "imx93-tqma9352-mba93xxla-mini",
+    "feature": "spi_flash",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "imx95-15x15-ab2",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-15x15-evk",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-15x15-evk",
+    "feature": "usb_otg",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-15x15-frdm",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-15x15-frdm",
+    "feature": "usb_otg",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-19x19-evk",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-19x19-evk",
+    "feature": "usb_otg",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-19x19-evk-sof",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-19x19-evk-sof",
+    "feature": "usb_otg",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-19x19-frdm-pro",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-19x19-frdm-pro",
+    "feature": "usb_otg",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-19x19-verdin-evk",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-aquila-clover",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-aquila-clover",
+    "feature": "usb_otg",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-aquila-dev",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-aquila-dev",
+    "feature": "usb_otg",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-libra-rdk-fpsc",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-toradex-smarc-dev",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-toradex-smarc-dev",
+    "feature": "usb_otg",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-tqma9596la-mba95xxca",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-tqma9596la-mba95xxca",
+    "feature": "usb_otg",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-tqma9596sa-mb-smarc-2",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-tqma9596sa-mb-smarc-2",
+    "feature": "usb_otg",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-var-dart-sonata",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-var-dart-sonata",
+    "feature": "usb_otg",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-nonwifi-dahlia",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-nonwifi-dahlia",
+    "feature": "usb_otg",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-nonwifi-dev",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-nonwifi-dev",
+    "feature": "usb_otg",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-nonwifi-ivy",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-nonwifi-ivy",
+    "feature": "usb_otg",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-nonwifi-mallow",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-nonwifi-mallow",
+    "feature": "usb_otg",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-nonwifi-yavia",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-nonwifi-yavia",
+    "feature": "usb_otg",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-nonwifi-zinnia",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-nonwifi-zinnia",
+    "feature": "usb_otg",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-wifi-dahlia",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-wifi-dahlia",
+    "feature": "usb_otg",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-wifi-dev",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-wifi-dev",
+    "feature": "usb_otg",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-wifi-ivy",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-wifi-ivy",
+    "feature": "usb_otg",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-wifi-mallow",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-wifi-mallow",
+    "feature": "usb_otg",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-wifi-yavia",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-wifi-yavia",
+    "feature": "usb_otg",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-wifi-zinnia",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "imx95-verdin-wifi-zinnia",
+    "feature": "usb_otg",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "ipq5018-tplink-archer-ax55-v1",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "ipq5332-rdp441",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "ipq5332-rdp442",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "ipq5332-rdp474",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "ipq8074-hk10-c1",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "ipq8074-hk10-c2",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am62-lp-sk",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am62-pocketbeagle2",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am62-pocketbeagle2",
+    "feature": "ethernet",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am625-beagleplay",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am625-phyboard-lyra-rdk",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am625-sk",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am625-tqma62xx-mba62xx",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am625-verdin-nonwifi-dahlia",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am625-verdin-nonwifi-dev",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am625-verdin-nonwifi-ivy",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am625-verdin-nonwifi-mallow",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am625-verdin-nonwifi-yavia",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am625-verdin-nonwifi-zinnia",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am625-verdin-wifi-dahlia",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am625-verdin-wifi-dev",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am625-verdin-wifi-ivy",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am625-verdin-wifi-mallow",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am625-verdin-wifi-yavia",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am625-verdin-wifi-zinnia",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am6254atl-sk",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am62a7-phyboard-lyra-rdk",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am62a7-sk",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am62d2-evm",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am62p5-sk",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am62p5-verdin-nonwifi-dahlia",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am62p5-verdin-nonwifi-dev",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am62p5-verdin-nonwifi-ivy",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am62p5-verdin-nonwifi-mallow",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am62p5-verdin-nonwifi-yavia",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am62p5-verdin-nonwifi-zinnia",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am62p5-verdin-wifi-dahlia",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am62p5-verdin-wifi-dev",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am62p5-verdin-wifi-ivy",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am62p5-verdin-wifi-mallow",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am62p5-verdin-wifi-yavia",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am62p5-verdin-wifi-zinnia",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am642-evm",
+    "feature": "adc",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am642-hummingboard-t",
+    "feature": "adc",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am642-hummingboard-t-pcie",
+    "feature": "adc",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am642-hummingboard-t-usb3",
+    "feature": "adc",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am642-sk",
+    "feature": "adc",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am6548-iot2050-advanced-sm",
+    "feature": "adc",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am67a-beagley-ai",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am67a-beagley-ai",
+    "feature": "usb3",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am68-phyboard-izar",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am68-sk-base-board",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am68-sk-base-board",
+    "feature": "adc",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am69-aquila-clover",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am69-aquila-clover",
+    "feature": "ufs",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am69-aquila-dev",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am69-aquila-dev",
+    "feature": "ufs",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am69-sk",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am69-sk",
+    "feature": "ufs",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-am69-sk",
+    "feature": "adc",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-j721e-beagleboneai64",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-j721e-beagleboneai64",
+    "feature": "ufs",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-j721e-common-proc-board",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-j721e-sk",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-j721e-sk",
+    "feature": "ufs",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-j721e-sk",
+    "feature": "adc",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-j721s2-common-proc-board",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-j722s-evm",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-j742s2-evm",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "k3-j784s4-evm",
+    "feature": "camera",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "meson-a1-ad401",
+    "feature": "usb2",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "meson-a1-ad401",
+    "feature": "usb_otg",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "meson-g12b-a311d-khadas-vim3",
+    "feature": "spi_flash",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "meson-g12b-a311d-libretech-cc",
+    "feature": "spi_flash",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "meson-g12b-odroid-n2",
+    "feature": "spi_flash",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "meson-g12b-odroid-n2-plus",
+    "feature": "spi_flash",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "meson-g12b-s922x-khadas-vim3",
+    "feature": "spi_flash",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "meson-gxm-khadas-vim2",
+    "feature": "spi_flash",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "meson-sm1-khadas-vim3l",
+    "feature": "spi_flash",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "meson-sm1-s905d3-libretech-cc",
+    "feature": "spi_flash",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "msm8916-thwc-uf896",
+    "feature": "dsi",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "msm8916-thwc-ufi001c",
+    "feature": "dsi",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "msm8916-yiming-uz801v3",
+    "feature": "dsi",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "mt7622-rfb1",
+    "feature": "spi_flash",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "mt8188-evb",
+    "feature": "hdmi",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "mt8188-evb",
+    "feature": "usb3",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "mt8195-demo",
+    "feature": "hdmi",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "mt8195-evb",
+    "feature": "hdmi",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "mt8370-grinn-genio-510-sbc",
+    "feature": "hdmi",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "mt8390-grinn-genio-700-sbc",
+    "feature": "hdmi",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "mt8395-kontron-3-5-sbc-i1200",
+    "feature": "hdmi",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "qcs8550-aim300-aiot",
+    "feature": "dsi",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "rk3566-soquartz-blade",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "rk3566-soquartz-cm4",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "rk3566-soquartz-model-a",
+    "feature": "usb3",
+    "from": "partial",
+    "to": "disabled"
+   },
+   {
+    "board": "sm8650-hdk",
+    "feature": "dsi",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "sun50i-h6-pine-h64",
+    "feature": "spi_flash",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "sun50i-h6-pine-h64-model-b",
+    "feature": "spi_flash",
+    "from": "described",
+    "to": "disabled"
+   },
+   {
+    "board": "tegra194-lenovo-thinkedge-se70",
+    "feature": "emmc",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "tegra194-p2972-0000",
+    "feature": "emmc",
+    "from": "partial",
+    "to": "described"
+   },
+   {
+    "board": "tegra194-p3509-0000+p3668-0001",
+    "feature": "emmc",
+    "from": "partial",
+    "to": "described"
+   }
+  ],
+  "armbian_kernels": []
+ },
+ {
   "date": "2026-12-08",
   "latest_tag": "v7.3",
   "boards_added": [],
