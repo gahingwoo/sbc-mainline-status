@@ -247,7 +247,7 @@ T = {
         "badge_note": "For the board's README or wiki: it says whether mainline describes everything Armbian does for this board (or what it lacks), and updates with each release. Where Armbian has no vendor kernel, it holds mainline against Armbian's patches; where there is nothing to compare, it says which release the board arrived in.",
         "badge_alt": "{model} in mainline Linux", "vs_no_tree": "Armbian {branches}: its kernel package has no device tree for this board, so there is nothing to compare.", "vs_na": "not comparable", "vs_na_title": "The vendor tree has no node where mainline has one: it is written another way, so this says nothing either way", "why_link": "Why: go to the reason",
         "vs_partial": "Why Partial or not comparable", "vs_partial_note": "For each Armbian cell marked Partial, the node the feature needs that this branch's device tree leaves out or disables, or that no driver in its kernel claims. On edge and current, mainline-based kernels, that is a real gap in the tree. On a vendor kernel it only says the mainline description does not fit: vendor trees are written another way, so the hardware may well work there. Not comparable: mainline has the feature's node and the vendor tree has nothing at that place; the reason names the node and where mainline has it, so it can be looked for.",
-        "view_source": "Show", "src_mainline": "Mainline {tag}", "src_branch": "Armbian {branch}",
+        "src_view": "Show", "src_mainline": "Mainline {tag}", "src_branch": "Armbian {branch}",
         "armbian_view_note": "What Armbian's {branch} kernel package ships for each board: its own device tree, judged by the same rules, with the drivers that package builds. Boards Armbian does not build on {branch} are left out.",
         "armbian_view_none": "No board with this SoC has an Armbian {branch} kernel to check.", "col_kernel": "Kernel",
         "legend": "Legend", "legend_release": "Release it was first described in", "legend_none": "No such node in that release", "legend_none_dt": "No such node in this device tree",
@@ -547,7 +547,7 @@ T = {
         "badge_note": "可以贴到板子的 README 或 wiki 里：显示主线是否覆盖了 Armbian 为这块板描述的功能（或还差几项），随每个版本自动更新。Armbian 没有 vendor 内核时比的是 Armbian 的补丁；没有可对照的，显示板子从哪个版本进入主线。",
         "badge_alt": "{model} 的主线 Linux 支持", "vs_no_tree": "Armbian {branches}：内核包里没有这块板子的设备树，所以没有可对比的。", "vs_na": "无法对比", "vs_na_title": "主线有这个节点，vendor 设备树里没有：它的写法不同，所以说明不了有没有这个功能", "why_link": "原因：跳到下面的说明",
         "vs_partial": "为什么是部分或无法对比", "vs_partial_note": "Armbian 每个标为部分的格子：这个功能需要的节点，在这个分支的设备树里没有或没启用，或者它的内核里没有驱动匹配。edge 和 current 是基于主线的内核，这是设备树里真实的缺口；vendor 内核只说明主线的描述方式对不上，vendor 设备树的写法不同，硬件在那边很可能是能用的。无法对比：主线有这个功能的节点，vendor 设备树在对应位置什么也没有；原因里写出缺的节点和它在主线里的路径，可以自己去找。",
-        "view_source": "查看", "src_mainline": "主线 {tag}", "src_branch": "Armbian {branch}",
+        "src_view": "查看", "src_mainline": "主线 {tag}", "src_branch": "Armbian {branch}",
         "armbian_view_note": "Armbian {branch} 内核包给每块板子带的东西：它自己的设备树，用同样的规则判断，驱动看这个包实际编进去的。Armbian 没有 {branch} 内核的板子不列出。",
         "armbian_view_none": "这个 SoC 的板子都没有可以检查的 Armbian {branch} 内核。", "col_kernel": "内核",
         "legend": "图例", "legend_release": "从哪个版本开始已描述", "legend_none": "那个版本里没有这个节点", "legend_none_dt": "这个设备树里没有这个节点",
@@ -992,10 +992,12 @@ class Site:
     def footer(self, lang: str, rel: str) -> str:
         t = T[lang]
         up = self.up(lang, rel)
-        pages = ([(self.href(lang, rel, ""), t["boards"]), (self.href(lang, rel, "releases/"), t["releases"])]
-                 + [(self.href(lang, rel, f"vendor/{v}/"), VENDOR_NAMES.get(v, v.title())) for v in self.vendors()]
-                 + [(self.href(lang, rel, "about/"), t["about"])])
-        data = [(f"{up}data/boards.json", "boards.json"), (f"{up}data/changelog.json", t["changelog"]), (REPO, t["source"])]
+        # a few links a column, as gahingwoo.com has it: the chip makers are in
+        # the side navigation and on the home page, not here
+        pages = [(self.href(lang, rel, r), t[k]) for k, r in
+                 [("boards", ""), ("finder", "finder/"), ("compare", "compare/"), ("releases", "releases/"), ("about", "about/")]]
+        data_page = (self.href(lang, rel, "use/"), t["use"])
+        data = [data_page, (f"{up}data/boards.json", "boards.json"), (f"{up}data/changelog.json", t["changelog"]), (REPO, t["source"])]
         if self.report_url:
             data.append((self.report_url, t["report"]))
 
@@ -1923,7 +1925,7 @@ class Site:
             for i, (k, label, _) in enumerate(views))
         panels = "".join(f'<div class="view-panel" data-panel="{e(k)}"{"" if i == 0 else " hidden"}>{html}</div>'
                          for i, (k, _, html) in enumerate(views))
-        return (f'<div class="view-switch" data-views="{e(key)}"><div class="pf-v6-c-toggle-group pf-m-compact" role="group" aria-label="{e(t["view_source"])}">{btns}</div>'
+        return (f'<div class="view-switch" data-views="{e(key)}"><div class="pf-v6-c-toggle-group pf-m-compact" role="group" aria-label="{e(t["src_view"])}">{btns}</div>'
                 f'{panels}</div>')
 
     def dt_files(self, lang: str, rel: str, b: dict) -> str:
@@ -2456,7 +2458,7 @@ class Site:
                 + f'<section class="section"><div class="pf-v6-c-card"><div class="pf-v6-c-card__body">'
                 f'<div class="compare" id="compare" data-root="{e(self.up(lang, rel))}" data-src="{e(self.up(lang, rel))}data/compare-{lang}.json">'
                 f'<div class="pf-v6-c-toolbar"><div class="pf-v6-c-toolbar__content"><div class="pf-v6-c-toolbar__content-section">{slots}</div></div></div>'
-                + '<div class="pf-v6-c-toggle-group pf-m-compact compare-source" role="group" aria-label="' + e(t["view_source"]) + '">'
+                + '<div class="pf-v6-c-toggle-group pf-m-compact compare-source" role="group" aria-label="' + e(t["src_view"]) + '">'
                 + "".join(f'<div class="pf-v6-c-toggle-group__item"><button class="pf-v6-c-toggle-group__button{" pf-m-selected" if i == 0 else ""}" type="button"'
                           f' aria-pressed="{"true" if i == 0 else "false"}" data-source="{k}"><span class="pf-v6-c-toggle-group__text">{e(n)}</span></button></div>'
                           for i, (k, n) in enumerate([("mainline", t["src_mainline"].format(tag=self.tag))] + [(br, t["src_branch"].format(branch=br)) for br in BRANCH_ORDER[:3]]))
