@@ -30,6 +30,14 @@ html.pf-v6-theme-dark .theme-toggle .icon-sun { display: inline-block; }
 html.pf-v6-theme-dark .theme-toggle .icon-moon { display: none; }
 
 .pf-v6-c-page { --pf-v6-c-page--section--m-limit-width--MaxWidth: none; }
+/* The sheet reaches the bottom of the window however short the page is, and
+   the content above the footer takes the room left, so the footer keeps its
+   height and sits at the bottom (PatternFly's sheet shrinks to its content). */
+.pf-v6-c-page {
+  --pf-v6-c-page__main-container--AlignSelf: stretch;
+  --pf-v6-c-page__main-container--xs--AlignSelf: stretch;
+}
+.pf-v6-c-page__main > :has(+ .site-footer) { flex-grow: 1; }
 /* Grid and flex items default to min-width: auto, so one wide table (the
    matrix) widened the whole content column past the screen instead of
    scrolling inside its card. The width comes from the viewport. */
