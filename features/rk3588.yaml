@@ -28,11 +28,15 @@ features:
   - vop
   - hdptxphy1
 - id: hdmi_audio
+  # HDMI1 is in rk3588-extra.dtsi only (not RK3588S), so derivation, which
+  # reads the nodes most boards share, sees HDMI0's sound card alone
   any_of:
   - - hdmi0_sound
     - hdmi0
+    - i2s5_8ch
   - - hdmi1_sound
     - hdmi1
+    - i2s6_8ch
 - id: hdmi_rx
   name: HDMI input
   name_zh: HDMI 输入

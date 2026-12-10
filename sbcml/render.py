@@ -640,6 +640,7 @@ OWNER = {
     "home": "https://gahingwoo.com",
     "elsewhere": [
         ("Blog", "https://blog.gahingwoo.com"),
+        ("UEFI firmware", "https://uefi.gahingwoo.com"),
         ("GitHub", "https://github.com/gahingwoo"),
         ("LinkedIn", "https://www.linkedin.com/in/ga-hing-woo-906aa7423/"),
         ("ORCID", "https://orcid.org/0009-0002-0840-8951"),

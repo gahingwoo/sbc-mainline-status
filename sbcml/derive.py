@@ -80,6 +80,7 @@ def _compatibles(schema) -> set[str]:
 def bindings_index(root: Path) -> dict[str, str]:
     """compatible -> its binding's path under the bindings directory."""
     idx: dict[str, str] = {}
+    sub: list[tuple[str, str]] = []
     for f in sorted(root.rglob("*.yaml")):
         try:
             schema = yaml.safe_load(f.read_text(errors="replace"))
@@ -87,6 +88,14 @@ def bindings_index(root: Path) -> dict[str, str]:
             continue
         for c in _compatibles(schema):
             idx.setdefault(c, str(f.relative_to(root)))
+        # a child node the binding describes with its own compatible (the
+        # Amphion VPU's decoder and encoder cores), after every top-level one
+        for key in ("properties", "patternProperties"):
+            for v in ((schema or {}).get(key) or {}).values() if isinstance(schema, dict) else ():
+                if isinstance(v, dict):
+                    sub += [(c, str(f.relative_to(root))) for c in sorted(_compatibles(v))]
+    for c, f in sub:
+        idx.setdefault(c, f)
     return idx
 
 
@@ -127,7 +136,7 @@ def tree_links(blob: bytes) -> dict:
             off = (off + 3) & ~3
             path = "/" if not stack else stack[-1].rstrip("/") + "/" + name
             stack.append(path)
-            nodes[path] = {"compatible": [], "status": "okay", "phys": [], "remote": [], "props": {}}
+            nodes[path] = {"compatible": [], "status": "okay", "phys": [], "deps": [], "remote": [], "props": {}}
         elif tok == 2:
             stack.pop()
         elif tok == 3:
@@ -146,9 +155,9 @@ def tree_links(blob: bytes) -> dict:
                 nodes[cur]["status"] = "okay" if st == "ok" else st
             elif pname == "phandle" and length == 4:
                 by_phandle[struct.unpack(">I", raw)[0]] = cur
-            elif pname in ("phys", "remote-endpoint", "iommus") and length >= 4:
+            elif pname in ("phys", "remote-endpoint", "iommus", "sound-dai", "mboxes") and length >= 4:
                 raw_links.append((cur, pname, raw))
-            elif pname in ("#phy-cells", "#iommu-cells") and length == 4:
+            elif pname in ("#phy-cells", "#iommu-cells", "#sound-dai-cells", "#mbox-cells") and length == 4:
                 ncells[(cur, pname)] = struct.unpack(">I", raw)[0]
             if pname in SPEC_PROPS or pname in MMC_PROPS or pname in SOR_PROPS or pname in CPU_FREQ_PROPS:
                 nodes[cur]["props"][pname] = raw
@@ -163,13 +172,15 @@ def tree_links(blob: bytes) -> dict:
             # phys/iommus = <&node args...>, each phandle followed by as many
             # arguments as its node's #phy-cells/#iommu-cells: an argument is
             # not a phandle, though its number may be one (Tegra194 sdmmc4's
-            # stream ID is dpaux3's phandle)
-            key, i = "#phy-cells" if pname == "phys" else "#iommu-cells", 0
+            # stream ID is dpaux3's phandle). A sound card's DAIs and a
+            # device's mailboxes are needs too, kept apart from its PHYs.
+            key = {"phys": "#phy-cells", "iommus": "#iommu-cells", "sound-dai": "#sound-dai-cells", "mboxes": "#mbox-cells"}[pname]
+            into, i = ("phys" if pname in ("phys", "iommus") else "deps"), 0
             while i < len(cells):
                 target = by_phandle.get(cells[i])
                 if target is None or (target, key) not in ncells:
                     break  # not a provider: the rest cannot be read
-                nodes[path]["phys"].append(target)
+                nodes[path][into].append(target)
                 i += 1 + ncells[(target, key)]
     return {"nodes": nodes, "labels": labels}
 
@@ -182,13 +193,16 @@ def device_of(path: str, nodes: dict) -> str:
 
 
 def links_of(path: str, nodes: dict) -> set[str]:
-    """The devices a node needs: its phys, and the devices at the far end of
-    its OF-graph endpoints (an HDMI encoder's display controller)."""
+    """The devices a node needs: its phys and mailboxes, the devices at the
+    far end of its OF-graph endpoints (an HDMI encoder's display controller),
+    and a sound card's DAIs (given in its link subnodes)."""
     # a phy given as a port child (usb2phy@8000/host-port) is its device's
-    out = {device_of(p, nodes) for p in nodes[path]["phys"]}
+    out = {device_of(p, nodes) for p in nodes[path]["phys"] + nodes[path]["deps"]}
     for p, n in nodes.items():
-        if p.startswith(path + "/") and n["remote"]:
+        if p.startswith(path + "/"):
             out |= {device_of(r, nodes) for r in n["remote"]}
+            if not n["compatible"]:  # simple-audio-card,cpu: the card's own
+                out |= {device_of(r, nodes) for r in n["deps"]}
     out.discard(path)
     return out
 
@@ -213,6 +227,8 @@ def _classify(compatibles: list[str], idx: dict[str, str], path: str = "") -> st
     top = b.split("/")[0]
     if top == "iommu":
         return "iommu"
+    if top == "mailbox":
+        return "mbox"  # a mailbox a device talks to its firmware through (i.MX8 VPU's MU)
     if "phy" in c.replace("phy-", "") and top in ("display", "phy") or name.endswith("phy"):
         return "phy"  # an HDMI or DSI PHY is what HDMI needs, not HDMI
     if name.startswith("npu") or "npu" in c:
@@ -244,7 +260,8 @@ def _classify(compatibles: list[str], idx: dict[str, str], path: str = "") -> st
     if top == "accel":
         return "npu"
     if top == "net" and not any(k in b for k in ("wireless", "can", "bluetooth", "dsa", "mdio", "phy")):
-        return "ethernet"
+        # TI's CPTS and ICSS IEP are PTP clocks, not a MAC
+        return None if re.search(r"-cpts\b|-iep\b", c) else "ethernet"
     if top == "mmc":
         return "mmc"
     if top == "usb":
@@ -267,6 +284,8 @@ def _classify(compatibles: list[str], idx: dict[str, str], path: str = "") -> st
         if any(k in c for k in ("vdec", "decoder", "video-engine", "vdpu", "-vpu", "av1", "vcodec-dec")) or (
                 "decoder" in b.rsplit("/", 1)[-1] and "jpeg" not in b):
             return "vdec"  # MediaTek: mediatek,mt8195-vcodec-dec, its binding a decoder's
+        if re.search(r"[-,]isi\b", c):
+            return "capture"  # NXP's ISI: the DMA a CSI-2 receiver feeds, which makes the video node
         if any(k in c for k in ("csi", "isp", "vicap", "cif")):
             return "camera"
         return None
@@ -283,7 +302,7 @@ def _classify(compatibles: list[str], idx: dict[str, str], path: str = "") -> st
     return None
 
 
-SUPPORT = {"display", "phy", "i2s", "iommu"}
+SUPPORT = {"display", "phy", "i2s", "iommu", "mbox", "capture"}
 # the hand maps' ids that a derived kind stands for
 KIND_OF = {"hdmi": "hdmi", "hdmi_rx": "hdmi_rx", "dp": "dp", "edp": "edp", "dsi": "dsi", "gpu": "gpu", "vdec": "vdec",
            "venc": "venc", "npu": "npu", "ethernet": "ethernet", "pcie": "pcie", "pcie2": "pcie", "pcie3": "pcie",
@@ -317,51 +336,81 @@ def derive_soc(soc_paths: set[str], trees: list[dict], idx: dict[str, str]) -> l
     display nodes (Allwinner's HDMI reaches the mixer through the TCON)."""
     nodes = trees[0]["nodes"]
     out = []
+    raw = {p: classify(nodes[p]["compatible"], idx, p) for p in soc_paths if p in nodes and nodes[p]["compatible"]}
+
+    def inner(p):
+        # the device inside a glue or wrapper node of its own kind (a DWC3
+        # core in its Qualcomm glue, Cadence CSI-2 in TI's shim, MediaTek's
+        # HDMI DDC): one function with it, so its needs are the outer's
+        return sorted(q for q, k in raw.items() if q.startswith(p + "/") and k == raw[p])
     for p in sorted(soc_paths):
         if p not in nodes or not nodes[p]["compatible"]:
             continue
         if ON_BUS.search(p):
             continue  # a chip on a bus (the AXP PMIC's ADC): the board's, not the SoC's
+        if raw[p] and raw[p] not in SUPPORT and any(p.startswith(a + "/") and k == raw[p] for a, k in raw.items()):
+            continue  # an inner device: its outer node is the feature
         kind = classify(nodes[p]["compatible"], idx, p)
         if kind == "display" and any(re.search(r"-sor\d*$", c) for c in nodes[p]["compatible"]):
             kind = sor_role(p, trees)  # Tegra's SOR: HDMI or DisplayPort, by its board's wiring
         if not kind or kind in SUPPORT:
             continue
-        # what a feature needs is support: display controllers, PHYs (not an
-        # IOMMU: see below).
-        # Through a display controller the chain reaches the other encoders
-        # it drives too (HDMI and DSI on one VPU): those are not needs.
-        need, todo = set(), [p]
-        while todo:
-            q = todo.pop()
-            for t in trees:
-                if q in t["nodes"]:
-                    for d in links_of(q, t["nodes"]) & soc_paths:
-                        k = classify(t["nodes"][d]["compatible"], idx, d) if t["nodes"][d]["compatible"] else None
-                        if d == p or d in need or k not in SUPPORT:
-                            continue
-                        if ON_BUS.search(d):
-                            # a chip on a bus is the board's (RB5's LT9611
-                            # HDMI bridge, a DSI panel): not a SoC need
-                            continue
-                        if k == "iommu":
-                            # an IOMMU that is off is no IOMMU: of_iommu_xlate
-                            # returns -ENODEV and the device probes without
-                            # translation (i.MX95's smmu, off on its boards)
-                            continue
-                        need.add(d)
-                        if k == "display":
-                            todo.append(d)
+        # what a feature needs is support: display controllers, PHYs,
+        # mailboxes, an HDMI card's DAIs (not an IOMMU: see needs_of).
+        # an inner device that has a status of its own must be on too; where
+        # there are several (FMan's MACs, a NETC's ports), any one will do
+        ins = inner(p)
+        own = {q for q in ins if any(q in t["nodes"] and t["nodes"][q]["status"] != "okay" for t in trees)}
+        if len(ins) < 2:
+            alts = [needs_of(p, [p] + ins, kind, soc_paths, trees, idx) | own]
+        else:
+            alts, top = [], needs_of(p, [p], kind, soc_paths, trees, idx)
+            for q in ins:
+                a = top | needs_of(p, [q], kind, soc_paths, trees, idx) | ({q} & own)
+                if a not in alts:
+                    alts.append(a)
         if kind == "dp" and (re.search(r"[-,]edp\b", " ".join(nodes[p]["compatible"])) or p.rsplit("/", 1)[-1].startswith("edp")):
             kind = "edp"  # a panel's eDP is its own row, as the hand maps have it (RK3588)
-        if kind == "usb3" and usb2_only(p, trees):
+        if kind == "usb3" and usb2_only(p, trees, inner(p)):
             kind = "usb2"  # a DWC3 wired to USB 2 PHYs only (S905X, S912)
-        d = {"kind": kind, "node": p, "needs": sorted(need)}
-        if kind == "mmc" and (role := mmc_role(p, trees)):
-            d["role"] = role
-        d["enabled"] = any(t["nodes"].get(p, {}).get("status") == "okay" for t in trees)
-        out.append(d)
+        for need in alts:
+            d = {"kind": kind, "node": p, "needs": sorted(need)}
+            if kind == "mmc" and (role := mmc_role(p, trees)):
+                d["role"] = role
+            d["enabled"] = any(t["nodes"].get(p, {}).get("status") == "okay" for t in trees)
+            out.append(d)
     return out
+
+
+def needs_of(p: str, start: list[str], kind: str, soc_paths: set[str], trees: list[dict], idx: dict[str, str]) -> set[str]:
+    """The support nodes feature node p needs: the links of the nodes in
+    start (p and its inner devices) on every board, followed through display
+    controllers (Allwinner's HDMI reaches the mixer through the TCON); not
+    the other encoders a display controller drives (HDMI and DSI on one VPU)."""
+    need, todo = set(), list(start)
+    while todo:
+        q = todo.pop()
+        for t in trees:
+            if q in t["nodes"]:
+                for d in links_of(q, t["nodes"]) & soc_paths:
+                    k = classify(t["nodes"][d]["compatible"], idx, d) if t["nodes"][d]["compatible"] else None
+                    if d == p or d in need:
+                        continue
+                    if k not in SUPPORT and not (kind == "hdmi_audio" and k):
+                        continue  # an HDMI sound card needs its codec DAI, the HDMI encoder
+                    if ON_BUS.search(d):
+                        # a chip on a bus is the board's (RB5's LT9611
+                        # HDMI bridge, a DSI panel): not a SoC need
+                        continue
+                    if k == "iommu":
+                        # an IOMMU that is off is no IOMMU: of_iommu_xlate
+                        # returns -ENODEV and the device probes without
+                        # translation (i.MX95's smmu, off on its boards)
+                        continue
+                    need.add(d)
+                    if k == "display":
+                        todo.append(d)
+    return need
 
 
 def sor_role(path: str, trees: list[dict]) -> str | None:
@@ -419,13 +468,15 @@ def mmc_role(path: str, trees: list[dict]) -> str | None:
     return {frozenset({"sd", "emmc"}): "sd_emmc", frozenset({"sd", "sdio_wifi"}): "sd_sdio"}.get(frozenset(roles), "mmc")
 
 
-def usb2_only(path: str, trees: list[dict]) -> bool:
-    """A USB controller (or its glue parent) whose phys are all USB 2 ones."""
+def usb2_only(path: str, trees: list[dict], inner: list[str] = ()) -> bool:
+    """A USB controller (or its glue parent, or the core inside its glue)
+    whose phys are all USB 2 ones."""
     parent = path.rsplit("/", 1)[0]
-    phys = {q for t in trees for x in (path, parent) if x in t["nodes"] for q in t["nodes"][x]["phys"]}
-    # a phy's node name (u2phy, otg-port) or its labels (usb2_phy0) say USB 2
+    phys = {q for t in trees for x in (path, parent, *inner) if x in t["nodes"] for q in t["nodes"][x]["phys"]}
+    # a phy's node name (u2phy, otg-port) or its labels (usb2_phy0, Qualcomm's
+    # QUSB2 qusb_phy_1) say USB 2
     names = {q: [q.rsplit("/", 1)[-1]] + [l for t in trees for l, lp in t["labels"].items() if lp == q] for q in phys}
-    return bool(phys) and all(any(re.search(r"usb2|u2phy|otg", n) for n in names[q]) for q in phys)
+    return bool(phys) and all(any(re.search(r"usb2|u2phy|otg|qusb", n) for n in names[q]) for q in phys)
 
 
 # ----------------------------------------------------------------- compare --
