@@ -96,3 +96,32 @@ def update(cache: Path, names: list[str]) -> dict[str, list[str]]:
             return json.loads(path.read_text())
         except (OSError, ValueError):
             return {}
+
+
+def hand(path: Path) -> list[dict]:
+    """zh-names.yaml: the Chinese names makers give themselves, each with the
+    maker's own page it was read from. An entry without one stops the build:
+    a name nobody can check does not go on the site."""
+    import yaml
+
+    if not path.exists():
+        return []
+    out = []
+    for i, x in enumerate(yaml.safe_load(path.read_text()) or []):
+        zh, words, src = x.get("zh"), x.get("words"), x.get("source")
+        if not (isinstance(zh, str) and CJK.match(zh)):
+            raise ValueError(f"{path.name} entry {i + 1}: zh must be Chinese characters, got {zh!r}")
+        if not (isinstance(words, list) and words and all(isinstance(w, str) and re.fullmatch(r"[a-z0-9.-]+", w) for w in words)):
+            raise ValueError(f"{path.name} {zh}: words must be lower-case board-name words, got {words!r}")
+        if not (isinstance(src, str) and src.startswith(("https://", "http://"))):
+            raise ValueError(f"{path.name} {zh}: no source (the maker's own page)")
+        out.append({"zh": zh, "words": words, "vendor": x.get("vendor"), "source": src})
+    return out
+
+
+def merged(machine: dict[str, list[str]], names: list[dict]) -> dict[str, list[str]]:
+    """The dictionary's table with the makers' own names over it."""
+    out = dict(machine)
+    for x in names:
+        out[x["zh"]] = list(x["words"])
+    return dict(sorted(out.items()))

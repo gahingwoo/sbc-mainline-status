@@ -19,6 +19,8 @@ import json
 import urllib.parse
 import re
 import shutil
+
+from .zhterms import hand as zh_hand, merged
 from pathlib import Path
 
 from .judge import describe
@@ -50,7 +52,7 @@ T = {
         "ab_elsewhere": "Loaded from elsewhere", "ab_elsewhere_v": "Board photos, from Armbian's image cache, on the boards that have one. Fonts, styles and scripts are served from this domain.",
         "photo_credit": "Photo: Armbian",
         "ab_device": "Kept on your device", "ab_device_v": "Your light or dark choice. Nothing else.",
-        "ab_search": "Search", "ab_search_v": "Runs in your browser. What you type is not sent anywhere.", "ab_search_zh": "Chinese board names (香橙派 5, 泰山派) are read as English through the {cedict} dictionary (CC BY-SA 4.0).",
+        "ab_search": "Search", "ab_search_v": "Runs in your browser. What you type is not sent anywhere.", "ab_search_zh": "Chinese names are read as English: makers's own Chinese names (瑞芯微, 香橙派) from {names}, each with the maker's page it came from, and other words through the {cedict} dictionary (CC BY-SA 4.0).",
         "ab_made": "Made by", "ab_source": "Source", "ab_licence": "Licence",
         "ab_strapline": "Rebuilt twice a day by the workflow that publishes it: new kernel releases are scanned once, Armbian is read again, and the pages are regenerated from the result.",
         "nav": "Site", "skip": "Skip to content", "theme": "Toggle light and dark theme", "menu": "Site navigation",
@@ -350,7 +352,7 @@ T = {
         "ab_elsewhere": "外部加载", "ab_elsewhere_v": "有照片的板子会从 Armbian 的图片缓存加载板子照片。字体、样式和脚本都由本站提供。",
         "photo_credit": "照片：Armbian",
         "ab_device": "保存在你的设备上", "ab_device_v": "你选择的亮色或暗色，没有别的。",
-        "ab_search": "搜索", "ab_search_v": "在你的浏览器里进行，输入的内容不会发送到任何地方。", "ab_search_zh": "中文板名（香橙派 5、泰山派）通过 {cedict} 词典对应到英文名（CC BY-SA 4.0）。",
+        "ab_search": "搜索", "ab_search_v": "在你的浏览器里进行，输入的内容不会发送到任何地方。", "ab_search_zh": "中文会对应到英文名：厂商自己用的中文名（瑞芯微、香橙派）来自 {names}，每条都附有出处页面；其余的词通过 {cedict} 词典对应（CC BY-SA 4.0）。",
         "ab_made": "作者", "ab_source": "源代码", "ab_licence": "许可证",
         "ab_strapline": "发布它的工作流每天重建两次：新的内核版本只扫描一次，Armbian 每次重新读取，页面根据结果重新生成。",
         "nav": "站点", "skip": "跳到正文", "theme": "切换亮色和暗色", "menu": "站点导航",
@@ -863,6 +865,9 @@ class Site:
     def __init__(self, data: dict, out: Path, web: Path, report_url: str | None = None):
         self.d, self.out, self.web = data, out, web
         self.root_data = web.parent / "data"
+        # makers' own Chinese names, each from their own page (zh-names.yaml)
+        self.zh_names = zh_hand(web.parent / "zh-names.yaml")
+        self.zh_vendor = {x["vendor"]: x["zh"] for x in self.zh_names if x.get("vendor")}
         self.report_url = report_url
         self.tag = data["sources"]["latest_tag"]
         self.assets = {}
@@ -1077,7 +1082,7 @@ class Site:
             arm = [a.get("name") or a["id"] for a in b.get("armbian") or []]
             out.append({"t": b["model"] or b["id"], "u": url(f"board/{b['id']}/"), "p": f"{t['col_board']} · {self.chip(b['soc'])}",
                         "s": ("Armbian: " + ", ".join(arm)) if arm else "",
-                        "x": f"{split_words(b['model'] or '')} {b['id']} {b.get('vendor') or ''} {' '.join(b['compatible'])} {' '.join(a['id'] + ' ' + (a.get('vendor') or '') for a in b.get('armbian') or [])}"})
+                        "x": f"{split_words(b['model'] or '')} {b['id']} {VENDOR_NAMES.get(self.soc_vendor(b['soc_family']), '')} {b.get('vendor') or ''} {' '.join(b['compatible'])} {' '.join(a['id'] + ' ' + (a.get('vendor') or '') for a in b.get('armbian') or [])}"})
         for a in d.get("armbian_only", []):
             out.append({"t": a.get("name") or a["id"], "u": a.get("page") or "", "p": t["search_armbian_only"],
                         "x": f"{split_words(a.get('name') or '')} {a['id']} {a.get('vendor') or ''}", "o": 1})
@@ -1115,7 +1120,7 @@ class Site:
         pf_version = (self.web / "patternfly/VERSION").read_text().split()[1]
         rows = [(t["ab_design"], e(f"PatternFly {pf_version}")), (t["ab_analytics"], e(t["ab_analytics_v"])),
                 (t["ab_elsewhere"], e(t["ab_elsewhere_v"])), (t["ab_device"], e(t["ab_device_v"])),
-                (t["ab_search"], e(t["ab_search_v"]) + " " + e(t["ab_search_zh"]).replace("{cedict}", '<a href="https://www.mdbg.net/chinese/dictionary?page=cc-cedict">CC-CEDICT</a>')),
+                (t["ab_search"], e(t["ab_search_v"]) + " " + e(t["ab_search_zh"]).replace("{cedict}", '<a href="https://www.mdbg.net/chinese/dictionary?page=cc-cedict">CC-CEDICT</a>').replace("{names}", f'<a href="{e(REPO)}/blob/main/zh-names.yaml">zh-names.yaml</a>')),
                 (t["ab_licence"], f'<a href="{e(REPO)}/blob/main/LICENSE">GPL-2.0</a>'),
                 (t["ab_made"], f'<a href="{e(OWNER["home"])}">{e(OWNER["name"])}</a>'),
                 (t["ab_source"], f'<a href="{e(REPO)}">{e(REPO.removeprefix("https://"))}</a>')]
@@ -1452,7 +1457,8 @@ class Site:
             described = sum(1 for f in fs if f["level"] == "described")
             relevant = sum(1 for f in fs if f["level"] != "absent")
             arm_names = " ".join((a["name"] or "") + " " + a["id"] for a in b["armbian"])
-            search = " ".join([b["model"] or "", b["id"], b["soc"], b["vendor"] or "", arm_names]).lower()
+            chip_maker = VENDOR_NAMES.get(self.soc_vendor(b["soc_family"]), "")
+            search = " ".join([b["model"] or "", b["id"], b["soc"], chip_maker, b["vendor"] or "", arm_names]).lower()
             link = self.href(lang, rel, f"board/{b['id']}/")
             rows.append(
                 f'<tr class="pf-v6-c-table__tr" data-search="{e(search)}" data-soc="{e(b["soc"])}" data-vendor="{e(b["vendor"])}" data-armbian="{"yes" if b["armbian"] else "no"}" data-openwrt="{"yes" if b.get("openwrt") else "no"}" data-cover="{e((b.get("coverage") or {}).get("state", "unknown"))}"'
@@ -2726,6 +2732,8 @@ class Site:
     def vendor(self, lang: str, vendor: str, socs: list[str]) -> None:
         t, rel = T[lang], f"vendor/{vendor}/"
         vname = VENDOR_NAMES.get(vendor, vendor.title())
+        if lang == "zh" and vendor in self.zh_vendor:
+            vname = f"{self.zh_vendor[vendor]} {vname}"
         tags = self.d["sources"]["kernel_tags"]
         rows, total = [], 0
         for soc in socs:
@@ -2852,7 +2860,8 @@ class Site:
         # Chinese words for the English words of board names (zhterms.py),
         # fetched by the searches only when a query has Chinese in it
         tpath = self.root_data.parent / "cache/zh-terms.json"
-        terms = tpath.read_text() if tpath.exists() else "{}\n"
+        machine = json.loads(tpath.read_text()) if tpath.exists() else {}
+        terms = json.dumps(merged(machine, self.zh_names), ensure_ascii=False, separators=(",", ":")) + "\n"
         self.search_ver = hashlib.sha256(("".join(idx.values()) + terms).encode()).hexdigest()[:10]
         for lang, text in idx.items():
             (self.out / f"data/search-{lang}.json").write_text(text)

@@ -933,7 +933,7 @@ var zhTerms = (function () {
     function rank(rec, tokens, q) {
       var title = rec.t.toLowerCase(), body = ((rec.s || '') + ' ' + (rec.x || '')).toLowerCase(), page = rec.p.toLowerCase();
       for (var i = 0; i < tokens.length; i++) {
-        if (!starts(title, tokens[i]) && !starts(body, tokens[i]) && !starts(page, tokens[i])) return -1;
+        if (!starts(title, tokens[i]) && !starts(body, tokens[i]) && !starts(page, tokens[i])) return null;
       }
       var score = 0;
       // the query at the start of any word of the title, so "orange pi" ranks
@@ -957,7 +957,7 @@ var zhTerms = (function () {
           if (starts(title, w)) best = Math.max(best, 10);
           else if (starts(body, w) || starts(page, w)) best = Math.max(best, 0);
         });
-        if (best < 0) return -1;
+        if (best < 0) return null;
         score += best;
       }
       if (score === groups.length * 10) score += 60;
@@ -971,10 +971,13 @@ var zhTerms = (function () {
       if (zh) tokens = tokens.concat([].concat.apply([], zh));
       var all = (index || []).map(function (rec) {
         var score = rank(rec, q.toLowerCase().split(/\s+/).filter(Boolean), q.toLowerCase());
-        if (zh) score = Math.max(score, rankZh(rec, zh));
+        if (zh) {
+          var z = rankZh(rec, zh);
+          if (z !== null && (score === null || z > score)) score = z;
+        }
         return { rec: rec, score: score };
       })
-        .filter(function (r) { return r.score >= 0; })
+        .filter(function (r) { return r.score !== null; })
         .sort(function (a, b) { return b.score - a.score; });
       results = all.slice(0, 12).map(function (r) { return r.rec; });
       var more = all.length - results.length;

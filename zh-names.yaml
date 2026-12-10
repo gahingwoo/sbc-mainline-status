@@ -1,0 +1,40 @@
+# Chinese names that chip and board makers give themselves, so a reader can
+# search 瑞芯微 or 香橙派 and find Rockchip and Orange Pi boards. Every entry
+# was read on the maker's own page (source); one without a source stops the
+# build. Search only, except a chip maker's name (vendor:), which also heads
+# its Chinese page.
+#
+# words: what the name stands for among the words the searches look in (board
+# model, compatible prefix, chip maker, Armbian's name for the board).
+# Checked 2026-12-10. Not in: Amlogic (晶晨: amlogic.cn would not load; only a
+# search engine's title), and makers whose own pages give no Chinese name
+# (ArmSoM, Cool Pi, Mixtile, Mekotronics, KickPi, Raspberry Pi).
+
+# chip makers
+- {zh: 瑞芯微, words: [rockchip], vendor: rockchip, source: "https://www.rock-chips.com/"}
+- {zh: 全志, words: [allwinner], vendor: allwinner, source: "https://www.allwinnertech.com/"}
+- {zh: 博通, words: [broadcom], vendor: broadcom, source: "https://www.broadcom.cn/company/about-us/company-history"}
+- {zh: 联发科技, words: [mediatek], vendor: mediatek, source: "https://i.mediatek.com/about-mediatek-cn"}
+- {zh: 英伟达, words: [nvidia], vendor: nvidia, source: "https://www.nvidia.cn/"}
+- {zh: 恩智浦, words: [nxp], vendor: freescale, source: "https://www.nxp.com.cn/company/our-company/about-nxp:ABOUT-NXP"}
+- {zh: 高通, words: [qualcomm], vendor: qcom, source: "https://www.qualcomm.cn/"}
+- {zh: 德州仪器, words: [texas], vendor: ti, source: "https://www.ti.com.cn/"}
+- {zh: 此芯科技, words: [cix], vendor: cix, source: "https://www.cixtech.com/"}
+
+# board makers and their board lines
+- {zh: 瑞莎, words: [radxa], source: "https://docs.radxa.com/license"}
+- {zh: 友善电子, words: [friendlyarm, friendlyelec], source: "https://wiki.friendlyelec.com/wiki/index.php/NanoPi_R5S/zh"}
+- {zh: 香橙派, words: [xunlong, orangepi, orange], source: "http://www.orangepi.cn/"}
+- {zh: 香蕉派, words: [bananapi, sinovoip, banana], source: "https://docs.banana-pi.org/zh/home"}
+- {zh: 野火电子, words: [embedfire], source: "https://www.embedfire.com/"}
+- {zh: 鲁班猫, words: [lubancat], source: "https://www.embedfire.com/"}
+- {zh: 立创开发板, words: [lckfb], source: "https://www.lckfb.com/"}
+- {zh: 泰山派, words: [taishan], source: "https://www.lckfb.com/"}
+- {zh: 幸狐, words: [luckfox], source: "https://wiki.luckfox.com/zh/"}
+- {zh: 东山派, words: [dongshanpi], source: "https://dongshanpi.com/"}
+- {zh: 矽速科技, words: [sipeed], source: "https://wiki.sipeed.com/"}
+- {zh: 风火轮, words: [youyeetoo], source: "https://www.youyeetoo.cn/portal.php?mod=list&catid=11"}
+- {zh: 飞凌嵌入式, words: [forlinx], source: "https://www.forlinx.com/"}
+- {zh: 核桃派, words: [walnut], source: "https://www.walnutpi.com/"}
+- {zh: 创客基地, words: [makerbase], source: "https://www.makerbase.com.cn/"}
+- {zh: 创通联达, words: [thundercomm], source: "https://www.thundercomm.com/zh/"}
