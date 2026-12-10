@@ -758,6 +758,8 @@ var zhTerms = (function () {
   root.addEventListener('change', save);
   go(load());
   syncMakers();
+  // a search result for a need, followed from this page, changes only the hash
+  window.addEventListener('hashchange', function () { go(load()); syncMakers(); });
 })();
 
 // Mainline and Armbian: show only the rows where a branch differs.
