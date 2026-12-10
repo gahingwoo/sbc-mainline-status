@@ -1,6 +1,6 @@
 {
  "next": {
-  "tag": "next-20261208",
+  "tag": "next-20261209",
   "boards": {
    "sun50i-h5-orangepi-zero-plus2": [
     {
@@ -245,7 +245,19 @@
      "to": "described"
     }
    ],
+   "rk3588s-orangepi-5": [
+    {
+     "feature": "dp",
+     "from": "disabled",
+     "to": "described"
+    }
+   ],
    "rk3588s-orangepi-5b": [
+    {
+     "feature": "dp",
+     "from": "disabled",
+     "to": "described"
+    },
     {
      "feature": "pcie2",
      "from": "disabled",
@@ -593,6 +605,12 @@
     "dts": "rockchip/rk3568-ok3568-c.dts"
    },
    {
+    "id": "rk3576-recomputer-devkit",
+    "model": "Seeed Studio reComputer RK3576 Dev Kit",
+    "soc_family": "rk3576",
+    "dts": "rockchip/rk3576-recomputer-devkit.dts"
+   },
+   {
     "id": "rk3576-vicharak-axon-lite",
     "model": "Vicharak Axon Lite",
     "soc_family": "rk3576",
@@ -615,6 +633,12 @@
     "model": "EmbedFire LubanCat 5IO",
     "soc_family": "rk3588",
     "dts": "rockchip/rk3588-lubancat-5io.dts"
+   },
+   {
+    "id": "rk3588-nanopc-t6-plus",
+    "model": "FriendlyElec NanoPC-T6 Plus",
+    "soc_family": "rk3588",
+    "dts": "rockchip/rk3588-nanopc-t6-plus.dts"
    },
    {
     "id": "rk3588-tiger-displayport-carrier",
@@ -661,7 +685,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-09T17:20:59+00:00",
+ "generated": "2026-12-10T03:37:02+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -44380,13 +44404,13 @@
   "armbian": "91816c9",
   "openwrt": null,
   "release": "v7.3",
-  "next": "next-20261208"
+  "next": "next-20261209"
  },
  "openwrt_patches_meta": {
   "armbian": null,
-  "openwrt": "32a7931",
+  "openwrt": "b58559f",
   "release": "v7.3",
-  "next": "next-20261208"
+  "next": "next-20261209"
  },
  "releases": [
   {
@@ -50976,7 +51000,7 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "url": "https://lore.kernel.org/r/20260728024916.993224-3-utilityemal77@gmail.com",
       "version": 4,
       "where": "next"
@@ -50994,7 +51018,7 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "url": "https://lore.kernel.org/r/20260728024916.993224-5-utilityemal77@gmail.com",
       "version": 4,
       "where": "next"
@@ -51274,7 +51298,7 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -51526,7 +51550,7 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -51758,7 +51782,7 @@
      "dir": "sunxi/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -51965,7 +51989,7 @@
      "dir": "sunxi/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -51995,7 +52019,7 @@
      "dir": "sunxi/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -52448,7 +52472,7 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "url": "https://lore.kernel.org/r/20260728024916.993224-3-utilityemal77@gmail.com",
       "version": 4,
       "where": "next"
@@ -52466,7 +52490,7 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "url": "https://lore.kernel.org/r/20260728024916.993224-5-utilityemal77@gmail.com",
       "version": 4,
       "where": "next"
@@ -52746,7 +52770,7 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -53012,7 +53036,7 @@
      "dir": "sunxi/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -53219,7 +53243,7 @@
      "dir": "sunxi/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -53637,7 +53661,7 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "url": "https://lore.kernel.org/r/20260728024916.993224-3-utilityemal77@gmail.com",
       "version": 4,
       "where": "next"
@@ -53655,7 +53679,7 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "url": "https://lore.kernel.org/r/20260728024916.993224-5-utilityemal77@gmail.com",
       "version": 4,
       "where": "next"
@@ -53935,7 +53959,7 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -54282,7 +54306,7 @@
      "dir": "sunxi/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -54489,7 +54513,7 @@
      "dir": "sunxi/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -54550,7 +54574,7 @@
      "dir": "sunxi/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -55038,7 +55062,7 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "url": "https://lore.kernel.org/r/20260728024916.993224-3-utilityemal77@gmail.com",
       "version": 4,
       "where": "next"
@@ -55056,7 +55080,7 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "url": "https://lore.kernel.org/r/20260728024916.993224-5-utilityemal77@gmail.com",
       "version": 4,
       "where": "next"
@@ -55336,7 +55360,7 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -55459,7 +55483,7 @@
      "dir": "archive/sunxi-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -55633,7 +55657,7 @@
      "dir": "sunxi/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -55840,7 +55864,7 @@
      "dir": "sunxi/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -55870,7 +55894,7 @@
      "dir": "sunxi/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -62576,14 +62600,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-a64-pine64-plus",
     "boot": {
-     "PASS": 814,
+     "PASS": 808,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 96682,
-     "FAIL": 2541,
-     "INCONCLUSIVE": 58928
+     "PASS": 95858,
+     "FAIL": 2514,
+     "INCONCLUSIVE": 58117
     }
    }
   },
@@ -70426,7 +70450,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/k3-am625-verdin-wifi-mallow",
     "boot": {
-     "PASS": 22,
+     "PASS": 21,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -86451,7 +86475,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-axg-s400",
     "boot": {
-     "PASS": 1,
+     "PASS": 3,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -86969,14 +86993,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/bcm2711-rpi-4-b",
     "boot": {
-     "PASS": 3432,
+     "PASS": 3387,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 253915,
-     "FAIL": 32168,
-     "INCONCLUSIVE": 209572
+     "PASS": 253178,
+     "FAIL": 31028,
+     "INCONCLUSIVE": 204867
     }
    }
   },
@@ -93425,7 +93449,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12a-u200",
     "boot": {
-     "PASS": 1,
+     "PASS": 3,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -95075,14 +95099,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12b-a311d-khadas-vim3",
     "boot": {
-     "PASS": 320,
+     "PASS": 321,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 6605,
-     "FAIL": 83,
-     "INCONCLUSIVE": 574
+     "PASS": 6378,
+     "FAIL": 67,
+     "INCONCLUSIVE": 553
     }
    }
   },
@@ -100753,7 +100777,7 @@
      "dir": "archive/meson64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -111413,7 +111437,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-gxl-s905x-libretech-cc",
     "boot": {
-     "PASS": 44,
+     "PASS": 47,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -119756,14 +119780,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-h5-libretech-all-h3-cc",
     "boot": {
-     "PASS": 817,
+     "PASS": 810,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 37512,
-     "FAIL": 1744,
-     "INCONCLUSIVE": 57937
+     "PASS": 37295,
+     "FAIL": 1738,
+     "INCONCLUSIVE": 57532
     }
    }
   },
@@ -131285,7 +131309,7 @@
      "dir": "archive/sunxi-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -131846,7 +131870,7 @@
      "dir": "archive/sunxi-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -132474,7 +132498,7 @@
      "dir": "archive/sunxi-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -133096,7 +133120,7 @@
      "dir": "archive/sunxi-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -134106,7 +134130,7 @@
      "dir": "archive/sunxi-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -134944,7 +134968,7 @@
      "dir": "archive/sunxi-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -135612,7 +135636,7 @@
      "dir": "archive/sunxi-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -136304,7 +136328,7 @@
      "dir": "archive/sunxi-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -137233,7 +137257,7 @@
      "dir": "archive/sunxi-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -137896,7 +137920,7 @@
      "dir": "archive/sunxi-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -138551,7 +138575,7 @@
      "dir": "archive/sunxi-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -145351,7 +145375,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mm-innocomm-wb15-evk",
     "boot": {
-     "PASS": 788,
+     "PASS": 783,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -169645,7 +169669,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-evk",
     "boot": {
-     "PASS": 66,
+     "PASS": 65,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -180535,7 +180559,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-tqma8mpql-mba8mpxl",
     "boot": {
-     "PASS": 821,
+     "PASS": 815,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -208050,7 +208074,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx93-11x11-frdm",
     "boot": {
-     "PASS": 172,
+     "PASS": 191,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -224528,7 +224552,7 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
       "version": 1,
       "where": "next"
@@ -224682,7 +224706,7 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -224945,7 +224969,7 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
       "version": 1,
       "where": "next"
@@ -225099,7 +225123,7 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -225424,7 +225448,7 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
       "version": 1,
       "where": "next"
@@ -225578,7 +225602,7 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -225885,7 +225909,7 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
       "version": 1,
       "where": "next"
@@ -226039,7 +226063,7 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -226335,7 +226359,7 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
       "version": 1,
       "where": "next"
@@ -226489,7 +226513,7 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -226769,7 +226793,7 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
       "version": 1,
       "where": "next"
@@ -226923,7 +226947,7 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -227202,7 +227226,7 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "url": "https://lore.kernel.org/r/20260925191706.1579990-1-robert.marko@sartura.hr",
       "version": 1,
       "where": "next"
@@ -227356,7 +227380,7 @@
      "dir": "qualcommbe/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -253289,7 +253313,7 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -255258,7 +255282,7 @@
      "dir": "archive/filogic-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -255364,7 +255388,7 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "file",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -255773,7 +255797,7 @@
      "dir": "archive/filogic-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -255951,7 +255975,7 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "file",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -256366,7 +256390,7 @@
      "dir": "archive/filogic-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -256415,7 +256439,7 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "file",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -256435,7 +256459,7 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -256469,7 +256493,7 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -256485,7 +256509,7 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -256501,7 +256525,7 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -256517,7 +256541,7 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "file",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -256980,7 +257004,7 @@
      "dir": "archive/filogic-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -257029,7 +257053,7 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "file",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -257049,7 +257073,7 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -257080,7 +257104,7 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -257096,7 +257120,7 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -257112,7 +257136,7 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -257128,7 +257152,7 @@
      "dir": "mediatek/patches-6.18",
      "status": {
       "how": "file",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -261715,14 +261739,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8390-genio-700-evk",
     "boot": {
-     "PASS": 85,
+     "PASS": 92,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 25561,
+     "PASS": 24709,
      "FAIL": 2,
-     "INCONCLUSIVE": 1717
+     "INCONCLUSIVE": 1661
     }
    }
   },
@@ -262965,14 +262989,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8395-genio-1200-evk",
     "boot": {
-     "PASS": 15,
+     "PASS": 16,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 25832,
+     "PASS": 25034,
      "FAIL": 0,
-     "INCONCLUSIVE": 1731
+     "INCONCLUSIVE": 1675
     }
    }
   },
@@ -270900,14 +270924,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs6490-rb3gen2",
     "boot": {
-     "PASS": 174,
+     "PASS": 175,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 101728,
-     "FAIL": 10140,
-     "INCONCLUSIVE": 43368
+     "PASS": 102702,
+     "FAIL": 10233,
+     "INCONCLUSIVE": 43952
     }
    }
   },
@@ -273778,7 +273802,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs8300-ride",
     "boot": {
-     "PASS": 72,
+     "PASS": 71,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -279924,7 +279948,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -285743,7 +285767,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -286268,7 +286292,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -286741,7 +286765,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -287239,7 +287263,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -287852,7 +287876,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -288396,7 +288420,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -288919,7 +288943,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -289422,7 +289446,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -290025,7 +290049,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -290707,7 +290731,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -290940,7 +290964,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -291026,7 +291050,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -291716,7 +291740,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -292391,7 +292415,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -293079,7 +293103,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -293594,7 +293618,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -294202,7 +294226,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -294845,7 +294869,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -295581,7 +295605,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -296336,7 +296360,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -296927,7 +296951,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -297455,7 +297479,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -298062,7 +298086,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -298698,7 +298722,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -299303,7 +299327,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -299955,7 +299979,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -300047,7 +300071,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -300079,7 +300103,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -300676,7 +300700,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -300768,7 +300792,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -300800,7 +300824,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -300816,7 +300840,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -301326,7 +301350,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -301418,7 +301442,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -301450,7 +301474,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -302018,7 +302042,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -302110,7 +302134,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -302142,7 +302166,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -302158,7 +302182,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -302245,14 +302269,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
     "boot": {
-     "PASS": 515,
+     "PASS": 507,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 25180,
+     "PASS": 24287,
      "FAIL": 11,
-     "INCONCLUSIVE": 2067
+     "INCONCLUSIVE": 1993
     }
    }
   },
@@ -302744,7 +302768,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -302836,7 +302860,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -302868,7 +302892,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -303436,7 +303460,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -303528,7 +303552,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -303560,7 +303584,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -304045,7 +304069,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -304655,7 +304679,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -305328,7 +305352,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -305930,7 +305954,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -306424,7 +306448,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -306974,7 +306998,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -307528,7 +307552,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -308133,7 +308157,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -308149,7 +308173,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -308602,7 +308626,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "file",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -308672,7 +308696,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -308688,7 +308712,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -309307,7 +309331,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "file",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -309362,7 +309386,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -309378,7 +309402,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -309939,7 +309963,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -309955,7 +309979,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -310037,7 +310061,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -310053,7 +310077,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -310743,7 +310767,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -310759,7 +310783,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -311452,7 +311476,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -311468,7 +311492,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -311929,7 +311953,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -312492,7 +312516,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -313287,7 +313311,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -314056,7 +314080,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -314887,7 +314911,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -315543,7 +315567,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -316381,7 +316405,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -317175,7 +317199,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -317842,7 +317866,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -318685,7 +318709,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -319544,7 +319568,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -320283,7 +320307,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -321048,7 +321072,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -321820,7 +321844,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -322532,7 +322556,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -323428,7 +323452,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -324303,7 +324327,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -325193,7 +325217,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -325974,7 +325998,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -326731,7 +326755,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -327451,7 +327475,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -328155,7 +328179,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -328883,7 +328907,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -329599,7 +329623,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -330357,7 +330381,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -331115,7 +331139,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -331950,7 +331974,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "file",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -331981,7 +332005,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -332714,7 +332738,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -333421,7 +333445,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -334179,7 +334203,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -334959,7 +334983,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -335713,7 +335737,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -336523,7 +336547,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -337236,7 +337260,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -337950,7 +337974,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -338661,7 +338685,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -339435,7 +339459,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -340136,7 +340160,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -340278,7 +340302,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -341177,7 +341201,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -341903,7 +341927,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -342637,7 +342661,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -343356,7 +343380,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -344207,7 +344231,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -345019,7 +345043,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -345906,7 +345930,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -346123,7 +346147,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3568-rock3a",
     "boot": {
-     "PASS": 833,
+     "PASS": 827,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -346671,7 +346695,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -347417,7 +347441,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -348167,7 +348191,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -348849,7 +348873,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -348879,7 +348903,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -349014,7 +349038,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -349986,7 +350010,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -350748,7 +350772,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -351428,7 +351452,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -352134,7 +352158,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -352982,7 +353006,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -353651,7 +353675,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -354396,7 +354420,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -354545,7 +354569,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -354670,7 +354694,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -355419,7 +355443,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -355544,7 +355568,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "file",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -355599,7 +355623,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -356277,7 +356301,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -357146,7 +357170,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -357361,14 +357385,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1739,
+     "PASS": 1724,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 24535,
+     "PASS": 23650,
      "FAIL": 0,
-     "INCONCLUSIVE": 1644
+     "INCONCLUSIVE": 1583
     }
    }
   },
@@ -358253,7 +358277,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -358269,7 +358293,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -358370,7 +358394,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -358472,7 +358496,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -358488,7 +358512,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -358542,7 +358566,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -359703,7 +359727,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -359719,7 +359743,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -359820,7 +359844,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -359922,7 +359946,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -359938,7 +359962,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -359992,7 +360016,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -360893,7 +360917,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -360909,7 +360933,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -360996,7 +361020,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -361098,7 +361122,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -361114,7 +361138,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -361168,7 +361192,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -361998,7 +362022,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -362014,7 +362038,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -362101,7 +362125,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -362203,7 +362227,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -362219,7 +362243,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -362273,7 +362297,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -363112,7 +363136,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -363128,7 +363152,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -363215,7 +363239,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -363317,7 +363341,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -363333,7 +363357,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -363387,7 +363411,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -364197,7 +364221,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -364213,7 +364237,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -364261,7 +364285,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -364363,7 +364387,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -364379,7 +364403,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -364433,7 +364457,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -365243,7 +365267,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -365259,7 +365283,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -365346,7 +365370,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -365448,7 +365472,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -365464,7 +365488,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -365518,7 +365542,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -366251,7 +366275,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -366267,7 +366291,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -366354,7 +366378,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -366456,7 +366480,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -366472,7 +366496,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -366526,7 +366550,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -367441,7 +367465,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -367457,7 +367481,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -367544,7 +367568,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -367646,7 +367670,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -367662,7 +367686,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -367716,7 +367740,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -368669,7 +368693,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -368685,7 +368709,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -368746,7 +368770,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -368762,7 +368786,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -368819,7 +368843,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -368921,7 +368945,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -368937,7 +368961,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -368991,7 +369015,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -369895,7 +369919,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -369911,7 +369935,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -370096,7 +370120,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -370198,7 +370222,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -370214,7 +370238,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -370268,7 +370292,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -371042,7 +371066,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -371058,7 +371082,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -371145,7 +371169,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -371247,7 +371271,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -371263,7 +371287,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -371317,7 +371341,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -372478,7 +372502,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -372494,7 +372518,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -372570,7 +372594,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -372586,7 +372610,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "list",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "url": "https://lore.kernel.org/r/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-1-91f1efefba0b@pardini.net",
       "version": 6,
       "where": "next"
@@ -372645,7 +372669,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -372747,7 +372771,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -372763,7 +372787,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -372817,7 +372841,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -373834,7 +373858,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -373850,7 +373874,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -373926,7 +373950,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -373942,7 +373966,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "list",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "url": "https://lore.kernel.org/r/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-1-91f1efefba0b@pardini.net",
       "version": 6,
       "where": "next"
@@ -374001,7 +374025,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -374103,7 +374127,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -374119,7 +374143,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -374173,7 +374197,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -375021,7 +375045,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -375037,7 +375061,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -375124,7 +375148,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -375226,7 +375250,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -375242,7 +375266,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -375296,7 +375320,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -376223,7 +376247,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -376239,7 +376263,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -376355,7 +376379,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -376457,7 +376481,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -376473,7 +376497,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -376527,7 +376551,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -377487,7 +377511,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -377503,7 +377527,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -377590,7 +377614,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -377692,7 +377716,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -377708,7 +377732,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -377762,7 +377786,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -378700,7 +378724,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -378716,7 +378740,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -378833,7 +378857,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -378935,7 +378959,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -378951,7 +378975,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -379005,7 +379029,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -379769,7 +379793,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -379785,7 +379809,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -379872,7 +379896,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -379974,7 +379998,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -379990,7 +380014,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -380044,7 +380068,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -380752,7 +380776,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -380768,7 +380792,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -380855,7 +380879,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -380957,7 +380981,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -380973,7 +380997,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -381027,7 +381051,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -382003,7 +382027,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -382019,7 +382043,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -382104,7 +382128,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -382122,7 +382146,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -382224,7 +382248,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -382240,7 +382264,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -382294,7 +382318,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -383404,7 +383428,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -383420,7 +383444,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -383520,7 +383544,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -383539,7 +383563,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -383641,7 +383665,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -383657,7 +383681,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -383711,7 +383735,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -383882,14 +383906,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
     "boot": {
-     "PASS": 1991,
+     "PASS": 1976,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 28107,
+     "PASS": 26955,
      "FAIL": 0,
-     "INCONCLUSIVE": 1885
+     "INCONCLUSIVE": 1808
     }
    }
   },
@@ -384729,7 +384753,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -384745,7 +384769,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -384845,7 +384869,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -384878,7 +384902,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -384980,7 +385004,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -384996,7 +385020,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -385050,7 +385074,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -386052,7 +386076,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -386068,7 +386092,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -386168,7 +386192,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -386187,7 +386211,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -386289,7 +386313,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -386305,7 +386329,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -386359,7 +386383,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -387222,7 +387246,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -387238,7 +387262,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -387325,7 +387349,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -387427,7 +387451,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -387443,7 +387467,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -387497,7 +387521,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -388317,7 +388341,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -388333,7 +388357,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -388420,7 +388444,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -388522,7 +388546,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -388538,7 +388562,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -388592,7 +388616,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -389593,7 +389617,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -389609,7 +389633,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -389709,7 +389733,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -389727,7 +389751,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -389829,7 +389853,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -389845,7 +389869,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -389899,7 +389923,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -390593,7 +390617,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -390609,7 +390633,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -390696,7 +390720,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -390798,7 +390822,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -390814,7 +390838,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -390868,7 +390892,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -391647,7 +391671,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -391663,7 +391687,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -391750,7 +391774,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -391852,7 +391876,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -391868,7 +391892,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -391922,7 +391946,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -392791,7 +392815,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -392807,7 +392831,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -392892,7 +392916,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -392908,7 +392932,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -392924,7 +392948,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -392942,7 +392966,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -393044,7 +393068,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -393060,7 +393084,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -393114,7 +393138,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -393853,7 +393877,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -393869,7 +393893,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -393956,7 +393980,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -394058,7 +394082,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -394074,7 +394098,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -394128,7 +394152,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -394839,7 +394863,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -394855,7 +394879,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -394942,7 +394966,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -395044,7 +395068,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -395060,7 +395084,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -395114,7 +395138,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -396003,7 +396027,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -396019,7 +396043,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -396106,7 +396130,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -396208,7 +396232,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -396224,7 +396248,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -396278,7 +396302,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -397279,7 +397303,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -397295,7 +397319,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -397451,7 +397475,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -397553,7 +397577,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -397569,7 +397593,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -397623,7 +397647,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -398420,7 +398444,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -398436,7 +398460,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -398523,7 +398547,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -398625,7 +398649,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -398641,7 +398665,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -398695,7 +398719,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -399778,7 +399802,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -399794,7 +399818,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -399879,7 +399903,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -399897,7 +399921,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -399999,7 +400023,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -400015,7 +400039,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -400069,7 +400093,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -401269,7 +401293,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -401285,7 +401309,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -401372,7 +401396,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -401474,7 +401498,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -401490,7 +401514,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -401544,7 +401568,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -402505,7 +402529,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -402521,7 +402545,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -402668,7 +402692,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -402770,7 +402794,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -402786,7 +402810,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -402840,7 +402864,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -403802,7 +403826,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -403818,7 +403842,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -403903,7 +403927,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -403965,7 +403989,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -404067,7 +404091,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -404083,7 +404107,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -404137,7 +404161,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -405053,7 +405077,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -405069,7 +405093,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -405171,7 +405195,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -405273,7 +405297,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -405289,7 +405313,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -405343,7 +405367,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -406233,7 +406257,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -406249,7 +406273,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -406334,7 +406358,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -406381,7 +406405,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -406483,7 +406507,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -406499,7 +406523,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -406553,7 +406577,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -407359,7 +407383,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -407375,7 +407399,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -407462,7 +407486,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -407564,7 +407588,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -407580,7 +407604,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -407634,7 +407658,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -408610,7 +408634,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -408626,7 +408650,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -408713,7 +408737,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -408815,7 +408839,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -408831,7 +408855,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -408885,7 +408909,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -409758,7 +409782,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -409774,7 +409798,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -409906,7 +409930,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -410008,7 +410032,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -410024,7 +410048,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -410078,7 +410102,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -411103,7 +411127,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -411119,7 +411143,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -411206,7 +411230,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -411308,7 +411332,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -411324,7 +411348,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -411378,7 +411402,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -412377,7 +412401,7 @@
      "dir": "archive/rockchip64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -412393,7 +412417,7 @@
      "dir": "archive/rockchip64-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -412495,7 +412519,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -412597,7 +412621,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -412613,7 +412637,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -412667,7 +412691,7 @@
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -416022,14 +416046,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/lemans-evk",
     "boot": {
-     "PASS": 162,
+     "PASS": 165,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 84192,
-     "FAIL": 10844,
-     "INCONCLUSIVE": 42182
+     "PASS": 85704,
+     "FAIL": 11000,
+     "INCONCLUSIVE": 43116
     }
    }
   },
@@ -416413,14 +416437,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs9100-ride",
     "boot": {
-     "PASS": 149,
+     "PASS": 145,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 85315,
-     "FAIL": 10618,
-     "INCONCLUSIVE": 38033
+     "PASS": 82905,
+     "FAIL": 10344,
+     "INCONCLUSIVE": 37137
     }
    }
   },
@@ -419524,7 +419548,7 @@
      "dir": "archive/sm8550-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -423593,7 +423617,7 @@
      "dir": "archive/meson64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -424218,7 +424242,7 @@
      "dir": "archive/meson64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -424250,7 +424274,7 @@
      "dir": "archive/meson64-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -426878,14 +426902,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs615-ride",
     "boot": {
-     "PASS": 164,
+     "PASS": 162,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 91284,
-     "FAIL": 8085,
-     "INCONCLUSIVE": 45207
+     "PASS": 91016,
+     "FAIL": 7947,
+     "INCONCLUSIVE": 45158
     }
    }
   },
@@ -427887,7 +427911,7 @@
      "dir": "archive/sm8250-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -427903,7 +427927,7 @@
      "dir": "archive/sm8250-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -428325,7 +428349,7 @@
      "dir": "archive/sm8250-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -428341,7 +428365,7 @@
      "dir": "archive/sm8250-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -428762,7 +428786,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sm8350-hdk",
     "boot": {
-     "PASS": 1212,
+     "PASS": 1198,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -429480,7 +429504,7 @@
      "dir": "archive/sm8550-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -429562,7 +429586,7 @@
      "dir": "archive/sm8550-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "url": "https://lore.kernel.org/r/20260212-sm8550-uart15-v3-1-b90405f94bec@gmail.com",
       "version": 3,
       "where": "next"
@@ -430026,7 +430050,7 @@
      "dir": "archive/sm8550-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -430108,7 +430132,7 @@
      "dir": "archive/sm8550-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "url": "https://lore.kernel.org/r/20260212-sm8550-uart15-v3-1-b90405f94bec@gmail.com",
       "version": 3,
       "where": "next"
@@ -430556,7 +430580,7 @@
      "dir": "archive/sm8550-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -430638,7 +430662,7 @@
      "dir": "archive/sm8550-6.18",
      "status": {
       "how": "list",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "url": "https://lore.kernel.org/r/20260212-sm8550-uart15-v3-1-b90405f94bec@gmail.com",
       "version": 3,
       "where": "next"
@@ -431093,7 +431117,7 @@
      "dir": "archive/sm8550-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -431467,7 +431491,7 @@
      "dir": "archive/sm8550-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -431878,7 +431902,7 @@
      "dir": "archive/sm8550-6.18",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -432085,7 +432109,7 @@
      "dir": "archive/meson-s4t7-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -432101,7 +432125,7 @@
      "dir": "archive/meson-s4t7-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -432159,7 +432183,7 @@
      "dir": "archive/meson-s4t7-7.3",
      "status": {
       "how": "list",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "url": "https://lore.kernel.org/r/20261016-add-thermal-t7-vim4-v7-3-6eede5450fd4@aliel.fr",
       "version": 7,
       "where": "next"
@@ -432406,7 +432430,7 @@
      "dir": "archive/meson-s4t7-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -432600,7 +432624,7 @@
      "dir": "archive/meson-s4t7-7.3",
      "status": {
       "how": "list",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "url": "https://lore.kernel.org/r/20261016-add-thermal-t7-vim4-v7-4-6eede5450fd4@aliel.fr",
       "version": 7,
       "where": "next"
@@ -432764,7 +432788,7 @@
      "dir": "archive/meson-s4t7-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -432780,7 +432804,7 @@
      "dir": "archive/meson-s4t7-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
@@ -432838,7 +432862,7 @@
      "dir": "archive/meson-s4t7-7.3",
      "status": {
       "how": "list",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "url": "https://lore.kernel.org/r/20261016-add-thermal-t7-vim4-v7-3-6eede5450fd4@aliel.fr",
       "version": 7,
       "where": "next"
@@ -432995,7 +433019,7 @@
      "dir": "archive/meson-s4t7-7.3",
      "status": {
       "how": "same",
-      "tag": "next-20261208",
+      "tag": "next-20261209",
       "where": "next"
      },
      "branches": [
