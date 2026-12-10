@@ -50,7 +50,7 @@ T = {
         "ab_elsewhere": "Loaded from elsewhere", "ab_elsewhere_v": "Board photos, from Armbian's image cache, on the boards that have one. Fonts, styles and scripts are served from this domain.",
         "photo_credit": "Photo: Armbian",
         "ab_device": "Kept on your device", "ab_device_v": "Your light or dark choice. Nothing else.",
-        "ab_search": "Search", "ab_search_v": "Runs in your browser. What you type is not sent anywhere.",
+        "ab_search": "Search", "ab_search_v": "Runs in your browser. What you type is not sent anywhere.", "ab_search_zh": "Chinese board names (香橙派 5, 泰山派) are read as English through the {cedict} dictionary (CC BY-SA 4.0).",
         "ab_made": "Made by", "ab_source": "Source", "ab_licence": "Licence",
         "ab_strapline": "Rebuilt twice a day by the workflow that publishes it: new kernel releases are scanned once, Armbian is read again, and the pages are regenerated from the result.",
         "nav": "Site", "skip": "Skip to content", "theme": "Toggle light and dark theme", "menu": "Site navigation",
@@ -171,7 +171,7 @@ T = {
                   ["armbian:desc", "Armbian kernel, newest first"]],
         "of": "{a} of {b}",
         "board_sub": "{soc}, in mainline since {since}",
-        "home_lead": "Mainline Linux support status for Arm boards: every feature, the release it arrived in, and where distribution kernels differ. Rockchip, Allwinner, Amlogic, Broadcom and MediaTek boards, generated from the kernel source and the distributions' own build trees.",
+        "home_lead": "Mainline Linux support status for Arm boards: every feature, the release it arrived in, and where distribution kernels differ. Boards with {vendors} chips, generated from the kernel source and the distributions' own build trees.",
         "search": "Search boards",
         "armbian_yes": "Supported by Armbian", "armbian_no": "Not supported by Armbian",
         "count_all": "{n} boards", "count_some": "Showing {n} of {total} boards",
@@ -350,7 +350,7 @@ T = {
         "ab_elsewhere": "外部加载", "ab_elsewhere_v": "有照片的板子会从 Armbian 的图片缓存加载板子照片。字体、样式和脚本都由本站提供。",
         "photo_credit": "照片：Armbian",
         "ab_device": "保存在你的设备上", "ab_device_v": "你选择的亮色或暗色，没有别的。",
-        "ab_search": "搜索", "ab_search_v": "在你的浏览器里进行，输入的内容不会发送到任何地方。",
+        "ab_search": "搜索", "ab_search_v": "在你的浏览器里进行，输入的内容不会发送到任何地方。", "ab_search_zh": "中文板名（香橙派 5、泰山派）通过 {cedict} 词典对应到英文名（CC BY-SA 4.0）。",
         "ab_made": "作者", "ab_source": "源代码", "ab_licence": "许可证",
         "ab_strapline": "发布它的工作流每天重建两次：新的内核版本只扫描一次，Armbian 每次重新读取，页面根据结果重新生成。",
         "nav": "站点", "skip": "跳到正文", "theme": "切换亮色和暗色", "menu": "站点导航",
@@ -471,7 +471,7 @@ T = {
                   ["armbian:desc", "Armbian 内核，最新的在前"]],
         "of": "{a} / {b}",
         "board_sub": "{soc}，{since} 起进入主线",
-        "home_lead": "Arm 板子在主线 Linux 上的支持情况：每个功能、从哪个版本开始，以及发行版内核哪里不同。覆盖 Rockchip、全志、Amlogic、博通和 MediaTek 的板子，由内核源码和各发行版的构建配置自动生成。",
+        "home_lead": "Arm 板子在主线 Linux 上的支持情况：每个功能、从哪个版本开始，以及发行版内核哪里不同。覆盖 {vendors} 芯片的板子，由内核源码和各发行版的构建配置自动生成。",
         "search": "搜索板子",
         "armbian_yes": "Armbian 支持的", "armbian_no": "Armbian 不支持的",
         "count_all": "{n} 块板子", "count_some": "显示 {total} 块中的 {n} 块",
@@ -694,6 +694,12 @@ SITE_URL = "https://sbc-mainline.gahingwoo.com/"
 OG_CARD = ("assets/og-card.png", 1200, 630)
 # PatternFly 6 expandable nav: a down chevron, turned -180deg when open.
 ICON_NAV_TOGGLE = _SORT["angle-down"]
+def split_words(name: str) -> str:
+    """LubanCat as "Luban Cat", TaishanPi as "Taishan Pi", so a search for
+    cat or pi finds them at the start of a word."""
+    return re.sub(r"([a-z])([A-Z])", r"\1 \2", name)
+
+
 VENDOR_NAMES = {"rockchip": "Rockchip", "allwinner": "Allwinner", "amlogic": "Amlogic", "broadcom": "Broadcom", "mediatek": "MediaTek", "ti": "Texas Instruments", "freescale": "NXP", "cix": "CIX", "qcom": "Qualcomm", "nvidia": "NVIDIA"}
 
 
@@ -885,6 +891,12 @@ class Site:
             out.setdefault(self.soc_vendor(soc), []).append(soc)
         return {v: sorted(socs, key=soc_order) for v, socs in sorted(out.items())}
 
+    def home_lead(self, lang: str) -> str:
+        """The site's description, naming every chip maker it has boards of."""
+        names = sorted(VENDOR_NAMES.get(v, v.title()) for v in self.vendors())
+        joined = "、".join(names) if lang == "zh" else ", ".join(names[:-1]) + " and " + names[-1]
+        return T[lang]["home_lead"].format(vendors=joined)
+
     def soc_name(self, soc: str) -> str:
         return self.d.get("socs", {}).get(soc) or SOC_NAMES.get(soc, soc.upper())
 
@@ -1026,7 +1038,7 @@ class Site:
             <div class="pf-v6-c-text-input-group__main pf-m-icon">
               <span class="pf-v6-c-text-input-group__text">
                 <span class="pf-v6-c-text-input-group__icon">{ICON_SEARCH}</span>
-                <input class="pf-v6-c-text-input-group__text-input" type="text" id="search-input" placeholder="{e(t['search_site'])}" autocomplete="off" spellcheck="false" aria-label="{e(t['search_site'])}" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" data-index="{e(index)}" data-none="{e(t['search_none'])}" data-more="{e(t['search_more'])}">
+                <input class="pf-v6-c-text-input-group__text-input" type="text" id="search-input" placeholder="{e(t['search_site'])}" autocomplete="off" spellcheck="false" aria-label="{e(t['search_site'])}" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" data-index="{e(index)}" data-terms="{e(self.up(lang, rel))}data/zh-terms.json?v={self.search_ver}" data-none="{e(t['search_none'])}" data-more="{e(t['search_more'])}">
               </span>
             </div>
           </div>
@@ -1065,10 +1077,10 @@ class Site:
             arm = [a.get("name") or a["id"] for a in b.get("armbian") or []]
             out.append({"t": b["model"] or b["id"], "u": url(f"board/{b['id']}/"), "p": f"{t['col_board']} · {self.chip(b['soc'])}",
                         "s": ("Armbian: " + ", ".join(arm)) if arm else "",
-                        "x": f"{b['id']} {b.get('vendor') or ''} {' '.join(b['compatible'])} {' '.join(a['id'] + ' ' + (a.get('vendor') or '') for a in b.get('armbian') or [])}"})
+                        "x": f"{split_words(b['model'] or '')} {b['id']} {b.get('vendor') or ''} {' '.join(b['compatible'])} {' '.join(a['id'] + ' ' + (a.get('vendor') or '') for a in b.get('armbian') or [])}"})
         for a in d.get("armbian_only", []):
             out.append({"t": a.get("name") or a["id"], "u": a.get("page") or "", "p": t["search_armbian_only"],
-                        "x": f"{a['id']} {a.get('vendor') or ''}", "o": 1})
+                        "x": f"{split_words(a.get('name') or '')} {a['id']} {a.get('vendor') or ''}", "o": 1})
         return [r for r in out if r["u"]]
 
     def lang_dialog(self, lang: str, rel: str) -> str:
@@ -1103,7 +1115,7 @@ class Site:
         pf_version = (self.web / "patternfly/VERSION").read_text().split()[1]
         rows = [(t["ab_design"], e(f"PatternFly {pf_version}")), (t["ab_analytics"], e(t["ab_analytics_v"])),
                 (t["ab_elsewhere"], e(t["ab_elsewhere_v"])), (t["ab_device"], e(t["ab_device_v"])),
-                (t["ab_search"], e(t["ab_search_v"])),
+                (t["ab_search"], e(t["ab_search_v"]) + " " + e(t["ab_search_zh"]).replace("{cedict}", '<a href="https://www.mdbg.net/chinese/dictionary?page=cc-cedict">CC-CEDICT</a>')),
                 (t["ab_licence"], f'<a href="{e(REPO)}/blob/main/LICENSE">GPL-2.0</a>'),
                 (t["ab_made"], f'<a href="{e(OWNER["home"])}">{e(OWNER["name"])}</a>'),
                 (t["ab_source"], f'<a href="{e(REPO)}">{e(REPO.removeprefix("https://"))}</a>')]
@@ -1182,7 +1194,7 @@ class Site:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full_title)}</title>
-{self.meta(lang, rel, title, description or t['home_lead'], image)}{self.feed_head()}
+{self.meta(lang, rel, title, description or self.home_lead(lang), image)}{self.feed_head()}
 <link rel="icon" href="{e(self.asset(lang, rel, 'avatar.png'))}" type="image/png">
 <link rel="apple-touch-icon" href="{e(self.asset(lang, rel, 'apple-touch-icon.png'))}">
 <script>
@@ -1418,7 +1430,7 @@ class Site:
         toolbar = f"""<div class="pf-v6-c-toolbar card-toolbar" id="board-toolbar"><div class="pf-v6-c-toolbar__content"><div class="pf-v6-c-toolbar__content-section">
 <div class="pf-v6-c-toolbar__item search-item"><div class="pf-v6-c-text-input-group"><div class="pf-v6-c-text-input-group__main pf-m-icon">
 <span class="pf-v6-c-text-input-group__text"><span class="pf-v6-c-text-input-group__icon">{ICON_SEARCH}</span>
-<input class="pf-v6-c-text-input-group__text-input" type="search" id="board-search" placeholder="{e(t['search'])}" aria-label="{e(t['search'])}" autocomplete="off" spellcheck="false" data-category="{e(t['filter_search'])}"></span></div></div></div>
+<input class="pf-v6-c-text-input-group__text-input" type="search" id="board-search" placeholder="{e(t['search'])}" data-terms="{e(self.up(lang, rel))}data/zh-terms.json?v={self.search_ver}" aria-label="{e(t['search'])}" autocomplete="off" spellcheck="false" data-category="{e(t['filter_search'])}"></span></div></div></div>
 {select('soc', t['filter_soc'], soc_groups)}
 {select('vendor', t['filter_vendor'], [(None, counted(vendors, 'vendor', str))])}
 {select('armbian', t['filter_armbian'], [(None, [("yes", t["armbian_yes"], n_arm), ("no", t["armbian_no"], len(boards) - n_arm)])])}
@@ -2837,9 +2849,14 @@ class Site:
         (self.out / "data/changelog.json").write_text(log.read_text() if log.exists() else "[]\n")
         # search indexes first: every page's masthead names their version
         idx = {lang: json.dumps(self.search_index(lang), ensure_ascii=False, separators=(",", ":")) for lang in LANGS}
-        self.search_ver = hashlib.sha256("".join(idx.values()).encode()).hexdigest()[:10]
+        # Chinese words for the English words of board names (zhterms.py),
+        # fetched by the searches only when a query has Chinese in it
+        tpath = self.root_data.parent / "cache/zh-terms.json"
+        terms = tpath.read_text() if tpath.exists() else "{}\n"
+        self.search_ver = hashlib.sha256(("".join(idx.values()) + terms).encode()).hexdigest()[:10]
         for lang, text in idx.items():
             (self.out / f"data/search-{lang}.json").write_text(text)
+        (self.out / "data/zh-terms.json").write_text(terms)
         n = 0
         for lang in LANGS:
             self.home(lang)
@@ -2958,6 +2975,41 @@ class Site:
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
         (self.out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n")
+        self.llms_txt()
+
+    def llms_txt(self) -> None:
+        """llms.txt (llmstxt.org): what the site is and where its data is, for a
+        language model reading it on someone's behalf. Robots.txt already lets
+        every crawler in."""
+        d, src = self.d, self.d["sources"]
+        vendors = sorted(VENDOR_NAMES.get(v, v.title()) for v in self.vendors())
+        lines = [
+            "# SBC Mainline", "",
+            f"> For each arm64 board with a device tree in mainline Linux ({len(d['boards'])} boards, "
+            f"{', '.join(vendors)}), which features the device tree describes in each release, "
+            f"from which release, and how the Armbian and OpenWrt kernels differ. Generated from source "
+            f"twice a day; mainline {src['latest_tag']}, updated {d['generated'][:10]}.", "",
+            "Each feature of a board has one level: " + "; ".join(f"{k}: {v}" for k, v in d["levels"].items()) + ". "
+            "These read the device tree and the kernel source; they are not hardware test results. "
+            f"How each is decided: {SITE_URL}about/", "",
+            "## Data", "",
+            f"- [boards.json]({SITE_URL}data/boards.json): every board, every feature with its level, "
+            "the release it arrived in and its history; Armbian and OpenWrt builds of the board",
+            f"- [One board]({SITE_URL}data/board/rk3588-rock-5b.json): data/board/<id>.json, the board with its "
+            "SoC's feature list; <id> is the device tree's file name without .dts",
+            f"- [Changelog]({SITE_URL}data/changelog.json): what changed between runs",
+            f"- [Data and badges]({SITE_URL}use/): the files, feeds and badges, and what each field means", "",
+            "## Pages", "",
+            f"- [All boards]({SITE_URL}): the table, with search and filters",
+            f"- [A board]({SITE_URL}board/rk3588-rock-5b/): board/<id>/, its features by release",
+            f"- [Releases]({SITE_URL}releases/): what each mainline release added",
+            f"- [Find a board]({SITE_URL}finder/) and [Compare boards]({SITE_URL}compare/)",
+            f"- Chinese: the same pages under {SITE_URL}zh/", "",
+            "## Optional", "",
+            f"- [Source]({REPO}): the generator, GPL-2.0",
+            f"- [Sitemap]({SITE_URL}sitemap.xml)", "",
+        ]
+        (self.out / "llms.txt").write_text("\n".join(lines))
 
 
 def render(root: Path, out: Path, report_url: str | None = None) -> int:

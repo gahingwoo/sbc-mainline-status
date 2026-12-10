@@ -2,6 +2,50 @@
 // rail (adapted from mabc-ws / gahingwoo.com, which run the same shell), and
 // the board list's search and filters. Pages are complete without it.
 
+// Chinese in a search, read as the English words of board names: 香橙派5 is
+// "orange pi 5", 泰山派 "taishan pi". The table (data/zh-terms.json, from the
+// CC-CEDICT dictionary) is fetched the first time a query has Chinese in it.
+// zhGroups gives one list of alternatives per word, or null when the query
+// has no Chinese or a Chinese part the table does not cover; the searches
+// then match the query as typed, as well.
+var zhTerms = (function () {
+  var terms = null, loading = null, longest = 1;
+  var HAN = /[㐀-鿿]/;
+  function load(url) {
+    if (terms) return Promise.resolve(terms);
+    if (!loading) {
+      loading = fetch(url).then(function (r) { return r.ok ? r.json() : {}; })
+        .catch(function () { return {}; })
+        .then(function (t) {
+          terms = t;
+          Object.keys(t).forEach(function (k) { if (k.length > longest) longest = k.length; });
+          return t;
+        });
+    }
+    return loading;
+  }
+  function groups(q) {
+    if (!terms || !HAN.test(q)) return null;
+    var out = [], rest = '', i = 0;
+    q = q.toLowerCase();
+    function flush() { rest.split(/\s+/).filter(Boolean).forEach(function (w) { out.push([w]); }); rest = ''; }
+    while (i < q.length) {
+      if (!HAN.test(q[i])) { rest += q[i]; i++; continue; }
+      flush();
+      var hit = null;
+      for (var n = Math.min(longest, q.length - i); n > 0 && !hit; n--) {
+        if (terms.hasOwnProperty(q.substr(i, n))) hit = q.substr(i, n);
+      }
+      if (!hit) return null;
+      out.push(terms[hit]);
+      i += hit.length;
+    }
+    flush();
+    return out.length ? out : null;
+  }
+  return { load: load, groups: groups, han: function (q) { return HAN.test(q); } };
+})();
+
 (function () {
   var root = document.documentElement;
   // The page is PatternFly's app shell, so the thing that scrolls is the main
@@ -310,6 +354,7 @@
       return Array.prototype.filter.call(f.querySelectorAll('input[type=checkbox]'), function (c) { return c.checked; });
     }
 
+    var applied = false;   // applied once more when the Chinese table arrives
     function apply() {
       var words = (q.value || '').toLowerCase().split(/\s+/).filter(Boolean);
       var shown = 0;
@@ -320,8 +365,12 @@
         n.firstChild.textContent = boxes.length;
         return { key: f.dataset.filter, boxes: boxes, values: boxes.map(function (c) { return c.value; }) };
       });
+      if (zhTerms.han(q.value)) zhTerms.load(q.dataset.terms).then(function () { if (!applied) { applied = true; apply(); } });
+      var zh = zhTerms.groups(q.value);
       rows.forEach(function (tr) {
-        var ok = words.every(function (w) { return tr.dataset.search.indexOf(w) !== -1; });
+        var hay = tr.dataset.search;
+        var ok = words.every(function (w) { return hay.indexOf(w) !== -1; }) ||
+          (zh !== null && zh.every(function (alts) { return alts.some(function (w) { return hay.indexOf(w) !== -1; }); }));
         // any of the chosen values within a filter, every filter across
         sel.forEach(function (f) { if (ok && f.values.length && f.values.indexOf(tr.dataset[f.key]) === -1) ok = false; });
         tr.hidden = !ok;
@@ -897,9 +946,34 @@
       return score;
     }
 
+    // The query in Chinese as board-name words: each word one of its
+    // alternatives, the best scoring one counted.
+    function rankZh(rec, groups) {
+      var title = rec.t.toLowerCase(), body = ((rec.s || '') + ' ' + (rec.x || '')).toLowerCase(), page = rec.p.toLowerCase();
+      var score = 0;
+      for (var i = 0; i < groups.length; i++) {
+        var best = -1;
+        groups[i].forEach(function (w) {
+          if (starts(title, w)) best = Math.max(best, 10);
+          else if (starts(body, w) || starts(page, w)) best = Math.max(best, 0);
+        });
+        if (best < 0) return -1;
+        score += best;
+      }
+      if (score === groups.length * 10) score += 60;
+      if (rec.o) score -= 15;
+      return score;
+    }
+
     function render(q) {
       var tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
-      var all = (index || []).map(function (rec) { return { rec: rec, score: rank(rec, tokens, q.toLowerCase()) }; })
+      var zh = zhTerms.groups(q);
+      if (zh) tokens = tokens.concat([].concat.apply([], zh));
+      var all = (index || []).map(function (rec) {
+        var score = rank(rec, q.toLowerCase().split(/\s+/).filter(Boolean), q.toLowerCase());
+        if (zh) score = Math.max(score, rankZh(rec, zh));
+        return { rec: rec, score: score };
+      })
         .filter(function (r) { return r.score >= 0; })
         .sort(function (a, b) { return b.score - a.score; });
       results = all.slice(0, 12).map(function (r) { return r.rec; });
@@ -957,7 +1031,8 @@
     function run() {
       var q = searchInput.value.trim();
       if (q.length < 2) { open(false); return; }
-      load().then(function () { if (searchInput.value.trim() === q) render(q); });
+      var ready = zhTerms.han(q) ? Promise.all([load(), zhTerms.load(searchInput.dataset.terms)]) : load();
+      ready.then(function () { if (searchInput.value.trim() === q) render(q); });
     }
 
     searchInput.addEventListener('input', run);

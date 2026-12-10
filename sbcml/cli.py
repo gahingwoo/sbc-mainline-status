@@ -157,6 +157,9 @@ def cmd_build(a: argparse.Namespace) -> int:
     if dp is not None:
         (ROOT / "data/driver-patches.json").write_text(json.dumps(dp, indent=1, sort_keys=True) + "\n")
     prev = write_boards(out, data)
+    from .zhterms import update as zh_update
+    zh_update(CACHE, [b["model"] or "" for b in data["boards"]] + [x.get("name") or "" for x in data["armbian_only"]]
+              + [b.get("vendor") or "" for b in data["boards"]])
     if prev is None:
         print("boards.json unchanged")
     elif prev:  # not the first build: log what moved
