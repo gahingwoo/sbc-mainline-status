@@ -706,7 +706,8 @@ var zhTerms = (function () {
     });
   }
 
-  function go(i) {
+  function go(i, user) {
+    var was = current;
     current = Math.max(0, Math.min(steps.length - 1, i));
     var q = document.getElementById('finder-needs-q');
     if (q) q.textContent = state().armbian === 'any' ? q.dataset.mainline : q.dataset.armbian;
@@ -726,11 +727,16 @@ var zhTerms = (function () {
       else fetch(root.dataset.src).then(function (r) { return r.json(); }).then(function (d) { data = d; showResults(); });
     }
     save();
+    // From the bottom of a long step (the SoC list) the next one would open
+    // with its top out of sight: bring the wizard's top back into view.
+    if (user && current !== was && root.getBoundingClientRect().top < 0) {
+      root.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
   }
 
-  navs.forEach(function (n, j) { n.addEventListener('click', function () { go(j); }); });
-  next.addEventListener('click', function () { go(current + 1); });
-  back.addEventListener('click', function () { go(current - 1); });
+  navs.forEach(function (n, j) { n.addEventListener('click', function () { go(j, true); }); });
+  next.addEventListener('click', function () { go(current + 1, true); });
+  back.addEventListener('click', function () { go(current - 1, true); });
   document.getElementById('finder-restart').addEventListener('click', function () {
     Array.prototype.forEach.call(root.querySelectorAll('input[type=checkbox]'), function (i) { i.checked = false; });
     root.querySelector('input[name=kernel][value=mainline]').checked = true;

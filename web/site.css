@@ -553,6 +553,24 @@ th[aria-sort="descending"] .sort-desc { display: inline-block; }
 .finder-card { overflow: hidden; }
 .finder { --pf-v6-c-wizard--Height: auto; }
 .finder .pf-v6-c-wizard__main { min-height: 22rem; }
+/* PatternFly's wizard swaps steps at once; here the step coming in fades up
+   and the current step's highlight and number change colour rather than
+   jump, on PatternFly's own motion tokens. */
+.finder-step:not([hidden]) {
+  animation: finder-step-in var(--pf-t--global--motion--duration--fade--default, 0.2s) var(--pf-t--global--motion--timing-function--decelerate, ease-out) both;
+}
+@keyframes finder-step-in { from { opacity: 0; translate: 0 0.5rem; } }
+.finder .pf-v6-c-wizard__nav-link-main,
+.finder .pf-v6-c-wizard__nav-link::before {
+  transition-property: background-color, color, border-color;
+  transition-duration: var(--pf-t--global--motion--duration--fade--short, 0.1s);
+  transition-timing-function: var(--pf-t--global--motion--timing-function--default, ease);
+}
+.finder { scroll-margin-block-start: calc(var(--masthead-h, 4.5rem) + var(--pf-t--global--spacer--md)); }
+@media (prefers-reduced-motion: reduce) {
+  .finder-step:not([hidden]) { animation: none; }
+  .finder .pf-v6-c-wizard__nav-link-main, .finder .pf-v6-c-wizard__nav-link::before { transition: none; }
+}
 .finder-q { margin: 0 0 var(--pf-t--global--spacer--md); font-family: var(--pf-t--global--font--family--heading); font-size: 1.25rem; }
 .finder-d { margin: 0 0 var(--pf-t--global--spacer--md); max-width: 789px; color: var(--pf-t--global--text--color--subtle); }
 .finder .pf-v6-c-radio + .pf-v6-c-radio { margin-block-start: var(--pf-t--global--spacer--md); }
