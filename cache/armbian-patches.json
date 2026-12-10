@@ -1,5 +1,5 @@
 {
- "armbian": "91816c9",
+ "armbian": "62dfc4a",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -5867,6 +5867,75 @@
       "where": "none"
      },
      "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF"
+    },
+    {
+     "file": "rk3588-npu-dvfs-v2.patch (3/7)",
+     "files": [
+      "rockchip/rk3588-opp.dtsi"
+     ],
+     "status": {
+      "date": "2026-09-22",
+      "latest": {
+       "date": "2026-09-22",
+       "id": 1171089,
+       "url": "https://patchwork.kernel.org/series/1171089/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-09-22",
+       "match": "same",
+       "name": "arm64: dts: rockchip: rk3588: add an OPP table for the NPU",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260922080114.44662-8-royalnet026@gmail.com",
+       "version": 2
+      },
+      "series": "accel/rocket: DVFS for the RK3588 NPU",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: rk3588: add an OPP table for the NPU",
+      "url": "https://lore.kernel.org/r/20260922080114.44662-8-royalnet026@gmail.com",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: rk3588: add an OPP table for the NPU"
+    },
+    {
+     "file": "rk3588-npu-dvfs-v2.patch (7/7)",
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ],
+     "status": {
+      "date": "2026-09-04",
+      "latest": {
+       "date": "2026-09-22",
+       "id": 1171089,
+       "url": "https://patchwork.kernel.org/series/1171089/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-09-22",
+       "match": "same",
+       "name": "arm64: dts: rockchip: rk3588: add passive cooling to the NPU thermal zone",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260922080114.44662-12-royalnet026@gmail.com",
+       "version": 2
+      },
+      "series": "accel/rocket: DVFS for the RK3588 NPU",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: rk3588: add passive cooling to the NPU thermal zone",
+      "url": "https://lore.kernel.org/r/20260904130858.27803-8-royalnet026@gmail.com",
+      "version": 1,
+      "versions": [
+       1,
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: rk3588: add passive cooling to the NPU thermal zone"
     },
     {
      "file": "rk3588-rock-5b-plus-add-gpio-line-names.patch",
