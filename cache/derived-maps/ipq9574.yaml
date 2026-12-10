@@ -26,11 +26,10 @@ features:
 - id: usb3
   name: USB 3
   name_zh: USB 3
-  any_of:
-  - - usb3
-  - - usb_0_dwc3
-    - usb_0_qusbphy
-    - usb_0_qmpphy
+  requires:
+  - usb3
+  - usb_0_qusbphy
+  - usb_0_qmpphy
 - id: emmc
   name: eMMC
   name_zh: eMMC

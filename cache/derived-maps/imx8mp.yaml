@@ -51,7 +51,9 @@ features:
   name_zh: 摄像头
   any_of:
   - - mipi_csi_0
+    - isi_0
   - - mipi_csi_1
+    - isi_0
   - - isp_0
   - - isp_1
 - id: ethernet
@@ -71,10 +73,9 @@ features:
   name_zh: USB 3
   any_of:
   - - usb3_0
-  - - usb_dwc3_0
     - usb3_phy0
+    - usb_dwc3_0
   - - usb3_1
-  - - usb_dwc3_1
     - usb3_phy1
 - id: emmc
   name: eMMC

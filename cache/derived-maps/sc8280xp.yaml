@@ -84,17 +84,12 @@ features:
   name_zh: USB 3
   any_of:
   - - usb_2
-  - - usb_2_dwc3
     - usb_2_hsphy0
     - usb_2_qmpphy0
   - - usb_0
-    - usb_0_qmpphy
-  - - usb_0_dwc3
     - usb_0_hsphy
     - usb_0_qmpphy
   - - usb_1
-    - usb_1_qmpphy
-  - - usb_1_dwc3
     - usb_1_hsphy
     - usb_1_qmpphy
 - id: ufs

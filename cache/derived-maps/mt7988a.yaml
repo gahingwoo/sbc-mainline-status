@@ -14,6 +14,10 @@ features:
   any_of:
   - - sfp1
   - - eth
+  - - eth
+    - gmac1
+  - - eth
+    - gmac2
 - id: pcie
   name: PCIe
   name_zh: PCIe

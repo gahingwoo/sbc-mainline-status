@@ -33,17 +33,15 @@ features:
 - id: usb3
   name: USB 3
   name_zh: USB 3
-  any_of:
-  - - usb3
-  - - usb3_dwc3
-    - usb3_qmpphy
-    - qusb2phy0
-  - - usb2
+  requires:
+  - usb3
+  - usb3_qmpphy
+  - qusb2phy0
 - id: usb2
   name: USB 2 host
   name_zh: USB 2 主机
   requires:
-  - usb2_dwc3
+  - usb2
   - qusb2phy1
 - id: emmc
   name: eMMC

@@ -54,11 +54,9 @@ features:
   name_zh: USB 3
   any_of:
   - - usb3
-  - - usb3_dwc3
     - usb3phy
     - hsusb_phy1
   - - usb2
-  - - usb2_dwc3
     - hsusb_phy2
 - id: sd
   name: SD card

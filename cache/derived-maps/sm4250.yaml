@@ -32,12 +32,10 @@ features:
 - id: usb3
   name: USB 3
   name_zh: USB 3
-  any_of:
-  - - usb
-    - usb_qmpphy
-  - - usb_dwc3
-    - usb_hsphy
-    - usb_qmpphy
+  requires:
+  - usb
+  - usb_hsphy
+  - usb_qmpphy
 - id: sd
   name: SD card
   name_zh: SD 卡

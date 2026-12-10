@@ -21,23 +21,18 @@ features:
   name_zh: 摄像头
   any_of:
   - - ti_csi2rx0
-  - - cdns_csi2rx0
     - dphy0
   - - ti_csi2rx1
-  - - cdns_csi2rx1
     - dphy1
   - - ti_csi2rx2
-  - - cdns_csi2rx2
     - dphy2
   - - ti_csi2rx3
-  - - cdns_csi2rx3
     - dphy3
 - id: ethernet
   name: Ethernet (SoC MAC)
   name_zh: 以太网 (SoC MAC)
-  any_of:
-  - - cpsw3g
-  - - /bus@f0000/ethernet@8000000/cpts@3d000
+  requires:
+  - cpsw3g
 - id: pcie
   name: PCIe
   name_zh: PCIe

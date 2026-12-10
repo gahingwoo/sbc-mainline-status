@@ -19,14 +19,6 @@ features:
   name_zh: 以太网 (SoC MAC)
   any_of:
   - - mcu_cpsw
-  - - /bus@100000/bus@28380000/ethernet@46000000/cpts@3d000
-  - - /bus@100000/bus@30800000/cpts@310d0000
-  - - icssg0_iep0
-  - - icssg0_iep1
-  - - icssg1_iep0
-  - - icssg1_iep1
-  - - icssg2_iep0
-  - - icssg2_iep1
   - - icssg0_eth
 - id: pcie
   name: PCIe
@@ -42,11 +34,9 @@ features:
   name_zh: USB 3
   any_of:
   - - dwc3_0
-    - serdes0
-  - - usb0
     - usb0_phy
+    - serdes0
   - - dwc3_1
-  - - usb1
     - usb1_phy
 - id: emmc
   name: eMMC

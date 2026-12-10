@@ -14,10 +14,8 @@ features:
   name_zh: 以太网 (SoC MAC)
   any_of:
   - - netc_blk_ctrl
-  - - enetc3
-  - - enetc0
-  - - enetc2
-  - - enetc1
+  - - netc_blk_ctrl
+    - enetc0
 - id: pcie
   name: PCIe
   name_zh: PCIe

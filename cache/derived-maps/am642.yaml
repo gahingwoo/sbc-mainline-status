@@ -13,14 +13,8 @@ features:
 - id: ethernet
   name: Ethernet (SoC MAC)
   name_zh: 以太网 (SoC MAC)
-  any_of:
-  - - main_cpts0
-  - - cpsw3g
-  - - /bus@f4000/ethernet@8000000/cpts@3d000
-  - - icssg0_iep0
-  - - icssg0_iep1
-  - - icssg1_iep0
-  - - icssg1_iep1
+  requires:
+  - cpsw3g
 - id: pcie
   name: PCIe
   name_zh: PCIe

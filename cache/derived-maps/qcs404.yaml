@@ -25,17 +25,15 @@ features:
 - id: usb3
   name: USB 3
   name_zh: USB 3
-  any_of:
-  - - usb3
-  - - usb3_dwc3
-    - usb3_phy
-    - usb2_phy_prim
-  - - usb2
+  requires:
+  - usb3
+  - usb3_phy
+  - usb2_phy_prim
 - id: usb2
   name: USB 2 host
   name_zh: USB 2 主机
   requires:
-  - /soc@0/usb@79b8800/usb@78c0000
+  - usb2
   - usb2_phy_sec
 - id: emmc
   name: eMMC

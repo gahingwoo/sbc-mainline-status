@@ -17,14 +17,16 @@ features:
 - id: usb3
   name: USB 3
   name_zh: USB 3
-  any_of:
-  - - usb2
-  - - dwc_1
-    - qusb_phy_1
-  - - usb3
-  - - dwc_0
-    - qusb_phy_0
-    - ssphy_0
+  requires:
+  - usb3
+  - qusb_phy_0
+  - ssphy_0
+- id: usb2
+  name: USB 2 host
+  name_zh: USB 2 主机
+  requires:
+  - usb2
+  - qusb_phy_1
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

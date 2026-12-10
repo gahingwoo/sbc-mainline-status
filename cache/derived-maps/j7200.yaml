@@ -14,10 +14,7 @@ features:
   name_zh: 以太网 (SoC MAC)
   any_of:
   - - mcu_cpsw
-  - - /bus@100000/bus@28380000/ethernet@46000000/cpts@3d000
-  - - /bus@100000/bus@30000000/cpts@310d0000
   - - cpsw0
-  - - /bus@100000/ethernet@c000000/cpts@3d000
 - id: pcie
   name: PCIe
   name_zh: PCIe

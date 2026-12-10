@@ -11,10 +11,9 @@ features:
 - id: hdmi
   name: HDMI output
   name_zh: HDMI 显示
-  any_of:
-  - - hdmi
-    - hdmi_phy
-  - - hdmi_ddc
+  requires:
+  - hdmi
+  - hdmi_phy
 - id: dp
   name: DisplayPort
   name_zh: DisplayPort

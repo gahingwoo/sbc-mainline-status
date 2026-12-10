@@ -24,25 +24,18 @@ features:
   name_zh: 摄像头
   any_of:
   - - ti_csi2rx0
-  - - cdns_csi2rx0
     - dphy0
   - - ti_csi2rx1
-  - - cdns_csi2rx1
     - dphy1
   - - ti_csi2rx2
-  - - cdns_csi2rx2
     - dphy2
 - id: ethernet
   name: Ethernet (SoC MAC)
   name_zh: 以太网 (SoC MAC)
   any_of:
   - - mcu_cpsw
-  - - /bus@100000/bus@28380000/ethernet@46000000/cpts@3d000
-  - - /bus@100000/bus@30000000/cpts@310d0000
   - - main_cpsw0
-  - - /bus@100000/ethernet@c000000/cpts@3d000
   - - main_cpsw1
-  - - /bus@100000/ethernet@c200000/cpts@3d000
 - id: pcie
   name: PCIe
   name_zh: PCIe
@@ -68,9 +61,8 @@ features:
 - id: ufs
   name: UFS
   name_zh: UFS
-  any_of:
-  - - ufs_wrapper
-  - - /bus@100000/ufs-wrapper@4e80000/ufs@4e84000
+  requires:
+  - ufs_wrapper
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

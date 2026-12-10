@@ -14,11 +14,28 @@ features:
   name_zh: GPU
   requires:
   - gpu_3d0
+- id: vdec
+  name: Video decode
+  name_zh: 视频解码
+  requires:
+  - vpu_core0
+  - mu_m0
+  flags:
+  - needs_userspace
+- id: venc
+  name: Video encode
+  name_zh: 视频编码
+  requires:
+  - vpu_core1
+  - mu1_m0
+  flags:
+  - needs_userspace
 - id: camera
   name: Camera
   name_zh: 摄像头
   any_of:
   - - mipi_csi_0
+    - isi
   - - mipi_csi_1
 - id: ethernet
   name: Ethernet (SoC MAC)

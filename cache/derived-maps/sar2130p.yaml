@@ -42,12 +42,10 @@ features:
 - id: usb3
   name: USB 3
   name_zh: USB 3
-  any_of:
-  - - usb_1
-    - usb_dp_qmpphy
-  - - usb_1_dwc3
-    - usb_1_hsphy
-    - usb_dp_qmpphy
+  requires:
+  - usb_1
+  - usb_1_hsphy
+  - usb_dp_qmpphy
 - id: emmc
   name: eMMC
   name_zh: eMMC

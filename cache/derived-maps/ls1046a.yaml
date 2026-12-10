@@ -16,40 +16,14 @@ features:
   name_zh: 以太网 (SoC MAC)
   any_of:
   - - fman0
-  - - enet0
-  - - enet1
-  - - enet2
-  - - enet3
-  - - enet4
-  - - enet5
-  - - enet6
-  - - enet7
-  - - qsgmiib_pcs1
-  - - qsgmiib_pcs2
-  - - qsgmiib_pcs3
-  - - /soc/fman@1a00000/muram@0
-  - - fman0_oh_0x2
-  - - fman0_oh_0x3
-  - - fman0_oh_0x4
-  - - fman0_oh_0x5
-  - - fman0_oh_0x6
-  - - fman0_oh_0x7
-  - - fman0_rx_0x08
-  - - fman0_rx_0x09
-  - - fman0_rx_0x0a
-  - - fman0_rx_0x0b
-  - - fman0_rx_0x0c
-  - - fman0_rx_0x0d
-  - - fman0_rx_0x10
-  - - fman0_rx_0x11
-  - - fman0_tx_0x28
-  - - fman0_tx_0x29
-  - - fman0_tx_0x2a
-  - - fman0_tx_0x2b
-  - - fman0_tx_0x2c
-  - - fman0_tx_0x2d
-  - - fman0_tx_0x30
-  - - fman0_tx_0x31
+    - enet0
+  - - fman0
+    - enet1
+  - - fman0
+  - - fman0
+    - enet4
+  - - fman0
+    - enet5
 - id: pcie
   name: PCIe
   name_zh: PCIe

@@ -13,13 +13,12 @@ features:
 - id: hdmi
   name: HDMI output
   name_zh: HDMI 显示
-  any_of:
-  - - hdmi
-    - dpi1
-    - hdmi_phy
-    - ethdr0
-    - merge5
-  - - hdmitx_ddc
+  requires:
+  - hdmi
+  - dpi1
+  - hdmi_phy
+  - ethdr0
+  - merge5
 - id: dp
   name: DisplayPort
   name_zh: DisplayPort
