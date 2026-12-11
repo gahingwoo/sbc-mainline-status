@@ -21297,7 +21297,7 @@
    ]
   }
  },
- "code": "286da6d5e2f5",
+ "code": "8a1b7594d879",
  "socs": {
   "a1": {
    "a1": {
@@ -22435,6 +22435,7 @@
     "present": [
      "adc",
      "audio_codec",
+     "card",
      "display",
      "dsi",
      "fw",
@@ -23627,6 +23628,7 @@
      "ethernet",
      "gpu",
      "hdmi",
+     "i2s",
      "mbox",
      "mmc",
      "phy",
@@ -23729,10 +23731,12 @@
     "pcie": [],
     "present": [
      "adc",
+     "audio_codec",
      "display",
      "ethernet",
      "gpu",
      "hdmi",
+     "i2s",
      "mbox",
      "mmc",
      "phy",
@@ -23828,10 +23832,12 @@
     "pcie": [],
     "present": [
      "adc",
+     "audio_codec",
      "display",
      "ethernet",
      "gpu",
      "hdmi",
+     "i2s",
      "mbox",
      "mmc",
      "phy",
@@ -23934,10 +23940,12 @@
     "pcie": [],
     "present": [
      "adc",
+     "audio_codec",
      "display",
      "ethernet",
      "gpu",
      "hdmi",
+     "i2s",
      "mbox",
      "mmc",
      "phy",
@@ -24040,9 +24048,11 @@
     "pcie": [],
     "present": [
      "adc",
+     "audio_codec",
      "display",
      "ethernet",
      "hdmi",
+     "i2s",
      "mbox",
      "mmc",
      "phy",
@@ -24145,10 +24155,12 @@
     "pcie": [],
     "present": [
      "adc",
+     "audio_codec",
      "display",
      "ethernet",
      "gpu",
      "hdmi",
+     "i2s",
      "mbox",
      "mmc",
      "phy",
@@ -24253,10 +24265,12 @@
     "pcie": [],
     "present": [
      "adc",
+     "audio_codec",
      "display",
      "ethernet",
      "gpu",
      "hdmi",
+     "i2s",
      "mbox",
      "mmc",
      "phy",
@@ -24361,10 +24375,12 @@
     "pcie": [],
     "present": [
      "adc",
+     "audio_codec",
      "display",
      "ethernet",
      "gpu",
      "hdmi",
+     "i2s",
      "mbox",
      "mmc",
      "phy",
@@ -25257,10 +25273,8 @@
       ]
      },
      "hdmi": {
-      "count": 3,
+      "count": 1,
       "nodes": [
-       "/soc@0/bus@32c00000/audio-bridge@32fc4800",
-       "/soc@0/bus@32c00000/display-bridge@32fc4000",
        "/soc@0/bus@32c00000/hdmi@32fd8000"
       ]
      },
@@ -28104,6 +28118,7 @@
     "present": [
      "adc",
      "audio_codec",
+     "card",
      "display",
      "dsi",
      "fw",
@@ -28162,6 +28177,7 @@
     "present": [
      "adc",
      "audio_codec",
+     "card",
      "display",
      "dsi",
      "fw",
@@ -28740,6 +28756,7 @@
      "dsi",
      "fw",
      "hdmi",
+     "i2s",
      "iommu",
      "mbox",
      "mmc",
@@ -29096,6 +29113,7 @@
      "fw",
      "gpu",
      "hdmi",
+     "i2s",
      "iommu",
      "mbox",
      "mmc",
@@ -29366,6 +29384,7 @@
      "fw",
      "gpu",
      "hdmi",
+     "i2s",
      "iommu",
      "mbox",
      "mmc",
@@ -29446,6 +29465,7 @@
      "dsi",
      "ethernet",
      "gpu",
+     "i2s",
      "iommu",
      "mmc",
      "phy",
@@ -29602,6 +29622,7 @@
      "fw",
      "gpu",
      "hdmi",
+     "i2s",
      "iommu",
      "mbox",
      "mmc",
@@ -29762,6 +29783,7 @@
      "fw",
      "gpu",
      "hdmi",
+     "i2s",
      "iommu",
      "mbox",
      "mmc",
@@ -29939,6 +29961,7 @@
      "fw",
      "gpu",
      "hdmi",
+     "i2s",
      "iommu",
      "mbox",
      "mmc",
@@ -30306,6 +30329,7 @@
      "dsi",
      "fw",
      "gpu",
+     "i2s",
      "iommu",
      "mbox",
      "mmc",
@@ -32894,6 +32918,7 @@
      "dsi",
      "fw",
      "gpu",
+     "i2s",
      "iommu",
      "mbox",
      "mmc",
@@ -32975,6 +33000,7 @@
      "dsi",
      "fw",
      "gpu",
+     "i2s",
      "iommu",
      "mbox",
      "mmc",
@@ -34709,6 +34735,7 @@
      "dsi",
      "ethernet",
      "gpu",
+     "hdmi_audio",
      "i2s",
      "iommu",
      "mbox",
@@ -34834,6 +34861,7 @@
      "display",
      "ethernet",
      "gpu",
+     "hdmi_audio",
      "i2s",
      "iommu",
      "mbox",
@@ -34919,6 +34947,7 @@
      "display",
      "dsi",
      "gpu",
+     "hdmi_audio",
      "i2s",
      "mmc",
      "pcie",
@@ -35039,6 +35068,7 @@
     "present": [
      "display",
      "ethernet",
+     "hdmi_audio",
      "i2s",
      "iommu",
      "mbox",
@@ -35104,6 +35134,7 @@
     ],
     "present": [
      "display",
+     "hdmi_audio",
      "i2s",
      "iommu",
      "mbox",
@@ -35395,5 +35426,12 @@
   }
  },
  "tag": "v7.3",
- "uncovered": {}
+ "uncovered": {
+  "tegra234": [
+   "/bus@0/hda@3510000 (hdmi_audio)"
+  ],
+  "tegra264": [
+   "/bus@8800000000/hda@90b0000 (hdmi_audio)"
+  ]
+ }
 }

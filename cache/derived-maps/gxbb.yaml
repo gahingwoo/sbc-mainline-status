@@ -16,6 +16,13 @@ features:
   requires:
   - hdmi_tx
   - vpu
+- id: hdmi_audio
+  name: HDMI audio
+  name_zh: HDMI 音频
+  requires:
+  - /sound
+  - aiu
+  - hdmi_tx
 - id: gpu
   name: GPU (Mali-450)
   name_zh: GPU (Mali-450)

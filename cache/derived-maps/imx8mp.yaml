@@ -10,11 +10,10 @@ features:
 - id: hdmi
   name: HDMI output
   name_zh: HDMI 显示
-  any_of:
-  - - hdmi_pai
-  - - hdmi_pvi
-    - lcdif3
-  - - hdmi_tx
+  requires:
+  - hdmi_tx
+  - hdmi_pvi
+  - lcdif3
 - id: dsi
   name: MIPI DSI
   name_zh: MIPI DSI

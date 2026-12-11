@@ -19,6 +19,13 @@ features:
   - hdmi_phy
   - ethdr0
   - merge5
+- id: hdmi_audio
+  name: HDMI audio
+  name_zh: HDMI 音频
+  requires:
+  - sound
+  - hdmi
+  - afe
 - id: dp
   name: DisplayPort
   name_zh: DisplayPort

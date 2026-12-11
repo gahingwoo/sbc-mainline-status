@@ -17,6 +17,13 @@ features:
   - mdss_hdmi
   - mdp
   - mdss_hdmi_phy
+- id: hdmi_audio
+  name: HDMI audio
+  name_zh: HDMI 音频
+  requires:
+  - sound
+  - mdss_hdmi
+  - q6afedai
 - id: dsi
   name: MIPI DSI
   name_zh: MIPI DSI

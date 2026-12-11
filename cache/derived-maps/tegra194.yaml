@@ -19,6 +19,15 @@ features:
   - - sor1
     - dpaux1
   - - sor2
+- id: hdmi_audio
+  name: HDMI audio
+  name_zh: HDMI 音频
+  any_of:
+  - - /bus@0/hda@3510000
+    - dpaux1
+    - sor1
+  - - /bus@0/hda@3510000
+    - sor2
 - id: dp
   name: DisplayPort
   name_zh: DisplayPort

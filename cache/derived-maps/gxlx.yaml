@@ -16,6 +16,13 @@ features:
   requires:
   - hdmi_tx
   - vpu
+- id: hdmi_audio
+  name: HDMI audio
+  name_zh: HDMI 音频
+  requires:
+  - /sound
+  - aiu
+  - hdmi_tx
 - id: gpu
   name: GPU (Mali-450)
   name_zh: GPU (Mali-450)
@@ -96,6 +103,11 @@ features:
   name_zh: ADC
   requires:
   - saradc
+- id: audio_codec
+  name: Audio codec (SoC)
+  name_zh: 音频编解码 (SoC)
+  requires:
+  - acodec
 - id: rng
   name: Hardware RNG
   name_zh: 硬件随机数

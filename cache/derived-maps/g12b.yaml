@@ -16,6 +16,13 @@ features:
   requires:
   - hdmi_tx
   - vpu
+- id: hdmi_audio
+  name: HDMI audio
+  name_zh: HDMI 音频
+  requires:
+  - /sound
+  - tohdmitx
+  - hdmi_tx
 - id: dsi
   name: MIPI DSI
   name_zh: MIPI DSI
@@ -127,7 +134,7 @@ features:
   name: Audio codec (SoC)
   name_zh: 音频编解码 (SoC)
   requires:
-  - toacodec
+  - acodec
 - id: rng
   name: Hardware RNG
   name_zh: 硬件随机数

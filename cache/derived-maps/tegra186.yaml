@@ -15,6 +15,12 @@ features:
   name_zh: HDMI 显示
   requires:
   - sor1
+- id: hdmi_audio
+  name: HDMI audio
+  name_zh: HDMI 音频
+  requires:
+  - /hda@3510000
+  - sor1
 - id: dp
   name: DisplayPort
   name_zh: DisplayPort
