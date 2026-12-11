@@ -43,6 +43,22 @@ class Wiring(unittest.TestCase):
         del b["wired"]
         self.assertEqual(judge_feature(USB3, b, DRV, mainline=True)["level"], "described")
 
+    def test_held_port_beats_controller_left_off(self):
+        # the board's port is on and held to USB 2; the SoC's other
+        # controller is off: no USB 3 on this board, not "not enabled"
+        b = board(["/u2phy", "/phy"], speed="high-speed")
+        b["nodes"]["/usb2"] = {"compatible": ["snps,dwc3"], "status": "disabled"}
+        b["labels"]["usb_2"] = "/usb2"
+        f = {"id": "usb3", "any_of": [["usb", "combphy"], ["usb_2", "combphy"]]}
+        r = judge_feature(f, b, DRV, mainline=True)
+        self.assertEqual((r["level"], r["problems"][0]["kind"]), ("absent", "usb2only"))
+
+    def test_gadget_port_is_no_usb2_host(self):
+        b = board(["/u2phy"])
+        b["nodes"]["/usb"]["role"] = "peripheral"
+        r = judge_feature({"id": "usb2", "requires": ["usb", "u2phy"]}, b, DRV, mainline=True)
+        self.assertEqual((r["level"], r["problems"][0]["kind"]), ("absent", "peripheral"))
+
 
 if __name__ == "__main__":
     unittest.main()

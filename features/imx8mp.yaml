@@ -1,0 +1,24 @@
+# i.MX8MP: overrides on the feature map CI derives from the kernel
+# (sbcml/derive.py; merged by derive.merge_map into cache/derived-maps/imx8mp.yaml).
+# A feature here with the derived one's id replaces the keys it gives.
+
+soc: imx8mp
+title: i.MX8MP
+root_compatible:
+- fsl,imx8mp
+base: derived
+features:
+# the ISP takes its frames from a MIPI CSI-2 receiver (imx8mp.dtsi: the
+# CSI-2 receivers feed the ISI; the ISP's own port is joined to one only by
+# overlays), so an ISP alone is not a camera (Nitrogen ENC carrier: isp_0 on,
+# both CSI-2 receivers off)
+- id: camera
+  any_of:
+  - - mipi_csi_0
+    - isi_0
+  - - mipi_csi_1
+    - isi_0
+  - - mipi_csi_0
+    - isp_0
+  - - mipi_csi_1
+    - isp_1

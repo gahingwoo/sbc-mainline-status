@@ -97,12 +97,14 @@ PROBLEM_TEXT = {
            "nodriver": "{node}: no driver claims {compatible}", "nomatch": "nothing like mainline's {node}",
            "nortc": "{node}: this kernel does not build the PMIC's RTC driver ({compatible})",
            "elsewhere": "{node}: the board gives this PHY to another controller",
-           "usb2only": "{node}: the board holds it to USB 2"},
+           "usb2only": "{node}: the board holds it to USB 2",
+           "peripheral": "{node}: the board runs it as a USB device only"},
     "zh": {"missing": "{node}: 节点不存在", "disabled": "{node}: 未启用",
            "nodriver": "{node}: 没有驱动匹配 {compatible}", "nomatch": "没有和主线 {node} 对应的节点",
            "nortc": "{node}: 这个内核没有编 PMIC 的 RTC 驱动（{compatible}）",
            "elsewhere": "{node}: 这块板把这个 PHY 给了别的控制器",
-           "usb2only": "{node}: 这块板把它限在 USB 2"},
+           "usb2only": "{node}: 这块板把它限在 USB 2",
+           "peripheral": "{node}: 这块板只把它当 USB 设备口用"},
 }
 
 
@@ -194,7 +196,7 @@ def _wired_path(label: str, board: dict) -> str | None:
                  if n.startswith("/") or n in board["labels"]), None)
 
 
-def _wiring(labels: list[str], board: dict, usb3: bool) -> tuple[str | None, set[int], list[dict]]:
+def _wiring(labels: list[str], board: dict, usb3: bool, host: bool = False) -> tuple[str | None, set[int], list[dict]]:
     """What the board's own wiring says about this set, where its scan kept
     it (dts.wiring): a PHY the set needs that the board gives to another
     device and not to this one (RK3528's combphy, PCIe's on ArmSoM Sige1)
@@ -212,6 +214,9 @@ def _wiring(labels: list[str], board: dict, usb3: bool) -> tuple[str | None, set
     mine = [p for p in nodes if p == own or p.startswith(own + "/") or own.startswith(p.rstrip("/") + "/")]
     if usb3 and any(nodes[p].get("speed") for p in mine if p == own or p.startswith(own + "/")):
         return "absent", set(), [_problem("usb2only", labels[0])]
+    if host and any(nodes[p].get("role") == "peripheral" for p in mine if p == own or p.startswith(own + "/")):
+        # dr_mode "peripheral": a gadget port, no host (WolfVision PF5's DWC3)
+        return "absent", set(), [_problem("peripheral", labels[0])]
     refs = {r for p in mine for r in nodes[p].get("phys", [])}
     used = {r for n in nodes.values() for r in n.get("phys", [])}
     drop, problems = set(), []
@@ -225,14 +230,14 @@ def _wiring(labels: list[str], board: dict, usb3: bool) -> tuple[str | None, set
 
 
 def _judge_set(labels: list[str], board: dict, drivers: dict, paths: dict | None = None,
-               mainline: bool = False, usb3: bool = False) -> dict:
+               mainline: bool = False, usb3: bool = False, host: bool = False) -> dict:
     """The first label is the feature's own node; the rest (VOP, PHYs, ...) are
     often shared with other features, so their being enabled says nothing
     about this one.  The primary node decides absent/disabled; only once it is
     enabled do the others decide described vs partial."""
     states = [_node_state(l, board, drivers, paths, mainline) for l in labels]
     if mainline and states[0][0] == "ok":
-        over, drop, extra = _wiring(labels, board, usb3)
+        over, drop, extra = _wiring(labels, board, usb3, host)
         if over:
             return {"level": over, "problems": extra}
         states = [s for i, s in enumerate(states) if i not in drop]
@@ -286,11 +291,20 @@ def judge_feature(feat: dict, board: dict, drivers: dict, paths: dict | None = N
     so a label it lacks is a part the chip does not have (see _node_state);
     other trees (Armbian's, OpenWrt's) label nodes their own way."""
     usb3 = feat["id"].startswith("usb3")
+    host = feat["id"].startswith("usb2")
     if "requires" in feat:
-        return _judge_set(feat["requires"], board, drivers, paths, mainline, usb3)
+        return _judge_set(feat["requires"], board, drivers, paths, mainline, usb3, host)
     if "any_of" in feat:
-        results = [_judge_set(s, board, drivers, paths, mainline, usb3) for s in feat["any_of"]]
-        return min(results, key=lambda r: LEVELS.index(r["level"]))
+        results = [_judge_set(s, board, drivers, paths, mainline, usb3, host) for s in feat["any_of"]]
+        best = min(results, key=lambda r: LEVELS.index(r["level"]))
+        wired = [r for r in results if r["level"] == "absent" and any(
+            p["kind"] in ("usb2only", "elsewhere", "peripheral") for p in r["problems"])]
+        if best["level"] == "disabled" and wired:
+            # the board's own port is on and held from this (USB 2 only, its
+            # PHY given to PCIe, a gadget port): a controller left off beside
+            # it is one the board does not wire (Xperia tama's usb_2)
+            return wired[0]
+        return best
     if "board_node" in feat:
         return _judge_board_node(feat["board_node"], board, drivers)
     raise ValueError(f"feature {feat['id']}: needs requires, any_of or board_node")

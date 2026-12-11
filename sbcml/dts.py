@@ -42,7 +42,8 @@ def wiring(blob: bytes, nodes: dict) -> None:
     (those with a compatible): "phys", the devices whose PHYs it uses, its own
     and its compatible-less children's (a PCIe root port's); "speed", a USB
     controller held to USB 2 ("maximum-speed" below super-speed, TI's
-    "ti,usb2-only"). A board that gives a shared PHY to PCIe, or caps a
+    "ti,usb2-only"); "role", "peripheral" for a USB controller the board
+    runs as a gadget only (dr_mode). A board that gives a shared PHY to PCIe, or caps a
     USB 3 controller at high speed, has no USB 3 there (judge.py)."""
     (_m, _t, off_struct, off_strings, _r, _v, _l, _c, size_strings, size_struct) = struct.unpack_from(">10I", blob, 0)
     strings = blob[off_strings:off_strings + size_strings]
@@ -76,6 +77,8 @@ def wiring(blob: bytes, nodes: dict) -> None:
                     nodes[cur]["speed"] = sp
             elif pname == "ti,usb2-only" and cur in nodes:
                 nodes[cur]["speed"] = "high-speed"
+            elif pname == "dr_mode" and cur in nodes and raw.rstrip(b"\0") == b"peripheral":
+                nodes[cur]["role"] = "peripheral"
         elif tok == 9:
             break
 

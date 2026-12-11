@@ -364,6 +364,9 @@ def compile_blob(kernel: Path, dts: Path) -> bytes:
 ON_BUS = re.compile(r"/(i2c|rsb|spi|dsi)(@[^/]*)?/")
 
 
+CODEC_BOTH = re.compile(r"wave5|\bcnm,|venus|iris")
+
+
 def derive_soc(soc_paths: set[str], trees: list[dict], idx: dict[str, str]) -> list[dict]:
     """Every feature node of the SoC (paths every board of it has), with
     the nodes it needs: its links on any of the SoC's boards (a board wires
@@ -428,7 +431,11 @@ def derive_soc(soc_paths: set[str], trees: list[dict], idx: dict[str, str]) -> l
             kind = "usb2"  # a DWC3 wired to USB 2 PHYs only (S905X, S912)
         if kind == "usb_otg" and host_only(p, trees):
             kind = "usb2"  # a DWC2 or ChipIdea fixed to host (GXBB, S32G): a USB 2 host, not OTG
-        for need in alts:
+        # one block that decodes and encodes gives both rows: Wave5
+        # (wave5-vpu.c: WAVE5_IS_ENC | WAVE5_IS_DEC), Venus (venc.c), Iris
+        # (inst_fw_caps_enc in both HFI generations)
+        kinds = [kind, "venc"] if kind == "vdec" and CODEC_BOTH.search(" ".join(nodes[p]["compatible"])) else [kind]
+        for kind, need in ((k, n) for k in kinds for n in alts):
             d = {"kind": kind, "node": node, "needs": sorted(need)}
             if kind == "mmc" and (role := mmc_role(p, trees)):
                 d["role"] = role
