@@ -27,6 +27,13 @@ features:
   - venus
   flags:
   - needs_userspace
+- id: venc
+  name: Video encode
+  name_zh: 视频编码
+  requires:
+  - venus
+  flags:
+  - needs_userspace
 - id: usb_otg
   name: USB OTG
   name_zh: USB OTG

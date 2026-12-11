@@ -1,14 +1,10 @@
-# i.MX8MP feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
-# each SoC node's kind from its binding, the nodes it needs from its phys,
-# iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
+# i.MX8MP feature map: derived from the kernel at v7.3 in CI, with the
+# overrides in features/imx8mp.yaml on top (derive.merge_map). Do not edit.
 
 soc: imx8mp
 title: i.MX8MP
 root_compatible:
 - fsl,imx8mp
-- fsl,imx8mp-ab2
-- fsl,imx8mp-evk
-- fsl,imx8mp-frdm
 derived: true
 features:
 - id: hdmi
@@ -34,18 +30,18 @@ features:
 - id: vdec
   name: Video decode
   name_zh: 视频解码
+  flags:
+  - needs_userspace
   any_of:
   - - vpu_g1
   - - vpu_g2
-  flags:
-  - needs_userspace
 - id: npu
   name: NPU
   name_zh: NPU
-  requires:
-  - npu
   flags:
   - needs_userspace
+  requires:
+  - npu
 - id: camera
   name: Camera
   name_zh: 摄像头
@@ -54,8 +50,10 @@ features:
     - isi_0
   - - mipi_csi_1
     - isi_0
-  - - isp_0
-  - - isp_1
+  - - mipi_csi_0
+    - isp_0
+  - - mipi_csi_1
+    - isp_1
 - id: ethernet
   name: Ethernet (SoC MAC)
   name_zh: 以太网 (SoC MAC)
@@ -90,10 +88,10 @@ features:
 - id: sdio_wifi
   name: SDIO
   name_zh: SDIO
-  requires:
-  - usdhc1
   flags:
   - needs_firmware
+  requires:
+  - usdhc1
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

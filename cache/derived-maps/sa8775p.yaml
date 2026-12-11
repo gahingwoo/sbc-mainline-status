@@ -50,6 +50,13 @@ features:
   - iris
   flags:
   - needs_userspace
+- id: venc
+  name: Video encode
+  name_zh: 视频编码
+  requires:
+  - iris
+  flags:
+  - needs_userspace
 - id: ethernet
   name: Ethernet (SoC MAC)
   name_zh: 以太网 (SoC MAC)

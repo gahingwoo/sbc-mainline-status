@@ -31,6 +31,13 @@ features:
   - vpu
   flags:
   - needs_userspace
+- id: venc
+  name: Video encode
+  name_zh: 视频编码
+  requires:
+  - vpu
+  flags:
+  - needs_userspace
 - id: camera
   name: Camera
   name_zh: 摄像头

@@ -115,14 +115,14 @@
    "imx8mp-dhcom-drc02": [
     {
      "feature": "usb3",
-     "from": "disabled",
+     "from": "absent",
      "to": "described"
     }
    ],
    "imx8mp-dhcom-picoitx": [
     {
      "feature": "usb3",
-     "from": "disabled",
+     "from": "absent",
      "to": "described"
     }
    ],
@@ -157,6 +157,20 @@
    "mt7981b-openwrt-one": [
     {
      "feature": "usb3",
+     "from": "absent",
+     "to": "described"
+    }
+   ],
+   "qcs404-evb-1000": [
+    {
+     "feature": "usb2",
+     "from": "absent",
+     "to": "described"
+    }
+   ],
+   "qcs404-evb-4000": [
+    {
+     "feature": "usb2",
      "from": "absent",
      "to": "described"
     }
@@ -221,21 +235,21 @@
    "rk3566-soquartz-blade": [
     {
      "feature": "usb3",
-     "from": "disabled",
+     "from": "absent",
      "to": "partial"
     }
    ],
    "rk3566-soquartz-cm4": [
     {
      "feature": "usb3",
-     "from": "disabled",
+     "from": "absent",
      "to": "partial"
     }
    ],
    "rk3566-soquartz-model-a": [
     {
      "feature": "usb3",
-     "from": "disabled",
+     "from": "absent",
      "to": "partial"
     }
    ],
@@ -249,7 +263,14 @@
    "rk3568-radxa-cm3j-rpi-cm4": [
     {
      "feature": "usb3",
-     "from": "disabled",
+     "from": "absent",
+     "to": "described"
+    }
+   ],
+   "rk3568-wolfvision-pf5": [
+    {
+     "feature": "usb2",
+     "from": "absent",
      "to": "described"
     }
    ],
@@ -405,7 +426,7 @@
    "sdm845-sony-xperia-tama-akatsuki": [
     {
      "feature": "usb3",
-     "from": "disabled",
+     "from": "absent",
      "to": "partial"
     },
     {
@@ -830,7 +851,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-11T08:24:42+00:00",
+ "generated": "2026-12-11T10:27:18+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -858,7 +879,7 @@
    "v7.3"
   ],
   "latest_tag": "v7.3",
-  "armbian_build": "6a8d469 2026-12-10",
+  "armbian_build": "cfc8a6d 2026-12-11",
   "armbian_apt": "apt.armbian.com apt-noble-Packages.gz"
  },
  "levels": {
@@ -1431,6 +1452,15 @@
     "scope": "soc"
    },
    {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
     "id": "camera",
     "name": "Camera",
     "name_zh": "摄像头",
@@ -1608,6 +1638,15 @@
     "id": "vdec",
     "name": "Video decode",
     "name_zh": "视频解码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
     "flags": [
      "needs_userspace"
     ],
@@ -1854,6 +1893,15 @@
     "scope": "soc"
    },
    {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
     "id": "usb_otg",
     "name": "USB OTG",
     "name_zh": "USB OTG",
@@ -1931,6 +1979,15 @@
     "id": "vdec",
     "name": "Video decode",
     "name_zh": "视频解码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
     "flags": [
      "needs_userspace"
     ],
@@ -5093,6 +5150,15 @@
     "scope": "soc"
    },
    {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
     "id": "camera",
     "name": "Camera",
     "name_zh": "摄像头",
@@ -5170,6 +5236,15 @@
     "id": "vdec",
     "name": "Video decode",
     "name_zh": "视频解码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
     "flags": [
      "needs_userspace"
     ],
@@ -5271,6 +5346,15 @@
     "scope": "soc"
    },
    {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
     "id": "camera",
     "name": "Camera",
     "name_zh": "摄像头",
@@ -5366,6 +5450,15 @@
     "id": "vdec",
     "name": "Video decode",
     "name_zh": "视频解码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
     "flags": [
      "needs_userspace"
     ],
@@ -5983,6 +6076,15 @@
     "id": "vdec",
     "name": "Video decode",
     "name_zh": "视频解码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
     "flags": [
      "needs_userspace"
     ],
@@ -7707,6 +7809,15 @@
     "scope": "soc"
    },
    {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
     "id": "usb3",
     "name": "USB 3",
     "name_zh": "USB 3",
@@ -7778,6 +7889,15 @@
     "id": "vdec",
     "name": "Video decode",
     "name_zh": "视频解码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
     "flags": [
      "needs_userspace"
     ],
@@ -7935,6 +8055,15 @@
     "id": "vdec",
     "name": "Video decode",
     "name_zh": "视频解码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
     "flags": [
      "needs_userspace"
     ],
@@ -9474,6 +9603,15 @@
     "scope": "soc"
    },
    {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
     "id": "ethernet",
     "name": "Ethernet (SoC MAC)",
     "name_zh": "以太网 (SoC MAC)",
@@ -9545,6 +9683,15 @@
     "id": "vdec",
     "name": "Video decode",
     "name_zh": "视频解码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
     "flags": [
      "needs_userspace"
     ],
@@ -9708,6 +9855,15 @@
     "scope": "soc"
    },
    {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
     "id": "usb3",
     "name": "USB 3",
     "name_zh": "USB 3",
@@ -9791,6 +9947,15 @@
     "id": "vdec",
     "name": "Video decode",
     "name_zh": "视频解码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
     "flags": [
      "needs_userspace"
     ],
@@ -9898,6 +10063,15 @@
     "scope": "soc"
    },
    {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
     "id": "ethernet",
     "name": "Ethernet (SoC MAC)",
     "name_zh": "以太网 (SoC MAC)",
@@ -9981,6 +10155,15 @@
     "scope": "soc"
    },
    {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
     "id": "usb3",
     "name": "USB 3",
     "name_zh": "USB 3",
@@ -10058,6 +10241,15 @@
     "id": "vdec",
     "name": "Video decode",
     "name_zh": "视频解码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
     "flags": [
      "needs_userspace"
     ],
@@ -10368,6 +10560,15 @@
     "scope": "soc"
    },
    {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
     "id": "usb3",
     "name": "USB 3",
     "name_zh": "USB 3",
@@ -10465,6 +10666,15 @@
     "id": "vdec",
     "name": "Video decode",
     "name_zh": "视频解码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
     "flags": [
      "needs_userspace"
     ],
@@ -10640,6 +10850,15 @@
     "scope": "soc"
    },
    {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
     "id": "pcie",
     "name": "PCIe",
     "name_zh": "PCIe",
@@ -10717,6 +10936,15 @@
     "id": "vdec",
     "name": "Video decode",
     "name_zh": "视频解码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
     "flags": [
      "needs_userspace"
     ],
@@ -10886,6 +11114,15 @@
     "scope": "soc"
    },
    {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
     "id": "pcie",
     "name": "PCIe",
     "name_zh": "PCIe",
@@ -10963,6 +11200,15 @@
     "id": "vdec",
     "name": "Video decode",
     "name_zh": "视频解码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
     "flags": [
      "needs_userspace"
     ],
@@ -11511,6 +11757,15 @@
     "scope": "soc"
    },
    {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
     "id": "pcie",
     "name": "PCIe",
     "name_zh": "PCIe",
@@ -11594,6 +11849,15 @@
     "id": "vdec",
     "name": "Video decode",
     "name_zh": "视频解码",
+    "flags": [
+     "needs_userspace"
+    ],
+    "scope": "soc"
+   },
+   {
+    "id": "venc",
+    "name": "Video encode",
+    "name_zh": "视频编码",
     "flags": [
      "needs_userspace"
     ],
@@ -12440,6 +12704,13 @@
     "described": 2,
     "first_board": "v6.10"
    },
+   "venc": {
+    "soc_dt": "v6.10",
+    "driver": "v6.10",
+    "boards": 2,
+    "described": 2,
+    "first_board": "v6.10"
+   },
    "camera": {
     "soc_dt": "v6.8",
     "driver": "v6.8",
@@ -12643,6 +12914,13 @@
   },
   "am62p5": {
    "vdec": {
+    "soc_dt": "v6.9",
+    "driver": "v6.9",
+    "boards": 14,
+    "described": 14,
+    "first_board": "v6.9"
+   },
+   "venc": {
     "soc_dt": "v6.9",
     "driver": "v6.9",
     "boards": 14,
@@ -12921,6 +13199,13 @@
     "described": 1,
     "first_board": "v6.1"
    },
+   "venc": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 2,
+    "described": 1,
+    "first_board": "v6.1"
+   },
    "usb_otg": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
@@ -13008,6 +13293,13 @@
     "first_board": "v6.1"
    },
    "vdec": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 3,
+    "described": 3,
+    "first_board": "v6.1"
+   },
+   "venc": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
     "boards": 3,
@@ -15027,8 +15319,8 @@
     "soc_dt": "v6.5",
     "driver": "v6.5",
     "boards": 66,
-    "described": 2,
-    "first_board": "v6.16"
+    "described": 1,
+    "first_board": "v7.0"
    },
    "ethernet": {
     "soc_dt": "v6.1",
@@ -16528,6 +16820,13 @@
     "described": 3,
     "first_board": "v6.9"
    },
+   "venc": {
+    "soc_dt": "v6.9",
+    "driver": "v6.9",
+    "boards": 3,
+    "described": 3,
+    "first_board": "v6.9"
+   },
    "camera": {
     "soc_dt": "v6.9",
     "driver": "v6.9",
@@ -16615,6 +16914,13 @@
   },
   "j722s": {
    "vdec": {
+    "soc_dt": "v6.9",
+    "driver": "v6.9",
+    "boards": 2,
+    "described": 2,
+    "first_board": "v6.9"
+   },
+   "venc": {
     "soc_dt": "v6.9",
     "driver": "v6.9",
     "boards": 2,
@@ -16722,6 +17028,13 @@
     "first_board": "v6.18"
    },
    "vdec": {
+    "soc_dt": "v6.13",
+    "driver": "v6.13",
+    "boards": 1,
+    "described": 1,
+    "first_board": "v6.13"
+   },
+   "venc": {
     "soc_dt": "v6.13",
     "driver": "v6.13",
     "boards": 1,
@@ -16836,6 +17149,13 @@
     "first_board": "v6.18"
    },
    "vdec": {
+    "soc_dt": "v6.9",
+    "driver": "v6.9",
+    "boards": 4,
+    "described": 4,
+    "first_board": "v6.9"
+   },
+   "venc": {
     "soc_dt": "v6.9",
     "driver": "v6.9",
     "boards": 4,
@@ -17549,6 +17869,13 @@
     "first_board": null
    },
    "vdec": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 3,
+    "described": 3,
+    "first_board": "v6.3"
+   },
+   "venc": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
     "boards": 3,
@@ -19467,6 +19794,13 @@
     "described": 2,
     "first_board": "v6.18"
    },
+   "venc": {
+    "soc_dt": "v6.18",
+    "driver": "v6.18",
+    "boards": 2,
+    "described": 2,
+    "first_board": "v6.18"
+   },
    "usb3": {
     "soc_dt": "v6.4",
     "driver": "v6.4",
@@ -19547,6 +19881,13 @@
     "first_board": "v6.8"
    },
    "vdec": {
+    "soc_dt": "v6.7",
+    "driver": "v6.7",
+    "boards": 7,
+    "described": 5,
+    "first_board": "v6.13"
+   },
+   "venc": {
     "soc_dt": "v6.7",
     "driver": "v6.7",
     "boards": 7,
@@ -19657,8 +19998,8 @@
     "soc_dt": "v6.1",
     "driver": "v6.1",
     "boards": 2,
-    "described": 2,
-    "first_board": "v6.1"
+    "described": 0,
+    "first_board": null
    },
    "emmc": {
     "soc_dt": "v6.1",
@@ -19726,6 +20067,13 @@
     "first_board": "v6.18"
    },
    "vdec": {
+    "soc_dt": "v6.17",
+    "driver": "v6.17",
+    "boards": 3,
+    "described": 3,
+    "first_board": "v6.17"
+   },
+   "venc": {
     "soc_dt": "v6.17",
     "driver": "v6.17",
     "boards": 3,
@@ -20594,7 +20942,7 @@
     "soc_dt": "v6.1",
     "driver": "v6.1",
     "boards": 46,
-    "described": 46,
+    "described": 45,
     "first_board": "v6.1"
    },
    "emmc": {
@@ -21426,6 +21774,13 @@
     "described": 0,
     "first_board": null
    },
+   "venc": {
+    "soc_dt": "v7.3",
+    "driver": "v7.3",
+    "boards": 2,
+    "described": 0,
+    "first_board": null
+   },
    "ethernet": {
     "soc_dt": "v6.5",
     "driver": "v6.5",
@@ -21506,6 +21861,13 @@
     "first_board": "v7.0"
    },
    "vdec": {
+    "soc_dt": "v6.17",
+    "driver": "v6.17",
+    "boards": 3,
+    "described": 3,
+    "first_board": "v6.17"
+   },
+   "venc": {
     "soc_dt": "v6.17",
     "driver": "v6.17",
     "boards": 3,
@@ -21691,6 +22053,13 @@
     "described": 2,
     "first_board": "v6.1"
    },
+   "venc": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 2,
+    "described": 2,
+    "first_board": "v6.1"
+   },
    "usb3": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
@@ -21785,6 +22154,13 @@
     "first_board": "v6.1"
    },
    "vdec": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 1,
+    "described": 0,
+    "first_board": null
+   },
+   "venc": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
     "boards": 1,
@@ -21905,6 +22281,13 @@
     "described": 0,
     "first_board": null
    },
+   "venc": {
+    "soc_dt": "v7.3",
+    "driver": "v7.3",
+    "boards": 1,
+    "described": 0,
+    "first_board": null
+   },
    "ethernet": {
     "soc_dt": "v6.5",
     "driver": "v6.5",
@@ -21998,6 +22381,13 @@
     "described": 0,
     "first_board": null
    },
+   "venc": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 1,
+    "described": 0,
+    "first_board": null
+   },
    "usb3": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
@@ -22085,6 +22475,13 @@
     "first_board": "v6.1"
    },
    "vdec": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 2,
+    "described": 2,
+    "first_board": "v6.1"
+   },
+   "venc": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
     "boards": 2,
@@ -22430,6 +22827,13 @@
     "described": 1,
     "first_board": "v7.3"
    },
+   "venc": {
+    "soc_dt": "v7.3",
+    "driver": "v7.3",
+    "boards": 1,
+    "described": 1,
+    "first_board": "v7.3"
+   },
    "usb3": {
     "soc_dt": "v6.4",
     "driver": "v6.4",
@@ -22540,6 +22944,13 @@
     "first_board": "v7.1"
    },
    "vdec": {
+    "soc_dt": "v6.18",
+    "driver": "v6.18",
+    "boards": 2,
+    "described": 2,
+    "first_board": "v6.18"
+   },
+   "venc": {
     "soc_dt": "v6.18",
     "driver": "v6.18",
     "boards": 2,
@@ -22739,6 +23150,13 @@
     "described": 2,
     "first_board": "v6.1"
    },
+   "venc": {
+    "soc_dt": "v6.1",
+    "driver": "v6.1",
+    "boards": 2,
+    "described": 2,
+    "first_board": "v6.1"
+   },
    "pcie": {
     "soc_dt": "v6.1",
     "driver": "v6.1",
@@ -22826,6 +23244,13 @@
     "first_board": "v6.3"
    },
    "vdec": {
+    "soc_dt": "v7.3",
+    "driver": "v7.3",
+    "boards": 1,
+    "described": 1,
+    "first_board": "v7.3"
+   },
+   "venc": {
     "soc_dt": "v7.3",
     "driver": "v7.3",
     "boards": 1,
@@ -23018,6 +23443,13 @@
     "described": 2,
     "first_board": "v6.16"
    },
+   "venc": {
+    "soc_dt": "v6.16",
+    "driver": "v6.16",
+    "boards": 3,
+    "described": 2,
+    "first_board": "v6.16"
+   },
    "pcie": {
     "soc_dt": "v6.3",
     "driver": "v6.4",
@@ -23105,6 +23537,13 @@
     "first_board": "v6.10"
    },
    "vdec": {
+    "soc_dt": "v6.17",
+    "driver": "v6.17",
+    "boards": 3,
+    "described": 3,
+    "first_board": "v6.17"
+   },
+   "venc": {
     "soc_dt": "v6.17",
     "driver": "v6.17",
     "boards": 3,
@@ -23706,6 +24145,13 @@
     "described": 2,
     "first_board": "v6.18"
    },
+   "venc": {
+    "soc_dt": "v6.18",
+    "driver": "v6.18",
+    "boards": 4,
+    "described": 2,
+    "first_board": "v6.18"
+   },
    "pcie": {
     "soc_dt": "v6.9",
     "driver": "v6.9",
@@ -23800,6 +24246,13 @@
     "first_board": "v7.1"
    },
    "vdec": {
+    "soc_dt": "v6.18",
+    "driver": "v6.18",
+    "boards": 1,
+    "described": 1,
+    "first_board": "v7.3"
+   },
+   "venc": {
     "soc_dt": "v6.18",
     "driver": "v6.18",
     "boards": 1,
@@ -23970,12 +24423,32 @@
      ],
      "driver": "wave5"
     }
+   ],
+   "venc": [
+    {
+     "node": "/bus@f0000/video-codec@30210000",
+     "compatible": "ti,j721s2-wave521c",
+     "files": [
+      "drivers/media/platform/chips-media/wave5/wave5-vpu.c"
+     ],
+     "driver": "wave5"
+    }
    ]
   },
   "am62d2": {},
   "am62l3": {},
   "am62p5": {
    "vdec": [
+    {
+     "node": "/bus@f0000/video-codec@30210000",
+     "compatible": "ti,j721s2-wave521c",
+     "files": [
+      "drivers/media/platform/chips-media/wave5/wave5-vpu.c"
+     ],
+     "driver": "wave5"
+    }
+   ],
+   "venc": [
     {
      "node": "/bus@f0000/video-codec@30210000",
      "compatible": "ti,j721s2-wave521c",
@@ -24010,6 +24483,16 @@
      ],
      "driver": "venus"
     }
+   ],
+   "venc": [
+    {
+     "node": "/soc@0/video-codec@1d00000",
+     "compatible": "qcom,msm8916-venus",
+     "files": [
+      "drivers/media/platform/qcom/venus/core.c"
+     ],
+     "driver": "venus"
+    }
    ]
   },
   "apq8096": {
@@ -24026,6 +24509,16 @@
     }
    ],
    "vdec": [
+    {
+     "node": "/soc@0/video-codec@c00000",
+     "compatible": "qcom,msm8996-venus",
+     "files": [
+      "drivers/media/platform/qcom/venus/core.c"
+     ],
+     "driver": "venus"
+    }
+   ],
+   "venc": [
     {
      "node": "/soc@0/video-codec@c00000",
      "compatible": "qcom,msm8996-venus",
@@ -24642,10 +25135,30 @@
      ],
      "driver": "wave5"
     }
+   ],
+   "venc": [
+    {
+     "node": "/bus@100000/video-codec@4210000",
+     "compatible": "ti,j721s2-wave521c",
+     "files": [
+      "drivers/media/platform/chips-media/wave5/wave5-vpu.c"
+     ],
+     "driver": "wave5"
+    }
    ]
   },
   "j722s": {
    "vdec": [
+    {
+     "node": "/bus@f0000/video-codec@30210000",
+     "compatible": "ti,j721s2-wave521c",
+     "files": [
+      "drivers/media/platform/chips-media/wave5/wave5-vpu.c"
+     ],
+     "driver": "wave5"
+    }
+   ],
+   "venc": [
     {
      "node": "/bus@f0000/video-codec@30210000",
      "compatible": "ti,j721s2-wave521c",
@@ -24674,10 +25187,46 @@
      ],
      "driver": "wave5"
     }
+   ],
+   "venc": [
+    {
+     "node": "/bus@100000/video-codec@4210000",
+     "compatible": "ti,j721s2-wave521c",
+     "files": [
+      "drivers/media/platform/chips-media/wave5/wave5-vpu.c"
+     ],
+     "driver": "wave5"
+    },
+    {
+     "node": "/bus@100000/video-codec@4220000",
+     "compatible": "ti,j721s2-wave521c",
+     "files": [
+      "drivers/media/platform/chips-media/wave5/wave5-vpu.c"
+     ],
+     "driver": "wave5"
+    }
    ]
   },
   "j784s4": {
    "vdec": [
+    {
+     "node": "/bus@100000/video-codec@4210000",
+     "compatible": "ti,j721s2-wave521c",
+     "files": [
+      "drivers/media/platform/chips-media/wave5/wave5-vpu.c"
+     ],
+     "driver": "wave5"
+    },
+    {
+     "node": "/bus@100000/video-codec@4220000",
+     "compatible": "ti,j721s2-wave521c",
+     "files": [
+      "drivers/media/platform/chips-media/wave5/wave5-vpu.c"
+     ],
+     "driver": "wave5"
+    }
+   ],
+   "venc": [
     {
      "node": "/bus@100000/video-codec@4210000",
      "compatible": "ti,j721s2-wave521c",
@@ -24730,6 +25279,16 @@
     }
    ],
    "vdec": [
+    {
+     "node": "/soc@0/video-codec@1d00000",
+     "compatible": "qcom,msm8916-venus",
+     "files": [
+      "drivers/media/platform/qcom/venus/core.c"
+     ],
+     "driver": "venus"
+    }
+   ],
+   "venc": [
     {
      "node": "/soc@0/video-codec@1d00000",
      "compatible": "qcom,msm8916-venus",
@@ -25108,6 +25667,16 @@
      ],
      "driver": "venus"
     }
+   ],
+   "venc": [
+    {
+     "node": "/soc@0/video-codec@5a00000",
+     "compatible": "qcom,qcm2290-venus",
+     "files": [
+      "drivers/media/platform/qcom/venus/core.c"
+     ],
+     "driver": "venus"
+    }
    ]
   },
   "qcm6490": {
@@ -25124,6 +25693,18 @@
     }
    ],
    "vdec": [
+    {
+     "node": "/soc@0/video-codec@aa00000",
+     "compatible": "qcom,sc7280-venus",
+     "files": [
+      "drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c",
+      "drivers/media/platform/qcom/iris/iris_probe.c",
+      "drivers/media/platform/qcom/venus/core.c"
+     ],
+     "driver": "arm-smmu-qcom"
+    }
+   ],
+   "venc": [
     {
      "node": "/soc@0/video-codec@aa00000",
      "compatible": "qcom,sc7280-venus",
@@ -25151,6 +25732,16 @@
     }
    ],
    "vdec": [
+    {
+     "node": "/soc@0/video-codec@aa00000",
+     "compatible": "qcom,qcs8300-iris",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_probe.c"
+     ],
+     "driver": "iris"
+    }
+   ],
+   "venc": [
     {
      "node": "/soc@0/video-codec@aa00000",
      "compatible": "qcom,qcs8300-iris",
@@ -25438,6 +26029,17 @@
      ],
      "driver": "iris"
     }
+   ],
+   "venc": [
+    {
+     "node": "/soc@0/video-codec@aa00000",
+     "compatible": "qcom,sm8250-venus",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_probe.c",
+      "drivers/media/platform/qcom/venus/core.c"
+     ],
+     "driver": "iris"
+    }
    ]
   },
   "sa8775p": {
@@ -25454,6 +26056,16 @@
     }
    ],
    "vdec": [
+    {
+     "node": "/soc@0/video-codec@aa00000",
+     "compatible": "qcom,sm8550-iris",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_probe.c"
+     ],
+     "driver": "iris"
+    }
+   ],
+   "venc": [
     {
      "node": "/soc@0/video-codec@aa00000",
      "compatible": "qcom,sm8550-iris",
@@ -25500,6 +26112,16 @@
      ],
      "driver": "venus"
     }
+   ],
+   "venc": [
+    {
+     "node": "/soc@0/video-codec@aa00000",
+     "compatible": "qcom,sc7180-venus",
+     "files": [
+      "drivers/media/platform/qcom/venus/core.c"
+     ],
+     "driver": "venus"
+    }
    ]
   },
   "sc7280": {
@@ -25516,6 +26138,18 @@
     }
    ],
    "vdec": [
+    {
+     "node": "/soc@0/video-codec@aa00000",
+     "compatible": "qcom,sc7280-venus",
+     "files": [
+      "drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c",
+      "drivers/media/platform/qcom/iris/iris_probe.c",
+      "drivers/media/platform/qcom/venus/core.c"
+     ],
+     "driver": "arm-smmu-qcom"
+    }
+   ],
+   "venc": [
     {
      "node": "/soc@0/video-codec@aa00000",
      "compatible": "qcom,sc7280-venus",
@@ -25551,6 +26185,17 @@
      ],
      "driver": "iris"
     }
+   ],
+   "venc": [
+    {
+     "node": "/soc@0/video-codec@aa00000",
+     "compatible": "qcom,sm8250-venus",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_probe.c",
+      "drivers/media/platform/qcom/venus/core.c"
+     ],
+     "driver": "iris"
+    }
    ]
   },
   "sda660": {
@@ -25575,6 +26220,16 @@
      ],
      "driver": "venus"
     }
+   ],
+   "venc": [
+    {
+     "node": "/soc@0/video-codec@cc00000",
+     "compatible": "qcom,sdm660-venus",
+     "files": [
+      "drivers/media/platform/qcom/venus/core.c"
+     ],
+     "driver": "venus"
+    }
    ]
   },
   "sdm845": {
@@ -25591,6 +26246,16 @@
     }
    ],
    "vdec": [
+    {
+     "node": "/soc@0/video-codec@aa00000",
+     "compatible": "qcom,sdm845-venus-v2",
+     "files": [
+      "drivers/media/platform/qcom/venus/core.c"
+     ],
+     "driver": "venus"
+    }
+   ],
+   "venc": [
     {
      "node": "/soc@0/video-codec@aa00000",
      "compatible": "qcom,sdm845-venus-v2",
@@ -25658,6 +26323,16 @@
      ],
      "driver": "venus"
     }
+   ],
+   "venc": [
+    {
+     "node": "/soc@0/video-codec@5a00000",
+     "compatible": "qcom,qcm2290-venus",
+     "files": [
+      "drivers/media/platform/qcom/venus/core.c"
+     ],
+     "driver": "venus"
+    }
    ]
   },
   "sm4450": {},
@@ -25675,6 +26350,16 @@
     }
    ],
    "vdec": [
+    {
+     "node": "/soc@0/video-codec@aa00000",
+     "compatible": "qcom,sc7180-venus",
+     "files": [
+      "drivers/media/platform/qcom/venus/core.c"
+     ],
+     "driver": "venus"
+    }
+   ],
+   "venc": [
     {
      "node": "/soc@0/video-codec@aa00000",
      "compatible": "qcom,sc7180-venus",
@@ -25722,6 +26407,17 @@
      ],
      "driver": "iris"
     }
+   ],
+   "venc": [
+    {
+     "node": "/soc@0/video-codec@aa00000",
+     "compatible": "qcom,sm8250-venus",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_probe.c",
+      "drivers/media/platform/qcom/venus/core.c"
+     ],
+     "driver": "iris"
+    }
    ]
   },
   "sm8350": {
@@ -25738,6 +26434,17 @@
     }
    ],
    "vdec": [
+    {
+     "node": "/soc@0/video-codec@aa00000",
+     "compatible": "qcom,sm8250-venus",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_probe.c",
+      "drivers/media/platform/qcom/venus/core.c"
+     ],
+     "driver": "iris"
+    }
+   ],
+   "venc": [
     {
      "node": "/soc@0/video-codec@aa00000",
      "compatible": "qcom,sm8250-venus",
@@ -25785,6 +26492,16 @@
      ],
      "driver": "iris"
     }
+   ],
+   "venc": [
+    {
+     "node": "/soc@0/video-codec@aa00000",
+     "compatible": "qcom,sm8550-iris",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_probe.c"
+     ],
+     "driver": "iris"
+    }
    ]
   },
   "sm8650": {
@@ -25801,6 +26518,16 @@
     }
    ],
    "vdec": [
+    {
+     "node": "/soc@0/video-codec@aa00000",
+     "compatible": "qcom,sm8650-iris",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_probe.c"
+     ],
+     "driver": "iris"
+    }
+   ],
+   "venc": [
     {
      "node": "/soc@0/video-codec@aa00000",
      "compatible": "qcom,sm8650-iris",
@@ -25916,6 +26643,16 @@
      ],
      "driver": "iris"
     }
+   ],
+   "venc": [
+    {
+     "node": "/soc@0/video-codec@aa00000",
+     "compatible": "qcom,sm8550-iris",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_probe.c"
+     ],
+     "driver": "iris"
+    }
    ]
   },
   "x1p42100": {
@@ -25932,6 +26669,16 @@
     }
    ],
    "vdec": [
+    {
+     "node": "/soc@0/video-codec@aa00000",
+     "compatible": "qcom,x1p42100-iris",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_probe.c"
+     ],
+     "driver": "iris"
+    }
+   ],
+   "venc": [
     {
      "node": "/soc@0/video-codec@aa00000",
      "compatible": "qcom,x1p42100-iris",
@@ -25977,7 +26724,7 @@
   "Mali-G925": "mesa-26.3.0"
  },
  "soc_spec": {
-  "code": "f27c7ec70286",
+  "code": "286da6d5e2f5",
   "socs": {
    "a1": {
     "a1": {
@@ -45545,14 +46292,14 @@
   ]
  },
  "patches_meta": {
-  "armbian": "6a8d469",
+  "armbian": "cfc8a6d",
   "openwrt": null,
   "release": "v7.3",
   "next": "next-20261210"
  },
  "openwrt_patches_meta": {
   "armbian": null,
-  "openwrt": "709f56f",
+  "openwrt": "728fa39",
   "release": "v7.3",
   "next": "next-20261210"
  },
@@ -45675,12 +46422,20 @@
      "feature": "vdec"
     },
     {
+     "board": "qrb4210-rb2",
+     "feature": "venc"
+    },
+    {
      "board": "talos-evk",
      "feature": "gpu"
     },
     {
      "board": "sm8350-hdk",
      "feature": "vdec"
+    },
+    {
+     "board": "sm8350-hdk",
+     "feature": "venc"
     },
     {
      "board": "qcs8550-aim300-aiot",
@@ -45725,6 +46480,10 @@
     {
      "board": "purwa-iot-evk",
      "feature": "vdec"
+    },
+    {
+     "board": "purwa-iot-evk",
+     "feature": "venc"
     },
     {
      "board": "purwa-iot-evk",
@@ -46085,6 +46844,11 @@
     {
      "board": "sc7280-idp",
      "feature": "vdec",
+     "to": "disabled"
+    },
+    {
+     "board": "sc7280-idp",
+     "feature": "venc",
      "to": "disabled"
     }
    ]
@@ -46656,6 +47420,10 @@
      "feature": "vdec"
     },
     {
+     "board": "qrb2210-rb1",
+     "feature": "venc"
+    },
+    {
      "board": "qcs8300-ride",
      "feature": "gpu"
     },
@@ -46781,6 +47549,10 @@
     },
     {
      "board": "qcs615-ride",
+     "feature": "venc"
+    },
+    {
+     "board": "qcs615-ride",
      "feature": "pcie"
     }
    ],
@@ -46856,6 +47628,10 @@
      "feature": "vdec"
     },
     {
+     "board": "qcs8300-ride",
+     "feature": "venc"
+    },
+    {
      "board": "rk3528-radxa-e20c",
      "feature": "gpu"
     },
@@ -46908,6 +47684,10 @@
      "feature": "vdec"
     },
     {
+     "board": "qcs9100-ride-r3",
+     "feature": "venc"
+    },
+    {
      "board": "qcs9100-ride",
      "feature": "dsi"
     },
@@ -46916,16 +47696,32 @@
      "feature": "vdec"
     },
     {
+     "board": "qcs9100-ride",
+     "feature": "venc"
+    },
+    {
      "board": "sm8650-hdk",
      "feature": "vdec"
+    },
+    {
+     "board": "sm8650-hdk",
+     "feature": "venc"
     },
     {
      "board": "sm8650-mtp",
      "feature": "vdec"
     },
     {
+     "board": "sm8650-mtp",
+     "feature": "venc"
+    },
+    {
      "board": "sm8650-qrd",
      "feature": "vdec"
+    },
+    {
+     "board": "sm8650-qrd",
+     "feature": "venc"
     }
    ],
    "no_longer_described": []
@@ -47329,6 +48125,10 @@
     {
      "board": "sm8550-hdk",
      "feature": "vdec"
+    },
+    {
+     "board": "sm8550-hdk",
+     "feature": "venc"
     },
     {
      "board": "tegra186-p2771-0000",
@@ -47901,6 +48701,10 @@
     {
      "board": "qcs6490-rb3gen2",
      "feature": "vdec"
+    },
+    {
+     "board": "qcs6490-rb3gen2",
+     "feature": "venc"
     },
     {
      "board": "qcs6490-rb3gen2",
@@ -48763,6 +49567,10 @@
      "feature": "vdec"
     },
     {
+     "board": "k3-am62a7-sk",
+     "feature": "venc"
+    },
+    {
      "board": "k3-am62p5-sk",
      "feature": "usb2"
     },
@@ -49017,6 +49825,10 @@
      "feature": "vdec"
     },
     {
+     "board": "k3-am62p5-sk",
+     "feature": "venc"
+    },
+    {
      "board": "k3-am642-phyboard-electra-rdk",
      "feature": "adc"
     },
@@ -49089,12 +49901,24 @@
      "feature": "vdec"
     },
     {
+     "board": "k3-am68-sk-base-board",
+     "feature": "venc"
+    },
+    {
      "board": "k3-j721s2-common-proc-board",
      "feature": "vdec"
     },
     {
+     "board": "k3-j721s2-common-proc-board",
+     "feature": "venc"
+    },
+    {
      "board": "k3-am69-sk",
      "feature": "vdec"
+    },
+    {
+     "board": "k3-am69-sk",
+     "feature": "venc"
     },
     {
      "board": "k3-am69-sk",
@@ -49103,6 +49927,10 @@
     {
      "board": "k3-j784s4-evm",
      "feature": "vdec"
+    },
+    {
+     "board": "k3-j784s4-evm",
+     "feature": "venc"
     },
     {
      "board": "mt8186-evb",
@@ -49192,8 +50020,18 @@
      "to": "disabled"
     },
     {
+     "board": "qcm6490-idp",
+     "feature": "venc",
+     "to": "disabled"
+    },
+    {
      "board": "qcs6490-rb3gen2",
      "feature": "vdec",
+     "to": "disabled"
+    },
+    {
+     "board": "qcs6490-rb3gen2",
+     "feature": "venc",
      "to": "disabled"
     }
    ]
@@ -50172,6 +51010,10 @@
     {
      "board": "sdm845-sony-xperia-tama-akatsuki",
      "feature": "vdec"
+    },
+    {
+     "board": "sdm845-sony-xperia-tama-akatsuki",
+     "feature": "venc"
     },
     {
      "board": "tegra234-p3737-0000+p3701-0000",
@@ -73177,6 +74019,17 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.11",
+     "changes": [
+      [
+       "v6.11",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "camera": {
      "level": "disabled",
      "since": null,
@@ -73506,6 +74359,21 @@
    "first_tag_exact": true,
    "features": {
     "vdec": {
+     "level": "described",
+     "since": "v6.10",
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ],
+      [
+       "v6.10",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v6.10",
      "changes": [
@@ -74633,6 +75501,21 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.9",
+     "changes": [
+      [
+       "v6.6",
+       "absent"
+      ],
+      [
+       "v6.9",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "camera": {
      "level": "disabled",
      "since": null,
@@ -74911,6 +75794,7 @@
        "dtb": "k3-am62p5-sk.dtb",
        "features": {
         "vdec": "described",
+        "venc": "described",
         "camera": "disabled",
         "ethernet": "described",
         "usb2": "described",
@@ -74934,6 +75818,7 @@
        "dtb": "k3-am62p5-sk.dtb",
        "features": {
         "vdec": "described",
+        "venc": "described",
         "camera": "disabled",
         "ethernet": "described",
         "usb2": "described",
@@ -74957,6 +75842,7 @@
        "dtb": "k3-am62p5-sk.dtb",
        "features": {
         "vdec": "described",
+        "venc": "described",
         "camera": "disabled",
         "ethernet": "described",
         "usb2": "described",
@@ -74980,6 +75866,7 @@
        "dtb": "k3-am62p5-sk.dtb",
        "features": {
         "vdec": "described",
+        "venc": "described",
         "camera": "disabled",
         "ethernet": "described",
         "usb2": "described",
@@ -75137,6 +76024,17 @@
    "first_tag_exact": true,
    "features": {
     "vdec": {
+     "level": "described",
+     "since": "v6.18",
+     "changes": [
+      [
+       "v6.18",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v6.18",
      "changes": [
@@ -75542,6 +76440,17 @@
    "first_tag_exact": true,
    "features": {
     "vdec": {
+     "level": "described",
+     "since": "v6.16",
+     "changes": [
+      [
+       "v6.16",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v6.16",
      "changes": [
@@ -75969,6 +76878,17 @@
    "first_tag_exact": true,
    "features": {
     "vdec": {
+     "level": "described",
+     "since": "v6.16",
+     "changes": [
+      [
+       "v6.16",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v6.16",
      "changes": [
@@ -76426,6 +77346,17 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.16",
+     "changes": [
+      [
+       "v6.16",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "camera": {
      "level": "disabled",
      "since": null,
@@ -76873,6 +77804,17 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.16",
+     "changes": [
+      [
+       "v6.16",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "camera": {
      "level": "disabled",
      "since": null,
@@ -77290,6 +78232,17 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.16",
+     "changes": [
+      [
+       "v6.16",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "camera": {
      "level": "disabled",
      "since": null,
@@ -77687,6 +78640,17 @@
    "first_tag_exact": true,
    "features": {
     "vdec": {
+     "level": "described",
+     "since": "v7.1",
+     "changes": [
+      [
+       "v7.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v7.1",
      "changes": [
@@ -78104,6 +79068,17 @@
    "first_tag_exact": true,
    "features": {
     "vdec": {
+     "level": "described",
+     "since": "v6.16",
+     "changes": [
+      [
+       "v6.16",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v6.16",
      "changes": [
@@ -78536,6 +79511,17 @@
    "first_tag_exact": true,
    "features": {
     "vdec": {
+     "level": "described",
+     "since": "v6.16",
+     "changes": [
+      [
+       "v6.16",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v6.16",
      "changes": [
@@ -78998,6 +79984,17 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.16",
+     "changes": [
+      [
+       "v6.16",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "camera": {
      "level": "disabled",
      "since": null,
@@ -79450,6 +80447,17 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.16",
+     "changes": [
+      [
+       "v6.16",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "camera": {
      "level": "disabled",
      "since": null,
@@ -79872,6 +80880,17 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.16",
+     "changes": [
+      [
+       "v6.16",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "camera": {
      "level": "disabled",
      "since": null,
@@ -80274,6 +81293,17 @@
    "first_tag_exact": true,
    "features": {
     "vdec": {
+     "level": "described",
+     "since": "v7.1",
+     "changes": [
+      [
+       "v7.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v7.1",
      "changes": [
@@ -85456,6 +86486,17 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "usb_otg": {
      "level": "described",
      "since": "v6.1",
@@ -85640,6 +86681,22 @@
      ]
     },
     "vdec": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.11",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "venus"
+      }
+     ]
+    },
+    "venc": {
      "level": "disabled",
      "since": null,
      "changes": [
@@ -85912,6 +86969,17 @@
      "problems": []
     },
     "vdec": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v6.1",
      "changes": [
@@ -86206,6 +87274,17 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "pcie": {
      "level": "disabled",
      "since": null,
@@ -86470,6 +87549,17 @@
      "problems": []
     },
     "vdec": {
+     "level": "described",
+     "since": "v7.1",
+     "changes": [
+      [
+       "v7.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v7.1",
      "changes": [
@@ -88587,14 +89677,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/bcm2711-rpi-4-b",
     "boot": {
-     "PASS": 3450,
+     "PASS": 3459,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 257461,
-     "FAIL": 29916,
-     "INCONCLUSIVE": 204965
+     "PASS": 257946,
+     "FAIL": 29972,
+     "INCONCLUSIVE": 205512
     }
    }
   },
@@ -96695,14 +97785,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12b-a311d-khadas-vim3",
     "boot": {
-     "PASS": 348,
+     "PASS": 349,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 6631,
+     "PASS": 6666,
      "FAIL": 61,
-     "INCONCLUSIVE": 575
+     "INCONCLUSIVE": 578
     }
    }
   },
@@ -169460,22 +170550,18 @@
      ]
     },
     "usb3": {
-     "level": "disabled",
+     "level": "absent",
      "since": null,
      "changes": [
       [
        "v6.13",
-       "disabled"
+       "absent"
       ]
      ],
      "problems": [
       {
-       "kind": "disabled",
-       "node": "usb3_0"
-      },
-      {
-       "kind": "disabled",
-       "node": "usb_dwc3_0"
+       "kind": "usb2only",
+       "node": "usb3_1"
       }
      ]
     },
@@ -170989,22 +172075,18 @@
      ]
     },
     "usb3": {
-     "level": "disabled",
+     "level": "absent",
      "since": null,
      "changes": [
       [
        "v6.13",
-       "disabled"
+       "absent"
       ]
      ],
      "problems": [
       {
-       "kind": "disabled",
-       "node": "usb3_0"
-      },
-      {
-       "kind": "disabled",
-       "node": "usb_dwc3_0"
+       "kind": "usb2only",
+       "node": "usb3_1"
       }
      ]
     },
@@ -177376,15 +178458,24 @@
      "problems": []
     },
     "camera": {
-     "level": "described",
-     "since": "v6.16",
+     "level": "disabled",
+     "since": null,
      "changes": [
       [
        "v6.16",
-       "described"
+       "disabled"
       ]
      ],
-     "problems": []
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "mipi_csi_0"
+      },
+      {
+       "kind": "disabled",
+       "node": "isi_0"
+      }
+     ]
     },
     "ethernet": {
      "level": "described",
@@ -233019,6 +234110,17 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.16",
+     "changes": [
+      [
+       "v6.16",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "camera": {
      "level": "disabled",
      "since": null,
@@ -233438,6 +234540,21 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.9",
+     "changes": [
+      [
+       "v6.3",
+       "absent"
+      ],
+      [
+       "v6.9",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "camera": {
      "level": "disabled",
      "since": null,
@@ -233751,6 +234868,7 @@
         "dsi": "described",
         "gpu": "described",
         "vdec": "described",
+        "venc": "described",
         "camera": "disabled",
         "ethernet": "described",
         "pcie": "described",
@@ -233777,6 +234895,7 @@
         "dsi": "described",
         "gpu": "described",
         "vdec": "described",
+        "venc": "described",
         "camera": "disabled",
         "ethernet": "described",
         "pcie": "described",
@@ -233803,6 +234922,7 @@
         "dsi": "described",
         "gpu": "described",
         "vdec": "described",
+        "venc": "described",
         "camera": "disabled",
         "ethernet": "described",
         "pcie": "described",
@@ -233829,6 +234949,7 @@
         "dsi": "described",
         "gpu": "partial",
         "vdec": "described",
+        "venc": "described",
         "camera": "disabled",
         "ethernet": "described",
         "pcie": "described",
@@ -233972,6 +235093,21 @@
      "problems": []
     },
     "vdec": {
+     "level": "described",
+     "since": "v6.9",
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ],
+      [
+       "v6.9",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v6.9",
      "changes": [
@@ -234365,6 +235501,17 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.12",
+     "changes": [
+      [
+       "v6.12",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "camera": {
      "level": "disabled",
      "since": null,
@@ -234621,6 +235768,7 @@
        "dtb": "k3-am67a-beagley-ai.dtb",
        "features": {
         "vdec": "described",
+        "venc": "described",
         "camera": "disabled",
         "ethernet": "described",
         "pcie": "described",
@@ -234654,6 +235802,7 @@
        "dtb": "k3-am67a-beagley-ai.dtb",
        "features": {
         "vdec": "described",
+        "venc": "described",
         "camera": "disabled",
         "ethernet": "described",
         "pcie": "described",
@@ -234687,6 +235836,7 @@
        "dtb": "k3-am67a-beagley-ai.dtb",
        "features": {
         "vdec": "described",
+        "venc": "described",
         "camera": "disabled",
         "ethernet": "described",
         "pcie": "described",
@@ -234899,6 +236049,17 @@
    "first_tag_exact": true,
    "features": {
     "vdec": {
+     "level": "described",
+     "since": "v6.9",
+     "changes": [
+      [
+       "v6.9",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v6.9",
      "changes": [
@@ -235354,6 +236515,17 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.13",
+     "changes": [
+      [
+       "v6.13",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "camera": {
      "level": "disabled",
      "since": null,
@@ -235780,6 +236952,17 @@
      ]
     },
     "vdec": {
+     "level": "described",
+     "since": "v6.19",
+     "changes": [
+      [
+       "v6.19",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v6.19",
      "changes": [
@@ -236241,6 +237424,17 @@
      ]
     },
     "vdec": {
+     "level": "described",
+     "since": "v6.19",
+     "changes": [
+      [
+       "v6.19",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v6.19",
      "changes": [
@@ -236743,6 +237937,21 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.9",
+     "changes": [
+      [
+       "v6.3",
+       "absent"
+      ],
+      [
+       "v6.9",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "camera": {
      "level": "disabled",
      "since": null,
@@ -237069,6 +238278,7 @@
         "dp": "described",
         "dsi": "disabled",
         "vdec": "described",
+        "venc": "described",
         "camera": "disabled",
         "ethernet": "described",
         "pcie": "described",
@@ -237096,6 +238306,7 @@
         "dp": "described",
         "dsi": "disabled",
         "vdec": "described",
+        "venc": "described",
         "camera": "disabled",
         "ethernet": "described",
         "pcie": "described",
@@ -237123,6 +238334,7 @@
         "dp": "described",
         "dsi": "disabled",
         "vdec": "described",
+        "venc": "described",
         "camera": "disabled",
         "ethernet": "described",
         "pcie": "described",
@@ -237150,6 +238362,7 @@
         "dp": "described",
         "dsi": "disabled",
         "vdec": "described",
+        "venc": "described",
         "camera": "disabled",
         "ethernet": "described",
         "pcie": "described",
@@ -237303,6 +238516,21 @@
      "problems": []
     },
     "vdec": {
+     "level": "described",
+     "since": "v6.9",
+     "changes": [
+      [
+       "v6.3",
+       "absent"
+      ],
+      [
+       "v6.9",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v6.9",
      "changes": [
@@ -253829,6 +255057,17 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.3",
+     "changes": [
+      [
+       "v6.3",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "usb_otg": {
      "level": "described",
      "since": "v6.3",
@@ -254032,6 +255271,17 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.3",
+     "changes": [
+      [
+       "v6.3",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "usb_otg": {
      "level": "described",
      "since": "v6.3",
@@ -254225,6 +255475,17 @@
      ]
     },
     "vdec": {
+     "level": "described",
+     "since": "v6.4",
+     "changes": [
+      [
+       "v6.4",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v6.4",
      "changes": [
@@ -266180,14 +267441,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8390-genio-700-evk",
     "boot": {
-     "PASS": 107,
+     "PASS": 108,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 25910,
+     "PASS": 26074,
      "FAIL": 2,
-     "INCONCLUSIVE": 1741
+     "INCONCLUSIVE": 1752
     }
    }
   },
@@ -267468,9 +268729,9 @@
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 26099,
+     "PASS": 26261,
      "FAIL": 0,
-     "INCONCLUSIVE": 1748
+     "INCONCLUSIVE": 1759
     }
    }
   },
@@ -272713,6 +273974,17 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v7.0",
+     "changes": [
+      [
+       "v7.0",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "usb3": {
      "level": "described",
      "since": "v7.0",
@@ -272940,6 +274212,21 @@
      "problems": []
     },
     "vdec": {
+     "level": "described",
+     "since": "v6.18",
+     "changes": [
+      [
+       "v6.4",
+       "absent"
+      ],
+      [
+       "v6.18",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v6.18",
      "changes": [
@@ -273214,6 +274501,26 @@
      "problems": []
     },
     "vdec": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.8",
+       "described"
+      ],
+      [
+       "v6.9",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "venus"
+      }
+     ]
+    },
+    "venc": {
      "level": "disabled",
      "since": null,
      "changes": [
@@ -273690,6 +274997,22 @@
       }
      ]
     },
+    "venc": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.18",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "venus"
+      }
+     ]
+    },
     "pcie": {
      "level": "described",
      "since": "v6.18",
@@ -274122,6 +275445,17 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.19",
+     "changes": [
+      [
+       "v6.19",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "pcie": {
      "level": "described",
      "since": "v6.19",
@@ -274353,6 +275687,7 @@
         "dsi": "disabled",
         "gpu": "described",
         "vdec": "described",
+        "venc": "described",
         "pcie": "described",
         "usb3": "described",
         "usb2": "described",
@@ -274388,6 +275723,7 @@
         "dsi": "disabled",
         "gpu": "described",
         "vdec": "described",
+        "venc": "described",
         "pcie": "described",
         "usb3": "described",
         "usb2": "described",
@@ -274998,6 +276334,25 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.13",
+     "changes": [
+      [
+       "v6.8",
+       "described"
+      ],
+      [
+       "v6.9",
+       "disabled"
+      ],
+      [
+       "v6.13",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "pcie": {
      "level": "described",
      "since": "v6.13",
@@ -275511,6 +276866,17 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v7.1",
+     "changes": [
+      [
+       "v7.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "pcie": {
      "level": "described",
      "since": "v7.1",
@@ -275950,6 +277316,17 @@
      "problems": []
     },
     "vdec": {
+     "level": "described",
+     "since": "v7.0",
+     "changes": [
+      [
+       "v7.0",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v7.0",
      "changes": [
@@ -276425,6 +277802,17 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v7.3",
+     "changes": [
+      [
+       "v7.3",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "pcie": {
      "level": "described",
      "since": "v7.3",
@@ -276819,15 +278207,20 @@
      "problems": []
     },
     "usb2": {
-     "level": "described",
-     "since": "v6.1",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.1",
-       "described"
+       "absent"
       ]
      ],
-     "problems": []
+     "problems": [
+      {
+       "kind": "peripheral",
+       "node": "usb2"
+      }
+     ]
     },
     "emmc": {
      "level": "described",
@@ -277024,15 +278417,20 @@
      "problems": []
     },
     "usb2": {
-     "level": "described",
-     "since": "v6.1",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.1",
-       "described"
+       "absent"
       ]
      ],
-     "problems": []
+     "problems": [
+      {
+       "kind": "peripheral",
+       "node": "usb2"
+      }
+     ]
     },
     "emmc": {
      "level": "described",
@@ -277244,6 +278642,17 @@
      "problems": []
     },
     "vdec": {
+     "level": "described",
+     "since": "v7.1",
+     "changes": [
+      [
+       "v7.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v7.1",
      "changes": [
@@ -277622,6 +279031,17 @@
      "problems": []
     },
     "vdec": {
+     "level": "described",
+     "since": "v6.18",
+     "changes": [
+      [
+       "v6.18",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v6.18",
      "changes": [
@@ -278039,6 +279459,21 @@
      "problems": []
     },
     "vdec": {
+     "level": "described",
+     "since": "v6.17",
+     "changes": [
+      [
+       "v6.14",
+       "absent"
+      ],
+      [
+       "v6.17",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v6.17",
      "changes": [
@@ -306963,14 +308398,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
     "boot": {
-     "PASS": 535,
+     "PASS": 536,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 25217,
+     "PASS": 25351,
      "FAIL": 11,
-     "INCONCLUSIVE": 2068
+     "INCONCLUSIVE": 2079
     }
    }
   },
@@ -331137,22 +332572,18 @@
      ]
     },
     "usb3": {
-     "level": "disabled",
+     "level": "absent",
      "since": null,
      "changes": [
       [
        "v6.2",
-       "disabled"
+       "absent"
       ]
      ],
      "problems": [
       {
-       "kind": "disabled",
-       "node": "usb_host1_xhci"
-      },
-      {
-       "kind": "disabled",
-       "node": "combphy1"
+       "kind": "usb2only",
+       "node": "usb_host0_xhci"
       }
      ]
     },
@@ -331836,22 +333267,18 @@
      ]
     },
     "usb3": {
-     "level": "disabled",
+     "level": "absent",
      "since": null,
      "changes": [
       [
        "v6.1",
-       "disabled"
+       "absent"
       ]
      ],
      "problems": [
       {
-       "kind": "disabled",
-       "node": "usb_host1_xhci"
-      },
-      {
-       "kind": "disabled",
-       "node": "combphy1"
+       "kind": "usb2only",
+       "node": "usb_host0_xhci"
       }
      ]
     },
@@ -332529,22 +333956,18 @@
      ]
     },
     "usb3": {
-     "level": "disabled",
+     "level": "absent",
      "since": null,
      "changes": [
       [
        "v6.2",
-       "disabled"
+       "absent"
       ]
      ],
      "problems": [
       {
-       "kind": "disabled",
-       "node": "usb_host1_xhci"
-      },
-      {
-       "kind": "disabled",
-       "node": "combphy1"
+       "kind": "usb2only",
+       "node": "usb_host0_xhci"
       }
      ]
     },
@@ -347744,22 +349167,18 @@
      ]
     },
     "usb3": {
-     "level": "disabled",
+     "level": "absent",
      "since": null,
      "changes": [
       [
        "v7.0",
-       "disabled"
+       "absent"
       ]
      ],
      "problems": [
       {
-       "kind": "disabled",
-       "node": "usb_host1_xhci"
-      },
-      {
-       "kind": "disabled",
-       "node": "combphy1"
+       "kind": "usb2only",
+       "node": "usb_host0_xhci"
       }
      ]
     },
@@ -351872,15 +353291,20 @@
      "problems": []
     },
     "usb2": {
-     "level": "described",
-     "since": "v6.10",
+     "level": "absent",
+     "since": null,
      "changes": [
       [
        "v6.10",
-       "described"
+       "absent"
       ]
      ],
-     "problems": []
+     "problems": [
+      {
+       "kind": "peripheral",
+       "node": "usb_host0_xhci"
+      }
+     ]
     },
     "emmc": {
      "level": "described",
@@ -362115,14 +363539,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1752,
+     "PASS": 1753,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 24754,
+     "PASS": 24916,
      "FAIL": 0,
-     "INCONCLUSIVE": 1659
+     "INCONCLUSIVE": 1669
     }
    }
   },
@@ -390647,9 +392071,9 @@
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 28104,
+     "PASS": 28268,
      "FAIL": 0,
-     "INCONCLUSIVE": 1885
+     "INCONCLUSIVE": 1896
     }
    }
   },
@@ -415655,7 +417079,7 @@
      "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": null,
-     "support": "work in progress",
+     "support": "standard",
      "maintainers": [
       "ECO1AI"
      ],
@@ -424100,6 +425524,26 @@
       }
      ]
     },
+    "venc": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ],
+      [
+       "v7.3",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "iris"
+      }
+     ]
+    },
     "ethernet": {
      "level": "disabled",
      "since": null,
@@ -424435,6 +425879,26 @@
       }
      ]
     },
+    "venc": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.2",
+       "absent"
+      ],
+      [
+       "v7.3",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "iris"
+      }
+     ]
+    },
     "ethernet": {
      "level": "described",
      "since": "v6.5",
@@ -424709,6 +426173,17 @@
      "problems": []
     },
     "vdec": {
+     "level": "described",
+     "since": "v6.18",
+     "changes": [
+      [
+       "v6.18",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v6.18",
      "changes": [
@@ -425132,6 +426607,21 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.17",
+     "changes": [
+      [
+       "v6.13",
+       "absent"
+      ],
+      [
+       "v6.17",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "ethernet": {
      "level": "described",
      "since": "v6.13",
@@ -425509,6 +426999,21 @@
      "problems": []
     },
     "vdec": {
+     "level": "described",
+     "since": "v6.17",
+     "changes": [
+      [
+       "v6.13",
+       "absent"
+      ],
+      [
+       "v6.17",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v6.17",
      "changes": [
@@ -426146,6 +427651,17 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v7.1",
+     "changes": [
+      [
+       "v7.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "usb3": {
      "level": "described",
      "since": "v7.1",
@@ -426404,6 +427920,17 @@
      "problems": []
     },
     "vdec": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v6.1",
      "changes": [
@@ -426731,6 +428258,26 @@
      "problems": []
     },
     "vdec": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ],
+      [
+       "v7.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "venus"
+      }
+     ]
+    },
+    "venc": {
      "level": "disabled",
      "since": null,
      "changes": [
@@ -427204,6 +428751,26 @@
       }
      ]
     },
+    "venc": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.14",
+       "absent"
+      ],
+      [
+       "v7.3",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "iris"
+      }
+     ]
+    },
     "ethernet": {
      "level": "disabled",
      "since": null,
@@ -427503,6 +429070,22 @@
       }
      ]
     },
+    "venc": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "venus"
+      }
+     ]
+    },
     "usb3": {
      "level": "described",
      "since": "v6.9",
@@ -427775,6 +429358,17 @@
      "problems": []
     },
     "vdec": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v6.1",
      "changes": [
@@ -428089,6 +429683,21 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.4",
+     "changes": [
+      [
+       "v6.1",
+       "disabled"
+      ],
+      [
+       "v6.4",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "pcie": {
      "level": "disabled",
      "since": null,
@@ -428110,26 +429719,18 @@
      ]
     },
     "usb3": {
-     "level": "disabled",
+     "level": "absent",
      "since": null,
      "changes": [
       [
        "v6.1",
-       "disabled"
+       "absent"
       ]
      ],
      "problems": [
       {
-       "kind": "disabled",
-       "node": "usb_2"
-      },
-      {
-       "kind": "disabled",
-       "node": "usb_2_hsphy"
-      },
-      {
-       "kind": "disabled",
-       "node": "usb_2_qmpphy"
+       "kind": "usb2only",
+       "node": "usb_1"
       }
      ]
     },
@@ -435248,6 +436849,21 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v7.3",
+     "changes": [
+      [
+       "v6.4",
+       "absent"
+      ],
+      [
+       "v7.3",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "usb3": {
      "level": "described",
      "since": "v6.5",
@@ -435614,6 +437230,21 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.18",
+     "changes": [
+      [
+       "v6.14",
+       "absent"
+      ],
+      [
+       "v6.18",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "pcie": {
      "level": "described",
      "since": "v6.18",
@@ -435950,6 +437581,17 @@
      "problems": []
     },
     "vdec": {
+     "level": "described",
+     "since": "v7.1",
+     "changes": [
+      [
+       "v7.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v7.1",
      "changes": [
@@ -436631,6 +438273,17 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "pcie": {
      "level": "described",
      "since": "v6.1",
@@ -437093,6 +438746,17 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.1",
+     "changes": [
+      [
+       "v6.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "pcie": {
      "level": "disabled",
      "since": null,
@@ -437498,6 +439162,21 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v7.3",
+     "changes": [
+      [
+       "v6.1",
+       "absent"
+      ],
+      [
+       "v7.3",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "pcie": {
      "level": "described",
      "since": "v6.3",
@@ -437745,7 +439424,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sm8350-hdk",
     "boot": {
-     "PASS": 1224,
+     "PASS": 1225,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -438205,6 +439884,26 @@
      ]
     },
     "vdec": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.11",
+       "absent"
+      ],
+      [
+       "v6.16",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "iris"
+      }
+     ]
+    },
+    "venc": {
      "level": "disabled",
      "since": null,
      "changes": [
@@ -438727,6 +440426,17 @@
      "problems": []
     },
     "vdec": {
+     "level": "described",
+     "since": "v7.3",
+     "changes": [
+      [
+       "v7.3",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v7.3",
      "changes": [
@@ -439279,6 +440989,21 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.16",
+     "changes": [
+      [
+       "v6.9",
+       "absent"
+      ],
+      [
+       "v6.16",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "pcie": {
      "level": "described",
      "since": "v6.9",
@@ -439796,6 +441521,21 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.17",
+     "changes": [
+      [
+       "v6.11",
+       "absent"
+      ],
+      [
+       "v6.17",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "pcie": {
      "level": "described",
      "since": "v6.11",
@@ -440181,6 +441921,21 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.17",
+     "changes": [
+      [
+       "v6.8",
+       "absent"
+      ],
+      [
+       "v6.17",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "pcie": {
      "level": "described",
      "since": "v6.8",
@@ -440515,6 +442270,21 @@
      "problems": []
     },
     "vdec": {
+     "level": "described",
+     "since": "v6.17",
+     "changes": [
+      [
+       "v6.8",
+       "absent"
+      ],
+      [
+       "v6.17",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v6.17",
      "changes": [
@@ -447743,6 +449513,17 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v6.18",
+     "changes": [
+      [
+       "v6.18",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "pcie": {
      "level": "described",
      "since": "v6.18",
@@ -448143,6 +449924,17 @@
      ],
      "problems": []
     },
+    "venc": {
+     "level": "described",
+     "since": "v7.1",
+     "changes": [
+      [
+       "v7.1",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
     "pcie": {
      "level": "described",
      "since": "v7.1",
@@ -448479,6 +450271,26 @@
      "problems": []
     },
     "vdec": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.14",
+       "absent"
+      ],
+      [
+       "v6.18",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "iris"
+      }
+     ]
+    },
+    "venc": {
      "level": "disabled",
      "since": null,
      "changes": [
@@ -448872,6 +450684,26 @@
       }
      ]
     },
+    "venc": {
+     "level": "disabled",
+     "since": null,
+     "changes": [
+      [
+       "v6.8",
+       "absent"
+      ],
+      [
+       "v6.18",
+       "disabled"
+      ]
+     ],
+     "problems": [
+      {
+       "kind": "disabled",
+       "node": "iris"
+      }
+     ]
+    },
     "pcie": {
      "level": "described",
      "since": "v6.9",
@@ -449234,6 +451066,21 @@
      "problems": []
     },
     "vdec": {
+     "level": "described",
+     "since": "v7.3",
+     "changes": [
+      [
+       "v7.1",
+       "disabled"
+      ],
+      [
+       "v7.3",
+       "described"
+      ]
+     ],
+     "problems": []
+    },
+    "venc": {
      "level": "described",
      "since": "v7.3",
      "changes": [
