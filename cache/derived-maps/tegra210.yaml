@@ -25,6 +25,7 @@ features:
   name_zh: DisplayPort
   requires:
   - sor0
+  - dpaux
 - id: dsi
   name: MIPI DSI
   name_zh: MIPI DSI
@@ -34,11 +35,28 @@ features:
 - id: gpu
   name: GPU
   name_zh: GPU
-  any_of:
-  - - /gpu@57000000
-  - - /host1x@50000000/nvdec@54480000
-  - - /host1x@50000000/nvenc@544c0000
-  - - /host1x@50000000/nvjpg@54380000
+  requires:
+  - /gpu@57000000
+- id: vdec
+  name: Video decode
+  name_zh: 视频解码
+  requires:
+  - /host1x@50000000/nvdec@54480000
+  flags:
+  - needs_userspace
+- id: venc
+  name: Video encode
+  name_zh: 视频编码
+  requires:
+  - /host1x@50000000/nvenc@544c0000
+  flags:
+  - needs_userspace
+- id: pcie
+  name: PCIe
+  name_zh: PCIe
+  requires:
+  - /pcie@1003000
+  - padctl
 - id: sata
   name: SATA
   name_zh: SATA

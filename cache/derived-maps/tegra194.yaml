@@ -17,22 +17,40 @@ features:
   name_zh: HDMI 显示
   any_of:
   - - sor1
+    - dpaux1
   - - sor2
 - id: dp
   name: DisplayPort
   name_zh: DisplayPort
   requires:
   - sor0
+  - dpaux0
 - id: gpu
   name: GPU
   name_zh: GPU
+  requires:
+  - /bus@0/gpu@17000000
+- id: vdec
+  name: Video decode
+  name_zh: 视频解码
   any_of:
-  - - /bus@0/gpu@17000000
   - - /bus@0/host1x@13e00000/nvdec@15140000
   - - /bus@0/host1x@13e00000/nvdec@15480000
+  flags:
+  - needs_userspace
+- id: venc
+  name: Video encode
+  name_zh: 视频编码
+  any_of:
   - - /bus@0/host1x@13e00000/nvenc@154c0000
   - - /bus@0/host1x@13e00000/nvenc@15a80000
-  - - /bus@0/host1x@13e00000/nvjpg@15380000
+  flags:
+  - needs_userspace
+- id: ethernet
+  name: Ethernet (SoC MAC)
+  name_zh: 以太网 (SoC MAC)
+  requires:
+  - /bus@0/ethernet@2490000
 - id: pcie
   name: PCIe
   name_zh: PCIe

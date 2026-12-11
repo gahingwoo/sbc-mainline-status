@@ -36,16 +36,16 @@ features:
   - usb
   - usb_hsphy
   - usb_qmpphy
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - sdhc_1
 - id: sd
   name: SD card
   name_zh: SD 卡
   requires:
   - sdhc_2
-- id: mmc
-  name: SD, eMMC or SDIO
-  name_zh: SD、eMMC 或 SDIO
-  requires:
-  - sdhc_1
 - id: ufs
   name: UFS
   name_zh: UFS

@@ -9,11 +9,11 @@ root_compatible:
 - ti,am62a7-sk
 derived: true
 features:
-- id: venc
-  name: Video encode
-  name_zh: 视频编码
+- id: vdec
+  name: Video decode
+  name_zh: 视频解码
   requires:
-  - e5010
+  - vpu
   flags:
   - needs_userspace
 - id: camera
@@ -27,9 +27,10 @@ features:
   name_zh: 以太网 (SoC MAC)
   requires:
   - cpsw3g
-- id: usb3
-  name: USB 3
-  name_zh: USB 3
+  - phy_gmii_sel
+- id: usb2
+  name: USB 2 host
+  name_zh: USB 2 主机
   any_of:
   - - usb0
   - - usb1

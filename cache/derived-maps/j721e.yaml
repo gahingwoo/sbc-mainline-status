@@ -10,6 +10,13 @@ root_compatible:
 - ti,j721e-sk
 derived: true
 features:
+- id: dp
+  name: DisplayPort
+  name_zh: DisplayPort
+  requires:
+  - mhdp
+  - dss
+  - serdes4
 - id: dsi
   name: MIPI DSI
   name_zh: MIPI DSI
@@ -29,6 +36,7 @@ features:
   name_zh: 以太网 (SoC MAC)
   any_of:
   - - mcu_cpsw
+    - phy_gmii_sel
   - - cpsw0
 - id: pcie
   name: PCIe
@@ -41,6 +49,14 @@ features:
   - - pcie2_rc
     - serdes2
   - - pcie3_rc
+- id: usb3
+  name: USB 3
+  name_zh: USB 3
+  any_of:
+  - - usb0
+    - serdes3
+  - - usb1
+    - serdes2
 - id: emmc
   name: eMMC
   name_zh: eMMC

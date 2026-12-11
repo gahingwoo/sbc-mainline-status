@@ -26,7 +26,9 @@ features:
   name_zh: USB OTG
   any_of:
   - - usbotg1
+    - usbphy1
   - - usbotg2
+    - usbphy2
 - id: emmc
   name: eMMC
   name_zh: eMMC

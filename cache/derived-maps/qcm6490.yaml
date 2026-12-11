@@ -43,26 +43,27 @@ features:
   - venus
   flags:
   - needs_userspace
-- id: ethernet
-  name: Ethernet (SoC MAC)
-  name_zh: 以太网 (SoC MAC)
-  requires:
-  - ipa
 - id: pcie
   name: PCIe
   name_zh: PCIe
   any_of:
   - - pcie0
+    - pcie0_phy
   - - pcie1
+    - pcie1_phy
 - id: usb3
   name: USB 3
   name_zh: USB 3
-  any_of:
-  - - usb_2
-    - usb_2_hsphy
-  - - usb_1
-    - usb_1_hsphy
-    - usb_1_qmpphy
+  requires:
+  - usb_1
+  - usb_1_hsphy
+  - usb_1_qmpphy
+- id: usb2
+  name: USB 2 host
+  name_zh: USB 2 主机
+  requires:
+  - usb_2
+  - usb_2_hsphy
 - id: emmc
   name: eMMC
   name_zh: eMMC

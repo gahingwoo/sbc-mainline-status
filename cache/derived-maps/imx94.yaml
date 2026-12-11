@@ -13,9 +13,10 @@ features:
   name: Ethernet (SoC MAC)
   name_zh: 以太网 (SoC MAC)
   any_of:
-  - - netc_blk_ctrl
-  - - netc_blk_ctrl
-    - enetc0
+  - - enetc3
+  - - enetc0
+  - - enetc2
+  - - enetc1
 - id: pcie
   name: PCIe
   name_zh: PCIe

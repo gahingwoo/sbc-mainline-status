@@ -28,9 +28,9 @@ features:
 - id: vdec
   name: Video decode
   name_zh: 视频解码
-  any_of:
-  - - vcodec_dec
-  - - vpu
+  requires:
+  - vcodec_dec
+  - vpu
   flags:
   - needs_userspace
 - id: venc
@@ -38,7 +38,9 @@ features:
   name_zh: 视频编码
   any_of:
   - - vcodec_enc_avc
+    - vpu
   - - vcodec_enc_vp8
+    - vpu
   flags:
   - needs_userspace
 - id: usb3
@@ -46,16 +48,17 @@ features:
   name_zh: USB 3
   requires:
   - usb_host
+  - u3phy
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - mmc0
 - id: sd
   name: SD card
   name_zh: SD 卡
   requires:
   - mmc1
-- id: mmc
-  name: SD, eMMC or SDIO
-  name_zh: SD、eMMC 或 SDIO
-  requires:
-  - mmc0
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

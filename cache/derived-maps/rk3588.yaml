@@ -86,8 +86,8 @@ features:
   - - av1d
   - - vpu121
 - id: venc
-  name: Video encode
-  name_zh: 视频编码
+  name: JPEG encode
+  name_zh: JPEG 编码
   flags:
   - needs_userspace
   any_of:
@@ -111,8 +111,10 @@ features:
   - needs_userspace
   any_of:
   - - csi2
+    - csi_dphy0
     - vicap
   - - csi4
+    - csi_dphy1
     - vicap
 - id: ethernet
   name: Ethernet (SoC GMAC)
@@ -168,6 +170,10 @@ features:
   - - usb_host1_ehci
     - usb_host1_ohci
     - u2phy3
+  - - usb_host0_xhci
+    - u2phy0
+  - - usb_host1_xhci
+    - u2phy1
 - id: emmc
   name: eMMC
   name_zh: eMMC

@@ -24,6 +24,13 @@ features:
   name_zh: GPU
   requires:
   - gpu
+- id: vdec
+  name: Video decode
+  name_zh: 视频解码
+  requires:
+  - vpu
+  flags:
+  - needs_userspace
 - id: camera
   name: Camera
   name_zh: 摄像头
@@ -37,12 +44,20 @@ features:
   name_zh: 以太网 (SoC MAC)
   any_of:
   - - mcu_cpsw
+    - phy_gmii_sel
   - - main_cpsw
+    - phy_gmii_sel_cpsw
 - id: pcie
   name: PCIe
   name_zh: PCIe
   requires:
   - pcie1_rc
+  - serdes0
+- id: usb3
+  name: USB 3
+  name_zh: USB 3
+  requires:
+  - usb0
   - serdes0
 - id: emmc
   name: eMMC

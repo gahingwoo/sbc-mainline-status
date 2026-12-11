@@ -3017,11 +3017,6 @@
   "freescale/fsl-ls1028a-kontron-kbox-a-230-ls.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/ierb@1f0800000"
-    },
-    {
      "mbps": 1000,
      "mode": "sgmii",
      "node": "/soc/pcie@1f0000000/ethernet@0,0"
@@ -3060,11 +3055,6 @@
   "freescale/fsl-ls1028a-kontron-sl28-var1.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/ierb@1f0800000"
-    },
-    {
      "mbps": 1000,
      "mode": "rgmii-id",
      "node": "/soc/pcie@1f0000000/ethernet@0,1"
@@ -3087,11 +3077,6 @@
   },
   "freescale/fsl-ls1028a-kontron-sl28-var2.dts": {
    "ethernet": [
-    {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/ierb@1f0800000"
-    },
     {
      "mbps": null,
      "mode": "internal",
@@ -3121,11 +3106,6 @@
   "freescale/fsl-ls1028a-kontron-sl28-var3-ads2.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/ierb@1f0800000"
-    },
-    {
      "mbps": 1000,
      "mode": "sgmii",
      "node": "/soc/pcie@1f0000000/ethernet@0,0"
@@ -3149,11 +3129,6 @@
   "freescale/fsl-ls1028a-kontron-sl28-var3.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/ierb@1f0800000"
-    },
-    {
      "mbps": 1000,
      "mode": "sgmii",
      "node": "/soc/pcie@1f0000000/ethernet@0,0"
@@ -3176,11 +3151,6 @@
   },
   "freescale/fsl-ls1028a-kontron-sl28-var4.dts": {
    "ethernet": [
-    {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/ierb@1f0800000"
-    },
     {
      "mbps": 1000,
      "mode": "sgmii",
@@ -3210,11 +3180,6 @@
   "freescale/fsl-ls1028a-kontron-sl28.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/ierb@1f0800000"
-    },
-    {
      "mbps": 1000,
      "mode": "sgmii",
      "node": "/soc/pcie@1f0000000/ethernet@0,0"
@@ -3237,11 +3202,6 @@
   },
   "freescale/fsl-ls1028a-qds.dts": {
    "ethernet": [
-    {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/ierb@1f0800000"
-    },
     {
      "mbps": 1000,
      "mode": "rgmii-id",
@@ -3270,11 +3230,6 @@
   },
   "freescale/fsl-ls1028a-rdb.dts": {
    "ethernet": [
-    {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/ierb@1f0800000"
-    },
     {
      "mbps": 1000,
      "mode": "sgmii",
@@ -3308,11 +3263,6 @@
   },
   "freescale/fsl-ls1028a-tqmls1028a-mbls1028a-ind.dts": {
    "ethernet": [
-    {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/ierb@1f0800000"
-    },
     {
      "mbps": 1000,
      "mode": "sgmii",
@@ -3352,11 +3302,6 @@
   },
   "freescale/fsl-ls1028a-tqmls1028a-mbls1028a.dts": {
    "ethernet": [
-    {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/ierb@1f0800000"
-    },
     {
      "mbps": 1000,
      "mode": "sgmii",
@@ -5542,7 +5487,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8dx-colibri-eval-v3.dts": {
    "ethernet": [
@@ -5560,7 +5511,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8dx-colibri-iris-v2.dts": {
    "ethernet": [
@@ -5578,7 +5535,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8dx-colibri-iris.dts": {
    "ethernet": [
@@ -5596,7 +5559,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8dxl-evk.dts": {
    "ethernet": [
@@ -5649,7 +5618,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8dxp-tqma8xdps-mb-smarc-2.dts": {
    "ethernet": [
@@ -5672,7 +5647,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8mm-beacon-kit.dts": {
    "ethernet": [
@@ -8780,7 +8761,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8qm-apalis-eval.dts": {
    "ethernet": [
@@ -8803,7 +8790,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8qm-apalis-ixora-v1.1.dts": {
    "ethernet": [
@@ -8826,7 +8819,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8qm-apalis-v1.1-eval-v1.2.dts": {
    "ethernet": [
@@ -8849,7 +8848,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8qm-apalis-v1.1-eval.dts": {
    "ethernet": [
@@ -8872,7 +8877,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8qm-apalis-v1.1-ixora-v1.1.dts": {
    "ethernet": [
@@ -8895,7 +8906,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8qm-apalis-v1.1-ixora-v1.2.dts": {
    "ethernet": [
@@ -8918,7 +8935,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8qm-mek.dts": {
    "ethernet": [
@@ -8941,7 +8964,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "otg",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8qm-tqma8qm-mba8x.dts": {
    "ethernet": [
@@ -8969,7 +8998,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8qm-var-som-symphony.dts": {
    "ethernet": [
@@ -8992,7 +9027,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "otg",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8qp-apalis-v1.1-eval-v1.2.dts": {
    "ethernet": [
@@ -9015,7 +9056,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8qp-apalis-v1.1-eval.dts": {
    "ethernet": [
@@ -9038,7 +9085,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8qp-apalis-v1.1-ixora-v1.1.dts": {
    "ethernet": [
@@ -9061,7 +9114,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8qp-apalis-v1.1-ixora-v1.2.dts": {
    "ethernet": [
@@ -9084,7 +9143,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8qxp-ai_ml.dts": {
    "ethernet": [
@@ -9114,7 +9179,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8qxp-colibri-eval-v3.dts": {
    "ethernet": [
@@ -9132,7 +9203,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8qxp-colibri-iris-v2.dts": {
    "ethernet": [
@@ -9150,7 +9227,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8qxp-colibri-iris.dts": {
    "ethernet": [
@@ -9168,7 +9251,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8qxp-mek.dts": {
    "ethernet": [
@@ -9186,7 +9275,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "otg",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8qxp-tqma8xqp-mba8xx.dts": {
    "ethernet": [
@@ -9209,7 +9304,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8qxp-tqma8xqps-mb-smarc-2.dts": {
    "ethernet": [
@@ -9232,7 +9333,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@5b000000/usb@5b110000/usb@5b120000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "freescale/imx8ulp-9x9-evk.dts": {
    "ethernet": [
@@ -9633,8 +9740,18 @@
    "ethernet": [
     {
      "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4ceb0000"
+     "mode": "internal",
+     "node": "/soc/system-controller@4ceb0000/pcie@4ca00000/ethernet@0,0"
+    },
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4ceb0000/pcie@4cb00000/ethernet@10,0"
+    },
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4ceb0000/pcie@4cb00000/ethernet@8,0"
     }
    ],
    "pcie": [
@@ -9661,9 +9778,9 @@
   "freescale/imx95-15x15-ab2.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
     }
    ],
    "pcie": [],
@@ -9679,9 +9796,14 @@
   "freescale/imx95-15x15-evk.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
+    },
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@8,0"
     }
    ],
    "pcie": [],
@@ -9697,9 +9819,14 @@
   "freescale/imx95-15x15-frdm.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
+    },
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@8,0"
     }
    ],
    "pcie": [
@@ -9721,9 +9848,9 @@
   "freescale/imx95-19x19-evk-sof.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
     }
    ],
    "pcie": [
@@ -9750,9 +9877,9 @@
   "freescale/imx95-19x19-evk.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
     }
    ],
    "pcie": [
@@ -9779,9 +9906,14 @@
   "freescale/imx95-19x19-frdm-pro.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
+    },
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@8,0"
     }
    ],
    "pcie": [
@@ -9808,9 +9940,9 @@
   "freescale/imx95-19x19-verdin-evk.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
     }
    ],
    "pcie": [
@@ -9837,9 +9969,9 @@
   "freescale/imx95-aquila-clover.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
     }
    ],
    "pcie": [
@@ -9866,9 +9998,9 @@
   "freescale/imx95-aquila-dev.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
     }
    ],
    "pcie": [
@@ -9895,9 +10027,14 @@
   "freescale/imx95-libra-rdk-fpsc.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
+    },
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@8,0"
     }
    ],
    "pcie": [
@@ -9924,9 +10061,14 @@
   "freescale/imx95-toradex-smarc-dev.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
+    },
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@8,0"
     }
    ],
    "pcie": [
@@ -9953,9 +10095,14 @@
   "freescale/imx95-tqma9596la-mba95xxca.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
+    },
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@8,0"
     }
    ],
    "pcie": [
@@ -9982,9 +10129,14 @@
   "freescale/imx95-tqma9596sa-mb-smarc-2.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
+    },
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@8,0"
     }
    ],
    "pcie": [
@@ -10011,9 +10163,19 @@
   "freescale/imx95-var-dart-sonata.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
+    },
+    {
+     "mbps": 10000,
+     "mode": "10gbase-r",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@10,0"
+    },
+    {
+     "mbps": 1000,
+     "mode": "rgmii",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@8,0"
     }
    ],
    "pcie": [
@@ -10040,9 +10202,9 @@
   "freescale/imx95-verdin-nonwifi-dahlia.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
     }
    ],
    "pcie": [
@@ -10064,9 +10226,14 @@
   "freescale/imx95-verdin-nonwifi-dev.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
+    },
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@8,0"
     }
    ],
    "pcie": [
@@ -10088,9 +10255,14 @@
   "freescale/imx95-verdin-nonwifi-ivy.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
+    },
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@8,0"
     }
    ],
    "pcie": [
@@ -10112,9 +10284,9 @@
   "freescale/imx95-verdin-nonwifi-mallow.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
     }
    ],
    "pcie": [
@@ -10136,9 +10308,9 @@
   "freescale/imx95-verdin-nonwifi-yavia.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
     }
    ],
    "pcie": [
@@ -10160,9 +10332,14 @@
   "freescale/imx95-verdin-nonwifi-zinnia.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
+    },
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@8,0"
     }
    ],
    "pcie": [],
@@ -10178,9 +10355,9 @@
   "freescale/imx95-verdin-wifi-dahlia.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
     }
    ],
    "pcie": [
@@ -10202,9 +10379,14 @@
   "freescale/imx95-verdin-wifi-dev.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
+    },
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@8,0"
     }
    ],
    "pcie": [
@@ -10226,9 +10408,14 @@
   "freescale/imx95-verdin-wifi-ivy.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
+    },
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@8,0"
     }
    ],
    "pcie": [
@@ -10250,9 +10437,9 @@
   "freescale/imx95-verdin-wifi-mallow.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
     }
    ],
    "pcie": [
@@ -10274,9 +10461,9 @@
   "freescale/imx95-verdin-wifi-yavia.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
     }
    ],
    "pcie": [
@@ -10298,9 +10485,14 @@
   "freescale/imx95-verdin-wifi-zinnia.dts": {
    "ethernet": [
     {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc/system-controller@4cde0000"
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0"
+    },
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@8,0"
     }
    ],
    "pcie": [],
@@ -11303,8 +11495,20 @@
    "usb3": []
   },
   "nvidia/tegra186-p2771-0000.dts": {
-   "ethernet": [],
-   "pcie": [],
+   "ethernet": [
+    {
+     "mbps": 1000,
+     "mode": "rgmii",
+     "node": "/ethernet@2490000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/pcie@10003000"
+    }
+   ],
    "usb2": [],
    "usb3": [
     {
@@ -11315,8 +11519,20 @@
    ]
   },
   "nvidia/tegra186-p3509-0000+p3636-0001.dts": {
-   "ethernet": [],
-   "pcie": [],
+   "ethernet": [
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/ethernet@2490000"
+    }
+   ],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/pcie@10003000"
+    }
+   ],
    "usb2": [],
    "usb3": [
     {
@@ -11327,13 +11543,25 @@
    ]
   },
   "nvidia/tegra194-lenovo-thinkedge-se70.dts": {
-   "ethernet": [],
+   "ethernet": [
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/bus@0/ethernet@2490000"
+    }
+   ],
    "pcie": [],
    "usb2": [],
    "usb3": []
   },
   "nvidia/tegra194-p2972-0000.dts": {
-   "ethernet": [],
+   "ethernet": [
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/bus@0/ethernet@2490000"
+    }
+   ],
    "pcie": [
     {
      "gen": null,
@@ -11366,7 +11594,13 @@
    ]
   },
   "nvidia/tegra194-p3509-0000+p3668-0000.dts": {
-   "ethernet": [],
+   "ethernet": [
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/bus@0/ethernet@2490000"
+    }
+   ],
    "pcie": [
     {
      "gen": null,
@@ -11389,7 +11623,13 @@
    ]
   },
   "nvidia/tegra194-p3509-0000+p3668-0001.dts": {
-   "ethernet": [],
+   "ethernet": [
+    {
+     "mbps": 1000,
+     "mode": "rgmii-id",
+     "node": "/bus@0/ethernet@2490000"
+    }
+   ],
    "pcie": [
     {
      "gen": null,
@@ -11419,7 +11659,13 @@
   },
   "nvidia/tegra210-p2371-2180.dts": {
    "ethernet": [],
-   "pcie": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/pcie@1003000"
+    }
+   ],
    "usb2": [],
    "usb3": [
     {
@@ -11443,7 +11689,13 @@
   },
   "nvidia/tegra210-p3450-0000.dts": {
    "ethernet": [],
-   "pcie": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/pcie@1003000"
+    }
+   ],
    "usb2": [],
    "usb3": [
     {
@@ -11455,7 +11707,13 @@
   },
   "nvidia/tegra210-p3541-0000.dts": {
    "ethernet": [],
-   "pcie": [],
+   "pcie": [
+    {
+     "gen": null,
+     "lanes": null,
+     "node": "/pcie@1003000"
+    }
+   ],
    "usb2": [],
    "usb3": [
     {
@@ -12418,13 +12676,7 @@
    ]
   },
   "qcom/qcm6490-particle-tachyon.dts": {
-   "ethernet": [
-    {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc@0/ipa@1e40000"
-    }
-   ],
+   "ethernet": [],
    "pcie": [
     {
      "gen": null,
@@ -12699,13 +12951,7 @@
    ]
   },
   "qcom/qcs8550-rb5gen2.dts": {
-   "ethernet": [
-    {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc@0/ipa@3f40000"
-    }
-   ],
+   "ethernet": [],
    "pcie": [
     {
      "gen": null,
@@ -13062,13 +13308,7 @@
    ]
   },
   "qcom/sc7280-idp.dts": {
-   "ethernet": [
-    {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc@0/ipa@1e40000"
-    }
-   ],
+   "ethernet": [],
    "pcie": [
     {
      "gen": null,
@@ -13256,13 +13496,7 @@
    ]
   },
   "qcom/sm8350-hdk.dts": {
-   "ethernet": [
-    {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc@0/ipa@1e40000"
-    }
-   ],
+   "ethernet": [],
    "pcie": [
     {
      "gen": null,
@@ -13313,13 +13547,7 @@
    ]
   },
   "qcom/sm8550-hdk.dts": {
-   "ethernet": [
-    {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc@0/ipa@3f40000"
-    }
-   ],
+   "ethernet": [],
    "pcie": [
     {
      "gen": null,
@@ -13342,13 +13570,7 @@
    ]
   },
   "qcom/sm8650-hdk.dts": {
-   "ethernet": [
-    {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc@0/ipa@3f40000"
-    }
-   ],
+   "ethernet": [],
    "pcie": [
     {
      "gen": null,
@@ -13394,13 +13616,7 @@
    ]
   },
   "qcom/sm8650-qrd.dts": {
-   "ethernet": [
-    {
-     "mbps": null,
-     "mode": null,
-     "node": "/soc@0/ipa@3f40000"
-    }
-   ],
+   "ethernet": [],
    "pcie": [
     {
      "gen": null,
@@ -20352,7 +20568,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@f4000/cdns-usb@f900000/usb@f400000",
+     "role": "otg",
+     "speed": "high-speed"
+    }
+   ]
   },
   "ti/k3-am642-hummingboard-t-pcie.dts": {
    "ethernet": [
@@ -20370,7 +20592,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@f4000/cdns-usb@f900000/usb@f400000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
   },
   "ti/k3-am642-hummingboard-t-usb3.dts": {
    "ethernet": [
@@ -20382,7 +20610,13 @@
    ],
    "pcie": [],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@f4000/cdns-usb@f900000/usb@f400000",
+     "role": "host",
+     "speed": "super-speed"
+    }
+   ]
   },
   "ti/k3-am642-hummingboard-t.dts": {
    "ethernet": [
@@ -20394,7 +20628,13 @@
    ],
    "pcie": [],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@f4000/cdns-usb@f900000/usb@f400000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
   },
   "ti/k3-am642-phyboard-electra-rdk.dts": {
    "ethernet": [
@@ -20406,7 +20646,13 @@
    ],
    "pcie": [],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@f4000/cdns-usb@f900000/usb@f400000",
+     "role": "host",
+     "speed": "super-speed"
+    }
+   ]
   },
   "ti/k3-am642-sk.dts": {
    "ethernet": [
@@ -20418,7 +20664,13 @@
    ],
    "pcie": [],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@f4000/cdns-usb@f900000/usb@f400000",
+     "role": "host",
+     "speed": "super-speed"
+    }
+   ]
   },
   "ti/k3-am642-tqma64xxl-mbax4xxl.dts": {
    "ethernet": [
@@ -20430,7 +20682,13 @@
    ],
    "pcie": [],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@f4000/cdns-usb@f900000/usb@f400000",
+     "role": "otg",
+     "speed": "super-speed"
+    }
+   ]
   },
   "ti/k3-am6528-iot2050-basic-pg2.dts": {
    "ethernet": [],
@@ -20608,6 +20866,11 @@
      "node": "/bus@f0000/usb@f900000/usb@31000000",
      "role": "otg",
      "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/usb@f920000/usb@31200000",
+     "role": "otg",
+     "speed": "super-speed"
     }
    ]
   },
@@ -20632,7 +20895,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@100000/cdns-usb@4104000/usb@6000000",
+     "role": "host",
+     "speed": "super-speed"
+    }
+   ]
   },
   "ti/k3-am68-sk-base-board.dts": {
    "ethernet": [
@@ -20650,7 +20919,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@100000/cdns-usb@4104000/usb@6000000",
+     "role": "host",
+     "speed": "super-speed"
+    }
+   ]
   },
   "ti/k3-am69-aquila-clover.dts": {
    "ethernet": [
@@ -20688,7 +20963,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@100000/usb@4104000/usb@6000000",
+     "role": "otg",
+     "speed": "super-speed"
+    }
+   ]
   },
   "ti/k3-am69-aquila-dev.dts": {
    "ethernet": [
@@ -20726,7 +21007,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@100000/usb@4104000/usb@6000000",
+     "role": "otg",
+     "speed": "super-speed"
+    }
+   ]
   },
   "ti/k3-am69-sk.dts": {
    "ethernet": [
@@ -20754,7 +21041,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@100000/usb@4104000/usb@6000000",
+     "role": "otg",
+     "speed": "super-speed"
+    }
+   ]
   },
   "ti/k3-j7200-common-proc-board.dts": {
    "ethernet": [
@@ -20772,7 +21065,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@100000/cdns-usb@4104000/usb@6000000",
+     "role": "otg",
+     "speed": "high-speed"
+    }
+   ]
   },
   "ti/k3-j721e-beagleboneai64.dts": {
    "ethernet": [
@@ -20790,7 +21089,18 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@100000/cdns-usb@4104000/usb@6000000",
+     "role": "peripheral",
+     "speed": "super-speed"
+    },
+    {
+     "node": "/bus@100000/cdns-usb@4114000/usb@6400000",
+     "role": "host",
+     "speed": "super-speed"
+    }
+   ]
   },
   "ti/k3-j721e-common-proc-board.dts": {
    "ethernet": [
@@ -20818,7 +21128,18 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@100000/cdns-usb@4104000/usb@6000000",
+     "role": "otg",
+     "speed": "super-speed"
+    },
+    {
+     "node": "/bus@100000/cdns-usb@4114000/usb@6400000",
+     "role": "host",
+     "speed": "high-speed"
+    }
+   ]
   },
   "ti/k3-j721e-sk.dts": {
    "ethernet": [
@@ -20841,7 +21162,18 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@100000/cdns-usb@4104000/usb@6000000",
+     "role": "otg",
+     "speed": "super-speed"
+    },
+    {
+     "node": "/bus@100000/cdns-usb@4114000/usb@6400000",
+     "role": "host",
+     "speed": "super-speed"
+    }
+   ]
   },
   "ti/k3-j721s2-common-proc-board.dts": {
    "ethernet": [
@@ -20859,7 +21191,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@100000/cdns-usb@4104000/usb@6000000",
+     "role": "otg",
+     "speed": "high-speed"
+    }
+   ]
   },
   "ti/k3-j722s-evm.dts": {
    "ethernet": [
@@ -20882,6 +21220,11 @@
      "node": "/bus@f0000/usb@f900000/usb@31000000",
      "role": "otg",
      "speed": "high-speed"
+    },
+    {
+     "node": "/bus@f0000/usb@f920000/usb@31200000",
+     "role": "host",
+     "speed": "super-speed"
     }
    ]
   },
@@ -20911,7 +21254,13 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@100000/usb@4104000/usb@6000000",
+     "role": "otg",
+     "speed": "super-speed"
+    }
+   ]
   },
   "ti/k3-j784s4-evm.dts": {
    "ethernet": [
@@ -20939,10 +21288,16 @@
     }
    ],
    "usb2": [],
-   "usb3": []
+   "usb3": [
+    {
+     "node": "/bus@100000/usb@4104000/usb@6000000",
+     "role": "otg",
+     "speed": "super-speed"
+    }
+   ]
   }
  },
- "code": "8026b5c2a784",
+ "code": "f27c7ec70286",
  "socs": {
   "a1": {
    "a1": {
@@ -21528,6 +21883,7 @@
      "camera",
      "display",
      "ethernet",
+     "fw",
      "gpu",
      "mbox",
      "mmc",
@@ -21593,10 +21949,10 @@
        "/bus@f0000/dwc3-usb@f910000/usb@31100000"
       ]
      },
-     "venc": {
+     "vdec": {
       "count": 1,
       "nodes": [
-       "/bus@f0000/jpeg-encoder@fd20000"
+       "/bus@f0000/video-codec@30210000"
       ]
      }
     },
@@ -21615,6 +21971,7 @@
      "camera",
      "display",
      "ethernet",
+     "fw",
      "mbox",
      "mmc",
      "phy",
@@ -21622,7 +21979,7 @@
      "spi_flash",
      "thermal",
      "usb3",
-     "venc"
+     "vdec"
     ]
    }
   },
@@ -21696,6 +22053,7 @@
      "camera",
      "display",
      "ethernet",
+     "fw",
      "mbox",
      "mmc",
      "phy",
@@ -21823,6 +22181,12 @@
        "/bus@f0000/usb@f900000/usb@31000000",
        "/bus@f0000/usb@f910000/usb@31100000"
       ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/bus@f0000/video-codec@30210000"
+      ]
      }
     },
     "cpu": [
@@ -21839,13 +22203,15 @@
     "present": [
      "camera",
      "ethernet",
+     "fw",
      "mbox",
      "mmc",
      "phy",
      "rng",
      "spi_flash",
      "thermal",
-     "usb3"
+     "usb3",
+     "vdec"
     ]
    }
   },
@@ -21889,6 +22255,12 @@
        "/bus@f4000/mmc@fa00000",
        "/bus@f4000/mmc@fa10000"
       ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/bus@f4000/cdns-usb@f900000/usb@f400000"
+      ]
      }
     },
     "cpu": [
@@ -21911,13 +22283,15 @@
     ],
     "present": [
      "ethernet",
+     "fw",
      "mbox",
      "mmc",
      "pcie",
      "phy",
      "rng",
      "spi_flash",
-     "thermal"
+     "thermal",
+     "usb3"
     ]
    }
   },
@@ -21996,6 +22370,7 @@
     "present": [
      "display",
      "ethernet",
+     "fw",
      "gpu",
      "mbox",
      "mmc",
@@ -22062,6 +22437,7 @@
      "audio_codec",
      "display",
      "dsi",
+     "fw",
      "gpu",
      "i2s",
      "iommu",
@@ -22154,6 +22530,7 @@
      "adc",
      "display",
      "dsi",
+     "fw",
      "gpu",
      "hdmi",
      "iommu",
@@ -22247,6 +22624,7 @@
      "adc",
      "display",
      "dsi",
+     "fw",
      "gpu",
      "hdmi",
      "iommu",
@@ -22486,12 +22864,6 @@
      }
     ],
     "count": {
-     "camera": {
-      "count": 1,
-      "nodes": [
-       "/axi/isp@1000880000"
-      ]
-     },
      "ethernet": {
       "count": 1,
       "nodes": [
@@ -22760,6 +23132,7 @@
      "display",
      "dp",
      "dsi",
+     "fw",
      "iommu",
      "mbox",
      "mmc",
@@ -24408,6 +24781,12 @@
        "/bus@5b000000/mmc@5b020000"
       ]
      },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/bus@5b000000/usb@5b110000/usb@5b120000"
+      ]
+     },
      "usb_otg": {
       "count": 1,
       "nodes": [
@@ -24456,6 +24835,7 @@
      "pcie",
      "phy",
      "spi_flash",
+     "usb3",
      "usb_otg",
      "vdec",
      "venc"
@@ -24574,6 +24954,12 @@
        "/bus@5b000000/mmc@5b020000"
       ]
      },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/bus@5b000000/usb@5b110000/usb@5b120000"
+      ]
+     },
      "usb_otg": {
       "count": 1,
       "nodes": [
@@ -24622,6 +25008,7 @@
      "pcie",
      "phy",
      "spi_flash",
+     "usb3",
      "usb_otg",
      "vdec",
      "venc"
@@ -25113,6 +25500,12 @@
        "/bus@5f000000/sata@5f020000"
       ]
      },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/bus@5b000000/usb@5b110000/usb@5b120000"
+      ]
+     },
      "usb_otg": {
       "count": 1,
       "nodes": [
@@ -25175,6 +25568,7 @@
      "phy",
      "sata",
      "spi_flash",
+     "usb3",
      "usb_otg",
      "vdec",
      "venc"
@@ -25250,6 +25644,12 @@
        "/bus@5f000000/sata@5f020000"
       ]
      },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/bus@5b000000/usb@5b110000/usb@5b120000"
+      ]
+     },
      "usb_otg": {
       "count": 1,
       "nodes": [
@@ -25312,6 +25712,7 @@
      "phy",
      "sata",
      "spi_flash",
+     "usb3",
      "usb_otg",
      "vdec",
      "venc"
@@ -25366,6 +25767,12 @@
        "/bus@5b000000/mmc@5b020000"
       ]
      },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/bus@5b000000/usb@5b110000/usb@5b120000"
+      ]
+     },
      "usb_otg": {
       "count": 1,
       "nodes": [
@@ -25414,6 +25821,7 @@
      "pcie",
      "phy",
      "spi_flash",
+     "usb3",
      "usb_otg",
      "vdec",
      "venc"
@@ -25660,9 +26068,11 @@
     ],
     "count": {
      "ethernet": {
-      "count": 1,
+      "count": 3,
       "nodes": [
-       "/soc/system-controller@4ceb0000"
+       "/soc/system-controller@4ceb0000/pcie@4ca00000/ethernet@0,0",
+       "/soc/system-controller@4ceb0000/pcie@4cb00000/ethernet@10,0",
+       "/soc/system-controller@4ceb0000/pcie@4cb00000/ethernet@8,0"
       ]
      },
      "mmc": {
@@ -25767,9 +26177,11 @@
       ]
      },
      "ethernet": {
-      "count": 1,
+      "count": 3,
       "nodes": [
-       "/soc/system-controller@4cde0000"
+       "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@0,0",
+       "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@10,0",
+       "/soc/system-controller@4cde0000/pcie@4ca00000/ethernet@8,0"
       ]
      },
      "mmc": {
@@ -26324,6 +26736,12 @@
        "/bus@100000/mmc@4f80000",
        "/bus@100000/mmc@4fb0000"
       ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/bus@100000/cdns-usb@4104000/usb@6000000"
+      ]
      }
     },
     "cpu": [
@@ -26346,13 +26764,15 @@
     ],
     "present": [
      "ethernet",
+     "fw",
      "mbox",
      "mmc",
      "pcie",
      "phy",
      "rng",
      "spi_flash",
-     "thermal"
+     "thermal",
+     "usb3"
     ]
    }
   },
@@ -26391,6 +26811,12 @@
        "/bus@100000/ticsi2rx@4510000/csi-bridge@4514000"
       ]
      },
+     "dp": {
+      "count": 1,
+      "nodes": [
+       "/bus@100000/dp-bridge@a000000"
+      ]
+     },
      "ethernet": {
       "count": 1,
       "nodes": [
@@ -26408,6 +26834,13 @@
       "count": 1,
       "nodes": [
        "/bus@100000/ufs-wrapper@4e80000"
+      ]
+     },
+     "usb3": {
+      "count": 2,
+      "nodes": [
+       "/bus@100000/cdns-usb@4104000/usb@6000000",
+       "/bus@100000/cdns-usb@4114000/usb@6400000"
       ]
      }
     },
@@ -26442,8 +26875,10 @@
     "present": [
      "camera",
      "display",
+     "dp",
      "dsi",
      "ethernet",
+     "fw",
      "iommu",
      "mbox",
      "mmc",
@@ -26452,7 +26887,8 @@
      "rng",
      "spi_flash",
      "thermal",
-     "ufs"
+     "ufs",
+     "usb3"
     ]
    }
   },
@@ -26510,6 +26946,18 @@
        "/bus@100000/mmc@4f80000",
        "/bus@100000/mmc@4fb0000"
       ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/bus@100000/cdns-usb@4104000/usb@6000000"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/bus@100000/video-codec@4210000"
+      ]
      }
     },
     "cpu": [
@@ -26535,6 +26983,7 @@
      "display",
      "dsi",
      "ethernet",
+     "fw",
      "gpu",
      "mbox",
      "mmc",
@@ -26542,7 +26991,9 @@
      "phy",
      "rng",
      "spi_flash",
-     "thermal"
+     "thermal",
+     "usb3",
+     "vdec"
     ]
    }
   },
@@ -26597,15 +27048,16 @@
       ]
      },
      "usb3": {
-      "count": 1,
+      "count": 2,
       "nodes": [
-       "/bus@f0000/usb@f900000/usb@31000000"
+       "/bus@f0000/usb@f900000/usb@31000000",
+       "/bus@f0000/usb@f920000/usb@31200000"
       ]
      },
-     "venc": {
+     "vdec": {
       "count": 1,
       "nodes": [
-       "/bus@f0000/jpeg-encoder@fd20000"
+       "/bus@f0000/video-codec@30210000"
       ]
      }
     },
@@ -26634,6 +27086,7 @@
     "present": [
      "camera",
      "ethernet",
+     "fw",
      "mbox",
      "mmc",
      "pcie",
@@ -26642,7 +27095,7 @@
      "spi_flash",
      "thermal",
      "usb3",
-     "venc"
+     "vdec"
     ]
    }
   },
@@ -26682,6 +27135,12 @@
        "/bus@100000/ticsi2rx@4520000/csi-bridge@4524000"
       ]
      },
+     "dp": {
+      "count": 1,
+      "nodes": [
+       "/bus@100000/bridge@a000000"
+      ]
+     },
      "dsi": {
       "count": 2,
       "nodes": [
@@ -26707,6 +27166,19 @@
       "count": 1,
       "nodes": [
        "/bus@100000/ufs-wrapper@4e80000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/bus@100000/usb@4104000/usb@6000000"
+      ]
+     },
+     "vdec": {
+      "count": 2,
+      "nodes": [
+       "/bus@100000/video-codec@4210000",
+       "/bus@100000/video-codec@4220000"
       ]
      }
     },
@@ -26736,8 +27208,10 @@
     "present": [
      "camera",
      "display",
+     "dp",
      "dsi",
      "ethernet",
+     "fw",
      "mbox",
      "mmc",
      "pcie",
@@ -26745,7 +27219,9 @@
      "rng",
      "spi_flash",
      "thermal",
-     "ufs"
+     "ufs",
+     "usb3",
+     "vdec"
     ]
    }
   },
@@ -26785,6 +27261,12 @@
        "/bus@100000/ticsi2rx@4520000/csi-bridge@4524000"
       ]
      },
+     "dp": {
+      "count": 1,
+      "nodes": [
+       "/bus@100000/bridge@a000000"
+      ]
+     },
      "dsi": {
       "count": 1,
       "nodes": [
@@ -26810,6 +27292,19 @@
       "count": 1,
       "nodes": [
        "/bus@100000/ufs-wrapper@4e80000"
+      ]
+     },
+     "usb3": {
+      "count": 1,
+      "nodes": [
+       "/bus@100000/usb@4104000/usb@6000000"
+      ]
+     },
+     "vdec": {
+      "count": 2,
+      "nodes": [
+       "/bus@100000/video-codec@4210000",
+       "/bus@100000/video-codec@4220000"
       ]
      }
     },
@@ -26849,8 +27344,10 @@
     "present": [
      "camera",
      "display",
+     "dp",
      "dsi",
      "ethernet",
+     "fw",
      "mbox",
      "mmc",
      "pcie",
@@ -26858,7 +27355,9 @@
      "rng",
      "spi_flash",
      "thermal",
-     "ufs"
+     "ufs",
+     "usb3",
+     "vdec"
     ]
    }
   },
@@ -26950,9 +27449,8 @@
     ],
     "count": {
      "ethernet": {
-      "count": 5,
+      "count": 4,
       "nodes": [
-       "/soc/ierb@1f0800000",
        "/soc/pcie@1f0000000/ethernet@0,0",
        "/soc/pcie@1f0000000/ethernet@0,1",
        "/soc/pcie@1f0000000/ethernet@0,2",
@@ -27608,6 +28106,7 @@
      "audio_codec",
      "display",
      "dsi",
+     "fw",
      "gpu",
      "i2s",
      "iommu",
@@ -27665,6 +28164,7 @@
      "audio_codec",
      "display",
      "dsi",
+     "fw",
      "gpu",
      "i2s",
      "iommu",
@@ -28204,10 +28704,9 @@
       ]
      },
      "vdec": {
-      "count": 2,
+      "count": 1,
       "nodes": [
-       "/soc/vcodec@16020000",
-       "/soc/vpu@10020000"
+       "/soc/vcodec@16020000"
       ]
      },
      "venc": {
@@ -28239,6 +28738,7 @@
      "adc",
      "display",
      "dsi",
+     "fw",
      "hdmi",
      "iommu",
      "mbox",
@@ -28343,6 +28843,7 @@
      "adc",
      "display",
      "dsi",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -28454,6 +28955,7 @@
      "adc",
      "display",
      "dsi",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -28591,6 +29093,7 @@
      "dp",
      "dsi",
      "ethernet",
+     "fw",
      "gpu",
      "hdmi",
      "iommu",
@@ -28713,6 +29216,7 @@
     "present": [
      "display",
      "dsi",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -28859,6 +29363,7 @@
      "dp",
      "dsi",
      "ethernet",
+     "fw",
      "gpu",
      "hdmi",
      "iommu",
@@ -29094,6 +29599,7 @@
      "dp",
      "dsi",
      "ethernet",
+     "fw",
      "gpu",
      "hdmi",
      "iommu",
@@ -29253,6 +29759,7 @@
      "dp",
      "dsi",
      "ethernet",
+     "fw",
      "gpu",
      "hdmi",
      "iommu",
@@ -29429,6 +29936,7 @@
      "dp",
      "dsi",
      "ethernet",
+     "fw",
      "gpu",
      "hdmi",
      "iommu",
@@ -29693,7 +30201,7 @@
     "present": [
      "display",
      "dsi",
-     "ethernet",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -29728,12 +30236,6 @@
       "count": 1,
       "nodes": [
        "/soc@0/display-subsystem@ae00000/dsi@ae94000"
-      ]
-     },
-     "ethernet": {
-      "count": 1,
-      "nodes": [
-       "/soc@0/ipa@1e40000"
       ]
      },
      "mmc": {
@@ -29802,7 +30304,7 @@
      "display",
      "dp",
      "dsi",
-     "ethernet",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -29869,6 +30371,7 @@
     "present": [
      "adc",
      "ethernet",
+     "fw",
      "mmc",
      "pcie",
      "phy",
@@ -29974,6 +30477,7 @@
      "dp",
      "dsi",
      "ethernet",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -30030,6 +30534,7 @@
     "pcie": [],
     "present": [
      "adc",
+     "fw",
      "iommu",
      "mmc",
      "phy",
@@ -30075,6 +30580,7 @@
     "pcie": [],
     "present": [
      "adc",
+     "fw",
      "iommu",
      "mmc",
      "phy",
@@ -32038,6 +32544,7 @@
      "dp",
      "dsi",
      "ethernet",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -32133,6 +32640,7 @@
      "dp",
      "dsi",
      "ethernet",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -32239,6 +32747,7 @@
      "dp",
      "dsi",
      "ethernet",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -32304,6 +32813,7 @@
      "display",
      "dp",
      "dsi",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -32375,22 +32885,18 @@
      }
     ],
     "gpu": null,
-    "npu": {
-     "cores": 1,
-     "node": "/soc@0/interconnect@9990000"
-    },
+    "npu": null,
     "pcie": [],
     "present": [
      "adc",
      "display",
      "dp",
      "dsi",
-     "ethernet",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
      "mmc",
-     "npu",
      "phy",
      "spi_flash",
      "thermal",
@@ -32410,12 +32916,6 @@
       "count": 1,
       "nodes": [
        "/soc@0/spmi@c440000/pmic@0/adc@3100"
-      ]
-     },
-     "ethernet": {
-      "count": 1,
-      "nodes": [
-       "/soc@0/ipa@1e40000"
       ]
      },
      "mmc": {
@@ -32473,7 +32973,7 @@
      "display",
      "dp",
      "dsi",
-     "ethernet",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -32551,6 +33051,7 @@
      "dp",
      "dsi",
      "ethernet",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -32613,6 +33114,7 @@
      "adc",
      "display",
      "dsi",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -32703,7 +33205,7 @@
      "display",
      "dp",
      "dsi",
-     "ethernet",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -32761,6 +33263,7 @@
     "pcie": [],
     "present": [
      "adc",
+     "fw",
      "iommu",
      "mbox",
      "mmc",
@@ -32816,6 +33319,7 @@
     "npu": null,
     "pcie": [],
     "present": [
+     "fw",
      "iommu",
      "mbox",
      "mmc",
@@ -33061,6 +33565,7 @@
      "adc",
      "display",
      "dsi",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -33188,6 +33693,7 @@
      "display",
      "dp",
      "dsi",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -33272,6 +33778,7 @@
      "dp",
      "dsi",
      "ethernet",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -33386,10 +33893,7 @@
      }
     ],
     "gpu": null,
-    "npu": {
-     "cores": 1,
-     "node": "/soc@0/interconnect@9990000"
-    },
+    "npu": null,
     "pcie": [
      {
       "gen": null,
@@ -33412,11 +33916,11 @@
      "display",
      "dp",
      "dsi",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
      "mmc",
-     "npu",
      "pcie",
      "phy",
      "thermal",
@@ -33448,12 +33952,6 @@
       "count": 1,
       "nodes": [
        "/soc@0/display-subsystem@ae00000/dsi@ae94000"
-      ]
-     },
-     "ethernet": {
-      "count": 1,
-      "nodes": [
-       "/soc@0/ipa@1e40000"
       ]
      },
      "mmc": {
@@ -33536,7 +34034,7 @@
      "display",
      "dp",
      "dsi",
-     "ethernet",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -33625,6 +34123,7 @@
      "display",
      "dp",
      "dsi",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -33661,12 +34160,6 @@
        "/soc@0/display-subsystem@ae00000/dsi@ae94000"
       ]
      },
-     "ethernet": {
-      "count": 1,
-      "nodes": [
-       "/soc@0/ipa@3f40000"
-      ]
-     },
      "mmc": {
       "count": 1,
       "nodes": [
@@ -33737,7 +34230,7 @@
      "display",
      "dp",
      "dsi",
-     "ethernet",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -33773,12 +34266,6 @@
        "/soc@0/display-subsystem@ae00000/dsi@ae94000"
       ]
      },
-     "ethernet": {
-      "count": 1,
-      "nodes": [
-       "/soc@0/ipa@3f40000"
-      ]
-     },
      "mmc": {
       "count": 1,
       "nodes": [
@@ -33849,7 +34336,7 @@
      "display",
      "dp",
      "dsi",
-     "ethernet",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -33951,12 +34438,6 @@
        "/soc@0/display-subsystem@ae00000/dsi@ae94000"
       ]
      },
-     "ethernet": {
-      "count": 1,
-      "nodes": [
-       "/soc@0/ipa@3f40000"
-      ]
-     },
      "mmc": {
       "count": 1,
       "nodes": [
@@ -34021,7 +34502,7 @@
      "display",
      "dp",
      "dsi",
-     "ethernet",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -34159,6 +34640,12 @@
      }
     ],
     "count": {
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/ethernet@2490000"
+      ]
+     },
      "mmc": {
       "count": 3,
       "nodes": [
@@ -34177,6 +34664,18 @@
       "count": 1,
       "nodes": [
        "/usb@3530000"
+      ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/host1x@13e00000/nvdec@15480000"
+      ]
+     },
+     "venc": {
+      "count": 1,
+      "nodes": [
+       "/host1x@13e00000/nvenc@154c0000"
       ]
      }
     },
@@ -34198,18 +34697,28 @@
     ],
     "gpu": null,
     "npu": null,
-    "pcie": [],
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/pcie@10003000"
+     }
+    ],
     "present": [
      "display",
      "dsi",
+     "ethernet",
      "gpu",
      "i2s",
      "iommu",
      "mbox",
      "mmc",
+     "pcie",
      "phy",
      "sata",
-     "usb3"
+     "usb3",
+     "vdec",
+     "venc"
     ]
    }
   },
@@ -34248,6 +34757,12 @@
      }
     ],
     "count": {
+     "ethernet": {
+      "count": 1,
+      "nodes": [
+       "/bus@0/ethernet@2490000"
+      ]
+     },
      "mmc": {
       "count": 3,
       "nodes": [
@@ -34260,6 +34775,20 @@
       "count": 1,
       "nodes": [
        "/bus@0/usb@3610000"
+      ]
+     },
+     "vdec": {
+      "count": 2,
+      "nodes": [
+       "/bus@0/host1x@13e00000/nvdec@15140000",
+       "/bus@0/host1x@13e00000/nvdec@15480000"
+      ]
+     },
+     "venc": {
+      "count": 2,
+      "nodes": [
+       "/bus@0/host1x@13e00000/nvenc@154c0000",
+       "/bus@0/host1x@13e00000/nvenc@15a80000"
       ]
      }
     },
@@ -34303,6 +34832,7 @@
     ],
     "present": [
      "display",
+     "ethernet",
      "gpu",
      "i2s",
      "iommu",
@@ -34311,7 +34841,9 @@
      "pcie",
      "phy",
      "spi_flash",
-     "usb3"
+     "usb3",
+     "vdec",
+     "venc"
     ]
    }
   },
@@ -34347,6 +34879,18 @@
       "nodes": [
        "/usb@70090000"
       ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/host1x@50000000/nvdec@54480000"
+      ]
+     },
+     "venc": {
+      "count": 1,
+      "nodes": [
+       "/host1x@50000000/nvenc@544c0000"
+      ]
      }
     },
     "cpu": [
@@ -34364,19 +34908,28 @@
     ],
     "gpu": null,
     "npu": null,
-    "pcie": [],
+    "pcie": [
+     {
+      "gen": null,
+      "lanes": null,
+      "node": "/pcie@1003000"
+     }
+    ],
     "present": [
      "display",
      "dsi",
      "gpu",
      "i2s",
      "mmc",
+     "pcie",
      "phy",
      "sata",
      "spi_flash",
      "thermal",
      "usb2",
-     "usb3"
+     "usb3",
+     "vdec",
+     "venc"
     ]
    }
   },
@@ -34433,6 +34986,12 @@
       "nodes": [
        "/bus@0/usb@3610000"
       ]
+     },
+     "vdec": {
+      "count": 1,
+      "nodes": [
+       "/bus@0/host1x@13e00000/nvdec@15480000"
+      ]
      }
     },
     "cpu": [
@@ -34480,7 +35039,6 @@
     "present": [
      "display",
      "ethernet",
-     "gpu",
      "i2s",
      "iommu",
      "mbox",
@@ -34488,7 +35046,8 @@
      "pcie",
      "phy",
      "spi_flash",
-     "usb3"
+     "usb3",
+     "vdec"
     ]
    }
   },
@@ -34620,6 +35179,7 @@
      "adc",
      "display",
      "dp",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -34718,6 +35278,7 @@
      "adc",
      "display",
      "dp",
+     "fw",
      "gpu",
      "iommu",
      "mbox",
@@ -34818,6 +35379,7 @@
      "adc",
      "display",
      "dp",
+     "fw",
      "gpu",
      "iommu",
      "mbox",

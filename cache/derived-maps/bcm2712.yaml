@@ -22,8 +22,9 @@ features:
 - id: camera
   name: Camera
   name_zh: 摄像头
-  requires:
-  - isp
+  any_of:
+  - - rp1_csi0
+  - - rp1_csi1
 - id: ethernet
   name: Ethernet (SoC MAC)
   name_zh: 以太网 (SoC MAC)

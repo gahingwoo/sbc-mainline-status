@@ -16,6 +16,7 @@ features:
   - tcon1
   - mixer1
   - hdmi_phy
+  - de
 - id: dsi
   name: MIPI DSI
   name_zh: MIPI DSI
@@ -23,6 +24,8 @@ features:
   - dsi
   - tcon0
   - dphy
+  - mixer0
+  - de
 - id: gpu
   name: GPU (Mali-400)
   name_zh: GPU (Mali-400)
@@ -36,8 +39,8 @@ features:
   board_node:
     compatible_re: -video-engine$
 - id: camera
-  name: Camera (MIPI CSI)
-  name_zh: 摄像头 (MIPI CSI)
+  name: Camera (parallel CSI)
+  name_zh: 摄像头 (并口 CSI)
   requires:
   - csi
 - id: ethernet

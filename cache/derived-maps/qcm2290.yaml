@@ -29,11 +29,6 @@ features:
   - venus
   flags:
   - needs_userspace
-- id: ethernet
-  name: Ethernet (SoC MAC)
-  name_zh: 以太网 (SoC MAC)
-  requires:
-  - ipa
 - id: usb3
   name: USB 3
   name_zh: USB 3
@@ -82,6 +77,5 @@ features:
 - id: thermal
   name: Thermal sensor
   name_zh: 温度传感
-  any_of:
-  - - lmh_cluster
-  - - tsens0
+  requires:
+  - tsens0

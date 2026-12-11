@@ -35,18 +35,6 @@ features:
   - venus
   flags:
   - needs_userspace
-- id: npu
-  name: NPU
-  name_zh: NPU
-  requires:
-  - npu_noc
-  flags:
-  - needs_userspace
-- id: ethernet
-  name: Ethernet (SoC MAC)
-  name_zh: 以太网 (SoC MAC)
-  requires:
-  - ipa
 - id: usb3
   name: USB 3
   name_zh: USB 3

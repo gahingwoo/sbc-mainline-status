@@ -14,12 +14,16 @@ features:
   name_zh: GPU (Mali (Valhall))
   requires:
   - gpu
+- id: usb2
+  name: USB 2 host
+  name_zh: USB 2 主机
+  requires:
+  - usb2
 - id: usb_otg
   name: USB OTG
   name_zh: USB OTG
-  any_of:
-  - - usb1
-  - - usb2
+  requires:
+  - usb1
 - id: emmc
   name: eMMC
   name_zh: eMMC

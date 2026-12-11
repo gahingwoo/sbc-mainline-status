@@ -12,9 +12,11 @@ features:
   name_zh: HDMI 显示
   requires:
   - hdmi
+  - tcon_top
   - tcon_tv
   - mixer0
   - hdmi_phy
+  - de
 - id: gpu
   name: GPU (Mali-T720)
   name_zh: GPU (Mali-T720)
@@ -48,12 +50,8 @@ features:
   - - ehci0
     - ohci0
     - usb2phy
-- id: usb_otg
-  name: USB OTG
-  name_zh: USB OTG
-  requires:
-  - usb2otg
-  - usb2phy
+  - - usb2otg
+    - usb2phy
 - id: emmc
   name: eMMC
   name_zh: eMMC

@@ -48,11 +48,18 @@ features:
   requires:
   - pcie0
   - hsio_phy
+- id: usb3
+  name: USB 3
+  name_zh: USB 3
+  requires:
+  - usbotg3_cdns3
+  - usb3_phy
 - id: usb_otg
   name: USB OTG
   name_zh: USB OTG
   requires:
   - usbotg1
+  - usbphy1
 - id: emmc
   name: eMMC
   name_zh: eMMC

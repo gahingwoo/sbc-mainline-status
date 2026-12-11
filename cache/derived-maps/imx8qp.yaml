@@ -59,22 +59,29 @@ features:
   requires:
   - sata
   - hsio_phy
+- id: usb3
+  name: USB 3
+  name_zh: USB 3
+  requires:
+  - usbotg3_cdns3
+  - usb3_phy
 - id: usb_otg
   name: USB OTG
   name_zh: USB OTG
   requires:
   - usbotg1
+  - usbphy1
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - usdhc1
 - id: sd
   name: SD card
   name_zh: SD 卡
   any_of:
   - - usdhc2
   - - usdhc3
-- id: mmc
-  name: SD, eMMC or SDIO
-  name_zh: SD、eMMC 或 SDIO
-  requires:
-  - usdhc1
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

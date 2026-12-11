@@ -25,6 +25,7 @@ features:
   name_zh: 视频解码
   requires:
   - video_decoder
+  - scp
   flags:
   - needs_userspace
 - id: venc
@@ -32,14 +33,21 @@ features:
   name_zh: 视频编码
   requires:
   - venc
+  - scp
   flags:
   - needs_userspace
 - id: usb3
   name: USB 3
   name_zh: USB 3
-  any_of:
-  - - usb_host0
-  - - usb_host1
+  requires:
+  - usb_host1
+  - u3phy0
+- id: usb2
+  name: USB 2 host
+  name_zh: USB 2 主机
+  requires:
+  - usb_host0
+  - u3phy1
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

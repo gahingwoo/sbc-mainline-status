@@ -19,6 +19,7 @@ features:
   name_zh: 以太网 (SoC MAC)
   any_of:
   - - mcu_cpsw
+    - phy_gmii_sel
   - - icssg0_eth
 - id: pcie
   name: PCIe
@@ -32,12 +33,16 @@ features:
 - id: usb3
   name: USB 3
   name_zh: USB 3
-  any_of:
-  - - dwc3_0
-    - usb0_phy
-    - serdes0
-  - - dwc3_1
-    - usb1_phy
+  requires:
+  - dwc3_0
+  - usb0_phy
+  - serdes0
+- id: usb2
+  name: USB 2 host
+  name_zh: USB 2 主机
+  requires:
+  - dwc3_1
+  - usb1_phy
 - id: emmc
   name: eMMC
   name_zh: eMMC

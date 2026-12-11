@@ -81,6 +81,7 @@ features:
   - - isp0
     - mipi_dphy_rx0
   - - isp1
+    - mipi_dsi1
 - id: ethernet
   name: Ethernet (SoC GMAC)
   name_zh: 以太网 (SoC GMAC)
@@ -98,8 +99,10 @@ features:
   any_of:
   - - usbdrd_dwc3_0
     - tcphy0
+    - u2phy0
   - - usbdrd_dwc3_1
     - tcphy1
+    - u2phy1
 - id: usb2
   name: USB 2 host
   name_zh: USB 2 主机
@@ -115,6 +118,7 @@ features:
   name_zh: eMMC
   requires:
   - sdhci
+  - emmc_phy
 - id: sd
   name: SD card
   name_zh: SD 卡

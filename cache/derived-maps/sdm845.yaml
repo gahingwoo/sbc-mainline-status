@@ -37,11 +37,6 @@ features:
   - venus
   flags:
   - needs_userspace
-- id: ethernet
-  name: Ethernet (SoC MAC)
-  name_zh: 以太网 (SoC MAC)
-  requires:
-  - ipa
 - id: pcie
   name: PCIe
   name_zh: PCIe
@@ -103,8 +98,6 @@ features:
   name: Thermal sensor
   name_zh: 温度传感
   any_of:
-  - - lmh_cluster1
-  - - lmh_cluster0
   - - pm8998_adc_tm
   - - pm8998_temp
   - - tsens0

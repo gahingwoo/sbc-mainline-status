@@ -34,6 +34,7 @@ features:
   name_zh: 视频解码
   requires:
   - vcodec_dec
+  - scp
   flags:
   - needs_userspace
 - id: venc
@@ -41,6 +42,7 @@ features:
   name_zh: 视频编码
   requires:
   - vcodec_enc
+  - scp
   flags:
   - needs_userspace
 - id: usb3
@@ -48,6 +50,7 @@ features:
   name_zh: USB 3
   requires:
   - usb_host
+  - u3phy
 - id: emmc
   name: eMMC
   name_zh: eMMC

@@ -28,9 +28,10 @@ features:
   name_zh: 以太网 (SoC MAC)
   requires:
   - cpsw3g
-- id: usb3
-  name: USB 3
-  name_zh: USB 3
+  - phy_gmii_sel
+- id: usb2
+  name: USB 2 host
+  name_zh: USB 2 主机
   any_of:
   - - usb0
   - - usb1

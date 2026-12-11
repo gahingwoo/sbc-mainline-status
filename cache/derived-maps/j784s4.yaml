@@ -10,15 +10,28 @@ root_compatible:
 - ti,j784s4-evm
 derived: true
 features:
+- id: dp
+  name: DisplayPort
+  name_zh: DisplayPort
+  requires:
+  - mhdp
+  - dss
+  - serdes4
 - id: dsi
   name: MIPI DSI
   name_zh: MIPI DSI
   requires:
   - dsi0
-  - mhdp
   - dss
   - dphy_tx0
-  - serdes4
+- id: vdec
+  name: Video decode
+  name_zh: 视频解码
+  any_of:
+  - - vpu0
+  - - vpu1
+  flags:
+  - needs_userspace
 - id: camera
   name: Camera
   name_zh: 摄像头
@@ -34,8 +47,12 @@ features:
   name_zh: 以太网 (SoC MAC)
   any_of:
   - - mcu_cpsw
+    - phy_gmii_sel
   - - main_cpsw0
+    - cpsw0_phy_gmii_sel
+    - serdes2
   - - main_cpsw1
+    - cpsw1_phy_gmii_sel
 - id: pcie
   name: PCIe
   name_zh: PCIe
@@ -48,6 +65,12 @@ features:
     - serdes1
   - - pcie3_rc
     - serdes0
+- id: usb3
+  name: USB 3
+  name_zh: USB 3
+  requires:
+  - usb0
+  - serdes0
 - id: emmc
   name: eMMC
   name_zh: eMMC

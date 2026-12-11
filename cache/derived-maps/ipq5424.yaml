@@ -14,9 +14,13 @@ features:
   name_zh: PCIe
   any_of:
   - - pcie3
+    - pcie3_phy
   - - pcie2
+    - pcie2_phy
   - - pcie1
+    - pcie1_phy
   - - pcie0
+    - pcie0_phy
 - id: usb3
   name: USB 3
   name_zh: USB 3

@@ -40,11 +40,6 @@ features:
   - iris
   flags:
   - needs_userspace
-- id: ethernet
-  name: Ethernet (SoC MAC)
-  name_zh: 以太网 (SoC MAC)
-  requires:
-  - ipa
 - id: pcie
   name: PCIe
   name_zh: PCIe
@@ -110,6 +105,7 @@ features:
   - - pm8550vs_g_temp_alarm
   - - pm8550b_temp_alarm
   - - pm8550ve_temp_alarm
+  - - /soc@0/spmi@c400000/pmic@a/temp-alarm@a00
   - - pm8010_m_temp_alarm
   - - pm8010_n_temp_alarm
   - - tsens0

@@ -18,11 +18,13 @@ root_compatible:
 - nvidia,tegra234-vdk
 derived: true
 features:
-- id: gpu
-  name: GPU
-  name_zh: GPU
+- id: vdec
+  name: Video decode
+  name_zh: 视频解码
   requires:
   - /bus@0/host1x@13e00000/nvdec@15480000
+  flags:
+  - needs_userspace
 - id: ethernet
   name: Ethernet (SoC MAC)
   name_zh: 以太网 (SoC MAC)
@@ -71,16 +73,16 @@ features:
   requires:
   - /bus@0/usb@3610000
   - xusb_padctl
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
+  requires:
+  - /bus@0/mmc@3460000
 - id: sd
   name: SD card
   name_zh: SD 卡
   requires:
   - /bus@0/mmc@3400000
-- id: mmc
-  name: SD, eMMC or SDIO
-  name_zh: SD、eMMC 或 SDIO
-  requires:
-  - /bus@0/mmc@3460000
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash

@@ -48,12 +48,16 @@ features:
   requires:
   - pcie0
   - pcie_phy
+- id: usb2
+  name: USB 2 host
+  name_zh: USB 2 主机
+  requires:
+  - usbotg2
 - id: usb_otg
   name: USB OTG
   name_zh: USB OTG
-  any_of:
-  - - usbotg1
-  - - usbotg2
+  requires:
+  - usbotg1
 - id: emmc
   name: eMMC
   name_zh: eMMC

@@ -29,9 +29,9 @@ features:
     - usbphy1
   - - usbotg2
     - usbphy2
-- id: mmc
-  name: SD, eMMC or SDIO
-  name_zh: SD、eMMC 或 SDIO
+- id: emmc
+  name: eMMC
+  name_zh: eMMC
   requires:
   - usdhc0
 - id: spi_flash

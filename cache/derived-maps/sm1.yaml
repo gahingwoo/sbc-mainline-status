@@ -56,6 +56,9 @@ features:
   name_zh: USB 3
   requires:
   - dwc3
+  - usb2_phy0
+  - usb2_phy1
+  - usb3_pcie_phy
 - id: usb_otg
   name: USB OTG
   name_zh: USB OTG

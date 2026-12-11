@@ -14,10 +14,12 @@ features:
   name_zh: PCIe
   any_of:
   - - pcie1
+    - pcie1_phy
   - - pcie0
-- id: usb3
-  name: USB 3
-  name_zh: USB 3
+    - pcie0_phy
+- id: usb2
+  name: USB 2 host
+  name_zh: USB 2 主机
   requires:
   - usb
   - usbphy0

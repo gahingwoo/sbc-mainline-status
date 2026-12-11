@@ -16,7 +16,9 @@ features:
   name_zh: PCIe
   any_of:
   - - pcie1
+    - pcie_qmp1
   - - pcie0
+    - pcie_qmp0
 - id: usb3
   name: USB 3
   name_zh: USB 3

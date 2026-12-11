@@ -52,12 +52,16 @@ features:
 - id: usb3
   name: USB 3
   name_zh: USB 3
-  any_of:
-  - - usb3
-    - usb3phy
-    - hsusb_phy1
-  - - usb2
-    - hsusb_phy2
+  requires:
+  - usb3
+  - usb3phy
+  - hsusb_phy1
+- id: usb2
+  name: USB 2 host
+  name_zh: USB 2 主机
+  requires:
+  - usb2
+  - hsusb_phy2
 - id: sd
   name: SD card
   name_zh: SD 卡
