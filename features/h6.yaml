@@ -14,9 +14,12 @@ features:
 - id: hdmi
   requires:
   - hdmi
+  - tcon_top
   - tcon_tv
   - mixer0
   - hdmi_phy
+  # the DRM master the mixers belong to (allwinner,pipelines), off in the dtsi
+  - de
 - id: vdec
   board_node:
     compatible_re: -video-engine$|-vpu-g2$
@@ -30,4 +33,7 @@ features:
     - usb2phy
   - - ehci0
     - ohci0
+    - usb2phy
+  # musb, dr_mode "host" on every H6 board
+  - - usb2otg
     - usb2phy

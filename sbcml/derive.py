@@ -96,6 +96,11 @@ def bindings_index(root: Path) -> dict[str, str]:
                     sub += [(c, str(f.relative_to(root))) for c in sorted(_compatibles(v))]
     for c, f in sub:
         idx.setdefault(c, f)
+    # a binding not yet converted to YAML (Tegra186's EQOS and PCIe): the
+    # quoted compatibles of its text, after every YAML one
+    for f in sorted(root.rglob("*.txt")):
+        for c in re.findall(r'"([a-z0-9][a-z0-9-]*,[a-z0-9][a-z0-9.,_+-]*)"', f.read_text(errors="replace")):
+            idx.setdefault(c, str(f.relative_to(root)))
     return idx
 
 
@@ -110,7 +115,11 @@ CPU_FREQ_PROPS = {"operating-points", "clocks", "performance-domains", "qcom,fre
 # what an MMC controller is used for, as the boards' trees say (mmc-controller-common.yaml)
 MMC_PROPS = {"non-removable", "no-sd", "no-sdio", "no-mmc", "cd-gpios", "broken-cd", "cap-sdio-irq", "mmc-pwrseq",
              "keep-power-in-suspend", "cap-mmc-highspeed", "cap-sd-highspeed", "mmc-hs200-1_8v", "mmc-hs400-1_8v",
-             "mmc-ddr-1_8v", "sd-uhs-sdr50", "sd-uhs-sdr104"}
+             "mmc-ddr-1_8v", "sd-uhs-sdr50", "sd-uhs-sdr104", "bus-width"}
+# a device's link to a part it cannot work without, given as a plain phandle
+# list by its vendor's binding: i.MX ChipIdea's USB PHY,
+# MediaTek's codec firmware processor, a Tegra SOR's DP AUX channel
+PHANDLE_DEPS = {"fsl,usbphy", "mediatek,scp", "mediatek,vpu", "nvidia,dpaux"}
 # what a Tegra SOR drives, as the boards' trees wire it: an HDMI connector's
 # DDC bus and supply, or a DisplayPort AUX channel
 SOR_PROPS = {"nvidia,ddc-i2c-bus", "hdmi-supply", "nvidia,dpaux"}
@@ -155,7 +164,7 @@ def tree_links(blob: bytes) -> dict:
                 nodes[cur]["status"] = "okay" if st == "ok" else st
             elif pname == "phandle" and length == 4:
                 by_phandle[struct.unpack(">I", raw)[0]] = cur
-            elif pname in ("phys", "remote-endpoint", "iommus", "sound-dai", "mboxes") and length >= 4:
+            elif (pname in ("phys", "remote-endpoint", "iommus", "sound-dai", "mboxes") or pname in PHANDLE_DEPS) and length >= 4:
                 raw_links.append((cur, pname, raw))
             elif pname in ("#phy-cells", "#iommu-cells", "#sound-dai-cells", "#mbox-cells") and length == 4:
                 ncells[(cur, pname)] = struct.unpack(">I", raw)[0]
@@ -168,6 +177,9 @@ def tree_links(blob: bytes) -> dict:
         if pname == "remote-endpoint":
             if cells[0] in by_phandle:
                 nodes[path]["remote"].append(by_phandle[cells[0]])
+        elif pname in PHANDLE_DEPS:
+            # phandles only, no arguments
+            nodes[path]["deps"] += [by_phandle[c] for c in cells if c in by_phandle]
         else:
             # phys/iommus = <&node args...>, each phandle followed by as many
             # arguments as its node's #phy-cells/#iommu-cells: an argument is
@@ -201,8 +213,10 @@ def links_of(path: str, nodes: dict) -> set[str]:
     for p, n in nodes.items():
         if p.startswith(path + "/"):
             out |= {device_of(r, nodes) for r in n["remote"]}
-            if not n["compatible"]:  # simple-audio-card,cpu: the card's own
-                out |= {device_of(r, nodes) for r in n["deps"]}
+            if not n["compatible"]:
+                # simple-audio-card,cpu: the card's own; a PCIe root port's
+                # PHY (pcie@0 under Qualcomm's controller): the controller's
+                out |= {device_of(r, nodes) for r in n["deps"] + n["phys"]}
     out.discard(path)
     return out
 
@@ -229,6 +243,10 @@ def _classify(compatibles: list[str], idx: dict[str, str], path: str = "") -> st
         return "iommu"
     if top == "mailbox":
         return "mbox"  # a mailbox a device talks to its firmware through (i.MX8 VPU's MU)
+    if top == "interconnect":
+        return None  # a bus, whatever it serves (Qualcomm's npu-noc is not the NPU)
+    if top == "remoteproc" or top == "media" and "mediatek" in c and re.search(r"-vpu\b", c):
+        return "fw"  # a processor a device's firmware runs on (MediaTek's SCP and MT8173 VPU for the codecs)
     if "phy" in c.replace("phy-", "") and top in ("display", "phy") or name.endswith("phy"):
         return "phy"  # an HDMI or DSI PHY is what HDMI needs, not HDMI
     if name.startswith("npu") or "npu" in c:
@@ -246,27 +264,37 @@ def _classify(compatibles: list[str], idx: dict[str, str], path: str = "") -> st
     if top == "media" and any(k in c for k in ("venus", "iris")):
         return "vdec"  # Qualcomm's video codec block, decode and encode
     if top == "display":
+        if "padctl" in c:
+            return "phy"  # Tegra186's DSI pad control: pads, not a DSI host
         if "hdmi" in b or "hdmi" in c:
             return "hdmi_rx" if ("receiver" in c or "hdmirx" in c or "hdmi-rx" in c or "/media/" in b) else "hdmi"
         if "dsi" in b or "dsi" in c:
             return "dsi"
-        if re.search(r"(^|[-/,])e?dp([-.]|$)", b) or re.search(r"[-,]e?dp\b", c):
-            return "dp"
+        if re.search(r"-dp-intf\b", c):
+            return "display"  # MediaTek's DP interface: the display path that feeds a DP or eDP transmitter
+        if re.search(r"(^|[-/,])e?dp([-.]|$)", b) or re.search(r"[-,]e?dp\b", c) or "mhdp" in c:
+            return "dp"  # Cadence MHDP8546 is a DisplayPort transmitter
         return "display"
     if top == "gpu":
+        if "/host1x/" in b:
+            # Tegra's host1x engines are not the GPU: NVDEC decodes, NVENC
+            # encodes video; VIC, NVJPG and host1x itself are neither
+            return "vdec" if "nvdec" in c else "venc" if "nvenc" in c else None
         return "gpu"
     if top == "npu" or "rknn" in c or "npu" in b.split("/")[-1]:
         return "npu"
     if top == "accel":
         return "npu"
     if top == "net" and not any(k in b for k in ("wireless", "can", "bluetooth", "dsa", "mdio", "phy")):
-        # TI's CPTS and ICSS IEP are PTP clocks, not a MAC
-        return None if re.search(r"-cpts\b|-iep\b", c) else "ethernet"
+        # not a MAC: TI's CPTS and ICSS IEP (PTP clocks), Qualcomm's IPA and
+        # BAM-DMUX (the modem's data path), NXP's ENETC IERB and NETC block
+        # control (registers that set up the ports), an SFP cage (the board's)
+        return None if re.search(r"-cpts\b|-iep\b|-ipa\b|bam-dmux|-ierb\b|netc-blk-ctrl|^sff,|\bsff,", c) else "ethernet"
     if top == "mmc":
         return "mmc"
     if top == "usb":
-        if any(k in c for k in ("dwc3", "xhci")) or "xusb" in c and "padctl" not in c and "-dev" not in c:
-            return "usb3"  # NVIDIA's XUSB host is an xHCI
+        if any(k in c for k in ("dwc3", "xhci", "cdns,usb3")) or "xusb" in c and "padctl" not in c and "-dev" not in c:
+            return "usb3"  # NVIDIA's XUSB host is an xHCI; Cadence USB3 (TI J7, AM64, i.MX8QM)
         if any(k in c for k in ("ehci", "ohci")):
             return "usb2"
         # DWC2 and ChipIdea by their bindings too: Pi 3's brcm,bcm2835-usb and
@@ -279,6 +307,12 @@ def _classify(compatibles: list[str], idx: dict[str, str], path: str = "") -> st
     if top == "media":
         if any(k in c for k in ("hdmirx", "hdmi-rx")):
             return "hdmi_rx"
+        if "jpeg" in c or "jpeg" in b.rsplit("/", 1)[-1]:
+            return None  # a JPEG codec is not video (TI's E5010)
+        if "wave5" in c or "cnm," in c:
+            return "vdec"  # Chips&Media Wave5 (TI's wave521c): decode and encode, as Venus
+        if "pispbe" in c:
+            return None  # Pi 5's ISP back end works from memory: no sensor input
         if any(k in c for k in ("vepu", "encoder", "-enc")):
             return "venc"
         if any(k in c for k in ("vdec", "decoder", "video-engine", "vdpu", "-vpu", "av1", "vcodec-dec")) or (
@@ -286,13 +320,14 @@ def _classify(compatibles: list[str], idx: dict[str, str], path: str = "") -> st
             return "vdec"  # MediaTek: mediatek,mt8195-vcodec-dec, its binding a decoder's
         if re.search(r"[-,]isi\b", c):
             return "capture"  # NXP's ISI: the DMA a CSI-2 receiver feeds, which makes the video node
-        if any(k in c for k in ("csi", "isp", "vicap", "cif")):
-            return "camera"
+        if any(k in c for k in ("csi", "isp", "vicap", "cif", "-cfe")):
+            return "camera"  # Pi 5's RP1 CFE: its CSI-2 receiver
         return None
     if top == "iio" and "/adc/" in b:
         return "adc"
     if top == "thermal":
-        return "thermal"
+        # Qualcomm's LMh limits current and temperature: not a sensor
+        return None if re.search(r"-lmh\b", c) else "thermal"
     if top == "sound":
         if "analog" in c or "dai" in c or any(k in c for k in ("i2s", "spdif", "sai")):
             return "i2s"  # parts a codec needs
@@ -302,7 +337,7 @@ def _classify(compatibles: list[str], idx: dict[str, str], path: str = "") -> st
     return None
 
 
-SUPPORT = {"display", "phy", "i2s", "iommu", "mbox", "capture"}
+SUPPORT = {"display", "phy", "i2s", "iommu", "mbox", "capture", "fw"}
 # the hand maps' ids that a derived kind stands for
 KIND_OF = {"hdmi": "hdmi", "hdmi_rx": "hdmi_rx", "dp": "dp", "edp": "edp", "dsi": "dsi", "gpu": "gpu", "vdec": "vdec",
            "venc": "venc", "npu": "npu", "ethernet": "ethernet", "pcie": "pcie", "pcie2": "pcie", "pcie3": "pcie",
@@ -334,9 +369,17 @@ def derive_soc(soc_paths: set[str], trees: list[dict], idx: dict[str, str]) -> l
     the nodes it needs: its links on any of the SoC's boards (a board wires
     HDMI to the display controller in its own tree), followed through
     display nodes (Allwinner's HDMI reaches the mixer through the TCON)."""
-    nodes = trees[0]["nodes"]
+    # a node's compatible from any board that gives one: i.MX8QXP's vpu has
+    # none in its dtsi, each board that uses it sets it
+    comp = {}
+    for t in trees:
+        for p in soc_paths:
+            if p not in comp and p in t["nodes"] and t["nodes"][p]["compatible"]:
+                comp[p] = t["nodes"][p]["compatible"]
+    nodes = {p: {**trees[0]["nodes"].get(p, {"status": "okay", "phys": [], "deps": [], "remote": [], "props": {}}),
+                 "compatible": c} for p, c in comp.items()}
     out = []
-    raw = {p: classify(nodes[p]["compatible"], idx, p) for p in soc_paths if p in nodes and nodes[p]["compatible"]}
+    raw = {p: classify(nodes[p]["compatible"], idx, p) for p in nodes}
 
     def inner(p):
         # the device inside a glue or wrapper node of its own kind (a DWC3
@@ -361,10 +404,20 @@ def derive_soc(soc_paths: set[str], trees: list[dict], idx: dict[str, str]) -> l
         # there are several (FMan's MACs, a NETC's ports), any one will do
         ins = inner(p)
         own = {q for q in ins if any(q in t["nodes"] and t["nodes"][q]["status"] != "okay" for t in trees)}
+        # a USB host core's PHYs may be its glue parent's (Amlogic's dwc3 in its
+        # usb-ctrl, MediaTek's xHCI in its MTU3): followed as the core's own
+        parent = p.rsplit("/", 1)[0]
+        glue = [parent] if kind in ("usb3", "usb2") and parent in nodes and raw.get(parent) is None \
+            and any(parent in t["nodes"] and t["nodes"][parent]["phys"] for t in trees) else []
+        node = p
+        if len(ins) == 1 and any(p in t["nodes"] and not t["nodes"][p]["compatible"] for t in trees):
+            # the outer node has no compatible on some boards (i.MX8's vpu):
+            # the scan does not keep it there, so its inner device decides
+            node, own = ins[0], set()
         if len(ins) < 2:
-            alts = [needs_of(p, [p] + ins, kind, soc_paths, trees, idx) | own]
+            alts = [needs_of(p, [p] + ins + glue, kind, soc_paths, trees, idx) | own]
         else:
-            alts, top = [], needs_of(p, [p], kind, soc_paths, trees, idx)
+            alts, top = [], needs_of(p, [p] + glue, kind, soc_paths, trees, idx)
             for q in ins:
                 a = top | needs_of(p, [q], kind, soc_paths, trees, idx) | ({q} & own)
                 if a not in alts:
@@ -373,11 +426,13 @@ def derive_soc(soc_paths: set[str], trees: list[dict], idx: dict[str, str]) -> l
             kind = "edp"  # a panel's eDP is its own row, as the hand maps have it (RK3588)
         if kind == "usb3" and usb2_only(p, trees, inner(p)):
             kind = "usb2"  # a DWC3 wired to USB 2 PHYs only (S905X, S912)
+        if kind == "usb_otg" and host_only(p, trees):
+            kind = "usb2"  # a DWC2 or ChipIdea fixed to host (GXBB, S32G): a USB 2 host, not OTG
         for need in alts:
-            d = {"kind": kind, "node": p, "needs": sorted(need)}
+            d = {"kind": kind, "node": node, "needs": sorted(need)}
             if kind == "mmc" and (role := mmc_role(p, trees)):
                 d["role"] = role
-            d["enabled"] = any(t["nodes"].get(p, {}).get("status") == "okay" for t in trees)
+            d["enabled"] = any(t["nodes"].get(node, {}).get("status") == "okay" for t in trees)
             out.append(d)
     return out
 
@@ -440,7 +495,7 @@ def mmc_role(path: str, trees: list[dict]) -> str | None:
     more each (Pi 4B's SD slot is CM4's eMMC), give both roles: "sd_emmc", "sd_sdio", or "mmc" for all
     three. None if no board says."""
     from collections import Counter
-    votes = Counter()
+    votes, weak = Counter(), Counter()
     for t in trees:
         n = t["nodes"].get(path)
         if not n or n["status"] != "okay":
@@ -452,15 +507,21 @@ def mmc_role(path: str, trees: list[dict]) -> str | None:
         if len(pr.get("mmc-pwrseq", b"")) >= 4:
             ph = pr["mmc-pwrseq"][:4]
             seq = " ".join(next((m["compatible"] for m in t["nodes"].values() if m["props"].get("phandle") == ph), []))
+        sd_props = "cd-gpios" in pr or "sd-uhs-sdr104" in pr or "sd-uhs-sdr50" in pr
         if "mmc-pwrseq-emmc" in seq:
             votes["emmc"] += 1
         elif "no-sd" in pr and "no-sdio" in pr or "mmc-hs200-1_8v" in pr or "mmc-hs400-1_8v" in pr or "mmc-ddr-1_8v" in pr:
             votes["emmc"] += 1
+            if sd_props and "no-sd" not in pr:
+                votes["sd"] += 1  # eMMC speeds and an SD slot's both (LS1046A RDB): either fits
         elif "no-sd" in pr and "no-mmc" in pr or "mmc-pwrseq-simple" in seq or "cap-sdio-irq" in pr and "non-removable" in pr:
             votes["sdio_wifi"] += 1  # cap-sdio-irq alone is a dtsi default on SD slots (Allwinner's mmc0)
         elif "no-mmc" in pr and "no-sdio" in pr or "cd-gpios" in pr or "broken-cd" in pr and "non-removable" not in pr or "sd-uhs-sdr104" in pr or "sd-uhs-sdr50" in pr \
                 or "cap-sd-highspeed" in pr and "non-removable" not in pr:
             votes["sd"] += 1
+        elif "non-removable" in pr and pr.get("bus-width", b"")[-1:] == b"\x08" and not seq:
+            weak["emmc"] += 1  # eight data lines soldered down: an eMMC (Apalis, RB2), when nothing else says
+    votes = votes or weak
     # a role a quarter of the boards give counts; one odd board does not
     roles = {r for r, n in votes.items() if n * 4 >= sum(votes.values())}
     if len(roles) <= 1:
@@ -472,11 +533,27 @@ def usb2_only(path: str, trees: list[dict], inner: list[str] = ()) -> bool:
     """A USB controller (or its glue parent, or the core inside its glue)
     whose phys are all USB 2 ones."""
     parent = path.rsplit("/", 1)[0]
+    # every board that has it caps it at high speed (AM62's DWC3s, with no
+    # PHY node: the PHY is inside)
+    speeds = [t["nodes"][x]["props"].get("maximum-speed", b"") for t in trees for x in (path, *inner) if x in t["nodes"]
+              and t["nodes"][x]["status"] == "okay"]
+    if speeds and all(s.rstrip(b"\0") in (b"high-speed", b"full-speed", b"low-speed") for s in speeds):
+        return True
     phys = {q for t in trees for x in (path, parent, *inner) if x in t["nodes"] for q in t["nodes"][x]["phys"]}
-    # a phy's node name (u2phy, otg-port) or its labels (usb2_phy0, Qualcomm's
-    # QUSB2 qusb_phy_1) say USB 2
-    names = {q: [q.rsplit("/", 1)[-1]] + [l for t in trees for l, lp in t["labels"].items() if lp == q] for q in phys}
-    return bool(phys) and all(any(re.search(r"usb2|u2phy|otg|qusb", n) for n in names[q]) for q in phys)
+    # a phy's node name (u2phy, otg-port), its labels (usb2_phy0, Qualcomm's
+    # QUSB2 qusb_phy_1 and HS PHY usb_2_hsphy, MediaTek's u2port0) or its
+    # compatible (qcom,ipq5018-usb-hsphy, ti,am654-usb2) say USB 2
+    names = {q: [q.rsplit("/", 1)[-1]] + [l for t in trees for l, lp in t["labels"].items() if lp == q]
+             + [c for t in trees if q in t["nodes"] for c in t["nodes"][q]["compatible"]] for q in phys}
+    return bool(phys) and all(any(re.search(r"usb2|u2phy|u2port|otg|qusb|hsphy|hs-phy|hsusb|eusb2", n) for n in names[q])
+                              for q in phys)
+
+
+def host_only(path: str, trees: list[dict]) -> bool:
+    """A USB controller every board that enables it runs as host only."""
+    modes = [t["nodes"][path]["props"].get("dr_mode", b"").rstrip(b"\0") for t in trees
+             if path in t["nodes"] and t["nodes"][path]["status"] == "okay"]
+    return bool(modes) and all(m == b"host" for m in modes)
 
 
 # ----------------------------------------------------------------- compare --

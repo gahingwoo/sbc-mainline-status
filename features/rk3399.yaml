@@ -63,10 +63,13 @@ features:
   name_zh: 以太网 (SoC GMAC)
 - id: usb3
   any_of:
+  # each DWC3 also takes its usb2-phy from u2phy0/u2phy1 (rk3399-base.dtsi)
   - - usbdrd_dwc3_0
     - tcphy0
+    - u2phy0
   - - usbdrd_dwc3_1
     - tcphy1
+    - u2phy1
 - id: usb2
   any_of:
   - - usb_host0_ehci
@@ -76,5 +79,15 @@ features:
     - usb_host1_ohci
     - u2phy1
 - id: emmc
+  # sdhci-of-arasan does not probe without its phy (phys = <&emmc_phy>)
   requires:
   - sdhci
+  - emmc_phy
+- id: camera
+  # ISP1's D-PHY is the TX1RX1 PHY inside mipi_dsi1 (phys = <&mipi_dsi1>,
+  # rk3399-base.dtsi; dw-mipi-dsi-rockchip registers it)
+  any_of:
+  - - isp0
+    - mipi_dphy_rx0
+  - - isp1
+    - mipi_dsi1

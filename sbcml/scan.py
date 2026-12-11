@@ -70,6 +70,7 @@ def scan_tag(repo: Path, tag: str, vendor: str, socs: list[str], cache_dir: Path
             "root_compatible": tree["root_compatible"],
             "labels": tree["labels"],
             "nodes": {p: n for p, n in tree["nodes"].items() if n["compatible"]},
+            "wired": True,  # nodes carry "phys" and "speed" (dts.wiring)
         }
     print(f"[{tag}] {len(boards)} boards, indexing drivers", file=sys.stderr)
 

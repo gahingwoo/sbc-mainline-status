@@ -18,17 +18,23 @@ features:
   - tcon1
   - mixer1
   - hdmi_phy
+  # the DRM master the mixers belong to (allwinner,pipelines), off in the dtsi
+  - de
 - id: dsi
   requires:
   - dsi
   - tcon0
   - dphy
+  - mixer0
+  - de
 - id: vdec
   board_node:
     compatible_re: -video-engine$
 - id: camera
-  name: Camera (MIPI CSI)
-  name_zh: 摄像头 (MIPI CSI)
+  # sun6i CSI is a parallel input (allwinner,sun6i-a31-csi.yaml port@0); the
+  # A64 has no MIPI CSI-2 receiver node
+  name: Camera (parallel CSI)
+  name_zh: 摄像头 (并口 CSI)
 - id: ethernet
   name: Ethernet (SoC EMAC)
   name_zh: 以太网 (SoC EMAC)

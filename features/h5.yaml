@@ -17,6 +17,14 @@ features:
   - tcon0
   - mixer0
   - hdmi_phy
+  # the DRM master the mixers belong to (allwinner,pipelines), off in the dtsi
+  - de
+- id: audio_codec
+  # the codec's analog half (allwinner,codec-analog-controls): sun4i-codec
+  # fails without it
+  requires:
+  - codec
+  - codec_analog
 - id: vdec
   board_node:
     compatible_re: -video-engine$

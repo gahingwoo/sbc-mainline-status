@@ -75,10 +75,13 @@ features:
   name_zh: MIPI CSI 摄像头
   flags:
   - needs_userspace
+  # each CSI-2 host's D-PHY (phys = <&csi_dphy0>, rk3588-base.dtsi)
   any_of:
   - - csi2
+    - csi_dphy0
     - vicap
   - - csi4
+    - csi_dphy1
     - vicap
 - id: gpu
   name: GPU (Mali-G610)
@@ -92,6 +95,11 @@ features:
   - - av1d
   - - vpu121
 - id: venc
+  # rockchip,rk3588-vepu121 is the Hantro JPEG encoder only (hantro_drv.c
+  # maps it to rk3568_vepu_variant, .codec = HANTRO_JPEG_ENCODER); v7.3 has
+  # no node for the H.264/HEVC encoder
+  name: JPEG encode
+  name_zh: JPEG 编码
   any_of:
   - - vepu121_0
   - - vepu121_1
@@ -152,6 +160,12 @@ features:
   - - usb_host1_ehci
     - usb_host1_ohci
     - u2phy3
+  # the USB 3 controllers' USB 2 side, as on RK3576 (rk3582-radxa-e52c and
+  # h96-max-v58 have no EHCI on)
+  - - usb_host0_xhci
+    - u2phy0
+  - - usb_host1_xhci
+    - u2phy1
 - id: spi_flash
   requires:
   - sfc

@@ -29,3 +29,10 @@ features:
   - usb_host0_ehci
   - usb_host0_ohci
   - u2phy
+- id: audio_codec
+  # the codec is heard through the analog-sound card (simple-audio-card,
+  # off in rk3328.dtsi), its CPU DAI i2s1
+  requires:
+  - codec
+  - analog_sound
+  - i2s1

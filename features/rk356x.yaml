@@ -31,6 +31,10 @@ features:
   requires:
   - vpu
 - id: venc
+  # rockchip,rk3568-vepu is the Hantro JPEG encoder only (rockchip_vpu_hw.c:
+  # rk3568_vepu_codec_ops has HANTRO_MODE_JPEG_ENC alone)
+  name: JPEG encode
+  name_zh: JPEG 编码
   requires:
   - vepu
 - id: npu
@@ -69,11 +73,15 @@ features:
   - - sata2
     - combphy2
 - id: usb3
+  # each DWC3 also takes its USB 2 PHY from usb2phy0 (rk356x-base.dtsi,
+  # rk3568.dtsi): with that provider off it does not probe
   any_of:
   - - usb_host0_xhci
     - combphy0
+    - usb2phy0
   - - usb_host1_xhci
     - combphy1
+    - usb2phy0
 - id: usb2
   any_of:
   - - usb_host0_ehci
@@ -82,6 +90,11 @@ features:
   - - usb_host1_ehci
     - usb_host1_ohci
     - usb2phy1
+  # the DWC3s' USB 2 side (RK3566's host0 is USB 2 only: rk3566-base.dtsi)
+  - - usb_host0_xhci
+    - usb2phy0
+  - - usb_host1_xhci
+    - usb2phy0
 - id: spi_flash
   requires:
   - sfc

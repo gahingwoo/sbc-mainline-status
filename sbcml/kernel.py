@@ -42,6 +42,8 @@ SPARSE = [
     "/sound/**/*.h",
     "/drivers/**/Makefile",  # driver file -> Kconfig symbol (sbcml/kbuild.py)
     "/sound/**/Makefile",
+    # PCI vendor ids a PCI id table names by macro (sbcml/drivers.py)
+    "/include/linux/pci_ids.h",
 ]
 
 def sparse_key() -> str:

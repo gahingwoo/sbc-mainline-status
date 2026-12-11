@@ -95,10 +95,14 @@ def _problem(kind: str, where: str, compatible: str | None = None) -> dict:
 PROBLEM_TEXT = {
     "en": {"missing": "{node}: no such node", "disabled": "{node}: not enabled",
            "nodriver": "{node}: no driver claims {compatible}", "nomatch": "nothing like mainline's {node}",
-           "nortc": "{node}: this kernel does not build the PMIC's RTC driver ({compatible})"},
+           "nortc": "{node}: this kernel does not build the PMIC's RTC driver ({compatible})",
+           "elsewhere": "{node}: the board gives this PHY to another controller",
+           "usb2only": "{node}: the board holds it to USB 2"},
     "zh": {"missing": "{node}: 节点不存在", "disabled": "{node}: 未启用",
            "nodriver": "{node}: 没有驱动匹配 {compatible}", "nomatch": "没有和主线 {node} 对应的节点",
-           "nortc": "{node}: 这个内核没有编 PMIC 的 RTC 驱动（{compatible}）"},
+           "nortc": "{node}: 这个内核没有编 PMIC 的 RTC 驱动（{compatible}）",
+           "elsewhere": "{node}: 这块板把这个 PHY 给了别的控制器",
+           "usb2only": "{node}: 这块板把它限在 USB 2"},
 }
 
 
@@ -185,13 +189,53 @@ def _node_state(label: str, board: dict, drivers: dict, paths: dict | None = Non
     return "ok", None
 
 
+def _wired_path(label: str, board: dict) -> str | None:
+    return next((n if n.startswith("/") else board["labels"][n] for n in label.split("|")
+                 if n.startswith("/") or n in board["labels"]), None)
+
+
+def _wiring(labels: list[str], board: dict, usb3: bool) -> tuple[str | None, set[int], list[dict]]:
+    """What the board's own wiring says about this set, where its scan kept
+    it (dts.wiring): a PHY the set needs that the board gives to another
+    device and not to this one (RK3528's combphy, PCIe's on ArmSoM Sige1)
+    is not this feature's on the board. For USB 3 that leaves no USB 3 there,
+    and so does a controller the board holds to USB 2 (maximum-speed); for
+    anything else that PHY is not needed (AM654 PCIe on one SerDes lane).
+    Returns (level that overrides, indexes of needs to drop, problems)."""
+    if not board.get("wired"):
+        return None, set(), []
+    nodes = board["nodes"]
+    own = _wired_path(labels[0], board)
+    if not own or own not in nodes:
+        return None, set(), []
+    # the controller, its inner core and its glue parents (a dwc3 in its glue)
+    mine = [p for p in nodes if p == own or p.startswith(own + "/") or own.startswith(p.rstrip("/") + "/")]
+    if usb3 and any(nodes[p].get("speed") for p in mine if p == own or p.startswith(own + "/")):
+        return "absent", set(), [_problem("usb2only", labels[0])]
+    refs = {r for p in mine for r in nodes[p].get("phys", [])}
+    used = {r for n in nodes.values() for r in n.get("phys", [])}
+    drop, problems = set(), []
+    for i, l in enumerate(labels[1:], 1):
+        p = _wired_path(l, board)
+        if refs and p in used and p not in refs:
+            if usb3:
+                return "absent", set(), [_problem("elsewhere", l)]
+            drop.add(i)
+    return None, drop, problems
+
+
 def _judge_set(labels: list[str], board: dict, drivers: dict, paths: dict | None = None,
-               mainline: bool = False) -> dict:
+               mainline: bool = False, usb3: bool = False) -> dict:
     """The first label is the feature's own node; the rest (VOP, PHYs, ...) are
     often shared with other features, so their being enabled says nothing
     about this one.  The primary node decides absent/disabled; only once it is
     enabled do the others decide described vs partial."""
     states = [_node_state(l, board, drivers, paths, mainline) for l in labels]
+    if mainline and states[0][0] == "ok":
+        over, drop, extra = _wiring(labels, board, usb3)
+        if over:
+            return {"level": over, "problems": extra}
+        states = [s for i, s in enumerate(states) if i not in drop]
     primary = states[0][0]
     problems = [p for _, p in states if p]
     if primary in ("missing", "never"):
@@ -241,10 +285,11 @@ def judge_feature(feat: dict, board: dict, drivers: dict, paths: dict | None = N
     """mainline: board is a mainline tree with the labels of every release,
     so a label it lacks is a part the chip does not have (see _node_state);
     other trees (Armbian's, OpenWrt's) label nodes their own way."""
+    usb3 = feat["id"].startswith("usb3")
     if "requires" in feat:
-        return _judge_set(feat["requires"], board, drivers, paths, mainline)
+        return _judge_set(feat["requires"], board, drivers, paths, mainline, usb3)
     if "any_of" in feat:
-        results = [_judge_set(s, board, drivers, paths, mainline) for s in feat["any_of"]]
+        results = [_judge_set(s, board, drivers, paths, mainline, usb3) for s in feat["any_of"]]
         return min(results, key=lambda r: LEVELS.index(r["level"]))
     if "board_node" in feat:
         return _judge_board_node(feat["board_node"], board, drivers)
