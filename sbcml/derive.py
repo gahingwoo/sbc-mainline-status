@@ -24,6 +24,7 @@ from pathlib import Path
 import yaml
 
 from . import kernel as K
+from .dts import CARD
 
 BINDINGS = "Documentation/devicetree/bindings"
 
@@ -118,8 +119,10 @@ MMC_PROPS = {"non-removable", "no-sd", "no-sdio", "no-mmc", "cd-gpios", "broken-
              "mmc-ddr-1_8v", "sd-uhs-sdr50", "sd-uhs-sdr104", "bus-width"}
 # a device's link to a part it cannot work without, given as a plain phandle
 # list by its vendor's binding: i.MX ChipIdea's USB PHY,
-# MediaTek's codec firmware processor, a Tegra SOR's DP AUX channel
-PHANDLE_DEPS = {"fsl,usbphy", "mediatek,scp", "mediatek,vpu", "nvidia,dpaux"}
+# MediaTek's codec firmware processor, a Tegra SOR's DP AUX channel,
+# MediaTek's sound card's audio front end (mtk-soundcard-driver.c), the
+# i.MX HDMI sound card's CPU DAI (imx-hdmi.c)
+PHANDLE_DEPS = {"fsl,usbphy", "mediatek,scp", "mediatek,vpu", "nvidia,dpaux", "mediatek,platform", "audio-cpu"}
 # what a Tegra SOR drives, as the boards' trees wire it: an HDMI connector's
 # DDC bus and supply, or a DisplayPort AUX channel
 SOR_PROPS = {"nvidia,ddc-i2c-bus", "hdmi-supply", "nvidia,dpaux"}
@@ -264,6 +267,10 @@ def _classify(compatibles: list[str], idx: dict[str, str], path: str = "") -> st
     if top == "media" and any(k in c for k in ("venus", "iris")):
         return "vdec"  # Qualcomm's video codec block, decode and encode
     if top == "display":
+        if re.search(r"-hdmi-pai\b", c):
+            return "i2s"  # i.MX8MP's HDMI audio interface: what HDMI audio needs, not HDMI
+        if re.search(r"-hdmi-pvi\b", c):
+            return "display"  # i.MX8MP's HDMI video interface: the display path into the HDMI TX
         if "padctl" in c:
             return "phy"  # Tegra186's DSI pad control: pads, not a DSI host
         if "hdmi" in b or "hdmi" in c:
@@ -329,6 +336,15 @@ def _classify(compatibles: list[str], idx: dict[str, str], path: str = "") -> st
         # Qualcomm's LMh limits current and temperature: not a sensor
         return None if re.search(r"-lmh\b", c) else "thermal"
     if top == "sound":
+        if re.search(r"-hda\b", c):
+            return "hdmi_audio"  # Tegra's HDA: the SOR writes its ELD in (drm/tegra/sor.c)
+        if CARD.search(c):
+            return "card"  # a vendor sound card: read by its links (derive_soc), never a feature itself
+        if re.search(r"\baiu\b|aiu-|tohdmitx|toacodec|aud2htx|-tdm(in|out)\b|tdm-iface|-(fr|to)ddr\b|-pdm\b"
+                     r"|(^| )mediatek,mt\d+-(audio|afe)|lpass-cpu", c):
+            return "i2s"  # the DAIs and glue a card links: Amlogic's AIU and TDM, MediaTek's AFE, ...
+        if "t9015" in c:
+            return "audio_codec"  # Amlogic's internal DAC (toacodec is the mux in front of it)
         if "analog" in c or "dai" in c or any(k in c for k in ("i2s", "spdif", "sai")):
             return "i2s"  # parts a codec needs
         return "audio_codec" if "codec" in c and "hdmi" not in c else None
@@ -337,7 +353,7 @@ def _classify(compatibles: list[str], idx: dict[str, str], path: str = "") -> st
     return None
 
 
-SUPPORT = {"display", "phy", "i2s", "iommu", "mbox", "capture", "fw"}
+SUPPORT = {"display", "phy", "i2s", "iommu", "mbox", "capture", "fw", "card"}
 # the hand maps' ids that a derived kind stands for
 KIND_OF = {"hdmi": "hdmi", "hdmi_rx": "hdmi_rx", "dp": "dp", "edp": "edp", "dsi": "dsi", "gpu": "gpu", "vdec": "vdec",
            "venc": "venc", "npu": "npu", "ethernet": "ethernet", "pcie": "pcie", "pcie2": "pcie", "pcie3": "pcie",
@@ -441,6 +457,49 @@ def derive_soc(soc_paths: set[str], trees: list[dict], idx: dict[str, str]) -> l
                 d["role"] = role
             d["enabled"] = any(t["nodes"].get(node, {}).get("status") == "okay" for t in trees)
             out.append(d)
+    out += card_audio(raw, soc_paths, trees, idx)
+    # Tegra's HDA has no link to the SOR it plays through: the SOR writes
+    # the ELD into it at run time (drm/tegra/sor.c), so it is HDMI audio with
+    # each of the SoC's HDMI outputs, and none where the map has no HDMI
+    hdmi = [d for d in out if d["kind"] == "hdmi"]
+    for d in [d for d in out if d["kind"] == "hdmi_audio" and not any(raw.get(n) == "hdmi" for n in d["needs"])
+              and raw.get(d["node"]) == "hdmi_audio" and re.search(r"-hda\b", " ".join(nodes[d["node"]]["compatible"]))]:
+        out.remove(d)
+        out += [{**d, "needs": sorted(set(d["needs"]) | {h["node"]} | set(h["needs"]))} for h in hdmi]
+    return out
+
+
+def card_audio(raw: dict, soc_paths: set[str], trees: list[dict], idx: dict[str, str]) -> list[dict]:
+    """HDMI audio from a vendor sound card the SoC's boards share (Amlogic's,
+    Qualcomm's, MediaTek's): the card with, from each of its links whose
+    codec is the SoC's HDMI encoder, that encoder and the link's CPU-side
+    DAIs (G12's tohdmitx, GX's AIU, MediaTek's AFE, Qualcomm's q6afe). A
+    link is a card's child without a compatible; its codec is in a child
+    named codec*, its CPU DAI in the link itself or a cpu/platform child,
+    MediaTek's AFE on the card (mediatek,platform)."""
+    out = []
+    for p in sorted(q for q, k in raw.items() if k == "card"):
+        need = set()
+        for t in trees:
+            ns = t["nodes"]
+            if p not in ns:
+                continue
+            kids = lambda q: [c for c in ns if c.startswith(q + "/") and "/" not in c[len(q) + 1:]]
+            for link in kids(p):
+                if ns[link]["compatible"]:
+                    continue
+                cpu = {device_of(d, ns) for d in ns[link]["deps"] + ns[p]["deps"]}
+                codec = set()
+                for c in kids(link):
+                    (codec if c.rsplit("/", 1)[-1].startswith("codec") else cpu).update(device_of(d, ns) for d in ns[c]["deps"])
+                hd = {d for d in codec if d in soc_paths and not ON_BUS.search(d) and ns[d]["compatible"]
+                      and classify(ns[d]["compatible"], idx, d) == "hdmi"}
+                if hd:
+                    need |= hd | {d for d in cpu if d in soc_paths and not ON_BUS.search(d) and ns[d]["compatible"]
+                                  and classify(ns[d]["compatible"], idx, d) == "i2s"}
+        if need:
+            out.append({"kind": "hdmi_audio", "node": p, "needs": sorted(need),
+                        "enabled": any(t["nodes"].get(p, {}).get("status") == "okay" for t in trees)})
     return out
 
 
@@ -460,6 +519,8 @@ def needs_of(p: str, start: list[str], kind: str, soc_paths: set[str], trees: li
                         continue
                     if k not in SUPPORT and not (kind == "hdmi_audio" and k):
                         continue  # an HDMI sound card needs its codec DAI, the HDMI encoder
+                    if k == "i2s" and kind not in ("hdmi_audio", "audio_codec"):
+                        continue  # audio parts are no video output's (i.MX8MP's HDMI PAI on the HDMI TX's port 2)
                     if ON_BUS.search(d):
                         # a chip on a bus is the board's (RB5's LT9611
                         # HDMI bridge, a DSI panel): not a SoC need

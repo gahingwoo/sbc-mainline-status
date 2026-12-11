@@ -98,13 +98,15 @@ PROBLEM_TEXT = {
            "nortc": "{node}: this kernel does not build the PMIC's RTC driver ({compatible})",
            "elsewhere": "{node}: the board gives this PHY to another controller",
            "usb2only": "{node}: the board holds it to USB 2",
-           "peripheral": "{node}: the board runs it as a USB device only"},
+           "peripheral": "{node}: the board runs it as a USB device only",
+           "nolink": "{node}: the board's sound card has no link to it"},
     "zh": {"missing": "{node}: 节点不存在", "disabled": "{node}: 未启用",
            "nodriver": "{node}: 没有驱动匹配 {compatible}", "nomatch": "没有和主线 {node} 对应的节点",
            "nortc": "{node}: 这个内核没有编 PMIC 的 RTC 驱动（{compatible}）",
            "elsewhere": "{node}: 这块板把这个 PHY 给了别的控制器",
            "usb2only": "{node}: 这块板把它限在 USB 2",
-           "peripheral": "{node}: 这块板只把它当 USB 设备口用"},
+           "peripheral": "{node}: 这块板只把它当 USB 设备口用",
+           "nolink": "{node}: 这块板的声卡没有连到它"},
 }
 
 
@@ -210,6 +212,13 @@ def _wiring(labels: list[str], board: dict, usb3: bool, host: bool = False) -> t
     own = _wired_path(labels[0], board)
     if not own or own not in nodes:
         return None, set(), []
+    if "dais" in nodes[own]:
+        # a vendor sound card plays only through the DAIs its links name: a
+        # board whose card has no link to the HDMI encoder has no HDMI audio
+        # there (ODROID-Go Ultra's, Genio 700 SBC's)
+        for l in labels[1:]:
+            if _wired_path(l, board) not in nodes[own]["dais"]:
+                return "absent", set(), [_problem("nolink", l)]
     # the controller, its inner core and its glue parents (a dwc3 in its glue)
     mine = [p for p in nodes if p == own or p.startswith(own + "/") or own.startswith(p.rstrip("/") + "/")]
     if usb3 and any(nodes[p].get("speed") for p in mine if p == own or p.startswith(own + "/")):
