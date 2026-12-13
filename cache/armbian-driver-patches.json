@@ -1,5 +1,5 @@
 {
- "armbian": "2419b96",
+ "armbian": "591e9f4",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -1451,6 +1451,36 @@
    "kernel": "6.18",
    "patches": [
     {
+     "file": "0013-drm-bridge-dw-hdmi-cec-restart-transmit-after-ERROR_INIT.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi-cec.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] drm/bridge: dw-hdmi-cec: restart transmit after ERROR_INIT"
+    },
+    {
+     "file": "0014-phy-freescale-fsl-samsung-hdmi-keep-runtime-PM-active.patch",
+     "files": [
+      "drivers/phy/freescale/phy-fsl-samsung-hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] phy: freescale: fsl-samsung-hdmi: keep runtime PM active"
+    },
+    {
+     "file": "0015-ASoC-fsl-asoc-card-use-physical-width-as-SAI-slot-width.patch",
+     "files": [
+      "sound/soc/fsl/fsl-asoc-card.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] ASoC: fsl-asoc-card: use physical width as SAI slot width for tlv320aic32x4"
+    },
+    {
      "file": "general-fortify-disable-colored-diagnostics-in-test_fortify.patch",
      "files": [
       "lib/test_fortify/test_fortify.sh"
@@ -1459,6 +1489,68 @@
       "where": "none"
      },
      "subject": "fortify: Disable colored diagnostics in test_fortify.sh"
+    }
+   ],
+   "vendor": "freescale"
+  },
+  "archive/imx8m-7.3": {
+   "branches": [
+    "edge"
+   ],
+   "families": [
+    "imx8m"
+   ],
+   "kernel": "7.3",
+   "patches": [
+    {
+     "file": "0003-phy-freescale-fsl-samsung-hdmi-keep-runtime-PM-activ.patch",
+     "files": [
+      "drivers/phy/freescale/phy-fsl-samsung-hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 3/7] phy: freescale: fsl-samsung-hdmi: keep runtime PM active"
+    },
+    {
+     "file": "0004-drm-bridge-dw-hdmi-set-CEC-physical-address-with-bri.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 4/7] drm/bridge: dw-hdmi: set CEC physical address with bridge connector"
+    },
+    {
+     "file": "0005-drm-bridge-dw-hdmi-restore-CEC-physical-address-afte.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 5/7] drm/bridge: dw-hdmi: restore CEC physical address after hotplug"
+    },
+    {
+     "file": "0006-drm-bridge-dw-hdmi-cec-restart-transmit-after-ERROR_.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi-cec.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 6/7] drm/bridge: dw-hdmi-cec: restart transmit after ERROR_INIT"
+    },
+    {
+     "file": "0007-ASoC-fsl-asoc-card-use-physical-width-as-SAI-slot-wi.patch",
+     "files": [
+      "sound/soc/fsl/fsl-asoc-card.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 7/7] ASoC: fsl-asoc-card: use physical width as SAI slot width for tlv320aic32x4"
     }
    ],
    "vendor": "freescale"
@@ -13372,6 +13464,71 @@
       "where": "list"
      },
      "subject": "accel/rocket: register a devfreq cooling device"
+    },
+    {
+     "file": "rk35xx-1230-Revert-phy-rockchip-usbdp-Drop-DP-HPD-handling.patch",
+     "files": [
+      "drivers/phy/rockchip/phy-rockchip-usbdp.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Revert \"phy: rockchip: usbdp: Drop DP HPD handling\""
+    },
+    {
+     "file": "rk35xx-1231-phy-rockchip-usbdp-Re-init-the-PHY-on-orientation-change.patch",
+     "files": [
+      "drivers/phy/rockchip/phy-rockchip-usbdp.c"
+     ],
+     "status": {
+      "date": "2026-04-28",
+      "latest": {
+       "date": "2026-06-26",
+       "id": 1117290,
+       "url": "https://patchwork.kernel.org/series/1117290/",
+       "version": 8
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-09-15",
+       "match": "same",
+       "name": "phy: rockchip: usbdp: Re-init the PHY on orientation change",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260915-rockchip-usbdp-cleanup-part2-v15-3-8d507cb1174f@collabora.com",
+       "version": 15
+      },
+      "series": "phy: rockchip: usbdp: Fixes, DP 1-lane support and cleanups",
+      "state": "new",
+      "subject": "phy: rockchip: usbdp: Re-init the PHY on orientation change",
+      "url": "https://lore.kernel.org/r/20260428-rockchip-usbdp-cleanup-v4-14-7775671ece22@collabora.com",
+      "version": 4,
+      "versions": [
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "where": "list"
+     },
+     "subject": "phy: rockchip: usbdp: Re-init the PHY on orientation change"
+    },
+    {
+     "file": "rk35xx-1232-phy-rockchip-usbdp-apply-pending-DP-HPD-state-on-PHY-init.patch",
+     "files": [
+      "drivers/phy/rockchip/phy-rockchip-usbdp.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "phy: rockchip: usbdp: apply a pending DP HPD state on DP PHY init"
     },
     {
      "file": "rk35xx-panthor-1GHz.patch (3/11)",
