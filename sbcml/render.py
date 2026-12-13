@@ -2825,7 +2825,9 @@ class Site:
             for soc, fs in sorted(d["features"].items(), key=lambda kv: soc_order(kv[0])) if any(b["soc_family"] == soc for b in d["boards"]))
         denom = (f'<p>{e(t["m_denom_body"])}</p><table class="pf-v6-c-table pf-m-compact pf-m-grid-md" aria-label="{e(t["m_denom"])}">'
                  f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr">' + "".join(
-                     f'<th class="pf-v6-c-table__th" scope="col">{e(t[c])}</th>' for c in ["m_col_soc", "m_col_feats", "m_col_board_level"])
+                     # the count columns fit their headers, so a header is never cut to an ellipsis
+                     f'<th class="pf-v6-c-table__th{"" if c == "m_col_soc" else " pf-m-fit-content"}" scope="col">{e(t[c])}</th>'
+                     for c in ["m_col_soc", "m_col_feats", "m_col_board_level"])
                  + f'</tr></thead><tbody class="pf-v6-c-table__tbody">{drows}</tbody></table>')
         # how many boards each rule paired, from the data itself
         from collections import Counter
