@@ -1142,7 +1142,7 @@
   "hit": null
  },
  "131:": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "9bf3680d8a06b1902f1512d7c75410e7b36c4c01",
   "hit": null
  },
@@ -1184,7 +1184,7 @@
   }
  },
  "131:accel/rocket: add rk3576 npu (rknn) support": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "29f01808bfe2c94e5b2219cfa831fce01632928d",
   "hit": {
    "date": "2026-11-24",
@@ -1492,7 +1492,7 @@
   }
  },
  "131:accel/rocket: select the per-core clock and reset counts from match data": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "7f489ab34c1a15430db562af435a5572c7f53beb",
   "hit": {
    "date": "2026-11-14",
@@ -1614,7 +1614,7 @@
   "hit": null
  },
  "131:add dp alt mode to pinebook pro": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "bfdde5a0a64f8e9f0b0974646fe8d986ab16bce6",
   "hit": null
  },
@@ -1624,7 +1624,7 @@
   "hit": null
  },
  "131:add gpio names for rock-3a": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "cd5aebd95173f36d2d41d541acdbd9e96401c62c",
   "hit": null
  },
@@ -1674,7 +1674,7 @@
   "hit": null
  },
  "131:adding fan support for nanopc t6 & lts": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "562624b322bcbc2b6448246ee41ba0a045d1117e",
   "hit": null
  },
@@ -1699,7 +1699,7 @@
   "hit": null
  },
  "131:arm64: dts: rk3588-orangepi-5-ultra: enable hdmi rx with hpd detection arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-ultra.dts": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "12e5cb4ec2e62337599caf878bb71a8181423c8d",
   "hit": null
  },
@@ -1709,7 +1709,7 @@
   "hit": null
  },
  "131:arm64: dts: rk3588s-roc-pc: enable usb type-c port": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "189b6a98fef23c725bbe9e6daaf31f92372121a7",
   "hit": null
  },
@@ -1719,7 +1719,7 @@
   "hit": null
  },
  "131:arm64: dts: rockchip: add automatic fan control to khadas edge 2": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "2708d8658d0dc556966ffb32c8cc704723919c0e",
   "hit": null
  },
@@ -2099,7 +2099,7 @@
   }
  },
  "131:arm64: dts: rockchip: add led aliases for nanopi rk3528 boards": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "c00109e6c7fdd1bb7ab458adfc0e234994c8cc72",
   "hit": null
  },
@@ -2724,7 +2724,7 @@
   }
  },
  "131:arm64: dts: rockchip: add the vdpu381 video decoders on rk3588": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "1d435833f3b47a586cf1ea9d3b6765c401e0602e",
   "hit": {
    "date": "2025-10-20",
@@ -3416,7 +3416,7 @@
   }
  },
  "131:arm64: dts: rockchip: enable hdmi1 and audio for hdmi0/1 on cm3588": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "6d7882d965dbfa7fdb4bc6b8633d8832c77160a6",
   "hit": null
  },
@@ -4016,8 +4016,8 @@
   "hit": null
  },
  "131:arm64: dts: rockchip: fix hdmi ddc on rk3588-h96-max-v58": {
-  "asked": "2026-12-11",
-  "hash": "6c3b2e7ef7aed4141e3bace4f72fd21ccf120b08",
+  "asked": "2026-12-14",
+  "hash": "485b47acb4316fb317b9a93f5901b9891139e546",
   "hit": {
    "date": "2026-12-10",
    "dts": {
@@ -4028,26 +4028,27 @@
     "new": []
    },
    "latest": {
-    "date": "2026-12-10",
-    "id": 1239058,
-    "url": "https://patchwork.kernel.org/series/1239058/",
-    "version": 4
+    "date": "2026-12-12",
+    "id": 1241179,
+    "url": "https://patchwork.kernel.org/series/1241179/",
+    "version": 5
    },
-   "match": "subject",
+   "match": "content",
    "now": {
-    "date": "2026-12-10",
+    "date": "2026-12-12",
     "dts": {
-     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts b/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts\nindex e869f7ecf93ce..94fda3bbfbc69 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts\n@@ -229,6 +229,11 @@ hdmi0_out_con: endpoint {\n \t};\n };\n \n+/* HDMI DDC bus fails on this board if Schmitt trigger is enabled on scl */\n+&hdmim0_tx0_scl {\n+\trockchip,pins = <4 RK_PB7 5 &pcfg_pull_none_drv_level_5>;\n+};\n+\n &hdptxphy0 {\n \tstatus = \"okay\";\n };\n",
+     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts b/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts\nindex e869f7ecf93ce..437e89c3a8a52 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts\n@@ -229,6 +229,11 @@ hdmi0_out_con: endpoint {\n \t};\n };\n \n+/* HDMI DDC bus fails on this board if Schmitt trigger is enabled on scl */\n+&hdmim0_tx0_scl {\n+\trockchip,pins = <4 RK_PB7 5 &pcfg_pull_none_drv_level_5_no_smt>;\n+};\n+\n &hdptxphy0 {\n \tstatus = \"okay\";\n };\ndiff --git a/arch/arm64/boot/dts/rockchip/rockchip-pinconf.dtsi b/arch/arm64/boot/dts/rockchip/rockchip-pinconf.dtsi\nindex b0475b7c655ae..8e4d3ba3ca114 100644\n--- a/arch/arm64/boot/dts/rockchip/rockchip-pinconf.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rockchip-pinconf.dtsi\n@@ -367,6 +367,13 @@ pcfg_pull_none_drv_level_5_smt: pcfg-pull-none-drv-level-5-smt {\n \t\tinput-schmitt-enable;\n \t};\n \n+\t/omit-if-no-ref/\n+\tpcfg_pull_none_drv_level_5_no_smt: pcfg-pull-none-drv-level-5-no-smt {\n+\t\tbias-disable;\n+\t\tdrive-strength = <5>;\n+\t\tinput-schmitt-disable;\n+\t};\n+\n \t/omit-if-no-ref/\n \tpcfg_output_high: pcfg-output-high {\n \t\toutput-high;\n",
      "files": [
-      "arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts"
+      "arch/arm64/boot/dts/rockchip/rk3588-h96-max-v58.dts",
+      "arch/arm64/boot/dts/rockchip/rockchip-pinconf.dtsi"
      ],
      "new": []
     },
-    "match": "same",
+    "match": "subject",
     "name": "arm64: dts: rockchip: fix hdmi ddc on rk3588-h96-max-v58",
     "state": "new",
-    "url": "https://lore.kernel.org/r/20261210-dw-hdmi-qp-bridge_attach-v4-1-f68ba87b630a@gmail.com",
-    "version": 4
+    "url": "https://lore.kernel.org/r/20261212-dw-hdmi-qp-bridge_attach-v5-2-7cd2428bc15c@gmail.com",
+    "version": 5
    },
    "series": "arm64: dts: rockchip: fix hdmi on rk3588-h96-max-v58",
    "state": "new",
@@ -4864,7 +4865,7 @@
   "hit": null
  },
  "131:arm64: dts: rockchip: set reset button for nanopi r28s": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "b1c27defeeb7f1ee6bf6ff0ccfeed646366c181a",
   "hit": null
  },
@@ -4894,8 +4895,8 @@
   "hit": null
  },
  "131:arm64: dts: rockchip: update led properties for radxa": {
-  "asked": "2026-12-13",
-  "hash": "eb230983d986dad8cbfbf9dfdb867e9802a146be",
+  "asked": "2026-12-14",
+  "hash": "338cd3ceb383f6ffe43c5845b7e6486a9a9fe08d",
   "hit": null
  },
  "131:arm64: dts: rockchip: update led properties for radxa rock 5a": {
@@ -5083,7 +5084,7 @@
   "hit": null
  },
  "131:attempt to improve stability on helios64 (#2680)": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "3b74954db6efc9b7057078acaf3f4b594f9ad4bb",
   "hit": null
  },
@@ -5453,7 +5454,7 @@
   "hit": null
  },
  "131:counter: add rockchip-pwm-capture driver": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "bf89cf49211c46e62827f3922921b98685d97ccc",
   "hit": {
    "date": "2026-12-12",
@@ -6309,7 +6310,7 @@
   "hit": null
  },
  "131:drm/panel: ili9881c: add the odroid-vu8m panel": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "92e91209e70c9fe35ec478adab0ec6e3333cf559",
   "hit": null
  },
@@ -6836,7 +6837,7 @@
   "hit": null
  },
  "131:enable roc-cc dmc": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "90dab7e28bdad0e8f601e06723598f4df60e5628",
   "hit": null
  },
@@ -6871,7 +6872,7 @@
   "hit": null
  },
  "131:fix rk3566-roc-pc": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "12bd1d3b19a2772d8748eecae7344100ca93241e",
   "hit": null
  },
@@ -6881,7 +6882,7 @@
   "hit": null
  },
  "131:fix sakura pi rk3308b wlan broken": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "d4dbe1f2d0eceec1d1b5af0ddd1d9b3ca23aa64a",
   "hit": null
  },
@@ -6896,7 +6897,7 @@
   "hit": null
  },
  "131:fixed sound from rt5651 on orangepi 4 (#1870)": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "7922f084eaf39f48542ecb1772de0763841e14d3",
   "hit": null
  },
@@ -6964,8 +6965,8 @@
   "hit": null
  },
  "131:improve sd card compatibility on radxa e25 (#5165)": {
-  "asked": "2026-12-13",
-  "hash": "e2d570e7fc3bcd6867284afaa63de6276d95fe6f",
+  "asked": "2026-12-14",
+  "hash": "05ebe9519100e6cf87dd5adc0d0ce74bddff9842",
   "hit": null
  },
  "131:increase performance with rk3399-dev": {
@@ -7361,7 +7362,7 @@
   }
  },
  "131:media: rkvdec: add vp9 support for vdpu381 variant": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "bfafe2db7d090ca9b2683fb99ed0fbf3bb34845e",
   "hit": {
    "date": "2026-07-26",
@@ -7393,7 +7394,7 @@
   }
  },
  "131:media: rkvdec: align bytesperline to 64 bytes in rkvdec_fill_decoded_pixfmt()": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "9a27fd258f30e6da7d876df3c080fbe9fe8daa25",
   "hit": {
    "date": "2026-07-26",
@@ -7687,7 +7688,7 @@
   }
  },
  "131:media: rkvdec: remove vb2_is_busy check in rkvdec_s_ctrl": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "0f72d613896e35c2a9bc999e94892de96d9fde93",
   "hit": null
  },
@@ -7927,7 +7928,7 @@
   }
  },
  "131:mfd: add rockchip mfpwm driver": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "eda2d10c7bcfa9ac869eca0e36525ba42205e35b",
   "hit": {
    "date": "2026-04-20",
@@ -8106,7 +8107,7 @@
   "hit": null
  },
  "131:net: dsa: realtek: remove unused user_mii_bus from realtek_priv": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "a233eacb1b3cc30bf6a2798a3ea3c93f06cbbc02",
   "hit": {
    "date": "2025-07-27",
@@ -8138,12 +8139,12 @@
   }
  },
  "131:net: ethernet: realtek: add r8169 led configuration from of": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "2ca3eab54e05c3e1711023240f8a5d327ce9bb34",
   "hit": null
  },
  "131:net: phy: motorcomm: add support for yt8512b": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "c771449e26f3e1c98a0498b1f9f603e940c183e6",
   "hit": null
  },
@@ -8153,7 +8154,7 @@
   "hit": null
  },
  "131:net: phy: realtek: add rtl8211x led configuration from of": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "f393b787ff5635616b16384310e195ac6c22c2eb",
   "hit": null
  },
@@ -8215,7 +8216,7 @@
   }
  },
  "131:net: usb: r8152: add led configuration from of": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "3344c772ace56e165c58e6c5b974a6def71e710a",
   "hit": null
  },
@@ -8225,7 +8226,7 @@
   "hit": null
  },
  "131:odroid-m2: add support for hardkernel odroid-vu8s panel": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "af49322c2a7637a79d3092bb9ccc4e4b5d2e3279",
   "hit": null
  },
@@ -8733,7 +8734,7 @@
   "hit": null
  },
  "131:pl330: fix dma engine periodic transfers": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "8710f5f363118f0bfc1805ff93061f679fcf97b3",
   "hit": null
  },
@@ -8901,7 +8902,7 @@
   "hit": null
  },
  "131:pwm: add rockchip pwmv4 driver": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "226ab828260884df36a3a6b9215432e88ee3ab2a",
   "hit": {
    "date": "2026-04-20",
@@ -8938,17 +8939,17 @@
   "hit": null
  },
  "131:regulator: add fan53200 regulator driver for tinkerboard-2": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "5fda914fadaa1f6680bfb2ebefde431c0b3ac327",
   "hit": null
  },
  "131:remove pcie ep-gpios from helios64": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "7e86df72c7479ee4fbad6aecf8fb2e572f7fc7a4",
   "hit": null
  },
  "131:revert \"drm/rockchip: dw_hdmi_qp: remove now-redundant call to drm_connector_attach_encoder()\"": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "5b0d398af261865b20382b09917e31b7a4a283a0",
   "hit": {
    "date": "2026-11-29",
@@ -9030,7 +9031,7 @@
   "hit": null
  },
  "131:rk3308: fix 10mbit ethernet": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "97d7c1fb881f6c1e2edc4bfa2e3a522d1c073768",
   "hit": null
  },
@@ -9045,17 +9046,17 @@
   "hit": null
  },
  "131:rk3308: rk3308 vop output": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "a9a147f82ea28c0a3ef4e8afe8a9df3d3d060388",
   "hit": null
  },
  "131:rk3308: set pinmux for internal rgb output": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "cf960abf07a66879e4813b9f6a8783a3451ddeb0",
   "hit": null
  },
  "131:rk3328 dmc driver": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "6ad96dc0ae2423d14ba1c82d29c80e435948a18e",
   "hit": null
  },
@@ -9075,7 +9076,7 @@
   "hit": null
  },
  "131:rk3399 typec dp (#2676)": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "3ebb736263bcab71e63a4033f8212be5d3238bb7",
   "hit": null
  },
@@ -9095,8 +9096,8 @@
   "hit": null
  },
  "131:rk3588 add hdmi sound, add support for opi5 max #7884": {
-  "asked": "2026-12-13",
-  "hash": "48bbbdb692100ad47652db3a7c18a8a0d633a91e",
+  "asked": "2026-12-14",
+  "hash": "65db422b18f784e41917d2fbcb83644ac083c1fa",
   "hit": null
  },
  "131:rk3588 rock 5b plus: add gpio-line-names": {
@@ -9115,12 +9116,12 @@
   "hit": null
  },
  "131:rock-5c: add gpio names": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "9f84c2a4ddbeb922b3c7d7fd2f8188da029031a7",
   "hit": null
  },
  "131:rockchip iep driver": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "bb94cf3f263e0ab0a2657929b54a8232a18078ec",
   "hit": null
  },
@@ -9184,7 +9185,7 @@
   "hit": null
  },
  "131:rockchip64-edge: add rkvdec2 for rk356x": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "c63609898958847a4d20d1cdab8990adb59e43fe",
   "hit": null
  },
@@ -9209,7 +9210,7 @@
   "hit": null
  },
  "131:rockchip64: edge: 6.10.5 drv:spi:spidev remove warnings": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "5e401a09b8d683340b1ad8cb37bf6937eca5e194",
   "hit": null
  },
@@ -9224,8 +9225,8 @@
   "hit": null
  },
  "131:rockchip64: rock-2: enable usb and power the wi-fi module (6.18)": {
-  "asked": "2026-12-13",
-  "hash": "678815f8d6131914ac57797b9133837375ef8e51",
+  "asked": "2026-12-14",
+  "hash": "168009295de41327fbc9fb124057684fbd69bbdd",
   "hit": null
  },
  "131:rockchip64: rock-2: run the sd card at 50 mhz": {
@@ -9259,7 +9260,7 @@
   "hit": null
  },
  "131:rockpis wifi fixes (#4008)": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "04c356e7546a36455dbcd5308e4a7e180429a0a5",
   "hit": null
  },
@@ -9346,7 +9347,7 @@
   "hit": null
  },
  "131:thermal: khadas_mcu_fan: add support for khadas edge 2": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "fa3d2af112c29ba02ac25bd5169e912fc992661d",
   "hit": {
    "date": "2025-10-21",
@@ -9388,8 +9389,8 @@
   "hit": null
  },
  "131:update rockchip64 edge to 5.19 (#4039)": {
-  "asked": "2026-12-13",
-  "hash": "80b76ca0b7e62a006bc5afcff1772731a0902f51",
+  "asked": "2026-12-14",
+  "hash": "fef007633100db52505bd6e2e208717d8d023de6",
   "hit": null
  },
  "131:usb3 reset properties": {
@@ -9510,7 +9511,7 @@
   "hit": null
  },
  "131:workaround for rockchip gigabit ethernet not able to init dma": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "ef4a083220cc3f9232469e2ce6990b7e94786f78",
   "hit": null
  },
@@ -16360,8 +16361,8 @@
   "hit": null
  },
  "221:net: ethernet: mtk_eth_soc: add lro support": {
-  "asked": "2026-12-13",
-  "hash": "1eaae8f5788a4ef1f9f21747e0282433d21e834e",
+  "asked": "2026-12-14",
+  "hash": "60cf212561ffcfb659a9dcfb65bdacd9c65b7895",
   "hit": {
    "date": "2026-05-09",
    "dts": null,
@@ -16371,7 +16372,7 @@
     "url": "https://patchwork.kernel.org/series/1092105/",
     "version": 8
    },
-   "match": "subject",
+   "match": "content",
    "now": {
     "date": "2026-05-09",
     "dts": null,
@@ -16397,7 +16398,7 @@
   "hit": null
  },
  "221:net: ethernet: mtk_eth_soc: add paths and serdes modes for mt7988": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "325d681850198ccfec19b88e50ba68a4609e0f9a",
   "hit": {
    "date": "2023-12-12",
@@ -16468,8 +16469,8 @@
   }
  },
  "221:net: ethernet: mtk_eth_soc: add rss support": {
-  "asked": "2026-12-13",
-  "hash": "3f55b6fca5b445967fe43e71ea3e350849b409b1",
+  "asked": "2026-12-14",
+  "hash": "0498beeaa412d3a5a274d49be936b89008e640e4",
   "hit": {
    "date": "2026-05-09",
    "dts": null,
@@ -16535,7 +16536,7 @@
   "hit": null
  },
  "221:net: pcs: add driver for mediatek usxgmii pcs": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "d63d16e739a32cf0cbcae9113cfb00b66a741931",
   "hit": {
    "date": "2023-12-12",
@@ -16567,9 +16568,36 @@
   }
  },
  "221:net: pcs: airoha: add pcs driver for airoha soc": {
-  "asked": "2026-12-13",
-  "hash": "cad7efaac34be8f2d5306a265e1729b25127de41",
-  "hit": null
+  "asked": "2026-12-14",
+  "hash": "c5d923ecc08619449657bfd70ba59caaef0cb3b2",
+  "hit": {
+   "date": "2025-04-06",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-10",
+    "id": 1238548,
+    "url": "https://patchwork.kernel.org/series/1238548/",
+    "version": 26
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-10",
+    "dts": null,
+    "match": "files",
+    "name": "net: pcs: implement Firmware node support for PCS driver",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261210-phylink-generic-pcs-v26-4-5d6de3c16e33@gmail.com",
+    "version": 26
+   },
+   "series": "net: pcs: Introduce support for fwnode PCS",
+   "state": "new",
+   "subject": "net: pcs: airoha: add PCS driver for Airoha SoC",
+   "url": "https://lore.kernel.org/r/20250406221423.9723-10-ansuelsmth@gmail.com",
+   "version": 2,
+   "versions": [
+    2
+   ]
+  }
  },
  "221:net: pcs: drop downstream kconfig backup": {
   "asked": "2026-12-10",
@@ -16634,7 +16662,7 @@
   "hit": null
  },
  "221:net: pcs: pcs-mtk-lynxi: add platform driver for mt7988": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "64c8cc89d173761a7ffee14ba87efb4308f22531",
   "hit": {
    "date": "2023-12-12",
@@ -16713,8 +16741,8 @@
   }
  },
  "221:net: phylink: add phylink_release_pcs() to externally release a pcs": {
-  "asked": "2026-12-13",
-  "hash": "9210378e3a91152c935ab14b2fb9243d160f807f",
+  "asked": "2026-12-14",
+  "hash": "1253b7a4ce5a69da8dcac90c0bffc557cadd52ff",
   "hit": {
    "date": "2026-07-30",
    "dts": null,
@@ -16737,8 +16765,8 @@
   }
  },
  "221:net: phylink: introduce internal phylink pcs handling": {
-  "asked": "2026-12-13",
-  "hash": "fae101b9daffc8bd449081f7e1bdbd1a6125d4a7",
+  "asked": "2026-12-14",
+  "hash": "368cc36baf67aa4ac837d8bcc5d2c2579d8c6692",
   "hit": {
    "date": "2026-12-10",
    "dts": null,
@@ -16769,42 +16797,8 @@
   }
  },
  "221:net: phylink: keep and use mac supported_interfaces in phylink struct": {
-  "asked": "2026-12-13",
-  "hash": "044f352d9a05c0d3ba5b16afdbf6aa776c4b609d",
-  "hit": {
-   "date": "2026-06-18",
-   "dts": null,
-   "latest": {
-    "date": "2026-12-10",
-    "id": 1238548,
-    "url": "https://patchwork.kernel.org/series/1238548/",
-    "version": 26
-   },
-   "match": "content",
-   "now": {
-    "date": "2026-12-10",
-    "dts": null,
-    "match": "subject",
-    "name": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
-    "state": "new",
-    "url": "https://lore.kernel.org/r/20261210-phylink-generic-pcs-v26-2-5d6de3c16e33@gmail.com",
-    "version": 26
-   },
-   "series": "net: pcs: Introduce support for fwnode PCS",
-   "state": "new",
-   "subject": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
-   "url": "https://lore.kernel.org/r/20260618125752.1223-2-ansuelsmth@gmail.com",
-   "version": 8,
-   "versions": [
-    8,
-    9,
-    10
-   ]
-  }
- },
- "221:net: phylink: support late pcs provider attach": {
-  "asked": "2026-12-13",
-  "hash": "d1de0ccbf5bd42147451270dd13aa722faad5682",
+  "asked": "2026-12-14",
+  "hash": "db1975d6e3986ce80ea1f008a3b8cdf98e25eb18",
   "hit": {
    "date": "2026-12-10",
    "dts": null,
@@ -16819,6 +16813,38 @@
     "date": "2026-12-10",
     "dts": null,
     "match": "same",
+    "name": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261210-phylink-generic-pcs-v26-2-5d6de3c16e33@gmail.com",
+    "version": 26
+   },
+   "series": "net: pcs: Introduce support for fwnode PCS",
+   "state": "new",
+   "subject": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
+   "url": "https://lore.kernel.org/r/20261210-phylink-generic-pcs-v26-2-5d6de3c16e33@gmail.com",
+   "version": 26,
+   "versions": [
+    26
+   ]
+  }
+ },
+ "221:net: phylink: support late pcs provider attach": {
+  "asked": "2026-12-14",
+  "hash": "3c75e322d53b1bfb7e01ee762154a975f52b81ed",
+  "hit": {
+   "date": "2025-04-06",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-10",
+    "id": 1238548,
+    "url": "https://patchwork.kernel.org/series/1238548/",
+    "version": 26
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-10",
+    "dts": null,
+    "match": "subject",
     "name": "net: phylink: support late PCS provider attach",
     "state": "new",
     "url": "https://lore.kernel.org/r/20261210-phylink-generic-pcs-v26-9-5d6de3c16e33@gmail.com",
@@ -16827,10 +16853,10 @@
    "series": "net: pcs: Introduce support for fwnode PCS",
    "state": "new",
    "subject": "net: phylink: support late PCS provider attach",
-   "url": "https://lore.kernel.org/r/20261210-phylink-generic-pcs-v26-9-5d6de3c16e33@gmail.com",
-   "version": 26,
+   "url": "https://lore.kernel.org/r/20250406221423.9723-8-ansuelsmth@gmail.com",
+   "version": 2,
    "versions": [
-    26
+    2
    ]
   }
  },
@@ -17582,8 +17608,8 @@
   "hit": null
  },
  "337:add missing cpu opp values for clocking g12b / n2+ higher": {
-  "asked": "2026-12-13",
-  "hash": "43b4453bd0b11da61e86ff8ea4fdaadebf811d19",
+  "asked": "2026-12-14",
+  "hash": "4b63ecc3c25b971f19be1f761246c094630707d6",
   "hit": null
  },
  "337:add radxa zero gpio names to support libgpiod (#7563)": {
@@ -17592,7 +17618,7 @@
   "hit": null
  },
  "337:add rc keymaps for sunvell t95z plus": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "c252b247703a0dd8002f7e7a649f62ebb99378b9",
   "hit": null
  },
@@ -17921,7 +17947,7 @@
   "hit": null
  },
  "337:arm64: dts: amlogic: point meson64-reboot at the sd regulators": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "ef1d772153c3376aebe9468576e49063c702cbbd",
   "hit": null
  },
@@ -18538,13 +18564,13 @@
   "hit": null
  },
  "337:asoc: meson: add s4 tohdmitx control": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "6a11bea70f7f7b09af07753ae3428acae4d4754f",
   "hit": null
  },
  "337:asoc: meson: aiu: fix hdmi codec control selection": {
-  "asked": "2026-12-13",
-  "hash": "4c6564f12bcb8d1cbddeac0379d495e699931a0f",
+  "asked": "2026-12-14",
+  "hash": "06eb28c8f0bd1c5fbfb1d21af70fc2781a0e9ed5",
   "hit": {
    "date": "2021-10-02",
    "dts": null,
@@ -19052,7 +19078,7 @@
   "hit": null
  },
  "337:fix: meson64: add gpio irq (patch from https://lkml.org/lkml/2020/11/27/8)": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "287b48e9fabe62af980061cc672472c8549b5ca8",
   "hit": null
  },
@@ -20157,7 +20183,7 @@
   }
  },
  "337:general: aml-c400-plus: pin runtime-pm on panfrost probe and reset documentation/devicetree/bindings/gpu/arm,mali-midgard.yaml drivers/gpu/drm/panfrost/panfrost_drv.c": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "e8903f1dbb9ac61b15a06bf4c490756b1e416cf0",
   "hit": null
  },
@@ -20192,7 +20218,7 @@
   "hit": null
  },
  "337:hwmon: emc2305: fixups for driver submitted to mailing lists": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "2ff27ddcd0f204092294a3f1480d3638739960fb",
   "hit": null
  },
@@ -20671,7 +20697,7 @@
   "hit": null
  },
  "337:power: reset: meson64-reboot: port to gpiod": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "4c24276b576c74f425445576c375ab5575266912",
   "hit": null
  },
@@ -20686,7 +20712,7 @@
   "hit": null
  },
  "337:rockchip64: edge: 6.10.5 drv:spi:spidev remove warnings": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "5e401a09b8d683340b1ad8cb37bf6937eca5e194",
   "hit": null
  },
@@ -20733,8 +20759,8 @@
   }
  },
  "337:soc: amlogic: meson-gx-socinfo: move common code to header file": {
-  "asked": "2026-12-13",
-  "hash": "c71414cbf836c3894dd5fa035a98912ca52355b3",
+  "asked": "2026-12-14",
+  "hash": "fbd032e74d3c0b40a6a23832eaf0ffa964aad9cd",
   "hit": {
    "date": "2024-06-10",
    "dts": null,
@@ -20874,7 +20900,7 @@
   "hit": null
  },
  "337:wip: drivers: meson: vdec: add hevc decode codec": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "630bd469c6aa6d8c13216d6a60ea820e306fdcbd",
   "hit": null
  },
@@ -22637,8 +22663,8 @@
   "hit": null
  },
  "421:arm64: dts: freescale: enable symbols in debix model a dtb": {
-  "asked": "2026-12-13",
-  "hash": "b2daf5cd0f897893e7dc72eb8daf5c4ad99d6b98",
+  "asked": "2026-12-14",
+  "hash": "1abf8bd757f6af1472b0a864613163b391a43c37",
   "hit": null
  },
  "421:arm64: dts: freescale: enable symbols in tq dtb's": {
@@ -22717,8 +22743,8 @@
   "hit": null
  },
  "421:asoc: fsl-asoc-card: use physical width as sai slot width for tlv320aic32x4": {
-  "asked": "2026-12-13",
-  "hash": "bfc76afe0c0863d3a9dd06de4f24397bf0c22c14",
+  "asked": "2026-12-14",
+  "hash": "bafaa95103c4ae09b439031b89b15077403248af",
   "hit": null
  },
  "421:drm/bridge: dw-hdmi-cec: restart transmit after error_init": {
@@ -22747,7 +22773,7 @@
   "hit": null
  },
  "421:phy: freescale: fsl-samsung-hdmi: keep runtime pm active": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "9454368804db22c22247f36f856764f78b9fc756",
   "hit": null
  },
@@ -25970,8 +25996,8 @@
   }
  },
  "62:": {
-  "asked": "2026-12-13",
-  "hash": "399ad5d8ab0bbd2c8035e24b58b58c64a5fccdb0",
+  "asked": "2026-12-14",
+  "hash": "7e870c0f7d89aa02fd78ac8e1f3712451ac6ad16",
   "hit": null
  },
  "62:add bananapi bpi-m4-zero pinctrl": {
@@ -26020,7 +26046,7 @@
   "hit": null
  },
  "62:add sunxi-addr driver - used to fix uwe5622 bluetooth mac addresses": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "c217c322f82b5d1f9d6c12b3ff4cd2f234dfe168",
   "hit": null
  },
@@ -26035,7 +26061,7 @@
   "hit": null
  },
  "62:add: ws2812 rgb driver for allwinner h616": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "92ebf8c4d88de9b6e82feee81426403e1df27ef1",
   "hit": null
  },
@@ -26401,7 +26427,7 @@
   }
  },
  "62:arm64: dts: allwinner: a523: add dwc3 usb3 node": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "96d2617e281df2d9ae0f5527f867a5e21dcfcc78",
   "hit": null
  },
@@ -26728,7 +26754,7 @@
   }
  },
  "62:arm64: dts: allwinner: a527-cubie-a5e: enable pcie/usb-c combophy": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "9e2f5ae991124da4b285cc7d916a209399ce4d7e",
   "hit": null
  },
@@ -26803,107 +26829,107 @@
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: add cpu dvfs support": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "e77b74dbcf639c87970ec4d9cb8a4997783b271f",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: add display writeback": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "22a08ff0659083323f7c4a0d6b4943544b6a52fc",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: add dma, uart, i2c and spi controllers": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "e47b5994bbaf1ac57dd11723ea06418431ef78be",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: add hdmi": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "b78c2c301483314caa1f3325f6d5ff5c5feaf61f",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: add mmc1, mmc2 and gmac0": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "392ba7649d29f676acb14d5066b94944544a25c6",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: add the display engine and the tv timing controller": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "9048d0b5d13914fe19b3da8a278bc8bffc6c1827",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: add the gpu node": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "264a2b5d3ae20c3114337f27569546edb6040455",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: add the pcie controller and its phy": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "0ff12a2344994e495a5a2ad7ad2577e491a98ef2",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: add the rtc and the prcm peripherals": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "ac2cbb2362f57fe16ea9f88491624c412e3a03b5",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: add the system controller": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "a1b2cbf25039b3c739b6027d6a45af068dd1a699",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: add the thermal sensor": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "c03855b552b5829ef52f16202a6ef6e047bfa942",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: add the usb controllers": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "100904f3ac47916195e788a1b584faca9e0a3e82",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: add the watchdog": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "e55093d209c1c60eb07eb4db167e8dc4c8001130",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: clock the tcon tv from the hdmi phy": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "6ab4927f376f6fdfbcfba8d12ed533d8b8d8bd97",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: cubie-a7a: add pmic, storage, ethernet and rtc": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "3d9be1244ba857b62613f7f2dcda447cc34b7e7b",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: cubie-a7a: enable cpu dvfs": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "4914931cb02e8f36c9ef7d8df963991ada3a2298",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: cubie-a7a: enable the display engine": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "12017da95ad3b49feb10a627c9c8fa50a6ea6565",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: cubie-a7a: enable the gpu": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "7984a9f88642d9d09abe552b71fa63a762ac6b86",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: cubie-a7a: enable the pcie slot": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "ed3e7805eab480e0141d7b4cb249361579496b83",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: cubie-a7a: enable usb and the wi-fi module": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "83952ee6ee31a9ab701b54cf5b051dddadabcc65",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: describe the 26 mhz crystal": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "f5267d44ad55e49a066820c306daeb51832813fa",
   "hit": null
  },
@@ -26913,47 +26939,47 @@
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: enable the cubie a7a usb hub": {
-  "asked": "2026-12-07",
-  "hash": "2052bee3295732b61a2ecc06f1506e287f7d0004",
+  "asked": "2026-12-14",
+  "hash": "ade70c3280f2a77dbc1dd31646727993cd420d0e",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: enable usb 3.x via combophy0": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "5d59eccc67d719100aca76025ca3171177c8d99c",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: fall back to the a523 mmc controller": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "eb0cf94dacac03c15b6999e94cba1920f13c2598",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: give the mmc0 pins their mux value": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "656477fb4c681ce7ea5936aa4b2182cae97b24fe",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: reserve bl31 dram region": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "a5256f3e9987f2fc09705829da3c5663a017ddaa",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: scale the gpu with load": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "2a3c5224db94ed45d4a2b46ccca5bf965bb920d2",
   "hit": null
  },
  "62:arm64: dts: allwinner: a733: slow the cpus down when they get hot": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "af6ccd4b725aba9cacf25b096f13cb4a26c05893",
   "hit": null
  },
  "62:arm64: dts: allwinner: a7s: add uart0 pinmux value": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "e0b0cf6693f34a806744bbc372eb934fea5538c6",
   "hit": null
  },
  "62:arm64: dts: allwinner: add allwinner a733 soc": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "b2465c8e0f1b85e9bf945bc949a190fad4faf04b",
   "hit": {
    "date": "2026-06-13",
@@ -27006,12 +27032,12 @@
   "hit": null
  },
  "62:arm64: dts: allwinner: add radxa cubie a7a": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "5955bf5cb99ba1a8dd06e0e3b9356e2da413ec5e",
   "hit": null
  },
  "62:arm64: dts: allwinner: add radxa cubie a7s": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "292175fcec2f9f119752819de0ab9c8e15f5fcb5",
   "hit": {
    "date": "2026-06-13",
@@ -27125,22 +27151,27 @@
   "hit": null
  },
  "62:arm64: dts: allwinner: cubie-a7a: keep eee off on the ethernet phy": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "09e3ec841a43bcf3f67bba7199cd1b373ee97712",
   "hit": null
  },
  "62:arm64: dts: allwinner: cubie-a7a: leave the leds off": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "b9e3035c54ed86682c298e97b41cb5565036cf84",
   "hit": null
  },
  "62:arm64: dts: allwinner: cubie-a7a: name the gpu supply": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "5cf61a645f4a74acd1b7e4de9077bfe53cbec4c0",
   "hit": null
  },
+ "62:arm64: dts: allwinner: cubie-a7a: sync the spi0 nor flash with mainline": {
+  "asked": "2026-12-14",
+  "hash": "e0a60ecfdb51b767805dbc70cfc75e5d2a0a419d",
+  "hit": null
+ },
  "62:arm64: dts: allwinner: enable hdmi on the cubie a7a": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "122553e745efadaf4e1cc012c534785de410c601",
   "hit": null
  },
@@ -27206,12 +27237,12 @@
   "hit": null
  },
  "62:arm64: dts: allwinner: h616 orangepi zero2: enable expansion board usb ports": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "3f3ed137fcc889daa6ac30e90e57050dc07dee39",
   "hit": null
  },
  "62:arm64: dts: allwinner: h616: add display pipeline": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "ebbe001dc2c1463e084f8259abef5e5f91a4e24a",
   "hit": {
    "date": "2026-11-26",
@@ -27255,12 +27286,12 @@
   }
  },
  "62:arm64: dts: allwinner: h616: add display writeback": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "1e829f6f464bdcb5945a7bdd851e86dabfa9cdf7",
   "hit": null
  },
  "62:arm64: dts: allwinner: h616: add second ethernet mac": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "b444884795b045693339f46ff70d33b4f4c0007a",
   "hit": null
  },
@@ -27407,7 +27438,7 @@
   "hit": null
  },
  "62:arm64: dts: allwinner: h6: add display writeback": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "e15911717368434c42864594ba1496b973ad998f",
   "hit": null
  },
@@ -27908,7 +27939,7 @@
   "hit": null
  },
  "62:arm64: dts: allwinner: sun55i-a523: add iommu and pcie/usb-c nodes": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "639bfb1a4ddc78911f10e2b7a2cfca723d0a903f",
   "hit": null
  },
@@ -28001,7 +28032,7 @@
   }
  },
  "62:arm64: dts: allwinner: sun55i-t527-avaota-a1: enable spi lcd": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "f3d7261dfd3431f3aaedb9160b1a311baca83239",
   "hit": null
  },
@@ -28140,7 +28171,7 @@
   }
  },
  "62:arm64: dts: allwinner: sun55i: add thermal sensors": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "1bc938279bc29b507ff79e569cfb60ef463dc95f",
   "hit": {
    "date": "2026-09-13",
@@ -28190,7 +28221,7 @@
   "hit": null
  },
  "62:arm64: dts: allwinner: t527: avaota-a1: enable second ethernet port": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "91db098598c4b9a5452dbce0a6c6f1246012e4e7",
   "hit": {
    "date": "2025-09-23",
@@ -28220,7 +28251,7 @@
   }
  },
  "62:arm64: dts: allwinner: t527: avaota-a1: enable wifi and bluetooth": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "242f75fc26dc13dd152c7876d7426280fdfd352d",
   "hit": null
  },
@@ -28304,12 +28335,12 @@
   }
  },
  "62:arm64: dts: allwinner: x96-mate: enable ethernet": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "d7ffeedf99dc4bdfd4b1662a84b05ce1a9f7b339",
   "hit": null
  },
  "62:arm64: dts: allwinner: x96-mate: ignore microsd card detect": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "20112c3fcf1c29e2e95a23ab163213eb9ef05af6",
   "hit": null
  },
@@ -28591,7 +28622,7 @@
   "hit": null
  },
  "62:arm64: dts: sun50i-a64-pinephone: fix mailbox wifi power": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "a43251f1ada102c89d473a5e6cd832cf45a0d8eb",
   "hit": null
  },
@@ -28681,7 +28712,7 @@
   "hit": null
  },
  "62:arm64: dts: sun50i-h616-x96-mate: enable emac1 with rmii phy": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "2d9fffea8c1f065bf6060de74df04879349b359e",
   "hit": null
  },
@@ -28786,7 +28817,7 @@
   "hit": null
  },
  "62:arm64:dts: sun50i-h5-orangepi-pc2 add spi flash": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "0cf0ee238af08f9dda8bcaf50cf2cd066b708b3a",
   "hit": null
  },
@@ -29258,7 +29289,7 @@
   "hit": null
  },
  "62:arm: dts: sun7i: add the tv encoders and the cubietruck vga output": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "58e3bd265f770f6fd696c62cbb27ce3406b39087",
   "hit": null
  },
@@ -29489,7 +29520,7 @@
   "hit": null
  },
  "62:arm: dts: sun8i: h3: reduce opp-microvolt to prevent not supported by regulator error": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "82873ab9be3a577198df541fa6c2ae214b63ef71",
   "hit": null
  },
@@ -29996,7 +30027,7 @@
   "hit": null
  },
  "62:clk: gate: add support for regmap based gates": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "eeb0ea9f3d4821c538adc52255f5b7a2a42a5bee",
   "hit": null
  },
@@ -30103,7 +30134,7 @@
   "hit": null
  },
  "62:clk: sunxi-ng: a733: add bus clock gates": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "6ee833fc15cda34f46875941c8c58abccdcbf42b",
   "hit": {
    "date": "2026-07-11",
@@ -30135,7 +30166,7 @@
   }
  },
  "62:clk: sunxi-ng: a733: add bus clocks support": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "9b360d88088dd92ca067fa15f23121827430d4db",
   "hit": {
    "date": "2026-07-11",
@@ -30167,7 +30198,7 @@
   }
  },
  "62:clk: sunxi-ng: a733: add mod clocks support": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "746259cb3fc0eeabe0a926f51bb8fc9c5688db31",
   "hit": {
    "date": "2026-07-11",
@@ -30199,7 +30230,7 @@
   }
  },
  "62:clk: sunxi-ng: a733: add reset lines": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "2706d096519261d7ac92300cd1e34f0292fc226a",
   "hit": {
    "date": "2026-07-11",
@@ -30231,37 +30262,37 @@
   }
  },
  "62:clk: sunxi-ng: a733: feed the gpu bus gate from the gpu ahb gate": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "50f8b364cf90df66a3598976c9f1393f185ea56a",
   "hit": null
  },
  "62:clk: sunxi-ng: a733: fix ccu clock definitions": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "817bcc61c84853c91e91e335bb60669ba9341ab6",
   "hit": null
  },
  "62:clk: sunxi-ng: a733: keep the display fabric clocks running": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "ab075b66e7e12821817e7bf321349a4b3cf9590e",
   "hit": null
  },
  "62:clk: sunxi-ng: a733: keep the msi-lite bus clocks running": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "dbc7d548754e76830f3650758518e0a5c8db54d4",
   "hit": null
  },
  "62:clk: sunxi-ng: a733: keep the usb bus fabric clock running": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "29cc75d1a641b3538ec095228eca50b040289b47",
   "hit": null
  },
  "62:clk: sunxi-ng: a733: mark the cpus bus gate as critical": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "c35bb0ee706cdf5fde4901e09d4aae639939c525",
   "hit": null
  },
  "62:clk: sunxi-ng: a733: the usb reference clocks have a gate": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "6d595fc2a5d2ad72790e34138e3bf178e187d049",
   "hit": null
  },
@@ -30328,12 +30359,12 @@
   }
  },
  "62:clk: sunxi-ng: add support for the a733 cpu clock controller": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "f521a3c2b15613e31955788fc5e57d2473ab1a04",
   "hit": null
  },
  "62:clk: sunxi-ng: add the allwinner a733 serdes subsystem ccu": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "e245eb62864ab29fd0e66ecb74bf76e1b1dc8fa4",
   "hit": null
  },
@@ -30348,7 +30379,7 @@
   "hit": null
  },
  "62:clk: sunxi-ng: ccu_common: replace ktime-dependent lock wait loop with udelay (#10119)": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "61c956110ee2894b5ee6184adc84f41ee2094acf",
   "hit": null
  },
@@ -30385,17 +30416,17 @@
   }
  },
  "62:clk: sunxi-ng: de2: add a733 display clocks": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "21bba27c8b4716b386608e56cfbb837ff5755646",
   "hit": null
  },
  "62:clk: sunxi-ng: de2: allow h616 writeback routing register access": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "71846929301ef662c6c6665b4a760cf2eb28c7ab",
   "hit": null
  },
  "62:clk: sunxi-ng: de2: export register regmap for de33": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "fad09671d1c44fa10c4ae6e61b4eaf5350f86268",
   "hit": {
    "date": "2026-05-09",
@@ -30444,7 +30475,7 @@
   }
  },
  "62:clk: sunxi-ng: de2: route a733 disp0 to tcon_tv0": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "040265e67820325138e514f9ba7ceabcb2384979",
   "hit": null
  },
@@ -30538,7 +30569,7 @@
   "hit": null
  },
  "62:clk: sunxi-ng: sdm: add dual patterns support": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "c5797cda82c418dbc254d3de0d7ac5320c471c90",
   "hit": {
    "date": "2026-07-11",
@@ -30585,17 +30616,17 @@
   "hit": null
  },
  "62:clk: sunxi-ng: sun60i-a733-serdes: add the pcie gate and register a syscon": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "aa0a03b96e15ea52b5e9db5e34d9217337e3b05f",
   "hit": null
  },
  "62:clk: sunxi-ng: sun60i-a733: keep the video output register bus running": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "cc9350ba31b4da853cae24bf9519e082da33f4e0",
   "hit": null
  },
  "62:clk: sunxi-ng: sun60i-a733: let the gpu clock retune its pll": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "785b9f76b0f7b4f3ab3ecbdf8635078a89521c53",
   "hit": null
  },
@@ -30704,7 +30735,7 @@
   "hit": null
  },
  "62:cpufreq: sun50i: add support for the allwinner a733": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "8caa0e796019fe6764b729d6be612cf723acf042",
   "hit": null
  },
@@ -30769,7 +30800,7 @@
   "hit": null
  },
  "62:dmaengine: sun6i-dma: add num_channels_per_reg for flexible interrupt mapping": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "d916fe4ba21aa23d1e5036506944bd86a454c16a",
   "hit": {
    "date": "2026-08-26",
@@ -30802,7 +30833,7 @@
   }
  },
  "62:dmaengine: sun6i-dma: refactor to support a733 interrupt and register handling": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "b187c0f2b92d351667b6c379284729df104dd305",
   "hit": {
    "date": "2026-08-26",
@@ -30835,7 +30866,7 @@
   }
  },
  "62:dmaengine: sun6i-dma: support variable address widths using masks": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "173fb8289cea2f1eb7a800cd382a4551b81347e2",
   "hit": {
    "date": "2026-08-26",
@@ -30867,7 +30898,7 @@
   }
  },
  "62:dmaengine: sun6i: add a80 support": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "3e04e92043e881cd2d0b667e818742dbec4b1944",
   "hit": null
  },
@@ -30877,7 +30908,7 @@
   "hit": null
  },
  "62:drivers: pwm: add pwm-sunxi-enhance driver for h616": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "b18c2cc3df8d5c31fd21f161f1527da502a29188",
   "hit": null
  },
@@ -30887,7 +30918,7 @@
   "hit": null
  },
  "62:drm/atomic-helper: restore max_bpc default on connector reset": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "53dbf7ce65a021707c54c376137d60a83ab32e26",
   "hit": null
  },
@@ -30897,7 +30928,7 @@
   "hit": null
  },
  "62:drm/bridge: dw-hdmi: re-assert phy clock select at max tmds rate": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "5a86fb74444518298c390d99716c00dea7c5dccb",
   "hit": null
  },
@@ -30907,27 +30938,27 @@
   "hit": null
  },
  "62:drm/bridge: dw-hdmi: select phy configuration by tmds clock": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "dc010e8e9197f06bb4fb5f2547630e0346ac9d76",
   "hit": null
  },
  "62:drm/bridge: dw-hdmi: select phy resource entry by output color depth": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "cbb097fd1f086063e418f92833f248d5657e8d69",
   "hit": null
  },
  "62:drm/bridge: dw-hdmi: signal avmute around mode changes": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "e43e8abc988770e45482367759ddcf33fa663093",
   "hit": null
  },
  "62:drm/bridge: dw-hdmi: support colorspace property for avi colorimetry": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "bc6daf5163904d77ac22b774e8a406dee278851f",
   "hit": null
  },
  "62:drm/bridge: dw-hdmi: use distinct video mapping code for yuv 4:4:4": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "4dd50ea6c224dbf5ddb2698177335d186e8696f8",
   "hit": null
  },
@@ -30937,7 +30968,7 @@
   "hit": null
  },
  "62:drm/bridge: synopsys: dw-hdmi: export the svsret helper": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "afb80a53158aee95cd3c75457e847ad375d71587",
   "hit": null
  },
@@ -30985,47 +31016,47 @@
   }
  },
  "62:drm/gem: use effective y210 bpp for afbc": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "7fa12b4dddffd0ecfb2c7fe6621a973fbbc3bf78",
   "hit": null
  },
  "62:drm/gem: validate afbc framebuffer size with its sparse layout": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "2039ad8056d2c68f0c2f973c33456fa4706b7e40",
   "hit": null
  },
  "62:drm/imagination: add a debugfs trigger for gpu resets": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "ae26ca1eeac4b0d38ee1c120b0d3187b87d4598b",
   "hit": null
  },
  "62:drm/imagination: add frequency scaling": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "a2531aaf5794b253c5b2e5cd79b7948b10a2921c",
   "hit": null
  },
  "62:drm/imagination: fix reset work synchronization": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "77ce7796dbc81e3f4c2f626bf4a8e656b7756634",
   "hit": null
  },
  "62:drm/imagination: force a hard reset when the gpu will not idle": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "58ee92008004dcd4c5d847e6623a17833b85386e",
   "hit": null
  },
  "62:drm/imagination: hard reset the gpu when jobs keep timing out": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "11d56dce30130a7966b32c7070c5b00afd5901c9",
   "hit": null
  },
  "62:drm/imagination: let running jobs finish before unmapping a closed file's vm": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "471654e82e8fe5e4d4a5a9854c1e79a1fcd388dc",
   "hit": null
  },
  "62:drm/imagination: mark bxm-4-64 mc1 36.56.104.183 as supported": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "62faea70ae6798354a6cdac3892d257f764aaafe",
   "hit": null
  },
@@ -31182,17 +31213,17 @@
   "hit": null
  },
  "62:drm/sun4i: add a733 display engine support": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "db676f4b6b9af07004a37e3ca1962d3091f31ec0",
   "hit": null
  },
  "62:drm/sun4i: add afbc decompressor register support": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "2e128078f73aa6cddd7a86502a6390dce98b497d",
   "hit": null
  },
  "62:drm/sun4i: add afbc support to vi planes": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "787e51dd01bbd963bad74c22bf56c6ff2136ace9",
   "hit": null
  },
@@ -31229,17 +31260,17 @@
   }
  },
  "62:drm/sun4i: add de3 writeback support": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "cb6a65d577e07cb7754904606945e2c13bae5634",
   "hit": null
  },
  "62:drm/sun4i: add de33 ayuv plane support": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "cb622d132fcee680a14708f30057c20f1cc7b805",
   "hit": null
  },
  "62:drm/sun4i: add h616 tcon tv support": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "0e178391bb1bb444299e54935c6db7c39099c273",
   "hit": {
    "date": "2026-11-26",
@@ -31271,7 +31302,7 @@
   }
  },
  "62:drm/sun4i: add hardware rcq submission for de33": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "71bc09d17949717ad0b8b26f96a98c7c37e88102",
   "hit": null
  },
@@ -31308,12 +31339,12 @@
   }
  },
  "62:drm/sun4i: add register shadow helper": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "81a33b4d1c33a1ca806d60df89e71d52235b6259",
   "hit": null
  },
  "62:drm/sun4i: add self-timed de33 writeback": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "9da75c8bafdcb2f87eed4095b19442f0bd110691",
   "hit": null
  },
@@ -31408,7 +31439,7 @@
   }
  },
  "62:drm/sun4i: align vi buffer addresses for subsampled formats": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "b546dbc3b0dc0dc4be5265a481779cb62194a534",
   "hit": {
    "date": "2026-09-08",
@@ -31440,37 +31471,37 @@
   }
  },
  "62:drm/sun4i: allocate afbc framebuffer metadata": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "62b6b7325bcdb6b292fbb3ac309b0496e28c612e",
   "hit": null
  },
  "62:drm/sun4i: backend: route the frontend of a second pipeline": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "6fcc8e4c53d8d8f41c919e5c45ecedb14345dac1",
   "hit": null
  },
  "62:drm/sun4i: convert ui planes to register shadows": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "1a5bc685c87cc8272362eed4e930160927b1d211",
   "hit": null
  },
  "62:drm/sun4i: convert ui scalers to register shadows": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "d27265fbda59753bae2d6a49e39dfd6c76164348",
   "hit": null
  },
  "62:drm/sun4i: convert vi planes to register shadows": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "2d01c3a4f61afb216fbeda6458944d694bf5963d",
   "hit": null
  },
  "62:drm/sun4i: convert vi processing blocks to register shadows": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "9b06bbde4c15a5a697a8a783d99283da1f105b68",
   "hit": null
  },
  "62:drm/sun4i: csc: move de3 enable control to the mixer": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "20c81dbab974edbd79717de88a6386bc8d98d6ed",
   "hit": null
  },
@@ -31639,52 +31670,52 @@
   }
  },
  "62:drm/sun4i: de33: describe the routing registers per soc": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "0ddd8b1402a70599940f7fad62b0331d329fcaf4",
   "hit": null
  },
  "62:drm/sun4i: de33: let the display queue carry the writeback": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "e3debaedfa2874609c68fae2d6807824be28a3e2",
   "hit": null
  },
  "62:drm/sun4i: de3: add formatter block support": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "5ef0854c5fd54112d743b8075a83f26242ca797e",
   "hit": null
  },
  "62:drm/sun4i: de3: add xrgb2101010 support": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "aba8bd8ea03b8f37aaa1dc02e6e4af513a08d225",
   "hit": null
  },
  "62:drm/sun4i: de3: fix formatter clamp values": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "d6dd9a4e050f7aff91934c12045bfdfb7c3f2418",
   "hit": null
  },
  "62:drm/sun4i: de3: make channel csc aware of the output format and encoding": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "e6e40048d99a9365543f3d969168be94178c08dd",
   "hit": null
  },
  "62:drm/sun4i: disable planes when their crtc gets disabled": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "7450ff4da5eade4561ee032bc468f3b1b82ecf03",
   "hit": null
  },
  "62:drm/sun4i: drop layer regmap plumbing": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "9b05e6e01a412057f2e064346df2cf26453dff73",
   "hit": null
  },
  "62:drm/sun4i: drop mixer regmaps": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "e8abc0e16f42b81cda4b8c08882926efab00bbd8",
   "hit": null
  },
  "62:drm/sun4i: dw-hdmi: add a733 support": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "8a8c7fea838fd11a35ed5b458723c4ba12e2b422",
   "hit": null
  },
@@ -31694,52 +31725,52 @@
   "hit": null
  },
  "62:drm/sun4i: dw-hdmi: enable 10-bit yuv 4:2:0 output on h6 and h616": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "33ed47c910c6d92488ac0627318c000f28664fcf",
   "hit": null
  },
  "62:drm/sun4i: dw-hdmi: enable yuv 4:2:0 output on h6 and h616": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "a3c00627911978425adce3e02b781e562b270365",
   "hit": null
  },
  "62:drm/sun4i: dw-hdmi: follow the current bridge and encoder api": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "d7e181c28bd5405e7c898449b394631cd412928d",
   "hit": null
  },
  "62:drm/sun4i: dw-hdmi: remove manual encoder cleanup": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "e93fb25a0c1c1e0f1ee612b7625f408de41f8c15",
   "hit": null
  },
  "62:drm/sun4i: dw-hdmi: select csc encoding from negotiated colorimetry": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "b98b8e447fdb371363bc8267148c5509be197314",
   "hit": null
  },
  "62:drm/sun4i: dw-hdmi: take part in bus format negotiation": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "2b4ee689a3bfad7d208281d48d62b87385745946",
   "hit": null
  },
  "62:drm/sun4i: enable afbc on h6": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "b95b747acf114a96ec43045be4d9fedd804d62f5",
   "hit": null
  },
  "62:drm/sun4i: enable afbc on h616": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "fb9deaa4b745f1e6986332eb22268e48825a9a22",
   "hit": null
  },
  "62:drm/sun4i: enable de33 plane scalers": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "3016368cc1e33a84d9fb35112fc4304ab04d9745",
   "hit": null
  },
  "62:drm/sun4i: export the page flip completion helper": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "83d046cfe19261db202694928004d8e742467b8c",
   "hit": null
  },
@@ -31754,32 +31785,32 @@
   "hit": null
  },
  "62:drm/sun4i: handle page flips without tcon vblank": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "311ed7a88b68654c2f6ca98d2c4bec619a087eb4",
   "hit": null
  },
  "62:drm/sun4i: hdmi-phy: add the a733 hdmi phy": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "df0e5e650a98bda36eef6897c8a6be36341a1766",
   "hit": null
  },
  "62:drm/sun4i: hdmi-phy: calibrate the a733 transmit resistance": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "f9eea5aa8a68c8ff3fb29d5f315d2819655801fe",
   "hit": null
  },
  "62:drm/sun4i: hdmi-phy: do not hold a733 wrapper in reset": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "2e617f67ca0246d8c840447fa80b17ddbca50dd7",
   "hit": null
  },
  "62:drm/sun4i: hdmi-phy: drive the a733 transmit clock from the wrapper pll": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "803aff7eb955686fb14dd83a8caa497ce6b3eefb",
   "hit": null
  },
  "62:drm/sun4i: hdmi-phy: hand out the a733 pll as a clock": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "b0773e5f9da2c85503ea4a5935022cb432aca904",
   "hit": null
  },
@@ -31981,7 +32012,7 @@
   }
  },
  "62:drm/sun4i: limit the fcc alpha shadow region": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "c5d9bfbcd4b25a89249e0801db6472711bd5a384",
   "hit": null
  },
@@ -32023,12 +32054,12 @@
   }
  },
  "62:drm/sun4i: mixer: add rgb scanline sizes": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "b9314eade1f90c48c6dac18a3eef71610d8546b6",
   "hit": null
  },
  "62:drm/sun4i: mixer: configure yuv scanline limits per channel": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "1ca74797a6545bb50f04d6108dbe1abe570a1585",
   "hit": null
  },
@@ -32065,7 +32096,7 @@
   }
  },
  "62:drm/sun4i: mixer: describe scaler types per channel": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "8af3f0b52970604094941dd4bbf806b4125d4954",
   "hit": null
  },
@@ -32168,12 +32199,12 @@
   }
  },
  "62:drm/sun4i: mixer: remove read-modify-write operations": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "d40fcb77bcb813a43641d868a70e6df448824f3d",
   "hit": null
  },
  "62:drm/sun4i: mixer: simplify initialization": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "acf5ab9a9ee3c9bce101baf8ae191fe9129c47eb",
   "hit": null
  },
@@ -32276,7 +32307,7 @@
   }
  },
  "62:drm/sun4i: reject non-linear writeback buffers": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "6e10bd1c8a0e84d37dfd3eeb6c02f11f9ee11112",
   "hit": null
  },
@@ -32286,22 +32317,22 @@
   "hit": null
  },
  "62:drm/sun4i: scaler: refactor coefficient offset calculation": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "0f012dbc35c8a24df234bd214e6a9fc5ef04ce99",
   "hit": null
  },
  "62:drm/sun4i: scaler: use bulk writes for coefficients": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "c592c4aa27517b26c1bebf34dfab76caeb214beb",
   "hit": null
  },
  "62:drm/sun4i: share the de33 dma address space": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "b2bb5b3b21ae064dd73db2cc313e9d1461ee2e4b",
   "hit": null
  },
  "62:drm/sun4i: skip ui scaler writes without a scaler": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "5e6d792e489d0a63ca2cb66b23ec5a862c4f97db",
   "hit": null
  },
@@ -32311,12 +32342,12 @@
   "hit": null
  },
  "62:drm/sun4i: support the h3 and h5 tv encoders": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "c524c8d56a5cbae12db423d4c45e245397d100ef",
   "hit": null
  },
  "62:drm/sun4i: switch de33 to new bindings": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "f8cd9ad9c4515de58d2425ad58895ed4b6a9d767",
   "hit": {
    "date": "2026-05-09",
@@ -32348,7 +32379,7 @@
   }
  },
  "62:drm/sun4i: switch de33 to split plane bindings": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "9fa722ad9b70339e6c74325e91c94234b2f7bac4",
   "hit": {
    "date": "2026-11-19",
@@ -32380,12 +32411,12 @@
   }
  },
  "62:drm/sun4i: tcon-top: add a733 support": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "0b6cd37ed81f56c12c0b0be2701ec3b0c0f0270f",
   "hit": null
  },
  "62:drm/sun4i: tcon-top: clock the a733 tcon tv from the hdmi phy": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "1f9e8a0bf9e312ef9f07dbeb92a4e6d6bff970f4",
   "hit": null
  },
@@ -32422,12 +32453,12 @@
   }
  },
  "62:drm/sun4i: tcon: enable a733 tv output pins and vt timing": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "de3f1cdae8b38f2ed7b2dd2e6d9b91c68b6338a3",
   "hit": null
  },
  "62:drm/sun4i: tcon: halve horizontal timings for yuv 4:2:0 output": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "7b7b0d4465c397670574e54a24366948e8ab31ad",
   "hit": null
  },
@@ -32464,17 +32495,17 @@
   }
  },
  "62:drm/sun4i: tcon: support the tv encoder as vga output on a10/a20": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "452e89c1121189c9191327b03da9db7896073544",
   "hit": null
  },
  "62:drm/sun4i: track display engine output format and encoding in crtc state": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "edb3565a62ba2c5584410938871666e2b1071fa1",
   "hit": null
  },
  "62:drm/sun4i: tv: add vga output for a10/a20": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "0c7a622a5e16a629140a59c716848fee7da4862e",
   "hit": null
  },
@@ -32709,17 +32740,17 @@
   }
  },
  "62:drm/sun4i: use layer alpha for vi formats without pixel alpha": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "fadb16b080df445a1146e4d92000a9109ea9e676",
   "hit": null
  },
  "62:drm/sun4i: use layer alpha for xrgb ui planes": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "12459cb9f1b3556acd6533024174d1bfd562bc42",
   "hit": null
  },
  "62:drm/sun4i: use ui scale mode for packed yuv 4:2:2": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "85e3f3578f206f0dc3b765605e2969caa2424eaf",
   "hit": null
  },
@@ -32757,17 +32788,17 @@
   }
  },
  "62:drm/sun4i: vi scaler: add edge-detection support": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "e64c734c3b2f322886a033b39b917602be258c5b",
   "hit": null
  },
  "62:drm/sun4i: vi scaler: add support for vsu8 type": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "91569c0dfab33e88b8faf96a2ebb445c6508e709",
   "hit": null
  },
  "62:drm/sun4i: vi_layer: limit formats for de33": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "c1f2ab44e0d7ceaae2868753022b321644dbb3db",
   "hit": {
    "date": "2026-05-09",
@@ -32963,12 +32994,12 @@
   }
  },
  "62:drm/sun4i: wb: handle yuv blender output": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "4d40b979a02a2353449e77f3504e6248f819f6e1",
   "hit": null
  },
  "62:drm/sun4i: write each shadow word to its own register": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "5fd77bb0cbf2efefdfc3702ec352d591e176b9e9",
   "hit": null
  },
@@ -33047,7 +33078,7 @@
   }
  },
  "62:drv: net: phy: add maxio mae0621 phy driver": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "288c4b62727461e3a948d1b39e65c06beef7edb4",
   "hit": null
  },
@@ -33062,7 +33093,7 @@
   "hit": null
  },
  "62:drv:gpu:drm:sun4i: add hdmi audio support": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "4868962a91c97772ed795df925548ccb58dc2353",
   "hit": null
  },
@@ -33147,7 +33178,7 @@
   "hit": null
  },
  "62:drv:spi:spidev add armbian spi-dev compatible": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "7aa2e74d7796a2b6ea3c68fc8571c5856ebdfbfa",
   "hit": null
  },
@@ -33157,17 +33188,17 @@
   "hit": null
  },
  "62:drv:staging:media:sunxi:cedrus: add h616/h618 h.264 hardware encoder": {
-  "asked": "2026-12-13",
-  "hash": "94e76217c01679880e5e1ba4e86c8d15c05c1e4a",
+  "asked": "2026-12-14",
+  "hash": "638340d3c67c8fce42f24ede7275cb4a23bdfa5f",
   "hit": null
  },
  "62:drv:staging:rtl8723bs: ap bugfix": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "619ef3bfdca55488ab1357497bcf02aad691237f",
   "hit": null
  },
  "62:drv:thermal:sun8i: guard against null caldata in calibrate functions": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "76f5615f173f352b0063d6a424afb291bc2c6670",
   "hit": null
  },
@@ -33232,7 +33263,7 @@
   "hit": null
  },
  "62:feature/sunxi mainline stmmac ac300 (#9952)": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "ab93b0c5952740fef27704ff0541e7e3353c3878",
   "hit": null
  },
@@ -33286,7 +33317,7 @@
   "hit": null
  },
  "62:fix: cpu opp table sun8i-a83t": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "1690e50cbaa7cc4913dc08a9fc110e2384b3ab9d",
   "hit": null
  },
@@ -33384,7 +33415,7 @@
   "hit": null
  },
  "62:iio: adc: sun4i-gpadc-iio: allow to use sun5i-a13-gpadc-iio from dt": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "6129e9f6cf451c11d5e87483a3cfe0b92b55e021",
   "hit": null
  },
@@ -33394,12 +33425,12 @@
   "hit": null
  },
  "62:iio: light: stk3310: add support for i2c regulator": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "bb0ea7cb99a5ee4b264d8312f48774ee841e3d74",
   "hit": null
  },
  "62:iio: light: stk3310: implement vdd supply and power it off during suspend": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "0a0760b8e69ee75b2e9bf175c7c8784c12dca628",
   "hit": {
    "date": "2024-04-23",
@@ -33697,17 +33728,17 @@
   }
  },
  "62:iommu: sun50i: rate-limit page fault messages": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "612a0e4a5c170b61146abbcf9c5f71f87ab91ab8",
   "hit": null
  },
  "62:iommu: sun50i: support dram above 4 gib": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "3eeda0daf9db3f1ff3b12be5c55a396570094bd9",
   "hit": null
  },
  "62:iommu: sunxi: add sun55i (a523) iommu driver": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "19d37f33b5b52627dfd8bea7356cef7e13856537",
   "hit": null
  },
@@ -33779,7 +33810,7 @@
   "hit": null
  },
  "62:maintainers: add entry for himax hm5065": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "71f9c860494e993529448fd3c9f3792fe12ae489",
   "hit": null
  },
@@ -33808,14 +33839,120 @@
   "hash": "28cdb4a08da90420fec87daaca97995399adb0c8",
   "hit": null
  },
+ "62:media: cedrus: add jpeg decoder": {
+  "asked": "2026-12-14",
+  "hash": "2767fa2cea08e6e0c82ee25a76511534b6c4998e",
+  "hit": {
+   "date": "2024-07-31",
+   "dts": null,
+   "latest": {
+    "date": "2024-07-31",
+    "id": 875569,
+    "url": "https://patchwork.kernel.org/series/875569/",
+    "version": 1
+   },
+   "match": "subject",
+   "now": {
+    "date": "2024-07-31",
+    "dts": null,
+    "match": "same",
+    "name": "media: cedrus: Add JPEG decoder",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20240731164422.206503-3-linkmauve@linkmauve.fr",
+    "version": 1
+   },
+   "series": "media: cedrus: Add a JPEG decoder",
+   "state": "new",
+   "subject": "media: cedrus: Add JPEG decoder",
+   "url": "https://lore.kernel.org/r/20240731164422.206503-3-linkmauve@linkmauve.fr",
+   "version": 1,
+   "versions": [
+    1
+   ]
+  }
+ },
  "62:media: cedrus: allow cache hints on the a523 capture queue": {
-  "asked": "2026-12-07",
-  "hash": "b6a5bf442f060f174bc98178426714b8f03389bd",
+  "asked": "2026-12-14",
+  "hash": "309225d8026b829d58d42c309562a7f218281f71",
+  "hit": null
+ },
+ "62:media: cedrus: allow cache hints on the h616 queues": {
+  "asked": "2026-12-14",
+  "hash": "b20647ea8e4beec0550cf8518b46e38622cef34e",
   "hit": null
  },
  "62:media: cedrus: don't cpu map source buffers": {
   "asked": "2026-12-10",
   "hash": "67a162adef5f255796996c18cdbe8e5865b46341",
+  "hit": null
+ },
+ "62:media: cedrus: don't require requests for all codecs": {
+  "asked": "2026-12-14",
+  "hash": "e466e3db527f1b6487a047f7062c994c408dd127",
+  "hit": {
+   "date": "2024-07-31",
+   "dts": null,
+   "latest": {
+    "date": "2024-07-31",
+    "id": 875569,
+    "url": "https://patchwork.kernel.org/series/875569/",
+    "version": 1
+   },
+   "match": "subject",
+   "now": {
+    "date": "2024-07-31",
+    "dts": null,
+    "match": "same",
+    "name": "media: cedrus: Don't require requests for all codecs",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20240731164422.206503-5-linkmauve@linkmauve.fr",
+    "version": 1
+   },
+   "series": "media: cedrus: Add a JPEG decoder",
+   "state": "new",
+   "subject": "media: cedrus: Don't require requests for all codecs",
+   "url": "https://lore.kernel.org/r/20240731164422.206503-5-linkmauve@linkmauve.fr",
+   "version": 1,
+   "versions": [
+    1
+   ]
+  }
+ },
+ "62:media: cedrus: enable jpeg decoding in various variants": {
+  "asked": "2026-12-14",
+  "hash": "ed7e4d5a6dab8a0b0ee93d4d51baf43c7401eba3",
+  "hit": {
+   "date": "2024-07-31",
+   "dts": null,
+   "latest": {
+    "date": "2024-07-31",
+    "id": 875569,
+    "url": "https://patchwork.kernel.org/series/875569/",
+    "version": 1
+   },
+   "match": "subject",
+   "now": {
+    "date": "2024-07-31",
+    "dts": null,
+    "match": "same",
+    "name": "media: cedrus: Enable JPEG decoding in various variants",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20240731164422.206503-4-linkmauve@linkmauve.fr",
+    "version": 1
+   },
+   "series": "media: cedrus: Add a JPEG decoder",
+   "state": "new",
+   "subject": "media: cedrus: Enable JPEG decoding in various variants",
+   "url": "https://lore.kernel.org/r/20240731164422.206503-4-linkmauve@linkmauve.fr",
+   "version": 1,
+   "versions": [
+    1
+   ]
+  }
+ },
+ "62:media: cedrus: fix and complete the h.264 encoder": {
+  "asked": "2026-12-14",
+  "hash": "b4d03e252c6d446e3a8694ae6696b94721431ce1",
   "hit": null
  },
  "62:media: cedrus: implement afbc yuv420 formats for h265": {
@@ -33827,6 +33964,43 @@
   "asked": "2026-12-10",
   "hash": "bbc1a16048700fefe6e66734332caac4b79d9264",
   "hit": null
+ },
+ "62:media: cedrus: jpeg: fixes for the jpeg decoder": {
+  "asked": "2026-12-14",
+  "hash": "cb94184ca2b4b242c9420387ae6d44be9335ff1d",
+  "hit": null
+ },
+ "62:media: cedrus: setup secondary output formats": {
+  "asked": "2026-12-14",
+  "hash": "c6161deee5045713f3bbd8cdfba379d11fd765f2",
+  "hit": {
+   "date": "2024-07-31",
+   "dts": null,
+   "latest": {
+    "date": "2024-07-31",
+    "id": 875569,
+    "url": "https://patchwork.kernel.org/series/875569/",
+    "version": 1
+   },
+   "match": "subject",
+   "now": {
+    "date": "2024-07-31",
+    "dts": null,
+    "match": "same",
+    "name": "media: cedrus: Setup secondary output formats",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20240731164422.206503-2-linkmauve@linkmauve.fr",
+    "version": 1
+   },
+   "series": "media: cedrus: Add a JPEG decoder",
+   "state": "new",
+   "subject": "media: cedrus: Setup secondary output formats",
+   "url": "https://lore.kernel.org/r/20240731164422.206503-2-linkmauve@linkmauve.fr",
+   "version": 1,
+   "versions": [
+    1
+   ]
+  }
  },
  "62:media: gc2145: add analogue gain and fix the digital gain control": {
   "asked": "2026-12-10",
@@ -34059,7 +34233,7 @@
   "hit": null
  },
  "62:media: hm5065: add subdev driver for himax hm5065 camera sensor": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "80a927a926b4a62ec4be74d7fe9d7d0213693697",
   "hit": null
  },
@@ -34711,12 +34885,12 @@
   "hit": null
  },
  "62:media: videobuf2: dma-contig: sync new non-coherent buffers for the device": {
-  "asked": "2026-12-07",
-  "hash": "bb77df64c469a4e25cb09864141d31e1bcd6d386",
+  "asked": "2026-12-14",
+  "hash": "ed603ccfd07c0edc4df6b9d090b9f41bb393495b",
   "hit": null
  },
  "62:media: videobuf2: fix dmabuf cache sync/flush in dma-contig": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "16faabb463ec57e94f8c0bb80d7879f76ce5d1ec",
   "hit": {
    "date": "2025-03-03",
@@ -34795,7 +34969,7 @@
   "hit": null
  },
  "62:mfd: axp20x-i2c: fix i2c instantiation": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "4f098550b74f7eba450160dcb9ca6f31b44f4e69",
   "hit": null
  },
@@ -34805,7 +34979,7 @@
   "hit": null
  },
  "62:mfd: axp20x: add support for axp318w pmic": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "b8e803b9491b59bed1990df05a19617ef91ea359",
   "hit": null
  },
@@ -34921,7 +35095,7 @@
   "hit": null
  },
  "62:misc: modem-power: power manager for modems": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "b1c54ccf4cd3cb6c7196797019ed3ec9fbf7cffa",
   "hit": null
  },
@@ -35001,12 +35175,12 @@
   "hit": null
  },
  "62:mmc: sunxi: add a523 clock phases": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "74d5336fbee49ea36b79781b35e12cf65c1bcf17",
   "hit": null
  },
  "62:mmc: sunxi: add a523 delay-chain tuning": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "f8e68a873d9bc2c7251085067a8a2d09051f19fc",
   "hit": null
  },
@@ -35016,17 +35190,17 @@
   "hit": null
  },
  "62:mmc: sunxi: double the module clock for uhs ddr50": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "d8ff0a5721faa4111ac33f22b5141b58996833e0",
   "hit": null
  },
  "62:mmc: sunxi: name cleared idma status bits": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "b4cdcdc983751763cde351bc94b1e00e757c69f8",
   "hit": null
  },
  "62:mmc: sunxi: propagate clock phase errors": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "d16030a0e06dc3b54a1bf76f2ef6fd0b0c131058",
   "hit": null
  },
@@ -35036,7 +35210,7 @@
   "hit": null
  },
  "62:mmc: sunxi: use readl_poll_timeout()": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "871874b6efffb76e9654026dcce7eb178b9cf873",
   "hit": null
  },
@@ -35056,7 +35230,7 @@
   "hit": null
  },
  "62:net: phy: add support for ac200 ephy": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "bcf68c6e261f4df9f7e26fc31d3516af9a933358",
   "hit": {
    "date": "2020-04-16",
@@ -35088,7 +35262,7 @@
   }
  },
  "62:net: stmmac: add support for allwinner a733 gmac210": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "dc15cbd0267412771262b7a4f32b41812dce4e77",
   "hit": {
    "date": "2026-07-31",
@@ -35182,7 +35356,7 @@
   }
  },
  "62:net: stmmac: dwmac-sun8i: add support for h616 emac1": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "746905d082f769de049c948bd46ac46cf502cdeb",
   "hit": null
  },
@@ -35219,12 +35393,12 @@
   }
  },
  "62:net: stmmac: dwmac-sun8i: make the phy-io regulator optional": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "c7b24321dbf3f5ce7f11f3d618c4c9d4e4a6a1d7",
   "hit": null
  },
  "62:net: stmmac: sun8i: add support for enabling a regulator for phy i/o pins": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "8a183c6cceef5c6b9b538f6154a361bd385ec0b9",
   "hit": {
    "date": "2019-08-20",
@@ -35256,7 +35430,7 @@
   }
  },
  "62:net: stmmac: sun8i: rename phy regulator variable to regulator_phy": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "0d1dabcd1474db5a9148e3ed556c9e77a4361bc2",
   "hit": {
    "date": "2019-08-20",
@@ -35322,7 +35496,7 @@
   }
  },
  "62:net: stmmac: sun8i: use devm_regulator_get for phy regulator": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "38ba56567c7abdd197d4730fabd536fa1c322d91",
   "hit": {
    "date": "2019-08-20",
@@ -35359,7 +35533,7 @@
   "hit": null
  },
  "62:net: usb: r8152: add led configuration from of": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "48bcb174afbb0fd009042874030c827347eed7d0",
   "hit": null
  },
@@ -35434,12 +35608,12 @@
   "hit": null
  },
  "62:optimize: tsc2007 touchscreen add polling method": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "5064ea3f67645fa4896391ea89548a2a02d97651",
   "hit": null
  },
  "62:orangepizero2w/zero3: add dvfs patch more cleanly": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "76f5d0d241cafb214748843684eeb15b02f92003",
   "hit": null
  },
@@ -35459,7 +35633,7 @@
   "hit": null
  },
  "62:pci: dwc: add the allwinner a733 host controller glue": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "6287ec393f031e704b6a47a7df78c5a613e759f5",
   "hit": null
  },
@@ -35474,7 +35648,7 @@
   "hit": null
  },
  "62:pci: sunxi: add sun55i pcie rc and dma support": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "de3f393361b9cf83bf12c51b2bcb4f5f3f72419f",
   "hit": null
  },
@@ -35489,12 +35663,12 @@
   "hit": null
  },
  "62:phy: allwinner: add inno pcie/usb3 combo phy driver": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "8a90d4da70b6a182886454e65f47998044e97e90",
   "hit": null
  },
  "62:phy: allwinner: add the a733 serdes combo phy driver": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "9f05daa83eea51a38d306a998a2906bd267690fb",
   "hit": null
  },
@@ -35639,12 +35813,17 @@
   "hit": null
  },
  "62:phy: sun4i-usb: request the phy resets shared": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "0c11817d3cda5c2c13392b57859ad46c32ca5506",
   "hit": null
  },
+ "62:phy: sun4i-usb: sync the a733 fixes from mainline v4": {
+  "asked": "2026-12-14",
+  "hash": "55aca332c34882d28bf7fa98f533b009f26766ff",
+  "hit": null
+ },
  "62:phy: sun60i-a733-combophy: add usb 3.1 mode for combophy0": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "077afea9fb3042605f0becb44a5fc89bb50f6257",
   "hit": null
  },
@@ -35686,12 +35865,12 @@
   }
  },
  "62:pinctrl: sunxi: a733: fix the gpio withstand voltage encoding": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "9fa5e98ab6f81442f5fd2b4b1db6b0475c1b3bae",
   "hit": null
  },
  "62:pinctrl: sunxi: add support for set/clear regs": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "eb1ee62d2701fc22db4c79abf8f53d50cc4aa409",
   "hit": {
    "date": "2025-08-21",
@@ -35723,17 +35902,17 @@
   }
  },
  "62:pinctrl: sunxi: fix eint bank indexing for socs with empty leading banks": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "4cde4b39f4c075c50b7a3d95bbac6588da7134b2",
   "hit": null
  },
  "62:pinctrl: sunxi: keep the new disabled-mux value for both new layouts": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "5bb3be5ba7b20d4270cbca66368498850fc7ad8c",
   "hit": null
  },
  "62:pinctrl: sunxi: only use portk special handling on a523": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "8b4dea4d50411869e3f6e4f9695a0bd323dc50e9",
   "hit": {
    "date": "2026-09-10",
@@ -35765,7 +35944,7 @@
   }
  },
  "62:pinctrl: sunxi: refactor irq register accessors": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "432822b0392caa606017bd353ecb104827b20372",
   "hit": {
    "date": "2026-09-10",
@@ -35797,7 +35976,7 @@
   }
  },
  "62:pinctrl: sunxi: rename sunxi_pinctrl_new_reg_layout": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "96e22043b3c0f820d347879b423012f5109f4410",
   "hit": {
    "date": "2026-09-10",
@@ -36007,7 +36186,7 @@
   }
  },
  "62:pmdomain: sunxi: pck600: initialize pd->pck in probe": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "6fe8f1e6a59aa8da9c5dafb49b5d77b315920d08",
   "hit": {
    "date": "2026-11-27",
@@ -36186,7 +36365,7 @@
   "hit": null
  },
  "62:regulator: axp20x: add support for the axp318w": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "82a1246444ec40ab3376f6d9c2922315ea1e0e56",
   "hit": null
  },
@@ -36201,7 +36380,7 @@
   "hit": null
  },
  "62:regulator: axp20x: turn n_vbusen to input on x-powers,sense-vbus-en": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "4dd3a2157fbde4efd6c42b9f6fd350dd990e38bb",
   "hit": null
  },
@@ -36221,7 +36400,7 @@
   "hit": null
  },
  "62:remoteproc: copy the loaded resource table into mmio memory": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "cf76d0bb80dde2eb0c2cdc1ccce1410f78de1501",
   "hit": null
  },
@@ -36356,7 +36535,7 @@
   "hit": null
  },
  "62:scripts: add overlay compilation support": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "0e7650c6787e3aadf577971a2b7ac449c0ce12f2",
   "hit": null
  },
@@ -36482,7 +36661,7 @@
   "hit": null
  },
  "62:soc: sunxi: sram: expose the hdmi resistance calibration on the a733": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "696c080f23cedbab43da2fd20b0f285c23dc705d",
   "hit": null
  },
@@ -36492,7 +36671,7 @@
   "hit": null
  },
  "62:sound for h616, h618 allwinner socs": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "3dbb5ad494a56eb69f5ecbe106d7fb588b501cfe",
   "hit": null
  },
@@ -36602,17 +36781,17 @@
   "hit": null
  },
  "62:sun55iw3: hdmi display pipeline (de33/rcq), pcie/nvme on u-boot 2026.07 and board support (#10587)": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "db96aa24bcf0a0a2806ee8ee6beb5126aad5d57f",
   "hit": null
  },
  "62:sunxi-7.1: add e906 risc-v remoteproc support": {
-  "asked": "2026-12-13",
-  "hash": "2d51984e90f073f4f09a5299bd17f79c060046ff",
+  "asked": "2026-12-14",
+  "hash": "398068f5c921e6d952a702a20d968d22c6c0b426",
   "hit": null
  },
  "62:sunxi: pin mmc and i2c controllers to active to break circular pm deadlock (#10120)": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "713d16673aecfc80643ad623fa9c13df4432409c",
   "hit": null
  },
@@ -36670,7 +36849,7 @@
   }
  },
  "62:thermal/drivers/sun8i: add support for the allwinner a733": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "e853af9f7aa1086da5f33f2ae0e815e46fad3d64",
   "hit": null
  },
@@ -36797,7 +36976,7 @@
   "hit": null
  },
  "62:usb: a733: bring up the dwc3 usb2 hub path": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "bf9ed39922c030afd81ac4922dc43b7110a97388",
   "hit": null
  },
@@ -36807,8 +36986,13 @@
   "hit": null
  },
  "62:usb: dwc3: of-simple: add the allwinner a733": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "9bbacda58f18b5e429a6ecff99df268850fd9bcc",
+  "hit": null
+ },
+ "62:usb: ehci-platform, ohci-platform: add allwinner a733 support": {
+  "asked": "2026-12-14",
+  "hash": "cdcac8f851e12361874163811fa799142b06e065",
   "hit": null
  },
  "62:usb: gadget: f_fs: init reset_work at alloc to avoid kill_sb warn": {
@@ -36822,7 +37006,7 @@
   "hit": null
  },
  "62:usb: host: xhci: add w1c port change quirk for allwinner a733": {
-  "asked": "2026-12-07",
+  "asked": "2026-12-14",
   "hash": "54f6e988df8da9003510d9f2a3e740203bffeeb8",
   "hit": {
    "date": "2026-11-30",
@@ -37024,7 +37208,7 @@
   "hit": null
  },
  "62:video: fbdev: eink display driver for a13 based pocketbooks": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "6cd9e7a64cbdde55316fba75d808bb680a25901f",
   "hit": null
  },
@@ -37104,8 +37288,8 @@
   "hit": null
  },
  "92:": {
-  "asked": "2026-12-13",
-  "hash": "b4712f1c45fe0c10619351792213598a8e24fe8c",
+  "asked": "2026-12-14",
+  "hash": "ffd4e003c2a0243fea64fd086bd5b18f0f291262",
   "hit": null
  },
  "92:add silergy sy7758 backlight driver": {
@@ -38154,8 +38338,8 @@
   }
  },
  "92:arm64: dts: qcom: sm8550: describe gpu_cc power plumbing requirements": {
-  "asked": "2026-12-13",
-  "hash": "5be7fc2181640fd7c25454cb8462ad4f7a1e9ca3",
+  "asked": "2026-12-14",
+  "hash": "a44b112522874e149d4e1397c0b95636325e5a18",
   "hit": {
    "date": "2025-07-28",
    "dts": {
@@ -38171,7 +38355,7 @@
     "url": "https://patchwork.kernel.org/series/986477/",
     "version": 1
    },
-   "match": "content",
+   "match": "subject",
    "now": {
     "date": "2025-07-28",
     "dts": {
@@ -38242,7 +38426,7 @@
   }
  },
  "92:asoc: codecs: aw88166: ayn sm8550 specific modification": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "158c5f30da05b5efffeb7c4f74a57b180ac9da42",
   "hit": null
  },
@@ -38605,7 +38789,7 @@
   }
  },
  "92:crypto: qce - add runtime pm and interconnect bandwidth scaling support": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "a88ff6e67cc7950edff135122b21e3af26ca52c3",
   "hit": {
    "date": "2026-02-10",
@@ -38637,7 +38821,7 @@
   }
  },
  "92:drivers: use soc serial for wifi and bluetooth": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "d2dd47fef94a0f1dfd5282d35d41b087ef1df2a3",
   "hit": null
  },
@@ -38888,7 +39072,7 @@
   "hit": null
  },
  "92:drm/panel: add panel driver for ddic ch13726a based panels": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "af0dbe1327e56e64cf8f24f5d2cb4947a056ed60",
   "hit": null
  },
@@ -38898,7 +39082,7 @@
   "hit": null
  },
  "92:drm/panel: add panel driver for xm-plus xm91080g based panels": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "a6c38652ca1c84aae46d9f29a55b61cdf36d4ead",
   "hit": null
  },
@@ -38913,7 +39097,7 @@
   "hit": null
  },
  "92:drm/panel: add wip panel driver for ayn odin 2": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "b607aa6f5c738a22199b5d96a9e4ff007ca6edbf",
   "hit": null
  },
@@ -38953,8 +39137,8 @@
   "hit": null
  },
  "92:drm: panel: add ddic ch13726a panel signed-off-by: teguh sobirin <teguh@sobir.in>": {
-  "asked": "2026-12-13",
-  "hash": "682ee7874e98befbd2faac8e86e663d18851b533",
+  "asked": "2026-12-14",
+  "hash": "d9809142ecdeab7b53d50b6abd0255dca6e6d1ed",
   "hit": null
  },
  "92:drm: panel: jd9365da-h3: add enable callback": {
@@ -39124,12 +39308,12 @@
   "hit": null
  },
  "92:gpu: panel: add pocket ace panel driver": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "08ab64284bc9194b4f2a12784ad5363374f5da59",
   "hit": null
  },
  "92:gpu: panel: add pocket dmg panel driver": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "8d2f50d2c626ffd956c06289098f3456a0ca1290",
   "hit": null
  },
@@ -39144,7 +39328,7 @@
   "hit": null
  },
  "92:input: add driver for rsinput gamepad": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "a10403d766a1e21659a1c1b8c477e6390a8fc069",
   "hit": null
  },
@@ -39241,7 +39425,7 @@
   "hit": null
  },
  "92:interconnect: qcom: sm8550: enable qos configuration": {
-  "asked": "2026-12-13",
+  "asked": "2026-12-14",
   "hash": "7c0d1c9fdd1f93ee6b4ecc4d72c07087fae285df",
   "hit": {
    "date": "2026-12-10",
@@ -39848,8 +40032,8 @@
   "hit": null
  },
  "92:pwm: add si-en sn3112 pwm support": {
-  "asked": "2026-12-13",
-  "hash": "f5ca4dbd6e30a75a53873e5de35400e9701bde93",
+  "asked": "2026-12-14",
+  "hash": "0cf379058416216574d542b6cb93604d122dad94",
   "hit": {
    "date": "2024-04-24",
    "dts": null,
@@ -39905,13 +40089,13 @@
   "hit": null
  },
  "92:revert \"misc: fastrpc: add support for multiple pd from one process\"": {
-  "asked": "2026-12-13",
-  "hash": "b1c173d84854a7d35d17779c1714be67ab3d2e71",
+  "asked": "2026-12-14",
+  "hash": "38a0420f78ef5cd72ac491bce26e35271cc8df6e",
   "hit": null
  },
  "92:revert \"misc: fastrpc: rename tgid and pid to client_id\"": {
-  "asked": "2026-12-13",
-  "hash": "c30e6f4a1c86da9243736511e98cc344c4e45607",
+  "asked": "2026-12-14",
+  "hash": "7679e912e64447b2310baa89399161ad7a688910",
   "hit": null
  },
  "92:rmi4: silence spam irq errors": {
