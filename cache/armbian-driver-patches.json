@@ -1,5 +1,5 @@
 {
- "armbian": "a770acb",
+ "armbian": "a78217a",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -19648,6 +19648,16 @@
      "subject": "drv:media:dvb-frontends:si2168: fix cmd timeout"
     },
     {
+     "file": "patches.armbian/drv-media-v4l2-core-v4l2-jpeg-fix-segment-length-handling-in-the-header-parser.patch",
+     "files": [
+      "drivers/media/v4l2-core/v4l2-jpeg.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "media: v4l2-jpeg: fix segment length handling in the header parser"
+    },
+    {
      "file": "patches.armbian/drv-mfd-ac200-add-ephy-syscon.patch",
      "files": [
       "drivers/phy/allwinner/Kconfig",
@@ -26402,6 +26412,16 @@
       "where": "none"
      },
      "subject": "drv:media:dvb-frontends:si2168: fix cmd timeout"
+    },
+    {
+     "file": "patches.armbian/drv-media-v4l2-core-v4l2-jpeg-fix-segment-length-handling-in-the-header-parser.patch",
+     "files": [
+      "drivers/media/v4l2-core/v4l2-jpeg.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "media: v4l2-jpeg: fix segment length handling in the header parser"
     },
     {
      "file": "patches.armbian/drv-mfd-ac200-add-ephy-syscon.patch",
