@@ -1,5 +1,5 @@
 {
- "armbian": "a78217a",
+ "armbian": "6062fdb",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -630,7 +630,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH] net: pcs: mtk-lynxi: fix link-flapping"
@@ -1762,7 +1762,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH 37/91] clk: meson: axg_audio: add S4 support"
@@ -1784,7 +1784,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH 013/210] FROMLIST(v1): drm/meson: add support for higher bandwidth DMT modes"
@@ -3559,7 +3559,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH 128/135] mmc: meson-gx: enable the bus pipeline clock on T7"
@@ -3571,7 +3571,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH 130/135] clk: meson: t7: don't mark sys_ampipe_nand as critical"
@@ -3830,7 +3830,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -3994,7 +3994,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "media: meson: vdec: reset the VLD before H.264 decoding"
@@ -4723,7 +4723,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -4887,7 +4887,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "media: meson: vdec: reset the VLD before H.264 decoding"
@@ -5499,18 +5499,6 @@
      "subject": "phy: qcom-qmp-ufs: Fix HS-G4 PHY init table for sc7280"
     },
     {
-     "file": "0022-scsi-ufs-core-Register-the-UFS-RPMB-bus.patch",
-     "files": [
-      "drivers/ufs/core/ufs-rpmb.c",
-      "drivers/ufs/core/ufshcd-priv.h",
-      "drivers/ufs/core/ufshcd.c"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "scsi: ufs: core: Register the UFS RPMB bus"
-    },
-    {
      "file": "0023-firmware-qcom-scm-Add-SCM-storage-interface-support.patch",
      "files": [
       "drivers/firmware/qcom/qcom_scm.c",
@@ -5649,7 +5637,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "clk: qcom: gcc-sc7280: Allow PCIe_0 GDSC to enter retention state"
@@ -5683,18 +5671,6 @@
       "where": "none"
      },
      "subject": "ufs: qcom: add PA_TACTIVATE quirk for Kioxia THGJFGT1E45BAILB"
-    },
-    {
-     "file": "0032-PCI-qcom-Honor-IOMMU-provider-s-iommu-cells-in-qcom_.patch",
-     "files": [
-      "drivers/pci/controller/dwc/pcie-qcom.c"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261211",
-      "where": "next"
-     },
-     "subject": "PCI: qcom: Honor IOMMU provider's #iommu-cells in qcom_pcie_config_sid_1_9_0()"
     },
     {
      "file": "0033-drm-msm-dp-Use-compatible-table-to-filter-out-certai.patch",
@@ -5884,30 +5860,6 @@
      "subject": "drm/msm/dp: fully reset the mainlink before link training"
     },
     {
-     "file": "0051-drm-msm-dp-Initialize-the-debugfs-connector-pointer.patch",
-     "files": [
-      "drivers/gpu/drm/msm/dp/dp_debug.c"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261211",
-      "where": "next"
-     },
-     "subject": "drm/msm/dp: Initialize the debugfs connector pointer"
-    },
-    {
-     "file": "0052-drm-msm-dp-don-t-report-link-training-success-after-.patch",
-     "files": [
-      "drivers/gpu/drm/msm/dp/dp_ctrl.c"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261211",
-      "where": "next"
-     },
-     "subject": "drm/msm/dp: don't report link training success after a reinit"
-    },
-    {
      "file": "0053-drm-msm-dp-Serialize-HPD-state-updates.patch",
      "files": [
       "drivers/gpu/drm/msm/dp/dp_display.c"
@@ -5933,42 +5885,6 @@
       "where": "list"
      },
      "subject": "drm/msm/dp: Serialize HPD state updates"
-    },
-    {
-     "file": "0054-media-iris-Fix-frame-interval-enumeration-for-non-di.patch",
-     "files": [
-      "drivers/media/platform/qcom/iris/iris_vidc.c"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261211",
-      "where": "next"
-     },
-     "subject": "media: iris: Fix frame interval enumeration for non-divisor framerates"
-    },
-    {
-     "file": "0055-media-iris-Fix-power-off-ordering-to-disable-power-d.patch",
-     "files": [
-      "drivers/media/platform/qcom/iris/iris_vpu_common.c"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261211",
-      "where": "next"
-     },
-     "subject": "media: iris: Fix power-off ordering to disable power domain after clocks"
-    },
-    {
-     "file": "0056-media-iris-avoid-bit-depth-validation-for-capture-fo.patch",
-     "files": [
-      "drivers/media/platform/qcom/iris/iris_vdec.c"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261211",
-      "where": "next"
-     },
-     "subject": "media: iris: avoid bit depth validation for capture formats"
     },
     {
      "file": "0057-media-qcom-iris-print-firmware-SFR-message-on-system.patch",
@@ -6232,135 +6148,6 @@
      "subject": "media: iris: Recycle decoder buffers for non-display pictures"
     },
     {
-     "file": "0074-ASoC-qcom-q6apm-Fix-unmap-regions-response-handling.patch",
-     "files": [
-      "sound/soc/qcom/qdsp6/q6apm.c"
-     ],
-     "status": {
-      "date": "2026-10-21",
-      "latest": {
-       "date": "2026-10-21",
-       "id": 1190184,
-       "url": "https://patchwork.kernel.org/series/1190184/",
-       "version": 2
-      },
-      "match": "subject",
-      "now": {
-       "date": "2026-10-21",
-       "match": "same",
-       "name": "ASoC: qcom: q6apm: Fix unmap regions response handling",
-       "state": "mainlined",
-       "url": "https://lore.kernel.org/r/20261021041044.2080369-2-shengchao.guo@oss.qualcomm.com",
-       "version": 2
-      },
-      "series": "ASoC: qcom: q6apm: Fix shared memory unmap",
-      "state": "mainlined",
-      "subject": "ASoC: qcom: q6apm: Fix unmap regions response handling",
-      "url": "https://lore.kernel.org/r/20261021041044.2080369-2-shengchao.guo@oss.qualcomm.com",
-      "version": 2,
-      "versions": [
-       2
-      ],
-      "where": "list"
-     },
-     "subject": "ASoC: qcom: q6apm: Fix unmap regions response handling"
-    },
-    {
-     "file": "0075-ASoC-qcom-q6apm-Clear-the-right-handle-on-pos-buffer.patch",
-     "files": [
-      "sound/soc/qcom/qdsp6/q6apm.c"
-     ],
-     "status": {
-      "date": "2026-10-16",
-      "latest": {
-       "date": "2026-10-21",
-       "id": 1190184,
-       "url": "https://patchwork.kernel.org/series/1190184/",
-       "version": 2
-      },
-      "match": "content",
-      "now": {
-       "date": "2026-10-21",
-       "match": "same",
-       "name": "ASoC: qcom: q6apm: Clear the right handle on pos buffer unmap",
-       "state": "mainlined",
-       "url": "https://lore.kernel.org/r/20261021041044.2080369-3-shengchao.guo@oss.qualcomm.com",
-       "version": 2
-      },
-      "series": "ASoC: qcom: q6apm: Fix shared memory unmap",
-      "state": "superseded",
-      "subject": "ASoC: qcom: q6apm: Clear the right handle on pos buffer unmap",
-      "url": "https://lore.kernel.org/r/20261016141153.1346219-3-shengchao.guo@oss.qualcomm.com",
-      "version": 1,
-      "versions": [
-       1,
-       2
-      ],
-      "where": "list"
-     },
-     "subject": "ASoC: qcom: q6apm: Clear the right handle on pos buffer unmap"
-    },
-    {
-     "file": "0076-ASoC-qcom-q6apm-Unmap-DSP-buffers-before-removing-th.patch",
-     "files": [
-      "sound/soc/qcom/qdsp6/q6apm.c"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261211",
-      "where": "next"
-     },
-     "subject": "ASoC: qcom: q6apm: Unmap DSP buffers before removing the topology"
-    },
-    {
-     "file": "0077-ASoC-qcom-q6apm-clear-g_apm-on-driver-removal.patch",
-     "files": [
-      "sound/soc/qcom/qdsp6/q6apm.c"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261211",
-      "where": "next"
-     },
-     "subject": "ASoC: qcom: q6apm: clear g_apm on driver removal"
-    },
-    {
-     "file": "0078-ASoC-qcom-q6apm-dai-wrap-the-position-of-a-full-ring.patch",
-     "files": [
-      "sound/soc/qcom/qdsp6/q6apm-dai.c"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261211",
-      "where": "next"
-     },
-     "subject": "ASoC: qcom: q6apm-dai: wrap the position of a full ring to 0"
-    },
-    {
-     "file": "0079-ASoC-qcom-q6apm-reset-the-hw-pointer-with-the-fragme.patch",
-     "files": [
-      "sound/soc/qcom/qdsp6/q6apm.c"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261211",
-      "where": "next"
-     },
-     "subject": "ASoC: qcom: q6apm: reset the hw pointer with the fragment queue"
-    },
-    {
-     "file": "0080-ASoC-qcom-audioreach-fix-module-cfg-blob-size-handli.patch",
-     "files": [
-      "sound/soc/qcom/qdsp6/topology.c"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261211",
-      "where": "next"
-     },
-     "subject": "ASoC: qcom: audioreach: fix module cfg blob size handling"
-    },
-    {
      "file": "0081-ASoC-codecs-lpass-rx-wsa-macro-sort-reg_defaults-bef.patch",
      "files": [
       "sound/soc/codecs/lpass-rx-macro.c",
@@ -6368,7 +6155,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "ASoC: codecs: lpass-{rx,wsa}-macro: sort reg_defaults before regmap init"
@@ -6795,6 +6582,1853 @@
      "subject": "media: qcom: camss: stop started subdevs when stream start fails"
     },
     {
+     "file": "0140-media-iris-Add-Gen2-firmware-autodetect-and-fallback.patch",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_core.c",
+      "drivers/media/platform/qcom/iris/iris_firmware.c",
+      "drivers/media/platform/qcom/iris/iris_platform_common.h",
+      "drivers/media/platform/qcom/iris/iris_platform_vpu2.c",
+      "drivers/media/platform/qcom/iris/iris_platform_vpu3x.c",
+      "drivers/media/platform/qcom/iris/iris_probe.c",
+      "drivers/media/platform/qcom/iris/iris_vidc.c"
+     ],
+     "status": {
+      "date": "2026-07-30",
+      "latest": {
+       "date": "2026-07-30",
+       "id": 1137750,
+       "url": "https://patchwork.kernel.org/series/1137750/",
+       "version": 9
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-07-30",
+       "match": "same",
+       "name": "media: iris: Add Gen2 firmware autodetect and fallback",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20260731-iris-ar50lt-v9-2-d71a782001c0@oss.qualcomm.com",
+       "version": 9
+      },
+      "series": "media: iris: Add AR50LT core support and enable Agatti platform",
+      "state": "handled-elsewhere",
+      "subject": "media: iris: Add Gen2 firmware autodetect and fallback",
+      "url": "https://lore.kernel.org/r/20260731-iris-ar50lt-v9-2-d71a782001c0@oss.qualcomm.com",
+      "version": 9,
+      "versions": [
+       9
+      ],
+      "where": "list"
+     },
+     "subject": "media: iris: Add Gen2 firmware autodetect and fallback"
+    },
+    {
+     "file": "0141-media-iris-Port-firmware-loading-without-TZ-PAS-from.patch",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_core.h",
+      "drivers/media/platform/qcom/iris/iris_firmware.c",
+      "drivers/media/platform/qcom/iris/iris_firmware.h",
+      "drivers/media/platform/qcom/iris/iris_probe.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "media: iris: Port firmware loading without TZ/PAS from venus"
+    },
+    {
+     "file": "0144-media-qcom-iris-fix-PAS-ID-passed-to-set_remote_stat.patch",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_firmware.c"
+     ],
+     "status": {
+      "date": "2026-10-20",
+      "latest": {
+       "date": "2026-10-20",
+       "id": 1190023,
+       "url": "https://patchwork.kernel.org/series/1190023/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-10-20",
+       "match": "same",
+       "name": "media: qcom: iris: fix PAS ID passed to set_remote_state",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261020204630.1175058-1-jorge.ramirez@oss.qualcomm.com",
+       "version": 1
+      },
+      "series": "media: qcom: iris: fix PAS ID passed to set_remote_state",
+      "state": "handled-elsewhere",
+      "subject": "media: qcom: iris: fix PAS ID passed to set_remote_state",
+      "url": "https://lore.kernel.org/r/20261020204630.1175058-1-jorge.ramirez@oss.qualcomm.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "media: qcom: iris: fix PAS ID passed to set_remote_state"
+    },
+    {
+     "file": "0145-media-iris-fix-ltr-count-rc_type-validity-check-in-g.patch",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_ctrls.c"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261214",
+      "where": "next"
+     },
+     "subject": "media: iris: fix ltr count rc_type validity check in gen2"
+    },
+    {
+     "file": "0146-media-iris-initialize-SC7280-Gen2-SIDs-for-non-TZ-bo.patch",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_firmware.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "media: iris: initialize SC7280 Gen2 SIDs for non-TZ boot"
+    },
+    {
+     "file": "0147-media-qcom-iris-venc-add-10bit-buffer-size-calculati.patch",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_buffer.c",
+      "drivers/media/platform/qcom/iris/iris_vpu_buffer.c"
+     ],
+     "status": {
+      "date": "2026-12-02",
+      "latest": {
+       "date": "2026-12-02",
+       "id": 1229269,
+       "url": "https://patchwork.kernel.org/series/1229269/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-12-02",
+       "match": "same",
+       "name": "media: qcom: iris: venc: add 10bit buffer size calculations",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261202-topic-sm8x50-iris-venc-10bit-v1-1-34673a956222@linaro.org",
+       "version": 1
+      },
+      "series": "media: qcom: iris: venc: enabled GEN2 encoding from 10bit formats",
+      "state": "handled-elsewhere",
+      "subject": "media: qcom: iris: venc: add 10bit buffer size calculations",
+      "url": "https://lore.kernel.org/r/20261202-topic-sm8x50-iris-venc-10bit-v1-1-34673a956222@linaro.org",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "media: qcom: iris: venc: add 10bit buffer size calculations"
+    },
+    {
+     "file": "0148-media-qcom-iris-gen2-add-support-for-10bit-encoding.patch",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_ctrls.c",
+      "drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c"
+     ],
+     "status": {
+      "date": "2026-12-02",
+      "latest": {
+       "date": "2026-12-02",
+       "id": 1229269,
+       "url": "https://patchwork.kernel.org/series/1229269/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-02",
+       "match": "same",
+       "name": "media: qcom: iris: gen2: add support for 10bit encoding",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261202-topic-sm8x50-iris-venc-10bit-v1-2-34673a956222@linaro.org",
+       "version": 1
+      },
+      "series": "media: qcom: iris: venc: enabled GEN2 encoding from 10bit formats",
+      "state": "handled-elsewhere",
+      "subject": "media: qcom: iris: gen2: add support for 10bit encoding",
+      "url": "https://lore.kernel.org/r/20261202-topic-sm8x50-iris-venc-10bit-v1-2-34673a956222@linaro.org",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "media: qcom: iris: gen2: add support for 10bit encoding"
+    },
+    {
+     "file": "0149-media-qcom-iris-venc-allow-GEN2-encoding-from-10bit.patch",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_hfi_gen2.c",
+      "drivers/media/platform/qcom/iris/iris_venc.c"
+     ],
+     "status": {
+      "date": "2026-12-02",
+      "latest": {
+       "date": "2026-12-02",
+       "id": 1229269,
+       "url": "https://patchwork.kernel.org/series/1229269/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-12-02",
+       "match": "same",
+       "name": "media: qcom: iris: venc: allow GEN2 encoding from 10bit formats",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261202-topic-sm8x50-iris-venc-10bit-v1-3-34673a956222@linaro.org",
+       "version": 1
+      },
+      "series": "media: qcom: iris: venc: enabled GEN2 encoding from 10bit formats",
+      "state": "handled-elsewhere",
+      "subject": "media: qcom: iris: venc: allow GEN2 encoding from 10bit formats",
+      "url": "https://lore.kernel.org/r/20261202-topic-sm8x50-iris-venc-10bit-v1-3-34673a956222@linaro.org",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "media: qcom: iris: venc: allow GEN2 encoding from 10bit formats"
+    },
+    {
+     "file": "0150-media-qcom-iris-venc-add-the-HEVC-tier-control.patch",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_ctrls.c",
+      "drivers/media/platform/qcom/iris/iris_ctrls.h",
+      "drivers/media/platform/qcom/iris/iris_hfi_gen2.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "media: qcom: iris: venc: add the HEVC tier control"
+    },
+    {
+     "file": "0151-media-qcom-iris-venc-drop-operating-rate-to-match-sp.patch",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_instance.h",
+      "drivers/media/platform/qcom/iris/iris_platform_common.h",
+      "drivers/media/platform/qcom/iris/iris_platform_milos.h",
+      "drivers/media/platform/qcom/iris/iris_platform_qcs8300.h",
+      "drivers/media/platform/qcom/iris/iris_platform_sm8550.h",
+      "drivers/media/platform/qcom/iris/iris_platform_vpu2.c",
+      "drivers/media/platform/qcom/iris/iris_utils.c",
+      "drivers/media/platform/qcom/iris/iris_venc.c"
+     ],
+     "status": {
+      "date": "2026-11-25",
+      "latest": {
+       "date": "2026-11-25",
+       "id": 1221903,
+       "url": "https://patchwork.kernel.org/series/1221903/",
+       "version": 2
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-25",
+       "match": "same",
+       "name": "media: qcom: iris: venc: drop operating rate to match spec",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261125-topic-iris-encoder-fixes-v2-2-fe6af9761f83@linaro.org",
+       "version": 2
+      },
+      "series": "media: qcom: iris: gen2 encoder picture type subscription and operating rate fixups",
+      "state": "handled-elsewhere",
+      "subject": "media: qcom: iris: venc: drop operating rate to match spec",
+      "url": "https://lore.kernel.org/r/20261125-topic-iris-encoder-fixes-v2-2-fe6af9761f83@linaro.org",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "media: qcom: iris: venc: drop operating rate to match spec"
+    },
+    {
+     "file": "0152-media-qcom-iris-venc-keep-the-frame-rate-when-S_PARM.patch",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_venc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "media: qcom: iris: venc: keep the frame rate when S_PARM fails"
+    },
+    {
+     "file": "0153-media-qcom-iris-venc-apply-frame-rate-changes-while.patch",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_hfi_common.h",
+      "drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c",
+      "drivers/media/platform/qcom/iris/iris_hfi_gen2_command.c",
+      "drivers/media/platform/qcom/iris/iris_venc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "media: qcom: iris: venc: apply frame rate changes while encoding"
+    },
+    {
+     "file": "0155-firmware-qcom-tzmem-Support-self-owned-bridges-share.patch",
+     "files": [
+      "drivers/firmware/qcom/qcom_tzmem.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "firmware: qcom: tzmem: Support self-owned bridges shared with HLOS"
+    },
+    {
+     "file": "0159-rpmb-core-Guard-frame-requests-and-teardown-with-mut.patch",
+     "files": [
+      "drivers/misc/rpmb-core.c",
+      "include/linux/rpmb.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "rpmb: core: Guard frame requests and teardown with mutex"
+    },
+    {
+     "file": "0160-scsi-ufs-rpmb-Decouple-device-lifecycle-from-devres-.patch",
+     "files": [
+      "drivers/ufs/core/ufs-rpmb.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "scsi: ufs: rpmb: Decouple device lifecycle from devres to avoid UAF"
+    },
+    {
+     "file": "0161-drm-msm-Enable-THP-for-GEM-buffers.patch",
+     "files": [
+      "drivers/gpu/drm/msm/msm_drv.c"
+     ],
+     "status": {
+      "date": "2026-09-12",
+      "latest": {
+       "date": "2026-09-12",
+       "id": 1163523,
+       "url": "https://patchwork.kernel.org/series/1163523/",
+       "version": 2
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-09-12",
+       "match": "same",
+       "name": "drm/msm: Enable THP for GEM buffers",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20260912145922.24115-1-robin.clark@oss.qualcomm.com",
+       "version": 2
+      },
+      "series": "[v2,1/2] drm/msm: Enable THP for GEM buffers",
+      "state": "handled-elsewhere",
+      "subject": "drm/msm: Enable THP for GEM buffers",
+      "url": "https://lore.kernel.org/r/20260912145922.24115-1-robin.clark@oss.qualcomm.com",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "drm/msm: Enable THP for GEM buffers"
+    },
+    {
+     "file": "0162-ASoC-qcom-audioreach-support-multichannel-PCM-format.patch",
+     "files": [
+      "sound/soc/qcom/qdsp6/audioreach.c",
+      "sound/soc/qcom/qdsp6/audioreach.h",
+      "sound/soc/qcom/qdsp6/q6apm-dai.c",
+      "sound/soc/qcom/qdsp6/q6apm-lpass-dais.c"
+     ],
+     "status": {
+      "date": "2026-11-30",
+      "latest": {
+       "date": "2026-11-30",
+       "id": 1226577,
+       "url": "https://patchwork.kernel.org/series/1226577/",
+       "version": 6
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-30",
+       "match": "same",
+       "name": "ASoC: qcom: audioreach: support multichannel PCM formats",
+       "state": "in-next",
+       "url": "https://lore.kernel.org/r/20261130100228.3121617-1-zhangfei.gao@oss.qualcomm.com",
+       "version": 6
+      },
+      "series": "[v6] ASoC: qcom: audioreach: support multichannel PCM formats",
+      "state": "in-next",
+      "subject": "ASoC: qcom: audioreach: support multichannel PCM formats",
+      "url": "https://lore.kernel.org/r/20261130100228.3121617-1-zhangfei.gao@oss.qualcomm.com",
+      "version": 6,
+      "versions": [
+       6
+      ],
+      "where": "list"
+     },
+     "subject": "ASoC: qcom: audioreach: support multichannel PCM formats"
+    },
+    {
+     "file": "0164-drm-connector-report-out-of-band-IRQ_HPD-events.patch",
+     "files": [
+      "drivers/gpu/drm/drm_connector.c",
+      "drivers/usb/typec/altmodes/displayport.c",
+      "include/drm/drm_connector.h"
+     ],
+     "status": {
+      "date": "2026-09-20",
+      "latest": {
+       "date": "2026-10-24",
+       "id": 1192475,
+       "url": "https://patchwork.kernel.org/series/1192475/",
+       "version": 8
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-24",
+       "match": "subject",
+       "name": "drm/connector: report out-of-band IRQ_HPD events",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261024-hpd-irq-events-v8-1-6ee949e7a384@oss.qualcomm.com",
+       "version": 8
+      },
+      "series": "drm: handle IRQ_HPD events correctly",
+      "state": "superseded",
+      "subject": "drm/connector: report out-of-band IRQ_HPD events",
+      "url": "https://lore.kernel.org/r/20260920-hpd-irq-events-v5-1-ff1de0090c72@oss.qualcomm.com",
+      "version": 5,
+      "versions": [
+       5
+      ],
+      "where": "list"
+     },
+     "subject": "drm/connector: report out-of-band IRQ_HPD events"
+    },
+    {
+     "file": "0165-drm-bridge-aux-hpd-let-drivers-pass-IRQ_HPD-events.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/aux-hpd-bridge.c",
+      "drivers/gpu/drm/drm_bridge.c",
+      "include/drm/bridge/aux-bridge.h",
+      "include/drm/drm_bridge.h"
+     ],
+     "status": {
+      "date": "2026-09-20",
+      "latest": {
+       "date": "2026-10-24",
+       "id": 1192475,
+       "url": "https://patchwork.kernel.org/series/1192475/",
+       "version": 8
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-24",
+       "match": "subject",
+       "name": "drm/bridge: aux-hpd: let drivers pass IRQ_HPD events",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261024-hpd-irq-events-v8-5-6ee949e7a384@oss.qualcomm.com",
+       "version": 8
+      },
+      "series": "drm: handle IRQ_HPD events correctly",
+      "state": "superseded",
+      "subject": "drm/bridge: aux-hpd: let drivers pass IRQ_HPD events",
+      "url": "https://lore.kernel.org/r/20260920-hpd-irq-events-v5-3-ff1de0090c72@oss.qualcomm.com",
+      "version": 5,
+      "versions": [
+       5
+      ],
+      "where": "list"
+     },
+     "subject": "drm/bridge: aux-hpd: let drivers pass IRQ_HPD events"
+    },
+    {
+     "file": "0177-remoteproc-qcom_q6v5_pas-attach-to-preloaded-firmwar.patch",
+     "files": [
+      "drivers/remoteproc/qcom_q6v5_pas.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "remoteproc: qcom_q6v5_pas: attach to preloaded firmware"
+    },
+    {
+     "file": "0180-HACK-drm-tiny-workaround-KDE-Plasma-refresh-rate-iss.patch",
+     "files": [
+      "drivers/gpu/drm/tiny/hx8357d.c",
+      "drivers/gpu/drm/tiny/ili9163.c",
+      "drivers/gpu/drm/tiny/ili9225.c",
+      "drivers/gpu/drm/tiny/ili9341.c",
+      "drivers/gpu/drm/tiny/ili9486.c",
+      "drivers/gpu/drm/tiny/mi0283qt.c",
+      "drivers/gpu/drm/tiny/repaper.c",
+      "drivers/gpu/drm/tiny/sharp-memory.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "HACK: drm/tiny: workaround KDE Plasma refresh rate issue"
+    },
+    {
+     "file": "0182-drm-msm-serialise-framebuffer-pin-state.patch",
+     "files": [
+      "drivers/gpu/drm/msm/msm_fb.c"
+     ],
+     "status": {
+      "date": "2026-10-03",
+      "latest": {
+       "date": "2026-10-23",
+       "id": 1192453,
+       "url": "https://patchwork.kernel.org/series/1192453/",
+       "version": 5
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-23",
+       "match": "same",
+       "name": "drm/msm: serialise framebuffer pin state",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261024-fd-kms-fix-smmu-v5-1-a5b0b284aead@oss.qualcomm.com",
+       "version": 5
+      },
+      "series": "drm/msm: fix SMMU fault dumps",
+      "state": "superseded",
+      "subject": "drm/msm: serialise framebuffer pin state",
+      "url": "https://lore.kernel.org/r/20261003-fd-kms-fix-smmu-v4-1-2a44d4d8ac77@oss.qualcomm.com",
+      "version": 4,
+      "versions": [
+       4,
+       5
+      ],
+      "where": "list"
+     },
+     "subject": "drm/msm: serialise framebuffer pin state"
+    },
+    {
+     "file": "0183-drm-msm-fix-framebuffer-pin-refcount-leak-on-prepare.patch",
+     "files": [
+      "drivers/gpu/drm/msm/msm_fb.c"
+     ],
+     "status": {
+      "date": "2026-10-03",
+      "latest": {
+       "date": "2026-10-23",
+       "id": 1192453,
+       "url": "https://patchwork.kernel.org/series/1192453/",
+       "version": 5
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-23",
+       "match": "same",
+       "name": "drm/msm: fix framebuffer pin refcount leak on prepare failure",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261024-fd-kms-fix-smmu-v5-2-a5b0b284aead@oss.qualcomm.com",
+       "version": 5
+      },
+      "series": "drm/msm: fix SMMU fault dumps",
+      "state": "superseded",
+      "subject": "drm/msm: fix framebuffer pin refcount leak on prepare failure",
+      "url": "https://lore.kernel.org/r/20261003-fd-kms-fix-smmu-v4-2-2a44d4d8ac77@oss.qualcomm.com",
+      "version": 4,
+      "versions": [
+       4,
+       5
+      ],
+      "where": "list"
+     },
+     "subject": "drm/msm: fix framebuffer pin refcount leak on prepare failure"
+    },
+    {
+     "file": "0184-drm-msm-release-scanout-framebuffers-only-after-a-vb.patch",
+     "files": [
+      "drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c",
+      "drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_wb.c",
+      "drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c",
+      "drivers/gpu/drm/msm/disp/mdp4/mdp4_crtc.c",
+      "drivers/gpu/drm/msm/disp/mdp4/mdp4_plane.c",
+      "drivers/gpu/drm/msm/disp/mdp5/mdp5_crtc.c",
+      "drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c",
+      "drivers/gpu/drm/msm/msm_drv.h",
+      "drivers/gpu/drm/msm/msm_fb.c",
+      "drivers/gpu/drm/msm/msm_kms.c",
+      "drivers/gpu/drm/msm/msm_kms.h"
+     ],
+     "status": {
+      "date": "2026-10-03",
+      "latest": {
+       "date": "2026-10-23",
+       "id": 1192453,
+       "url": "https://patchwork.kernel.org/series/1192453/",
+       "version": 5
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-23",
+       "match": "same",
+       "name": "drm/msm: release scanout framebuffers only after a vblank",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261024-fd-kms-fix-smmu-v5-3-a5b0b284aead@oss.qualcomm.com",
+       "version": 5
+      },
+      "series": "drm/msm: fix SMMU fault dumps",
+      "state": "superseded",
+      "subject": "drm/msm: release scanout framebuffers only after a vblank",
+      "url": "https://lore.kernel.org/r/20261003-fd-kms-fix-smmu-v4-3-2a44d4d8ac77@oss.qualcomm.com",
+      "version": 4,
+      "versions": [
+       4,
+       5
+      ],
+      "where": "list"
+     },
+     "subject": "drm/msm: release scanout framebuffers only after a vblank"
+    },
+    {
+     "file": "0185-drm-msm-dpu-clear-the-CDM-block-left-by-a-previous-r.patch",
+     "files": [
+      "drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c"
+     ],
+     "status": {
+      "date": "2026-10-03",
+      "latest": {
+       "date": "2026-10-23",
+       "id": 1192453,
+       "url": "https://patchwork.kernel.org/series/1192453/",
+       "version": 5
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-23",
+       "match": "same",
+       "name": "drm/msm/dpu: clear the CDM block left by a previous reservation",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261024-fd-kms-fix-smmu-v5-6-a5b0b284aead@oss.qualcomm.com",
+       "version": 5
+      },
+      "series": "drm/msm: fix SMMU fault dumps",
+      "state": "superseded",
+      "subject": "drm/msm/dpu: clear the CDM block left by a previous reservation",
+      "url": "https://lore.kernel.org/r/20261003-fd-kms-fix-smmu-v4-6-2a44d4d8ac77@oss.qualcomm.com",
+      "version": 4,
+      "versions": [
+       4,
+       5
+      ],
+      "where": "list"
+     },
+     "subject": "drm/msm/dpu: clear the CDM block left by a previous reservation"
+    },
+    {
+     "file": "0186-drm-msm-dpu-clear-the-DSPP-pointer-when-no-DSPP-is-a.patch",
+     "files": [
+      "drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c"
+     ],
+     "status": {
+      "date": "2026-09-08",
+      "latest": {
+       "date": "2026-10-23",
+       "id": 1192453,
+       "url": "https://patchwork.kernel.org/series/1192453/",
+       "version": 5
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-23",
+       "match": "same",
+       "name": "drm/msm/dpu: clear the DSPP pointer when no DSPP is assigned",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261024-fd-kms-fix-smmu-v5-7-a5b0b284aead@oss.qualcomm.com",
+       "version": 5
+      },
+      "series": "drm/msm: fix SMMU fault dumps",
+      "state": "superseded",
+      "subject": "drm/msm/dpu: clear the DSPP pointer when no DSPP is assigned",
+      "url": "https://lore.kernel.org/r/20260908-fd-kms-fix-smmu-v2-4-9391815742a8@oss.qualcomm.com",
+      "version": 2,
+      "versions": [
+       2,
+       3,
+       4,
+       5
+      ],
+      "where": "list"
+     },
+     "subject": "drm/msm/dpu: clear the DSPP pointer when no DSPP is assigned"
+    },
+    {
+     "file": "0187-drm-msm-dpu-clear-the-DSC-blocks-left-by-a-previous-.patch",
+     "files": [
+      "drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c"
+     ],
+     "status": {
+      "date": "2026-09-12",
+      "latest": {
+       "date": "2026-10-23",
+       "id": 1192453,
+       "url": "https://patchwork.kernel.org/series/1192453/",
+       "version": 5
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-23",
+       "match": "same",
+       "name": "drm/msm/dpu: clear the DSC blocks left by a previous reservation",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261024-fd-kms-fix-smmu-v5-8-a5b0b284aead@oss.qualcomm.com",
+       "version": 5
+      },
+      "series": "drm/msm: fix SMMU fault dumps",
+      "state": "superseded",
+      "subject": "drm/msm/dpu: clear the DSC blocks left by a previous reservation",
+      "url": "https://lore.kernel.org/r/20260912-fd-kms-fix-smmu-v3-6-a7ddc6fe2032@oss.qualcomm.com",
+      "version": 3,
+      "versions": [
+       3,
+       4,
+       5
+      ],
+      "where": "list"
+     },
+     "subject": "drm/msm/dpu: clear the DSC blocks left by a previous reservation"
+    },
+    {
+     "file": "0190-drm-msm-dsi-enable-continuous-clock-for-SC7280-DSI-P.patch",
+     "files": [
+      "drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261214",
+      "where": "next"
+     },
+     "subject": "drm/msm/dsi: enable continuous clock for SC7280 DSI PHY"
+    },
+    {
+     "file": "0191-drm-bridge-tc358762-switch-from-sync-pulse-to-burst-.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/tc358762.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "drm/bridge: tc358762: switch from sync pulse to burst mode"
+    },
+    {
+     "file": "0192-media-iris-support-decode-order-output-on-HFI-gen2.patch",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_ctrls.c",
+      "drivers/media/platform/qcom/iris/iris_hfi_gen2.c",
+      "drivers/media/platform/qcom/iris/iris_hfi_gen2_defines.h",
+      "drivers/media/platform/qcom/iris/iris_platform_common.h"
+     ],
+     "status": {
+      "date": "2026-12-11",
+      "latest": {
+       "date": "2026-12-11",
+       "id": 1239520,
+       "url": "https://patchwork.kernel.org/series/1239520/",
+       "version": 3
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-12-11",
+       "match": "same",
+       "name": "media: iris: support decode-order output on HFI gen2",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261211-iris-va-fixes-v3-1-41b1b1b554d4@radxa.com",
+       "version": 3
+      },
+      "series": "media: iris: HFI gen2 features and fixes for VA-API",
+      "state": "handled-elsewhere",
+      "subject": "media: iris: support decode-order output on HFI gen2",
+      "url": "https://lore.kernel.org/r/20261211-iris-va-fixes-v3-1-41b1b1b554d4@radxa.com",
+      "version": 3,
+      "versions": [
+       3
+      ],
+      "where": "list"
+     },
+     "subject": "media: iris: support decode-order output on HFI gen2"
+    },
+    {
+     "file": "0193-media-iris-allow-larger-capture-buffer-pools-on-HFI-.patch",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_hfi_gen2.c",
+      "drivers/media/platform/qcom/iris/iris_vidc.c"
+     ],
+     "status": {
+      "date": "2026-12-11",
+      "latest": {
+       "date": "2026-12-11",
+       "id": 1239520,
+       "url": "https://patchwork.kernel.org/series/1239520/",
+       "version": 3
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-12-11",
+       "match": "same",
+       "name": "media: iris: allow larger capture buffer pools on HFI gen2",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261211-iris-va-fixes-v3-2-41b1b1b554d4@radxa.com",
+       "version": 3
+      },
+      "series": "media: iris: HFI gen2 features and fixes for VA-API",
+      "state": "handled-elsewhere",
+      "subject": "media: iris: allow larger capture buffer pools on HFI gen2",
+      "url": "https://lore.kernel.org/r/20261211-iris-va-fixes-v3-2-41b1b1b554d4@radxa.com",
+      "version": 3,
+      "versions": [
+       3
+      ],
+      "where": "list"
+     },
+     "subject": "media: iris: allow larger capture buffer pools on HFI gen2"
+    },
+    {
+     "file": "0194-media-iris-Add-deblocking-filter-controls-for-HFI-ge.patch",
+     "files": [
+      "drivers/media/platform/qcom/iris/iris_ctrls.c",
+      "drivers/media/platform/qcom/iris/iris_ctrls.h",
+      "drivers/media/platform/qcom/iris/iris_hfi_gen2.c",
+      "drivers/media/platform/qcom/iris/iris_hfi_gen2_defines.h",
+      "drivers/media/platform/qcom/iris/iris_platform_common.h"
+     ],
+     "status": {
+      "date": "2026-10-29",
+      "latest": {
+       "date": "2026-12-11",
+       "id": 1239520,
+       "url": "https://patchwork.kernel.org/series/1239520/",
+       "version": 3
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-11",
+       "match": "same",
+       "name": "media: iris: Add deblocking filter controls for HFI gen2",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261211-iris-va-fixes-v3-3-41b1b1b554d4@radxa.com",
+       "version": 3
+      },
+      "series": "media: iris: HFI gen2 features and fixes for VA-API",
+      "state": "superseded",
+      "subject": "media: iris: Add deblocking filter controls for HFI gen2",
+      "url": "https://lore.kernel.org/r/20261029-iris-va-fixes-v1-3-44a2783f782b@radxa.com",
+      "version": 1,
+      "versions": [
+       1,
+       2,
+       3
+      ],
+      "where": "list"
+     },
+     "subject": "media: iris: Add deblocking filter controls for HFI gen2"
+    },
+    {
+     "file": "0196-drm-msm-dpu-filter-writeback-modes-using-writeback-m.patch",
+     "files": [
+      "drivers/gpu/drm/msm/disp/dpu1/dpu_writeback.c"
+     ],
+     "status": {
+      "date": "2025-05-14",
+      "latest": {
+       "date": "2026-01-12",
+       "id": 1040981,
+       "url": "https://patchwork.kernel.org/series/1040981/",
+       "version": 3
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-08",
+       "match": "same",
+       "name": "drm/msm/dpu: filter writeback modes using writeback maxlinewidth",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261008-lm_fixes_final-v4-4-fa986071c3c1@oss.qualcomm.com",
+       "version": 4
+      },
+      "series": "drm/msm/dpu: Drop max_mixer_width and MAX_HDISPLAY_SPLIT",
+      "state": "handled-elsewhere",
+      "subject": "drm/msm/dpu: Filter writeback modes using writeback maxlinewidth",
+      "url": "https://lore.kernel.org/r/20250514-max-mixer-width-v1-4-c8ba0d9bb858@oss.qualcomm.com",
+      "version": 1,
+      "versions": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "where": "list"
+     },
+     "subject": "drm/msm/dpu: filter writeback modes using writeback maxlinewidth"
+    },
+    {
+     "file": "0197-drm-msm-dpu-save-LMs-in-encoder-mode_set-for-cleanup.patch",
+     "files": [
+      "drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c"
+     ],
+     "status": {
+      "date": "2026-10-26",
+      "latest": {
+       "date": "2026-10-26",
+       "id": 1194054,
+       "url": "https://patchwork.kernel.org/series/1194054/",
+       "version": 2
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-10-26",
+       "match": "same",
+       "name": "drm/msm/dpu: save LMs in encoder mode_set for cleanup use later",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261026-msm-dpu-res-clean-v2-2-3d864435186e@gmail.com",
+       "version": 2
+      },
+      "series": "drm/msm/dpu: various dpu resource allocation/release mismatch fix",
+      "state": "handled-elsewhere",
+      "subject": "drm/msm/dpu: save LMs in encoder mode_set for cleanup use later",
+      "url": "https://lore.kernel.org/r/20261026-msm-dpu-res-clean-v2-2-3d864435186e@gmail.com",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "drm/msm/dpu: save LMs in encoder mode_set for cleanup use later"
+    },
+    {
+     "file": "0198-drm-msm-dpu-use-common-helper-cleanup-function-in-cm.patch",
+     "files": [
+      "drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c",
+      "drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_cmd.c"
+     ],
+     "status": {
+      "date": "2026-10-26",
+      "latest": {
+       "date": "2026-10-26",
+       "id": 1194054,
+       "url": "https://patchwork.kernel.org/series/1194054/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-26",
+       "match": "same",
+       "name": "drm/msm/dpu: use common helper cleanup function in cmd mode disable",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261026-msm-dpu-res-clean-v2-3-3d864435186e@gmail.com",
+       "version": 2
+      },
+      "series": "drm/msm/dpu: various dpu resource allocation/release mismatch fix",
+      "state": "superseded",
+      "subject": "drm/msm/dpu: use common helper cleanup function in cmd mode disable",
+      "url": "https://lore.kernel.org/r/20261026-msm-dpu-res-clean-v1-3-f46130a8a717@gmail.com",
+      "version": 1,
+      "versions": [
+       1,
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "drm/msm/dpu: use common helper cleanup function in cmd mode disable"
+    },
+    {
+     "file": "0199-drm-msm-dpu-Match-setup_dither-cleanup-to-the-way-it.patch",
+     "files": [
+      "drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c"
+     ],
+     "status": {
+      "date": "2026-10-26",
+      "latest": {
+       "date": "2026-10-26",
+       "id": 1194054,
+       "url": "https://patchwork.kernel.org/series/1194054/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-26",
+       "match": "same",
+       "name": "drm/msm/dpu: Match setup_dither cleanup to the way it was set up",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261026-msm-dpu-res-clean-v2-4-3d864435186e@gmail.com",
+       "version": 2
+      },
+      "series": "drm/msm/dpu: various dpu resource allocation/release mismatch fix",
+      "state": "superseded",
+      "subject": "drm/msm/dpu: Match setup_dither cleanup to the way it was set up",
+      "url": "https://lore.kernel.org/r/20261026-msm-dpu-res-clean-v1-4-f46130a8a717@gmail.com",
+      "version": 1,
+      "versions": [
+       1,
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "drm/msm/dpu: Match setup_dither cleanup to the way it was set up"
+    },
+    {
+     "file": "0200-drm-msm-dpu-reset-DSC_CMN_MAIN_CNF-in-dsc-disable.patch",
+     "files": [
+      "drivers/gpu/drm/msm/disp/dpu1/dpu_hw_dsc_1_2.c"
+     ],
+     "status": {
+      "date": "2026-10-26",
+      "latest": {
+       "date": "2026-10-26",
+       "id": 1194054,
+       "url": "https://patchwork.kernel.org/series/1194054/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-26",
+       "match": "same",
+       "name": "drm/msm/dpu: reset DSC_CMN_MAIN_CNF in dsc disable",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261026-msm-dpu-res-clean-v2-6-3d864435186e@gmail.com",
+       "version": 2
+      },
+      "series": "drm/msm/dpu: various dpu resource allocation/release mismatch fix",
+      "state": "superseded",
+      "subject": "drm/msm/dpu: reset DSC_CMN_MAIN_CNF in dsc disable",
+      "url": "https://lore.kernel.org/r/20261026-msm-dpu-res-clean-v1-8-f46130a8a717@gmail.com",
+      "version": 1,
+      "versions": [
+       1,
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "drm/msm/dpu: reset DSC_CMN_MAIN_CNF in dsc disable"
+    },
+    {
+     "file": "0201-drm-msm-dpu-add-SSPP-op-to-program-the-source-split-.patch",
+     "files": [
+      "drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp.c",
+      "drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp.h"
+     ],
+     "status": {
+      "date": "2026-10-10",
+      "latest": {
+       "date": "2026-10-10",
+       "id": 1183000,
+       "url": "https://patchwork.kernel.org/series/1183000/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-10",
+       "match": "same",
+       "name": "drm/msm/dpu: add SSPP op to program the source split order",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261010-pipe_order-v1-2-9d8bd29fd78a@oss.qualcomm.com",
+       "version": 1
+      },
+      "series": "drm/msm/dpu: fix pipe ordering for source-split planes",
+      "state": "handled-elsewhere",
+      "subject": "drm/msm/dpu: add SSPP op to program the source split order",
+      "url": "https://lore.kernel.org/r/20261010-pipe_order-v1-2-9d8bd29fd78a@oss.qualcomm.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "drm/msm/dpu: add SSPP op to program the source split order"
+    },
+    {
+     "file": "0202-drm-msm-a6xx-Fix-GMU-shutdown-idle-check.patch",
+     "files": [
+      "drivers/gpu/drm/msm/adreno/a6xx_gmu.c",
+      "drivers/gpu/drm/msm/registers/adreno/a6xx_gmu.xml"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261214",
+      "where": "next"
+     },
+     "subject": "drm/msm/a6xx: Fix GMU shutdown idle check"
+    },
+    {
+     "file": "0203-drm-msm-devfreq-Record-idle_time-at-GPU-idle-onset.patch",
+     "files": [
+      "drivers/gpu/drm/msm/msm_gpu_devfreq.c"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261214",
+      "where": "next"
+     },
+     "subject": "drm/msm/devfreq: Record idle_time at GPU idle onset"
+    },
+    {
+     "file": "0204-drm-msm-Fix-sched_prio-inversion-within-a-ring.patch",
+     "files": [
+      "drivers/gpu/drm/msm/msm_gpu.h",
+      "drivers/gpu/drm/msm/msm_submitqueue.c"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261214",
+      "where": "next"
+     },
+     "subject": "drm/msm: Fix sched_prio inversion within a ring"
+    },
+    {
+     "file": "0205-drm-msm-a6xx-Reset-preemption-records-across-suspend.patch",
+     "files": [
+      "drivers/gpu/drm/msm/adreno/a6xx_gpu.c",
+      "drivers/gpu/drm/msm/adreno/a6xx_gpu.h",
+      "drivers/gpu/drm/msm/adreno/a6xx_preempt.c",
+      "drivers/gpu/drm/msm/adreno/a8xx_preempt.c"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261214",
+      "where": "next"
+     },
+     "subject": "drm/msm/a6xx: Reset preemption records across suspend"
+    },
+    {
+     "file": "0206-drm-msm-a6xx-Fix-stale-boot-up-BW-vote.patch",
+     "files": [
+      "drivers/gpu/drm/msm/adreno/a6xx_gmu.c",
+      "drivers/gpu/drm/msm/adreno/a6xx_gmu.h",
+      "drivers/gpu/drm/msm/adreno/a6xx_hfi.c"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261214",
+      "where": "next"
+     },
+     "subject": "drm/msm/a6xx: Fix stale boot up BW vote"
+    },
+    {
+     "file": "0207-soc-qcom-apr-Publish-GPR-callback-before-client-prob.patch",
+     "files": [
+      "drivers/soc/qcom/apr.c"
+     ],
+     "status": {
+      "date": "2026-10-22",
+      "latest": {
+       "date": "2026-10-22",
+       "id": 1191372,
+       "url": "https://patchwork.kernel.org/series/1191372/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-10-22",
+       "match": "same",
+       "name": "soc: qcom: apr: Publish GPR callback before client probe",
+       "state": "changes-requested",
+       "url": "https://lore.kernel.org/r/20261022144130.2443667-3-mohit.sharma@oss.qualcomm.com",
+       "version": 1
+      },
+      "series": "Fix GPR callback registration race during probe",
+      "state": "changes-requested",
+      "subject": "soc: qcom: apr: Publish GPR callback before client probe",
+      "url": "https://lore.kernel.org/r/20261022144130.2443667-3-mohit.sharma@oss.qualcomm.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "soc: qcom: apr: Publish GPR callback before client probe"
+    },
+    {
+     "file": "0208-ASoC-qcom-q6apm-dai-close-the-graph-when-PCM-open-fa.patch",
+     "files": [
+      "sound/soc/qcom/qdsp6/q6apm-dai.c"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261214",
+      "where": "next"
+     },
+     "subject": "ASoC: qcom: q6apm-dai: close the graph when PCM open fails"
+    },
+    {
+     "file": "0209-ASoC-qcom-q6apm-dai-close-the-graph-when-compress-op.patch",
+     "files": [
+      "sound/soc/qcom/qdsp6/q6apm-dai.c"
+     ],
+     "status": {
+      "date": "2026-11-04",
+      "latest": {
+       "date": "2026-11-04",
+       "id": 1201213,
+       "url": "https://patchwork.kernel.org/series/1201213/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-04",
+       "match": "same",
+       "name": "ASoC: qcom: q6apm-dai: close the graph when compress open fails",
+       "state": "in-next",
+       "url": "https://lore.kernel.org/r/20261104024047.1508584-1-vulab@iscas.ac.cn",
+       "version": 1
+      },
+      "series": "ASoC: qcom: q6apm-dai: close the graph when compress open fails",
+      "state": "in-next",
+      "subject": "ASoC: qcom: q6apm-dai: close the graph when compress open fails",
+      "url": "https://lore.kernel.org/r/20261104024047.1508584-1-vulab@iscas.ac.cn",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "ASoC: qcom: q6apm-dai: close the graph when compress open fails"
+    },
+    {
+     "file": "0210-phy-qcom-qmp-combo-Separate-PCS-misc-clamp-mapping.patch",
+     "files": [
+      "drivers/phy/qualcomm/phy-qcom-qmp-combo.c"
+     ],
+     "status": {
+      "date": "2026-11-02",
+      "latest": {
+       "date": "2026-11-02",
+       "id": 1198912,
+       "url": "https://patchwork.kernel.org/series/1198912/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-02",
+       "match": "same",
+       "name": "phy: qcom: qmp-combo: Separate PCS misc clamp mapping",
+       "state": "in-next",
+       "url": "https://lore.kernel.org/r/20261102-topic-qmp_aon_clamp-v1-1-141c2cb6cdf6@oss.qualcomm.com",
+       "version": 1
+      },
+      "series": "Fix up AON clamps on qmp-combo-phy",
+      "state": "in-next",
+      "subject": "phy: qcom: qmp-combo: Separate PCS misc clamp mapping",
+      "url": "https://lore.kernel.org/r/20261102-topic-qmp_aon_clamp-v1-1-141c2cb6cdf6@oss.qualcomm.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "phy: qcom: qmp-combo: Separate PCS misc clamp mapping"
+    },
+    {
+     "file": "0211-phy-qcom-qmp-combo-Make-v4-v5-targets-use-the-right-.patch",
+     "files": [
+      "drivers/phy/qualcomm/phy-qcom-qmp-combo.c",
+      "drivers/phy/qualcomm/phy-qcom-qmp-pcs-v5.h"
+     ],
+     "status": {
+      "date": "2026-11-02",
+      "latest": {
+       "date": "2026-11-02",
+       "id": 1198912,
+       "url": "https://patchwork.kernel.org/series/1198912/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-02",
+       "match": "same",
+       "name": "phy: qcom: qmp-combo: Make v4/v5 targets use the right clamp",
+       "state": "in-next",
+       "url": "https://lore.kernel.org/r/20261102-topic-qmp_aon_clamp-v1-2-141c2cb6cdf6@oss.qualcomm.com",
+       "version": 1
+      },
+      "series": "Fix up AON clamps on qmp-combo-phy",
+      "state": "in-next",
+      "subject": "phy: qcom: qmp-combo: Make v4/v5 targets use the right clamp",
+      "url": "https://lore.kernel.org/r/20261102-topic-qmp_aon_clamp-v1-2-141c2cb6cdf6@oss.qualcomm.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "phy: qcom: qmp-combo: Make v4/v5 targets use the right clamp"
+    },
+    {
+     "file": "0212-misc-fastrpc-Reduce-console-noise-from-expected-DSP-.patch",
+     "files": [
+      "drivers/misc/fastrpc.c"
+     ],
+     "status": {
+      "date": "2026-09-07",
+      "latest": {
+       "date": "2026-09-07",
+       "id": 1159471,
+       "url": "https://patchwork.kernel.org/series/1159471/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-09-07",
+       "match": "same",
+       "name": "misc: fastrpc: Reduce console noise from expected DSP info, reserved memory and session messages",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20260907070356.509-1-jianping.li@oss.qualcomm.com",
+       "version": 2
+      },
+      "series": "[v2] misc: fastrpc: Reduce console noise from expected DSP info, reserved memory and session messages",
+      "state": "handled-elsewhere",
+      "subject": "misc: fastrpc: Reduce console noise from expected DSP info, reserved memory and session messages",
+      "url": "https://lore.kernel.org/r/20260907070356.509-1-jianping.li@oss.qualcomm.com",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "misc: fastrpc: Reduce console noise from expected DSP info, reserved memory and session messages"
+    },
+    {
+     "file": "0213-drm-msm-adreno-Soften-no-firmware-message.patch",
+     "files": [
+      "drivers/gpu/drm/msm/adreno/adreno_gpu.c"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261214",
+      "where": "next"
+     },
+     "subject": "drm/msm/adreno: Soften no-firmware message"
+    },
+    {
+     "file": "0214-PCI-ERR-Skip-error-recovery-once-the-system-is-shutt.patch",
+     "files": [
+      "drivers/pci/pcie/err.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "PCI/ERR: Skip error recovery once the system is shutting down"
+    },
+    {
+     "file": "0215-drm-edid-Add-the-modes-of-CTA-Type-X-video-timing-da.patch",
+     "files": [
+      "drivers/gpu/drm/drm_edid.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "drm/edid: Add the modes of CTA Type X video timing data blocks"
+    },
+    {
+     "file": "0217-iommu-arm-smmu-Add-interconnect-bandwidth-voting-sup.patch",
+     "files": [
+      "drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c",
+      "drivers/iommu/arm/arm-smmu/arm-smmu-qcom.h",
+      "drivers/iommu/arm/arm-smmu/arm-smmu.c",
+      "drivers/iommu/arm/arm-smmu/arm-smmu.h"
+     ],
+     "status": {
+      "date": "2026-12-01",
+      "latest": {
+       "date": "2026-12-01",
+       "id": 1228308,
+       "url": "https://patchwork.kernel.org/series/1228308/",
+       "version": 5
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-01",
+       "match": "same",
+       "name": "iommu/arm-smmu: Add interconnect bandwidth voting support",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261201-smmu_interconnect_addition-v5-2-4d22c4b85e30@oss.qualcomm.com",
+       "version": 5
+      },
+      "series": "iommu/arm-smmu: Add interconnect bandwidth voting support",
+      "state": "handled-elsewhere",
+      "subject": "iommu/arm-smmu: Add interconnect bandwidth voting support",
+      "url": "https://lore.kernel.org/r/20261201-smmu_interconnect_addition-v5-2-4d22c4b85e30@oss.qualcomm.com",
+      "version": 5,
+      "versions": [
+       5
+      ],
+      "where": "list"
+     },
+     "subject": "iommu/arm-smmu: Add interconnect bandwidth voting support"
+    },
+    {
+     "file": "0219-misc-fastrpc-release-contexts-left-pending-when-the-.patch",
+     "files": [
+      "drivers/misc/fastrpc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "misc: fastrpc: release contexts left pending when the device is closed"
+    },
+    {
+     "file": "0220-misc-fastrpc-only-keep-the-heap-pages-of-a-process-t.patch",
+     "files": [
+      "drivers/misc/fastrpc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "misc: fastrpc: only keep the heap pages of a process the DSP did not release"
+    },
+    {
+     "file": "0221-misc-fastrpc-let-buffers-find-their-channel-without-.patch",
+     "files": [
+      "drivers/misc/fastrpc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "misc: fastrpc: let buffers find their channel without their file"
+    },
+    {
+     "file": "0222-misc-fastrpc-release-the-DMA-state-of-a-removed-chan.patch",
+     "files": [
+      "drivers/misc/fastrpc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "misc: fastrpc: release the DMA state of a removed channel before its devices"
+    },
+    {
+     "file": "0223-misc-fastrpc-keep-the-module-while-its-files-are-ope.patch",
+     "files": [
+      "drivers/misc/fastrpc.c"
+     ],
+     "status": {
+      "date": "2026-12-06",
+      "latest": {
+       "date": "2026-12-06",
+       "id": 1233513,
+       "url": "https://patchwork.kernel.org/series/1233513/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-06",
+       "match": "same",
+       "name": "misc: fastrpc: Set .owner = THIS_MODULE in fastrpc_fops",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261206172023.3905134-1-irogers@google.com",
+       "version": 1
+      },
+      "series": "misc: fastrpc: Set .owner = THIS_MODULE in fastrpc_fops",
+      "state": "handled-elsewhere",
+      "subject": "misc: fastrpc: Set .owner = THIS_MODULE in fastrpc_fops",
+      "url": "https://lore.kernel.org/r/20261206172023.3905134-1-irogers@google.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "misc: fastrpc: keep the module while its files are open"
+    },
+    {
+     "file": "0224-soc-qcom-geni-se-Leave-resource-management-to-protoc.patch",
+     "files": [
+      "drivers/soc/qcom/qcom-geni-se.c"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261214",
+      "where": "next"
+     },
+     "subject": "soc: qcom: geni-se: Leave resource management to protocol drivers"
+    },
+    {
+     "file": "0225-dmaengine-qcom-gpi-Use-managed-APIs-to-register-the-.patch",
+     "files": [
+      "drivers/dma/qcom/gpi.c"
+     ],
+     "status": {
+      "date": "2026-11-27",
+      "latest": {
+       "date": "2026-11-27",
+       "id": 1224333,
+       "url": "https://patchwork.kernel.org/series/1224333/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-27",
+       "match": "same",
+       "name": "dmaengine: qcom: gpi: Use managed APIs to register the DMA engine",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261127110406.379425-1-202300460064@mail.sdu.edu.cn",
+       "version": 2
+      },
+      "series": "[v2] dmaengine: qcom: gpi: Use managed APIs to register the DMA engine",
+      "state": "handled-elsewhere",
+      "subject": "dmaengine: qcom: gpi: Use managed APIs to register the DMA engine",
+      "url": "https://lore.kernel.org/r/20261127110406.379425-1-202300460064@mail.sdu.edu.cn",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "dmaengine: qcom: gpi: Use managed APIs to register the DMA engine"
+    },
+    {
+     "file": "0226-drm-msm-don-t-wait-for-a-fault-devcoredump-during-GP.patch",
+     "files": [
+      "drivers/gpu/drm/msm/adreno/a6xx_gmu.c",
+      "drivers/gpu/drm/msm/adreno/a6xx_hfi.c",
+      "drivers/gpu/drm/msm/adreno/adreno_gpu.c",
+      "drivers/gpu/drm/msm/msm_gpu.c",
+      "drivers/gpu/drm/msm/msm_gpu.h"
+     ],
+     "status": {
+      "date": "2026-11-01",
+      "latest": {
+       "date": "2026-11-01",
+       "id": 1198219,
+       "url": "https://patchwork.kernel.org/series/1198219/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-01",
+       "match": "same",
+       "name": "drm/msm: don't wait for a fault devcoredump during GPU recovery",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261101175553.53746-2-nicoangelodelacruz@gmail.com",
+       "version": 1
+      },
+      "series": "drm/msm: fix GPU recovery deadlocks, add a8xx crash dumps",
+      "state": "handled-elsewhere",
+      "subject": "drm/msm: don't wait for a fault devcoredump during GPU recovery",
+      "url": "https://lore.kernel.org/r/20261101175553.53746-2-nicoangelodelacruz@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "drm/msm: don't wait for a fault devcoredump during GPU recovery"
+    },
+    {
+     "file": "0227-clk-qcom-gcc-sc7280-park-SDCC1-RCG-while-disabled.patch",
+     "files": [
+      "drivers/clk/qcom/gcc-sc7280.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "clk: qcom: gcc-sc7280: park SDCC1 RCG while disabled"
+    },
+    {
+     "file": "0228-soc-qcom-smem-support-216-byte-V6-DRAM-info-and-RAM-.patch",
+     "files": [
+      "drivers/soc/qcom/smem_dramc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "soc: qcom: smem: support 216-byte V6 DRAM info and RAM ptable HBB"
+    },
+    {
+     "file": "0229-drm-msm-dp-clear-REG_DP_AUX_TRANS_CTRL-in-msm_dp_aux.patch",
+     "files": [
+      "drivers/gpu/drm/msm/dp/dp_aux.c"
+     ],
+     "status": {
+      "date": "2026-12-06",
+      "latest": {
+       "date": "2026-12-14",
+       "id": 1243488,
+       "url": "https://patchwork.kernel.org/series/1243488/",
+       "version": 5
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-14",
+       "match": "same",
+       "name": "drm/msm/dp: clear REG_DP_AUX_TRANS_CTRL in msm_dp_aux_reset()",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261214-drm-msm-dp-aux-resume-v5-1-335e447a02e4@gmail.com",
+       "version": 5
+      },
+      "series": "drm/msm/dp: fix AUX reset and HPD_REFTIMER handling without internal HPD",
+      "state": "superseded",
+      "subject": "drm/msm/dp: clear REG_DP_AUX_TRANS_CTRL in msm_dp_aux_reset()",
+      "url": "https://lore.kernel.org/r/20261206-drm-msm-dp-aux-resume-v4-1-d5de744e8e45@gmail.com",
+      "version": 4,
+      "versions": [
+       4,
+       5
+      ],
+      "where": "list"
+     },
+     "subject": "drm/msm/dp: clear REG_DP_AUX_TRANS_CTRL in msm_dp_aux_reset()"
+    },
+    {
+     "file": "0231-drm-msm-dp-manage-HPD_REFTIMER-across-AUX-enable-and.patch",
+     "files": [
+      "drivers/gpu/drm/msm/dp/dp_aux.c"
+     ],
+     "status": {
+      "date": "2026-12-06",
+      "latest": {
+       "date": "2026-12-14",
+       "id": 1243488,
+       "url": "https://patchwork.kernel.org/series/1243488/",
+       "version": 5
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-14",
+       "match": "same",
+       "name": "drm/msm/dp: manage HPD_REFTIMER across AUX enable and disable",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261214-drm-msm-dp-aux-resume-v5-2-335e447a02e4@gmail.com",
+       "version": 5
+      },
+      "series": "drm/msm/dp: fix AUX reset and HPD_REFTIMER handling without internal HPD",
+      "state": "superseded",
+      "subject": "drm/msm/dp: manage HPD_REFTIMER across AUX enable and disable",
+      "url": "https://lore.kernel.org/r/20261206-drm-msm-dp-aux-resume-v4-2-d5de744e8e45@gmail.com",
+      "version": 4,
+      "versions": [
+       4,
+       5
+      ],
+      "where": "list"
+     },
+     "subject": "drm/msm/dp: manage HPD_REFTIMER across AUX enable and disable"
+    },
+    {
+     "file": "0232-drm-msm-dp-allow-AUX-reset-when-internal-HPD-is-not-.patch",
+     "files": [
+      "drivers/gpu/drm/msm/dp/dp_aux.c"
+     ],
+     "status": {
+      "date": "2026-12-06",
+      "latest": {
+       "date": "2026-12-14",
+       "id": 1243488,
+       "url": "https://patchwork.kernel.org/series/1243488/",
+       "version": 5
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-14",
+       "match": "subject",
+       "name": "drm/msm/dp: allow AUX reset when internal HPD is not used",
+       "state": "handled-elsewhere",
+       "url": "https://lore.kernel.org/r/20261214-drm-msm-dp-aux-resume-v5-3-335e447a02e4@gmail.com",
+       "version": 5
+      },
+      "series": "drm/msm/dp: fix AUX reset and HPD_REFTIMER handling without internal HPD",
+      "state": "superseded",
+      "subject": "drm/msm/dp: allow AUX reset when internal HPD is not used",
+      "url": "https://lore.kernel.org/r/20261206-drm-msm-dp-aux-resume-v4-3-d5de744e8e45@gmail.com",
+      "version": 4,
+      "versions": [
+       4
+      ],
+      "where": "list"
+     },
+     "subject": "drm/msm/dp: allow AUX reset when internal HPD is not used"
+    },
+    {
+     "file": "0233-drm-msm-dp-reset-and-recalibrate-AUX-on-hardware-DP_.patch",
+     "files": [
+      "drivers/gpu/drm/msm/dp/dp_aux.c"
+     ],
+     "status": {
+      "date": "2026-12-06",
+      "latest": {
+       "date": "2026-12-14",
+       "id": 1243488,
+       "url": "https://patchwork.kernel.org/series/1243488/",
+       "version": 5
+      },
+      "match": "content",
+      "now": null,
+      "series": "drm/msm/dp: fix AUX reset and HPD_REFTIMER handling without internal HPD",
+      "state": "superseded",
+      "subject": "drm/msm/dp: reset and recalibrate AUX on hardware DP_AUX_ERR_TOUT",
+      "url": "https://lore.kernel.org/r/20261206-drm-msm-dp-aux-resume-v4-4-d5de744e8e45@gmail.com",
+      "version": 4,
+      "versions": [
+       4
+      ],
+      "where": "list"
+     },
+     "subject": "drm/msm/dp: reset and recalibrate AUX on hardware DP_AUX_ERR_TOUT"
+    },
+    {
+     "file": "0701-PCI-host-common-Fix-early-bus-walk-exit-in-d3cold_po.patch",
+     "files": [
+      "drivers/pci/controller/pci-host-common.c"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261214",
+      "where": "next"
+     },
+     "subject": "PCI: host-common: Fix early bus-walk exit in d3cold_possible()"
+    },
+    {
+     "file": "0702-PCI-dwc-Force-L2-link-entry-on-shutdown-reboot-witho.patch",
+     "files": [
+      "drivers/pci/controller/dwc/pci-imx6.c",
+      "drivers/pci/controller/dwc/pci-layerscape.c",
+      "drivers/pci/controller/dwc/pcie-designware-host.c",
+      "drivers/pci/controller/dwc/pcie-designware.h",
+      "drivers/pci/controller/dwc/pcie-eswin.c",
+      "drivers/pci/controller/dwc/pcie-nxp-s32g.c",
+      "drivers/pci/controller/dwc/pcie-qcom.c",
+      "drivers/pci/controller/dwc/pcie-rcar-gen4.c",
+      "drivers/pci/controller/dwc/pcie-stm32.c",
+      "drivers/pci/controller/dwc/pcie-ultrarisc.c"
+     ],
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1222901,
+       "url": "https://patchwork.kernel.org/series/1222901/",
+       "version": 10
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "PCI: dwc: Force L2 link entry on shutdown/reboot without D3cold check",
+       "state": "in-next",
+       "url": "https://lore.kernel.org/r/20261126-shutdown-v10-2-fed60d9687f2@oss.qualcomm.com",
+       "version": 10
+      },
+      "series": "PCI: qcom: Implement shutdown() to avoid SMMU/NoC errors on reboot",
+      "state": "in-next",
+      "subject": "PCI: dwc: Force L2 link entry on shutdown/reboot without D3cold check",
+      "url": "https://lore.kernel.org/r/20261126-shutdown-v10-2-fed60d9687f2@oss.qualcomm.com",
+      "version": 10,
+      "versions": [
+       10
+      ],
+      "where": "list"
+     },
+     "subject": "PCI: dwc: Force L2 link entry on shutdown/reboot without D3cold check"
+    },
+    {
+     "file": "0703-PCI-dwc-Add-dw_pcie_mask_msi-to-mask-chained-MSI-wit.patch",
+     "files": [
+      "drivers/pci/controller/dwc/pcie-designware-host.c",
+      "drivers/pci/controller/dwc/pcie-designware.h"
+     ],
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1222901,
+       "url": "https://patchwork.kernel.org/series/1222901/",
+       "version": 10
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "PCI: dwc: Add dw_pcie_mask_msi() to mask chained MSI without freeing domain",
+       "state": "in-next",
+       "url": "https://lore.kernel.org/r/20261126-shutdown-v10-3-fed60d9687f2@oss.qualcomm.com",
+       "version": 10
+      },
+      "series": "PCI: qcom: Implement shutdown() to avoid SMMU/NoC errors on reboot",
+      "state": "in-next",
+      "subject": "PCI: dwc: Add dw_pcie_mask_msi() to mask chained MSI without freeing domain",
+      "url": "https://lore.kernel.org/r/20261126-shutdown-v10-3-fed60d9687f2@oss.qualcomm.com",
+      "version": 10,
+      "versions": [
+       10
+      ],
+      "where": "list"
+     },
+     "subject": "PCI: dwc: Add dw_pcie_mask_msi() to mask chained MSI without freeing domain"
+    },
+    {
+     "file": "0704-PCI-qcom-Implement-shutdown-callback.patch",
+     "files": [
+      "drivers/pci/controller/dwc/pcie-qcom.c"
+     ],
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1222901,
+       "url": "https://patchwork.kernel.org/series/1222901/",
+       "version": 10
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "PCI: qcom: Implement shutdown() callback",
+       "state": "in-next",
+       "url": "https://lore.kernel.org/r/20261126-shutdown-v10-4-fed60d9687f2@oss.qualcomm.com",
+       "version": 10
+      },
+      "series": "PCI: qcom: Implement shutdown() to avoid SMMU/NoC errors on reboot",
+      "state": "in-next",
+      "subject": "PCI: qcom: Implement shutdown() callback",
+      "url": "https://lore.kernel.org/r/20261126-shutdown-v10-4-fed60d9687f2@oss.qualcomm.com",
+      "version": 10,
+      "versions": [
+       10
+      ],
+      "where": "list"
+     },
+     "subject": "PCI: qcom: Implement shutdown() callback"
+    },
+    {
+     "file": "0705-scsi-ufs-rpmb-Drop-the-unregistered-ufs_rpmb-bus.patch",
+     "files": [
+      "drivers/ufs/core/ufs-rpmb.c"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261214",
+      "where": "next"
+     },
+     "subject": "scsi: ufs: rpmb: Drop the unregistered ufs_rpmb bus"
+    },
+    {
+     "file": "0706-PCI-qcom-Skip-system-suspend-resume-for-firmware-man.patch",
+     "files": [
+      "drivers/pci/controller/dwc/pcie-qcom.c"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261214",
+      "where": "next"
+     },
+     "subject": "PCI: qcom: Skip system suspend/resume for firmware-managed PCIe"
+    },
+    {
+     "file": "0707-ASoC-codecs-lpass-tx-macro-restore-SWR-mic-clocks-on.patch",
+     "files": [
+      "sound/soc/codecs/lpass-tx-macro.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "ASoC: codecs: lpass-tx-macro: restore SWR mic clocks on runtime resume"
+    },
+    {
      "file": "general-dtc-enable-symbols-node.patch",
      "files": [
       "scripts/Makefile.dtbs"
@@ -6886,7 +8520,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "net: phy: motorcomm: Support YT8531S PHY in YT6801 Ethernet controller"
@@ -6905,7 +8539,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "net: stmmac: Add generic suspend/resume helper for PCI-based controllers"
@@ -6922,7 +8556,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "net: stmmac: Add glue driver for Motorcomm YT6801 ethernet controller"
@@ -7228,7 +8862,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "auxdisplay: linedisp: add num_chars sysfs attribute"
@@ -7417,7 +9051,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -7586,7 +9220,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "PM: runtime: Stop checking pm_runtime_barrier() return code"
@@ -7609,7 +9243,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "PM: runtime: Only set runtime_error on suspend callback failures"
@@ -7642,7 +9276,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "clk: rockchip: allow grf_type_sys lookup in aux_grf_table"
@@ -7654,7 +9288,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "soc: rockchip: rk3588: add SYS_GRF SOC_CON6 register offset"
@@ -7700,7 +9334,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -8023,7 +9657,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "ARM: dts: rockchip: Add vdec node for RK3288"
@@ -8205,7 +9839,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "media: rkvdec: Move h264 functions to common file"
@@ -8223,7 +9857,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "media: rkvdec: Move hevc functions to common file"
@@ -8271,7 +9905,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -8364,7 +9998,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -8390,7 +10024,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -8409,7 +10043,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -9504,7 +11138,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "can: rockchip: add RK3588 CAN support"
@@ -9664,6 +11298,23 @@
       "where": "none"
      },
      "subject": "net: phy: motorcomm: add support for YT8512B"
+    },
+    {
+     "file": "board-gameforce-ace-0001-input-joystick-add-Gameforce-Ace-joypad-driver.patch",
+     "files": [
+      "drivers/input/joystick/Kconfig",
+      "drivers/input/joystick/Makefile",
+      "drivers/input/joystick/gameforce-joypad.c",
+      "drivers/input/joystick/gameforce-joypad.h"
+     ],
+     "new": [
+      "drivers/input/joystick/gameforce-joypad.c",
+      "drivers/input/joystick/gameforce-joypad.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 2/3] input: joystick: add Gameforce Ace joypad driver"
     },
     {
      "file": "board-h96-max-v58-ir-01-media-rc-keymap.patch",
@@ -10166,7 +11817,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -10996,7 +12647,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -11028,7 +12679,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "PCI: rockchip-host: Enable async probe by default"
@@ -11545,7 +13196,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -11593,7 +13244,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -11960,7 +13611,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "accel/rocket: take the completion register writes under job_lock"
@@ -12118,23 +13769,21 @@
       "drivers/pmdomain/rockchip/pm-domains.c"
      ],
      "status": {
-      "date": "2026-09-24",
+      "date": "2026-11-08",
       "latest": {
        "date": "2026-11-24",
        "id": 1220202,
        "url": "https://patchwork.kernel.org/series/1220202/",
        "version": 18
       },
-      "match": "content",
+      "match": "subject",
       "now": null,
       "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
       "state": "new",
       "subject": "pmdomain: rockchip: cycle an optional power-domain reset on power-on",
-      "url": "https://lore.kernel.org/r/20260924102135.92217-11-gahing@gahingwoo.com",
-      "version": 14,
+      "url": "https://lore.kernel.org/r/20261108065917.135194-11-gahing@gahingwoo.com",
+      "version": 16,
       "versions": [
-       14,
-       15,
        16
       ],
       "where": "list"
@@ -12528,7 +14177,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "video/hdmi: Introduce HDMI version enum"
@@ -12634,7 +14283,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "drm/probe-helper: Introduce .force_ctx() connector callback"
@@ -12759,7 +14408,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "drm/display: hdmi: Advertise SCDC source version when scrambling"
@@ -12804,7 +14453,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "drm/bridge: Add bridge ops for source-side HDMI 2.0 scrambling"
@@ -12816,7 +14465,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "drm/display: bridge_connector: Use cached connector status in .get_modes()"
@@ -12857,7 +14506,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "drm/display: bridge_connector: Wire up HDMI 2.0 scrambler callbacks"
@@ -12869,7 +14518,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "drm/display: hdmi-state-helper: Add source TMDS rate validation"
@@ -12912,7 +14561,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "drm/display: hdmi-state-helper: Add drm_atomic_helper_connector_hdmi_force_ctx()"
@@ -12924,7 +14573,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "drm/display: hdmi-state-helper: Sync SCDC state on hotplug"
@@ -12936,7 +14585,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "drm/display: hdmi-state-helper: Set HDMI scrambling requirement"
@@ -12948,7 +14597,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "drm/display: bridge_connector: Switch to .force_ctx() connector helper"
@@ -12960,7 +14609,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "drm/bridge: dw-hdmi-qp: Demote i2c bus error messages to debug level"
@@ -13081,7 +14730,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "drm/bridge: dw-hdmi-qp: Provide dw_hdmi_qp_hpd_notify() helper"
@@ -13310,7 +14959,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -13323,7 +14972,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "drm/bridge: dw-hdmi-qp: Drop unused .setup_hpd() phy op"
@@ -13609,6 +15258,244 @@
      "subject": "phy: rockchip-inno-usb2: keep the peripheral PHY active on DCP"
     },
     {
+     "file": "rocket-rk356x-01-accel-rocket-Introduce-per-SoC-rocket_soc_data.patch",
+     "files": [
+      "drivers/accel/rocket/rocket_core.c",
+      "drivers/accel/rocket/rocket_core.h",
+      "drivers/accel/rocket/rocket_device.c",
+      "drivers/accel/rocket/rocket_device.h",
+      "drivers/accel/rocket/rocket_drv.c"
+     ],
+     "status": {
+      "date": "2026-06-13",
+      "latest": {
+       "date": "2026-06-13",
+       "id": 1110990,
+       "url": "https://patchwork.kernel.org/series/1110990/",
+       "version": 4
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-06-13",
+       "match": "same",
+       "name": "accel: rocket: Introduce per-SoC rocket_soc_data",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260613070116.438906-2-midgy971@gmail.com",
+       "version": 4
+      },
+      "series": "accel: rocket: Add RK3568 NPU support",
+      "state": "new",
+      "subject": "accel: rocket: Introduce per-SoC rocket_soc_data",
+      "url": "https://lore.kernel.org/r/20260613070116.438906-2-midgy971@gmail.com",
+      "version": 4,
+      "versions": [
+       4
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] accel: rocket: Introduce per-SoC rocket_soc_data"
+    },
+    {
+     "file": "rocket-rk356x-02-accel-rocket-Add-RK3568-SoC-support.patch",
+     "files": [
+      "drivers/accel/rocket/rocket_core.c",
+      "drivers/accel/rocket/rocket_core.h",
+      "drivers/accel/rocket/rocket_drv.c"
+     ],
+     "status": {
+      "date": "2026-06-13",
+      "latest": {
+       "date": "2026-06-13",
+       "id": 1110990,
+       "url": "https://patchwork.kernel.org/series/1110990/",
+       "version": 4
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-06-13",
+       "match": "same",
+       "name": "accel: rocket: Add RK3568 SoC support",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260613070116.438906-4-midgy971@gmail.com",
+       "version": 4
+      },
+      "series": "accel: rocket: Add RK3568 NPU support",
+      "state": "new",
+      "subject": "accel: rocket: Add RK3568 SoC support",
+      "url": "https://lore.kernel.org/r/20260613070116.438906-4-midgy971@gmail.com",
+      "version": 4,
+      "versions": [
+       4
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] accel: rocket: Add RK3568 SoC support"
+    },
+    {
+     "file": "rocket-rk356x-03-accel-rocket-Reset-the-NPU-before-detaching-the-IOMM.patch",
+     "files": [
+      "drivers/accel/rocket/rocket_job.c"
+     ],
+     "status": {
+      "date": "2026-06-13",
+      "latest": {
+       "date": "2026-06-13",
+       "id": 1110990,
+       "url": "https://patchwork.kernel.org/series/1110990/",
+       "version": 4
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-06-13",
+       "match": "same",
+       "name": "accel: rocket: Reset the NPU before detaching the IOMMU on timeout",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260613070116.438906-5-midgy971@gmail.com",
+       "version": 4
+      },
+      "series": "accel: rocket: Add RK3568 NPU support",
+      "state": "new",
+      "subject": "accel: rocket: Reset the NPU before detaching the IOMMU on timeout",
+      "url": "https://lore.kernel.org/r/20260613070116.438906-5-midgy971@gmail.com",
+      "version": 4,
+      "versions": [
+       4
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] accel: rocket: Reset the NPU before detaching the IOMMU on timeout"
+    },
+    {
+     "file": "rocket-rk356x-04-accel-rocket-Keep-the-IOMMU-domain-attached-across-j.patch",
+     "files": [
+      "drivers/accel/rocket/rocket_core.c",
+      "drivers/accel/rocket/rocket_core.h",
+      "drivers/accel/rocket/rocket_job.c"
+     ],
+     "status": {
+      "date": "2026-06-13",
+      "latest": {
+       "date": "2026-06-13",
+       "id": 1110990,
+       "url": "https://patchwork.kernel.org/series/1110990/",
+       "version": 4
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-06-13",
+       "match": "same",
+       "name": "accel: rocket: Keep the IOMMU domain attached across jobs",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260613070116.438906-6-midgy971@gmail.com",
+       "version": 4
+      },
+      "series": "accel: rocket: Add RK3568 NPU support",
+      "state": "new",
+      "subject": "accel: rocket: Keep the IOMMU domain attached across jobs",
+      "url": "https://lore.kernel.org/r/20260613070116.438906-6-midgy971@gmail.com",
+      "version": 4,
+      "versions": [
+       4
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] accel: rocket: Keep the IOMMU domain attached across jobs"
+    },
+    {
+     "file": "rocket-rk356x-08-accel-rocket-Count-the-RK3568-command-stream-in-si.patch",
+     "files": [
+      "drivers/accel/rocket/rocket_core.h",
+      "drivers/accel/rocket/rocket_drv.c",
+      "drivers/accel/rocket/rocket_job.c"
+     ],
+     "status": {
+      "date": "2026-12-14",
+      "latest": {
+       "date": "2026-12-14",
+       "id": 1242550,
+       "url": "https://patchwork.kernel.org/series/1242550/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-14",
+       "match": "same",
+       "name": "accel: rocket: Count the RK3568 command stream in single entries",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261214064554.3678160-1-gahing@gahingwoo.com",
+       "version": 1
+      },
+      "series": "[RFC,1/2] accel: rocket: Count the RK3568 command stream in single entries",
+      "state": "new",
+      "subject": "accel: rocket: Count the RK3568 command stream in single entries",
+      "url": "https://lore.kernel.org/r/20261214064554.3678160-1-gahing@gahingwoo.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] accel: rocket: Count the RK3568 command stream in single entries"
+    },
+    {
+     "file": "rocket-rk356x-09-accel-rocket-Do-not-kick-the-RK3568-NPU-clock-to-1.patch",
+     "files": [
+      "drivers/accel/rocket/rocket_core.c",
+      "drivers/accel/rocket/rocket_core.h",
+      "drivers/accel/rocket/rocket_drv.c"
+     ],
+     "status": {
+      "date": "2026-12-14",
+      "latest": {
+       "date": "2026-12-14",
+       "id": 1242550,
+       "url": "https://patchwork.kernel.org/series/1242550/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-14",
+       "match": "same",
+       "name": "accel: rocket: Do not kick the RK3568 NPU clock to 1 GHz at probe",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261214064554.3678160-2-gahing@gahingwoo.com",
+       "version": 1
+      },
+      "series": "[RFC,1/2] accel: rocket: Count the RK3568 command stream in single entries",
+      "state": "new",
+      "subject": "accel: rocket: Do not kick the RK3568 NPU clock to 1 GHz at probe",
+      "url": "https://lore.kernel.org/r/20261214064554.3678160-2-gahing@gahingwoo.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] accel: rocket: Do not kick the RK3568 NPU clock to 1 GHz at probe"
+    },
+    {
+     "file": "rocket-rk356x-10-accel-rocket-Return-the-error-when-a-job-of-a-submit.patch",
+     "files": [
+      "drivers/accel/rocket/rocket_job.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 10/11] accel: rocket: Return the error when a job of a submit fails"
+    },
+    {
+     "file": "rocket-rk356x-11-accel-rocket-Change-the-NPU-rate-only-between-jobs.patch",
+     "files": [
+      "drivers/accel/rocket/rocket_devfreq.c",
+      "drivers/accel/rocket/rocket_devfreq.h",
+      "drivers/accel/rocket/rocket_drv.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 11/12] accel: rocket: Change the NPU rate only between jobs"
+    },
+    {
      "file": "temporary-workaround-dma-reset.patch",
      "files": [
       "drivers/net/ethernet/stmicro/stmmac/stmmac_main.c"
@@ -13886,7 +15773,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH 33/62] Revert \"ASoC: cs35l45: disable power managerment\""
@@ -14046,6 +15933,21 @@
       "where": "list"
      },
      "subject": "input: add Qualcomm SPMI haptics driver"
+    },
+    {
+     "file": "0091-regulator-add-MPS-MP2650-OTG-boost-and-2S-charger-dr.patch",
+     "files": [
+      "drivers/regulator/Kconfig",
+      "drivers/regulator/Makefile",
+      "drivers/regulator/mp2650-otg-regulator.c"
+     ],
+     "new": [
+      "drivers/regulator/mp2650-otg-regulator.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] regulator: add MPS MP2650 OTG boost and 2S charger driver"
     },
     {
      "file": "0093-usb-typec-qcom-pmic-typec-poll-for-detach-while-sour.patch",
@@ -14336,7 +16238,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH 33/62] Revert \"ASoC: cs35l45: disable power managerment\""
@@ -14811,7 +16713,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH] drm/panel: Add panel driver for Chipone ICNA35XX based panels"
@@ -14868,7 +16770,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH] Add Silergy SY7758 backlight driver"
@@ -14885,7 +16787,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH] regulator: add sgm3804 i2c regulator for panel power management."
@@ -15350,7 +17252,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH] drm/panel: Add panel driver for Chipone ICNA35XX based panels"
@@ -15407,7 +17309,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH] Add Silergy SY7758 backlight driver"
@@ -15848,7 +17750,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH 003/211] clk: sunxi-ng: a733: Add PRCM CCU"
@@ -15865,7 +17767,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH 004/211] clk: sunxi-ng: a733: Add PLL clocks support"
@@ -16229,7 +18131,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH 019/211] pinctrl: sunxi: Add support for the Allwinner A733"
@@ -16240,7 +18142,9 @@
       "drivers/pinctrl/sunxi/pinctrl-sunxi.c"
      ],
      "status": {
-      "where": "none"
+      "how": "same",
+      "tag": "next-20261214",
+      "where": "next"
      },
      "subject": "[PATCH 021/211] pinctrl: sunxi: keep the new disabled-mux value for both new layouts"
     },
@@ -16376,7 +18280,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH 032/211] dmaengine: sun6i-dma: Implement support for Allwinner A733 DMA controller"
@@ -16714,7 +18618,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH 091/211] clk: sunxi-ng: de2: Export register regmap for DE33"
@@ -16727,7 +18631,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH 092/211] drm/sun4i: Add support for DE33 CSC"
@@ -16739,7 +18643,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH 093/211] drm/sun4i: vi_layer: Limit formats for DE33"
@@ -16757,7 +18661,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH 095/211] drm/sun4i: Add DE33 shared plane driver"
@@ -18252,7 +20156,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "mfd: Add support for X-Powers AC200"
@@ -18381,6 +20285,303 @@
       "where": "none"
      },
      "subject": "sun50i-h616: HDMI audio clocking and analog LINEOUT half-rate"
+    },
+    {
+     "file": "patches.armbian/0990-rg40xxv-0002-rg35xx-enable-HDMI-LCD.patch (6/11)",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_tcon.c"
+     ],
+     "status": {
+      "date": "2025-07-20",
+      "latest": {
+       "date": "2025-07-20",
+       "id": 984067,
+       "url": "https://patchwork.kernel.org/series/984067/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2025-07-20",
+       "match": "same",
+       "name": "drm/sun4i: tcon: add support for R40",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20250720085047.5340-8-ryan@testtoast.com",
+       "version": 2
+      },
+      "series": "arm64: dts: allwinner: h616: add LCD timing controller and display engine support",
+      "state": "new",
+      "subject": "drm/sun4i: tcon: add support for R40",
+      "url": "https://lore.kernel.org/r/20250720085047.5340-8-ryan@testtoast.com",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 16/21] drm/sun4i: tcon: add support for R40"
+    },
+    {
+     "file": "patches.armbian/1000-rg40xxv-0003-Update-sun8i_tcon_top.c.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_tcon_top.c"
+     ],
+     "status": {
+      "date": "2024-11-08",
+      "latest": {
+       "date": "2024-11-08",
+       "id": 907588,
+       "url": "https://patchwork.kernel.org/series/907588/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2024-06-28",
+       "match": "same",
+       "name": "T113 TCON Top tinting troubleshooting",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/Zn8GVkpwXwhaUFno@titan",
+       "version": 1
+      },
+      "series": "drm/sun4i: Workaround TCON TOP conflict between DE0 and DE1",
+      "state": "new",
+      "subject": "drm/sun4i: Workaround TCON TOP conflict between DE0 and DE1",
+      "url": "https://lore.kernel.org/r/20241108-tcon_fix-v1-1-616218cc0d5f@jookia.org",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] Update sun8i_tcon_top.c"
+    },
+    {
+     "file": "patches.armbian/1040-rg40xxv-0110-v2_20250226_kikuchan98_drm_panel_add_generic_mipi_panel_driver.patch",
+     "files": [
+      "drivers/gpu/drm/panel/Kconfig",
+      "drivers/gpu/drm/panel/Makefile",
+      "drivers/gpu/drm/panel/panel-mipi.c"
+     ],
+     "new": [
+      "drivers/gpu/drm/panel/panel-mipi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH v2 1/3] dt-bindings: vendor-prefixes: Add hothmi vendor prefix"
+    },
+    {
+     "file": "patches.armbian/1120-rg40xxv-0151-phy-fix-OTG-host-mode.patch",
+     "files": [
+      "drivers/phy/allwinner/phy-sun4i-usb.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] phy: fix OTG host mode"
+    },
+    {
+     "file": "patches.armbian/1160-rg40xxv-0155-sun4i-set-rgb-connector-as-DSI.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_rgb.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 1/1] sun4i: set the RGB connector to DPI"
+    },
+    {
+     "file": "patches.armbian/1180-rg40xxv-0157-input-axp20x-pek-do-not-report-the-key-press-that-woke-the-system.patch",
+     "files": [
+      "drivers/input/misc/axp20x-pek.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] Input: axp20x-pek - do not report the key press that woke the system"
+    },
+    {
+     "file": "patches.armbian/1190-rg40xxv-0158-mmc-sunxi-mmc-mask-data0-when-updating-the-clock-on-h616-emmc.patch",
+     "files": [
+      "drivers/mmc/host/sunxi-mmc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] mmc: sunxi-mmc: Mask DATA0 when updating the clock on H616 eMMC"
+    },
+    {
+     "file": "patches.armbian/1210-rg40xxv-0160-phy-sun4i-usb-disable-the-clock-that-was-enabled.patch",
+     "files": [
+      "drivers/phy/allwinner/phy-sun4i-usb.c"
+     ],
+     "status": {
+      "date": "2026-11-23",
+      "latest": {
+       "date": "2026-11-25",
+       "id": 1222207,
+       "url": "https://patchwork.kernel.org/series/1222207/",
+       "version": 3
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-25",
+       "match": "same",
+       "name": "phy: sun4i-usb: Fix phy2->clk2 reference imbalance in sun4i_usb_phy_init()",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261125-usb-sunxi-reset-fix-v3-3-855c43694f78@roadbobek.com",
+       "version": 3
+      },
+      "series": "usb/phy: sunxi: Assert reset before deasserting on init",
+      "state": "new",
+      "subject": "phy: sun4i-usb: Fix phy2->clk2 reference imbalance in sun4i_usb_phy_init()",
+      "url": "https://lore.kernel.org/r/20261123-usb-sunxi-reset-fix-v2-3-4e51d3a64964@roadbobek.com",
+      "version": 2,
+      "versions": [
+       2,
+       3
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] phy: sun4i-usb: disable the clock that was enabled for PHY2"
+    },
+    {
+     "file": "patches.armbian/1220-rg40xxv-0161-drm-sun4i-gate-the-display-pipeline-across-system-suspend.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun8i-de2.c",
+      "drivers/gpu/drm/sun4i/sun4i_drv.c",
+      "drivers/gpu/drm/sun4i/sun4i_drv.h",
+      "drivers/gpu/drm/sun4i/sun4i_tcon.c",
+      "drivers/gpu/drm/sun4i/sun4i_tcon.h",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.h",
+      "drivers/gpu/drm/sun4i/sun8i_tcon_top.c",
+      "drivers/gpu/drm/sun4i/sun8i_tcon_top.h",
+      "drivers/gpu/drm/sun4i/sunxi_engine.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] drm/sun4i: gate the display pipeline across system suspend"
+    },
+    {
+     "file": "patches.armbian/1221-rg40xxv-0164-drm-sun4i-block-the-rcq-arm-timer-during-system-suspend.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun55i_de.c",
+      "drivers/gpu/drm/sun4i/sun55i_de.h",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] drm/sun4i: block the RCQ arm timer during system suspend"
+    },
+    {
+     "file": "patches.armbian/1230-rg40xxv-0162-pinctrl-sunxi-release-the-lcd0-pads-while-the-panel-is-off.patch",
+     "files": [
+      "drivers/gpu/drm/panel/panel-mipi.c",
+      "drivers/pinctrl/sunxi/pinctrl-sun50i-h616.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] pinctrl: sunxi: release the LCD0 pads while the panel is off"
+    },
+    {
+     "file": "patches.armbian/1240-rg40xxv-0163-asoc-sun4i-codec-suspend-the-codec-and-switch-the-amplifier-supply.patch",
+     "files": [
+      "sound/soc/sunxi/sun4i-codec.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] ASoC: sun4i-codec: suspend the codec and switch the amplifier supply"
+    },
+    {
+     "file": "patches.armbian/1245-rg40xxv-0164-asoc-sun4i-codec-mute-the-speaker-on-headphone-insert.patch",
+     "files": [
+      "sound/soc/sunxi/sun4i-codec.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] ASoC: sun4i-codec: mute the speaker when headphones are plugged"
+    },
+    {
+     "file": "patches.armbian/1290-rg40xxv-0002-input-add-input-polldev-driver.patch",
+     "files": [
+      "drivers/input/Kconfig",
+      "drivers/input/Makefile",
+      "drivers/input/input-polldev.c",
+      "include/linux/input-polldev.h"
+     ],
+     "new": [
+      "drivers/input/input-polldev.c",
+      "include/linux/input-polldev.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] input: add input-polldev driver"
+    },
+    {
+     "file": "patches.armbian/1300-rg40xxv-0003-pwm-add-pwm_set_period.patch",
+     "files": [
+      "include/linux/pwm.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] pwm: add pwm_set_period"
+    },
+    {
+     "file": "patches.armbian/1310-rg40xxv-add-rocknix-singleadc-joypad-driver.patch",
+     "files": [
+      "drivers/input/joystick/Kconfig",
+      "drivers/input/joystick/Makefile",
+      "drivers/input/joystick/rocknix-singleadc/Makefile",
+      "drivers/input/joystick/rocknix-singleadc/rocknix-joypad.h",
+      "drivers/input/joystick/rocknix-singleadc/rocknix-singleadc-joypad.c"
+     ],
+     "new": [
+      "drivers/input/joystick/rocknix-singleadc/Makefile",
+      "drivers/input/joystick/rocknix-singleadc/rocknix-joypad.h",
+      "drivers/input/joystick/rocknix-singleadc/rocknix-singleadc-joypad.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] input: add ROCKNIX single-ADC joypad driver"
+    },
+    {
+     "file": "patches.armbian/1320-rg40xxv-axp717-battery-irq-resources.patch",
+     "files": [
+      "drivers/mfd/axp20x.c",
+      "drivers/power/supply/axp20x_battery.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] mfd: axp20x: add AXP717 battery IRQ resources"
+    },
+    {
+     "file": "patches.armbian/1340-rg40xxv-0206-drm-sun4i-defer-the-rgb-init-until-the-panel-is-bound.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_rgb.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 1/1] drm: sun4i: defer the RGB init until the panel is bound"
+    },
+    {
+     "file": "patches.armbian/1350-rg40xxv-0165-drm-panel-defer-init-until-the-transport-is-ready.patch",
+     "files": [
+      "drivers/gpu/drm/panel/panel-mipi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] drm/panel: defer panel init until the transport is ready"
     },
     {
      "file": "patches.armbian/7000-drm-sun55i-a523-hdmi.patch",
@@ -19231,7 +21432,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "drm/prime: Limit scatter list size with dedicated DMA device"
@@ -19291,6 +21492,24 @@
      "subject": "drm/sun4i: frontend: fix the source offset, filters and throughput of video planes"
     },
     {
+     "file": "patches.armbian/drm-sun4i-let-a-video-player-under-X-show-an-overlay-plane-opt-in.patch",
+     "files": [
+      "drivers/gpu/drm/drm_atomic_helper.c",
+      "drivers/gpu/drm/drm_crtc_internal.h",
+      "drivers/gpu/drm/drm_file.c",
+      "drivers/gpu/drm/drm_ioctl.c",
+      "drivers/gpu/drm/drm_plane.c",
+      "drivers/gpu/drm/sun4i/sun4i_drv.c",
+      "drivers/gpu/drm/sun4i/sun4i_layer.c",
+      "include/drm/drm_modeset_lock.h",
+      "include/drm/drm_plane.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "drm/sun4i: let a video player under X show an overlay plane (opt-in)"
+    },
+    {
      "file": "patches.armbian/drm-sun4i-support-the-h3-and-h5-tv-encoders.patch",
      "files": [
       "drivers/gpu/drm/sun4i/sun4i_tv.c",
@@ -19332,7 +21551,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
@@ -19359,7 +21578,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "ASoC: simple-card-utils: Check value of is_playback_only and is_capture_only"
@@ -21735,7 +23954,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "drm/sun4i: Add support for DE33 CSC"
@@ -21815,7 +24034,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "drm/sun4i: Add planes driver"
@@ -22203,7 +24422,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "media: gc2145: Galaxycore camera module driver"
@@ -24948,7 +27167,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "mfd: Add support for X-Powers AC200"
@@ -25123,6 +27342,37 @@
       "where": "none"
      },
      "subject": "[ARCHEOLOGY] sun55iw3: HDMI display pipeline (DE33/RCQ), PCIe/NVMe on U-Boot 2026.07 and board support (#10587)"
+    },
+    {
+     "file": "patches.armbian/7004-drm-sun55i-a523-honor-pixel-blend-mode.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun55i_de.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] drm/sun4i: sun55i: honor the pixel blend mode on the RCQ path"
+    },
+    {
+     "file": "patches.armbian/7004b-drm-sun55i-a523-plane-alpha-and-primary-blend.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun55i_de.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] drm/sun4i: sun55i: honor plane alpha and the primary blend mode on the RCQ path"
+    },
+    {
+     "file": "patches.armbian/7004c-drm-sun55i-a523-reload-primary-vsu-attr.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun55i_de.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] drm/sun4i: sun55i: reload the primary VSU attr block on page flips"
     },
     {
      "file": "patches.armbian/ARM-dma-mapping-do-not-cross-sparsemem-sections-in-dcache-clean-loop.patch",
@@ -25859,7 +28109,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "clk: sunxi-ng: h616: Fix the EMAC 25 MHz clock parent and divider"
@@ -25871,7 +28121,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "clk: sunxi-ng: h616: Let the S/PDIF clock set the audio PLL rate"
@@ -25986,7 +28236,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "drm/prime: Limit scatter list size with dedicated DMA device"
@@ -26000,6 +28250,19 @@
       "where": "none"
      },
      "subject": "[ARCHEOLOGY] sun55iw3: HDMI display pipeline (DE33/RCQ), PCIe/NVMe on U-Boot 2026.07 and board support (#10587)"
+    },
+    {
+     "file": "patches.armbian/drm-sun4i-add-pixel-blend-mode-property.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.h",
+      "drivers/gpu/drm/sun4i/sun8i_ui_layer.c",
+      "drivers/gpu/drm/sun4i/sun8i_vi_layer.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "drm/sun4i: Add pixel blend mode property to DE2/DE3 mixer planes"
     },
     {
      "file": "patches.armbian/drm-sun4i-backend-route-the-frontend-of-a-second-pipeline.patch",
@@ -26046,6 +28309,24 @@
      "subject": "drm/sun4i: frontend: fix the source offset, filters and throughput of video planes"
     },
     {
+     "file": "patches.armbian/drm-sun4i-let-a-video-player-under-X-show-an-overlay-plane-opt-in.patch",
+     "files": [
+      "drivers/gpu/drm/drm_atomic_helper.c",
+      "drivers/gpu/drm/drm_crtc_internal.h",
+      "drivers/gpu/drm/drm_file.c",
+      "drivers/gpu/drm/drm_ioctl.c",
+      "drivers/gpu/drm/drm_plane.c",
+      "drivers/gpu/drm/sun4i/sun4i_drv.c",
+      "drivers/gpu/drm/sun4i/sun4i_layer.c",
+      "include/drm/drm_modeset_lock.h",
+      "include/drm/drm_plane.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "drm/sun4i: let a video player under X show an overlay plane (opt-in)"
+    },
+    {
      "file": "patches.armbian/drm-sun4i-support-the-h3-and-h5-tv-encoders.patch",
      "files": [
       "drivers/gpu/drm/sun4i/sun4i_tv.c",
@@ -26087,7 +28368,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
@@ -26904,7 +29185,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "spi: sun6i: Add dual read support for the H616"
@@ -27146,6 +29427,19 @@
      "subject": "[PATCH 1/7] media: cedrus: fix and complete the H.264 encoder"
     },
     {
+     "file": "patches.armbian/drv-staging-media-sunxi-cedrus-jpeg-A10-A20-420-only.patch",
+     "files": [
+      "drivers/staging/media/sunxi/cedrus/cedrus.c",
+      "drivers/staging/media/sunxi/cedrus/cedrus.h",
+      "drivers/staging/media/sunxi/cedrus/cedrus_hw.c",
+      "drivers/staging/media/sunxi/cedrus/cedrus_jpeg.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "media: cedrus: accept only 4:2:0 JPEGs on the A10/A20"
+    },
+    {
      "file": "patches.armbian/drv-staging-media-sunxi-cedrus-jpeg-decoder-fixes.patch",
      "files": [
       "drivers/staging/media/sunxi/cedrus/cedrus.c",
@@ -27258,7 +29552,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "PM: sleep: Add DPM watchdog to prepare/late/early/noirq/complete phases"
@@ -27656,7 +29950,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "drm/sun4i: Add support for DE33 CSC"
@@ -27735,7 +30029,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "drm/sun4i: Add planes driver"
@@ -28528,7 +30822,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "media: gc2145: Galaxycore camera module driver"
@@ -30241,7 +32535,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "clk: sunxi-ng: a64: Don't skip the 24MHz oscillator during switch"
@@ -32492,6 +34786,6 @@
    "vendor": "allwinner"
   }
  },
- "next": "next-20261211",
+ "next": "next-20261214",
  "release": "v7.3"
 }

@@ -1,5 +1,5 @@
 {
- "armbian": "a78217a",
+ "armbian": "6062fdb",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -65,7 +65,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH] arm64: dts: mediatek: mt7988: Disable 2.5G phy and enable at board layer"
@@ -701,7 +701,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH 63/91] arm64: dts: amlogic: t7: Add i2c controller node"
@@ -758,7 +758,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH 69/91] arm64: dts: amlogic: t7: Add cooling cells to all CPUs"
@@ -808,7 +808,7 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "url": "https://lore.kernel.org/r/20261016-add-thermal-t7-vim4-v7-3-6eede5450fd4@aliel.fr",
       "version": 7,
       "where": "next"
@@ -822,7 +822,7 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "url": "https://lore.kernel.org/r/20261016-add-thermal-t7-vim4-v7-4-6eede5450fd4@aliel.fr",
       "version": 7,
       "where": "next"
@@ -1049,7 +1049,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH 129/135] arm64: dts: amlogic: t7: add the pipeline clock to the MMC controllers"
@@ -1245,7 +1245,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "Eliminate Odroid HC4 power glitches during boot."
@@ -1341,7 +1341,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: meson: odroid-hc4: wire the RTC alarm interrupt"
@@ -1437,7 +1437,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: amlogic: Enable the npu node for Radxa Zero 2"
@@ -1834,7 +1834,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: meson: odroid-hc4: wire the RTC alarm interrupt"
@@ -1930,7 +1930,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: amlogic: Enable the npu node for Radxa Zero 2"
@@ -2128,29 +2128,30 @@
       "qcom/qcs6490-radxa-dragon-q6a.dts"
      ],
      "status": {
-      "date": "2026-04-07",
+      "date": "2026-12-10",
       "latest": {
-       "date": "2026-04-07",
-       "id": 1078242,
-       "url": "https://patchwork.kernel.org/series/1078242/",
-       "version": 1
+       "date": "2026-12-13",
+       "id": 1241825,
+       "url": "https://patchwork.kernel.org/series/1241825/",
+       "version": 3
       },
-      "match": "subject",
+      "match": "content",
       "now": {
-       "date": "2026-04-07",
+       "date": "2026-12-13",
        "match": "same",
        "name": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Enable UFS controller",
-       "state": "changes-requested",
-       "url": "https://lore.kernel.org/r/20260407-dragon-q6a-feat-fixes-v1-2-14aca49dde3d@radxa.com",
-       "version": 1
+       "state": "in-next",
+       "url": "https://lore.kernel.org/r/20261213-dragon-q6a-feat-fixes-v3-2-d8bd3ca545bf@radxa.com",
+       "version": 3
       },
       "series": "arm64: dts: qcom: qcs6490: Radxa Dragon Q6A feature enablement and fixes",
-      "state": "changes-requested",
+      "state": "superseded",
       "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Enable UFS controller",
-      "url": "https://lore.kernel.org/r/20260407-dragon-q6a-feat-fixes-v1-2-14aca49dde3d@radxa.com",
-      "version": 1,
+      "url": "https://lore.kernel.org/r/20261211-dragon-q6a-feat-fixes-v2-2-213d08b9c7df@radxa.com",
+      "version": 2,
       "versions": [
-       1
+       2,
+       3
       ],
       "where": "list"
      },
@@ -2162,31 +2163,9 @@
       "qcom/qcs6490-radxa-dragon-q6a.dts"
      ],
      "status": {
-      "date": "2026-04-07",
-      "latest": {
-       "date": "2026-04-07",
-       "id": 1078242,
-       "url": "https://patchwork.kernel.org/series/1078242/",
-       "version": 1
-      },
-      "match": "subject",
-      "now": {
-       "date": "2026-04-07",
-       "match": "same",
-       "name": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Enable USB 3.0 and HDMI ports",
-       "state": "changes-requested",
-       "url": "https://lore.kernel.org/r/20260407-dragon-q6a-feat-fixes-v1-3-14aca49dde3d@radxa.com",
-       "version": 1
-      },
-      "series": "arm64: dts: qcom: qcs6490: Radxa Dragon Q6A feature enablement and fixes",
-      "state": "changes-requested",
-      "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Enable USB 3.0 and HDMI ports",
-      "url": "https://lore.kernel.org/r/20260407-dragon-q6a-feat-fixes-v1-3-14aca49dde3d@radxa.com",
-      "version": 1,
-      "versions": [
-       1
-      ],
-      "where": "list"
+      "how": "same",
+      "tag": "next-20261214",
+      "where": "next"
      },
      "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Enable USB 3.0 and HDMI ports"
     },
@@ -2201,38 +2180,16 @@
      "subject": "arm64: dts: qcom: sc7280: Add interconnect paths and OPP tables to PCIe"
     },
     {
-     "file": "0004-arm64-dts-qcom-qcs6490-radxa-dragon-q6a-Use-custom-c.patch",
+     "file": "0004-arm64-dts-qcom-qcs6490-radxa-dragon-q6a-Use-board-sp.patch",
      "files": [
       "qcom/qcs6490-radxa-dragon-q6a.dts"
      ],
      "status": {
-      "date": "2026-04-07",
-      "latest": {
-       "date": "2026-04-07",
-       "id": 1078242,
-       "url": "https://patchwork.kernel.org/series/1078242/",
-       "version": 1
-      },
-      "match": "content",
-      "now": {
-       "date": "2026-04-07",
-       "match": "same",
-       "name": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Use board-specific CDSP firmware",
-       "state": "changes-requested",
-       "url": "https://lore.kernel.org/r/20260407-dragon-q6a-feat-fixes-v1-5-14aca49dde3d@radxa.com",
-       "version": 1
-      },
-      "series": "arm64: dts: qcom: qcs6490: Radxa Dragon Q6A feature enablement and fixes",
-      "state": "changes-requested",
-      "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Use board-specific CDSP firmware",
-      "url": "https://lore.kernel.org/r/20260407-dragon-q6a-feat-fixes-v1-5-14aca49dde3d@radxa.com",
-      "version": 1,
-      "versions": [
-       1
-      ],
-      "where": "list"
+      "how": "same",
+      "tag": "next-20261214",
+      "where": "next"
      },
-     "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Use custom cdsp firmware"
+     "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Use board-specific CDSP firmware"
     },
     {
      "file": "0005-arm64-dts-qcom-sc7280-Describe-the-MBI-functionality.patch",
@@ -2245,106 +2202,42 @@
      "subject": "arm64: dts: qcom: sc7280: Describe the MBI functionality in gic-v3"
     },
     {
-     "file": "0006-arm64-dts-qcom-qcs6490-radxa-dragon-q6a-Remove-QSPI-.patch",
+     "file": "0006-arm64-dts-qcom-qcs6490-radxa-dragon-q6a-Drop-QSPI-no.patch",
      "files": [
       "qcom/qcs6490-radxa-dragon-q6a.dts"
      ],
      "status": {
-      "date": "2026-04-07",
-      "latest": {
-       "date": "2026-04-07",
-       "id": 1078242,
-       "url": "https://patchwork.kernel.org/series/1078242/",
-       "version": 1
-      },
-      "match": "content",
-      "now": {
-       "date": "2026-04-07",
-       "match": "same",
-       "name": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Drop QSPI node and reserve its pins",
-       "state": "changes-requested",
-       "url": "https://lore.kernel.org/r/20260407-dragon-q6a-feat-fixes-v1-6-14aca49dde3d@radxa.com",
-       "version": 1
-      },
-      "series": "arm64: dts: qcom: qcs6490: Radxa Dragon Q6A feature enablement and fixes",
-      "state": "changes-requested",
-      "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Drop QSPI node and reserve its pins",
-      "url": "https://lore.kernel.org/r/20260407-dragon-q6a-feat-fixes-v1-6-14aca49dde3d@radxa.com",
-      "version": 1,
-      "versions": [
-       1
-      ],
-      "where": "list"
+      "how": "same",
+      "tag": "next-20261214",
+      "where": "next"
      },
-     "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Remove QSPI to make it managed by TrustZone"
+     "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Drop QSPI node and reserve its pins"
     },
     {
-     "file": "0007-arm64-dts-qcom-qcs6490-radxa-dragon-q6a-Corrected-GP.patch",
+     "file": "0007-arm64-dts-qcom-qcs6490-radxa-dragon-q6a-Correct-GPIO.patch",
      "files": [
       "qcom/qcs6490-radxa-dragon-q6a.dts"
      ],
      "status": {
-      "date": "2026-04-07",
-      "latest": {
-       "date": "2026-04-07",
-       "id": 1078242,
-       "url": "https://patchwork.kernel.org/series/1078242/",
-       "version": 1
-      },
-      "match": "content",
-      "now": {
-       "date": "2026-04-07",
-       "match": "same",
-       "name": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Correct GPIO_27 label",
-       "state": "changes-requested",
-       "url": "https://lore.kernel.org/r/20260407-dragon-q6a-feat-fixes-v1-7-14aca49dde3d@radxa.com",
-       "version": 1
-      },
-      "series": "arm64: dts: qcom: qcs6490: Radxa Dragon Q6A feature enablement and fixes",
-      "state": "changes-requested",
-      "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Correct GPIO_27 label",
-      "url": "https://lore.kernel.org/r/20260407-dragon-q6a-feat-fixes-v1-7-14aca49dde3d@radxa.com",
-      "version": 1,
-      "versions": [
-       1
-      ],
-      "where": "list"
+      "how": "same",
+      "tag": "next-20261214",
+      "where": "next"
      },
-     "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Corrected GPIO_27 label"
+     "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Correct GPIO_27 label"
     },
     {
-     "file": "0008-arm64-dts-qcom-sc7280-Add-wakeup-source-property-for.patch",
+     "file": "0008-arm64-dts-qcom-kodiak-Mark-secondary-USB-controller-.patch",
      "files": [
       "qcom/kodiak.dtsi"
      ],
      "status": {
-      "date": "2026-04-07",
-      "latest": {
-       "date": "2026-04-07",
-       "id": 1078242,
-       "url": "https://patchwork.kernel.org/series/1078242/",
-       "version": 1
-      },
-      "match": "content",
-      "now": {
-       "date": "2026-04-07",
-       "match": "same",
-       "name": "arm64: dts: qcom: kodiak: Mark secondary USB controller as wakeup source",
-       "state": "changes-requested",
-       "url": "https://lore.kernel.org/r/20260407-dragon-q6a-feat-fixes-v1-8-14aca49dde3d@radxa.com",
-       "version": 1
-      },
-      "series": "arm64: dts: qcom: qcs6490: Radxa Dragon Q6A feature enablement and fixes",
-      "state": "changes-requested",
-      "subject": "arm64: dts: qcom: kodiak: Mark secondary USB controller as wakeup source",
-      "url": "https://lore.kernel.org/r/20260407-dragon-q6a-feat-fixes-v1-8-14aca49dde3d@radxa.com",
-      "version": 1,
-      "versions": [
-       1
-      ],
-      "where": "list"
+      "how": "list",
+      "tag": "next-20261214",
+      "url": "https://lore.kernel.org/r/20261213-dragon-q6a-feat-fixes-v3-9-d8bd3ca545bf@radxa.com",
+      "version": 3,
+      "where": "next"
      },
-     "subject": "arm64: dts: qcom: sc7280: Add wakeup-source property for USB node"
+     "subject": "arm64: dts: qcom: kodiak: Mark secondary USB controller as wakeup source"
     },
     {
      "file": "0009-arm64-dts-qcom-qcs6490-radxa-dragon-q6a-Align-reserv.patch",
@@ -2352,43 +2245,13 @@
       "qcom/qcs6490-radxa-dragon-q6a.dts"
      ],
      "status": {
-      "date": "2026-04-07",
-      "latest": {
-       "date": "2026-04-07",
-       "id": 1078242,
-       "url": "https://patchwork.kernel.org/series/1078242/",
-       "version": 1
-      },
-      "match": "content",
-      "now": {
-       "date": "2026-04-07",
-       "match": "same",
-       "name": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Align reserved-memory with latest firmware map",
-       "state": "changes-requested",
-       "url": "https://lore.kernel.org/r/20260407-dragon-q6a-feat-fixes-v1-9-14aca49dde3d@radxa.com",
-       "version": 1
-      },
-      "series": "arm64: dts: qcom: qcs6490: Radxa Dragon Q6A feature enablement and fixes",
-      "state": "changes-requested",
-      "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Align reserved-memory with latest firmware map",
-      "url": "https://lore.kernel.org/r/20260407-dragon-q6a-feat-fixes-v1-9-14aca49dde3d@radxa.com",
-      "version": 1,
-      "versions": [
-       1
-      ],
-      "where": "list"
+      "how": "list",
+      "tag": "next-20261214",
+      "url": "https://lore.kernel.org/r/20261213-dragon-q6a-feat-fixes-v3-10-d8bd3ca545bf@radxa.com",
+      "version": 3,
+      "where": "next"
      },
      "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Align reserved-memory with latest firmware map"
-    },
-    {
-     "file": "0010-arm64-dts-qcom-radxa-dragon-q6a-Re-enable-ICE.patch",
-     "files": [
-      "qcom/qcs6490-radxa-dragon-q6a.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: qcom: radxa-dragon-q6a: Re-enable ICE"
     },
     {
      "file": "0011-arm64-dts-qcom-sc7280-Add-more-thermal-trip-points-f.patch",
@@ -2441,24 +2304,147 @@
      "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Switch to use Iris HFI Gen2 firmware"
     },
     {
-     "file": "0086-arm64-dts-qcom-sc7280-Add-cci-aliases.patch",
+     "file": "0022-arm64-dts-qcom-kodiak-Add-sound-DAI-prefix-for-DP.patch",
      "files": [
       "qcom/kodiak.dtsi"
      ],
      "status": {
-      "where": "none"
+      "how": "same",
+      "tag": "next-20261214",
+      "where": "next"
      },
-     "subject": "arm64: dts: qcom: sc7280: Add cci aliases"
+     "subject": "arm64: dts: qcom: kodiak: Add sound DAI prefix for DP"
     },
     {
-     "file": "0105-arm64-dts-qcom-kodiak-point-the-i2c19-alias-at-cci1_.patch",
+     "file": "0086-arm64-dts-qcom-kodiak-Add-I2C-aliases-for-CCI.patch",
      "files": [
       "qcom/kodiak.dtsi"
      ],
      "status": {
+      "how": "same",
+      "tag": "next-20261214",
+      "where": "next"
+     },
+     "subject": "arm64: dts: qcom: kodiak: Add I2C aliases for CCI"
+    },
+    {
+     "file": "0142-arm64-dts-qcom-qcs6490-radxa-dragon-q6a-Change-user.patch",
+     "files": [
+      "qcom/qcs6490-radxa-dragon-q6a.dts"
+     ],
+     "status": {
       "where": "none"
      },
-     "subject": "arm64: dts: qcom: kodiak: point the i2c19 alias at cci1_i2c1"
+     "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Change user led function to heartbeat"
+    },
+    {
+     "file": "0143-arm64-dts-qcom-qcs6490-radxa-dragon-q6a-Add-KVM-over.patch",
+     "files": [
+      "qcom/Makefile",
+      "qcom/qcs6490-radxa-dragon-q6a-kvm.dtso"
+     ],
+     "new": [
+      "qcom/qcs6490-radxa-dragon-q6a-kvm.dtso"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Add KVM overlay"
+    },
+    {
+     "file": "0195-arm64-dts-qcom-qcs6490-radxa-dragon-q6a-delete-40-pi.patch",
+     "files": [
+      "qcom/qcs6490-radxa-dragon-q6a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: delete 40-pin gpio pinctrl"
+    },
+    {
+     "file": "0218-arm64-dts-qcom-kodiak-Add-GEM_NOC-interconnect-for-a.patch",
+     "files": [
+      "qcom/kodiak.dtsi"
+     ],
+     "status": {
+      "date": "2026-05-26",
+      "latest": {
+       "date": "2026-12-01",
+       "id": 1228308,
+       "url": "https://patchwork.kernel.org/series/1228308/",
+       "version": 5
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-01",
+       "match": "same",
+       "name": "arm64: dts: qcom: kodiak: Add GEM_NOC interconnect for adreno SMMU",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261201-smmu_interconnect_addition-v5-3-4d22c4b85e30@oss.qualcomm.com",
+       "version": 5
+      },
+      "series": "iommu/arm-smmu: Add interconnect bandwidth voting support",
+      "state": "superseded",
+      "subject": "arm64: dts: qcom: kodiak: Add GEM_NOC interconnect for adreno SMMU",
+      "url": "https://lore.kernel.org/r/20260526-smmu_interconnect_addition-v2-3-2a6d8ca30d63@oss.qualcomm.com",
+      "version": 2,
+      "versions": [
+       2,
+       3,
+       4,
+       5
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: qcom: kodiak: Add GEM_NOC interconnect for adreno SMMU"
+    },
+    {
+     "file": "0230-arm64-dts-qcom-kodiak-Fix-PCIe-WAKE-GPIO-polarity.patch",
+     "files": [
+      "qcom/qcm6490-particle-tachyon.dts",
+      "qcom/qcs6490-radxa-dragon-q6a.dts",
+      "qcom/qcs6490-thundercomm-minipc-g1iot.dts",
+      "qcom/qcs6490-thundercomm-rubikpi3.dts",
+      "qcom/qcs6490-vicharak-axon-mini.dts"
+     ],
+     "status": {
+      "date": "2026-09-17",
+      "latest": {
+       "date": "2026-09-17",
+       "id": 1167473,
+       "url": "https://patchwork.kernel.org/series/1167473/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-09-17",
+       "match": "same",
+       "name": "arm64: dts: qcom: kodiak: Fix PCIe WAKE# GPIO polarity",
+       "state": "mainlined",
+       "url": "https://lore.kernel.org/r/20260917-root_port-v2-18-0d627d0856d5@oss.qualcomm.com",
+       "version": 2
+      },
+      "series": "arm64: dts: qcom: Fix wake-gpios polarity",
+      "state": "mainlined",
+      "subject": "arm64: dts: qcom: kodiak: Fix PCIe WAKE# GPIO polarity",
+      "url": "https://lore.kernel.org/r/20260917-root_port-v2-18-0d627d0856d5@oss.qualcomm.com",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: qcom: kodiak: Fix PCIe WAKE# GPIO polarity"
+    },
+    {
+     "file": "0700-arm64-dts-qcom-qcs6490-radxa-dragon-q6a-drop-pcie1-i.patch",
+     "files": [
+      "qcom/qcs6490-radxa-dragon-q6a-kvm.dtso"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: drop pcie1 iommu-map from the KVM overlay"
     }
    ],
    "vendor": "qcom"
@@ -2546,7 +2532,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Enable HDMI sound on FriendlyElec NanoPi M5"
@@ -2836,7 +2822,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: cap SPI NOR frequency on ROCK Pi 4A"
@@ -2848,7 +2834,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: cap SPI NOR frequency on ROCK Pi 4B"
@@ -2890,7 +2876,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: rock-pi-4: describe the Ethernet PHY"
@@ -3320,7 +3306,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: add the reset line of the rk3399 watchdog"
@@ -3761,7 +3747,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Enable the NPU on NanoPC T6(-LTS)"
@@ -3773,7 +3759,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Enable the NPU on CM3588"
@@ -3785,7 +3771,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Enable the NPU on Turing RK1"
@@ -3837,7 +3823,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "can: rockchip: add RK3588 CAN support"
@@ -3858,7 +3844,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: rk3576-armsom-cm5-io: let TCPM own the USB-C VBUS"
@@ -3880,7 +3866,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Add Bluetooth to ArmSoM CM5"
@@ -3894,6 +3880,16 @@
       "where": "none"
      },
      "subject": "[ARCHEOLOGY] firefly-rk3399: move to rockchip64 family"
+    },
+    {
+     "file": "board-gameforce-ace-0002-dts.patch",
+     "files": [
+      "rockchip/rk3588s-gameforce-ace.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: use gameforce-joypad on GameForce Ace"
     },
     {
      "file": "board-h96-max-v58-01-rtc-alarm-irq.patch",
@@ -4086,7 +4082,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: helios64: enable eMMC HS400 enhanced strobe"
@@ -4148,7 +4144,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: helios64: keep all CPU OPPs"
@@ -4520,7 +4516,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: rk3588s-orangepi-5: route ES8388 MCLK to the IO pin"
@@ -4779,7 +4775,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: cap SPI NOR frequency on ROCK Pi 4A"
@@ -4791,7 +4787,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: cap SPI NOR frequency on ROCK Pi 4B"
@@ -4833,7 +4829,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: rock-pi-4: describe the Ethernet PHY"
@@ -4845,7 +4841,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Enable SD UHS-I modes on ROCK Pi 4"
@@ -4987,7 +4983,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: fix LED colors on yy3588"
@@ -4999,7 +4995,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: add GPU and NPU power domain supplies on yy3588"
@@ -5011,7 +5007,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: use the I2S0 MCLK output gate for the yy3588 codec"
@@ -5198,7 +5194,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: add the reset line of the rk3399 watchdog"
@@ -5464,7 +5460,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: label the RK3576 GPU power domain"
@@ -5802,7 +5798,7 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "url": "https://lore.kernel.org/r/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-1-91f1efefba0b@pardini.net",
       "version": 6,
       "where": "next"
@@ -5817,7 +5813,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on ROCK 5 family"
@@ -5829,7 +5825,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on CM3588"
@@ -5841,7 +5837,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPi R5S"
@@ -5853,7 +5849,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPi R6C"
@@ -5865,7 +5861,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on ROCK 5 ITX"
@@ -5887,7 +5883,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base"
@@ -6059,6 +6055,84 @@
       "where": "list"
      },
      "subject": "arm64: dts: rockchip: Fix devices suspend freeze on RK3568/RK3566"
+    },
+    {
+     "file": "rocket-rk356x-06-arm64-dts-rockchip-rk356x-Add-the-NPU-and-its-IOMMU.patch",
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ],
+     "status": {
+      "date": "2026-06-13",
+      "latest": {
+       "date": "2026-06-13",
+       "id": 1110990,
+       "url": "https://patchwork.kernel.org/series/1110990/",
+       "version": 4
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-06-13",
+       "match": "same",
+       "name": "arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260613070116.438906-8-midgy971@gmail.com",
+       "version": 4
+      },
+      "series": "accel: rocket: Add RK3568 NPU support",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU",
+      "url": "https://lore.kernel.org/r/20260613070116.438906-8-midgy971@gmail.com",
+      "version": 4,
+      "versions": [
+       4
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU"
+    },
+    {
+     "file": "rocket-rk356x-07-arm64-dts-rockchip-rk3568-rock-3b-Enable-the-NPU.patch",
+     "files": [
+      "rockchip/rk3568-rock-3b.dts"
+     ],
+     "status": {
+      "date": "2026-06-13",
+      "latest": {
+       "date": "2026-06-13",
+       "id": 1110990,
+       "url": "https://patchwork.kernel.org/series/1110990/",
+       "version": 4
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-06-13",
+       "match": "same",
+       "name": "arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260613070116.438906-9-midgy971@gmail.com",
+       "version": 4
+      },
+      "series": "accel: rocket: Add RK3568 NPU support",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU",
+      "url": "https://lore.kernel.org/r/20260613070116.438906-9-midgy971@gmail.com",
+      "version": 4,
+      "versions": [
+       4
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU"
+    },
+    {
+     "file": "rocket-rk356x-12-arm64-dts-rockchip-rk356x-Use-the-RK3568-IOMMU-compa.patch",
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 12/12] arm64: dts: rockchip: rk356x: Use the RK3568 IOMMU compatible for the NPU MMU"
     }
    ],
    "vendor": "rockchip"
@@ -6290,7 +6364,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH 45/62] arm64: dts: qcom: sm8250: add refgen regulator and use it for DSI"
@@ -6302,7 +6376,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "[PATCH 46/62] arm64: dts: qcom: sm8250: Add MDSS_CORE reset to mdss"
@@ -6343,7 +6417,9 @@
       "qcom/sm8250-xiaomi-elish-common.dtsi"
      ],
      "status": {
-      "where": "none"
+      "how": "same",
+      "tag": "next-20261214",
+      "where": "next"
      },
      "subject": "[PATCH 50/62] arm64: dts: qcom: sm8250-xiaomi-elish: add BT swctrl-gpios to qca6390 PMU"
     },
@@ -6494,6 +6570,16 @@
       "where": "none"
      },
      "subject": "[PATCH] arm64: dts: qcom: sm8250-oneplus-kebab: fix fuel gauge, keep SMB5 off"
+    },
+    {
+     "file": "0092-arm64-dts-qcom-sm8250-oneplus-kebab-add-MP2650-USB-C.patch",
+     "files": [
+      "qcom/sm8250-oneplus-kebab.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: qcom: sm8250-oneplus-kebab: add MP2650, USB-C role switch and PD"
     },
     {
      "file": "0094-arm64-dts-qcom-sm8250-oneplus-kebab-enable-GPU-with-.patch",
@@ -6774,7 +6860,9 @@
       "qcom/sm8250-xiaomi-elish-common.dtsi"
      ],
      "status": {
-      "where": "none"
+      "how": "same",
+      "tag": "next-20261214",
+      "where": "next"
      },
      "subject": "[PATCH 50/62] arm64: dts: qcom: sm8250-xiaomi-elish: add BT swctrl-gpios to qca6390 PMU"
     },
@@ -6932,7 +7020,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": ""
@@ -6998,7 +7086,7 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "url": "https://lore.kernel.org/r/20260212-sm8550-uart15-v3-1-b90405f94bec@gmail.com",
       "version": 3,
       "where": "next"
@@ -7059,7 +7147,7 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "url": "https://lore.kernel.org/r/20260727-ayn-qcs8550-v9-3-e3db456e10e5@gmail.com",
       "version": 9,
       "where": "next"
@@ -7119,7 +7207,7 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "url": "https://lore.kernel.org/r/20260727-ayn-qcs8550-v9-6-e3db456e10e5@gmail.com",
       "version": 9,
       "where": "next"
@@ -7285,31 +7373,9 @@
       "allwinner/sun60i-a733.dtsi"
      ],
      "status": {
-      "date": "2026-06-13",
-      "latest": {
-       "date": "2026-06-13",
-       "id": 1111015,
-       "url": "https://patchwork.kernel.org/series/1111015/",
-       "version": 1
-      },
-      "match": "content",
-      "now": {
-       "date": "2026-06-13",
-       "match": "same",
-       "name": "arm64: dts: allwinner: add Allwinner A733 SoC",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20260613-a733-dts-v1-public-ready-v1-3-7787c94681db@gmail.com",
-       "version": 1
-      },
-      "series": "arm64: dts: allwinner: add A733/Cubie A7S DTS support",
-      "state": "new",
-      "subject": "arm64: dts: allwinner: add Allwinner A733 SoC",
-      "url": "https://lore.kernel.org/r/20260613-a733-dts-v1-public-ready-v1-3-7787c94681db@gmail.com",
-      "version": 1,
-      "versions": [
-       1
-      ],
-      "where": "list"
+      "how": "file",
+      "tag": "next-20261214",
+      "where": "next"
      },
      "subject": "[PATCH 010/211] arm64: dts: allwinner: add Allwinner A733 SoC"
     },
@@ -7323,31 +7389,9 @@
       "allwinner/sun60i-a733-cubie-a7s.dts"
      ],
      "status": {
-      "date": "2026-06-13",
-      "latest": {
-       "date": "2026-06-13",
-       "id": 1111015,
-       "url": "https://patchwork.kernel.org/series/1111015/",
-       "version": 1
-      },
-      "match": "content",
-      "now": {
-       "date": "2026-06-13",
-       "match": "same",
-       "name": "arm64: dts: allwinner: add Radxa Cubie A7S",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20260613-a733-dts-v1-public-ready-v1-4-7787c94681db@gmail.com",
-       "version": 1
-      },
-      "series": "arm64: dts: allwinner: add A733/Cubie A7S DTS support",
-      "state": "new",
-      "subject": "arm64: dts: allwinner: add Radxa Cubie A7S",
-      "url": "https://lore.kernel.org/r/20260613-a733-dts-v1-public-ready-v1-4-7787c94681db@gmail.com",
-      "version": 1,
-      "versions": [
-       1
-      ],
-      "where": "list"
+      "how": "file",
+      "tag": "next-20261214",
+      "where": "next"
      },
      "subject": "[PATCH 011/211] arm64: dts: allwinner: add Radxa Cubie A7S"
     },
@@ -7361,7 +7405,9 @@
       "allwinner/sun60i-a733-cubie-a7a.dts"
      ],
      "status": {
-      "where": "none"
+      "how": "file",
+      "tag": "next-20261214",
+      "where": "next"
      },
      "subject": "[PATCH 020/211] arm64: dts: allwinner: add Radxa Cubie A7A"
     },
@@ -7983,6 +8029,288 @@
      "subject": "sun50i-h616: HDMI audio clocking and analog LINEOUT half-rate"
     },
     {
+     "file": "patches.armbian/0990-rg40xxv-0002-rg35xx-enable-HDMI-LCD.patch (7/11)",
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "date": "2025-07-20",
+      "latest": {
+       "date": "2025-07-20",
+       "id": 984067,
+       "url": "https://patchwork.kernel.org/series/984067/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2025-07-20",
+       "match": "same",
+       "name": "arm64: dts: allwinner: h616: add LCD and LVDS pins",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20250720085047.5340-12-ryan@testtoast.com",
+       "version": 2
+      },
+      "series": "arm64: dts: allwinner: h616: add LCD timing controller and display engine support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: h616: add LCD and LVDS pins",
+      "url": "https://lore.kernel.org/r/20250720085047.5340-12-ryan@testtoast.com",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 17/21] arm64: dts: allwinner: h616: add LCD and LVDS pins"
+    },
+    {
+     "file": "patches.armbian/0990-rg40xxv-0002-rg35xx-enable-HDMI-LCD.patch (8/11)",
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 18/21] arm64: dts: allwinner: h616: add lcd tcon endpoint"
+    },
+    {
+     "file": "patches.armbian/0990-rg40xxv-0002-rg35xx-enable-HDMI-LCD.patch (9/11)",
+     "files": [
+      "allwinner/sun50i-h700-anbernic-rg35xx-2024.dts"
+     ],
+     "status": {
+      "date": "2025-07-20",
+      "latest": {
+       "date": "2025-07-20",
+       "id": 984067,
+       "url": "https://patchwork.kernel.org/series/984067/",
+       "version": 2
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-07-20",
+       "match": "same",
+       "name": "arm64: dts: allwinner: rg35xx: Enable LCD output",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20250720085047.5340-13-ryan@testtoast.com",
+       "version": 2
+      },
+      "series": "arm64: dts: allwinner: h616: add LCD timing controller and display engine support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: rg35xx: Enable LCD output",
+      "url": "https://lore.kernel.org/r/20250720085047.5340-13-ryan@testtoast.com",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 19/21] arm64: dts: allwinner: rg35xx: Enable LCD output"
+    },
+    {
+     "file": "patches.armbian/0990-rg40xxv-0002-rg35xx-enable-HDMI-LCD.patch (10/11)",
+     "files": [
+      "allwinner/sun50i-h700-anbernic-rg35xx-2024.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 20/21] arm64: dts: allwinner: rg35xx: add HDMI connector"
+    },
+    {
+     "file": "patches.armbian/0990-rg40xxv-0002-rg35xx-enable-HDMI-LCD.patch (11/11)",
+     "files": [
+      "allwinner/sun50i-h700-anbernic-rg35xx-2024.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 21/21] arm64: dts: allwinner: rg35xx: add GPIO backlight"
+    },
+    {
+     "file": "patches.armbian/1010-rg40xxv-0007-rg35xx-add-GPU-opp.patch",
+     "files": [
+      "allwinner/sun50i-h700-anbernic-rg35xx-2024.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] rg35xx add gpu opp table"
+    },
+    {
+     "file": "patches.armbian/1030-rg40xxv-0010-rg35xx-enable-pwm-backlight.patch",
+     "files": [
+      "allwinner/sun50i-h700-anbernic-rg35xx-2024.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 9/9] rg35xx: enable pwm backlight"
+    },
+    {
+     "file": "patches.armbian/1050-rg40xxv-0111-rg35xx-2024-use-panel-mipi-dpi-spi-driver.patch",
+     "files": [
+      "allwinner/sun50i-h700-anbernic-rg35xx-2024.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] rg35xx-2024 use panel-mipi-dpi-spi driver"
+    },
+    {
+     "file": "patches.armbian/1070-rg40xxv-0126-20241018_macroalpha82_rg35xx_add_additional_hardware_support.patch",
+     "files": [
+      "allwinner/sun50i-h700-anbernic-rg35xx-2024.dts",
+      "allwinner/sun50i-h700-anbernic-rg35xx-h.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 1/4] arm64: dts: allwinner: h700: Add MMC2 for Anbernic RG35XX"
+    },
+    {
+     "file": "patches.armbian/1080-rg40xxv-0127-enable-mmc1-for-RG35XX-2024.patch",
+     "files": [
+      "allwinner/sun50i-h700-anbernic-rg35xx-2024.dts",
+      "allwinner/sun50i-h700-anbernic-rg35xx-plus.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] enable mmc1 for RG35XX-2024"
+    },
+    {
+     "file": "patches.armbian/1090-rg40xxv-0140-rg35xx-2024-use-rocknix-joypad-driver.patch",
+     "files": [
+      "allwinner/sun50i-h700-anbernic-rg35xx-2024.dts",
+      "allwinner/sun50i-h700-anbernic-rg35xx-h.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] rg35xx-2024 use rocknix joypad driver"
+    },
+    {
+     "file": "patches.armbian/1100-rg40xxv-0144-Update-sun50i-h700-anbernic-rg35xx-h.dts.patch",
+     "files": [
+      "allwinner/sun50i-h700-anbernic-rg35xx-h.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] Update sun50i-h700-anbernic-rg35xx-h.dts"
+    },
+    {
+     "file": "patches.armbian/1110-rg40xxv-0150-add-forcefeedback.patch",
+     "files": [
+      "allwinner/sun50i-h700-anbernic-rg35xx-2024.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] add forcefeedback"
+    },
+    {
+     "file": "patches.armbian/1130-rg40xxv-0152-rg35xx-2024-enable-usb-otg.patch",
+     "files": [
+      "allwinner/sun50i-h700-anbernic-rg35xx-2024.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] rg35xx: enable usb OTG"
+    },
+    {
+     "file": "patches.armbian/1140-rg40xxv-0153-enable-rgb-leds.patch",
+     "files": [
+      "allwinner/sun50i-h700-anbernic-rg35xx-2024.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] enable uart5"
+    },
+    {
+     "file": "patches.armbian/1170-rg40xxv-0156-rg35xx-plus-add-pcf8563-rtc.patch",
+     "files": [
+      "allwinner/sun50i-h700-anbernic-rg35xx-plus.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: allwinner: rg35xx-plus: add PCF8563 RTC"
+    },
+    {
+     "file": "patches.armbian/1200-rg40xxv-0159-arm64-dts-rg35xx-2024-keep-the-second-sd-card-powered.patch",
+     "files": [
+      "allwinner/sun50i-h700-anbernic-rg35xx-2024.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: allwinner: rg35xx-2024: Keep the second SD card powered"
+    },
+    {
+     "file": "patches.armbian/1230-rg40xxv-0162-pinctrl-sunxi-release-the-lcd0-pads-while-the-panel-is-off.patch",
+     "files": [
+      "allwinner/sun50i-h616.dtsi",
+      "allwinner/sun50i-h700-anbernic-rg35xx-2024.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] pinctrl: sunxi: release the LCD0 pads while the panel is off"
+    },
+    {
+     "file": "patches.armbian/1240-rg40xxv-0163-asoc-sun4i-codec-suspend-the-codec-and-switch-the-amplifier-supply.patch",
+     "files": [
+      "allwinner/sun50i-h700-anbernic-rg35xx-2024.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] ASoC: sun4i-codec: suspend the codec and switch the amplifier supply"
+    },
+    {
+     "file": "patches.armbian/1250-rg40xxv-0200-h700-update-opps.patch",
+     "files": [
+      "allwinner/sun50i-h616-cpu-opp.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] h700: update opps"
+    },
+    {
+     "file": "patches.armbian/1260-rg40xxv-0204-dts-Enable-hdmi-sound.patch",
+     "files": [
+      "allwinner/sun50i-h700-anbernic-rg35xx-2024.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] dts: Enable hdmi sound"
+    },
+    {
+     "file": "patches.armbian/1270-rg40xxv-0210-h616-cpu-opp-mark-480MHz-as-suspend-opp.patch",
+     "files": [
+      "allwinner/sun50i-h616-cpu-opp.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: allwinner: h616: mark the 480 MHz OPP as the suspend OPP"
+    },
+    {
+     "file": "patches.armbian/1280-rg40xxv-0901-dts-rg35xx-2024-fix-led-1-color.patch",
+     "files": [
+      "allwinner/sun50i-h700-anbernic-rg35xx-2024.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] dts: rg35xx-2024: fix led-1 color"
+    },
+    {
      "file": "patches.armbian/7002-clk-and-dts-sun55i-a523.patch",
      "files": [
       "allwinner/sun55i-a523.dtsi",
@@ -8089,7 +8417,7 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "url": "https://lore.kernel.org/r/20260728024916.993224-3-utilityemal77@gmail.com",
       "version": 4,
       "where": "next"
@@ -8104,7 +8432,7 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "url": "https://lore.kernel.org/r/20260728024916.993224-5-utilityemal77@gmail.com",
       "version": 4,
       "where": "next"
@@ -9036,7 +9364,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: allwinner: a523: Add device nodes for I2S controllers"
@@ -9048,7 +9376,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: allwinner: a527: cubie-a5e: Enable second Ethernet port"
@@ -9092,7 +9420,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: allwinner: t527: orangepi-4a: Enable Ethernet port"
@@ -10575,7 +10903,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261211",
+      "tag": "next-20261214",
       "where": "next"
      },
      "subject": "arm64: dts: allwinner: sun50i-h616: Add video engine"
@@ -11842,6 +12170,6 @@
    "vendor": "allwinner"
   }
  },
- "next": "next-20261211",
+ "next": "next-20261214",
  "release": "v7.3"
 }
