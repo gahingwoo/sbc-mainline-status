@@ -1,5 +1,5 @@
 {
- "armbian": "3f4972a",
+ "armbian": "906a5ae",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -65,8 +65,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261215",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH] arm64: dts: mediatek: mt7988: Disable 2.5G phy and enable at board layer"
     },
@@ -995,19 +997,19 @@
      "status": {
       "date": "2026-10-01",
       "latest": {
-       "date": "2026-10-01",
-       "id": 1177860,
-       "url": "https://patchwork.kernel.org/series/1177860/",
-       "version": 4
+       "date": "2026-12-15",
+       "id": 1244333,
+       "url": "https://patchwork.kernel.org/series/1244333/",
+       "version": 6
       },
       "match": "content",
       "now": {
-       "date": "2026-10-01",
+       "date": "2026-12-15",
        "match": "same",
        "name": "arm64: dts: amlogic: a1-c3-s4-t7: Add bus clock to PWM controller nodes",
        "state": "new",
-       "url": "https://lore.kernel.org/r/20261001-add-t7-sys-pwm-clk-v4-3-8ed2b1e0cdfe@aliel.fr",
-       "version": 4
+       "url": "https://lore.kernel.org/r/20261215-add-t7-sys-pwm-clk-v6-3-1424cd414ba5@aliel.fr",
+       "version": 6
       },
       "series": "Add T7 PWM bus clock support",
       "state": "new",
@@ -1015,7 +1017,9 @@
       "url": "https://lore.kernel.org/r/20261001-add-t7-sys-pwm-clk-v4-3-8ed2b1e0cdfe@aliel.fr",
       "version": 4,
       "versions": [
-       4
+       4,
+       5,
+       6
       ],
       "where": "list"
      },
@@ -1245,8 +1249,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261215",
-      "where": "next"
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "Eliminate Odroid HC4 power glitches during boot."
     },
@@ -1437,8 +1443,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261215",
-      "where": "next"
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: amlogic: Enable the npu node for Radxa Zero 2"
     },
@@ -1930,8 +1938,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261215",
-      "where": "next"
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: amlogic: Enable the npu node for Radxa Zero 2"
     },
@@ -2532,8 +2542,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261215",
-      "where": "next"
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: rockchip: Enable HDMI sound on FriendlyElec NanoPi M5"
     },
@@ -3747,8 +3759,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261215",
-      "where": "next"
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: rockchip: Enable the NPU on NanoPC T6(-LTS)"
     },
@@ -3759,8 +3773,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261215",
-      "where": "next"
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: rockchip: Enable the NPU on CM3588"
     },
@@ -3771,8 +3787,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261215",
-      "where": "next"
+      "since": "v7.0",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: rockchip: Enable the NPU on Turing RK1"
     },
@@ -6364,8 +6382,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261215",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH 45/62] arm64: dts: qcom: sm8250: add refgen regulator and use it for DSI"
     },
@@ -6376,8 +6396,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261215",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "[PATCH 46/62] arm64: dts: qcom: sm8250: Add MDSS_CORE reset to mdss"
     },
@@ -7020,8 +7042,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261215",
-      "where": "next"
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": ""
     },
@@ -7086,10 +7110,12 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261215",
+      "since": "v7.1",
+      "since_or_earlier": false,
+      "tag": "v7.3",
       "url": "https://lore.kernel.org/r/20260212-sm8550-uart15-v3-1-b90405f94bec@gmail.com",
       "version": 3,
-      "where": "next"
+      "where": "release"
      },
      "subject": "[PATCH] arm64: dts: qcom: sm8550: add UART15"
     },
@@ -8417,10 +8443,12 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261215",
+      "since": "v7.3",
+      "since_or_earlier": false,
+      "tag": "v7.3",
       "url": "https://lore.kernel.org/r/20260728024916.993224-3-utilityemal77@gmail.com",
       "version": 4,
-      "where": "next"
+      "where": "release"
      },
      "subject": "arm64: dts: allwinner: a523: add IR receiver nodes"
     },
@@ -8432,10 +8460,12 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261215",
+      "since": "v7.3",
+      "since_or_earlier": false,
+      "tag": "v7.3",
       "url": "https://lore.kernel.org/r/20260728024916.993224-5-utilityemal77@gmail.com",
       "version": 4,
-      "where": "next"
+      "where": "release"
      },
      "subject": "arm64: dts: allwinner: a523: enable IR on the Avaota A1"
     },
@@ -9364,8 +9394,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261215",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: allwinner: a523: Add device nodes for I2S controllers"
     },
@@ -9376,8 +9408,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261215",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: allwinner: a527: cubie-a5e: Enable second Ethernet port"
     },
@@ -9420,8 +9454,10 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261215",
-      "where": "next"
+      "since": "v6.19",
+      "since_or_earlier": false,
+      "tag": "v7.3",
+      "where": "release"
      },
      "subject": "arm64: dts: allwinner: t527: orangepi-4a: Enable Ethernet port"
     },
@@ -11303,26 +11339,6 @@
       "where": "none"
      },
      "subject": "drv:iio:adc:axp20x_adc arm64:dts:axp803 hwmon enable thermal"
-    },
-    {
-     "file": "patches.armbian/rg40xxv-1060-arm64-dts-h616-add-lcd0-pins.patch",
-     "files": [
-      "allwinner/sun50i-h616.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": ""
-    },
-    {
-     "file": "patches.armbian/rg40xxv-1120-arm64-dts-h700-update-opps.patch",
-     "files": [
-      "allwinner/sun50i-h616-cpu-opp.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": ""
     },
     {
      "file": "patches.armbian/sun55i-a523-cpu-ccu-4-dtsi-cpu-clocks.patch",
