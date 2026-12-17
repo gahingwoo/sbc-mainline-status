@@ -975,7 +975,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-16T17:05:15+00:00",
+ "generated": "2026-12-17T05:05:17+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -1003,7 +1003,7 @@
    "v7.3"
   ],
   "latest_tag": "v7.3",
-  "armbian_build": "fd4edc2 2026-12-16",
+  "armbian_build": "73101a5 2026-12-17",
   "armbian_apt": "apt.armbian.com apt-noble-Packages.gz"
  },
  "levels": {
@@ -46668,14 +46668,14 @@
   ]
  },
  "patches_meta": {
-  "armbian": "fd4edc2",
+  "armbian": "73101a5",
   "openwrt": null,
   "release": "v7.3",
   "next": "next-20261216"
  },
  "openwrt_patches_meta": {
   "armbian": null,
-  "openwrt": "a031a58",
+  "openwrt": "113edb8",
   "release": "v7.3",
   "next": "next-20261216"
  },
@@ -53559,7 +53559,7 @@
    ],
    "patches": [
     {
-     "subject": "[ARCHEOLOGY] sun55iw3: HDMI display pipeline (DE33/RCQ), PCIe/NVMe on U-Boot 2026.07 and board support (#10587)",
+     "subject": "arm64: dts: allwinner: a523: add HDMI display pipeline and clocks",
      "file": "patches.armbian/7002-clk-and-dts-sun55i-a523.patch",
      "dir": "archive/sunxi-6.18",
      "status": {
@@ -54029,6 +54029,21 @@
      ],
      "files": [
       "allwinner/sun55i-a523.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: cubie-a5e: enable the E906 remoteproc",
+     "file": "patches.armbian/7005-clk-and-dts-sun55i-a523-remoteproc.patch",
+     "dir": "archive/sunxi-6.18",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 6.18",
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun55i-a527-cubie-a5e.dts"
      ]
     },
     {
@@ -55031,7 +55046,7 @@
    ],
    "patches": [
     {
-     "subject": "[ARCHEOLOGY] sun55iw3: HDMI display pipeline (DE33/RCQ), PCIe/NVMe on U-Boot 2026.07 and board support (#10587)",
+     "subject": "arm64: dts: allwinner: a523: add HDMI display pipeline and clocks",
      "file": "patches.armbian/7002-clk-and-dts-sun55i-a523.patch",
      "dir": "archive/sunxi-6.18",
      "status": {
@@ -56220,7 +56235,7 @@
    ],
    "patches": [
     {
-     "subject": "[ARCHEOLOGY] sun55iw3: HDMI display pipeline (DE33/RCQ), PCIe/NVMe on U-Boot 2026.07 and board support (#10587)",
+     "subject": "arm64: dts: allwinner: a523: add HDMI display pipeline and clocks",
      "file": "patches.armbian/7002-clk-and-dts-sun55i-a523.patch",
      "dir": "archive/sunxi-6.18",
      "status": {
@@ -57621,7 +57636,7 @@
    ],
    "patches": [
     {
-     "subject": "[ARCHEOLOGY] sun55iw3: HDMI display pipeline (DE33/RCQ), PCIe/NVMe on U-Boot 2026.07 and board support (#10587)",
+     "subject": "arm64: dts: allwinner: a523: add HDMI display pipeline and clocks",
      "file": "patches.armbian/7002-clk-and-dts-sun55i-a523.patch",
      "dir": "archive/sunxi-6.18",
      "status": {
@@ -65283,14 +65298,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-a64-pine64-plus",
     "boot": {
-     "PASS": 866,
+     "PASS": 852,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 108145,
-     "FAIL": 2710,
-     "INCONCLUSIVE": 63789
+     "PASS": 107798,
+     "FAIL": 2706,
+     "INCONCLUSIVE": 63006
     }
    }
   },
@@ -73191,14 +73206,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/k3-am625-verdin-wifi-mallow",
     "boot": {
-     "PASS": 25,
+     "PASS": 23,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 4624,
-     "FAIL": 252,
-     "INCONCLUSIVE": 5261
+     "PASS": 4216,
+     "FAIL": 244,
+     "INCONCLUSIVE": 4497
     }
    }
   },
@@ -89602,7 +89617,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-axg-s400",
     "boot": {
-     "PASS": 29,
+     "PASS": 31,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -90130,14 +90145,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/bcm2711-rpi-4-b",
     "boot": {
-     "PASS": 3623,
+     "PASS": 3574,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 266301,
-     "FAIL": 22606,
-     "INCONCLUSIVE": 190909
+     "PASS": 260140,
+     "FAIL": 21110,
+     "INCONCLUSIVE": 184657
     }
    }
   },
@@ -96756,7 +96771,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12a-u200",
     "boot": {
-     "PASS": 29,
+     "PASS": 31,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -97217,7 +97232,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12a-x96-max",
     "boot": {
-     "PASS": 24,
+     "PASS": 26,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -98471,14 +98486,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12b-a311d-khadas-vim3",
     "boot": {
-     "PASS": 400,
+     "PASS": 406,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 6978,
-     "FAIL": 8,
-     "INCONCLUSIVE": 601
+     "PASS": 6876,
+     "FAIL": 2,
+     "INCONCLUSIVE": 592
     }
    }
   },
@@ -115538,7 +115553,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-gxl-s905x-libretech-cc",
     "boot": {
-     "PASS": 82,
+     "PASS": 84,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -124336,14 +124351,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-h5-libretech-all-h3-cc",
     "boot": {
-     "PASS": 866,
+     "PASS": 845,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 41579,
-     "FAIL": 1876,
-     "INCONCLUSIVE": 63562
+     "PASS": 40589,
+     "FAIL": 1839,
+     "INCONCLUSIVE": 61915
     }
    }
   },
@@ -151326,7 +151341,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mm-innocomm-wb15-evk",
     "boot": {
-     "PASS": 840,
+     "PASS": 832,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -176164,14 +176179,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-evk",
     "boot": {
-     "PASS": 82,
+     "PASS": 85,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 21064,
-     "FAIL": 1049,
-     "INCONCLUSIVE": 9658
+     "PASS": 22556,
+     "FAIL": 1111,
+     "INCONCLUSIVE": 10384
     }
    }
   },
@@ -187299,7 +187314,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-tqma8mpql-mba8mpxl",
     "boot": {
-     "PASS": 886,
+     "PASS": 879,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -192809,9 +192824,9 @@
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 5802,
-     "FAIL": 187,
-     "INCONCLUSIVE": 1196
+     "PASS": 5827,
+     "FAIL": 193,
+     "INCONCLUSIVE": 1197
     }
    }
   },
@@ -215951,7 +215966,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx93-11x11-frdm",
     "boot": {
-     "PASS": 368,
+     "PASS": 378,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -270635,14 +270650,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8390-genio-700-evk",
     "boot": {
-     "PASS": 146,
+     "PASS": 150,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 27143,
+     "PASS": 26724,
      "FAIL": 2,
-     "INCONCLUSIVE": 1825
+     "INCONCLUSIVE": 1797
     }
    }
   },
@@ -271965,14 +271980,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8395-genio-1200-evk",
     "boot": {
-     "PASS": 25,
+     "PASS": 26,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 26949,
+     "PASS": 26436,
      "FAIL": 1,
-     "INCONCLUSIVE": 1810
+     "INCONCLUSIVE": 1776
     }
    }
   },
@@ -280163,14 +280178,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs6490-rb3gen2",
     "boot": {
-     "PASS": 182,
+     "PASS": 181,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 113741,
-     "FAIL": 11155,
-     "INCONCLUSIVE": 47607
+     "PASS": 114153,
+     "FAIL": 11316,
+     "INCONCLUSIVE": 47122
     }
    }
   },
@@ -283370,7 +283385,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs8300-ride",
     "boot": {
-     "PASS": 74,
+     "PASS": 72,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -311986,14 +312001,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
     "boot": {
-     "PASS": 587,
+     "PASS": 593,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 26417,
+     "PASS": 25994,
      "FAIL": 13,
-     "INCONCLUSIVE": 2168
+     "INCONCLUSIVE": 2134
     }
    }
   },
@@ -358097,7 +358112,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3568-rock3a",
     "boot": {
-     "PASS": 894,
+     "PASS": 886,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -369478,14 +369493,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1806,
+     "PASS": 1769,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 25918,
+     "PASS": 25477,
      "FAIL": 0,
-     "INCONCLUSIVE": 1733
+     "INCONCLUSIVE": 1704
     }
    }
   },
@@ -397861,14 +397876,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
     "boot": {
-     "PASS": 2102,
+     "PASS": 2072,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 29089,
+     "PASS": 28621,
      "FAIL": 0,
-     "INCONCLUSIVE": 1952
+     "INCONCLUSIVE": 1920
     }
    }
   },
@@ -432132,14 +432147,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/lemans-evk",
     "boot": {
-     "PASS": 191,
+     "PASS": 194,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 100209,
-     "FAIL": 12597,
-     "INCONCLUSIVE": 50744
+     "PASS": 101700,
+     "FAIL": 12851,
+     "INCONCLUSIVE": 51616
     }
    }
   },
@@ -432538,14 +432553,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs9100-ride",
     "boot": {
-     "PASS": 170,
+     "PASS": 166,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 97336,
-     "FAIL": 12144,
-     "INCONCLUSIVE": 43785
+     "PASS": 94676,
+     "FAIL": 11845,
+     "INCONCLUSIVE": 42818
     }
    }
   },
@@ -439361,7 +439376,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-sm1-khadas-vim3l",
     "boot": {
-     "PASS": 24,
+     "PASS": 25,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -441680,7 +441695,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-sm1-sei610",
     "boot": {
-     "PASS": 24,
+     "PASS": 25,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -443291,14 +443306,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs615-ride",
     "boot": {
-     "PASS": 179,
+     "PASS": 176,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 103233,
-     "FAIL": 8810,
-     "INCONCLUSIVE": 51324
+     "PASS": 100912,
+     "FAIL": 8627,
+     "INCONCLUSIVE": 50702
     }
    }
   },
@@ -445191,7 +445206,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sm8350-hdk",
     "boot": {
-     "PASS": 1278,
+     "PASS": 1258,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
