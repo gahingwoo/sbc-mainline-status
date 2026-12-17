@@ -257,8 +257,7 @@
   "meson-g12a-radxa-zero": [
    {
     "branches": [
-     "current 6.18",
-     "edge 7.3"
+     "current 6.18"
     ],
     "dir": "archive/meson64-6.18",
     "file": "general-drm-panfrost-pin-runtime-PM.patch",
@@ -284,7 +283,7 @@
     "group": "drivers/irqchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -451,13 +450,27 @@
      "where": "none"
     },
     "subject": "pinctrl: meson-g12a: add missing ir options"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/meson64-7.3",
+    "file": "general-drm-panfrost-reset-the-Amlogic-GXM-GPU-o.patch",
+    "files": [
+     "drivers/gpu/drm/panfrost/panfrost_drv.c"
+    ],
+    "group": "drivers/gpu/drm/panfrost",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH 086/232] FROMLIST(v1): drm/panfrost: reset the Amlogic GXM GPU on runtime resume"
    }
   ],
   "meson-g12b-a311d-bananapi-m2s": [
    {
     "branches": [
-     "current 6.18",
-     "edge 7.3"
+     "current 6.18"
     ],
     "dir": "archive/meson64-6.18",
     "file": "general-drm-panfrost-pin-runtime-PM.patch",
@@ -483,7 +496,7 @@
     "group": "drivers/irqchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -762,13 +775,27 @@
      "where": "list"
     },
     "subject": "PCI: dwc: Remove redundant MPS configuration"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/meson64-7.3",
+    "file": "general-drm-panfrost-reset-the-Amlogic-GXM-GPU-o.patch",
+    "files": [
+     "drivers/gpu/drm/panfrost/panfrost_drv.c"
+    ],
+    "group": "drivers/gpu/drm/panfrost",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH 086/232] FROMLIST(v1): drm/panfrost: reset the Amlogic GXM GPU on runtime resume"
    }
   ],
   "meson-g12b-a311d-khadas-vim3": [
    {
     "branches": [
-     "current 6.18",
-     "edge 7.3"
+     "current 6.18"
     ],
     "dir": "archive/meson64-6.18",
     "file": "general-drm-panfrost-pin-runtime-PM.patch",
@@ -794,7 +821,7 @@
     "group": "drivers/irqchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -983,13 +1010,27 @@
      "where": "none"
     },
     "subject": "pinctrl: meson-g12a: add missing ir options"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/meson64-7.3",
+    "file": "general-drm-panfrost-reset-the-Amlogic-GXM-GPU-o.patch",
+    "files": [
+     "drivers/gpu/drm/panfrost/panfrost_drv.c"
+    ],
+    "group": "drivers/gpu/drm/panfrost",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH 086/232] FROMLIST(v1): drm/panfrost: reset the Amlogic GXM GPU on runtime resume"
    }
   ],
   "meson-g12b-a311d-libretech-cc": [
    {
     "branches": [
-     "current 6.18",
-     "edge 7.3"
+     "current 6.18"
     ],
     "dir": "archive/meson64-6.18",
     "file": "general-drm-panfrost-pin-runtime-PM.patch",
@@ -1015,7 +1056,7 @@
     "group": "drivers/irqchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -1204,13 +1245,27 @@
      "where": "none"
     },
     "subject": "pinctrl: meson-g12a: add missing ir options"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/meson64-7.3",
+    "file": "general-drm-panfrost-reset-the-Amlogic-GXM-GPU-o.patch",
+    "files": [
+     "drivers/gpu/drm/panfrost/panfrost_drv.c"
+    ],
+    "group": "drivers/gpu/drm/panfrost",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH 086/232] FROMLIST(v1): drm/panfrost: reset the Amlogic GXM GPU on runtime resume"
    }
   ],
   "meson-g12b-bananapi-cm4-cm4io": [
    {
     "branches": [
-     "current 6.18",
-     "edge 7.3"
+     "current 6.18"
     ],
     "dir": "archive/meson64-6.18",
     "file": "general-drm-panfrost-pin-runtime-PM.patch",
@@ -1236,7 +1291,7 @@
     "group": "drivers/irqchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -1515,13 +1570,27 @@
      "where": "list"
     },
     "subject": "PCI: dwc: Remove redundant MPS configuration"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/meson64-7.3",
+    "file": "general-drm-panfrost-reset-the-Amlogic-GXM-GPU-o.patch",
+    "files": [
+     "drivers/gpu/drm/panfrost/panfrost_drv.c"
+    ],
+    "group": "drivers/gpu/drm/panfrost",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH 086/232] FROMLIST(v1): drm/panfrost: reset the Amlogic GXM GPU on runtime resume"
    }
   ],
   "meson-g12b-odroid-n2": [
    {
     "branches": [
-     "current 6.18",
-     "edge 7.3"
+     "current 6.18"
     ],
     "dir": "archive/meson64-6.18",
     "file": "general-drm-panfrost-pin-runtime-PM.patch",
@@ -1547,7 +1616,7 @@
     "group": "drivers/irqchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -1736,13 +1805,27 @@
      "where": "none"
     },
     "subject": "pinctrl: meson-g12a: add missing ir options"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/meson64-7.3",
+    "file": "general-drm-panfrost-reset-the-Amlogic-GXM-GPU-o.patch",
+    "files": [
+     "drivers/gpu/drm/panfrost/panfrost_drv.c"
+    ],
+    "group": "drivers/gpu/drm/panfrost",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH 086/232] FROMLIST(v1): drm/panfrost: reset the Amlogic GXM GPU on runtime resume"
    }
   ],
   "meson-g12b-odroid-n2l": [
    {
     "branches": [
-     "current 6.18",
-     "edge 7.3"
+     "current 6.18"
     ],
     "dir": "archive/meson64-6.18",
     "file": "general-drm-panfrost-pin-runtime-PM.patch",
@@ -1768,7 +1851,7 @@
     "group": "drivers/irqchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -1935,13 +2018,27 @@
      "where": "none"
     },
     "subject": "pinctrl: meson-g12a: add missing ir options"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/meson64-7.3",
+    "file": "general-drm-panfrost-reset-the-Amlogic-GXM-GPU-o.patch",
+    "files": [
+     "drivers/gpu/drm/panfrost/panfrost_drv.c"
+    ],
+    "group": "drivers/gpu/drm/panfrost",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH 086/232] FROMLIST(v1): drm/panfrost: reset the Amlogic GXM GPU on runtime resume"
    }
   ],
   "meson-g12b-radxa-zero2": [
    {
     "branches": [
-     "current 6.18",
-     "edge 7.3"
+     "current 6.18"
     ],
     "dir": "archive/meson64-6.18",
     "file": "general-drm-panfrost-pin-runtime-PM.patch",
@@ -1967,7 +2064,7 @@
     "group": "drivers/irqchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -2134,6 +2231,21 @@
      "where": "none"
     },
     "subject": "pinctrl: meson-g12a: add missing ir options"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/meson64-7.3",
+    "file": "general-drm-panfrost-reset-the-Amlogic-GXM-GPU-o.patch",
+    "files": [
+     "drivers/gpu/drm/panfrost/panfrost_drv.c"
+    ],
+    "group": "drivers/gpu/drm/panfrost",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH 086/232] FROMLIST(v1): drm/panfrost: reset the Amlogic GXM GPU on runtime resume"
    }
   ],
   "meson-gxbb-nanopi-k2": [
@@ -2150,7 +2262,7 @@
     "group": "drivers/irqchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -2301,7 +2413,7 @@
     "group": "drivers/irqchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -2452,7 +2564,7 @@
     "group": "drivers/irqchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -2625,7 +2737,7 @@
     "group": "drivers/irqchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -2776,7 +2888,7 @@
     "group": "drivers/irqchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -2927,7 +3039,7 @@
     "group": "drivers/irqchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -3100,7 +3212,7 @@
     "group": "drivers/irqchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -3240,8 +3352,7 @@
   "meson-gxm-khadas-vim2": [
    {
     "branches": [
-     "current 6.18",
-     "edge 7.3"
+     "current 6.18"
     ],
     "dir": "archive/meson64-6.18",
     "file": "general-drm-panfrost-pin-runtime-PM.patch",
@@ -3267,7 +3378,7 @@
     "group": "drivers/irqchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -3424,6 +3535,21 @@
      "where": "none"
     },
     "subject": "spi-nor: add support for XT25F128B & XT25Q64"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/meson64-7.3",
+    "file": "general-drm-panfrost-reset-the-Amlogic-GXM-GPU-o.patch",
+    "files": [
+     "drivers/gpu/drm/panfrost/panfrost_drv.c"
+    ],
+    "group": "drivers/gpu/drm/panfrost",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH 086/232] FROMLIST(v1): drm/panfrost: reset the Amlogic GXM GPU on runtime resume"
    }
   ],
   "meson-s4-s905y4-khadas-vim1s": [
@@ -3554,7 +3680,7 @@
     "group": "drivers/mmc/host",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "[PATCH 128/135] mmc: meson-gx: enable the bus pipeline clock on T7"
@@ -3641,8 +3767,7 @@
   "meson-sm1-bananapi-m2-pro": [
    {
     "branches": [
-     "current 6.18",
-     "edge 7.3"
+     "current 6.18"
     ],
     "dir": "archive/meson64-6.18",
     "file": "general-drm-panfrost-pin-runtime-PM.patch",
@@ -3668,7 +3793,7 @@
     "group": "drivers/irqchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -3835,13 +3960,27 @@
      "where": "none"
     },
     "subject": "pinctrl: meson-g12a: add missing ir options"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/meson64-7.3",
+    "file": "general-drm-panfrost-reset-the-Amlogic-GXM-GPU-o.patch",
+    "files": [
+     "drivers/gpu/drm/panfrost/panfrost_drv.c"
+    ],
+    "group": "drivers/gpu/drm/panfrost",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH 086/232] FROMLIST(v1): drm/panfrost: reset the Amlogic GXM GPU on runtime resume"
    }
   ],
   "meson-sm1-bananapi-m5": [
    {
     "branches": [
-     "current 6.18",
-     "edge 7.3"
+     "current 6.18"
     ],
     "dir": "archive/meson64-6.18",
     "file": "general-drm-panfrost-pin-runtime-PM.patch",
@@ -3867,7 +4006,7 @@
     "group": "drivers/irqchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -4034,13 +4173,27 @@
      "where": "none"
     },
     "subject": "pinctrl: meson-g12a: add missing ir options"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/meson64-7.3",
+    "file": "general-drm-panfrost-reset-the-Amlogic-GXM-GPU-o.patch",
+    "files": [
+     "drivers/gpu/drm/panfrost/panfrost_drv.c"
+    ],
+    "group": "drivers/gpu/drm/panfrost",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH 086/232] FROMLIST(v1): drm/panfrost: reset the Amlogic GXM GPU on runtime resume"
    }
   ],
   "meson-sm1-khadas-vim3l": [
    {
     "branches": [
-     "current 6.18",
-     "edge 7.3"
+     "current 6.18"
     ],
     "dir": "archive/meson64-6.18",
     "file": "general-drm-panfrost-pin-runtime-PM.patch",
@@ -4066,7 +4219,7 @@
     "group": "drivers/irqchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -4255,13 +4408,27 @@
      "where": "none"
     },
     "subject": "pinctrl: meson-g12a: add missing ir options"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/meson64-7.3",
+    "file": "general-drm-panfrost-reset-the-Amlogic-GXM-GPU-o.patch",
+    "files": [
+     "drivers/gpu/drm/panfrost/panfrost_drv.c"
+    ],
+    "group": "drivers/gpu/drm/panfrost",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH 086/232] FROMLIST(v1): drm/panfrost: reset the Amlogic GXM GPU on runtime resume"
    }
   ],
   "meson-sm1-odroid-c4": [
    {
     "branches": [
-     "current 6.18",
-     "edge 7.3"
+     "current 6.18"
     ],
     "dir": "archive/meson64-6.18",
     "file": "general-drm-panfrost-pin-runtime-PM.patch",
@@ -4287,7 +4454,7 @@
     "group": "drivers/irqchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -4454,13 +4621,27 @@
      "where": "none"
     },
     "subject": "pinctrl: meson-g12a: add missing ir options"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/meson64-7.3",
+    "file": "general-drm-panfrost-reset-the-Amlogic-GXM-GPU-o.patch",
+    "files": [
+     "drivers/gpu/drm/panfrost/panfrost_drv.c"
+    ],
+    "group": "drivers/gpu/drm/panfrost",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH 086/232] FROMLIST(v1): drm/panfrost: reset the Amlogic GXM GPU on runtime resume"
    }
   ],
   "meson-sm1-odroid-hc4": [
    {
     "branches": [
-     "current 6.18",
-     "edge 7.3"
+     "current 6.18"
     ],
     "dir": "archive/meson64-6.18",
     "file": "general-drm-panfrost-pin-runtime-PM.patch",
@@ -4486,7 +4667,7 @@
     "group": "drivers/irqchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -4787,13 +4968,27 @@
      "where": "list"
     },
     "subject": "PCI: dwc: Remove redundant MPS configuration"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/meson64-7.3",
+    "file": "general-drm-panfrost-reset-the-Amlogic-GXM-GPU-o.patch",
+    "files": [
+     "drivers/gpu/drm/panfrost/panfrost_drv.c"
+    ],
+    "group": "drivers/gpu/drm/panfrost",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH 086/232] FROMLIST(v1): drm/panfrost: reset the Amlogic GXM GPU on runtime resume"
    }
   ],
   "meson-sm1-s905d3-libretech-cc": [
    {
     "branches": [
-     "current 6.18",
-     "edge 7.3"
+     "current 6.18"
     ],
     "dir": "archive/meson64-6.18",
     "file": "general-drm-panfrost-pin-runtime-PM.patch",
@@ -4819,7 +5014,7 @@
     "group": "drivers/irqchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "irqchip/meson-gpio: allow GPIO interrupts to act as wakeup sources"
@@ -5008,6 +5203,21 @@
      "where": "none"
     },
     "subject": "pinctrl: meson-g12a: add missing ir options"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/meson64-7.3",
+    "file": "general-drm-panfrost-reset-the-Amlogic-GXM-GPU-o.patch",
+    "files": [
+     "drivers/gpu/drm/panfrost/panfrost_drv.c"
+    ],
+    "group": "drivers/gpu/drm/panfrost",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH 086/232] FROMLIST(v1): drm/panfrost: reset the Amlogic GXM GPU on runtime resume"
    }
   ],
   "mt7986a-bananapi-bpi-r3-mini": [
@@ -5906,7 +6116,7 @@
     "group": "drivers/clk/qcom",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: qcom: gcc-sc7280: Allow PCIe_0 GDSC to enter retention state"
@@ -5988,7 +6198,7 @@
     "group": "sound/soc/codecs",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "ASoC: codecs: lpass-{rx,wsa}-macro: sort reg_defaults before regmap init"
@@ -6220,7 +6430,7 @@
     "group": "sound/soc/qcom/qdsp6",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "ASoC: qcom: q6apm-dai: close the graph when PCM open fails"
@@ -6318,7 +6528,7 @@
     "group": "drivers/iommu/arm/arm-smmu",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "iommu/arm-smmu: Add interconnect bandwidth voting support"
@@ -6434,7 +6644,7 @@
     "group": "drivers/soc/qcom",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "soc: qcom: geni-se: Leave resource management to protocol drivers"
@@ -6592,7 +6802,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: qcom: Skip system suspend/resume for firmware-managed PCIe"
@@ -6691,7 +6901,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -7077,7 +7287,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -7660,7 +7870,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -8058,7 +8268,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -8166,7 +8376,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -8197,7 +8407,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -8221,7 +8431,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -9146,7 +9356,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -9544,7 +9754,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -9652,7 +9862,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -9683,7 +9893,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -9707,7 +9917,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -10632,7 +10842,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -11030,7 +11240,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -11138,7 +11348,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -11169,7 +11379,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -11193,7 +11403,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -12140,7 +12350,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -12538,7 +12748,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -12646,7 +12856,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -12677,7 +12887,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -12701,7 +12911,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -13648,7 +13858,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -14046,7 +14256,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -14154,7 +14364,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -14185,7 +14395,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -14209,7 +14419,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -15186,7 +15396,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -15602,7 +15812,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -15710,7 +15920,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -15741,7 +15951,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -15765,7 +15975,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -16759,7 +16969,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -17175,7 +17385,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -17283,7 +17493,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -17314,7 +17524,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -17338,7 +17548,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -18313,7 +18523,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -18711,7 +18921,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -18819,7 +19029,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -18850,7 +19060,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -18874,7 +19084,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -19873,7 +20083,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -20305,7 +20515,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -20413,7 +20623,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -20444,7 +20654,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -20468,7 +20678,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -21460,7 +21670,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -21892,7 +22102,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -22000,7 +22210,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -22031,7 +22241,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -22055,7 +22265,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -22761,7 +22971,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -22778,7 +22988,7 @@
     "group": "drivers/pci/controller",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: rockchip-host: Enable async probe by default"
@@ -23267,7 +23477,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -23683,7 +23893,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -23791,7 +24001,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -23822,7 +24032,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -23846,7 +24056,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -24521,7 +24731,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -24538,7 +24748,7 @@
     "group": "drivers/pci/controller",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: rockchip-host: Enable async probe by default"
@@ -25027,7 +25237,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -25443,7 +25653,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -25551,7 +25761,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -25582,7 +25792,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -25606,7 +25816,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -26264,7 +26474,7 @@
     "group": "drivers/pci/controller",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: rockchip-host: Enable async probe by default"
@@ -26697,7 +26907,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -27113,7 +27323,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -27221,7 +27431,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -27252,7 +27462,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -27276,7 +27486,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -27900,7 +28110,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -28367,7 +28577,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -28783,7 +28993,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -28891,7 +29101,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -28922,7 +29132,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -28946,7 +29156,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -29652,7 +29862,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -29669,7 +29879,7 @@
     "group": "drivers/pci/controller",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: rockchip-host: Enable async probe by default"
@@ -30136,7 +30346,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -30552,7 +30762,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -30660,7 +30870,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -30691,7 +30901,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -30715,7 +30925,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -31421,7 +31631,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -31438,7 +31648,7 @@
     "group": "drivers/pci/controller",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: rockchip-host: Enable async probe by default"
@@ -31905,7 +32115,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -32321,7 +32531,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -32429,7 +32639,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -32460,7 +32670,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -32484,7 +32694,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -33190,7 +33400,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -33207,7 +33417,7 @@
     "group": "drivers/pci/controller",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: rockchip-host: Enable async probe by default"
@@ -33641,7 +33851,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -34057,7 +34267,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -34165,7 +34375,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -34196,7 +34406,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -34220,7 +34430,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -34878,7 +35088,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -34895,7 +35105,7 @@
     "group": "drivers/pci/controller",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: rockchip-host: Enable async probe by default"
@@ -35329,7 +35539,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -35745,7 +35955,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -35853,7 +36063,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -35884,7 +36094,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -35908,7 +36118,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -36566,7 +36776,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -36583,7 +36793,7 @@
     "group": "drivers/pci/controller",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: rockchip-host: Enable async probe by default"
@@ -37033,7 +37243,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -37449,7 +37659,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -37557,7 +37767,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -37588,7 +37798,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -37612,7 +37822,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -38267,7 +38477,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -38756,7 +38966,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -39172,7 +39382,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -39280,7 +39490,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -39311,7 +39521,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -39335,7 +39545,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -40041,7 +40251,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -40058,7 +40268,7 @@
     "group": "drivers/pci/controller",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: rockchip-host: Enable async probe by default"
@@ -40530,7 +40740,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -40946,7 +41156,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -41054,7 +41264,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -41085,7 +41295,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -41109,7 +41319,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -41764,7 +41974,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -42214,7 +42424,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -42630,7 +42840,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -42738,7 +42948,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -42769,7 +42979,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -42793,7 +43003,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -43417,7 +43627,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -43884,7 +44094,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -44316,7 +44526,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -44424,7 +44634,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -44455,7 +44665,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -44479,7 +44689,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -45154,7 +45364,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -45171,7 +45381,7 @@
     "group": "drivers/pci/controller",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: rockchip-host: Enable async probe by default"
@@ -45660,7 +45870,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -46092,7 +46302,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -46200,7 +46410,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -46231,7 +46441,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -46255,7 +46465,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -46930,7 +47140,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -46947,7 +47157,7 @@
     "group": "drivers/pci/controller",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: rockchip-host: Enable async probe by default"
@@ -47436,7 +47646,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -47868,7 +48078,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -47976,7 +48186,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -48007,7 +48217,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -48031,7 +48241,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -48706,7 +48916,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -48723,7 +48933,7 @@
     "group": "drivers/pci/controller",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: rockchip-host: Enable async probe by default"
@@ -49190,7 +49400,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -49622,7 +49832,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -49730,7 +49940,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -49761,7 +49971,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -49785,7 +49995,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -50460,7 +50670,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -50477,7 +50687,7 @@
     "group": "drivers/pci/controller",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: rockchip-host: Enable async probe by default"
@@ -50966,7 +51176,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -51398,7 +51608,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -51506,7 +51716,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -51537,7 +51747,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -51561,7 +51771,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -52236,7 +52446,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -52253,7 +52463,7 @@
     "group": "drivers/pci/controller",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: rockchip-host: Enable async probe by default"
@@ -52742,7 +52952,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -53174,7 +53384,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -53282,7 +53492,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -53313,7 +53523,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -53337,7 +53547,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -54043,7 +54253,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -54060,7 +54270,7 @@
     "group": "drivers/pci/controller",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: rockchip-host: Enable async probe by default"
@@ -54527,7 +54737,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -54943,7 +55153,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -55051,7 +55261,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -55082,7 +55292,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -55106,7 +55316,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -55781,7 +55991,7 @@
     "group": "drivers/pci/controller",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: rockchip-host: Enable async probe by default"
@@ -56156,7 +56366,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -56666,7 +56876,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -56724,7 +56934,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -57199,7 +57409,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -57658,7 +57868,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -57716,7 +57926,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -58191,7 +58401,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -58865,7 +59075,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -59375,7 +59585,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -59433,7 +59643,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -59908,7 +60118,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -60622,7 +60832,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -61269,7 +61479,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -61860,7 +62070,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -62058,7 +62268,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -62116,7 +62326,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -62681,7 +62891,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -63288,7 +63498,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -63780,7 +63990,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -64286,7 +64496,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -64763,7 +64973,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -65354,7 +65564,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -65552,7 +65762,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -65610,7 +65820,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -66175,7 +66385,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -66766,7 +66976,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -66964,7 +67174,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -67022,7 +67232,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -67609,7 +67819,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -68200,7 +68410,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -68398,7 +68608,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -68456,7 +68666,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -69043,7 +69253,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -69634,7 +69844,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -69832,7 +70042,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -69890,7 +70100,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -70477,7 +70687,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -71084,7 +71294,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -71282,7 +71492,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -71340,7 +71550,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -71927,7 +72137,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -72518,7 +72728,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -72716,7 +72926,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -72774,7 +72984,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -73339,7 +73549,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -73930,7 +74140,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -74392,7 +74602,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -74898,7 +75108,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -75375,7 +75585,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -75966,7 +76176,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -76164,7 +76374,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -76222,7 +76432,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -76809,7 +77019,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -77400,7 +77610,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -77598,7 +77808,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -77656,7 +77866,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -78264,7 +78474,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -78762,7 +78972,7 @@
     "group": "drivers/net/can/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "can: rockchip: add RK3588 CAN support"
@@ -78874,7 +79084,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -79072,7 +79282,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -79130,7 +79340,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -79695,7 +79905,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -80270,7 +80480,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -80468,7 +80678,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -80526,7 +80736,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -81091,7 +81301,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -81634,7 +81844,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -81832,7 +82042,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -81890,7 +82100,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -82498,7 +82708,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -82996,7 +83206,7 @@
     "group": "drivers/net/can/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "can: rockchip: add RK3588 CAN support"
@@ -83108,7 +83318,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -83306,7 +83516,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -83364,7 +83574,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -83929,7 +84139,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -84419,7 +84629,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -84602,7 +84812,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -84660,7 +84870,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -85225,7 +85435,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -85800,7 +86010,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -85998,7 +86208,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -86056,7 +86266,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -86621,7 +86831,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -87196,7 +87406,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -87394,7 +87604,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -87452,7 +87662,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -88017,7 +88227,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -88507,7 +88717,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -88690,7 +88900,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -88748,7 +88958,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -89313,7 +89523,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -89888,7 +90098,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -90086,7 +90296,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -90144,7 +90354,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -90731,7 +90941,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -91306,7 +91516,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -91504,7 +91714,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -91562,7 +91772,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -92094,7 +92304,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -92584,7 +92794,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -92750,7 +92960,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -92808,7 +93018,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -93333,7 +93543,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -93908,7 +94118,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -94106,7 +94316,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -94164,7 +94374,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -94751,7 +94961,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -95326,7 +95536,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -95524,7 +95734,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -95582,7 +95792,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -96147,7 +96357,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -96545,7 +96755,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -96653,7 +96863,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -96684,7 +96894,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -96708,7 +96918,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -97330,7 +97540,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -97515,7 +97725,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -97573,7 +97783,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -98283,7 +98493,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -98512,7 +98722,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -98910,7 +99120,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -99018,7 +99228,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -99049,7 +99259,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -99073,7 +99283,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -99726,7 +99936,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -99911,7 +100121,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -99969,7 +100179,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -100679,7 +100889,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -100908,7 +101118,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -101306,7 +101516,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -101414,7 +101624,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -101445,7 +101655,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -101469,7 +101679,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -102122,7 +102332,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -102307,7 +102517,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -102365,7 +102575,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -103075,7 +103285,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -103304,7 +103514,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -103702,7 +103912,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -103810,7 +104020,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -103841,7 +104051,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -103865,7 +104075,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -105125,7 +105335,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -105359,7 +105569,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -105757,7 +105967,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -105865,7 +106075,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -105896,7 +106106,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -105920,7 +106130,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -106542,7 +106752,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -106727,7 +106937,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -106785,7 +106995,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -107465,7 +107675,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -107694,7 +107904,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -108092,7 +108302,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -108200,7 +108410,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -108231,7 +108441,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -108255,7 +108465,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -108792,7 +109002,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -108962,7 +109172,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -109020,7 +109230,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -109730,7 +109940,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -109981,7 +110191,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -110379,7 +110589,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -110487,7 +110697,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -110518,7 +110728,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -110542,7 +110752,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -111164,7 +111374,7 @@
     "group": "drivers/gpu/drm/panfrost",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/panfrost: Gate the RK3399 GPU clocks in runtime suspend"
@@ -111349,7 +111559,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -111407,7 +111617,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -112087,7 +112297,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -112316,7 +112526,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -112420,7 +112630,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -112770,7 +112980,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -112878,7 +113088,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -112909,7 +113119,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -112933,7 +113143,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -113678,7 +113888,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -113736,7 +113946,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -114324,7 +114534,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -114444,7 +114654,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -114794,7 +115004,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -114902,7 +115112,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -114933,7 +115143,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -114957,7 +115167,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -115758,7 +115968,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -115816,7 +116026,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -116526,7 +116736,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -116723,7 +116933,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -116843,7 +117053,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -117193,7 +117403,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -117301,7 +117511,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -117332,7 +117542,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -117356,7 +117566,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -118157,7 +118367,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -118215,7 +118425,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -118925,7 +119135,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -119122,7 +119332,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -119242,7 +119452,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -119592,7 +119802,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -119700,7 +119910,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -119731,7 +119941,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -119755,7 +119965,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -120605,7 +120815,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -120663,7 +120873,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -121373,7 +121583,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -121490,7 +121700,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -121594,7 +121804,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -121944,7 +122154,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -122052,7 +122262,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -122083,7 +122293,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -122107,7 +122317,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -122946,7 +123156,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -123004,7 +123214,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -123714,7 +123924,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -123911,7 +124121,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -124015,7 +124225,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -124365,7 +124575,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -124473,7 +124683,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -124504,7 +124714,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -124528,7 +124738,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -125360,7 +125570,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -125418,7 +125628,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -126213,7 +126423,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -126725,7 +126935,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -126845,7 +127055,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -127195,7 +127405,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -127303,7 +127513,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -127334,7 +127544,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -127358,7 +127568,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -128227,7 +128437,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -128285,7 +128495,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -128995,7 +129205,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -129214,7 +129424,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -129318,7 +129528,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -129668,7 +129878,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -129776,7 +129986,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -129807,7 +130017,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -129831,7 +130041,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -130663,7 +130873,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -130721,7 +130931,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -131516,7 +131726,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -132050,7 +132260,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -132154,7 +132364,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -132504,7 +132714,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -132612,7 +132822,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -132643,7 +132853,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -132667,7 +132877,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -133499,7 +133709,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -133557,7 +133767,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -134352,7 +134562,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -134886,7 +135096,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -134990,7 +135200,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -135340,7 +135550,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -135448,7 +135658,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -135479,7 +135689,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -135503,7 +135713,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -136304,7 +136514,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -136362,7 +136572,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -137157,7 +137367,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -137691,7 +137901,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -137795,7 +138005,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -138145,7 +138355,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -138253,7 +138463,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -138284,7 +138494,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -138308,7 +138518,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -139140,7 +139350,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -139198,7 +139408,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -139993,7 +140203,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -140527,7 +140737,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -140631,7 +140841,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -140981,7 +141191,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -141089,7 +141299,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -141120,7 +141330,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -141144,7 +141354,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -141945,7 +142155,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -142003,7 +142213,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -142798,7 +143008,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -143332,7 +143542,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -143468,7 +143678,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -143818,7 +144028,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -143926,7 +144136,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -143957,7 +144167,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -143981,7 +144191,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -144813,7 +145023,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -144871,7 +145081,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -145666,7 +145876,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -146200,7 +146410,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -146320,7 +146530,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -146670,7 +146880,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -146778,7 +146988,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -146809,7 +147019,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -146833,7 +147043,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -147634,7 +147844,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -147692,7 +147902,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -148487,7 +148697,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -149021,7 +149231,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -149141,7 +149351,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -149491,7 +149701,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -149599,7 +149809,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -149630,7 +149840,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -149654,7 +149864,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -150455,7 +150665,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -150513,7 +150723,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -151308,7 +151518,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -151842,7 +152052,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -151962,7 +152172,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -152312,7 +152522,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -152420,7 +152630,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -152451,7 +152661,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -152475,7 +152685,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -153276,7 +153486,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -153334,7 +153544,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -154129,7 +154339,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -154641,7 +154851,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -154745,7 +154955,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -155095,7 +155305,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -155203,7 +155413,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -155234,7 +155444,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -155258,7 +155468,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -156071,7 +156281,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -156129,7 +156339,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -157117,7 +157327,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -157221,7 +157431,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -157571,7 +157781,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -157679,7 +157889,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -157710,7 +157920,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -157734,7 +157944,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -158666,7 +158876,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -158724,7 +158934,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -159519,7 +159729,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -160031,7 +160241,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -160135,7 +160345,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -160485,7 +160695,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -160593,7 +160803,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -160624,7 +160834,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -160648,7 +160858,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -161480,7 +161690,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -161538,7 +161748,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -162333,7 +162543,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -162867,7 +163077,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -162971,7 +163181,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -163321,7 +163531,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -163429,7 +163639,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -163460,7 +163670,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -163484,7 +163694,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -164285,7 +164495,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -164343,7 +164553,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -165053,7 +165263,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -165170,7 +165380,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -165274,7 +165484,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -165624,7 +165834,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -165732,7 +165942,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -165763,7 +165973,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -165787,7 +165997,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -166688,7 +166898,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -166746,7 +166956,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -167456,7 +167666,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -167653,7 +167863,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -167757,7 +167967,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -168107,7 +168317,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -168215,7 +168425,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -168246,7 +168456,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -168270,7 +168480,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -169171,7 +169381,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -169229,7 +169439,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -170024,7 +170234,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -170536,7 +170746,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -170640,7 +170850,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -170990,7 +171200,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -171098,7 +171308,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -171129,7 +171339,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -171153,7 +171363,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -172054,7 +172264,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -172112,7 +172322,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -172907,7 +173117,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -173419,7 +173629,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -173523,7 +173733,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -173873,7 +174083,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -173981,7 +174191,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -174012,7 +174222,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -174036,7 +174246,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -174968,7 +175178,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -175026,7 +175236,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -175736,7 +175946,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -175955,7 +176165,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -176059,7 +176269,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -176409,7 +176619,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -176517,7 +176727,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -176548,7 +176758,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -176572,7 +176782,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -177504,7 +177714,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -177562,7 +177772,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -178327,7 +178537,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -178861,7 +179071,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -178965,7 +179175,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -179315,7 +179525,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -179423,7 +179633,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -179454,7 +179664,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -179478,7 +179688,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -180279,7 +180489,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -180337,7 +180547,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -181132,7 +181342,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -181666,7 +181876,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -181770,7 +181980,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -182120,7 +182330,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -182228,7 +182438,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -182259,7 +182469,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -182283,7 +182493,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -183739,7 +183949,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -184251,7 +184461,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -184355,7 +184565,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -184705,7 +184915,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -184813,7 +185023,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -184844,7 +185054,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -184868,7 +185078,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -185769,7 +185979,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -185827,7 +186037,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -186537,7 +186747,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -186734,7 +186944,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -186838,7 +187048,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -187188,7 +187398,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -187296,7 +187506,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -187327,7 +187537,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -187351,7 +187561,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -188222,7 +188432,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -188280,7 +188490,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -188990,7 +189200,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -189187,7 +189397,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -189291,7 +189501,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -189641,7 +189851,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -189749,7 +189959,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -189780,7 +189990,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -189804,7 +190014,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -190705,7 +190915,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -190763,7 +190973,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -191473,7 +191683,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -191692,7 +191902,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -191812,7 +192022,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -192162,7 +192372,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -192270,7 +192480,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -192301,7 +192511,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -192325,7 +192535,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -193226,7 +193436,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -193284,7 +193494,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -193994,7 +194204,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -194213,7 +194423,7 @@
     "group": "drivers/watchdog",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "watchdog: dw_wdt: clean up error paths in resume function"
@@ -194333,7 +194543,7 @@
     "group": "drivers/clk/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: rockchip: rk3588: don't disable unused I2S MCLK output gates"
@@ -194683,7 +194893,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add RCB and SRAM support"
@@ -194791,7 +195001,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU381 variant"
@@ -194822,7 +195032,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add H264 support for the VDPU383 variant"
@@ -194846,7 +195056,7 @@
     ],
     "status": {
      "how": "file",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "media: rkvdec: Add HEVC support for the VDPU383 variant"
@@ -195747,7 +195957,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Fix LTSSM set functions"
@@ -195805,7 +196015,7 @@
     "group": "drivers/pci/controller/dwc",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "PCI: dw-rockchip: Move devm_phy_get out of phy_init"
@@ -196515,7 +196725,7 @@
     "group": "drivers/gpu/drm/rockchip",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/rockchip: dw_hdmi_qp: Use dw_hdmi_qp_hpd_notify() for HPD reports"
@@ -196861,7 +197071,7 @@
     "group": "drivers/gpu/drm/sun4i",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
@@ -199528,7 +199738,7 @@
     "group": "drivers/clk/sunxi-ng",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: sunxi-ng: a64: Don't skip the 24MHz oscillator during switch"
@@ -200207,7 +200417,7 @@
     "group": "drivers/gpu/drm/sun4i",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
@@ -202411,7 +202621,7 @@
     "group": "drivers/clk/sunxi-ng",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: sunxi-ng: a64: Don't skip the 24MHz oscillator during switch"
@@ -202993,7 +203203,7 @@
     "group": "drivers/gpu/drm/sun4i",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
@@ -205597,7 +205807,7 @@
     "group": "drivers/clk/sunxi-ng",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: sunxi-ng: a64: Don't skip the 24MHz oscillator during switch"
@@ -206261,7 +206471,7 @@
     "group": "drivers/gpu/drm/sun4i",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
@@ -208382,7 +208592,7 @@
     "group": "drivers/spi",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "spi: sun6i: Add dual read support for the H616"
@@ -208934,7 +209144,7 @@
     "group": "drivers/clk/sunxi-ng",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: sunxi-ng: a64: Don't skip the 24MHz oscillator during switch"
@@ -209613,7 +209823,7 @@
     "group": "drivers/gpu/drm/sun4i",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
@@ -212234,7 +212444,7 @@
     "group": "drivers/clk/sunxi-ng",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: sunxi-ng: a64: Don't skip the 24MHz oscillator during switch"
@@ -212898,7 +213108,7 @@
     "group": "drivers/gpu/drm/sun4i",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
@@ -215004,7 +215214,7 @@
     "group": "drivers/spi",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "spi: sun6i: Add dual read support for the H616"
@@ -215556,7 +215766,7 @@
     "group": "drivers/clk/sunxi-ng",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: sunxi-ng: a64: Don't skip the 24MHz oscillator during switch"
@@ -216255,7 +216465,7 @@
     "group": "drivers/gpu/drm/sun4i",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
@@ -219100,7 +219310,7 @@
     "group": "drivers/gpu/drm/sun4i",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
@@ -221886,7 +222096,7 @@
     "group": "drivers/gpu/drm/sun4i",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
@@ -224626,7 +224836,7 @@
     "group": "drivers/gpu/drm/sun4i",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
@@ -227459,7 +227669,7 @@
     "group": "drivers/gpu/drm/sun4i",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
@@ -229350,7 +229560,7 @@
     "group": "drivers/spi",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "spi: sun6i: Add dual read support for the H616"
@@ -230432,7 +230642,7 @@
     "group": "drivers/gpu/drm/sun4i",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
@@ -233258,7 +233468,7 @@
     "group": "drivers/gpu/drm/sun4i",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
@@ -235046,7 +235256,7 @@
     "group": "drivers/spi",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "spi: sun6i: Add dual read support for the H616"
@@ -236109,7 +236319,7 @@
     "group": "drivers/gpu/drm/sun4i",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
@@ -238667,7 +238877,7 @@
     "group": "drivers/gpu/drm/sun4i",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
@@ -241369,7 +241579,7 @@
     "group": "drivers/gpu/drm/sun4i",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
@@ -244054,7 +244264,7 @@
     "group": "drivers/gpu/drm/sun4i",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
@@ -246972,7 +247182,7 @@
     "group": "drivers/gpu/drm/sun4i",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
@@ -249912,7 +250122,7 @@
     "group": "drivers/gpu/drm/sun4i",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
@@ -252867,7 +253077,7 @@
     "group": "drivers/gpu/drm/sun4i",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "drm/sun4i: Use backend/mixer as dedicated DMA device"
@@ -256023,7 +256233,7 @@
     "group": "drivers/clk/sunxi-ng",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: sunxi-ng: h616: Fix the EMAC 25 MHz clock parent and divider"
@@ -256040,7 +256250,7 @@
     "group": "drivers/clk/sunxi-ng",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: sunxi-ng: h616: Let the S/PDIF clock set the audio PLL rate"
@@ -257246,7 +257456,7 @@
     "group": "drivers/clk/sunxi-ng",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: sunxi-ng: h616: Fix the EMAC 25 MHz clock parent and divider"
@@ -257263,7 +257473,7 @@
     "group": "drivers/clk/sunxi-ng",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: sunxi-ng: h616: Let the S/PDIF clock set the audio PLL rate"
@@ -257407,7 +257617,7 @@
     "group": "drivers/spi",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "spi: sun6i: Add dual read support for the H616"
@@ -258443,7 +258653,7 @@
     "group": "drivers/clk/sunxi-ng",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: sunxi-ng: h616: Fix the EMAC 25 MHz clock parent and divider"
@@ -258460,7 +258670,7 @@
     "group": "drivers/clk/sunxi-ng",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: sunxi-ng: h616: Let the S/PDIF clock set the audio PLL rate"
@@ -259712,7 +259922,7 @@
     "group": "drivers/clk/sunxi-ng",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: sunxi-ng: h616: Fix the EMAC 25 MHz clock parent and divider"
@@ -259729,7 +259939,7 @@
     "group": "drivers/clk/sunxi-ng",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: sunxi-ng: h616: Let the S/PDIF clock set the audio PLL rate"
@@ -260946,7 +261156,7 @@
     "group": "drivers/clk/sunxi-ng",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: sunxi-ng: h616: Fix the EMAC 25 MHz clock parent and divider"
@@ -260963,7 +261173,7 @@
     "group": "drivers/clk/sunxi-ng",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: sunxi-ng: h616: Let the S/PDIF clock set the audio PLL rate"
@@ -261012,7 +261222,7 @@
     "group": "drivers/spi",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "spi: sun6i: Add dual read support for the H616"
@@ -262300,7 +262510,7 @@
     "group": "drivers/clk/sunxi-ng",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: sunxi-ng: h616: Fix the EMAC 25 MHz clock parent and divider"
@@ -262317,7 +262527,7 @@
     "group": "drivers/clk/sunxi-ng",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "clk: sunxi-ng: h616: Let the S/PDIF clock set the audio PLL rate"
@@ -262446,7 +262656,7 @@
     "group": "drivers/spi",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "spi: sun6i: Add dual read support for the H616"
@@ -264476,7 +264686,7 @@
     "group": "drivers/spi",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "spi: sun6i: Add dual read support for the H616"
@@ -265216,7 +265426,7 @@
     "group": "drivers/spi",
     "status": {
      "how": "same",
-     "tag": "next-20261216",
+     "tag": "next-20261217",
      "where": "next"
     },
     "subject": "spi: sun6i: Add dual read support for the H616"
@@ -265401,8 +265611,8 @@
   ]
  },
  "meta": {
-  "armbian": "73101a5",
-  "next": "next-20261216",
+  "armbian": "923b22f",
+  "next": "next-20261217",
   "openwrt": null,
   "release": "v7.3"
  }
