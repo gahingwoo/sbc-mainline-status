@@ -1,5 +1,5 @@
 {
- "armbian": "923b22f",
+ "armbian": "a79d3b7",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -20480,24 +20480,24 @@
      "subject": "arm:arm64:dts: Add leds axp20x charger"
     },
     {
-     "file": "patches.armbian/arm-dts-h3-nanopi-neo-Add-regulator-leds-mmc2.patch",
+     "file": "patches.armbian/arm-dts-h3-nanopi-neo-Add-regulator-mmc2.patch",
      "files": [
       "arch/arm/boot/dts/allwinner/sun8i-h3-nanopi-neo.dts"
      ],
      "status": {
       "where": "none"
      },
-     "subject": "arm:dts: h3-nanopi-neo Add regulator, leds, mmc2"
+     "subject": "arm:dts: h3-nanopi-neo Add regulator, mmc2"
     },
     {
-     "file": "patches.armbian/arm-dts-h3-nanopi-neo-air-Add-regulator-camera-wifi-bluetooth-o.patch",
+     "file": "patches.armbian/arm-dts-h3-nanopi-neo-air-Add-regulator-camera-wifi-otg.patch",
      "files": [
       "arch/arm/boot/dts/allwinner/sun8i-h3-nanopi-neo-air.dts"
      ],
      "status": {
       "where": "none"
      },
-     "subject": "arm:dts: h3-nanopi-neo-air Add regulator camera wifi bluetooth otg"
+     "subject": "arm:dts: h3-nanopi-neo-air Add regulator camera wifi otg"
     },
     {
      "file": "patches.armbian/arm-dts-h3-orangepi-2-Add-regulator-vdd-cpu.patch",
@@ -20805,16 +20805,6 @@
      "subject": "arm: dts: sun8i: h3: reduce opp-microvolt to prevent not supported by regulator error"
     },
     {
-     "file": "patches.armbian/arm-dts-sun8i-r40-add-clk-out-a.patch",
-     "files": [
-      "arch/arm/boot/dts/allwinner/sun8i-r40.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm:dts: sun8i-r40 add clk_out_a fix bananam2ultra"
-    },
-    {
      "file": "patches.armbian/arm-dts-sun8i-r40-bananapi-m2-ultra-add-codec-analog.patch",
      "files": [
       "arch/arm/boot/dts/allwinner/sun8i-r40-bananapi-m2-ultra.dts",
@@ -20837,15 +20827,14 @@
      "subject": "arm: dts: sun8i-r40: bananapi-m2-ultra: enable USB0 OTG as host"
     },
     {
-     "file": "patches.armbian/arm-dts-sun8i-v3s-s3-pinecube-enable-sound-codec.patch",
+     "file": "patches.armbian/arm-dts-sun8i-s3-pinecube-enable-sound-codec.patch",
      "files": [
-      "arch/arm/boot/dts/allwinner/sun8i-s3-pinecube.dts",
-      "arch/arm/boot/dts/allwinner/sun8i-v3s.dtsi"
+      "arch/arm/boot/dts/allwinner/sun8i-s3-pinecube.dts"
      ],
      "status": {
       "where": "none"
      },
-     "subject": "arm:dts: sun8i-v3s/s3-pinecube enable sound codec"
+     "subject": "arm:dts: sun8i-s3-pinecube enable sound codec"
     },
     {
      "file": "patches.armbian/arm-dts-sun9i-a80-add-HDMI.patch",
@@ -21948,17 +21937,7 @@
      "status": {
       "where": "none"
      },
-     "subject": "drv: net: phy: Add Maxio MAE0621 PHY driver"
-    },
-    {
-     "file": "patches.armbian/drv-net-phy-maxio-honor-rgmii-delay-modes.patch",
-     "files": [
-      "drivers/net/phy/maxio.c"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] kickpi-k2b-v2: fix 1G Ethernet packet loss (RGMII delays)"
+     "subject": "[PATCH] drv: net: phy: Add Maxio MAE0621 PHY driver"
     },
     {
      "file": "patches.armbian/drv-net-stmmac-dwmac-sun8i-add-h616-internal-phy.patch",
@@ -27488,24 +27467,24 @@
      "subject": "arm:arm64:dts: Add leds axp20x charger"
     },
     {
-     "file": "patches.armbian/arm-dts-h3-nanopi-neo-Add-regulator-leds-mmc2.patch",
+     "file": "patches.armbian/arm-dts-h3-nanopi-neo-Add-regulator-mmc2.patch",
      "files": [
       "arch/arm/boot/dts/allwinner/sun8i-h3-nanopi-neo.dts"
      ],
      "status": {
       "where": "none"
      },
-     "subject": "arm:dts: h3-nanopi-neo Add regulator, leds, mmc2"
+     "subject": "arm:dts: h3-nanopi-neo Add regulator, mmc2"
     },
     {
-     "file": "patches.armbian/arm-dts-h3-nanopi-neo-air-Add-regulator-camera-wifi-bluetooth-o.patch",
+     "file": "patches.armbian/arm-dts-h3-nanopi-neo-air-Add-regulator-camera-wifi-otg.patch",
      "files": [
       "arch/arm/boot/dts/allwinner/sun8i-h3-nanopi-neo-air.dts"
      ],
      "status": {
       "where": "none"
      },
-     "subject": "arm:dts: h3-nanopi-neo-air Add regulator camera wifi bluetooth otg"
+     "subject": "arm:dts: h3-nanopi-neo-air Add regulator camera wifi otg"
     },
     {
      "file": "patches.armbian/arm-dts-h3-orangepi-2-Add-regulator-vdd-cpu.patch",
@@ -27813,16 +27792,6 @@
      "subject": "arm: dts: sun8i: h3: reduce opp-microvolt to prevent not supported by regulator error"
     },
     {
-     "file": "patches.armbian/arm-dts-sun8i-r40-add-clk-out-a.patch",
-     "files": [
-      "arch/arm/boot/dts/allwinner/sun8i-r40.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm:dts: sun8i-r40 add clk_out_a fix bananam2ultra"
-    },
-    {
      "file": "patches.armbian/arm-dts-sun8i-r40-bananapi-m2-ultra-add-codec-analog.patch",
      "files": [
       "arch/arm/boot/dts/allwinner/sun8i-r40-bananapi-m2-ultra.dts",
@@ -27845,15 +27814,14 @@
      "subject": "arm: dts: sun8i-r40: bananapi-m2-ultra: enable USB0 OTG as host"
     },
     {
-     "file": "patches.armbian/arm-dts-sun8i-v3s-s3-pinecube-enable-sound-codec.patch",
+     "file": "patches.armbian/arm-dts-sun8i-s3-pinecube-enable-sound-codec.patch",
      "files": [
-      "arch/arm/boot/dts/allwinner/sun8i-s3-pinecube.dts",
-      "arch/arm/boot/dts/allwinner/sun8i-v3s.dtsi"
+      "arch/arm/boot/dts/allwinner/sun8i-s3-pinecube.dts"
      ],
      "status": {
       "where": "none"
      },
-     "subject": "arm:dts: sun8i-v3s/s3-pinecube enable sound codec"
+     "subject": "arm:dts: sun8i-s3-pinecube enable sound codec"
     },
     {
      "file": "patches.armbian/arm-dts-sun9i-a80-add-HDMI.patch",
@@ -28863,17 +28831,7 @@
      "status": {
       "where": "none"
      },
-     "subject": "drv: net: phy: Add Maxio MAE0621 PHY driver"
-    },
-    {
-     "file": "patches.armbian/drv-net-phy-maxio-honor-rgmii-delay-modes.patch",
-     "files": [
-      "drivers/net/phy/maxio.c"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] kickpi-k2b-v2: fix 1G Ethernet packet loss (RGMII delays)"
+     "subject": "[PATCH] drv: net: phy: Add Maxio MAE0621 PHY driver"
     },
     {
      "file": "patches.armbian/drv-net-stmmac-dwmac-sun8i-add-h616-internal-phy.patch",
