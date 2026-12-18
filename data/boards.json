@@ -975,7 +975,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-18T05:07:20+00:00",
+ "generated": "2026-12-18T17:07:57+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -1003,7 +1003,7 @@
    "v7.3"
   ],
   "latest_tag": "v7.3",
-  "armbian_build": "a79d3b7 2026-12-18",
+  "armbian_build": "89033b3 2026-12-18",
   "armbian_apt": "apt.armbian.com apt-noble-Packages.gz"
  },
  "levels": {
@@ -46668,14 +46668,14 @@
   ]
  },
  "patches_meta": {
-  "armbian": "a79d3b7",
+  "armbian": "89033b3",
   "openwrt": null,
   "release": "v7.3",
   "next": "next-20261217"
  },
  "openwrt_patches_meta": {
   "armbian": null,
-  "openwrt": "eab5d6e",
+  "openwrt": "5fb48b8",
   "release": "v7.3",
   "next": "next-20261217"
  },
@@ -65298,14 +65298,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-a64-pine64-plus",
     "boot": {
-     "PASS": 854,
+     "PASS": 867,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 113885,
-     "FAIL": 2844,
-     "INCONCLUSIVE": 66380
+     "PASS": 115173,
+     "FAIL": 2876,
+     "INCONCLUSIVE": 67204
     }
    }
   },
@@ -89617,7 +89617,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-axg-s400",
     "boot": {
-     "PASS": 39,
+     "PASS": 40,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -90145,14 +90145,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/bcm2711-rpi-4-b",
     "boot": {
-     "PASS": 3534,
+     "PASS": 3586,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 263101,
-     "FAIL": 19562,
-     "INCONCLUSIVE": 181578
+     "PASS": 275910,
+     "FAIL": 19769,
+     "INCONCLUSIVE": 186157
     }
    }
   },
@@ -96771,7 +96771,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12a-u200",
     "boot": {
-     "PASS": 39,
+     "PASS": 40,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -97232,7 +97232,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12a-x96-max",
     "boot": {
-     "PASS": 33,
+     "PASS": 35,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -98486,14 +98486,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12b-a311d-khadas-vim3",
     "boot": {
-     "PASS": 451,
+     "PASS": 481,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 6982,
+     "PASS": 7087,
      "FAIL": 2,
-     "INCONCLUSIVE": 601
+     "INCONCLUSIVE": 610
     }
    }
   },
@@ -115553,14 +115553,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-gxl-s905x-libretech-cc",
     "boot": {
-     "PASS": 105,
+     "PASS": 120,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 12560,
-     "FAIL": 427,
-     "INCONCLUSIVE": 5253
+     "PASS": 13960,
+     "FAIL": 459,
+     "INCONCLUSIVE": 6550
     }
    }
   },
@@ -124351,14 +124351,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-h5-libretech-all-h3-cc",
     "boot": {
-     "PASS": 843,
+     "PASS": 853,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 43776,
-     "FAIL": 1959,
-     "INCONCLUSIVE": 65719
+     "PASS": 44392,
+     "FAIL": 1971,
+     "INCONCLUSIVE": 66541
     }
    }
   },
@@ -135516,6 +135516,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: allwinner: h700: update the CPU OPPs",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-cpu-opp-update-the-h700-opps.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616-cpu-opp.dtsi"
+     ]
+    },
+    {
      "subject": "[PATCH 104/211] arm64: dts: allwinner: h616: Add display pipeline",
      "file": "0104-arm64-dts-allwinner-h616-Add-display-pipeline.patch",
      "dir": "archive/sun60iw2-7.3",
@@ -135855,6 +135869,20 @@
     {
      "subject": "arm64: dts: allwinner: h616: add the cpu-sleep idle state",
      "file": "patches.armbian/arm64-dts-sun50i-h616-add-cpu-idle-states.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: h616: add the lcd0 pin groups",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-add-the-lcd0-pin-groups.patch",
      "dir": "archive/sunxi-7.3",
      "status": {
       "where": "none"
@@ -136171,6 +136199,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: allwinner: h700: update the CPU OPPs",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-cpu-opp-update-the-h700-opps.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616-cpu-opp.dtsi"
+     ]
+    },
+    {
      "subject": "[PATCH 104/211] arm64: dts: allwinner: h616: Add display pipeline",
      "file": "0104-arm64-dts-allwinner-h616-Add-display-pipeline.patch",
      "dir": "archive/sun60iw2-7.3",
@@ -136510,6 +136552,20 @@
     {
      "subject": "arm64: dts: allwinner: h616: add the cpu-sleep idle state",
      "file": "patches.armbian/arm64-dts-sun50i-h616-add-cpu-idle-states.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: h616: add the lcd0 pin groups",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-add-the-lcd0-pin-groups.patch",
      "dir": "archive/sunxi-7.3",
      "status": {
       "where": "none"
@@ -136893,6 +136949,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: allwinner: h700: update the CPU OPPs",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-cpu-opp-update-the-h700-opps.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616-cpu-opp.dtsi"
+     ]
+    },
+    {
      "subject": "[PATCH 104/211] arm64: dts: allwinner: h616: Add display pipeline",
      "file": "0104-arm64-dts-allwinner-h616-Add-display-pipeline.patch",
      "dir": "archive/sun60iw2-7.3",
@@ -137232,6 +137302,20 @@
     {
      "subject": "arm64: dts: allwinner: h616: add the cpu-sleep idle state",
      "file": "patches.armbian/arm64-dts-sun50i-h616-add-cpu-idle-states.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: h616: add the lcd0 pin groups",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-add-the-lcd0-pin-groups.patch",
      "dir": "archive/sunxi-7.3",
      "status": {
       "where": "none"
@@ -137693,6 +137777,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: allwinner: h700: update the CPU OPPs",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-cpu-opp-update-the-h700-opps.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616-cpu-opp.dtsi"
+     ]
+    },
+    {
      "subject": "[PATCH 104/211] arm64: dts: allwinner: h616: Add display pipeline",
      "file": "0104-arm64-dts-allwinner-h616-Add-display-pipeline.patch",
      "dir": "archive/sun60iw2-7.3",
@@ -138032,6 +138130,20 @@
     {
      "subject": "arm64: dts: allwinner: h616: add the cpu-sleep idle state",
      "file": "patches.armbian/arm64-dts-sun50i-h616-add-cpu-idle-states.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: h616: add the lcd0 pin groups",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-add-the-lcd0-pin-groups.patch",
      "dir": "archive/sunxi-7.3",
      "status": {
       "where": "none"
@@ -138478,6 +138590,20 @@
      },
      "branches": [
       "current 6.18"
+     ],
+     "files": [
+      "allwinner/sun50i-h616-cpu-opp.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: h700: update the CPU OPPs",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-cpu-opp-update-the-h700-opps.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
      ],
      "files": [
       "allwinner/sun50i-h616-cpu-opp.dtsi"
@@ -139148,6 +139274,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: allwinner: h616: add the lcd0 pin groups",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-add-the-lcd0-pin-groups.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: allwinner: sun50i-h616: Add video engine",
      "file": "patches.armbian/arm64-dts-sun50i-h616-add-video-engine.patch",
      "dir": "archive/sunxi-7.3",
@@ -139576,6 +139716,20 @@
      },
      "branches": [
       "current 6.18"
+     ],
+     "files": [
+      "allwinner/sun50i-h616-cpu-opp.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: h700: update the CPU OPPs",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-cpu-opp-update-the-h700-opps.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
      ],
      "files": [
       "allwinner/sun50i-h616-cpu-opp.dtsi"
@@ -140080,6 +140234,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: allwinner: h616: add the lcd0 pin groups",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-add-the-lcd0-pin-groups.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: allwinner: sun50i-h616: Add video engine",
      "file": "patches.armbian/arm64-dts-sun50i-h616-add-video-engine.patch",
      "dir": "archive/sunxi-7.3",
@@ -140491,6 +140659,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: allwinner: h700: update the CPU OPPs",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-cpu-opp-update-the-h700-opps.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616-cpu-opp.dtsi"
+     ]
+    },
+    {
      "subject": "[PATCH 104/211] arm64: dts: allwinner: h616: Add display pipeline",
      "file": "0104-arm64-dts-allwinner-h616-Add-display-pipeline.patch",
      "dir": "archive/sun60iw2-7.3",
@@ -140830,6 +141012,20 @@
     {
      "subject": "arm64: dts: allwinner: h616: add the cpu-sleep idle state",
      "file": "patches.armbian/arm64-dts-sun50i-h616-add-cpu-idle-states.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: h616: add the lcd0 pin groups",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-add-the-lcd0-pin-groups.patch",
      "dir": "archive/sunxi-7.3",
      "status": {
       "where": "none"
@@ -141277,6 +141473,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: allwinner: h700: update the CPU OPPs",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-cpu-opp-update-the-h700-opps.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616-cpu-opp.dtsi"
+     ]
+    },
+    {
      "subject": "[PATCH 104/211] arm64: dts: allwinner: h616: Add display pipeline",
      "file": "0104-arm64-dts-allwinner-h616-Add-display-pipeline.patch",
      "dir": "archive/sun60iw2-7.3",
@@ -141616,6 +141826,20 @@
     {
      "subject": "arm64: dts: allwinner: h616: add the cpu-sleep idle state",
      "file": "patches.armbian/arm64-dts-sun50i-h616-add-cpu-idle-states.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: h616: add the lcd0 pin groups",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-add-the-lcd0-pin-groups.patch",
      "dir": "archive/sunxi-7.3",
      "status": {
       "where": "none"
@@ -142117,6 +142341,20 @@
      },
      "branches": [
       "current 6.18"
+     ],
+     "files": [
+      "allwinner/sun50i-h616-cpu-opp.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: h700: update the CPU OPPs",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-cpu-opp-update-the-h700-opps.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
      ],
      "files": [
       "allwinner/sun50i-h616-cpu-opp.dtsi"
@@ -142651,6 +142889,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: allwinner: h616: add the lcd0 pin groups",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-add-the-lcd0-pin-groups.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: allwinner: sun50i-h616: Add video engine",
      "file": "patches.armbian/arm64-dts-sun50i-h616-add-video-engine.patch",
      "dir": "archive/sunxi-7.3",
@@ -143057,6 +143309,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: allwinner: h700: update the CPU OPPs",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-cpu-opp-update-the-h700-opps.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616-cpu-opp.dtsi"
+     ]
+    },
+    {
      "subject": "[PATCH 104/211] arm64: dts: allwinner: h616: Add display pipeline",
      "file": "0104-arm64-dts-allwinner-h616-Add-display-pipeline.patch",
      "dir": "archive/sun60iw2-7.3",
@@ -143396,6 +143662,20 @@
     {
      "subject": "arm64: dts: allwinner: h616: add the cpu-sleep idle state",
      "file": "patches.armbian/arm64-dts-sun50i-h616-add-cpu-idle-states.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: h616: add the lcd0 pin groups",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-add-the-lcd0-pin-groups.patch",
      "dir": "archive/sunxi-7.3",
      "status": {
       "where": "none"
@@ -143806,6 +144086,20 @@
      ]
     },
     {
+     "subject": "arm64: dts: allwinner: h700: update the CPU OPPs",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-cpu-opp-update-the-h700-opps.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616-cpu-opp.dtsi"
+     ]
+    },
+    {
      "subject": "[PATCH 104/211] arm64: dts: allwinner: h616: Add display pipeline",
      "file": "0104-arm64-dts-allwinner-h616-Add-display-pipeline.patch",
      "dir": "archive/sun60iw2-7.3",
@@ -144145,6 +144439,20 @@
     {
      "subject": "arm64: dts: allwinner: h616: add the cpu-sleep idle state",
      "file": "patches.armbian/arm64-dts-sun50i-h616-add-cpu-idle-states.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.3"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: h616: add the lcd0 pin groups",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-add-the-lcd0-pin-groups.patch",
      "dir": "archive/sunxi-7.3",
      "status": {
       "where": "none"
@@ -151341,7 +151649,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mm-innocomm-wb15-evk",
     "boot": {
-     "PASS": 812,
+     "PASS": 821,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -176179,14 +176487,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-evk",
     "boot": {
-     "PASS": 106,
+     "PASS": 117,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 33732,
-     "FAIL": 1553,
-     "INCONCLUSIVE": 15209
+     "PASS": 36125,
+     "FAIL": 1635,
+     "INCONCLUSIVE": 16248
     }
    }
   },
@@ -187314,7 +187622,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-tqma8mpql-mba8mpxl",
     "boot": {
-     "PASS": 866,
+     "PASS": 871,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -192819,14 +193127,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-verdin-nonwifi-dahlia",
     "boot": {
-     "PASS": 31,
+     "PASS": 42,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 8915,
-     "FAIL": 332,
-     "INCONCLUSIVE": 4024
+     "PASS": 9627,
+     "FAIL": 378,
+     "INCONCLUSIVE": 4880
     }
    }
   },
@@ -215966,7 +216274,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx93-11x11-frdm",
     "boot": {
-     "PASS": 411,
+     "PASS": 422,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -270650,14 +270958,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8390-genio-700-evk",
     "boot": {
-     "PASS": 188,
+     "PASS": 212,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 28047,
-     "FAIL": 117,
-     "INCONCLUSIVE": 2209
+     "PASS": 29069,
+     "FAIL": 143,
+     "INCONCLUSIVE": 2383
     }
    }
   },
@@ -271980,14 +272288,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8395-genio-1200-evk",
     "boot": {
-     "PASS": 45,
+     "PASS": 60,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 28048,
-     "FAIL": 118,
-     "INCONCLUSIVE": 2248
+     "PASS": 29053,
+     "FAIL": 158,
+     "INCONCLUSIVE": 2433
     }
    }
   },
@@ -280178,14 +280486,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs6490-rb3gen2",
     "boot": {
-     "PASS": 192,
+     "PASS": 195,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 122659,
-     "FAIL": 11985,
-     "INCONCLUSIVE": 51093
+     "PASS": 122982,
+     "FAIL": 12015,
+     "INCONCLUSIVE": 51108
     }
    }
   },
@@ -283385,14 +283693,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs8300-ride",
     "boot": {
-     "PASS": 88,
+     "PASS": 91,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 6691,
-     "FAIL": 534,
-     "INCONCLUSIVE": 3397
+     "PASS": 7775,
+     "FAIL": 630,
+     "INCONCLUSIVE": 3895
     }
    }
   },
@@ -312001,14 +312309,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
     "boot": {
-     "PASS": 631,
+     "PASS": 660,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 26398,
+     "PASS": 26841,
      "FAIL": 13,
-     "INCONCLUSIVE": 2167
+     "INCONCLUSIVE": 2202
     }
    }
   },
@@ -358112,7 +358420,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3568-rock3a",
     "boot": {
-     "PASS": 871,
+     "PASS": 882,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -369493,14 +369801,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1738,
+     "PASS": 1760,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 25727,
+     "PASS": 26132,
      "FAIL": 0,
-     "INCONCLUSIVE": 1725
+     "INCONCLUSIVE": 1752
     }
    }
   },
@@ -397876,14 +398184,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
     "boot": {
-     "PASS": 2042,
+     "PASS": 2064,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 29009,
+     "PASS": 29468,
      "FAIL": 0,
-     "INCONCLUSIVE": 1946
+     "INCONCLUSIVE": 1976
     }
    }
   },
@@ -432147,14 +432455,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/lemans-evk",
     "boot": {
-     "PASS": 204,
+     "PASS": 207,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 107889,
-     "FAIL": 13315,
-     "INCONCLUSIVE": 54289
+     "PASS": 108742,
+     "FAIL": 13396,
+     "INCONCLUSIVE": 54731
     }
    }
   },
@@ -432553,14 +432861,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs9100-ride",
     "boot": {
-     "PASS": 173,
+     "PASS": 175,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 99764,
-     "FAIL": 12474,
-     "INCONCLUSIVE": 45047
+     "PASS": 100900,
+     "FAIL": 12558,
+     "INCONCLUSIVE": 45855
     }
    }
   },
@@ -439376,7 +439684,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-sm1-khadas-vim3l",
     "boot": {
-     "PASS": 33,
+     "PASS": 35,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -441238,6 +441546,21 @@
       "speed": null
      }
     ]
+   },
+   "kernelci": {
+    "platform": "meson-sm1-s905d3-libretech-cc",
+    "days": 30,
+    "url": "https://dashboard.kernelci.org/hardware/meson-sm1-s905d3-libretech-cc",
+    "boot": {
+     "PASS": 0,
+     "FAIL": 0,
+     "INCONCLUSIVE": 0
+    },
+    "tests": {
+     "PASS": 1,
+     "FAIL": 5,
+     "INCONCLUSIVE": 0
+    }
    }
   },
   {
@@ -441695,7 +442018,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-sm1-sei610",
     "boot": {
-     "PASS": 33,
+     "PASS": 35,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -443306,14 +443629,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs615-ride",
     "boot": {
-     "PASS": 189,
+     "PASS": 195,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 111210,
-     "FAIL": 9277,
-     "INCONCLUSIVE": 55266
+     "PASS": 114138,
+     "FAIL": 9456,
+     "INCONCLUSIVE": 56245
     }
    }
   },
@@ -445206,7 +445529,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sm8350-hdk",
     "boot": {
-     "PASS": 1247,
+     "PASS": 1265,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -457532,6 +457855,14 @@
      "armbian_version": "26.11.9",
      "kernel_major_minor": "6.18",
      "mainline_tag": "v6.18",
+     "vendor_kernel": false
+    },
+    "edge": {
+     "package": "linux-image-edge-sunxi64",
+     "kernel": "7.3.9",
+     "armbian_version": "26.11.9",
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
      "vendor_kernel": false
     }
    },

@@ -1,5 +1,5 @@
 {
- "armbian": "a79d3b7",
+ "armbian": "89033b3",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -4606,6 +4606,40 @@
      "subject": "compile .scr and install overlays in right path"
     },
     {
+     "file": "general-clk-meson-g12a-restore-cpu-clocks-after-firmware-suspend.patch",
+     "files": [
+      "drivers/clk/meson/g12a.c"
+     ],
+     "status": {
+      "date": "2026-12-17",
+      "latest": {
+       "date": "2026-12-17",
+       "id": 1246277,
+       "url": "https://patchwork.kernel.org/series/1246277/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-17",
+       "match": "same",
+       "name": "clk: meson: g12a: restore the CPU clocks after a firmware suspend",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261217-b4-g12a-cpu-clk-resume-v1-1-6a48319e3514@iav.lv",
+       "version": 1
+      },
+      "series": "clk: meson: g12a: restore the CPU clocks after a firmware suspend",
+      "state": "new",
+      "subject": "clk: meson: g12a: restore the CPU clocks after a firmware suspend",
+      "url": "https://lore.kernel.org/r/20261217-b4-g12a-cpu-clk-resume-v1-1-6a48319e3514@iav.lv",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "clk: meson: g12a: restore the CPU clocks after a firmware suspend"
+    },
+    {
      "file": "general-driver-tm16xx-v6.patch (3/7)",
      "files": [
       "drivers/auxdisplay/Kconfig",
@@ -5050,6 +5084,40 @@
       "where": "none"
      },
      "subject": "net: phylink: hand Wake-on-Lan to the PHY when it attaches"
+    },
+    {
+     "file": "general-serial-meson-restore-the-port-after-hibernation.patch",
+     "files": [
+      "drivers/tty/serial/meson_uart.c"
+     ],
+     "status": {
+      "date": "2026-12-18",
+      "latest": {
+       "date": "2026-12-18",
+       "id": 1247565,
+       "url": "https://patchwork.kernel.org/series/1247565/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-18",
+       "match": "same",
+       "name": "serial: meson: Restore the port after hibernation",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261218-b4-meson-uart-pm-v2-1-9ce0b456dc23@iav.lv",
+       "version": 2
+      },
+      "series": "[v2] serial: meson: Restore the port after hibernation",
+      "state": "new",
+      "subject": "serial: meson: Restore the port after hibernation",
+      "url": "https://lore.kernel.org/r/20261218-b4-meson-uart-pm-v2-1-9ce0b456dc23@iav.lv",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "serial: meson: Restore the port after hibernation"
     },
     {
      "file": "general-soc-0001-soc-amlogic-meson-gx-socinfo-move-common-code-to-hea.patch",
@@ -21625,6 +21693,16 @@
      "subject": "iio: adc: sun4i-gpadc: Don't busy-wait 100ms on every temperature read"
     },
     {
+     "file": "patches.armbian/drv-iio-adc-sun4i-gpadc-unregister-the-thermal-zone-with-the-IIO-device.patch",
+     "files": [
+      "drivers/iio/adc/sun4i-gpadc-iio.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "iio: adc: sun4i-gpadc: unregister the thermal zone with the IIO device"
+    },
+    {
      "file": "patches.armbian/drv-input-add-input-polldev-driver.patch",
      "files": [
       "drivers/input/Kconfig",
@@ -22293,6 +22371,20 @@
       "where": "none"
      },
      "subject": "Fix include uapi spi spidev module"
+    },
+    {
+     "file": "patches.armbian/drv-staging-media-sunxi-cedrus-A10-A20-refuse-buffers-outside-the-VE-window.patch",
+     "files": [
+      "drivers/staging/media/sunxi/cedrus/cedrus.c",
+      "drivers/staging/media/sunxi/cedrus/cedrus.h",
+      "drivers/staging/media/sunxi/cedrus/cedrus_enc_h264.c",
+      "drivers/staging/media/sunxi/cedrus/cedrus_hw.c",
+      "drivers/staging/media/sunxi/cedrus/cedrus_video.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "media: cedrus: A10/A20: refuse buffers outside the VE's 256 MB window"
     },
     {
      "file": "patches.armbian/drv-staging-media-sunxi-cedrus-a523-allow-cache-hints-on-capture-queue.patch",
@@ -28250,6 +28342,21 @@
      "subject": "drm/sun4i: Add pixel blend mode property to DE2/DE3 mixer planes"
     },
     {
+     "file": "patches.armbian/drm-sun4i-backend-expose-the-hardware-cursor-as-a-cursor-plane.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_backend.c",
+      "drivers/gpu/drm/sun4i/sun4i_backend.h",
+      "drivers/gpu/drm/sun4i/sun4i_crtc.c",
+      "drivers/gpu/drm/sun4i/sun4i_crtc.h",
+      "drivers/gpu/drm/sun4i/sun4i_layer.c",
+      "drivers/gpu/drm/sun4i/sun4i_layer.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "drm/sun4i: backend: expose the hardware cursor as a cursor plane"
+    },
+    {
      "file": "patches.armbian/drm-sun4i-backend-route-the-frontend-of-a-second-pipeline.patch",
      "files": [
       "drivers/gpu/drm/sun4i/sun4i_backend.c",
@@ -28382,6 +28489,16 @@
       "where": "none"
      },
      "subject": "sound:soc:sunxi: Provoke the early load of sun8i-codec-analog"
+    },
+    {
+     "file": "patches.armbian/drv-asoc-sunxi-sun4i-codec-add-the-amplifier-supply-and-suspend-handling.patch",
+     "files": [
+      "sound/soc/sunxi/sun4i-codec.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "ASoC: sun4i-codec: add the amplifier supply and suspend handling"
     },
     {
      "file": "patches.armbian/drv-asoc-sunxi-sun4i-codec-select-capture-source.patch",
@@ -28519,6 +28636,21 @@
      "subject": "drivers: devfreq: sun8i-a33-mbus: disable autorefresh"
     },
     {
+     "file": "patches.armbian/drv-drm-panel-add-generic-mipi-dsi-dpi-spi-panel-driver.patch",
+     "files": [
+      "drivers/gpu/drm/panel/Kconfig",
+      "drivers/gpu/drm/panel/Makefile",
+      "drivers/gpu/drm/panel/panel-mipi.c"
+     ],
+     "new": [
+      "drivers/gpu/drm/panel/panel-mipi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "drm/panel: add a generic MIPI-DSI/DPI panel driver"
+    },
+    {
      "file": "patches.armbian/drv-drm-panel-simple-add-olinuxino-lcd.patch",
      "files": [
       "drivers/gpu/drm/panel/panel-simple.c"
@@ -28527,6 +28659,26 @@
       "where": "none"
      },
      "subject": "drv:gpu:drm: panel-simple Add compability olinuxino lcd"
+    },
+    {
+     "file": "patches.armbian/drv-drm-sun4i-gate-the-display-pipeline-across-system-suspend.patch",
+     "files": [
+      "drivers/clk/sunxi-ng/ccu-sun8i-de2.c",
+      "drivers/gpu/drm/sun4i/sun4i_drv.c",
+      "drivers/gpu/drm/sun4i/sun4i_drv.h",
+      "drivers/gpu/drm/sun4i/sun4i_tcon.c",
+      "drivers/gpu/drm/sun4i/sun4i_tcon.h",
+      "drivers/gpu/drm/sun4i/sun55i_de.c",
+      "drivers/gpu/drm/sun4i/sun55i_de.h",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.c",
+      "drivers/gpu/drm/sun4i/sun8i_mixer.h",
+      "drivers/gpu/drm/sun4i/sun8i_tcon_top.h",
+      "drivers/gpu/drm/sun4i/sunxi_engine.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "drm/sun4i: gate the display pipeline across system suspend"
     },
     {
      "file": "patches.armbian/drv-drm-sun4i-hdmi-add-audio-support.patch",
@@ -28544,6 +28696,37 @@
       "where": "none"
      },
      "subject": "drv:gpu:drm:sun4i: Add HDMI audio support"
+    },
+    {
+     "file": "patches.armbian/drv-drm-sun4i-rgb-set-the-connector-type-to-dpi.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_rgb.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "drm/sun4i: expose the RGB connector as DPI"
+    },
+    {
+     "file": "patches.armbian/drv-drm-sun4i-rgb-set-the-panel-orientation-before-register.patch",
+     "files": [
+      "drivers/gpu/drm/panel/panel-mipi.c",
+      "drivers/gpu/drm/sun4i/sun4i_rgb.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "drm/sun4i: set the panel orientation before registering the connector"
+    },
+    {
+     "file": "patches.armbian/drv-drm-sun4i-tcon-top-keep-the-port-selection-across-suspend.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun8i_tcon_top.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "drm/sun4i: tcon-top: keep the port selection across system suspend"
     },
     {
      "file": "patches.armbian/drv-i2c-busses-mv64xxx-pin-runtime-pm.patch",
@@ -28566,6 +28749,43 @@
      "subject": "drv:iio:adc:axp20x_adc arm64:dts:axp803 hwmon enable thermal"
     },
     {
+     "file": "patches.armbian/drv-iio-adc-sun4i-gpadc-unregister-the-thermal-zone-with-the-IIO-device.patch",
+     "files": [
+      "drivers/iio/adc/sun4i-gpadc-iio.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "iio: adc: sun4i-gpadc: unregister the thermal zone with the IIO device"
+    },
+    {
+     "file": "patches.armbian/drv-input-add-input-polldev-driver.patch",
+     "files": [
+      "drivers/input/Kconfig",
+      "drivers/input/Makefile",
+      "drivers/input/input-polldev.c",
+      "include/linux/input-polldev.h"
+     ],
+     "new": [
+      "drivers/input/input-polldev.c",
+      "include/linux/input-polldev.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Input: add the input-polldev helper"
+    },
+    {
+     "file": "patches.armbian/drv-input-axp20x-pek-do-not-report-the-key-press-that-woke-the-system.patch",
+     "files": [
+      "drivers/input/misc/axp20x-pek.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Input: axp20x-pek: skip the press that woke the system"
+    },
+    {
      "file": "patches.armbian/drv-input-axp20x-pek-enable-wakeup-shutdown.patch",
      "files": [
       "drivers/input/misc/axp20x-pek.c"
@@ -28574,6 +28794,25 @@
       "where": "none"
      },
      "subject": "Input: axp20x-pek - allow wakeup after shutdown"
+    },
+    {
+     "file": "patches.armbian/drv-input-joystick-add-rocknix-singleadc-joypad-driver.patch",
+     "files": [
+      "drivers/input/joystick/Kconfig",
+      "drivers/input/joystick/Makefile",
+      "drivers/input/joystick/rocknix-singleadc/Makefile",
+      "drivers/input/joystick/rocknix-singleadc/rocknix-joypad.h",
+      "drivers/input/joystick/rocknix-singleadc/rocknix-singleadc-joypad.c"
+     ],
+     "new": [
+      "drivers/input/joystick/rocknix-singleadc/Makefile",
+      "drivers/input/joystick/rocknix-singleadc/rocknix-joypad.h",
+      "drivers/input/joystick/rocknix-singleadc/rocknix-singleadc-joypad.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Input: add the Rocknix single-ADC joypad driver"
     },
     {
      "file": "patches.armbian/drv-input-touchscreen-edt-ft5x06-retry-identify-after-bus-recovery.patch",
@@ -29067,6 +29306,16 @@
      "subject": "drv:phy: sun4i-usb: Allow reset line to be shared"
     },
     {
+     "file": "patches.armbian/drv-phy-sun4i-usb-fix-otg-host-mode.patch",
+     "files": [
+      "drivers/phy/allwinner/phy-sun4i-usb.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "phy: sun4i-usb: keep VBUS off after unbind and fix OTG role changes"
+    },
+    {
      "file": "patches.armbian/drv-pinctrl-sun50i-a64-disable-strict-mode.patch",
      "files": [
       "drivers/pinctrl/sunxi/pinctrl-sun50i-a64.c"
@@ -29085,6 +29334,26 @@
       "where": "none"
      },
      "subject": "drv:pinctrl:sunxi:pinctrl-sun50i-h6.c GPIO disable_strict_mode"
+    },
+    {
+     "file": "patches.armbian/drv-pinctrl-sun50i-h616-add-the-lcd0-io-disabled-function.patch",
+     "files": [
+      "drivers/pinctrl/sunxi/pinctrl-sun50i-h616.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "pinctrl: sunxi: add an lcd0 suspend state for the H616"
+    },
+    {
+     "file": "patches.armbian/drv-pwm-add-pwm_set_period.patch",
+     "files": [
+      "include/linux/pwm.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "pwm: add pwm_set_period()"
     },
     {
      "file": "patches.armbian/drv-pwm-sun50i-h616-add-pwm-driver.patch",
@@ -29184,6 +29453,20 @@
       "where": "none"
      },
      "subject": "Fix include uapi spi spidev module"
+    },
+    {
+     "file": "patches.armbian/drv-staging-media-sunxi-cedrus-A10-A20-refuse-buffers-outside-the-VE-window.patch",
+     "files": [
+      "drivers/staging/media/sunxi/cedrus/cedrus.c",
+      "drivers/staging/media/sunxi/cedrus/cedrus.h",
+      "drivers/staging/media/sunxi/cedrus/cedrus_enc_h264.c",
+      "drivers/staging/media/sunxi/cedrus/cedrus_hw.c",
+      "drivers/staging/media/sunxi/cedrus/cedrus_video.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "media: cedrus: A10/A20: refuse buffers outside the VE's 256 MB window"
     },
     {
      "file": "patches.armbian/drv-staging-media-sunxi-cedrus-H616-allow-cache-hints.patch",
@@ -29354,6 +29637,16 @@
      "subject": "media: cedrus: Don't require requests for all codecs"
     },
     {
+     "file": "patches.armbian/drv-staging-media-sunxi-cedrus-enable-H264-encoder-on-H3.patch",
+     "files": [
+      "drivers/staging/media/sunxi/cedrus/cedrus.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "media: cedrus: enable the H.264 encoder on the H3"
+    },
+    {
      "file": "patches.armbian/drv-staging-media-sunxi-cedrus-enable-JPEG-decoding-in-variants.patch",
      "files": [
       "drivers/staging/media/sunxi/cedrus/cedrus.c"
@@ -29400,6 +29693,18 @@
       "where": "none"
      },
      "subject": "media: cedrus: fix and complete the H.264 encoder"
+    },
+    {
+     "file": "patches.armbian/drv-staging-media-sunxi-cedrus-h264-enc-keep-reference-buffers-in-context.patch",
+     "files": [
+      "drivers/staging/media/sunxi/cedrus/cedrus.h",
+      "drivers/staging/media/sunxi/cedrus/cedrus_enc.h",
+      "drivers/staging/media/sunxi/cedrus/cedrus_enc_h264.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "media: cedrus: h264 enc: keep the reference buffers in the context"
     },
     {
      "file": "patches.armbian/drv-staging-media-sunxi-cedrus-jpeg-A10-A20-420-only.patch",

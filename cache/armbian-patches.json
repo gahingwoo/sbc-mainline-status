@@ -1,5 +1,5 @@
 {
- "armbian": "a79d3b7",
+ "armbian": "89033b3",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -10691,6 +10691,16 @@
      "subject": "arm64: dts: sun50i-h616: add pwm nodes support"
     },
     {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-add-the-lcd0-pin-groups.patch",
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: h616: add the lcd0 pin groups"
+    },
+    {
      "file": "patches.armbian/arm64-dts-sun50i-h616-add-video-engine.patch",
      "files": [
       "allwinner/sun50i-h616.dtsi"
@@ -10741,6 +10751,16 @@
       "where": "none"
      },
      "subject": "arm64: dts: sun50i-h616: Add BigTreeTech CB1 board support"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-cpu-opp-update-the-h700-opps.patch",
+     "files": [
+      "allwinner/sun50i-h616-cpu-opp.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: h700: update the CPU OPPs"
     },
     {
      "file": "patches.armbian/arm64-dts-sun50i-h616-h618-orangepi-vdd-sys-900mv-floor.patch",
