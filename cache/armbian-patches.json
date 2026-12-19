@@ -1,5 +1,5 @@
 {
- "armbian": "084dd5f",
+ "armbian": "b1522c4",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -3925,7 +3925,7 @@
      "status": {
       "where": "none"
      },
-     "subject": "[PATCH] arm64: dts: rockchip: use gameforce-joypad on GameForce Ace"
+     "subject": "[ARCHEOLOGY] Add support for GameForce Ace (RK3588S) (#11633)"
     },
     {
      "file": "board-h96-max-v58-01-rtc-alarm-irq.patch",
@@ -5576,12 +5576,12 @@
      "subject": "arm64: dts: rockchip: enable the NPU on rk3576-rock-4d"
     },
     {
-     "file": "rk3576-npu-v14.patch (13/14)",
+     "file": "rk3576-npu-v18.patch (7/7)",
      "files": [
       "rockchip/rk3576.dtsi"
      ],
      "status": {
-      "date": "2026-09-24",
+      "date": "2026-11-08",
       "latest": {
        "date": "2026-11-24",
        "id": 1220202,
@@ -5591,43 +5591,7 @@
       "match": "content",
       "now": {
        "date": "2026-11-24",
-       "match": "files",
-       "name": "arm64: dts: rockchip: add NPU (RKNN) nodes to rk3576",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/f1d20ec832e10a80dc813aa10697632e8024a685.1795478392.git.gahing@gahingwoo.com",
-       "version": 18
-      },
-      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
-      "state": "new",
-      "subject": "arm64: dts: rockchip: add NPU core domain clocks and resets to rk3576",
-      "url": "https://lore.kernel.org/r/20260924102135.92217-14-gahing@gahingwoo.com",
-      "version": 14,
-      "versions": [
-       14,
-       15,
-       16
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: rockchip: add NPU core domain clocks and resets to rk3576"
-    },
-    {
-     "file": "rk3576-npu-v14.patch (14/14)",
-     "files": [
-      "rockchip/rk3576.dtsi"
-     ],
-     "status": {
-      "date": "2026-09-24",
-      "latest": {
-       "date": "2026-11-24",
-       "id": 1220202,
-       "url": "https://patchwork.kernel.org/series/1220202/",
-       "version": 18
-      },
-      "match": "content",
-      "now": {
-       "date": "2026-11-24",
-       "match": "subject",
+       "match": "same",
        "name": "arm64: dts: rockchip: add NPU (RKNN) nodes to rk3576",
        "state": "new",
        "url": "https://lore.kernel.org/r/f1d20ec832e10a80dc813aa10697632e8024a685.1795478392.git.gahing@gahingwoo.com",
@@ -5636,11 +5600,12 @@
       "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
       "state": "new",
       "subject": "arm64: dts: rockchip: add NPU (RKNN) nodes to rk3576",
-      "url": "https://lore.kernel.org/r/20260924102135.92217-15-gahing@gahingwoo.com",
-      "version": 14,
+      "url": "https://lore.kernel.org/r/20261108065917.135194-16-gahing@gahingwoo.com",
+      "version": 16,
       "versions": [
-       14,
-       15
+       16,
+       17,
+       18
       ],
       "where": "list"
      },
@@ -6127,82 +6092,82 @@
      "subject": "arm64: dts: rockchip: Fix devices suspend freeze on RK3568/RK3566"
     },
     {
-     "file": "rocket-rk356x-06-arm64-dts-rockchip-rk356x-Add-the-NPU-and-its-IOMMU.patch",
+     "file": "rocket-rk356x-02-arm64-dts-rockchip-rk356x-Add-the-NPU-and-its-IOMMU.patch",
      "files": [
       "rockchip/rk356x-base.dtsi"
      ],
      "status": {
-      "date": "2026-06-13",
+      "date": "2026-12-17",
       "latest": {
-       "date": "2026-06-13",
-       "id": 1110990,
-       "url": "https://patchwork.kernel.org/series/1110990/",
-       "version": 4
+       "date": "2026-12-17",
+       "id": 1246088,
+       "url": "https://patchwork.kernel.org/series/1246088/",
+       "version": 8
       },
       "match": "content",
       "now": {
-       "date": "2026-06-13",
+       "date": "2026-12-17",
        "match": "same",
        "name": "arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU",
        "state": "new",
-       "url": "https://lore.kernel.org/r/20260613070116.438906-8-midgy971@gmail.com",
-       "version": 4
+       "url": "https://lore.kernel.org/r/20261217001735.3242899-3-midgy971@gmail.com",
+       "version": 8
       },
-      "series": "accel: rocket: Add RK3568 NPU support",
+      "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
       "state": "new",
       "subject": "arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU",
-      "url": "https://lore.kernel.org/r/20260613070116.438906-8-midgy971@gmail.com",
-      "version": 4,
+      "url": "https://lore.kernel.org/r/20261217001735.3242899-3-midgy971@gmail.com",
+      "version": 8,
       "versions": [
-       4
+       8
       ],
       "where": "list"
      },
-     "subject": "[PATCH] arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU"
+     "subject": "arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU"
     },
     {
-     "file": "rocket-rk356x-07-arm64-dts-rockchip-rk3568-rock-3b-Enable-the-NPU.patch",
+     "file": "rocket-rk356x-03-arm64-dts-rockchip-rk3568-rock-3b-Enable-the-NPU.patch",
      "files": [
       "rockchip/rk3568-rock-3b.dts"
      ],
      "status": {
-      "date": "2026-06-13",
+      "date": "2026-12-17",
       "latest": {
-       "date": "2026-06-13",
-       "id": 1110990,
-       "url": "https://patchwork.kernel.org/series/1110990/",
-       "version": 4
+       "date": "2026-12-17",
+       "id": 1246088,
+       "url": "https://patchwork.kernel.org/series/1246088/",
+       "version": 8
       },
       "match": "content",
       "now": {
-       "date": "2026-06-13",
+       "date": "2026-12-17",
        "match": "same",
        "name": "arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU",
        "state": "new",
-       "url": "https://lore.kernel.org/r/20260613070116.438906-9-midgy971@gmail.com",
-       "version": 4
+       "url": "https://lore.kernel.org/r/20261217001735.3242899-4-midgy971@gmail.com",
+       "version": 8
       },
-      "series": "accel: rocket: Add RK3568 NPU support",
+      "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
       "state": "new",
       "subject": "arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU",
-      "url": "https://lore.kernel.org/r/20260613070116.438906-9-midgy971@gmail.com",
-      "version": 4,
+      "url": "https://lore.kernel.org/r/20261217001735.3242899-4-midgy971@gmail.com",
+      "version": 8,
       "versions": [
-       4
+       8
       ],
       "where": "list"
      },
-     "subject": "[PATCH] arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU"
+     "subject": "arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU"
     },
     {
-     "file": "rocket-rk356x-12-arm64-dts-rockchip-rk356x-Use-the-RK3568-IOMMU-compa.patch",
+     "file": "rocket-rk356x-04-arm64-dts-rockchip-rk356x-Use-the-RK3568-IOMMU-compa.patch",
      "files": [
       "rockchip/rk356x-base.dtsi"
      ],
      "status": {
       "where": "none"
      },
-     "subject": "[PATCH 12/12] arm64: dts: rockchip: rk356x: Use the RK3568 IOMMU compatible for the NPU MMU"
+     "subject": "arm64: dts: rockchip: rk356x: Use the RK3568 IOMMU compatible for the NPU MMU"
     }
    ],
    "vendor": "rockchip"

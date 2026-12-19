@@ -1259,7 +1259,7 @@
  },
  "131:": {
   "asked": "2026-12-19",
-  "hash": "9bf3680d8a06b1902f1512d7c75410e7b36c4c01",
+  "hash": "0340bf4539cbf58201a20fa1d31dd16f7254ba94",
   "hit": null
  },
  "131:=?utf-8?q?tm16xx=20driver=20from=20jean-fran=c3=a7ois=20l?= =?utf-8?q?essard=20rebase=20upon=206.19?=": {
@@ -1267,9 +1267,41 @@
   "hash": "a484180d6e2ff4dfc99021d5e4f2296a317bd4d7",
   "hit": null
  },
+ "131:accel/rocket: add a get_param ioctl for the hardware version": {
+  "asked": "2026-12-19",
+  "hash": "eb31a5aea90572ba09b9d609c9548a5beb01f3b5",
+  "hit": {
+   "date": "2026-11-24",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-24",
+    "id": 1220202,
+    "url": "https://patchwork.kernel.org/series/1220202/",
+    "version": 18
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-24",
+    "dts": null,
+    "match": "same",
+    "name": "accel/rocket: add a GET_PARAM ioctl for the hardware version",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/cbb77a43deedadb6667a84bd1c57030cf1c9ce74.1795478392.git.gahing@gahingwoo.com",
+    "version": 18
+   },
+   "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+   "state": "new",
+   "subject": "accel/rocket: add a GET_PARAM ioctl for the hardware version",
+   "url": "https://lore.kernel.org/r/cbb77a43deedadb6667a84bd1c57030cf1c9ce74.1795478392.git.gahing@gahingwoo.com",
+   "version": 18,
+   "versions": [
+    18
+   ]
+  }
+ },
  "131:accel/rocket: add devfreq support": {
-  "asked": "2026-12-17",
-  "hash": "61b77b30d825839693a6dfabdb47e4bd730f9671",
+  "asked": "2026-12-19",
+  "hash": "d071ef98b9224ebfe94bee881967434a4680ba45",
   "hit": {
    "date": "2026-09-22",
    "dts": null,
@@ -1300,8 +1332,8 @@
   }
  },
  "131:accel/rocket: add rk3576 npu (rknn) support": {
-  "asked": "2026-12-14",
-  "hash": "29f01808bfe2c94e5b2219cfa831fce01632928d",
+  "asked": "2026-12-19",
+  "hash": "0ce81750451b6f30f681ed17a96acb6c7ae2b96f",
   "hit": {
    "date": "2026-11-24",
    "dts": null,
@@ -1332,10 +1364,10 @@
   }
  },
  "131:accel/rocket: factor the completion tail out of the irq handler": {
-  "asked": "2026-12-17",
-  "hash": "1012fc5269eb30410245c1d744bc08ed1973576b",
+  "asked": "2026-12-19",
+  "hash": "c924f84143178ba6826d7ab4bf12aa92ea7c5de7",
   "hit": {
-   "date": "2026-08-17",
+   "date": "2026-11-24",
    "dts": null,
    "latest": {
     "date": "2026-11-24",
@@ -1347,7 +1379,7 @@
    "now": {
     "date": "2026-11-24",
     "dts": null,
-    "match": "subject",
+    "match": "same",
     "name": "accel/rocket: factor the completion tail out of the IRQ handler",
     "state": "new",
     "url": "https://lore.kernel.org/r/ae95aed747f543e38e49c3d07fd7fa50382ae803.1795478392.git.gahing@gahingwoo.com",
@@ -1356,17 +1388,10 @@
    "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
    "state": "new",
    "subject": "accel/rocket: factor the completion tail out of the IRQ handler",
-   "url": "https://lore.kernel.org/r/20260817113603.1436067-4-gahing@gahingwoo.com",
-   "version": 8,
+   "url": "https://lore.kernel.org/r/ae95aed747f543e38e49c3d07fd7fa50382ae803.1795478392.git.gahing@gahingwoo.com",
+   "version": 18,
    "versions": [
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15
+    18
    ]
   }
  },
@@ -1403,8 +1428,8 @@
   }
  },
  "131:accel/rocket: keep core slots stable across unbind and rebind": {
-  "asked": "2026-12-17",
-  "hash": "3d179c6ac474a61d6b107df268d8ed051f23794f",
+  "asked": "2026-12-19",
+  "hash": "a0942888a75bbbde421f583a31a5d72259715019",
   "hit": {
    "date": "2026-09-22",
    "dts": null,
@@ -1576,8 +1601,8 @@
   }
  },
  "131:accel/rocket: restore the npu clock boot rate before powering the cores down": {
-  "asked": "2026-12-17",
-  "hash": "a9b393daedc002a1dd090f27ee51181e84829f86",
+  "asked": "2026-12-19",
+  "hash": "70a3776f67346e139973d713c80c06ee68021272",
   "hit": {
    "date": "2026-09-22",
    "dts": null,
@@ -1681,6 +1706,38 @@
    ]
   }
  },
+ "131:accel/rocket: take the core clocks and resets from the devicetree": {
+  "asked": "2026-12-19",
+  "hash": "6e532c085c5287482205e9f5d2cb72106ec917bf",
+  "hit": {
+   "date": "2026-11-24",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-24",
+    "id": 1220202,
+    "url": "https://patchwork.kernel.org/series/1220202/",
+    "version": 18
+   },
+   "match": "subject",
+   "now": {
+    "date": "2026-11-24",
+    "dts": null,
+    "match": "same",
+    "name": "accel/rocket: take the core clocks and resets from the devicetree",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/82329b6681958350294846c830598ebde29b874a.1795478392.git.gahing@gahingwoo.com",
+    "version": 18
+   },
+   "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+   "state": "new",
+   "subject": "accel/rocket: take the core clocks and resets from the devicetree",
+   "url": "https://lore.kernel.org/r/82329b6681958350294846c830598ebde29b874a.1795478392.git.gahing@gahingwoo.com",
+   "version": 18,
+   "versions": [
+    18
+   ]
+  }
+ },
  "131:accel/rocket: wait for a running irq handler before resetting a core": {
   "asked": "2026-12-17",
   "hash": "679484fa9d1f110c265cea9fa02b8bed92c8e680",
@@ -1715,34 +1772,34 @@
   }
  },
  "131:accel: rocket: add rk3568 soc support": {
-  "asked": "2026-12-15",
-  "hash": "38e1ef9a62735457f05a98b030a3e0c83a064eb8",
+  "asked": "2026-12-19",
+  "hash": "3976ae78d2bbae376e567043baa10265610df224",
   "hit": {
-   "date": "2026-06-13",
+   "date": "2026-12-17",
    "dts": null,
    "latest": {
-    "date": "2026-06-13",
-    "id": 1110990,
-    "url": "https://patchwork.kernel.org/series/1110990/",
-    "version": 4
+    "date": "2026-12-17",
+    "id": 1246088,
+    "url": "https://patchwork.kernel.org/series/1246088/",
+    "version": 8
    },
    "match": "subject",
    "now": {
-    "date": "2026-06-13",
+    "date": "2026-12-17",
     "dts": null,
     "match": "same",
     "name": "accel: rocket: Add RK3568 SoC support",
     "state": "new",
-    "url": "https://lore.kernel.org/r/20260613070116.438906-4-midgy971@gmail.com",
-    "version": 4
+    "url": "https://lore.kernel.org/r/20261217001735.3242899-8-midgy971@gmail.com",
+    "version": 8
    },
-   "series": "accel: rocket: Add RK3568 NPU support",
+   "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
    "state": "new",
    "subject": "accel: rocket: Add RK3568 SoC support",
-   "url": "https://lore.kernel.org/r/20260613070116.438906-4-midgy971@gmail.com",
-   "version": 4,
+   "url": "https://lore.kernel.org/r/20261217001735.3242899-8-midgy971@gmail.com",
+   "version": 8,
    "versions": [
-    4
+    8
    ]
   }
  },
@@ -1752,34 +1809,66 @@
   "hit": null
  },
  "131:accel: rocket: count the rk3568 command stream in single entries": {
-  "asked": "2026-12-15",
-  "hash": "65b91b6c22c53b0096d8b33f989198799e0a484d",
+  "asked": "2026-12-19",
+  "hash": "ed0bc1b2965078d06978173227ac329b1e0946f6",
   "hit": {
-   "date": "2026-12-14",
+   "date": "2026-12-17",
    "dts": null,
    "latest": {
-    "date": "2026-12-14",
-    "id": 1242550,
-    "url": "https://patchwork.kernel.org/series/1242550/",
-    "version": 1
+    "date": "2026-12-17",
+    "id": 1246088,
+    "url": "https://patchwork.kernel.org/series/1246088/",
+    "version": 8
    },
-   "match": "content",
+   "match": "subject",
    "now": {
-    "date": "2026-12-14",
+    "date": "2026-12-17",
     "dts": null,
     "match": "same",
     "name": "accel: rocket: Count the RK3568 command stream in single entries",
     "state": "new",
-    "url": "https://lore.kernel.org/r/20261214064554.3678160-1-gahing@gahingwoo.com",
-    "version": 1
+    "url": "https://lore.kernel.org/r/20261217001735.3242899-11-midgy971@gmail.com",
+    "version": 8
    },
-   "series": "[RFC,1/2] accel: rocket: Count the RK3568 command stream in single entries",
+   "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
    "state": "new",
    "subject": "accel: rocket: Count the RK3568 command stream in single entries",
-   "url": "https://lore.kernel.org/r/20261214064554.3678160-1-gahing@gahingwoo.com",
-   "version": 1,
+   "url": "https://lore.kernel.org/r/20261217001735.3242899-11-midgy971@gmail.com",
+   "version": 8,
    "versions": [
-    1
+    8
+   ]
+  }
+ },
+ "131:accel: rocket: derive dma width and core count from match data": {
+  "asked": "2026-12-19",
+  "hash": "502e98d69b1b88bec1bce7b8b6f52b4491790ec2",
+  "hit": {
+   "date": "2026-12-17",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-17",
+    "id": 1246088,
+    "url": "https://patchwork.kernel.org/series/1246088/",
+    "version": 8
+   },
+   "match": "subject",
+   "now": {
+    "date": "2026-12-17",
+    "dts": null,
+    "match": "same",
+    "name": "accel: rocket: Derive DMA width and core count from match data",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
+    "version": 8
+   },
+   "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+   "state": "new",
+   "subject": "accel: rocket: Derive DMA width and core count from match data",
+   "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
+   "version": 8,
+   "versions": [
+    8
    ]
   }
  },
@@ -1816,105 +1905,164 @@
   }
  },
  "131:accel: rocket: introduce per-soc rocket_soc_data": {
-  "asked": "2026-12-15",
-  "hash": "b05687a5d96c1dbf1f898185d131926a70a7d641",
+  "asked": "2026-12-19",
+  "hash": "b2c738777d370681a6c9b0ac4c6e05c2dc18b101",
   "hit": {
-   "date": "2026-06-13",
+   "date": "2026-12-17",
    "dts": null,
    "latest": {
-    "date": "2026-06-13",
-    "id": 1110990,
-    "url": "https://patchwork.kernel.org/series/1110990/",
-    "version": 4
+    "date": "2026-12-17",
+    "id": 1246088,
+    "url": "https://patchwork.kernel.org/series/1246088/",
+    "version": 8
    },
    "match": "subject",
    "now": {
-    "date": "2026-06-13",
+    "date": "2026-12-17",
     "dts": null,
     "match": "same",
     "name": "accel: rocket: Introduce per-SoC rocket_soc_data",
     "state": "new",
-    "url": "https://lore.kernel.org/r/20260613070116.438906-2-midgy971@gmail.com",
-    "version": 4
+    "url": "https://lore.kernel.org/r/20261217001735.3242899-6-midgy971@gmail.com",
+    "version": 8
    },
-   "series": "accel: rocket: Add RK3568 NPU support",
+   "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
    "state": "new",
    "subject": "accel: rocket: Introduce per-SoC rocket_soc_data",
-   "url": "https://lore.kernel.org/r/20260613070116.438906-2-midgy971@gmail.com",
-   "version": 4,
+   "url": "https://lore.kernel.org/r/20261217001735.3242899-6-midgy971@gmail.com",
+   "version": 8,
    "versions": [
-    4
+    8
+   ]
+  }
+ },
+ "131:accel: rocket: keep gem buffer pages below 4 gib on 32-bit npu socs": {
+  "asked": "2026-12-19",
+  "hash": "31ab1943324d16227fbbaa2ca0f9b31c8ca1ebd2",
+  "hit": {
+   "date": "2026-12-17",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-17",
+    "id": 1246088,
+    "url": "https://patchwork.kernel.org/series/1246088/",
+    "version": 8
+   },
+   "match": "subject",
+   "now": {
+    "date": "2026-12-17",
+    "dts": null,
+    "match": "same",
+    "name": "accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261217001735.3242899-12-midgy971@gmail.com",
+    "version": 8
+   },
+   "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+   "state": "new",
+   "subject": "accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs",
+   "url": "https://lore.kernel.org/r/20261217001735.3242899-12-midgy971@gmail.com",
+   "version": 8,
+   "versions": [
+    8
    ]
   }
  },
  "131:accel: rocket: keep the iommu domain attached across jobs": {
-  "asked": "2026-12-15",
-  "hash": "71a76563748345a10bb974153cfca7a146acda61",
+  "asked": "2026-12-19",
+  "hash": "b07f5973bad982df4e840c4d04697045f9205443",
   "hit": {
-   "date": "2026-06-13",
+   "date": "2026-12-17",
    "dts": null,
    "latest": {
-    "date": "2026-06-13",
-    "id": 1110990,
-    "url": "https://patchwork.kernel.org/series/1110990/",
-    "version": 4
+    "date": "2026-12-17",
+    "id": 1246088,
+    "url": "https://patchwork.kernel.org/series/1246088/",
+    "version": 8
    },
    "match": "subject",
    "now": {
-    "date": "2026-06-13",
+    "date": "2026-12-17",
     "dts": null,
     "match": "same",
     "name": "accel: rocket: Keep the IOMMU domain attached across jobs",
     "state": "new",
-    "url": "https://lore.kernel.org/r/20260613070116.438906-6-midgy971@gmail.com",
-    "version": 4
+    "url": "https://lore.kernel.org/r/20261217001735.3242899-10-midgy971@gmail.com",
+    "version": 8
    },
-   "series": "accel: rocket: Add RK3568 NPU support",
+   "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
    "state": "new",
    "subject": "accel: rocket: Keep the IOMMU domain attached across jobs",
-   "url": "https://lore.kernel.org/r/20260613070116.438906-6-midgy971@gmail.com",
-   "version": 4,
+   "url": "https://lore.kernel.org/r/20261217001735.3242899-10-midgy971@gmail.com",
+   "version": 8,
    "versions": [
-    4
+    8
    ]
   }
  },
  "131:accel: rocket: reset the npu before detaching the iommu on timeout": {
-  "asked": "2026-12-15",
-  "hash": "bef9811ed5ca76f52ba63db0512f66ca6675a935",
+  "asked": "2026-12-19",
+  "hash": "969247629e6b7d6b752447d4fe01a7b279a8ba30",
   "hit": {
-   "date": "2026-06-13",
+   "date": "2026-12-17",
    "dts": null,
    "latest": {
-    "date": "2026-06-13",
-    "id": 1110990,
-    "url": "https://patchwork.kernel.org/series/1110990/",
-    "version": 4
+    "date": "2026-12-17",
+    "id": 1246088,
+    "url": "https://patchwork.kernel.org/series/1246088/",
+    "version": 8
    },
    "match": "subject",
    "now": {
-    "date": "2026-06-13",
+    "date": "2026-12-17",
     "dts": null,
     "match": "same",
     "name": "accel: rocket: Reset the NPU before detaching the IOMMU on timeout",
     "state": "new",
-    "url": "https://lore.kernel.org/r/20260613070116.438906-5-midgy971@gmail.com",
-    "version": 4
+    "url": "https://lore.kernel.org/r/20261217001735.3242899-9-midgy971@gmail.com",
+    "version": 8
    },
-   "series": "accel: rocket: Add RK3568 NPU support",
+   "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
    "state": "new",
    "subject": "accel: rocket: Reset the NPU before detaching the IOMMU on timeout",
-   "url": "https://lore.kernel.org/r/20260613070116.438906-5-midgy971@gmail.com",
-   "version": 4,
+   "url": "https://lore.kernel.org/r/20261217001735.3242899-9-midgy971@gmail.com",
+   "version": 8,
    "versions": [
-    4
+    8
    ]
   }
  },
  "131:accel: rocket: return the error when a job of a submit fails": {
-  "asked": "2026-12-15",
-  "hash": "e1ca38c32f3f3435e745cb6a1d00d33aac1f2f44",
-  "hit": null
+  "asked": "2026-12-19",
+  "hash": "542acf3bed5361fa83ae57388192167090f25dab",
+  "hit": {
+   "date": "2026-12-17",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-17",
+    "id": 1246088,
+    "url": "https://patchwork.kernel.org/series/1246088/",
+    "version": 8
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-17",
+    "dts": null,
+    "match": "same",
+    "name": "accel: rocket: Return the error when a job of a submit fails",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261217001735.3242899-13-midgy971@gmail.com",
+    "version": 8
+   },
+   "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+   "state": "new",
+   "subject": "accel: rocket: Return the error when a job of a submit fails",
+   "url": "https://lore.kernel.org/r/20261217001735.3242899-13-midgy971@gmail.com",
+   "version": 8,
+   "versions": [
+    8
+   ]
+  }
  },
  "131:add better strength on sdcard and put back previous speed setting": {
   "asked": "2026-12-16",
@@ -1989,6 +2137,11 @@
  "131:add some missing nodes in rk3308-rock-so device tree": {
   "asked": "2026-12-16",
   "hash": "e4c450b82f056326cd5a6f049cab64d044f20641",
+  "hit": null
+ },
+ "131:add support for gameforce ace (rk3588s) (#11633)": {
+  "asked": "2026-12-19",
+  "hash": "b1a8ed0806583eadc734528a58e5cea716225c65",
   "hit": null
  },
  "131:adding fan support for nanopc t6 & lts": {
@@ -2663,12 +2816,12 @@
   }
  },
  "131:arm64: dts: rockchip: add npu (rknn) nodes to rk3576": {
-  "asked": "2026-12-16",
-  "hash": "69aac8d1a6fa590f29e324686f5cf88a7f59e2aa",
+  "asked": "2026-12-19",
+  "hash": "d5cdda3f22ffbf79904dae45b9b27eedd7807e47",
   "hit": {
-   "date": "2026-09-24",
+   "date": "2026-11-08",
    "dts": {
-    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\nindex 26aaf4320..e9cd11b58 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n@@ -1042,7 +1042,7 @@ power: power-controller {\n \t\t\t\t#address-cells = <1>;\n \t\t\t\t#size-cells = <0>;\n \n-\t\t\t\tpower-domain@RK3576_PD_NPU {\n+\t\t\t\tpd_npu: power-domain@RK3576_PD_NPU {\n \t\t\t\t\treg = <RK3576_PD_NPU>;\n \t\t\t\t\t#power-domain-cells = <1>;\n \t\t\t\t\t#address-cells = <1>;\n@@ -1269,6 +1269,78 @@ power-domain@RK3576_PD_VO1 {\n \t\t\t};\n \t\t};\n \n+\t\trknn_core_0: npu@27700000 {\n+\t\t\tcompatible = \"rockchip,rk3576-rknn-core\";\n+\t\t\treg = <0x0 0x27700000 0x0 0x1000>,\n+\t\t\t      <0x0 0x27701000 0x0 0x1000>,\n+\t\t\t      <0x0 0x27703000 0x0 0x1000>;\n+\t\t\treg-names = \"pc\", \"cna\", \"core\";\n+\t\t\tinterrupts = <GIC_SPI 247 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN0>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru CLK_RKNN_DSU0>, <&cru PCLK_NPUTOP_ROOT>,\n+\t\t\t\t <&cru ACLK_RKNN_CBUF>, <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"hclk\", \"npu\", \"pclk\",\n+\t\t\t\t      \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\tassigned-clocks = <&cru CLK_RKNN_DSU0>;\n+\t\t\tassigned-clock-rates = <594000000>;\n+\t\t\tresets = <&cru SRST_A_RKNN0>;\n+\t\t\treset-names = \"srst_a\";\n+\t\t\tpower-domains = <&power RK3576_PD_NPU0>, <&power RK3576_PD_NPU1>;\n+\t\t\tiommus = <&rknn_mmu_0>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\trknn_mmu_0: iommu@27702000 {\n+\t\t\tcompatible = \"rockchip,rk3576-npu-iommu\", \"rockchip,rk3568-iommu\";\n+\t\t\treg = <0x0 0x27702000 0x0 0x100>,\n+\t\t\t      <0x0 0x27702100 0x0 0x100>;\n+\t\t\tinterrupts = <GIC_SPI 247 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN0>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru CLK_RKNN_DSU0>, <&cru ACLK_RKNN_CBUF>,\n+\t\t\t\t <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"iface\", \"npu\",\n+\t\t\t\t      \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\t#iommu-cells = <0>;\n+\t\t\tpower-domains = <&power RK3576_PD_NPU0>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\trknn_core_1: npu@27708000 {\n+\t\t\tcompatible = \"rockchip,rk3576-rknn-core\";\n+\t\t\treg = <0x0 0x27708000 0x0 0x1000>,\n+\t\t\t      <0x0 0x27709000 0x0 0x1000>,\n+\t\t\t      <0x0 0x2770b000 0x0 0x1000>;\n+\t\t\treg-names = \"pc\", \"cna\", \"core\";\n+\t\t\tinterrupts = <GIC_SPI 248 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN1>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru CLK_RKNN_DSU0>, <&cru PCLK_NPUTOP_ROOT>,\n+\t\t\t\t <&cru ACLK_RKNN_CBUF>, <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"hclk\", \"npu\", \"pclk\",\n+\t\t\t\t      \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\tassigned-clocks = <&cru CLK_RKNN_DSU0>;\n+\t\t\tassigned-clock-rates = <594000000>;\n+\t\t\tresets = <&cru SRST_A_RKNN1>;\n+\t\t\treset-names = \"srst_a\";\n+\t\t\tpower-domains = <&power RK3576_PD_NPU1>, <&power RK3576_PD_NPU0>;\n+\t\t\tiommus = <&rknn_mmu_1>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\trknn_mmu_1: iommu@2770a000 {\n+\t\t\tcompatible = \"rockchip,rk3576-npu-iommu\", \"rockchip,rk3568-iommu\";\n+\t\t\treg = <0x0 0x2770a000 0x0 0x100>,\n+\t\t\t      <0x0 0x2770a100 0x0 0x100>;\n+\t\t\tinterrupts = <GIC_SPI 248 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN1>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru CLK_RKNN_DSU0>, <&cru ACLK_RKNN_CBUF>,\n+\t\t\t\t <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"iface\", \"npu\",\n+\t\t\t\t      \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\t#iommu-cells = <0>;\n+\t\t\tpower-domains = <&power RK3576_PD_NPU1>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n \t\tgpu: gpu@27800000 {\n \t\t\tcompatible = \"rockchip,rk3576-mali\", \"arm,mali-bifrost\";\n \t\t\treg = <0x0 0x27800000 0x0 0x20000>;\n",
+    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\nindex 508ed48b7bee..667cbb6ad7b7 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n@@ -1131,7 +1131,7 @@ power: power-controller {\n \t\t\t\t#address-cells = <1>;\n \t\t\t\t#size-cells = <0>;\n \n-\t\t\t\tpower-domain@RK3576_PD_NPU {\n+\t\t\t\tpd_npu: power-domain@RK3576_PD_NPU {\n \t\t\t\t\treg = <RK3576_PD_NPU>;\n \t\t\t\t\t#power-domain-cells = <1>;\n \t\t\t\t\t#address-cells = <1>;\n@@ -1358,6 +1358,74 @@ power-domain@RK3576_PD_VO1 {\n \t\t\t};\n \t\t};\n \n+\t\trknn_core_0: npu@27700000 {\n+\t\t\tcompatible = \"rockchip,rk3576-rknn-core\";\n+\t\t\treg = <0x0 0x27700000 0x0 0x1000>,\n+\t\t\t      <0x0 0x27701000 0x0 0x1000>,\n+\t\t\t      <0x0 0x27703000 0x0 0x1000>;\n+\t\t\treg-names = \"pc\", \"cna\", \"core\";\n+\t\t\tinterrupts = <GIC_SPI 247 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN0>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru CLK_RKNN_DSU0>, <&cru PCLK_NPUTOP_ROOT>,\n+\t\t\t\t <&cru ACLK_RKNN_CBUF>, <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"hclk\", \"npu\", \"pclk\",\n+\t\t\t\t      \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\tassigned-clocks = <&cru CLK_RKNN_DSU0>;\n+\t\t\tassigned-clock-rates = <594000000>;\n+\t\t\tresets = <&cru SRST_A_RKNN0>;\n+\t\t\treset-names = \"srst_a\";\n+\t\t\tpower-domains = <&power RK3576_PD_NPU0>;\n+\t\t\tiommus = <&rknn_mmu_0>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\trknn_mmu_0: iommu@27702000 {\n+\t\t\tcompatible = \"rockchip,rk3576-npu-iommu\", \"rockchip,rk3568-iommu\";\n+\t\t\treg = <0x0 0x27702000 0x0 0x100>,\n+\t\t\t      <0x0 0x27702100 0x0 0x100>;\n+\t\t\tinterrupts = <GIC_SPI 247 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN0>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru ACLK_RKNN_CBUF>, <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"iface\", \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\t#iommu-cells = <0>;\n+\t\t\tpower-domains = <&power RK3576_PD_NPU0>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\trknn_core_1: npu@27708000 {\n+\t\t\tcompatible = \"rockchip,rk3576-rknn-core\";\n+\t\t\treg = <0x0 0x27708000 0x0 0x1000>,\n+\t\t\t      <0x0 0x27709000 0x0 0x1000>,\n+\t\t\t      <0x0 0x2770b000 0x0 0x1000>;\n+\t\t\treg-names = \"pc\", \"cna\", \"core\";\n+\t\t\tinterrupts = <GIC_SPI 248 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN1>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru CLK_RKNN_DSU0>, <&cru PCLK_NPUTOP_ROOT>,\n+\t\t\t\t <&cru ACLK_RKNN_CBUF>, <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"hclk\", \"npu\", \"pclk\",\n+\t\t\t\t      \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\tassigned-clocks = <&cru CLK_RKNN_DSU0>;\n+\t\t\tassigned-clock-rates = <594000000>;\n+\t\t\tresets = <&cru SRST_A_RKNN1>;\n+\t\t\treset-names = \"srst_a\";\n+\t\t\tpower-domains = <&power RK3576_PD_NPU1>;\n+\t\t\tiommus = <&rknn_mmu_1>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\trknn_mmu_1: iommu@2770a000 {\n+\t\t\tcompatible = \"rockchip,rk3576-npu-iommu\", \"rockchip,rk3568-iommu\";\n+\t\t\treg = <0x0 0x2770a000 0x0 0x100>,\n+\t\t\t      <0x0 0x2770a100 0x0 0x100>;\n+\t\t\tinterrupts = <GIC_SPI 248 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN1>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru ACLK_RKNN_CBUF>, <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"iface\", \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\t#iommu-cells = <0>;\n+\t\t\tpower-domains = <&power RK3576_PD_NPU1>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n \t\tgpu: gpu@27800000 {\n \t\t\tcompatible = \"rockchip,rk3576-mali\", \"arm,mali-bifrost\";\n \t\t\treg = <0x0 0x27800000 0x0 0x20000>;\n",
     "files": [
      "arch/arm64/boot/dts/rockchip/rk3576.dtsi"
     ],
@@ -2684,13 +2837,13 @@
    "now": {
     "date": "2026-11-24",
     "dts": {
-     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\nindex 7828736bf9ac..6ff95066d470 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n@@ -1131,7 +1131,7 @@ power: power-controller {\n \t\t\t\t#address-cells = <1>;\n \t\t\t\t#size-cells = <0>;\n \n-\t\t\t\tpower-domain@RK3576_PD_NPU {\n+\t\t\t\tpd_npu: power-domain@RK3576_PD_NPU {\n \t\t\t\t\treg = <RK3576_PD_NPU>;\n \t\t\t\t\t#power-domain-cells = <1>;\n \t\t\t\t\t#address-cells = <1>;\n@@ -1350,6 +1350,74 @@ power-domain@RK3576_PD_VO1 {\n \t\t\t};\n \t\t};\n \n+\t\trknn_core_0: npu@27700000 {\n+\t\t\tcompatible = \"rockchip,rk3576-rknn-core\";\n+\t\t\treg = <0x0 0x27700000 0x0 0x1000>,\n+\t\t\t      <0x0 0x27701000 0x0 0x1000>,\n+\t\t\t      <0x0 0x27703000 0x0 0x1000>;\n+\t\t\treg-names = \"pc\", \"cna\", \"core\";\n+\t\t\tinterrupts = <GIC_SPI 247 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN0>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru CLK_RKNN_DSU0>, <&cru PCLK_NPUTOP_ROOT>,\n+\t\t\t\t <&cru ACLK_RKNN_CBUF>, <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"hclk\", \"npu\", \"pclk\",\n+\t\t\t\t      \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\tassigned-clocks = <&cru CLK_RKNN_DSU0>;\n+\t\t\tassigned-clock-rates = <594000000>;\n+\t\t\tresets = <&cru SRST_A_RKNN0>;\n+\t\t\treset-names = \"srst_a\";\n+\t\t\tpower-domains = <&power RK3576_PD_NPU0>;\n+\t\t\tiommus = <&rknn_mmu_0>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\trknn_mmu_0: iommu@27702000 {\n+\t\t\tcompatible = \"rockchip,rk3576-npu-iommu\", \"rockchip,rk3568-iommu\";\n+\t\t\treg = <0x0 0x27702000 0x0 0x100>,\n+\t\t\t      <0x0 0x27702100 0x0 0x100>;\n+\t\t\tinterrupts = <GIC_SPI 247 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN0>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru ACLK_RKNN_CBUF>, <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"iface\", \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\t#iommu-cells = <0>;\n+\t\t\tpower-domains = <&power RK3576_PD_NPU0>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\trknn_core_1: npu@27708000 {\n+\t\t\tcompatible = \"rockchip,rk3576-rknn-core\";\n+\t\t\treg = <0x0 0x27708000 0x0 0x1000>,\n+\t\t\t      <0x0 0x27709000 0x0 0x1000>,\n+\t\t\t      <0x0 0x2770b000 0x0 0x1000>;\n+\t\t\treg-names = \"pc\", \"cna\", \"core\";\n+\t\t\tinterrupts = <GIC_SPI 248 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN1>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru CLK_RKNN_DSU0>, <&cru PCLK_NPUTOP_ROOT>,\n+\t\t\t\t <&cru ACLK_RKNN_CBUF>, <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"hclk\", \"npu\", \"pclk\",\n+\t\t\t\t      \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\tassigned-clocks = <&cru CLK_RKNN_DSU0>;\n+\t\t\tassigned-clock-rates = <594000000>;\n+\t\t\tresets = <&cru SRST_A_RKNN1>;\n+\t\t\treset-names = \"srst_a\";\n+\t\t\tpower-domains = <&power RK3576_PD_NPU1>;\n+\t\t\tiommus = <&rknn_mmu_1>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\trknn_mmu_1: iommu@2770a000 {\n+\t\t\tcompatible = \"rockchip,rk3576-npu-iommu\", \"rockchip,rk3568-iommu\";\n+\t\t\treg = <0x0 0x2770a000 0x0 0x100>,\n+\t\t\t      <0x0 0x2770a100 0x0 0x100>;\n+\t\t\tinterrupts = <GIC_SPI 248 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN1>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru ACLK_RKNN_CBUF>, <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"iface\", \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\t#iommu-cells = <0>;\n+\t\t\tpower-domains = <&power RK3576_PD_NPU1>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n \t\tgpu: gpu@27800000 {\n \t\t\tcompatible = \"rockchip,rk3576-mali\", \"arm,mali-bifrost\";\n \t\t\treg = <0x0 0x27800000 0x0 0x20000>;\n",
+     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\nindex 508ed48b7bee..667cbb6ad7b7 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi\n@@ -1131,7 +1131,7 @@ power: power-controller {\n \t\t\t\t#address-cells = <1>;\n \t\t\t\t#size-cells = <0>;\n \n-\t\t\t\tpower-domain@RK3576_PD_NPU {\n+\t\t\t\tpd_npu: power-domain@RK3576_PD_NPU {\n \t\t\t\t\treg = <RK3576_PD_NPU>;\n \t\t\t\t\t#power-domain-cells = <1>;\n \t\t\t\t\t#address-cells = <1>;\n@@ -1358,6 +1358,74 @@ power-domain@RK3576_PD_VO1 {\n \t\t\t};\n \t\t};\n \n+\t\trknn_core_0: npu@27700000 {\n+\t\t\tcompatible = \"rockchip,rk3576-rknn-core\";\n+\t\t\treg = <0x0 0x27700000 0x0 0x1000>,\n+\t\t\t      <0x0 0x27701000 0x0 0x1000>,\n+\t\t\t      <0x0 0x27703000 0x0 0x1000>;\n+\t\t\treg-names = \"pc\", \"cna\", \"core\";\n+\t\t\tinterrupts = <GIC_SPI 247 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN0>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru CLK_RKNN_DSU0>, <&cru PCLK_NPUTOP_ROOT>,\n+\t\t\t\t <&cru ACLK_RKNN_CBUF>, <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"hclk\", \"npu\", \"pclk\",\n+\t\t\t\t      \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\tassigned-clocks = <&cru CLK_RKNN_DSU0>;\n+\t\t\tassigned-clock-rates = <594000000>;\n+\t\t\tresets = <&cru SRST_A_RKNN0>;\n+\t\t\treset-names = \"srst_a\";\n+\t\t\tpower-domains = <&power RK3576_PD_NPU0>;\n+\t\t\tiommus = <&rknn_mmu_0>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\trknn_mmu_0: iommu@27702000 {\n+\t\t\tcompatible = \"rockchip,rk3576-npu-iommu\", \"rockchip,rk3568-iommu\";\n+\t\t\treg = <0x0 0x27702000 0x0 0x100>,\n+\t\t\t      <0x0 0x27702100 0x0 0x100>;\n+\t\t\tinterrupts = <GIC_SPI 247 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN0>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru ACLK_RKNN_CBUF>, <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"iface\", \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\t#iommu-cells = <0>;\n+\t\t\tpower-domains = <&power RK3576_PD_NPU0>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\trknn_core_1: npu@27708000 {\n+\t\t\tcompatible = \"rockchip,rk3576-rknn-core\";\n+\t\t\treg = <0x0 0x27708000 0x0 0x1000>,\n+\t\t\t      <0x0 0x27709000 0x0 0x1000>,\n+\t\t\t      <0x0 0x2770b000 0x0 0x1000>;\n+\t\t\treg-names = \"pc\", \"cna\", \"core\";\n+\t\t\tinterrupts = <GIC_SPI 248 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN1>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru CLK_RKNN_DSU0>, <&cru PCLK_NPUTOP_ROOT>,\n+\t\t\t\t <&cru ACLK_RKNN_CBUF>, <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"hclk\", \"npu\", \"pclk\",\n+\t\t\t\t      \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\tassigned-clocks = <&cru CLK_RKNN_DSU0>;\n+\t\t\tassigned-clock-rates = <594000000>;\n+\t\t\tresets = <&cru SRST_A_RKNN1>;\n+\t\t\treset-names = \"srst_a\";\n+\t\t\tpower-domains = <&power RK3576_PD_NPU1>;\n+\t\t\tiommus = <&rknn_mmu_1>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n+\t\trknn_mmu_1: iommu@2770a000 {\n+\t\t\tcompatible = \"rockchip,rk3576-npu-iommu\", \"rockchip,rk3568-iommu\";\n+\t\t\treg = <0x0 0x2770a000 0x0 0x100>,\n+\t\t\t      <0x0 0x2770a100 0x0 0x100>;\n+\t\t\tinterrupts = <GIC_SPI 248 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&cru ACLK_RKNN1>, <&cru HCLK_RKNN_ROOT>,\n+\t\t\t\t <&cru ACLK_RKNN_CBUF>, <&cru HCLK_RKNN_CBUF>;\n+\t\t\tclock-names = \"aclk\", \"iface\", \"aclk_cbuf\", \"hclk_cbuf\";\n+\t\t\t#iommu-cells = <0>;\n+\t\t\tpower-domains = <&power RK3576_PD_NPU1>;\n+\t\t\tstatus = \"disabled\";\n+\t\t};\n+\n \t\tgpu: gpu@27800000 {\n \t\t\tcompatible = \"rockchip,rk3576-mali\", \"arm,mali-bifrost\";\n \t\t\treg = <0x0 0x27800000 0x0 0x20000>;\n",
      "files": [
       "arch/arm64/boot/dts/rockchip/rk3576.dtsi"
      ],
      "new": []
     },
-    "match": "subject",
+    "match": "same",
     "name": "arm64: dts: rockchip: add NPU (RKNN) nodes to rk3576",
     "state": "new",
     "url": "https://lore.kernel.org/r/f1d20ec832e10a80dc813aa10697632e8024a685.1795478392.git.gahing@gahingwoo.com",
@@ -2699,11 +2852,12 @@
    "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
    "state": "new",
    "subject": "arm64: dts: rockchip: add NPU (RKNN) nodes to rk3576",
-   "url": "https://lore.kernel.org/r/20260924102135.92217-15-gahing@gahingwoo.com",
-   "version": 14,
+   "url": "https://lore.kernel.org/r/20261108065917.135194-16-gahing@gahingwoo.com",
+   "version": 16,
    "versions": [
-    14,
-    15
+    16,
+    17,
+    18
    ]
   }
  },
@@ -4885,28 +5039,28 @@
   "hit": null
  },
  "131:arm64: dts: rockchip: rk3568-rock-3b: enable the npu": {
-  "asked": "2026-12-15",
-  "hash": "fe5a084220ee59b6efcb782810c2fdbdf7845921",
+  "asked": "2026-12-19",
+  "hash": "fcee0862480823b61f1a0122d7df1ad5045715ac",
   "hit": {
-   "date": "2026-06-13",
+   "date": "2026-12-17",
    "dts": {
-    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts b/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts\nindex 69001e453732e..d3f9776c2bdc3 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts\n@@ -330,9 +330,10 @@ regulator-state-mem {\n \n \t\t\tvdd_npu: DCDC_REG4 {\n \t\t\t\tregulator-name = \"vdd_npu\";\n+\t\t\t\tregulator-boot-on;\n \t\t\t\tregulator-initial-mode = <0x2>;\n-\t\t\t\tregulator-min-microvolt = <500000>;\n-\t\t\t\tregulator-max-microvolt = <1350000>;\n+\t\t\t\tregulator-min-microvolt = <1000000>;\n+\t\t\t\tregulator-max-microvolt = <1000000>;\n \t\t\t\tregulator-ramp-delay = <6001>;\n \n \t\t\t\tregulator-state-mem {\n@@ -787,3 +788,16 @@ vp0_out_hdmi: endpoint@ROCKCHIP_VOP2_EP_HDMI0 {\n \t\tremote-endpoint = <&hdmi_in_vp0>;\n \t};\n };\n+\n+&pd_npu {\n+\tdomain-supply = <&vdd_npu>;\n+};\n+\n+&rknn_core_0 {\n+\tnpu-supply = <&vdd_npu>;\n+\tstatus = \"okay\";\n+};\n+\n+&rknn_mmu_0 {\n+\tstatus = \"okay\";\n+};\n",
+    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts b/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts\nindex b9f09087b..bb3ca4cb6 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts\n@@ -384,9 +384,10 @@ regulator-state-mem {\n \t\t\tvdd_npu: DCDC_REG4 {\n \t\t\t\tregulator-name = \"vdd_npu\";\n \t\t\t\tregulator-initial-mode = <0x2>;\n-\t\t\t\tregulator-min-microvolt = <500000>;\n+\t\t\t\tregulator-min-microvolt = <825000>;\n \t\t\t\tregulator-max-microvolt = <1350000>;\n \t\t\t\tregulator-ramp-delay = <6001>;\n+\t\t\t\tregulator-enable-ramp-delay = <500>;\n \n \t\t\t\tregulator-state-mem {\n \t\t\t\t\tregulator-off-in-suspend;\n@@ -620,6 +621,10 @@ &pcie3x2 {\n \tstatus = \"okay\";\n };\n \n+&pd_npu {\n+\tdomain-supply = <&vdd_npu>;\n+};\n+\n &pinctrl {\n \tbluetooth {\n \t\tbt_reg_on_h: bt-reg-on-h {\n@@ -721,6 +726,15 @@ &pwm8 {\n \tstatus = \"okay\";\n };\n \n+&rknn_core_0 {\n+\tnpu-supply = <&vdd_npu>;\n+\tstatus = \"okay\";\n+};\n+\n+&rknn_mmu_0 {\n+\tstatus = \"okay\";\n+};\n+\n &saradc {\n \tvref-supply = <&vcca_1v8>;\n \tstatus = \"okay\";\n",
     "files": [
      "arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts"
     ],
     "new": []
    },
    "latest": {
-    "date": "2026-06-13",
-    "id": 1110990,
-    "url": "https://patchwork.kernel.org/series/1110990/",
-    "version": 4
+    "date": "2026-12-17",
+    "id": 1246088,
+    "url": "https://patchwork.kernel.org/series/1246088/",
+    "version": 8
    },
    "match": "content",
    "now": {
-    "date": "2026-06-13",
+    "date": "2026-12-17",
     "dts": {
-     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts b/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts\nindex 69001e453732e..d3f9776c2bdc3 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts\n@@ -330,9 +330,10 @@ regulator-state-mem {\n \n \t\t\tvdd_npu: DCDC_REG4 {\n \t\t\t\tregulator-name = \"vdd_npu\";\n+\t\t\t\tregulator-boot-on;\n \t\t\t\tregulator-initial-mode = <0x2>;\n-\t\t\t\tregulator-min-microvolt = <500000>;\n-\t\t\t\tregulator-max-microvolt = <1350000>;\n+\t\t\t\tregulator-min-microvolt = <1000000>;\n+\t\t\t\tregulator-max-microvolt = <1000000>;\n \t\t\t\tregulator-ramp-delay = <6001>;\n \n \t\t\t\tregulator-state-mem {\n@@ -787,3 +788,16 @@ vp0_out_hdmi: endpoint@ROCKCHIP_VOP2_EP_HDMI0 {\n \t\tremote-endpoint = <&hdmi_in_vp0>;\n \t};\n };\n+\n+&pd_npu {\n+\tdomain-supply = <&vdd_npu>;\n+};\n+\n+&rknn_core_0 {\n+\tnpu-supply = <&vdd_npu>;\n+\tstatus = \"okay\";\n+};\n+\n+&rknn_mmu_0 {\n+\tstatus = \"okay\";\n+};\n",
+     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts b/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts\nindex b9f09087b..bb3ca4cb6 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts\n@@ -384,9 +384,10 @@ regulator-state-mem {\n \t\t\tvdd_npu: DCDC_REG4 {\n \t\t\t\tregulator-name = \"vdd_npu\";\n \t\t\t\tregulator-initial-mode = <0x2>;\n-\t\t\t\tregulator-min-microvolt = <500000>;\n+\t\t\t\tregulator-min-microvolt = <825000>;\n \t\t\t\tregulator-max-microvolt = <1350000>;\n \t\t\t\tregulator-ramp-delay = <6001>;\n+\t\t\t\tregulator-enable-ramp-delay = <500>;\n \n \t\t\t\tregulator-state-mem {\n \t\t\t\t\tregulator-off-in-suspend;\n@@ -620,6 +621,10 @@ &pcie3x2 {\n \tstatus = \"okay\";\n };\n \n+&pd_npu {\n+\tdomain-supply = <&vdd_npu>;\n+};\n+\n &pinctrl {\n \tbluetooth {\n \t\tbt_reg_on_h: bt-reg-on-h {\n@@ -721,6 +726,15 @@ &pwm8 {\n \tstatus = \"okay\";\n };\n \n+&rknn_core_0 {\n+\tnpu-supply = <&vdd_npu>;\n+\tstatus = \"okay\";\n+};\n+\n+&rknn_mmu_0 {\n+\tstatus = \"okay\";\n+};\n+\n &saradc {\n \tvref-supply = <&vcca_1v8>;\n \tstatus = \"okay\";\n",
      "files": [
       "arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts"
      ],
@@ -4915,42 +5069,42 @@
     "match": "same",
     "name": "arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU",
     "state": "new",
-    "url": "https://lore.kernel.org/r/20260613070116.438906-9-midgy971@gmail.com",
-    "version": 4
+    "url": "https://lore.kernel.org/r/20261217001735.3242899-4-midgy971@gmail.com",
+    "version": 8
    },
-   "series": "accel: rocket: Add RK3568 NPU support",
+   "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
    "state": "new",
    "subject": "arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU",
-   "url": "https://lore.kernel.org/r/20260613070116.438906-9-midgy971@gmail.com",
-   "version": 4,
+   "url": "https://lore.kernel.org/r/20261217001735.3242899-4-midgy971@gmail.com",
+   "version": 8,
    "versions": [
-    4
+    8
    ]
   }
  },
  "131:arm64: dts: rockchip: rk356x: add the npu and its iommu": {
-  "asked": "2026-12-15",
-  "hash": "c30b59f8304ba1f773a9ed8f59b24f1c7b29cf72",
+  "asked": "2026-12-19",
+  "hash": "2248f51eedc68910ec6fefa6c13ba8ce0364a910",
   "hit": {
-   "date": "2026-06-13",
+   "date": "2026-12-17",
    "dts": {
-    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\nindex 64bdd8b7754b5..313db59c1aed8 100644\n--- a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\n@@ -512,6 +512,13 @@ power-domain@RK3568_PD_GPU {\n \t\t\t\t#power-domain-cells = <0>;\n \t\t\t};\n \n+\t\t\tpd_npu: power-domain@RK3568_PD_NPU {\n+\t\t\t\treg = <RK3568_PD_NPU>;\n+\t\t\t\tclocks = <&cru ACLK_NPU_PRE>,\n+\t\t\t\t\t <&cru HCLK_NPU_PRE>;\n+\t\t\t\t#power-domain-cells = <0>;\n+\t\t\t};\n+\n \t\t\t/* These power domains are grouped by VD_LOGIC */\n \t\t\tpower-domain@RK3568_PD_VI {\n \t\t\t\treg = <RK3568_PD_VI>;\n@@ -572,6 +579,37 @@ power-domain@RK3568_PD_RKVENC {\n \t\t};\n \t};\n \n+\trknn_core_0: npu@fde40000 {\n+\t\tcompatible = \"rockchip,rk3568-rknn-core\";\n+\t\treg = <0x0 0xfde40000 0x0 0x1000>,\n+\t\t      <0x0 0xfde41000 0x0 0x1000>,\n+\t\t      <0x0 0xfde43000 0x0 0x1000>;\n+\t\treg-names = \"pc\", \"cna\", \"core\";\n+\t\tinterrupts = <GIC_SPI 151 IRQ_TYPE_LEVEL_HIGH>;\n+\t\tclocks = <&cru ACLK_NPU>, <&cru HCLK_NPU>,\n+\t\t\t <&scmi_clk SCMI_CLK_NPU>, <&cru PCLK_NPU_PRE>;\n+\t\tclock-names = \"aclk\", \"hclk\", \"npu\", \"pclk\";\n+\t\tassigned-clocks = <&scmi_clk SCMI_CLK_NPU>, <&cru CLK_NPU>;\n+\t\tassigned-clock-rates = <200000000>, <600000000>;\n+\t\tresets = <&cru SRST_A_NPU>, <&cru SRST_H_NPU>;\n+\t\treset-names = \"srst_a\", \"srst_h\";\n+\t\tpower-domains = <&power RK3568_PD_NPU>;\n+\t\trockchip,pmu = <&pmu>;\n+\t\tiommus = <&rknn_mmu_0>;\n+\t\tstatus = \"disabled\";\n+\t};\n+\n+\trknn_mmu_0: iommu@fde4b000 {\n+\t\tcompatible = \"rockchip,iommu\";\n+\t\treg = <0x0 0xfde4b000 0x0 0x40>;\n+\t\tinterrupts = <GIC_SPI 151 IRQ_TYPE_LEVEL_HIGH>;\n+\t\tclock-names = \"aclk\", \"iface\";\n+\t\tclocks = <&cru ACLK_NPU>, <&cru HCLK_NPU>;\n+\t\tpower-domains = <&power RK3568_PD_NPU>;\n+\t\t#iommu-cells = <0>;\n+\t\tstatus = \"disabled\";\n+\t};\n+\n \tgpu: gpu@fde60000 {\n \t\tcompatible = \"rockchip,rk3568-mali\", \"arm,mali-bifrost\";\n \t\treg = <0x0 0xfde60000 0x0 0x4000>;\n",
+    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\nindex 1a4562df2..99d297167 100644\n--- a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\n@@ -512,6 +512,15 @@ power-domain@RK3568_PD_GPU {\n \t\t\t\t#power-domain-cells = <0>;\n \t\t\t};\n \n+\t\t\t/* These power domains are grouped by VD_NPU */\n+\t\t\tpd_npu: power-domain@RK3568_PD_NPU {\n+\t\t\t\treg = <RK3568_PD_NPU>;\n+\t\t\t\tclocks = <&cru ACLK_NPU_PRE>,\n+\t\t\t\t\t <&cru HCLK_NPU_PRE>,\n+\t\t\t\t\t <&cru PCLK_NPU_PRE>;\n+\t\t\t\t#power-domain-cells = <0>;\n+\t\t\t};\n+\n \t\t\t/* These power domains are grouped by VD_LOGIC */\n \t\t\tpower-domain@RK3568_PD_VI {\n \t\t\t\treg = <RK3568_PD_VI>;\n@@ -572,6 +581,36 @@ power-domain@RK3568_PD_RKVENC {\n \t\t};\n \t};\n \n+\trknn_core_0: npu@fde40000 {\n+\t\tcompatible = \"rockchip,rk3568-rknn-core\";\n+\t\treg = <0x0 0xfde40000 0x0 0x1000>,\n+\t\t      <0x0 0xfde41000 0x0 0x1000>,\n+\t\t      <0x0 0xfde43000 0x0 0x1000>;\n+\t\treg-names = \"pc\", \"cna\", \"core\";\n+\t\tinterrupts = <GIC_SPI 151 IRQ_TYPE_LEVEL_HIGH>;\n+\t\tclocks = <&cru ACLK_NPU>, <&cru HCLK_NPU>,\n+\t\t\t <&scmi_clk SCMI_CLK_NPU>, <&cru PCLK_NPU_PRE>;\n+\t\tclock-names = \"aclk\", \"hclk\", \"npu\", \"pclk\";\n+\t\tassigned-clocks = <&cru CLK_NPU>, <&scmi_clk SCMI_CLK_NPU>;\n+\t\tassigned-clock-rates = <200000000>, <200000000>;\n+\t\tresets = <&cru SRST_A_NPU>, <&cru SRST_H_NPU>;\n+\t\treset-names = \"srst_a\", \"srst_h\";\n+\t\tpower-domains = <&power RK3568_PD_NPU>;\n+\t\tiommus = <&rknn_mmu_0>;\n+\t\tstatus = \"disabled\";\n+\t};\n+\n+\trknn_mmu_0: iommu@fde4b000 {\n+\t\tcompatible = \"rockchip,iommu\";\n+\t\treg = <0x0 0xfde4b000 0x0 0x40>;\n+\t\tinterrupts = <GIC_SPI 151 IRQ_TYPE_LEVEL_HIGH>;\n+\t\tclock-names = \"aclk\", \"iface\";\n+\t\tclocks = <&cru ACLK_NPU>, <&cru HCLK_NPU>;\n+\t\tpower-domains = <&power RK3568_PD_NPU>;\n+\t\t#iommu-cells = <0>;\n+\t\tstatus = \"disabled\";\n+\t};\n+\n \tgpu: gpu@fde60000 {\n \t\tcompatible = \"rockchip,rk3568-mali\", \"arm,mali-bifrost\";\n \t\treg = <0x0 0xfde60000 0x0 0x4000>;\n",
     "files": [
      "arch/arm64/boot/dts/rockchip/rk356x-base.dtsi"
     ],
     "new": []
    },
    "latest": {
-    "date": "2026-06-13",
-    "id": 1110990,
-    "url": "https://patchwork.kernel.org/series/1110990/",
-    "version": 4
+    "date": "2026-12-17",
+    "id": 1246088,
+    "url": "https://patchwork.kernel.org/series/1246088/",
+    "version": 8
    },
    "match": "content",
    "now": {
-    "date": "2026-06-13",
+    "date": "2026-12-17",
     "dts": {
-     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\nindex 64bdd8b7754b5..313db59c1aed8 100644\n--- a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\n@@ -512,6 +512,13 @@ power-domain@RK3568_PD_GPU {\n \t\t\t\t#power-domain-cells = <0>;\n \t\t\t};\n \n+\t\t\tpd_npu: power-domain@RK3568_PD_NPU {\n+\t\t\t\treg = <RK3568_PD_NPU>;\n+\t\t\t\tclocks = <&cru ACLK_NPU_PRE>,\n+\t\t\t\t\t <&cru HCLK_NPU_PRE>;\n+\t\t\t\t#power-domain-cells = <0>;\n+\t\t\t};\n+\n \t\t\t/* These power domains are grouped by VD_LOGIC */\n \t\t\tpower-domain@RK3568_PD_VI {\n \t\t\t\treg = <RK3568_PD_VI>;\n@@ -572,6 +579,37 @@ power-domain@RK3568_PD_RKVENC {\n \t\t};\n \t};\n \n+\trknn_core_0: npu@fde40000 {\n+\t\tcompatible = \"rockchip,rk3568-rknn-core\";\n+\t\treg = <0x0 0xfde40000 0x0 0x1000>,\n+\t\t      <0x0 0xfde41000 0x0 0x1000>,\n+\t\t      <0x0 0xfde43000 0x0 0x1000>;\n+\t\treg-names = \"pc\", \"cna\", \"core\";\n+\t\tinterrupts = <GIC_SPI 151 IRQ_TYPE_LEVEL_HIGH>;\n+\t\tclocks = <&cru ACLK_NPU>, <&cru HCLK_NPU>,\n+\t\t\t <&scmi_clk SCMI_CLK_NPU>, <&cru PCLK_NPU_PRE>;\n+\t\tclock-names = \"aclk\", \"hclk\", \"npu\", \"pclk\";\n+\t\tassigned-clocks = <&scmi_clk SCMI_CLK_NPU>, <&cru CLK_NPU>;\n+\t\tassigned-clock-rates = <200000000>, <600000000>;\n+\t\tresets = <&cru SRST_A_NPU>, <&cru SRST_H_NPU>;\n+\t\treset-names = \"srst_a\", \"srst_h\";\n+\t\tpower-domains = <&power RK3568_PD_NPU>;\n+\t\trockchip,pmu = <&pmu>;\n+\t\tiommus = <&rknn_mmu_0>;\n+\t\tstatus = \"disabled\";\n+\t};\n+\n+\trknn_mmu_0: iommu@fde4b000 {\n+\t\tcompatible = \"rockchip,iommu\";\n+\t\treg = <0x0 0xfde4b000 0x0 0x40>;\n+\t\tinterrupts = <GIC_SPI 151 IRQ_TYPE_LEVEL_HIGH>;\n+\t\tclock-names = \"aclk\", \"iface\";\n+\t\tclocks = <&cru ACLK_NPU>, <&cru HCLK_NPU>;\n+\t\tpower-domains = <&power RK3568_PD_NPU>;\n+\t\t#iommu-cells = <0>;\n+\t\tstatus = \"disabled\";\n+\t};\n+\n \tgpu: gpu@fde60000 {\n \t\tcompatible = \"rockchip,rk3568-mali\", \"arm,mali-bifrost\";\n \t\treg = <0x0 0xfde60000 0x0 0x4000>;\n",
+     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\nindex 1a4562df2..99d297167 100644\n--- a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi\n@@ -512,6 +512,15 @@ power-domain@RK3568_PD_GPU {\n \t\t\t\t#power-domain-cells = <0>;\n \t\t\t};\n \n+\t\t\t/* These power domains are grouped by VD_NPU */\n+\t\t\tpd_npu: power-domain@RK3568_PD_NPU {\n+\t\t\t\treg = <RK3568_PD_NPU>;\n+\t\t\t\tclocks = <&cru ACLK_NPU_PRE>,\n+\t\t\t\t\t <&cru HCLK_NPU_PRE>,\n+\t\t\t\t\t <&cru PCLK_NPU_PRE>;\n+\t\t\t\t#power-domain-cells = <0>;\n+\t\t\t};\n+\n \t\t\t/* These power domains are grouped by VD_LOGIC */\n \t\t\tpower-domain@RK3568_PD_VI {\n \t\t\t\treg = <RK3568_PD_VI>;\n@@ -572,6 +581,36 @@ power-domain@RK3568_PD_RKVENC {\n \t\t};\n \t};\n \n+\trknn_core_0: npu@fde40000 {\n+\t\tcompatible = \"rockchip,rk3568-rknn-core\";\n+\t\treg = <0x0 0xfde40000 0x0 0x1000>,\n+\t\t      <0x0 0xfde41000 0x0 0x1000>,\n+\t\t      <0x0 0xfde43000 0x0 0x1000>;\n+\t\treg-names = \"pc\", \"cna\", \"core\";\n+\t\tinterrupts = <GIC_SPI 151 IRQ_TYPE_LEVEL_HIGH>;\n+\t\tclocks = <&cru ACLK_NPU>, <&cru HCLK_NPU>,\n+\t\t\t <&scmi_clk SCMI_CLK_NPU>, <&cru PCLK_NPU_PRE>;\n+\t\tclock-names = \"aclk\", \"hclk\", \"npu\", \"pclk\";\n+\t\tassigned-clocks = <&cru CLK_NPU>, <&scmi_clk SCMI_CLK_NPU>;\n+\t\tassigned-clock-rates = <200000000>, <200000000>;\n+\t\tresets = <&cru SRST_A_NPU>, <&cru SRST_H_NPU>;\n+\t\treset-names = \"srst_a\", \"srst_h\";\n+\t\tpower-domains = <&power RK3568_PD_NPU>;\n+\t\tiommus = <&rknn_mmu_0>;\n+\t\tstatus = \"disabled\";\n+\t};\n+\n+\trknn_mmu_0: iommu@fde4b000 {\n+\t\tcompatible = \"rockchip,iommu\";\n+\t\treg = <0x0 0xfde4b000 0x0 0x40>;\n+\t\tinterrupts = <GIC_SPI 151 IRQ_TYPE_LEVEL_HIGH>;\n+\t\tclock-names = \"aclk\", \"iface\";\n+\t\tclocks = <&cru ACLK_NPU>, <&cru HCLK_NPU>;\n+\t\tpower-domains = <&power RK3568_PD_NPU>;\n+\t\t#iommu-cells = <0>;\n+\t\tstatus = \"disabled\";\n+\t};\n+\n \tgpu: gpu@fde60000 {\n \t\tcompatible = \"rockchip,rk3568-mali\", \"arm,mali-bifrost\";\n \t\treg = <0x0 0xfde60000 0x0 0x4000>;\n",
      "files": [
       "arch/arm64/boot/dts/rockchip/rk356x-base.dtsi"
      ],
@@ -4959,16 +5113,16 @@
     "match": "same",
     "name": "arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU",
     "state": "new",
-    "url": "https://lore.kernel.org/r/20260613070116.438906-8-midgy971@gmail.com",
-    "version": 4
+    "url": "https://lore.kernel.org/r/20261217001735.3242899-3-midgy971@gmail.com",
+    "version": 8
    },
-   "series": "accel: rocket: Add RK3568 NPU support",
+   "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
    "state": "new",
    "subject": "arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU",
-   "url": "https://lore.kernel.org/r/20260613070116.438906-8-midgy971@gmail.com",
-   "version": 4,
+   "url": "https://lore.kernel.org/r/20261217001735.3242899-3-midgy971@gmail.com",
+   "version": 8,
    "versions": [
-    4
+    8
    ]
   }
  },
@@ -5351,7 +5505,7 @@
  },
  "131:arm64: dts: rockchip: update led properties for radxa": {
   "asked": "2026-12-19",
-  "hash": "338cd3ceb383f6ffe43c5845b7e6486a9a9fe08d",
+  "hash": "eb230983d986dad8cbfbf9dfdb867e9802a146be",
   "hit": null
  },
  "131:arm64: dts: rockchip: update led properties for radxa rock 5a": {
@@ -7426,7 +7580,7 @@
  },
  "131:improve sd card compatibility on radxa e25 (#5165)": {
   "asked": "2026-12-19",
-  "hash": "e2d570e7fc3bcd6867284afaa63de6276d95fe6f",
+  "hash": "05ebe9519100e6cf87dd5adc0d0ce74bddff9842",
   "hit": null
  },
  "131:increase performance with rk3399-dev": {
@@ -7550,6 +7704,38 @@
    "version": 14,
    "versions": [
     14
+   ]
+  }
+ },
+ "131:iommu: rockchip: keep rk3568 v2 iommu page tables below 4 gib": {
+  "asked": "2026-12-19",
+  "hash": "f14b287c0d177b22a747c3c1d9dc5477f87d3337",
+  "hit": {
+   "date": "2026-12-17",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-17",
+    "id": 1246088,
+    "url": "https://patchwork.kernel.org/series/1246088/",
+    "version": 8
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-17",
+    "dts": null,
+    "match": "same",
+    "name": "iommu: rockchip: Keep RK3568 v2 IOMMU page tables below 4 GiB",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261217001735.3242899-14-midgy971@gmail.com",
+    "version": 8
+   },
+   "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+   "state": "new",
+   "subject": "iommu: rockchip: Keep RK3568 v2 IOMMU page tables below 4 GiB",
+   "url": "https://lore.kernel.org/r/20261217001735.3242899-14-midgy971@gmail.com",
+   "version": 8,
+   "versions": [
+    8
    ]
   }
  },
@@ -8769,7 +8955,7 @@
  },
  "131:pci: dw-rockchip: add helper function for dll interrupts": {
   "asked": "2026-12-19",
-  "hash": "5c82a1a31d9485ce8422210e7a8a48bf563c6ab9",
+  "hash": "04cb8c19555760089e0833981532b426acfd8a69",
   "hit": {
    "date": "2026-11-05",
    "dts": null,
@@ -8779,7 +8965,7 @@
     "url": "https://patchwork.kernel.org/series/1203165/",
     "version": 9
    },
-   "match": "content",
+   "match": "subject",
    "now": {
     "date": "2026-11-05",
     "dts": null,
@@ -8800,10 +8986,10 @@
   }
  },
  "131:pci: dw-rockchip: add helper function for enhanced ltssm control mode": {
-  "asked": "2026-12-17",
-  "hash": "2bfc801ebb055b6dc647577b432085933b2f1150",
+  "asked": "2026-12-19",
+  "hash": "ca4f31318f7de027ebb46b2aa6b8be32d316a924",
   "hit": {
-   "date": "2026-11-04",
+   "date": "2026-11-05",
    "dts": null,
    "latest": {
     "date": "2026-11-05",
@@ -8811,7 +8997,7 @@
     "url": "https://patchwork.kernel.org/series/1203165/",
     "version": 9
    },
-   "match": "content",
+   "match": "subject",
    "now": {
     "date": "2026-11-05",
     "dts": null,
@@ -8824,10 +9010,9 @@
    "series": "PCI: dw-rockchip: add system suspend support",
    "state": "new",
    "subject": "PCI: dw-rockchip: Add helper function for enhanced LTSSM control mode",
-   "url": "https://lore.kernel.org/r/20261105-rockchip-pcie-system-suspend-v8-4-0434b4f373bc@collabora.com",
-   "version": 8,
+   "url": "https://lore.kernel.org/r/20261105-rockchip-pcie-system-suspend-v9-4-a2e55846649e@collabora.com",
+   "version": 9,
    "versions": [
-    8,
     9
    ]
   }
@@ -9251,8 +9436,8 @@
   }
  },
  "131:pmdomain: rockchip: add always on configuration for power domain": {
-  "asked": "2026-12-17",
-  "hash": "4dfd237f1be2318acec7b683617ddfb18b81dd67",
+  "asked": "2026-12-19",
+  "hash": "42f0286aa5ad1e14743324b2916ede47c966ee9e",
   "hit": null
  },
  "131:pmdomain: rockchip: add optional per-domain power-on settle delay": {
@@ -9284,8 +9469,8 @@
   }
  },
  "131:pmdomain: rockchip: add support for rockchip,always-on power domains": {
-  "asked": "2026-12-17",
-  "hash": "71e25d7d846551e8886d0d79815c292b402973c7",
+  "asked": "2026-12-19",
+  "hash": "6cc0e173e4b1afb91c7e299cd004d25628fdb3c9",
   "hit": null
  },
  "131:pmdomain: rockchip: cycle an optional power-domain reset on power-on": {
@@ -9316,6 +9501,38 @@
   "asked": "2026-12-17",
   "hash": "240b413b3b8001c64f08c084017ade0f00adef3e",
   "hit": null
+ },
+ "131:pmdomain: rockchip: manage the rk3576 npu domain supply": {
+  "asked": "2026-12-19",
+  "hash": "91ce51b1a8259a60ab9006590bed1f55456d021f",
+  "hit": {
+   "date": "2026-11-14",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-14",
+    "id": 1211139,
+    "url": "https://patchwork.kernel.org/series/1211139/",
+    "version": 17
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-14",
+    "dts": null,
+    "match": "same",
+    "name": "pmdomain: rockchip: manage the RK3576 NPU domain supply",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/7a35b1c0ae3c4e130a156dbf477fa2df659ffc61.1794615323.git.gahing@gahingwoo.com",
+    "version": 17
+   },
+   "series": "pmdomain: rockchip: RK3576 NPU domain supply and settle delay",
+   "state": "new",
+   "subject": "pmdomain: rockchip: manage the RK3576 NPU domain supply",
+   "url": "https://lore.kernel.org/r/7a35b1c0ae3c4e130a156dbf477fa2df659ffc61.1794615323.git.gahing@gahingwoo.com",
+   "version": 17,
+   "versions": [
+    17
+   ]
+  }
  },
  "131:pmdomain: rockchip: switch off the subdomains of a regulator domain at probe": {
   "asked": "2026-12-17",
@@ -9560,7 +9777,7 @@
  },
  "131:rk3588 add hdmi sound, add support for opi5 max #7884": {
   "asked": "2026-12-19",
-  "hash": "65db422b18f784e41917d2fbcb83644ac083c1fa",
+  "hash": "48bbbdb692100ad47652db3a7c18a8a0d633a91e",
   "hit": null
  },
  "131:rk3588 rock 5b plus: add gpio-line-names": {
@@ -9689,7 +9906,7 @@
  },
  "131:rockchip64: rock-2: enable usb and power the wi-fi module (6.18)": {
   "asked": "2026-12-19",
-  "hash": "168009295de41327fbc9fb124057684fbd69bbdd",
+  "hash": "678815f8d6131914ac57797b9133837375ef8e51",
   "hit": null
  },
  "131:rockchip64: rock-2: run the sd card at 50 mhz": {
@@ -9853,7 +10070,7 @@
  },
  "131:update rockchip64 edge to 5.19 (#4039)": {
   "asked": "2026-12-19",
-  "hash": "fef007633100db52505bd6e2e208717d8d023de6",
+  "hash": "80b76ca0b7e62a006bc5afcff1772731a0902f51",
   "hit": null
  },
  "131:usb3 reset properties": {
@@ -17329,7 +17546,7 @@
  },
  "221:net: ethernet: mtk_eth_soc: add lro support": {
   "asked": "2026-12-19",
-  "hash": "1eaae8f5788a4ef1f9f21747e0282433d21e834e",
+  "hash": "60cf212561ffcfb659a9dcfb65bdacd9c65b7895",
   "hit": {
    "date": "2026-05-09",
    "dts": null,
@@ -17339,7 +17556,7 @@
     "url": "https://patchwork.kernel.org/series/1092105/",
     "version": 8
    },
-   "match": "subject",
+   "match": "content",
    "now": {
     "date": "2026-05-09",
     "dts": null,
@@ -17437,7 +17654,7 @@
  },
  "221:net: ethernet: mtk_eth_soc: add rss support": {
   "asked": "2026-12-19",
-  "hash": "0498beeaa412d3a5a274d49be936b89008e640e4",
+  "hash": "3f55b6fca5b445967fe43e71ea3e350849b409b1",
   "hit": {
    "date": "2026-05-09",
    "dts": null,
@@ -17536,8 +17753,35 @@
  },
  "221:net: pcs: airoha: add pcs driver for airoha soc": {
   "asked": "2026-12-19",
-  "hash": "cad7efaac34be8f2d5306a265e1729b25127de41",
-  "hit": null
+  "hash": "c5d923ecc08619449657bfd70ba59caaef0cb3b2",
+  "hit": {
+   "date": "2025-04-06",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-10",
+    "id": 1238548,
+    "url": "https://patchwork.kernel.org/series/1238548/",
+    "version": 26
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-10",
+    "dts": null,
+    "match": "files",
+    "name": "net: pcs: implement Firmware node support for PCS driver",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261210-phylink-generic-pcs-v26-4-5d6de3c16e33@gmail.com",
+    "version": 26
+   },
+   "series": "net: pcs: Introduce support for fwnode PCS",
+   "state": "new",
+   "subject": "net: pcs: airoha: add PCS driver for Airoha SoC",
+   "url": "https://lore.kernel.org/r/20250406221423.9723-10-ansuelsmth@gmail.com",
+   "version": 2,
+   "versions": [
+    2
+   ]
+  }
  },
  "221:net: pcs: drop downstream kconfig backup": {
   "asked": "2026-12-17",
@@ -17685,7 +17929,7 @@
  },
  "221:net: phylink: add phylink_release_pcs() to externally release a pcs": {
   "asked": "2026-12-19",
-  "hash": "9210378e3a91152c935ab14b2fb9243d160f807f",
+  "hash": "1253b7a4ce5a69da8dcac90c0bffc557cadd52ff",
   "hit": {
    "date": "2026-07-30",
    "dts": null,
@@ -17709,7 +17953,7 @@
  },
  "221:net: phylink: introduce internal phylink pcs handling": {
   "asked": "2026-12-19",
-  "hash": "fae101b9daffc8bd449081f7e1bdbd1a6125d4a7",
+  "hash": "368cc36baf67aa4ac837d8bcc5d2c2579d8c6692",
   "hit": {
    "date": "2026-12-10",
    "dts": null,
@@ -17741,41 +17985,7 @@
  },
  "221:net: phylink: keep and use mac supported_interfaces in phylink struct": {
   "asked": "2026-12-19",
-  "hash": "044f352d9a05c0d3ba5b16afdbf6aa776c4b609d",
-  "hit": {
-   "date": "2026-06-18",
-   "dts": null,
-   "latest": {
-    "date": "2026-12-10",
-    "id": 1238548,
-    "url": "https://patchwork.kernel.org/series/1238548/",
-    "version": 26
-   },
-   "match": "content",
-   "now": {
-    "date": "2026-12-10",
-    "dts": null,
-    "match": "subject",
-    "name": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
-    "state": "new",
-    "url": "https://lore.kernel.org/r/20261210-phylink-generic-pcs-v26-2-5d6de3c16e33@gmail.com",
-    "version": 26
-   },
-   "series": "net: pcs: Introduce support for fwnode PCS",
-   "state": "new",
-   "subject": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
-   "url": "https://lore.kernel.org/r/20260618125752.1223-2-ansuelsmth@gmail.com",
-   "version": 8,
-   "versions": [
-    8,
-    9,
-    10
-   ]
-  }
- },
- "221:net: phylink: support late pcs provider attach": {
-  "asked": "2026-12-19",
-  "hash": "d1de0ccbf5bd42147451270dd13aa722faad5682",
+  "hash": "db1975d6e3986ce80ea1f008a3b8cdf98e25eb18",
   "hit": {
    "date": "2026-12-10",
    "dts": null,
@@ -17790,6 +18000,38 @@
     "date": "2026-12-10",
     "dts": null,
     "match": "same",
+    "name": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261210-phylink-generic-pcs-v26-2-5d6de3c16e33@gmail.com",
+    "version": 26
+   },
+   "series": "net: pcs: Introduce support for fwnode PCS",
+   "state": "new",
+   "subject": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
+   "url": "https://lore.kernel.org/r/20261210-phylink-generic-pcs-v26-2-5d6de3c16e33@gmail.com",
+   "version": 26,
+   "versions": [
+    26
+   ]
+  }
+ },
+ "221:net: phylink: support late pcs provider attach": {
+  "asked": "2026-12-19",
+  "hash": "3c75e322d53b1bfb7e01ee762154a975f52b81ed",
+  "hit": {
+   "date": "2025-04-06",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-10",
+    "id": 1238548,
+    "url": "https://patchwork.kernel.org/series/1238548/",
+    "version": 26
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-10",
+    "dts": null,
+    "match": "subject",
     "name": "net: phylink: support late PCS provider attach",
     "state": "new",
     "url": "https://lore.kernel.org/r/20261210-phylink-generic-pcs-v26-9-5d6de3c16e33@gmail.com",
@@ -17798,10 +18040,10 @@
    "series": "net: pcs: Introduce support for fwnode PCS",
    "state": "new",
    "subject": "net: phylink: support late PCS provider attach",
-   "url": "https://lore.kernel.org/r/20261210-phylink-generic-pcs-v26-9-5d6de3c16e33@gmail.com",
-   "version": 26,
+   "url": "https://lore.kernel.org/r/20250406221423.9723-8-ansuelsmth@gmail.com",
+   "version": 2,
    "versions": [
-    26
+    2
    ]
   }
  },
@@ -18569,7 +18811,7 @@
  },
  "337:add missing cpu opp values for clocking g12b / n2+ higher": {
   "asked": "2026-12-19",
-  "hash": "4b63ecc3c25b971f19be1f761246c094630707d6",
+  "hash": "43b4453bd0b11da61e86ff8ea4fdaadebf811d19",
   "hit": null
  },
  "337:add radxa zero gpio names to support libgpiod (#7563)": {
@@ -18579,7 +18821,7 @@
  },
  "337:add rc keymaps for sunvell t95z plus": {
   "asked": "2026-12-19",
-  "hash": "c252b247703a0dd8002f7e7a649f62ebb99378b9",
+  "hash": "e7241fc7149624367bb40090f4b8cf7236a2bf09",
   "hit": null
  },
  "337:add uarta and uartc for odroid-c2": {
@@ -19530,7 +19772,7 @@
  },
  "337:asoc: meson: aiu: fix hdmi codec control selection": {
   "asked": "2026-12-19",
-  "hash": "4c6564f12bcb8d1cbddeac0379d495e699931a0f",
+  "hash": "06eb28c8f0bd1c5fbfb1d21af70fc2781a0e9ed5",
   "hit": {
    "date": "2021-10-02",
    "dts": null,
@@ -20071,7 +20313,7 @@
  },
  "337:fix: meson64: add gpio irq (patch from https://lkml.org/lkml/2020/11/27/8)": {
   "asked": "2026-12-19",
-  "hash": "6097ff453c0cf8a557f5b7c725bebceb345980ae",
+  "hash": "287b48e9fabe62af980061cc672472c8549b5ca8",
   "hit": null
  },
  "337:fixup! drm/meson: encoder_hdmi: fix undefined err_put_node label": {
@@ -21218,7 +21460,7 @@
  },
  "337:hwmon: emc2305: fixups for driver submitted to mailing lists": {
   "asked": "2026-12-19",
-  "hash": "7470c26778de4277f66b362f148036d1d1cc3fb7",
+  "hash": "2ff27ddcd0f204092294a3f1480d3638739960fb",
   "hit": null
  },
  "337:irqchip/meson-gpio: allow gpio interrupts to act as wakeup sources": {
@@ -21712,7 +21954,7 @@
  },
  "337:rockchip64: edge: 6.10.5 drv:spi:spidev remove warnings": {
   "asked": "2026-12-19",
-  "hash": "c583c27d0da65ca3b93f8df73583b2d897c832c5",
+  "hash": "5e401a09b8d683340b1ad8cb37bf6937eca5e194",
   "hit": null
  },
  "337:rtc: hym8563: try multiple times to init device": {
@@ -21791,7 +22033,7 @@
  },
  "337:soc: amlogic: meson-gx-socinfo: move common code to header file": {
   "asked": "2026-12-19",
-  "hash": "c71414cbf836c3894dd5fa035a98912ca52355b3",
+  "hash": "fbd032e74d3c0b40a6a23832eaf0ffa964aad9cd",
   "hit": {
    "date": "2024-06-10",
    "dts": null,
@@ -21932,7 +22174,7 @@
  },
  "337:wip: drivers: meson: vdec: add hevc decode codec": {
   "asked": "2026-12-19",
-  "hash": "cd99befbfa17945823c105aecdbf84d9cbead016",
+  "hash": "630bd469c6aa6d8c13216d6a60ea820e306fdcbd",
   "hit": null
  },
  "337:wip: drivers: meson: vdec: add hevc support to gxbb": {
@@ -23809,7 +24051,7 @@
  },
  "421:arm64: dts: freescale: enable symbols in debix model a dtb": {
   "asked": "2026-12-19",
-  "hash": "1abf8bd757f6af1472b0a864613163b391a43c37",
+  "hash": "b2daf5cd0f897893e7dc72eb8daf5c4ad99d6b98",
   "hit": null
  },
  "421:arm64: dts: freescale: enable symbols in tq dtb's": {
@@ -23889,7 +24131,7 @@
  },
  "421:asoc: fsl-asoc-card: use physical width as sai slot width for tlv320aic32x4": {
   "asked": "2026-12-19",
-  "hash": "bafaa95103c4ae09b439031b89b15077403248af",
+  "hash": "bfc76afe0c0863d3a9dd06de4f24397bf0c22c14",
   "hit": null
  },
  "421:drm/bridge: dw-hdmi-cec: restart transmit after error_init": {
@@ -23919,7 +24161,7 @@
  },
  "421:phy: freescale: fsl-samsung-hdmi: keep runtime pm active": {
   "asked": "2026-12-19",
-  "hash": "9454368804db22c22247f36f856764f78b9fc756",
+  "hash": "233fb7b41ce18457eec0a4eeaa7f0f94042f55bf",
   "hit": null
  },
  "429:compile .scr and install overlays in right path": {
@@ -27635,7 +27877,7 @@
  },
  "62:": {
   "asked": "2026-12-19",
-  "hash": "7e870c0f7d89aa02fd78ac8e1f3712451ac6ad16",
+  "hash": "399ad5d8ab0bbd2c8035e24b58b58c64a5fccdb0",
   "hit": null
  },
  "62:add bananapi bpi-m4-zero pinctrl": {
@@ -39014,7 +39256,7 @@
  },
  "62:sunxi-7.1: add e906 risc-v remoteproc support": {
   "asked": "2026-12-19",
-  "hash": "398068f5c921e6d952a702a20d968d22c6c0b426",
+  "hash": "2d51984e90f073f4f09a5299bd17f79c060046ff",
   "hit": null
  },
  "62:sunxi: pin mmc and i2c controllers to active to break circular pm deadlock (#10120)": {
@@ -40772,7 +41014,7 @@
  },
  "92:arm64: dts: qcom: sm8550: describe gpu_cc power plumbing requirements": {
   "asked": "2026-12-19",
-  "hash": "a44b112522874e149d4e1397c0b95636325e5a18",
+  "hash": "5be7fc2181640fd7c25454cb8462ad4f7a1e9ca3",
   "hit": {
    "date": "2025-07-28",
    "dts": {
@@ -40788,7 +41030,7 @@
     "url": "https://patchwork.kernel.org/series/986477/",
     "version": 1
    },
-   "match": "subject",
+   "match": "content",
    "now": {
     "date": "2025-07-28",
     "dts": {
@@ -42336,7 +42578,7 @@
  },
  "92:drm: panel: add ddic ch13726a panel signed-off-by: teguh sobirin <teguh@sobir.in>": {
   "asked": "2026-12-19",
-  "hash": "d9809142ecdeab7b53d50b6abd0255dca6e6d1ed",
+  "hash": "682ee7874e98befbd2faac8e86e663d18851b533",
   "hit": null
  },
  "92:drm: panel: jd9365da-h3: add enable callback": {
@@ -43841,7 +44083,7 @@
  },
  "92:pwm: add si-en sn3112 pwm support": {
   "asked": "2026-12-19",
-  "hash": "f5ca4dbd6e30a75a53873e5de35400e9701bde93",
+  "hash": "0cf379058416216574d542b6cb93604d122dad94",
   "hit": {
    "date": "2024-04-24",
    "dts": null,
@@ -43908,12 +44150,12 @@
  },
  "92:revert \"misc: fastrpc: add support for multiple pd from one process\"": {
   "asked": "2026-12-19",
-  "hash": "b1c173d84854a7d35d17779c1714be67ab3d2e71",
+  "hash": "38a0420f78ef5cd72ac491bce26e35271cc8df6e",
   "hit": null
  },
  "92:revert \"misc: fastrpc: rename tgid and pid to client_id\"": {
   "asked": "2026-12-19",
-  "hash": "c30e6f4a1c86da9243736511e98cc344c4e45607",
+  "hash": "7679e912e64447b2310baa89399161ad7a688910",
   "hit": null
  },
  "92:rmi4: silence spam irq errors": {
