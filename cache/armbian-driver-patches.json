@@ -1,5 +1,5 @@
 {
- "armbian": "e70fa6a",
+ "armbian": "1998b79",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -28452,6 +28452,19 @@
       "where": "none"
      },
      "subject": "drm/sun4i: backend: route the frontend of a second pipeline"
+    },
+    {
+     "file": "patches.armbian/drm-sun4i-backend-support-async-page-flips.patch",
+     "files": [
+      "drivers/gpu/drm/sun4i/sun4i_backend.c",
+      "drivers/gpu/drm/sun4i/sun4i_crtc.c",
+      "drivers/gpu/drm/sun4i/sun4i_framebuffer.c",
+      "drivers/gpu/drm/sun4i/sun4i_layer.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] drm/sun4i: backend: support async page flips"
     },
     {
      "file": "patches.armbian/drm-sun4i-dw-hdmi-add-A80-support.patch",
