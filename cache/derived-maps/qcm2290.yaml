@@ -1,4 +1,4 @@
-# QCM2290 / QRB2210 feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# QCM2290 / QRB2210 feature map, derived from the kernel at v7.4 in CI (sbcml/derive.py):
 # each SoC node's kind from its binding, the nodes it needs from its phys,
 # iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
 
@@ -84,5 +84,11 @@ features:
 - id: thermal
   name: Thermal sensor
   name_zh: 温度传感
+  any_of:
+  - - pm4125_tz
+  - - tsens0
+- id: adc
+  name: ADC
+  name_zh: ADC
   requires:
-  - tsens0
+  - pm4125_adc

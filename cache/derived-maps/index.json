@@ -170,6 +170,9 @@
    "amlogic/meson-g12b-s922x-khadas-vim3.dts",
    "amlogic/meson-g12b-ugoos-am6.dts"
   ],
+  "glymur": [
+   "qcom/glymur-qcb.dts"
+  ],
   "gxbb": [
    "amlogic/meson-gxbb-kii-pro.dts",
    "amlogic/meson-gxbb-nanopi-k2.dts",
@@ -459,7 +462,10 @@
    "freescale/imx91-11x11-frdm-s.dts",
    "freescale/imx91-11x11-frdm.dts",
    "freescale/imx91-9x9-qsb.dts",
+   "freescale/imx91-lino-verdin-dahlia.dts",
+   "freescale/imx91-lino-verdin-dev.dts",
    "freescale/imx91-phyboard-segin.dts",
+   "freescale/imx91-toradex-osm-dev.dts",
    "freescale/imx91-tqma9131-mba91xxca.dts",
    "freescale/imx91-tqma9131-mba93xxca.dts",
    "freescale/imx91-var-dart-sonata.dts",
@@ -471,15 +477,19 @@
    "freescale/imx93-14x14-evk.dts",
    "freescale/imx93-9x9-qsb.dts",
    "freescale/imx93-kontron-bl-osm-s.dts",
+   "freescale/imx93-lino-verdin-dahlia.dts",
+   "freescale/imx93-lino-verdin-dev.dts",
    "freescale/imx93-phyboard-nash.dts",
    "freescale/imx93-phyboard-segin.dts",
+   "freescale/imx93-toradex-osm-dev.dts",
    "freescale/imx93-tqma9352-mba91xxca.dts",
    "freescale/imx93-tqma9352-mba93xxca.dts",
    "freescale/imx93-tqma9352-mba93xxla-mini.dts",
    "freescale/imx93-tqma9352-mba93xxla.dts",
    "freescale/imx93-var-dart-sonata.dts",
    "freescale/imx93-var-som-symphony.dts",
-   "freescale/imx93w-evk.dts"
+   "freescale/imx93w-evk.dts",
+   "freescale/imx93w-frdm.dts"
   ],
   "imx94": [
    "freescale/imx943-evk.dts"
@@ -495,6 +505,8 @@
    "freescale/imx95-aquila-clover.dts",
    "freescale/imx95-aquila-dev.dts",
    "freescale/imx95-libra-rdk-fpsc.dts",
+   "freescale/imx95-navq.dts",
+   "freescale/imx95-toradex-osm-dev.dts",
    "freescale/imx95-toradex-smarc-dev.dts",
    "freescale/imx95-tqma9596la-mba95xxca.dts",
    "freescale/imx95-tqma9596sa-mb-smarc-2.dts",
@@ -513,7 +525,8 @@
    "freescale/imx95-verdin-wifi-zinnia.dts"
   ],
   "imx952": [
-   "freescale/imx952-evk.dts"
+   "freescale/imx952-evk.dts",
+   "freescale/imx952-frdm.dts"
   ],
   "ipq5018": [
    "qcom/ipq5018-rdp432-c2.dts",
@@ -565,6 +578,7 @@
    "ti/k3-j721s2-common-proc-board.dts"
   ],
   "j722s": [
+   "ti/k3-am6754-phyboard-rigel.dts",
    "ti/k3-am67a-beagley-ai.dts",
    "ti/k3-j722s-evm.dts"
   ],
@@ -634,6 +648,7 @@
    "freescale/fsl-lx2160a-clearfog-cx.dts",
    "freescale/fsl-lx2160a-half-twins.dts",
    "freescale/fsl-lx2160a-honeycomb.dts",
+   "freescale/fsl-lx2160a-nbxv3.dts",
    "freescale/fsl-lx2160a-qds.dts",
    "freescale/fsl-lx2160a-rdb.dts",
    "freescale/fsl-lx2160a-tqmlx2160a-mblx2160a.dts",
@@ -733,6 +748,10 @@
   "mt8516": [
    "mediatek/mt8516-pumpkin.dts"
   ],
+  "nord": [
+   "qcom/nord-ride.dts",
+   "qcom/nord-rrd.dts"
+  ],
   "px30": [
    "rockchip/px30-cobra-ltk050h3146w-a2.dts",
    "rockchip/px30-cobra-ltk050h3146w.dts",
@@ -766,6 +785,7 @@
    "qcom/qcs404-evb-4000.dts"
   ],
   "qcs8300": [
+   "qcom/monaco-ac-evk.dts",
    "qcom/monaco-arduino-monza.dts",
    "qcom/monaco-evk.dts",
    "qcom/qcs8300-ride.dts"
@@ -782,7 +802,8 @@
    "rockchip/rk3308-roc-cc.dts",
    "rockchip/rk3308-rock-pi-s.dts",
    "rockchip/rk3308-rock-s0.dts",
-   "rockchip/rk3308-sakurapi-rk3308b.dts"
+   "rockchip/rk3308-sakurapi-rk3308b.dts",
+   "rockchip/rk3308-unihiker-m10-v1.2.dts"
   ],
   "rk3328": [
    "rockchip/rk3318-a95x-z2.dts",
@@ -849,6 +870,8 @@
   "rk3528": [
    "rockchip/rk3528-armsom-sige1.dts",
    "rockchip/rk3528-hinlink-h28k.dts",
+   "rockchip/rk3528-mangopi-m28k.dts",
+   "rockchip/rk3528-nanopi-r28s.dts",
    "rockchip/rk3528-nanopi-zero2.dts",
    "rockchip/rk3528-radxa-e20c.dts",
    "rockchip/rk3528-rock-2a.dts",
@@ -921,6 +944,7 @@
   ],
   "rk3588": [
    "rockchip/rk3582-radxa-e52c.dts",
+   "rockchip/rk3582-radxa-e54c.dts",
    "rockchip/rk3588-armsom-sige7.dts",
    "rockchip/rk3588-armsom-w3.dts",
    "rockchip/rk3588-coolpi-cm5-evb.dts",
@@ -932,6 +956,7 @@
    "rockchip/rk3588-friendlyelec-cm3588-nas.dts",
    "rockchip/rk3588-h96-max-v58.dts",
    "rockchip/rk3588-jaguar.dts",
+   "rockchip/rk3588-lubancat-5io.dts",
    "rockchip/rk3588-nanopc-t6-lts.dts",
    "rockchip/rk3588-nanopc-t6.dts",
    "rockchip/rk3588-ok3588-c.dts",
@@ -944,6 +969,7 @@
    "rockchip/rk3588-rock-5b-plus.dts",
    "rockchip/rk3588-rock-5b.dts",
    "rockchip/rk3588-rock-5t.dts",
+   "rockchip/rk3588-tiger-displayport-carrier.dts",
    "rockchip/rk3588-tiger-haikou.dts",
    "rockchip/rk3588-toybrick-x0.dts",
    "rockchip/rk3588-turing-rk1.dts",
@@ -955,6 +981,7 @@
    "rockchip/rk3588s-indiedroid-nova.dts",
    "rockchip/rk3588s-khadas-edge2.dts",
    "rockchip/rk3588s-lubancat-4.dts",
+   "rockchip/rk3588s-nanopi-m6v1.dts",
    "rockchip/rk3588s-nanopi-r6c.dts",
    "rockchip/rk3588s-nanopi-r6s.dts",
    "rockchip/rk3588s-odroid-m2.dts",
@@ -1076,13 +1103,15 @@
   ],
   "sm8550": [
    "qcom/qcs8550-aim300-aiot.dts",
+   "qcom/qcs8550-imdt-sbc.dts",
    "qcom/qcs8550-rb5gen2.dts",
    "qcom/sm8550-hdk.dts"
   ],
   "sm8650": [
    "qcom/sm8650-hdk.dts",
    "qcom/sm8650-mtp.dts",
-   "qcom/sm8650-qrd.dts"
+   "qcom/sm8650-qrd.dts",
+   "qcom/sm8650-valve-deckard.dts"
   ],
   "t7": [
    "amlogic/amlogic-t7-a311d2-an400.dts",
@@ -1119,6 +1148,7 @@
    "nvidia/tegra264-p4071-0000+p3834-0008.dts"
   ],
   "x1e80100": [
+   "qcom/hamoa-advantech-som-db5830.dts",
    "qcom/hamoa-iot-evk.dts",
    "qcom/hamoa-lenovo-ideacentre-mini-01q8x10.dts",
    "qcom/x1e001de-devkit.dts",
@@ -1128,5 +1158,5 @@
    "qcom/purwa-iot-evk.dts"
   ]
  },
- "tag": "v7.3"
+ "tag": "v7.4"
 }

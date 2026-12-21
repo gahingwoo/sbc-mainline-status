@@ -1,4 +1,4 @@
-# MSM8939 / APQ8039 feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# MSM8939 / APQ8039 feature map, derived from the kernel at v7.4 in CI (sbcml/derive.py):
 # each SoC node's kind from its binding, the nodes it needs from its phys,
 # iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
 
@@ -23,6 +23,20 @@ features:
   name_zh: GPU
   requires:
   - gpu
+- id: vdec
+  name: Video decode
+  name_zh: 视频解码
+  requires:
+  - venus
+  flags:
+  - needs_userspace
+- id: venc
+  name: Video encode
+  name_zh: 视频编码
+  requires:
+  - venus
+  flags:
+  - needs_userspace
 - id: usb_otg
   name: USB OTG
   name_zh: USB OTG

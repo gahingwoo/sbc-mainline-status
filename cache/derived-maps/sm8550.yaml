@@ -1,4 +1,4 @@
-# SM8550 / QCS8550 feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# SM8550 / QCS8550 feature map, derived from the kernel at v7.4 in CI (sbcml/derive.py):
 # each SoC node's kind from its binding, the nodes it needs from its phys,
 # iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
 
@@ -115,7 +115,6 @@ features:
   - - pm8550vs_g_temp_alarm
   - - pm8550b_temp_alarm
   - - pmr735d_k_temp_alarm
-  - - pmr735d_l_temp_alarm
   - - pm8010_m_temp_alarm
   - - pm8010_n_temp_alarm
   - - tsens0

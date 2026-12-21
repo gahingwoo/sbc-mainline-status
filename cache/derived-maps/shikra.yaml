@@ -1,4 +1,4 @@
-# SHIKRA feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# SHIKRA feature map, derived from the kernel at v7.4 in CI (sbcml/derive.py):
 # each SoC node's kind from its binding, the nodes it needs from its phys,
 # iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
 
@@ -14,11 +14,34 @@ root_compatible:
 - qcom,shikra-iqs-som
 derived: true
 features:
+- id: gpu
+  name: GPU
+  name_zh: GPU
+  requires:
+  - gpu
+- id: usb3
+  name: USB 3
+  name_zh: USB 3
+  requires:
+  - usb_1
+  - usb_1_hsphy
+  - usb_qmpphy
+- id: usb2
+  name: USB 2 host
+  name_zh: USB 2 主机
+  requires:
+  - usb_2
+  - usb_2_hsphy
 - id: emmc
   name: eMMC
   name_zh: eMMC
   requires:
   - sdhc_1
+- id: sd
+  name: SD card
+  name_zh: SD 卡
+  requires:
+  - sdhc_2
 - id: spi_flash
   name: SPI flash
   name_zh: SPI Flash
@@ -50,5 +73,15 @@ features:
 - id: thermal
   name: Thermal sensor
   name_zh: 温度传感
+  any_of:
+  - - msm_therm_bridge
+  - - pa_therm_bridge
+  - - quiet_therm_bridge
+  - - pm4125_tz
+  - - pm8005_tz
+  - - tsens0
+- id: adc
+  name: ADC
+  name_zh: ADC
   requires:
-  - tsens0
+  - pm4125_adc

@@ -1,4 +1,4 @@
-# H616 / H618 / H700 feature map: derived from the kernel at v7.3 in CI, with the
+# H616 / H618 / H700 feature map: derived from the kernel at v7.4 in CI, with the
 # overrides in features/h616.yaml on top (derive.merge_map). Do not edit.
 
 soc: h616
@@ -14,6 +14,13 @@ features:
   name_zh: GPU (Mali-G31)
   requires:
   - gpu
+- id: vdec
+  name: Video decode
+  name_zh: 视频解码
+  flags:
+  - needs_userspace
+  requires:
+  - /soc/video-codec@1c0e000
 - id: ethernet
   name: Ethernet (SoC EMAC)
   name_zh: 以太网 (SoC EMAC)

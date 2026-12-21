@@ -1,4 +1,4 @@
-# IPQ9650 feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# IPQ9650 feature map, derived from the kernel at v7.4 in CI (sbcml/derive.py):
 # each SoC node's kind from its binding, the nodes it needs from its phys,
 # iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
 
@@ -9,6 +9,15 @@ root_compatible:
 - qcom,ipq9650-rdp488
 derived: true
 features:
+- id: pcie
+  name: PCIe
+  name_zh: PCIe
+  any_of:
+  - - pcie3
+  - - pcie2
+  - - pcie1
+  - - pcie4
+  - - pcie0
 - id: emmc
   name: eMMC
   name_zh: eMMC

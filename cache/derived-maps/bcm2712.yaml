@@ -1,4 +1,4 @@
-# BCM2712 feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# BCM2712 feature map, derived from the kernel at v7.4 in CI (sbcml/derive.py):
 # each SoC node's kind from its binding, the nodes it needs from its phys,
 # iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
 
@@ -6,6 +6,7 @@ soc: bcm2712
 title: BCM2712
 root_compatible:
 - brcm,bcm2712
+- brcm,bcm2712-d0
 derived: true
 features:
 - id: hdmi
@@ -43,6 +44,11 @@ features:
   any_of:
   - - rp1_usb0
   - - rp1_usb1
+- id: usb_otg
+  name: USB OTG
+  name_zh: USB OTG
+  requires:
+  - usb
 - id: sd
   name: SD card
   name_zh: SD 卡
@@ -81,6 +87,11 @@ features:
     - fsl,ls208xa-ftm-alarm
     - fsl,lx2160a-ftm-alarm
     - nxp,s32g2-rtc
+- id: thermal
+  name: Thermal sensor
+  name_zh: 温度传感
+  requires:
+  - thermal
 - id: rng
   name: Hardware RNG
   name_zh: 硬件随机数

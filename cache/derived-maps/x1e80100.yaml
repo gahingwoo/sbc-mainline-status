@@ -1,4 +1,4 @@
-# X1E80100 / X1E001DE feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# X1E80100 / X1E001DE feature map, derived from the kernel at v7.4 in CI (sbcml/derive.py):
 # each SoC node's kind from its binding, the nodes it needs from its phys,
 # iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
 
@@ -7,6 +7,7 @@ title: X1E80100 / X1E001DE
 root_compatible:
 - qcom,hamoa-iot-evk
 - qcom,hamoa-iot-som
+- qcom,iq-x7181-evk-som
 - qcom,x1e001de
 - qcom,x1e001de-devkit
 - qcom,x1e80100
@@ -58,7 +59,6 @@ features:
   - - pcie5
     - pcie5_phy
   - - pcie4
-    - pcie4_phy
 - id: usb3
   name: USB 3
   name_zh: USB 3
@@ -148,4 +148,4 @@ features:
   name: Audio codec (SoC)
   name_zh: 音频编解码 (SoC)
   requires:
-  - wcd938x
+  - /audio-codec

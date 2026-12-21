@@ -1,5 +1,636 @@
 [
  {
+  "date": "2026-12-21",
+  "latest_tag": "v7.4",
+  "new_release": "v7.4",
+  "boards_added": [
+   "fsl-lx2160a-nbxv3",
+   "glymur-qcb",
+   "hamoa-advantech-som-db5830",
+   "imx91-lino-verdin-dahlia",
+   "imx91-lino-verdin-dev",
+   "imx91-toradex-osm-dev",
+   "imx93-lino-verdin-dahlia",
+   "imx93-lino-verdin-dev",
+   "imx93-toradex-osm-dev",
+   "imx93w-frdm",
+   "imx95-navq",
+   "imx95-toradex-osm-dev",
+   "imx952-frdm",
+   "k3-am6754-phyboard-rigel",
+   "monaco-ac-evk",
+   "nord-ride",
+   "nord-rrd",
+   "qcs8550-imdt-sbc",
+   "rk3308-unihiker-m10-v1.2",
+   "rk3528-mangopi-m28k",
+   "rk3528-nanopi-r28s",
+   "rk3582-radxa-e54c",
+   "rk3588-lubancat-5io",
+   "rk3588-tiger-displayport-carrier",
+   "rk3588s-nanopi-m6v1",
+   "sm8650-valve-deckard"
+  ],
+  "boards_removed": [],
+  "features": [
+   {
+    "board": "apq8039-t2",
+    "feature": "vdec",
+    "from": null,
+    "to": "disabled"
+   },
+   {
+    "board": "apq8039-t2",
+    "feature": "venc",
+    "from": null,
+    "to": "disabled"
+   },
+   {
+    "board": "bcm2712-d-rpi-5-b",
+    "feature": "usb_otg",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "bcm2712-d-rpi-5-b",
+    "feature": "thermal",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "bcm2712-rpi-5-b",
+    "feature": "usb_otg",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "bcm2712-rpi-5-b",
+    "feature": "thermal",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "eliza-cqs-evk",
+    "feature": "gpu",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "eliza-cqs-evk",
+    "feature": "pcie",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx8qm-apalis-eval",
+    "feature": "usb2",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx8qm-apalis-eval-v1.2",
+    "feature": "usb2",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx8qm-apalis-ixora-v1.1",
+    "feature": "usb2",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx8qm-apalis-v1.1-eval",
+    "feature": "usb2",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx8qm-apalis-v1.1-eval-v1.2",
+    "feature": "usb2",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx8qm-apalis-v1.1-ixora-v1.1",
+    "feature": "usb2",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx8qm-apalis-v1.1-ixora-v1.2",
+    "feature": "usb2",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx8qm-mek",
+    "feature": "usb2",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx8qm-tqma8qm-mba8x",
+    "feature": "usb2",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx8qm-var-som-symphony",
+    "feature": "usb2",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx8qp-apalis-v1.1-eval",
+    "feature": "usb2",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx8qp-apalis-v1.1-eval-v1.2",
+    "feature": "usb2",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx8qp-apalis-v1.1-ixora-v1.1",
+    "feature": "usb2",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx8qp-apalis-v1.1-ixora-v1.2",
+    "feature": "usb2",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx91-11x11-evk",
+    "feature": "emmc",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx91-11x11-frdm",
+    "feature": "emmc",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx91-11x11-frdm-s",
+    "feature": "emmc",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx91-9x9-qsb",
+    "feature": "emmc",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx91-phyboard-segin",
+    "feature": "emmc",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx91-tqma9131-mba91xxca",
+    "feature": "emmc",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx91-tqma9131-mba93xxca",
+    "feature": "emmc",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx91-var-dart-sonata",
+    "feature": "emmc",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx91-var-som-symphony",
+    "feature": "emmc",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "imx95-toradex-smarc-dev",
+    "feature": "sdio_wifi",
+    "from": "disabled",
+    "to": "described"
+   },
+   {
+    "board": "imx952-evk",
+    "feature": "sdio_wifi",
+    "from": null,
+    "to": "disabled"
+   },
+   {
+    "board": "ipq9650-rdp488",
+    "feature": "pcie",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "k3-am62p5-sk",
+    "feature": "gpu",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "k3-am62p5-var-som-symphony",
+    "feature": "gpu",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "k3-am62p5-verdin-nonwifi-dahlia",
+    "feature": "gpu",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "k3-am62p5-verdin-nonwifi-dev",
+    "feature": "gpu",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "k3-am62p5-verdin-nonwifi-ivy",
+    "feature": "gpu",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "k3-am62p5-verdin-nonwifi-mallow",
+    "feature": "gpu",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "k3-am62p5-verdin-nonwifi-yavia",
+    "feature": "gpu",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "k3-am62p5-verdin-nonwifi-zinnia",
+    "feature": "gpu",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "k3-am62p5-verdin-wifi-dahlia",
+    "feature": "gpu",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "k3-am62p5-verdin-wifi-dev",
+    "feature": "gpu",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "k3-am62p5-verdin-wifi-ivy",
+    "feature": "gpu",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "k3-am62p5-verdin-wifi-mallow",
+    "feature": "gpu",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "k3-am62p5-verdin-wifi-yavia",
+    "feature": "gpu",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "k3-am62p5-verdin-wifi-zinnia",
+    "feature": "gpu",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "k3-am67a-beagley-ai",
+    "feature": "gpu",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "k3-j722s-evm",
+    "feature": "gpu",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "mt8173-evb",
+    "feature": "gpu",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "qrb2210-arduino-imola",
+    "feature": "adc",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "qrb2210-rb1",
+    "feature": "adc",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "rk3399-firefly",
+    "feature": "hdmi_audio",
+    "from": "disabled",
+    "to": "described"
+   },
+   {
+    "board": "rk3399-kobol-helios64",
+    "feature": "adc",
+    "from": "disabled",
+    "to": "described"
+   },
+   {
+    "board": "rk3576-100ask-dshanpi-a1",
+    "feature": "camera",
+    "from": null,
+    "to": "disabled"
+   },
+   {
+    "board": "rk3576-armsom-cm5-io",
+    "feature": "camera",
+    "from": null,
+    "to": "disabled"
+   },
+   {
+    "board": "rk3576-armsom-sige5",
+    "feature": "camera",
+    "from": null,
+    "to": "disabled"
+   },
+   {
+    "board": "rk3576-evb1-v10",
+    "feature": "camera",
+    "from": null,
+    "to": "disabled"
+   },
+   {
+    "board": "rk3576-evb2-v10",
+    "feature": "camera",
+    "from": null,
+    "to": "disabled"
+   },
+   {
+    "board": "rk3576-khadas-edge-2l",
+    "feature": "camera",
+    "from": null,
+    "to": "disabled"
+   },
+   {
+    "board": "rk3576-lckfb-tspi-3m",
+    "feature": "camera",
+    "from": null,
+    "to": "disabled"
+   },
+   {
+    "board": "rk3576-luckfox-omni3576",
+    "feature": "camera",
+    "from": null,
+    "to": "disabled"
+   },
+   {
+    "board": "rk3576-nanopi-m5",
+    "feature": "camera",
+    "from": null,
+    "to": "disabled"
+   },
+   {
+    "board": "rk3576-nanopi-r76s",
+    "feature": "camera",
+    "from": null,
+    "to": "disabled"
+   },
+   {
+    "board": "rk3576-roc-pc",
+    "feature": "camera",
+    "from": null,
+    "to": "disabled"
+   },
+   {
+    "board": "rk3576-rock-4d",
+    "feature": "camera",
+    "from": null,
+    "to": "disabled"
+   },
+   {
+    "board": "rk3582-radxa-e52c",
+    "feature": "npu",
+    "from": "disabled",
+    "to": "described"
+   },
+   {
+    "board": "rk3588s-odroid-m2",
+    "feature": "npu",
+    "from": "disabled",
+    "to": "described"
+   },
+   {
+    "board": "shikra-cqm-evk",
+    "feature": "gpu",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "shikra-cqm-evk",
+    "feature": "usb3",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "shikra-cqm-evk",
+    "feature": "usb2",
+    "from": null,
+    "to": "absent"
+   },
+   {
+    "board": "shikra-cqm-evk",
+    "feature": "sd",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "shikra-cqm-evk",
+    "feature": "usbc_pd",
+    "from": "disabled",
+    "to": "described"
+   },
+   {
+    "board": "shikra-cqm-evk",
+    "feature": "adc",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "shikra-cqs-evk",
+    "feature": "gpu",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "shikra-cqs-evk",
+    "feature": "usb3",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "shikra-cqs-evk",
+    "feature": "usb2",
+    "from": null,
+    "to": "absent"
+   },
+   {
+    "board": "shikra-cqs-evk",
+    "feature": "sd",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "shikra-cqs-evk",
+    "feature": "usbc_pd",
+    "from": "disabled",
+    "to": "described"
+   },
+   {
+    "board": "shikra-cqs-evk",
+    "feature": "adc",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "shikra-iqs-evk",
+    "feature": "gpu",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "shikra-iqs-evk",
+    "feature": "usb3",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "shikra-iqs-evk",
+    "feature": "usb2",
+    "from": null,
+    "to": "absent"
+   },
+   {
+    "board": "shikra-iqs-evk",
+    "feature": "sd",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "shikra-iqs-evk",
+    "feature": "adc",
+    "from": null,
+    "to": "absent"
+   },
+   {
+    "board": "sun50i-h313-tanix-tx1",
+    "feature": "vdec",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "sun50i-h313-x96q",
+    "feature": "vdec",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "sun50i-h616-bigtreetech-cb1-manta",
+    "feature": "vdec",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "sun50i-h616-bigtreetech-pi",
+    "feature": "vdec",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "sun50i-h616-orangepi-zero2",
+    "feature": "vdec",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "sun50i-h616-x96-mate",
+    "feature": "vdec",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "sun50i-h618-longanpi-3h",
+    "feature": "vdec",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "sun50i-h618-orangepi-zero2w",
+    "feature": "vdec",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "sun50i-h618-orangepi-zero3",
+    "feature": "vdec",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "sun50i-h618-transpeed-8k618-t",
+    "feature": "vdec",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "sun50i-h618-yuzukihd-chameleon",
+    "feature": "vdec",
+    "from": null,
+    "to": "described"
+   },
+   {
+    "board": "tegra234-p3740-0002+p3701-0008",
+    "feature": "usbc_pd",
+    "from": "absent",
+    "to": "described"
+   },
+   {
+    "board": "tegra264-p4071-0000+p3834-0008",
+    "feature": "rtc",
+    "from": "disabled",
+    "to": "described"
+   }
+  ],
+  "armbian_kernels": []
+ },
+ {
   "date": "2026-12-16",
   "latest_tag": "v7.3",
   "boards_added": [],

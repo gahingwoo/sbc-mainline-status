@@ -1,4 +1,4 @@
-# RK3576 feature map: derived from the kernel at v7.3 in CI, with the
+# RK3576 feature map: derived from the kernel at v7.4 in CI, with the
 # overrides in features/rk3576.yaml on top (derive.merge_map). Do not edit.
 
 soc: rk3576
@@ -61,6 +61,15 @@ features:
   - rknn_core_1
   flags:
   - needs_userspace
+- id: camera
+  name: Camera
+  name_zh: 摄像头
+  any_of:
+  - - csi1
+    - csi_dphy0
+  - - csi3
+    - csi_dphy1
+  - - vicap
 - id: ethernet
   name: Ethernet (SoC GMAC)
   name_zh: 以太网 (SoC GMAC)

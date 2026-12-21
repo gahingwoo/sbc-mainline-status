@@ -1,4 +1,4 @@
-# i.MX93 / i.MX93W feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# i.MX93 / i.MX93W feature map, derived from the kernel at v7.4 in CI (sbcml/derive.py):
 # each SoC node's kind from its binding, the nodes it needs from its phys,
 # iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
 
@@ -11,6 +11,7 @@ root_compatible:
 - fsl,imx93-14x14-evk
 - fsl,imx93-9x9-qsb
 - fsl,imx93-wireless-evk
+- fsl,imx93-wireless-frdm
 derived: true
 features:
 - id: npu

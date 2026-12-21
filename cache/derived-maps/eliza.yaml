@@ -1,4 +1,4 @@
-# ELIZA feature map, derived from the kernel at v7.3 in CI (sbcml/derive.py):
+# ELIZA feature map, derived from the kernel at v7.4 in CI (sbcml/derive.py):
 # each SoC node's kind from its binding, the nodes it needs from its phys,
 # iommus and OF-graph links on every board of the SoC. Regenerate, do not edit.
 
@@ -27,6 +27,17 @@ features:
   - - mdss_dsi1
     - mdss_mdp
     - mdss_dsi1_phy
+- id: gpu
+  name: GPU
+  name_zh: GPU
+  requires:
+  - gpu
+- id: pcie
+  name: PCIe
+  name_zh: PCIe
+  any_of:
+  - - pcie0
+  - - pcie1
 - id: usb3
   name: USB 3
   name_zh: USB 3
