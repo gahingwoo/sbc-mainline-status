@@ -40,11 +40,16 @@ def read(name, raw, include, keep=False):
 
 # ---- addresses and interrupts ------------------------------------------------
 
+def api_socs():
+    """The SoCs on whose mainline boards socc's conflicts were looked up."""
+    from socc import api
+    return getattr(api, "ANALYZE_TESTED_SOCS", api.TESTED_SOCS)
+
+
 def conflicts(model, place=lambda path: None):
     """{"findings", "shared", "undecoded"}, or None for a SoC socc was not
     tried on: there these say too much that is not so."""
-    from socc.api import TESTED_SOCS
-    if model.name not in TESTED_SOCS:
+    if model.name not in api_socs():
         return None
     found, shared, undecoded, ran = [], [], [], 0
 
@@ -171,15 +176,16 @@ def part(what, *args):
     elif what == "pads":
         got = pads(model)
     else:
-        compatible, vendor = args
+        compatible, vendor, bsp = args
         files, about = _boards[vendor]
         board = pick([b for b in about[compatible] if b["dts"] in files], _model["name"])
-        theirs = read(board["dts"], files[board["dts"]], finder({}, vendor), _model["symbols"])[0]
-        got = {"id": board["id"], "model": board["model"], "dts": board["dts"], "tree": differences(theirs, model)}
+        # a vendor kernel's tree differs all over, which says nothing
+        tree = None if bsp else differences(read(board["dts"], files[board["dts"]], finder({}, vendor), _model["symbols"])[0], model)
         # chips by bus and address: two buses of one name can be taken for
         # another, so one that differs has to differ in the trees as well
-        differ = {e[1] for e in (got["tree"] or {}).get("all", ())}
-        got["chips"] = [c for c in chips(board, model) or () if not got["tree"] or any((c[1] + "/").startswith(p + "/") for p in differ)]
+        differ = {e[1] for e in (tree or {}).get("all", ())}
+        got = {"id": board["id"], "model": board["model"], "dts": board["dts"], "tree": tree, "vendor": bool(bsp), "chips": [
+            c for c in chips(board, model) or () if not tree or any((c[1] + "/").startswith(p + "/") for p in differ)]}
         if got["tree"]:
             del got["tree"]["all"]
     return json.dumps(got)

@@ -23,6 +23,7 @@ import json
 import re
 import shutil
 import subprocess
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -64,7 +65,7 @@ _INCLUDE = re.compile(r'^[ \t]*(?:#[ \t]*include|/include/)[ \t]*([<"])([^>"\n]+
 
 def code() -> str:
     """Fingerprint of all that decides how the page works."""
-    parts = [source_tree(Path(__file__).read_text())] + [f.read_text() for f in [*sorted(WEB.iterdir()), Path(__file__).with_name("webcheck.mjs")]]
+    parts = [source_tree(Path(__file__).read_text())] + [f.read_text() for f in [*sorted(WEB.iterdir()), *(Path(__file__).with_name(n) for n in ("webcheck.mjs", "pycompile.mjs"))]]
     return hashlib.sha256("\0".join(parts).encode()).hexdigest()
 
 
@@ -74,6 +75,26 @@ def pyodide(work: Path) -> Path:
         fetch(dst / name, sha256, [f"https://cdn.jsdelivr.net/pyodide/v{PYODIDE}/full/{name}",
                                    f"https://unpkg.com/pyodide@{PYODIDE}/{name}", published(f"{dst.name}/{name}")])
     return dst
+
+
+def _fast_names(data: dict) -> dict[str, tuple[str, str]]:
+    """What is served in place of Python's library and socc's wheel: which ->
+    name and hash."""
+    return {k: (f"{k}-{h[:10]}.zip", h) for k, h in (data.get("fast") or {}).items()}
+
+
+def make_fast(work: Path, whl: Path) -> dict[str, str]:
+    """Python's library and socc compiled, without what the page cannot reach
+    (pycompile.mjs), into work/check: a visitor's browser would take longer to
+    compile them than to do the check. Which -> its hash."""
+    with tempfile.TemporaryDirectory() as td:
+        made = {"python": Path(td) / "python", "socc": Path(td) / "socc"}
+        subprocess.run(["node", str(Path(__file__).with_name("pycompile.mjs")), str(pyodide(work)), str(whl), *map(str, made.values()),
+                        str(WEB / "check.py"), str(WEB / "more.py")], check=True, capture_output=True, timeout=TRIAL_TIME)
+        out = {k: hashlib.sha256(p.read_bytes()).hexdigest() for k, p in made.items()}
+        for k, (name, _) in _fast_names({"fast": out}).items():
+            _write(work / "check" / name, made[k].read_bytes())
+    return out
 
 
 # ---- the files a board includes ----------------------------------------------
@@ -144,7 +165,15 @@ def prepare(root: Path, work: Path, data: dict, checkout) -> None:
             raise
         packs = make_packs(work, checkout(data["tag"]), data["boards"])
         if packs != data["packs"]:  # another zlib
-            save(root, {**data, "packs": packs})
+            data["packs"] = packs
+            save(root, data)
+    try:
+        for name, sha256 in _fast_names(data).values():
+            fetch(work / "check" / name, sha256, [published(name)])
+    except OSError:
+        if checkout:  # render does without
+            data["fast"] = make_fast(work, wheel(work, data["wheel"]))
+            save(root, data)
 
 
 def load(root: Path, work: Path, data: dict) -> bool:
@@ -184,7 +213,12 @@ def publish(work: Path, data: dict, boards: list[dict], dst: Path, more: dict | 
     shutil.copytree(pyodide(work), dst / f"pyodide-{PYODIDE}")
     whl = wheel(work, data["wheel"])
     shutil.copy(whl, dst)
-    index = {"tag": data["tag"], "pyodide": f"pyodide-{PYODIDE}", "wheel": whl.name, "packs": {}, "socs": summarise(data["boards"]),
+    # compiled, or as their makers have them if that is not to be had
+    fast = {k: name for k, (name, _) in _fast_names(data).items() if (work / "check" / name).exists()}
+    for name in fast.values():
+        shutil.copy(work / "check" / name, dst)
+    index = {"tag": data["tag"], "pyodide": f"pyodide-{PYODIDE}", "python": fast.get("python") or f"pyodide-{PYODIDE}/python_stdlib.zip",
+             "wheel": fast.get("socc") or whl.name, "packs": {}, "socs": summarise(data["boards"]),
              "boards": {b["compatible"][0]: [b["id"], b["model"] or b["id"]] for b in reversed(boards) if b["compatible"]}, **(more or {})}
     for v, sha256 in data["packs"].items():
         shutil.copy(work / "check" / _pack_name(v, sha256), dst)
@@ -201,12 +235,11 @@ def trial(work: Path, whl: Path, kernel: Path, new: dict) -> dict[str, str]:
     """Refuse a socc that the page cannot use, or that finds something else
     there than on the command line: the page's own worker, under node, checks
     a board without errors and a tree with a pad conflict. Returns the packs
-    it was tried with."""
+    it was tried with; new["fast"] is what it was compiled to."""
     clean = next((b for b, r in sorted(new["boards"].items()) if "findings" in r
                   and not any(f["severity"] == "error" for f in r["findings"])), None)
     dst = work / "check-trial"
-    shutil.rmtree(dst, ignore_errors=True)
-    shutil.copytree(WEB, dst)
+    dst.mkdir(parents=True, exist_ok=True)
     conflict = dst / "conflict.dts"
     conflict.write_text(CONFLICT)
     trees = [conflict] + ([kernel / clean] if clean else [])
@@ -214,20 +247,39 @@ def trial(work: Path, whl: Path, kernel: Path, new: dict) -> dict[str, str]:
     if not any(f["severity"] == "error" for f in want[0] or []):
         raise Refused("it does not find two devices on one pad")
     packs = make_packs(work, kernel, new["boards"])
-    index = publish(work, {**new, "packs": packs}, [], dst)
-    try:
-        out = subprocess.run(["node", str(Path(__file__).with_name("webcheck.mjs")), str(dst / index), *map(str, trees)],
-                             capture_output=True, text=True, timeout=TRIAL_TIME)
-        got = json.loads(out.stdout.strip().split("\n")[-1])
-        failed = next((a["message"] for a in got if a["type"] == "failed"), None)
-    except subprocess.TimeoutExpired:
-        failed = f"no answer in {TRIAL_TIME} seconds"
-    except (ValueError, KeyError, TypeError):
-        failed = out.stderr[-300:]
-    if failed is not None:
-        raise Refused(f"the check page does not run with it: {failed}")
     key = lambda fs: sorted(json.dumps([f[k] for k in ("code", "severity", "message", "location")]) for f in fs)  # noqa: E731
-    for tree, a, w in zip(trees, got, want):
-        if a.get("type") != "result" or not a["result"]["tested"] or key(a["result"]["findings"]) != key(w):
-            raise Refused(f"the check page finds something else in {tree.name} than the command line: {json.dumps(a)[:300]}")
+
+    def fails(fast: dict) -> str | None:
+        """Why the page is not to go online with these files."""
+        shutil.rmtree(dst, ignore_errors=True)
+        shutil.copytree(WEB, dst)
+        conflict.write_text(CONFLICT)
+        index = publish(work, {**new, "packs": packs, "fast": fast}, [], dst)
+        try:
+            out = subprocess.run(["node", str(Path(__file__).with_name("webcheck.mjs")), str(dst / index), *map(str, trees)],
+                                 capture_output=True, text=True, timeout=TRIAL_TIME)
+            got = json.loads(out.stdout.strip().split("\n")[-1])
+            failed = next((a["message"] for a in got if a["type"] == "failed"), None)
+        except subprocess.TimeoutExpired:
+            failed = f"no answer in {TRIAL_TIME} seconds"
+        except (ValueError, KeyError, TypeError):
+            failed = out.stderr[-300:]
+        if failed is not None:
+            return f"the check page does not run with it: {failed}"
+        for tree, a, w in zip(trees, got, want):
+            if a.get("type") != "result" or not a["result"]["tested"] or key(a["result"]["findings"]) != key(w):
+                return f"the check page finds something else in {tree.name} than the command line: {json.dumps(a)[:300]}"
+        return None
+
+    try:
+        new["fast"] = make_fast(work, whl)
+        why = fails(new["fast"])
+    except subprocess.SubprocessError as ex:
+        why = str(getattr(ex, "stderr", ex))[-300:]
+    if why:  # not socc's fault as long as its own files work
+        warn(f"the check page starts more slowly, its compiled files are of no use: {why}")
+        new["fast"] = {}
+        why = fails({})
+    if why:
+        raise Refused(why)
     return packs

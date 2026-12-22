@@ -96,7 +96,8 @@ over the last 30 days: the one sign on the site that a board runs.
   boards of the SoC, is folded away. Below the findings: address and
   interrupt conflicts, what differs from mainline's tree of the board, and the
   pads. On a SoC socc was not tried on, findings are shown only on request and
-  with a warning. The report can be copied, or saved as text, JSON or SARIF.
+  with a warning; of a vendor kernel's tree only the chips are compared. The
+  report can be copied, or saved as text, JSON or SARIF.
 - **Method**: the rules, how "in mainline since" is reckoned, what the counts
   are out of, how Armbian boards are paired, and what is checked.
 - **Search** (masthead): boards (also by their Armbian names), SoCs, releases
@@ -191,6 +192,9 @@ What would otherwise need a person is handled in code:
   (`sbcml/soccmore.py`); conflicts that turn up on many boards at once are left
   off the board pages, with a warning, and an example of the check page that no
   longer shows what it should is not offered;
+- the check page starts from compiled files, without what it cannot reach
+  (`sbcml/pycompile.mjs`), made for each new socc and tried with it; if they
+  are of no use, from the makers' own files;
 - the check page's files come from two CDNs or PyPI, else from the published
   site itself, so an outage does not take the page away;
 - if armbian/build, the apt index, a kernel package, U-Boot, KernelCI or a

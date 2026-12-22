@@ -236,11 +236,12 @@ T = {
         "pads_card": "Pads in use", "pads_show": "Show the {n} pads", "pads_filter": "Filter pads", "pads_filter_hint": "For example gpio0, i2c or uart2", "pads_some": "{n} shown",
         "sc_same": "{n} of the {of} {soc} boards here have the same, so the mistake is probably in a .dtsi they share.",
         "chk_private_body": ["Nowhere. The check runs in this browser tab, in Python compiled to WebAssembly, and the page's security policy lets it connect to this site only. This site is a set of files with nothing to receive an upload.",
-                             "What the host sees is that the page was opened and which chip maker's include files were fetched, for example rockchip. The first check downloads about {mb} MB; the browser keeps it for the next."],
+                             "What the host sees is that the page was opened and which chip maker's kernel files were fetched, for example rockchip. The checker, about {mb} MB, is downloaded when you turn to the form; the browser keeps it for the next time."],
         "chk_covers": "What it can tell",
         "chk_covers_body": ["The check compares parts of one device tree with each other and with the pin and address data of the SoC. A result without errors means that no contradiction was found. It does not mean that the board boots, that the hardware is described completely, or that the values fit the board.",
-                            "socc has been tried on every mainline board with the SoCs below. For a board with another one the page says so, and shows the findings only if you ask for them.",
+                            "socc has been tried on {n} mainline boards, with these SoCs. For a board with another one the page says so, and shows the findings only if you ask for them.",
                             "Conflicts of addresses and interrupts, the pads and the comparison with mainline follow the findings. A difference from mainline is not a mistake, and none of them says anything about voltages."],
+        "chk_socs": "Show the SoCs",
         "chk_soft": "Software", "chk_soft_socc": "the check itself, MIT licence", "chk_soft_py": "Python in the browser, MPL 2.0", "chk_soft_wheels": "MIT and BSD licences",
         "chk_soft_kernel": "Linux {tag} device tree sources, under the licence each file names",
         "chk_card_own": "Check a tree of your own",
@@ -254,6 +255,9 @@ T = {
                    "and_more": "and {n} more",
                    "no_macro": "No file it includes defines the macros {names}. The header that does is missing, too.",
                    "no_label": "No file it includes defines {names}. The files of mainline {tag} it uses do not have it, so the tree is probably written for a patched kernel (Armbian's or a vendor's). Choose the .dtsi of that kernel which defines it, too, usually the SoC's; yours is then used in place of mainline's file of the same name.",
+                   "vendor_tree": "This tree is for a vendor's own kernel: it has parts that mainline does not know, such as {names}. What only makes sense against mainline was left out of the check.",
+                   "vendor_compared": "Only the chips on the buses are held against {board} in mainline {tag} ({file}), because the rest of a vendor kernel's tree is written differently. What differs shows what mainline has or lacks; none of it is something to fix.",
+                   "vendor_same": "Your file has the same chips on its buses as {board} in mainline {tag} ({file}). The rest of a vendor kernel's tree is written differently and was not compared.", "chips_same": "Same chips",
                    "partial": "Something the tree refers to was not found. The rest was checked, and what depends on it was not.",
                    "file": "File", "soc_unknown": "Not recognised", "board": "Mainline board", "result": "Findings", "counts": "Errors: {e}. Warnings: {w}. Notes: {i}.",
                    "untested": "socc has not been tried on mainline boards with this SoC. It knows little about this chip, and its findings may be wrong.",
@@ -283,7 +287,7 @@ T = {
                    "compared": "Held against {board} in mainline {tag} ({file}). A difference is not a mistake; a file for another kernel version has many.",
                    "chips": "Chips on the buses", "chips_head": ["Difference", "Node", "Mainline", "Your file"],
                    "chip": {"missing": "Not in your file", "disabled": "Disabled in your file", "other": "Another chip", "extra": "Only in your file"},
-                   "differ_chips": "{n} chips differ", "differ_one": "1 difference", "differ_n": "{n} differences",
+                   "differ_chip": "1 chip differs", "differ_chips": "{n} chips differ", "differ_one": "1 difference", "differ_n": "{n} differences",
                    "tree_n": "Nodes and properties ({n})", "tree_note": "Lines with - are mainline's, lines with + are yours. Labels, comments and order do not count.", "tree_more": "{n} more are not shown."},
         "finder_nojs": "This page needs JavaScript. The board list on the Boards page works without it.",
         "f_step_kernel": "Kernel", "f_step_armbian": "Armbian", "f_step_needs": "Features", "f_step_soc": "SoC", "f_step_result": "Boards",
@@ -610,11 +614,12 @@ T = {
         "pads_card": "用到的引脚", "pads_show": "显示 {n} 个引脚", "pads_filter": "筛选引脚", "pads_filter_hint": "例如 gpio0、i2c、uart2", "pads_some": "显示 {n} 个",
         "sc_same": "这里的 {of} 块 {soc} 板子有 {n} 块也这样，所以错误多半在它们共用的 .dtsi 里。",
         "chk_private_body": ["哪里也没去。检查在这个浏览器标签页里进行，用的是编译成 WebAssembly 的 Python。页面的安全策略只允许它连接本站，而本站只是一组静态文件，没有接收上传的东西。",
-                             "主机能看到的只有：这个页面被打开过，以及取了哪家芯片厂商的包含文件，例如 rockchip。第一次检查要下载约 {mb} MB，之后浏览器会留着。"],
+                             "主机能看到的只有：这个页面被打开过，以及取了哪家芯片厂商的内核文件，例如 rockchip。检查程序约 {mb} MB，用到上面的表单时才下载，之后浏览器会留着。"],
         "chk_covers": "能查出什么",
         "chk_covers_body": ["检查是把一份设备树的各部分互相对照，再和这颗 SoC 的引脚和地址数据对照。没有错误，意思是没找到矛盾，不等于板子能启动，不等于硬件描述完整，也不等于数值适合这块板子。",
-                            "下面这些 SoC，socc 在主线的每块板子上都试过。其他 SoC 页面会先说明，你要看才显示结果。",
+                            "socc 在主线的 {n} 块板子上试过，用的是下面这些 SoC。其他 SoC 页面会先说明，你要看才显示结果。",
                             "列完问题之后，还会给出地址和中断冲突、用到的引脚，以及和主线的对比。和主线不同不等于有错，这些内容也都不涉及电压是否合适。"],
+        "chk_socs": "显示这些 SoC",
         "chk_soft": "软件", "chk_soft_socc": "检查本身，MIT 许可证", "chk_soft_py": "浏览器里的 Python，MPL 2.0", "chk_soft_wheels": "MIT 和 BSD 许可证",
         "chk_soft_kernel": "Linux {tag} 的设备树源码，许可证以各文件写明的为准",
         "chk_card_own": "检查自己的设备树",
@@ -628,6 +633,9 @@ T = {
                    "and_more": "等，还有 {n} 个",
                    "no_macro": "它包含的文件都没有定义宏 {names}，定义它们的头文件也要一起选上。",
                    "no_label": "它包含的文件都没有定义 {names}。它用到的主线 {tag} 文件里没有，所以这份设备树多半是给打过补丁的内核（Armbian 或厂商的）写的。请把那套内核里定义它的 .dtsi 也选上，一般就是 SoC 的那个，同名时会用你的，不用主线的。",
+                   "vendor_tree": "这是给厂商内核写的设备树，里面有主线没有的东西，比如 {names}。只有对照主线才有意义的检查没有做。",
+                   "vendor_compared": "只把总线上的芯片和主线 {tag} 里的 {board}（{file}）对照，因为厂商内核的设备树其余部分写法不一样。不同之处说明主线多了什么、少了什么，不是要你去改。",
+                   "vendor_same": "总线上的芯片和主线 {tag} 里的 {board}（{file}）一样。厂商内核的设备树其余部分写法不一样，没有对照。", "chips_same": "芯片相同",
                    "partial": "设备树引用的有些东西没找到。其余部分照常检查了，和它们有关的没有查。",
                    "file": "文件", "soc_unknown": "没认出来", "board": "主线里的板子", "result": "发现", "counts": "错误 {e}，警告 {w}，提示 {i}",
                    "untested": "socc 还没有在主线里用这颗 SoC 的板子上试过，对这颗芯片了解很少，报出来的问题可能是错的。",
@@ -657,7 +665,7 @@ T = {
                    "compared": "和主线 {tag} 里的 {board}（{file}）对照。不同不等于有错，给别的内核版本写的文件本来就会有很多不同。",
                    "chips": "总线上的芯片", "chips_head": ["不同", "节点", "主线", "你的文件"],
                    "chip": {"missing": "你的文件里没有", "disabled": "在你的文件里被禁用", "other": "芯片不同", "extra": "只有你的文件里有"},
-                   "differ_chips": "{n} 个芯片不同", "differ_one": "1 处不同", "differ_n": "{n} 处不同",
+                   "differ_chip": "1 个芯片不同", "differ_chips": "{n} 个芯片不同", "differ_one": "1 处不同", "differ_n": "{n} 处不同",
                    "tree_n": "节点和属性（{n}）", "tree_note": "开头是 - 的是主线的，开头是 + 的是你的。标签、注释和先后顺序不算。", "tree_more": "还有 {n} 处没有列出。"},
         "finder_nojs": "这个页面需要 JavaScript。板子页的列表不用 JavaScript 也能用。",
         "f_step_kernel": "内核", "f_step_armbian": "Armbian", "f_step_needs": "功能", "f_step_soc": "SoC", "f_step_result": "结果",
@@ -874,10 +882,18 @@ def split_words(name: str) -> str:
 VENDOR_NAMES = {"rockchip": "Rockchip", "allwinner": "Allwinner", "amlogic": "Amlogic", "broadcom": "Broadcom", "mediatek": "MediaTek", "ti": "Texas Instruments", "freescale": "NXP", "cix": "CIX", "qcom": "Qualcomm", "nvidia": "NVIDIA"}
 
 
-# NXP writes these two ways; the page that asks "is my chip in it?" has the
-# one on the box
-NXP_NAMES = {"imx8mm": "i.MX 8M Mini", "imx8mn": "i.MX 8M Nano", "imx8mp": "i.MX 8M Plus", "imx8mq": "i.MX 8M Quad",
-             "imx8ulp": "i.MX 8ULP", "imx91": "i.MX 91", "imx93": "i.MX 93", "imx94": "i.MX 94", "imx95": "i.MX 95"}
+# SoCs that people know by another name than the source's
+KNOWN_AS = {
+    "imx8mm": "i.MX 8M Mini", "imx8mn": "i.MX 8M Nano", "imx8mp": "i.MX 8M Plus", "imx8mq": "i.MX 8M Quad",
+    "imx8ulp": "i.MX 8ULP", "imx8dxl": "i.MX 8DXL", "imx8dx": "i.MX 8DX", "imx8dxp": "i.MX 8DXP", "imx8qxp": "i.MX 8QXP", "imx8qm": "i.MX 8QM",
+    "imx8qp": "i.MX 8QP", "imx91": "i.MX 91", "imx93": "i.MX 93", "imx94": "i.MX 94", "imx95": "i.MX 95", "imx952": "i.MX 952",
+    "bcm2837": "BCM2837 (Raspberry Pi 3)", "bcm2711": "BCM2711 (Raspberry Pi 4)", "bcm2712": "BCM2712 (Raspberry Pi 5)",
+    "tegra210": "Tegra210 (Jetson Nano, TX1)", "tegra186": "Tegra186 (Jetson TX2)", "tegra194": "Tegra194 (Jetson Xavier)",
+    "tegra234": "Tegra234 (Jetson Orin)", "tegra264": "Tegra264 (Jetson Thor)",
+    "mt7981b": "MT7981B (Filogic 820)", "mt7986a": "MT7986A (Filogic 830)", "mt7986b": "MT7986B (Filogic 830)", "mt7988a": "MT7988A (Filogic 880)",
+    "mt8365": "MT8365 (Genio 350)", "mt8188": "MT8188 (Genio 510, 700)", "mt8195": "MT8195 (Genio 1200)",
+    "gxbb": "S905 (GXBB)", "g12a": "S905X2 (G12A)", "sm1": "S905X3 (SM1)", "j721e": "TDA4VM (J721E)", "j721s2": "AM68 (J721S2)", "j722s": "AM67 (J722S)",
+    "j784s4": "AM69 (J784S4)", "sky1": "Sky1"}
 
 
 # What a reader asks for, mapped to the feature ids of every SoC map. A board
@@ -2977,15 +2993,21 @@ class Site:
         assets = self.out / "assets/check"
         # as sent: the host compresses what is not compressed already; and one
         # chip maker's include files
-        size = sum(len(gzip.compress(f.read_bytes(), 6)) for f in [*assets.glob("pyodide-*/*"), *assets.glob("*.whl")]) \
-            + max(p.stat().st_size for p in assets.glob("*.zip")) // 2
+        index = json.loads((assets / self.chk_index).read_text())
+        of = index["pyodide"] + "/"
+        # what the worker starts from, so that it can ask for all at once
+        first = [self.chk_index, index["python"], index["wheel"], "check.py",
+                 *(of + p.name for p in (assets / index["pyodide"]).iterdir() if p.name not in ("python_stdlib.zip", "pyodide.mjs", "pyodide.asm.mjs"))]
+        files = {f + (f"?v={self.assets['check/worker.mjs']}" if f == "check.py" else ""): (assets / f).stat().st_size for f in sorted(first)}
+        size = sum(len(gzip.compress((assets / f).read_bytes(), 6)) for f in [*first, of + "pyodide.asm.mjs"]) \
+            + max((assets / p["file"]).stat().st_size for p in index["packs"].values()) // 2
         examples = [f'{self.up(lang, rel)}assets/check/{f}?v={self.assets[f"check/{f}"]}' for f in soccmore.EXAMPLES]
         example = (f"""<p class="card-note socc-examples">{e(t["chk_example"])}
       <button class="pf-v6-c-button pf-m-link pf-m-inline" type="button" data-example="{e(examples[0])}"><span class="pf-v6-c-button__text">{e(t["chk_example_clean"])}</span></button>
       <button class="pf-v6-c-button pf-m-link pf-m-inline" type="button" data-example="{e(" ".join(examples))}"><span class="pf-v6-c-button__text">{e(t["chk_example_conflict"])}</span></button></p>"""
                    if self.more and self.more["examples"] else "")
         max_mb = self.CHECK_MAX // 1048576
-        form = f"""<div id="socc" data-index="{e(up)}assets/check/{e(self.chk_index)}" data-worker="{e(self.asset(lang, rel, "check/worker.mjs"))}" data-boards="{e(self.href(lang, rel, "board/"))}" data-max="{self.CHECK_MAX}" data-seconds="{self.CHECK_SECONDS}" data-pads="{e(t["pads_show"])}" data-t="{e(json.dumps(t["chk_js"], ensure_ascii=False))}">
+        form = f"""<div id="socc" data-index="{e(up)}assets/check/{e(self.chk_index)}" data-worker="{e(self.asset(lang, rel, "check/worker.mjs"))}" data-boards="{e(self.href(lang, rel, "board/"))}" data-max="{self.CHECK_MAX}" data-seconds="{self.CHECK_SECONDS}" data-files="{e(json.dumps(files))}" data-pads="{e(t["pads_show"])}" data-t="{e(json.dumps(t["chk_js"], ensure_ascii=False))}">
 <form class="pf-v6-c-form" id="socc-form" autocomplete="off" hidden>
   <div class="pf-v6-c-form__group">
     <div class="pf-v6-c-form__group-label"><label class="pf-v6-c-form__label" for="socc-file"><span class="pf-v6-c-form__label-text">{e(t["chk_choose"])}</span></label></div>
@@ -3015,13 +3037,14 @@ class Site:
         makers: dict[str, dict[str, str]] = {}
         for b in self.d["boards"]:
             if "soc" in self.socc["boards"].get(b["dts"], {}):
-                name = NXP_NAMES.get(b["soc"]) or self.chip(b["soc"])
+                name = KNOWN_AS.get(b["soc"]) or self.chip(b["soc"])
                 makers.setdefault(self.soc_vendor(b["soc_family"]), {})[name] = b["soc_family"]
         order = lambda name: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", name)]  # noqa: E731
-        covers = paras(t["chk_covers_body"]) + self.kv([
+        n_socs = sum(map(len, makers.values()))
+        covers = paras(t["chk_covers_body"], n=sum("soc" in r for r in self.socc["boards"].values())) + f'<details class="dt-more"><summary>{e(t["chk_socs"])} ({n_socs})</summary>' + self.kv([
             (VENDOR_NAMES.get(v, v.title()), t["list_sep"].join(
-                f'<a class="nowrap" href="{e(self.href(lang, rel, f"soc/{socs[n]}/"))}">{e(n)}</a>' for n in sorted(socs, key=order)))
-            for v, socs in sorted(makers.items(), key=lambda x: VENDOR_NAMES.get(x[0], x[0]))])
+                f'<a{"" if "(" in n else ' class="nowrap"'} href="{e(self.href(lang, rel, f"soc/{socs[n]}/"))}">{e(n)}</a>' for n in sorted(socs, key=order)))
+            for v, socs in sorted(makers.items(), key=lambda x: VENDOR_NAMES.get(x[0], x[0]))]) + "</details>"
         soft = self.kv([(f'socc {self.socc["socc"]}', f'<a href="{SOCC_REPO}">github.com/gahingwoo/SoC-Consistency</a><span class="meta">{e(t["chk_soft_socc"])}</span>'),
                         (f"Pyodide {webcheck.PYODIDE}", f'<a href="https://github.com/pyodide/pyodide">github.com/pyodide/pyodide</a><span class="meta">{e(t["chk_soft_py"])}</span>'),
                         ("PyYAML, Click", e(t["chk_soft_wheels"])),

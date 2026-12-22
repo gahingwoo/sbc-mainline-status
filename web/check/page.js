@@ -10,7 +10,7 @@
   var go = $('socc-go'), stop = $('socc-stop'), status = $('socc-status');
   var section = $('result'), out = $('socc-result');
   var worker = null, ready = false, waiting = null, timer = null;
-  var steps = [], step = null, current = null, wants = false;
+  var percent = 0, steps = [], step = null, current = null, wants = false;
 
   function fill(s, values) { return s.replace(/\{(\w+)\}/g, function (_, k) { return values[k]; }); }
   function el(tag, cls, content) {
@@ -69,8 +69,23 @@
     // a part of the last result may still be on its way: it is dropped, and
     // the worker takes this next
     if (ready) { send(); return; }
+    loading();
+    warm();
+  }
+  // How far the download is, for the eyes only: read aloud, each number would
+  // interrupt the last
+  function loading() {
     say(t.loading);
+    var n = el('span', 'socc-percent', percent ? percent + '%' : '');
+    n.setAttribute('aria-hidden', 'true');
+    status.appendChild(document.createTextNode(' '));
+    status.appendChild(n);
+  }
+  // Start Python. Also when somebody turns to the form: by the time a file is
+  // chosen it is there.
+  function warm() {
     if (!worker) {
+      percent = 0;
       // import(), not import: under the page's policy the plain statement
       // would need this site named as a source of workers
       var code = 'import(' + JSON.stringify(new URL(root.dataset.worker, location.href).href) + ').catch(function (e) {'
@@ -78,8 +93,14 @@
       var url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
       worker = new Worker(url, { type: 'module' });
       worker.onmessage = function (e) { heard(e.data); };
-      worker.onerror = function (e) { e.preventDefault(); console.warn('socc: ' + e.message); drop(); say(t.no_start, true); };
+      worker.onerror = function (e) { e.preventDefault(); console.warn('socc: ' + e.message); fell(t.no_start); };
     }
+  }
+  // the worker is lost; nobody is told who did not ask for anything yet
+  function fell(why) {
+    var asked = waiting || go.disabled;
+    drop();
+    if (asked) say(why, true);
   }
   function next() {
     step = steps.shift() || null;
@@ -93,8 +114,14 @@
     [step].concat(steps).forEach(function (s) { if (s) part(s, null, true); });
     steps = []; step = null;
   }
+  function start() {
+    var files = {}, sizes = JSON.parse(root.dataset.files), index = new URL(root.dataset.index, location.href).href;
+    Object.keys(sizes).forEach(function (f) { files[new URL(f, index).href] = sizes[f]; });
+    worker.postMessage({ type: 'start', index: index, files: files });
+  }
   function heard(m) {
-    if (m.type === 'listening') { worker.postMessage({ type: 'start', index: new URL(root.dataset.index, location.href).href }); return; }
+    if (m.type === 'listening') { start(); return; }
+    if (m.type === 'loaded') { percent = m.percent; if (waiting) loading(); return; }
     if (m.type === 'ready') { ready = true; if (waiting) send(); return; }
     if (m.type === 'stage') {
       if (!step) say(m.stage === 'includes' ? fill(t.includes, { vendor: m.vendor }) : t.checking);
@@ -110,9 +137,8 @@
       // out of memory, or a stack too deep for the browser: this Python is lost
       console.warn('socc: ' + m.message);
       var extra = m.step && step;
-      drop();
+      fell(m.starting ? t.no_start : fill(t.failed, { message: m.message }));
       if (extra) say(t.done);
-      else say(m.starting ? t.no_start : fill(t.failed, { message: m.message }), true);
       return;
     }
     clearTimeout(timer);
@@ -280,6 +306,7 @@
       lacking(lack, r.missing, m.tag);
       out.appendChild(lack);
     }
+    if (r.tested && r.vendor_tree) out.appendChild(el('p', 'card-note', fill(t.vendor_tree, { names: (r.vendor_blocks || []).slice(0, 3).join(', ') })));
     if (r.failed_rules.length) out.appendChild(el('p', 'socc-bad', fill(t.incomplete, { rules: r.failed_rules.join(', ') })));
     if (r.overlay) out.appendChild(el('p', 'card-note', t.overlay));
     if (r.tested) findings(out, r, m.tag);
@@ -401,14 +428,15 @@
   }
   function mainline(body, data) {
     var link = boardLink(data.id, data.model), code = el('code', '', base(data.dts)), tree = data.tree;
-    var same = tree && !tree.total;
-    body.appendChild(sentence(el('p', 'card-note'), same ? t.same : t.compared, { board: link, file: code, tag: current.linux }));
-    if (same) return t.same_short;
+    var same = tree ? !tree.total : !data.chips.length;
+    var says = data.vendor ? (same ? t.vendor_same : t.vendor_compared) : same ? t.same : t.compared;
+    body.appendChild(sentence(el('p', 'card-note'), says, { board: link, file: code, tag: current.linux }));
+    if (same) return tree ? t.same_short : t.chips_same;
     if (data.chips.length) {
       body.appendChild(el('h3', 'dt-shared', t.chips));
       body.appendChild(table(t.chips_head, data.chips.map(function (c) { return [t.chip[c[0]] || c[0], short(c[1]), c[2], c[3]]; }), t.chips));
     }
-    if (!tree) return fill(t.differ_chips, { n: data.chips.length });
+    if (!tree) return fill(data.chips.length === 1 ? t.differ_chip : t.differ_chips, { n: data.chips.length });
     var pre = el('pre', 'badge-code socc-diff'), lines = el('code'), at = null;
     var line = function (cls, s) { lines.appendChild(el('span', cls, s + '\n')); };
     var prop = function (p, v) { return '    ' + p + (v ? ' = ' + v : '') + ';'; };
@@ -556,4 +584,17 @@
   });
   stop.addEventListener('click', function () { drop(); say(t.stopped); go.focus(); });
   form.hidden = false;
+  // on a metered line only for a check
+  if (!(navigator.connection && navigator.connection.saveData)) {
+    var early = false;
+    ['pointerover', 'focusin', 'click'].forEach(function (type) {
+      form.addEventListener(type, function (e) {
+        // a finger over the form may only be scrolling
+        if (early || (type === 'pointerover' && e.pointerType !== 'mouse')) return;
+        early = true;
+        warm();
+      });
+    });
+    document.addEventListener('dragenter', function (e) { if (carries(e)) warm(); });
+  }
 })();

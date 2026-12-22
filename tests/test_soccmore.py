@@ -230,6 +230,24 @@ class Parts(unittest.TestCase):
         self.assertIsNone(self.more.chips({}, model))
         self.assertIsNone(self.more.conflicts(types.SimpleNamespace(name="other")))
 
+    def test_a_vendor_kernels_tree_is_compared_by_its_chips_only(self):
+        self.more.add_boards("acme", webcheck.pack({"a.dts": b"mainline"}), json.dumps({"acme,a": [{"id": "a", "model": "A", "dts": "a.dts"}]}))
+        self.more._model.update(model=None, name="x.dts", symbols=False)
+        self.more.read = lambda *a: ("theirs", "", [])
+        self.more.differences = lambda theirs, model: {"total": 1, "entries": [], "all": [["changed", "/i2c@1/a@1", "reg", "", ""]]}
+        self.more.chips = lambda board, model: [["other", "/i2c@1/a@1", "x", "y"], ["extra", "/i2c@2/b@2", "", "z"]]
+        got = json.loads(self.more.part("mainline", "acme,a", "acme", False))
+        self.assertEqual((got["tree"]["total"], [c[1] for c in got["chips"]]), (1, ["/i2c@1/a@1"]))
+        got = json.loads(self.more.part("mainline", "acme,a", "acme", True))
+        self.assertEqual((got["tree"], got["vendor"], len(got["chips"])), (None, True, 2))
+
+    def test_socc_may_name_other_socs_for_conflicts(self):
+        model = types.SimpleNamespace(name="rk3588")
+        sys.modules["socc.api"].ANALYZE_TESTED_SOCS = {"other"}
+        with mock.patch.dict(sys.modules, {"socc.memmap": types.SimpleNamespace(check_memory=None)}):
+            self.assertIsNone(self.more.conflicts(model))
+        self.assertEqual(self.more.api_socs(), {"other"})
+
     def test_socc_goes_on_without_what_is_missing_if_it_can(self):
         got = json.loads(self.check.check("b.dts", b"a\n&x {\n y;\n};\nz", [], ""))["result"]
         self.assertTrue(self.said["skip_missing"])
