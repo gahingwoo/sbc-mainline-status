@@ -176,25 +176,30 @@ def cmd_build(a: argparse.Namespace) -> int:
 
 
 def cmd_socc(a: argparse.Namespace) -> int:
-    """Run socc on mainline's boards. It never fails the run: whatever goes
-    wrong is a warning, and the pages keep the last results or go without."""
-    from . import socc
+    """Keep socc and its results current (socc.py), and have ready what the
+    check page needs. It never fails the run: whatever goes wrong is a
+    warning, and what is online stays."""
+    from . import kernel as K
+    from . import socc, webcheck
+
+    def checkout(tag: str) -> Path:
+        if a.linux:
+            return Path(a.linux)
+        K.checkout(WORK / "linux", tag)
+        return WORK / "linux"
 
     try:
         data = json.loads((ROOT / "data/boards.json").read_text())
-        tag = data["sources"]["latest_tag"]
-
-        def checkout() -> Path:
-            if a.linux:
-                return Path(a.linux)
-            from . import kernel as K
-            K.checkout(WORK / "linux", tag)
-            return WORK / "linux"
-
-        done = socc.update(ROOT, checkout, tag, data["boards"], a.force)
+        done = socc.update(ROOT, WORK, checkout, data["sources"]["latest_tag"], [b["dts"] for b in data["boards"]])
         print("cache/socc written" if done else "cache/socc unchanged")
     except Exception as ex:  # noqa: BLE001 - see above
         warn(f"socc was not run, its last results are kept: {type(ex).__name__}: {ex}")
+    try:
+        online = socc.load(ROOT)
+        if online and "packs" in online:
+            webcheck.prepare(ROOT, WORK, online, checkout)
+    except Exception as ex:  # noqa: BLE001 - see above
+        warn(f"the check page is not updated: {type(ex).__name__}: {ex}")
     return 0
 
 
@@ -264,9 +269,8 @@ def main(argv: list[str] | None = None) -> int:
     cd = sub.add_parser("cachediff", help="after a full rescan: cache files whose content differs from HEAD")
     cd.add_argument("--exclude", action="append", default=[], help="a cache path to leave out (news, not a rescan)")
     cd.set_defaults(fn=lambda a: __import__("sbcml.cachediff", fromlist=["run"]).run(ROOT, a.exclude))
-    so = sub.add_parser("socc", help="look for contradictions in mainline's boards with socc")
+    so = sub.add_parser("socc", help="look for contradictions in mainline's boards with the newest socc")
     so.add_argument("--linux", help="a kernel tree at the newest release (default: work/linux)")
-    so.add_argument("--force", action="store_true", help="again, though nothing changed")
     so.set_defaults(fn=cmd_socc)
     r = sub.add_parser("render", help="render the static site from data/boards.json")
     r.add_argument("--out", help="output directory (default: site/)")

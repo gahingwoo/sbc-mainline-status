@@ -92,9 +92,10 @@ jobs:
         run: python -m sbcml build --refresh $([ "$FULL" = true ] && echo --force-armbian)
 
       - name: Check mainline's boards with socc
-        # only for a new release or another socc (the version is pinned in
-        # sbcml/socc.py). Whatever goes wrong is a warning: the command never
-        # fails, and a hang is cut off here
+        # with the newest socc on PyPI, once for each pair of socc and kernel
+        # release; a pair worse than what is online is not used (sbcml/socc.py).
+        # Whatever goes wrong is a warning: the command never fails, and a
+        # hang is cut off here
         continue-on-error: true
         timeout-minutes: 30
         run: python -m sbcml socc
@@ -106,13 +107,14 @@ jobs:
           # new release, a new Armbian package (old one pruned), U-Boot answers,
           # the release history, and what follows live sources (Armbian's and
           # OpenWrt's patches at their newest commit, patchwork's states, the
-          # dictionary's newest edition) are news, not a rescan that disagrees.
+          # dictionary's newest edition, socc's results with its newest
+          # version) are news, not a rescan that disagrees.
           # Compared by content: a file rewritten only because the code that
           # made it changed (its "code" fingerprint) is not a difference.
           python -m sbcml cachediff --exclude cache/uboot-defconfigs.json --exclude cache/dts-history.json \
             --exclude cache/armbian-patches.json --exclude cache/armbian-driver-patches.json \
             --exclude cache/openwrt-patches.json --exclude cache/patchwork.json \
-            --exclude cache/zh-terms.json
+            --exclude cache/zh-terms.json --exclude cache/socc
 
       - name: Commit data
         id: data

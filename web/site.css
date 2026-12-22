@@ -817,3 +817,30 @@ code.nowrap { white-space: nowrap; }
 /* socc's errors on a board's page */
 .source-errors { overflow-wrap: anywhere; }
 .source-errors li + li { margin-block-start: var(--pf-t--global--spacer--sm); }
+
+/* The check page (web/check/): a file field that is the browser's own, its
+   button drawn as PatternFly's secondary one */
+.socc-file { max-width: 100%; font: inherit; color: inherit; }
+.socc-file::file-selector-button {
+  margin-inline-end: var(--pf-t--global--spacer--md);
+  padding: var(--pf-t--global--spacer--sm) var(--pf-t--global--spacer--lg);
+  border: 1px solid var(--pf-t--global--border--color--brand--default);
+  border-radius: var(--pf-t--global--border--radius--pill);
+  background: transparent; color: var(--pf-t--global--text--color--brand--default); font: inherit; cursor: pointer;
+}
+.socc-file:focus-visible { outline: 2px solid var(--pf-t--global--border--color--brand--default); outline-offset: 2px; }
+#socc-file-note { margin-block: var(--pf-t--global--spacer--sm) 0; }
+#socc-text { font-family: var(--pf-t--global--font--family--mono); }
+.socc-status { min-height: 1.5em; margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+.socc-bad { color: var(--pf-t--global--text--color--status--danger--default); }
+#result h2:focus { outline: none; }
+#socc-result > .card-note { margin-block-start: var(--pf-t--global--spacer--md); }
+.socc-findings { margin: 0; padding: 0; list-style: none; }
+.socc-finding { padding-block: var(--pf-t--global--spacer--md); border-block-start: 1px solid var(--pf-t--global--border--color--default); max-width: 789px; overflow-wrap: anywhere; }
+.socc-finding p { margin-block: var(--pf-t--global--spacer--xs) 0; }
+.socc-finding__title { margin: 0; font: inherit; font-weight: var(--pf-t--global--font--weight--body--bold); }
+.socc-finding .badge-code { margin-block: var(--pf-t--global--spacer--sm); }
+.socc-shared { color: var(--pf-t--global--text--color--subtle); }
+.socc-more { margin-block-start: var(--pf-t--global--spacer--lg); }
+#socc-stop[hidden] { display: none; }
+.check-own { margin-block: var(--pf-t--global--spacer--md) 0; }

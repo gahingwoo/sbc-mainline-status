@@ -13,6 +13,8 @@ come from other people's repositories.
 
 from __future__ import annotations
 
+import base64
+import gzip
 import hashlib
 import html
 import json
@@ -23,7 +25,7 @@ import shutil
 from .zhterms import hand as zh_hand, merged
 from pathlib import Path
 
-from . import socc
+from . import socc, webcheck
 from .judge import describe
 from .patches import norm_subject as _norm_subject
 
@@ -215,11 +217,42 @@ T = {
         "sc_none_meta": "socc {v} on Linux {tag}. It compares parts of the source with each other; whether the board works is another question.",
         "sc_errors_meta": "socc {v} on Linux {tag}. They are in the kernel's description of the board, not in your board.",
         "sc_not": "Not checked", "sc_not_soc": "socc {v} has no data of this SoC.", "sc_not_failed": "socc {v} did not finish on this board's tree.",
+        "sc_not_new": "The last check, socc {v} on Linux {tag}, was before this board.",
         "sc_card": "Problems in the kernel source",
         "sc_card_note": "In Linux {tag}, parts of this board's device tree source contradict each other. These are mistakes in the kernel's description, not faults of your board. Found by {socc} by reading the source; nothing was tried on hardware.",
         "m_socc": "Kernel source check",
         "m_socc_body": ["{socc} {v} reads each board's device tree at {tag} and looks for parts that contradict each other: a pad that two enabled devices select, a node named for another address than its reg. The board pages list its errors; its warnings are left out.",
                         "It checks the source against itself and against the pin and address data of the SoC. A board without errors is not a board that works, and nothing is said for a SoC socc has no data of: those boards say Not checked. At {tag}: {checked} boards checked, {bad} of them with errors, {no} not checked."],
+        "chk": "Check a device tree",
+        "chk_sub": "Finds contradictions inside a device tree: two devices on one pad, a supply that is no regulator, addresses that overlap. For the .dts you are writing, or a compiled .dtb.",
+        "chk_meta": "Check a .dts or .dtb for contradictions with socc, in the browser. The file is not uploaded.",
+        "chk_file": "File", "chk_choose": "The board's .dts or .dtb, with any .dtsi of your own beside it",
+        "chk_choose_note": "Files from mainline {tag} that it includes, such as {ex}, are found without you adding them. {max} MB at most.",
+        "chk_paste": "Or paste the source", "chk_go": "Check", "chk_stop": "Stop", "chk_result": "Result",
+        "chk_nojs": "This page needs JavaScript: the check runs in the browser.",
+        "chk_private": "Where your file goes",
+        "chk_private_body": ["Nowhere. The check runs in this browser tab, in Python compiled to WebAssembly, and the page's security policy lets it connect to this site only. This site is a set of files with nothing to receive an upload.",
+                             "What the host sees is that the page was opened and which chip maker's include files were fetched, for example rockchip. The first check downloads about {mb} MB; the browser keeps it for the next."],
+        "chk_covers": "What it can tell",
+        "chk_covers_body": ["The check compares parts of one device tree with each other and with the pin and address data of the SoC. A result without errors means that no contradiction was found. It does not mean that the board boots, that the hardware is described completely, or that the values fit the board.",
+                            "Results are shown for SoCs socc has been tried on with every mainline board. For any other SoC the page says so and shows nothing."],
+        "chk_socs": "SoCs",
+        "chk_soft": "Software", "chk_soft_socc": "the check itself, MIT licence", "chk_soft_py": "Python in the browser, MPL 2.0", "chk_soft_wheels": "MIT and BSD licences",
+        "chk_soft_kernel": "Linux {tag} device tree sources, under the licence each file names",
+        "chk_card_own": "Check a tree of your own",
+        "chk_js": {"loading": "Loading the checker. The first time takes a few seconds.", "includes": "Loading the {vendor} include files.", "checking": "Checking.",
+                   "done": "Done. The result is below.", "stopped": "Stopped.", "choose": "Choose a file or paste a device tree first.",
+                   "one_board": "Choose one .dts or .dtb. Files it includes should end in .dtsi or .h.",
+                   "too_big": "That is {size} MB; at most {max} MB can be checked here.", "unreadable": "The file could not be read.",
+                   "too_long": "The check took too long and was stopped.", "no_start": "The checker could not be started. It needs a current browser and the files of this site; try again.",
+                   "failed": "The check stopped with an error: {message}", "add_file": "This file is not in mainline {tag}. Choose it together with the board's file.",
+                   "file": "File", "soc_unknown": "Not recognised", "board": "Mainline board", "result": "Findings", "counts": "Errors: {e}. Warnings: {w}. Notes: {i}.",
+                   "untested": "socc has not been tried on mainline boards with this SoC, so its findings could be wrong as easily as right and are not shown.",
+                   "incomplete": "The check is incomplete. These rules failed: {rules}.", "overlay": "This is an overlay: what it refers to in the base tree cannot be checked.",
+                   "no_errors": "No contradiction found. That is not a sign that the board works.",
+                   "has_errors": "Each error is a contradiction in the source. Read it against the schematic before changing anything.",
+                   "severity": {"error": "Error", "warning": "Warning", "info": "Note"}, "group": {"error": "Errors", "warning": "Warnings", "info": "Notes"},
+                   "at": "At", "fix": "Possible fix:", "shared": "Mainline {tag} gives the same finding on {n} of its {of} {soc} boards, so it is probably not from your change."},
         "finder_nojs": "This page needs JavaScript. The board list on the Boards page works without it.",
         "f_step_kernel": "Kernel", "f_step_armbian": "Armbian", "f_step_needs": "Features", "f_step_soc": "SoC", "f_step_result": "Boards",
         "f_kernel_q": "Which kernel will the board run?",
@@ -526,11 +559,42 @@ T = {
         "sc_none_meta": "socc {v}，Linux {tag}。它只把源码的各部分互相对照，板子能不能用是另一回事。",
         "sc_errors_meta": "socc {v}，Linux {tag}。问题在内核对这块板子的描述里，不在你的板子上。",
         "sc_not": "未检查", "sc_not_soc": "socc {v} 没有这颗 SoC 的数据。", "sc_not_failed": "socc {v} 没能检查完这块板子的设备树。",
+        "sc_not_new": "最近一次检查（socc {v}，Linux {tag}）时还没有这块板子。",
         "sc_card": "内核源码里的问题",
         "sc_card_note": "在 Linux {tag} 里，这块板子的设备树源码有自相矛盾的地方。这是内核描述里的错误，不是你的板子有故障。由 {socc} 读源码找出，没有在硬件上试过。具体说明为英文。",
         "m_socc": "内核源码检查",
         "m_socc_body": ["{socc} {v} 读每块板子在 {tag} 的设备树，找互相矛盾的地方：两个启用的设备选了同一个引脚，节点名里的地址和 reg 不一样。板子页面列出它报的错误，警告不列。",
                         "它把源码和自身对照，再和这颗 SoC 的引脚、地址数据对照。没有错误不等于板子能用。socc 没有数据的 SoC 不作判断，那些板子写“未检查”。{tag} 的情况：检查了 {checked} 块板子，其中 {bad} 块有错误，{no} 块未检查。"],
+        "chk": "检查设备树",
+        "chk_sub": "找出一份设备树里自相矛盾的地方：两个设备用同一个引脚、供电指向的不是稳压器、地址重叠。可以检查正在写的 .dts，也可以检查编译好的 .dtb。",
+        "chk_meta": "在浏览器里用 socc 检查 .dts 或 .dtb 里的矛盾，文件不会上传。",
+        "chk_file": "文件", "chk_choose": "板子的 .dts 或 .dtb，如果有自己的 .dtsi 就一起选上",
+        "chk_choose_note": "它包含的主线 {tag} 文件（比如 {ex}）不用添加，会自动找到。总共不超过 {max} MB。",
+        "chk_paste": "或者粘贴源码", "chk_go": "检查", "chk_stop": "停止", "chk_result": "结果",
+        "chk_nojs": "这个页面需要 JavaScript：检查在浏览器里进行。",
+        "chk_private": "你的文件去了哪里",
+        "chk_private_body": ["哪里也没去。检查在这个浏览器标签页里进行，用的是编译成 WebAssembly 的 Python。页面的安全策略只允许它连接本站，而本站只是一组静态文件，没有接收上传的东西。",
+                             "主机能看到的只有：这个页面被打开过，以及取了哪家芯片厂商的包含文件，例如 rockchip。第一次检查要下载约 {mb} MB，之后浏览器会留着。"],
+        "chk_covers": "能查出什么",
+        "chk_covers_body": ["检查是把一份设备树的各部分互相对照，再和这颗 SoC 的引脚和地址数据对照。没有错误，意思是没找到矛盾，不等于板子能启动，不等于硬件描述完整，也不等于数值适合这块板子。",
+                            "只有在主线所有板子上试过 socc 的 SoC 才显示结果。其他 SoC 页面会直接说明，不显示内容。"],
+        "chk_socs": "SoC",
+        "chk_soft": "软件", "chk_soft_socc": "检查本身，MIT 许可证", "chk_soft_py": "浏览器里的 Python，MPL 2.0", "chk_soft_wheels": "MIT 和 BSD 许可证",
+        "chk_soft_kernel": "Linux {tag} 的设备树源码，许可证以各文件写明的为准",
+        "chk_card_own": "检查自己的设备树",
+        "chk_js": {"loading": "正在加载检查程序，第一次需要几秒。", "includes": "正在加载 {vendor} 的包含文件。", "checking": "正在检查。",
+                   "done": "完成，结果在下面。", "stopped": "已停止。", "choose": "先选一个文件，或者粘贴设备树。",
+                   "one_board": "只选一个 .dts 或 .dtb，它包含的文件应以 .dtsi 或 .h 结尾。",
+                   "too_big": "一共 {size} MB，这里最多检查 {max} MB。", "unreadable": "读不了这个文件。",
+                   "too_long": "检查用时太长，已停止。", "no_start": "检查程序没能启动。它需要较新的浏览器和本站的文件，请再试一次。",
+                   "failed": "检查出错停止：{message}", "add_file": "主线 {tag} 里没有这个文件，请把它和板子的文件一起选上。",
+                   "file": "文件", "soc_unknown": "没认出来", "board": "主线里的板子", "result": "发现", "counts": "错误 {e}，警告 {w}，提示 {i}",
+                   "untested": "socc 还没有在主线里用这颗 SoC 的板子上试过，结果对错难说，所以不显示。",
+                   "incomplete": "检查不完整，这些规则出错了：{rules}。", "overlay": "这是一个 overlay，它在基础设备树里引用的内容没法检查。",
+                   "no_errors": "没找到矛盾。这不说明板子能用。",
+                   "has_errors": "每个错误都是源码里的矛盾。改之前先对照原理图。具体说明为英文。",
+                   "severity": {"error": "错误", "warning": "警告", "info": "提示"}, "group": {"error": "错误", "warning": "警告", "info": "提示"},
+                   "at": "位置", "fix": "可能的改法：", "shared": "主线 {tag} 的 {of} 块 {soc} 板子里有 {n} 块也报这一条，所以多半不是你的改动引起的。"},
         "finder_nojs": "这个页面需要 JavaScript。板子页的列表不用 JavaScript 也能用。",
         "f_step_kernel": "内核", "f_step_armbian": "Armbian", "f_step_needs": "功能", "f_step_soc": "SoC", "f_step_result": "结果",
         "f_kernel_q": "板子要跑哪种内核？",
@@ -704,6 +768,22 @@ def email_off(page: str) -> str:
     is lost. Cloudflare leaves anything between these comments alone, and
     injects nothing when a page has nothing left to rewrite."""
     return MAILTO_RE.sub(r"<!--email_off-->\1<!--/email_off-->", page)
+
+
+INLINE_SCRIPT = re.compile(r"<script>(.*?)</script>", re.S)
+
+
+def content_policy(page: str) -> str:
+    """Give a page a Content-Security-Policy that keeps it, and the worker it
+    starts, to this site: what a reader opens there cannot leave. GitHub Pages
+    sends no headers of ours, so it is a meta element, before anything it
+    governs; the page's inline scripts are let through by their hashes."""
+    hashes = " ".join("'sha256-" + base64.b64encode(hashlib.sha256(x.encode()).digest()).decode() + "'"
+                      for x in INLINE_SCRIPT.findall(page))
+    policy = (f"default-src 'none'; script-src 'self' 'wasm-unsafe-eval' {hashes}; worker-src blob:; connect-src 'self'; "
+              "style-src 'self'; img-src 'self' data:; font-src 'self'; form-action 'none'; base-uri 'none'")
+    return page.replace('<meta charset="utf-8">\n',
+                        f'<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="{policy}">\n', 1)
 
 
 # Icons from @patternfly/react-icons 6 (sbcml/icons.json). The three sort
@@ -903,6 +983,9 @@ class Site:
             self.dp = {}
         # what socc finds in mainline's trees (socc.py); None: not run yet
         self.socc = socc.load(web.parent)
+        # whether there is a check page (webcheck.py)
+        self.work = web.parent / "work"
+        self.chk = self.socc is not None and webcheck.load(web.parent, self.work, self.socc)
 
     def soc_vendor(self, soc: str) -> str:
         for b in self.d["boards"]:
@@ -973,6 +1056,13 @@ class Site:
         shutil.copytree(self.web, dst, ignore=shutil.ignore_patterns("VERSION"))
         for name in ("site.css", "site.js", "patternfly/patternfly-site.css", "avatar.png", "apple-touch-icon.png"):
             self.assets[name] = hashlib.sha256((dst / name).read_bytes()).hexdigest()[:10]
+        if self.chk:
+            self.assets["check/page.js"] = hashlib.sha256((dst / "check/page.js").read_bytes()).hexdigest()[:10]
+            both = b"".join((dst / "check" / f).read_bytes() for f in ("worker.mjs", "check.py"))
+            self.assets["check/worker.mjs"] = hashlib.sha256(both).hexdigest()[:10]
+            self.chk_index = webcheck.publish(self.work, self.socc, self.d["boards"], dst / "check")
+        else:
+            shutil.rmtree(dst / "check")
         (self.out / "data").mkdir(parents=True, exist_ok=True)
 
     # ---- shell -------------------------------------------------------------
@@ -992,6 +1082,7 @@ class Site:
         site = [link(self.href(lang, rel, ""), t["boards"], rel == "" or rel.startswith("board/")),
                 link(self.href(lang, rel, "finder/"), t["finder"], rel == "finder/"),
                 link(self.href(lang, rel, "compare/"), t["compare"], rel == "compare/"),
+                *([link(self.href(lang, rel, "check/"), t["chk"], rel == "check/")] if self.chk else []),
                 link(self.href(lang, rel, "releases/"), t["releases"], rel == "releases/"),
                 link(self.href(lang, rel, "about/"), t["about"], rel == "about/")]
         vendors = self.vendors()
@@ -1022,7 +1113,7 @@ class Site:
         # a few links a column, as gahingwoo.com has it: the chip makers are in
         # the side navigation and on the home page, not here
         pages = [(self.href(lang, rel, r), t[k]) for k, r in
-                 [("boards", ""), ("finder", "finder/"), ("compare", "compare/"), ("releases", "releases/"), ("about", "about/")]]
+                 [("boards", ""), ("finder", "finder/"), ("compare", "compare/")] + ([("chk", "check/")] if self.chk else []) + [("releases", "releases/"), ("about", "about/")]]
         data_page = (self.href(lang, rel, "use/"), t["use"])
         data = [data_page, (f"{up}data/boards.json", "boards.json"), (f"{up}data/changelog.json", t["changelog"]), (REPO, t["source"])]
         if self.report_url:
@@ -1098,7 +1189,7 @@ class Site:
         t, d = T[lang], self.d
         url = lambda rel: "/" + self.page_path(lang, rel)
         out = [{"t": t[k], "u": url(r), "p": t["search_page"], "x": ""} for k, r in
-               [("boards", ""), ("finder", "finder/"), ("compare", "compare/"), ("releases", "releases/"), ("about_title", "about/")]]
+               [("boards", ""), ("finder", "finder/"), ("compare", "compare/")] + ([("chk", "check/")] if self.chk else []) + [("releases", "releases/"), ("about_title", "about/")]]
         for vendor, socs in self.vendors().items():
             out.append({"t": VENDOR_NAMES.get(vendor, vendor.title()), "u": url(f"vendor/{vendor}/"),
                         "p": t["search_page"], "x": " ".join(socs)})
@@ -1221,14 +1312,16 @@ class Site:
         return f'\n<link rel="alternate" type="application/rss+xml" href="{e(link[0])}" title="{e(link[1])}">' if link else ""
 
     def shell(self, lang: str, rel: str, title: str, body: str, rail: str = "", doc: bool = True, description: str = "",
-              image: tuple | None = None) -> str:
+              image: tuple | None = None, script: str = "", policy: bool = False) -> str:
+        """script: one more of the site's scripts, by its asset name. policy:
+        let the page load from this site alone (content_policy)."""
         t = T[lang]
         other = "zh" if lang == "en" else "en"
         other_href = self.up(lang, rel) + self.page_path(other, rel)
         cls = " doc-page" if doc else ""
         cls += " with-rail" if rail else ""
         full_title = f"{title} · {t['site']}" if title != t["site"] else t["site"]
-        return f"""<!doctype html>
+        page = f"""<!doctype html>
 <html lang="{'zh-Hans' if lang == 'zh' else 'en'}" class="no-js">
 <head>
 <meta charset="utf-8">
@@ -1306,9 +1399,10 @@ class Site:
   </div>
 </div>
 {self.about_dialog(lang, rel)}{self.lang_dialog(lang, rel)}<script src="{e(self.asset(lang, rel, 'site.js'))}"></script>
-</body>
+{f"""<script src="{e(self.asset(lang, rel, script))}"></script>""" if script else ""}</body>
 </html>
 """
+        return content_policy(page) if policy else page
 
     def write(self, lang: str, rel: str, page: str) -> None:
         p = self.out / self.page_path(lang, rel) / "index.html"
@@ -1365,7 +1459,8 @@ class Site:
         t, d = T[lang], self.socc
         found = socc.errors(d, b["dts"])
         if found is None:
-            why = "sc_not_soc" if d["boards"].get(b["dts"], {}).get("why") == "soc" else "sc_not_failed"
+            r = d["boards"].get(b["dts"])
+            why = "sc_not_new" if r is None else "sc_not_soc" if r.get("why") == "soc" else "sc_not_failed"
             text, meta = e(t["sc_not"]), t[why]
         elif found:
             text = f'<a href="#source-check">{e(t["sc_error"] if len(found) == 1 else t["sc_errors"].format(n=len(found)))}</a>'
@@ -1382,7 +1477,9 @@ class Site:
         items = "".join(f'<li lang="en">{e(f["message"])}<span class="meta">{e(f["code"])} · <code>{e(f["location"])}</code></span></li>' for f in found)
         note = e(t["sc_card_note"].format(tag=self.socc["tag"], socc="{socc}")).replace(
             "{socc}", f'<a href="{SOCC_REPO}">socc</a> {e(self.socc["socc"])}')
-        return f'<p class="card-note">{note}</p><ul class="plain-list source-errors">{items}</ul>'
+        own = (f'<p class="card-note check-own"><a href="{e(self.href(lang, f"board/{b["id"]}/", "check/"))}">{e(t["chk_card_own"])}</a></p>'
+               if self.chk else "")
+        return f'<p class="card-note">{note}</p><ul class="plain-list source-errors">{items}</ul>{own}'
 
     def kci_line(self, lang: str, k: dict) -> str:
         """Boots in KernelCI's labs: the one sign here that a board runs."""
@@ -2745,6 +2842,58 @@ class Site:
         body = self.head(t["finder"], "", t["finder_sub"]) + f'<section class="section"><div class="pf-v6-c-card finder-card">{wizard}</div></section>'
         self.write(lang, rel, self.shell(lang, rel, t["finder"], body, description=t["meta_finder"]))
 
+    # what the check page takes: most mainline trees preprocess to less than a
+    # tenth of this, and a phone still gets through it in the time allowed
+    CHECK_MAX = 2 * 1048576
+    CHECK_SECONDS = 90
+
+    def check(self, lang: str) -> None:
+        """socc in the reader's browser (web/check/)."""
+        t, rel, tag = T[lang], "check/", self.socc["tag"]
+        up = self.up(lang, rel)
+        assets = self.out / "assets/check"
+        # as sent: the host compresses what is not compressed already; and one
+        # chip maker's include files
+        size = sum(len(gzip.compress(f.read_bytes(), 6)) for f in [*assets.glob("pyodide-*/*"), *assets.glob("*.whl")]) \
+            + max(p.stat().st_size for p in assets.glob("*.zip")) // 2
+        max_mb = self.CHECK_MAX // 1048576
+        form = f"""<div id="socc" data-index="{e(up)}assets/check/{e(self.chk_index)}" data-worker="{e(self.asset(lang, rel, "check/worker.mjs"))}" data-boards="{e(self.href(lang, rel, "board/"))}" data-max="{self.CHECK_MAX}" data-seconds="{self.CHECK_SECONDS}" data-t="{e(json.dumps(t["chk_js"], ensure_ascii=False))}">
+<form class="pf-v6-c-form" id="socc-form" hidden>
+  <div class="pf-v6-c-form__group">
+    <div class="pf-v6-c-form__group-label"><label class="pf-v6-c-form__label" for="socc-file"><span class="pf-v6-c-form__label-text">{e(t["chk_choose"])}</span></label></div>
+    <div class="pf-v6-c-form__group-control">
+      <input class="socc-file" type="file" id="socc-file" multiple accept=".dts,.dtsi,.dtb,.dtso,.dtbo,.h,text/plain" aria-describedby="socc-file-note">
+      <p class="card-note" id="socc-file-note">{e(t["chk_choose_note"].format(tag=tag, ex="rk3588.dtsi", max=max_mb))}</p>
+    </div>
+  </div>
+  <div class="pf-v6-c-form__group">
+    <div class="pf-v6-c-form__group-label"><label class="pf-v6-c-form__label" for="socc-text"><span class="pf-v6-c-form__label-text">{e(t["chk_paste"])}</span></label></div>
+    <div class="pf-v6-c-form__group-control"><span class="pf-v6-c-form-control pf-m-textarea pf-m-resize-vertical"><textarea id="socc-text" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></span></div>
+  </div>
+  <div class="report-actions">
+    <button class="pf-v6-c-button pf-m-primary" type="submit" id="socc-go"><span class="pf-v6-c-button__text">{e(t["chk_go"])}</span></button>
+    <button class="pf-v6-c-button pf-m-link" type="button" id="socc-stop" hidden><span class="pf-v6-c-button__text">{e(t["chk_stop"])}</span></button>
+  </div>
+  <p class="socc-status" id="socc-status" role="status"></p>
+</form>
+</div>
+<noscript><p>{e(t["chk_nojs"])}</p></noscript>"""
+        paras = lambda ps, **kw: "".join(f"<p>{e(p.format(**kw))}</p>" for p in ps)  # noqa: E731
+        socs = t["list_sep"].join(sorted({r["soc"] for r in self.socc["boards"].values() if "soc" in r}))
+        covers = paras(t["chk_covers_body"]) + self.kv([(t["chk_socs"], e(socs))])
+        soft = self.kv([(f'socc {self.socc["socc"]}', f'<a href="{SOCC_REPO}">github.com/gahingwoo/SoC-Consistency</a><span class="meta">{e(t["chk_soft_socc"])}</span>'),
+                        (f"Pyodide {webcheck.PYODIDE}", f'<a href="https://github.com/pyodide/pyodide">github.com/pyodide/pyodide</a><span class="meta">{e(t["chk_soft_py"])}</span>'),
+                        ("PyYAML, Click", e(t["chk_soft_wheels"])),
+                        (f'Linux {tag}', f'<a href="{MAINLINE_GIT}/tree/arch/arm64/boot/dts?h={e(tag)}">git.kernel.org</a><span class="meta">{e(t["chk_soft_kernel"].format(tag=tag))}</span>')])
+        cards = [("file", t["chk_file"], form),
+                 ("private", t["chk_private"], paras(t["chk_private_body"], mb=round(size / 1048576))),
+                 ("covers", t["chk_covers"], covers), ("software", t["chk_soft"], soft)]
+        parts = [self.card(i, n, body) for i, n, body in cards]
+        result = self.card("result", t["chk_result"], '<div id="socc-result"></div>').replace('<section class="section"', '<section class="section" hidden', 1)
+        body = self.head(t["chk"], "", t["chk_sub"]) + parts[0] + result + "".join(parts[1:])
+        self.write(lang, rel, self.shell(lang, rel, t["chk"], body, rail=self.rail(lang, [(i, n) for i, n, _ in cards]),
+                                         description=t["chk_meta"], script="check/page.js", policy=True))
+
     def releases(self, lang: str) -> None:
         t, rel = T[lang], "releases/"
         by_id = {b["id"]: b for b in self.d["boards"]}
@@ -2953,10 +3102,12 @@ class Site:
             self.finder(lang)
             self.compare(lang)
             self.use(lang)
+            if self.chk:
+                self.check(lang)
             (self.out / f"data/compare-{lang}.json").write_text(json.dumps(self.compare_data(lang), ensure_ascii=False, separators=(",", ":")))
             for b in self.d["boards"]:
                 self.board(lang, b)
-            n += 6 + len(self.socs()) + len(self.d["boards"]) + len(self.vendors())
+            n += 6 + bool(self.chk) + len(self.socs()) + len(self.d["boards"]) + len(self.vendors())
         self.badges()
         self.feeds()
         self.sitemap()
@@ -3088,6 +3239,7 @@ class Site:
             f"- [A board]({SITE_URL}board/rk3588-rock-5b/): board/<id>/, its features by release",
             f"- [Releases]({SITE_URL}releases/): what each mainline release added",
             f"- [Find a board]({SITE_URL}finder/) and [Compare boards]({SITE_URL}compare/)",
+            *([f"- [Check a device tree]({SITE_URL}check/): socc in the browser, for a .dts or .dtb"] if self.chk else []),
             f"- Chinese: the same pages under {SITE_URL}zh/", "",
             "## Optional", "",
             f"- [Source]({REPO}): the generator, GPL-2.0",

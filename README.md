@@ -86,6 +86,11 @@ over the last 30 days: the one sign on the site that a board runs.
 - **Kernel releases**: per release, the boards that arrived and the features
   that became described; first, a preview of the next release from
   linux-next, marked unreleased.
+- **Check a device tree** (`check/`): socc on the reader's own .dts or .dtb, in
+  the browser (Pyodide in a worker; the file is not uploaded, and a
+  Content-Security-Policy keeps the page to this site). A finding says on how
+  many of mainline's own boards of that SoC it is too. Results only for SoCs
+  socc has data of.
 - **Method**: the rules, how "in mainline since" is reckoned, what the counts
   are out of, how Armbian boards are paired, and what is checked.
 - **Search** (masthead): boards (also by their Armbian names), SoCs, releases
@@ -119,7 +124,8 @@ Also published: `data/search-<lang>.json` (the search index),
 | U-Boot (u-boot/u-boot) | `CONFIG_DEFAULT_DEVICE_TREE` of an Armbian board's `BOOTCONFIG`, to pair boards whose file names no tree |
 | KernelCI dashboard | Boots and tests per hardware platform over 30 days |
 | `features/<soc>.yaml` | Which device tree nodes make up each feature (the hand-written part) |
-| socc, one release pinned in `sbcml/socc.py` | Contradictions inside each board's tree at the newest release |
+| Pyodide, at a fixed version (`sbcml/webcheck.py`) | Python for the check page, served from the site itself |
+| PyPI | The newest release of socc: contradictions inside each board's tree at the newest kernel release |
 | `overrides.yaml` | The few pairings Armbian's and U-Boot's data cannot give (a board sold under two names) |
 
 ## Running it
@@ -171,8 +177,12 @@ What would otherwise need a person is handled in code:
   listed with its reason, never as a bare "not in mainline";
 - a SoC without a feature map of its own is judged by
   `features/_generic.yaml`, and its page says so;
-- a board on which socc crashes or hangs is "not checked", and if socc cannot
-  run at all the last results are kept;
+- a new socc on PyPI, or a new kernel release, is tried on every board and goes
+  online by itself; one that fails on many boards, checks fewer, or suddenly
+  finds errors on many is not used, and the last results stay with their own
+  version and release (`sbcml/socc.py`: the limits, and how to hold a version);
+- the check page's files come from two CDNs or PyPI, else from the published
+  site itself, so an outage does not take the page away;
 - if armbian/build, the apt index, a kernel package, U-Boot, KernelCI or a
   photo cannot be read, the last good data is kept while the rest updates.
 
