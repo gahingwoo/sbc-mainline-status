@@ -146,6 +146,13 @@ class Words(unittest.TestCase):
             self.assertIn(render.e(T[lang]["sc_same"].format(n=2, of=3, soc="S")), card)
         self.assertTrue(self.site.socc_line("en", {"dts": "c", "soc": "s"}).startswith("Not checked"))
 
+    def test_the_filter_on_the_home_page(self):
+        self.assertEqual([self.site.source_state({"dts": b}) for b in "abc"], ["bad", "bad", "no"])
+        self.site.more = None
+        self.assertEqual(self.site.source_state({"dts": "a"}), "ok")
+        self.site.socc = None
+        self.assertEqual(self.site.source_state({"dts": "a"}), "no")
+
     def test_pads(self):
         self.site.more["boards"]["a"]["pads"] = [["GPIO0_A1", "<i>", "input", "up", "level 2", "/soc/i2c@1/rtc@51; /serial@2"]]
         for lang, pull in (("en", ">up<"), ("zh", ">上拉<")):

@@ -45,7 +45,8 @@ over the last 30 days: the one sign on the site that a board runs.
 
 - **Boards**: every board with a mainline device tree, the release it arrived
   in, the share of its SoC's features it describes, and its Armbian branches.
-  Search, filter by SoC, vendor and Armbian support, sort by any column. Below
+  Search, filter by SoC, vendor, Armbian support and what the kernel source
+  check found, sort by any column. Below
   it, the Armbian boards that could not be paired with a mainline tree, each
   with the reason.
 - **A board**: its device tree, photo (from Armbian), Armbian branches and,

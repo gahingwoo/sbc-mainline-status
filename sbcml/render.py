@@ -64,6 +64,7 @@ T = {
         "start_body": "Every arm64 board with a device tree in mainline Linux, from {vendors}: which features {tag} describes, since which release, and what Armbian ships. Described means the device tree enables the nodes and an in-tree driver claims them; it does not mean they work.",
         "start_links": [["finder/", "Find a board", "a few questions, then the boards that have what you need"],
                         ["compare/", "Compare boards", "two or three side by side"],
+                        ["check/", "Check a device tree", "find mistakes in a .dts or .dtb of your own, in the browser"],
                         ["#boards", "All boards", "the table below, with search and filters"],
                         ["about/", "How it is decided", "what each result means, and where it comes from"]],
         "start_socs": "By SoC",
@@ -242,6 +243,8 @@ T = {
                             "socc has been tried on {n} mainline boards, with these SoCs. For a board with another one the page says so, and shows the findings only if you ask for them.",
                             "Conflicts of addresses and interrupts, the pads and the comparison with mainline follow the findings. A difference from mainline is not a mistake, and none of them says anything about voltages."],
         "chk_socs": "Show the SoCs",
+        "filter_source": "Kernel source", "source_opts": {"bad": "Problems found", "ok": "None found", "no": "Not checked"},
+        "m_socc_list": "Show the boards with problems",
         "chk_soft": "Software", "chk_soft_socc": "the check itself, MIT licence", "chk_soft_py": "Python in the browser, MPL 2.0", "chk_soft_wheels": "MIT and BSD licences",
         "chk_soft_kernel": "Linux {tag} device tree sources, under the licence each file names",
         "chk_card_own": "Check a tree of your own",
@@ -442,6 +445,7 @@ T = {
         "start_body": "主线 Linux 里有设备树的每一块 arm64 板子，包括 {vendors}：{tag} 描述了哪些功能、从哪个版本开始，以及 Armbian 提供什么。“已描述”指设备树启用了节点、并且有内核驱动匹配，不代表功能能用。",
         "start_links": [["finder/", "找板子", "回答几个问题，列出有你要的功能的板子"],
                         ["compare/", "对比板子", "两三块板子并排看"],
+                        ["check/", "检查设备树", "在浏览器里找出自己的 .dts 或 .dtb 里的错误"],
                         ["#boards", "全部板子", "下面的表格，可以搜索和筛选"],
                         ["about/", "判定方法", "每个结果是什么意思、从哪里来"]],
         "start_socs": "按芯片看",
@@ -620,6 +624,8 @@ T = {
                             "socc 在主线的 {n} 块板子上试过，用的是下面这些 SoC。其他 SoC 页面会先说明，你要看才显示结果。",
                             "列完问题之后，还会给出地址和中断冲突、用到的引脚，以及和主线的对比。和主线不同不等于有错，这些内容也都不涉及电压是否合适。"],
         "chk_socs": "显示这些 SoC",
+        "filter_source": "内核源码", "source_opts": {"bad": "有问题", "ok": "没找到问题", "no": "未检查"},
+        "m_socc_list": "列出有问题的板子",
         "chk_soft": "软件", "chk_soft_socc": "检查本身，MIT 许可证", "chk_soft_py": "浏览器里的 Python，MPL 2.0", "chk_soft_wheels": "MIT 和 BSD 许可证",
         "chk_soft_kernel": "Linux {tag} 的设备树源码，许可证以各文件写明的为准",
         "chk_card_own": "检查自己的设备树",
@@ -1280,7 +1286,7 @@ class Site:
         but are not shown (ids, vendor, compatible strings)."""
         t, d = T[lang], self.d
         url = lambda rel: "/" + self.page_path(lang, rel)
-        out = [{"t": t[k], "u": url(r), "p": t["search_page"], "x": ""} for k, r in
+        out = [{"t": t[k], "u": url(r), "p": t["search_page"], "x": "socc dts dtb dtsi device tree 设备树 检查" if k == "chk" else ""} for k, r in
                [("boards", ""), ("finder", "finder/"), ("compare", "compare/")] + ([("chk", "check/")] if self.chk else []) + [("releases", "releases/"), ("about_title", "about/")]]
         for vendor, socs in self.vendors().items():
             out.append({"t": VENDOR_NAMES.get(vendor, vendor.title()), "u": url(f"vendor/{vendor}/"),
@@ -1550,6 +1556,10 @@ class Site:
         found = socc.errors(self.socc, b["dts"])
         return found if found is None else found + soccmore.source_errors(self.more, b["dts"])
 
+    def source_state(self, b: dict) -> str:
+        found = self.source_errors(b) if self.socc else None
+        return "no" if found is None else "bad" if found else "ok"
+
     def socc_line(self, lang: str, b: dict) -> str:
         """The summary's row: how many errors, none, or not checked and why.
         No icon and no "passed": none found is not a sign that a board works."""
@@ -1733,6 +1743,7 @@ class Site:
 {select('armbian', t['filter_armbian'], [(None, [("yes", t["armbian_yes"], n_arm), ("no", t["armbian_no"], len(boards) - n_arm)])])}
 {select('openwrt', t['filter_openwrt'], [(None, [("yes", t["openwrt_yes"], n_ow), ("no", t["openwrt_no"], len(boards) - n_ow)])])}
 {select('cover', t['filter_cover'], [(None, [(k, v, n) for k, v in t["cover_opts"].items() if (n := sum(1 for b in boards if (b.get("coverage") or {}).get("state", "unknown") == k))])])}
+{select('source', t['filter_source'], [(None, [(k, v, n) for k, v in t["source_opts"].items() if (n := sum(1 for b in boards if self.source_state(b) == k))])]) if self.socc else ""}
 <div class="pf-v6-c-toolbar__item sort-item"><span class="pf-v6-c-form-control">
 <select aria-label="{e(t['sort_label'])}" id="board-sort">{''.join(f'<option value="{e(v)}">{e(t["sort_label"])}: {e(n)}</option>' for v, n in t["sorts"])}</select>
 <span class="pf-v6-c-form-control__utilities"><span class="pf-v6-c-form-control__toggle-icon">{ICON_ANGLE}</span></span></span></div>
@@ -1753,7 +1764,7 @@ class Site:
             search = " ".join([b["model"] or "", b["id"], b["soc"], chip_maker, b["vendor"] or "", arm_names]).lower()
             link = self.href(lang, rel, f"board/{b['id']}/")
             rows.append(
-                f'<tr class="pf-v6-c-table__tr" data-search="{e(search)}" data-soc="{e(b["soc"])}" data-vendor="{e(b["vendor"])}" data-armbian="{"yes" if b["armbian"] else "no"}" data-openwrt="{"yes" if b.get("openwrt") else "no"}" data-cover="{e((b.get("coverage") or {}).get("state", "unknown"))}"'
+                f'<tr class="pf-v6-c-table__tr" data-search="{e(search)}" data-soc="{e(b["soc"])}" data-vendor="{e(b["vendor"])}" data-armbian="{"yes" if b["armbian"] else "no"}" data-openwrt="{"yes" if b.get("openwrt") else "no"}" data-cover="{e((b.get("coverage") or {}).get("state", "unknown"))}" data-source="{self.source_state(b)}"'
                 f' data-k-name="{e((b["model"] or b["id"]).lower())}" data-k-soc="{e(b["soc"])}" data-k-since="{_vkey(b["first_tag"])}"'
                 f' data-k-described="{described / relevant if relevant else 0:.4f}"'
                 f' data-k-armbian="{max([_vkey(v.get("kernel")) for a in b["armbian"] for v in a["branches"].values()] or [-1])}"'
@@ -1813,8 +1824,8 @@ class Site:
 
         vendors = t["list_sep"].join(VENDOR_NAMES.get(v, v.title()) for v in self.vendors())
         # where to go from here: a sentence on what the site is, then the ways in
-        rows = [(f'<a href="{e(u if u.startswith("#") else self.href(lang, rel, u))}">{e(name)}</a>', e(desc)) for u, name, desc in t["start_links"] + [t["start_use"]]]
-        rows.insert(3, (e(t["start_socs"]), t["list_sep"].join(f'<a href="{e(self.href(lang, rel, f"vendor/{v}/"))}">{e(VENDOR_NAMES.get(v, v.title()))}</a>'
+        rows = [(f'<a href="{e(u if u.startswith("#") else self.href(lang, rel, u))}">{e(name)}</a>', e(desc)) for u, name, desc in t["start_links"] + [t["start_use"]] if u != "check/" or self.chk]
+        rows.insert(-2, (e(t["start_socs"]), t["list_sep"].join(f'<a href="{e(self.href(lang, rel, f"vendor/{v}/"))}">{e(VENDOR_NAMES.get(v, v.title()))}</a>'
                                                                for v in self.vendors())))
         # terms are links here, so not self.kv (which escapes its terms)
         about = (f'<p>{e(t["start_body"].format(vendors=vendors, tag=self.tag))}</p><dl class="pf-v6-c-description-list pf-m-horizontal kv">'
@@ -2690,7 +2701,7 @@ class Site:
                     fnames.setdefault(f["id"], NAMES[f["id"]][1 if lang == "zh" else 0])
                 else:
                     fnames.setdefault(f["id"], re.sub(r"\s*[（(][^)）]*[)）]$", "", fname(f, lang)) if f["id"] == "gpu" else fname(f, lang))
-        rows = {"summary": [("soc", t["soc"]), ("vendor", t["vendor"]), ("since", t["since"]), ("cover", t["cov_term"]), ("kci", t["kci"])],
+        rows = {"summary": [("soc", t["soc"]), ("vendor", t["vendor"]), ("since", t["since"]), ("cover", t["cov_term"]), ("kci", t["kci"])] + ([("sc", t["sc"])] if self.socc else []),
                 "chip": [("cpu", t["spec_rows"]["cpu"]), ("gpu", t["spec_rows"]["gpu"]), ("npu", t["spec_rows"]["npu"])],
                 "features": [("f:" + k, v) for k, v in sorted(fnames.items(), key=lambda kv: _feature_rank(kv[0]))],
                 "armbian": [("arm_board", t["armbian_board"]), ("arm_support", t["support"]), ("arm_branches", t["compare_branches"])]}
@@ -2705,6 +2716,7 @@ class Site:
                     "：" if lang == "zh" else ": ") + t["list_sep"].join(fnames.get(m["feature"], m["feature"]) for m in cov.get("missing", []))}
                     .get(cov.get("state"), t["cover_opts"]["unknown"])) if b["armbian"] else "",
                 "kci": self.kci_line(lang, b["kernelci"]) if b.get("kernelci") else "",
+                "sc": e(t["source_opts"][self.source_state(b)]) if self.socc else "",
                 "cpu": "<br>".join(e(l) for l in self.cpu_lines(lang, spec)),
                 "gpu": e(spec["gpu"]["model"]) if spec.get("gpu") else "",
                 "npu": e(t["spec_cores"].format(n=spec["npu"]["cores"])) if spec.get("npu") else "",
@@ -3216,6 +3228,7 @@ class Site:
             sc = "".join("<p>" + e(p.format(v=self.socc["socc"], tag=self.socc["tag"], checked=sum(f is not None for f in found),
                                              bad=sum(bool(f) for f in found), no=sum(f is None for f in found), socc="{socc}"))
                          .replace("{socc}", f'<a href="{SOCC_REPO}">socc</a>') + "</p>" for p in t["m_socc_body"])
+            sc += f'<p><a href="{e(self.href(lang, rel, ""))}#source=bad">{e(t["m_socc_list"])}</a></p>' if any(found) else ""
         body = (self.head(t["about_title"]) + self.card("rules", t["rules"], rules) + self.card("terms", t["m_terms"], terms)
                 + self.card("since", t["m_since"], since) + self.card("denominators", t["m_denom"], denom)
                 + self.card("pairing", t["m_pair"], pair) + self.card("cover", t["m_cover"], cover) + self.card("patches", t["m_patches"], patches)

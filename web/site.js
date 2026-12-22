@@ -354,6 +354,14 @@ var zhTerms = (function () {
       return Array.prototype.filter.call(f.querySelectorAll('input[type=checkbox]'), function (c) { return c.checked; });
     }
 
+    // a link may bring a choice along: #source=bad (the Method page's does)
+    location.hash.slice(1).split('&').forEach(function (kv) {
+      var p = kv.split('=');
+      selects.forEach(function (f) {
+        if (p[1] && f.dataset.filter === p[0]) f.querySelectorAll('input[type=checkbox]').forEach(function (c) { if (c.value === p[1]) c.checked = true; });
+      });
+    });
+
     var applied = false;   // applied once more when the Chinese table arrives
     function apply() {
       var words = (q.value || '').toLowerCase().split(/\s+/).filter(Boolean);
