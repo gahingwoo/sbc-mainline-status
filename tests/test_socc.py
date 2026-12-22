@@ -255,6 +255,7 @@ class Words(unittest.TestCase):
     def setUp(self):
         self.site = Site.__new__(Site)
         self.site.chk = False
+        self.site.more = None
         self.site.socc = {"tag": "v9.9", "socc": "1.2.3", "boards": {
             "bad": {"soc": "s", "findings": [ERROR, ERROR, {**ERROR, "severity": "warning", "message": "w"}]},
             "none": {"soc": "s", "findings": [{**ERROR, "severity": "warning"}]}, "soc": {"why": "soc"}, "failed": {"why": "failed"}}}

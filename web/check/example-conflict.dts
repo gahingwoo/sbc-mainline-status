@@ -1,0 +1,7 @@
+
+// I2C1 on pads that UART2 above uses already.
+&i2c1 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2c1m0_xfer>;
+	status = "okay";
+};

@@ -180,7 +180,7 @@ def cmd_socc(a: argparse.Namespace) -> int:
     check page needs. It never fails the run: whatever goes wrong is a
     warning, and what is online stays."""
     from . import kernel as K
-    from . import socc, webcheck
+    from . import socc, soccmore, webcheck
 
     def checkout(tag: str) -> Path:
         if a.linux:
@@ -200,6 +200,12 @@ def cmd_socc(a: argparse.Namespace) -> int:
             webcheck.prepare(ROOT, WORK, online, checkout)
     except Exception as ex:  # noqa: BLE001 - see above
         warn(f"the check page is not updated: {type(ex).__name__}: {ex}")
+        return 0
+    try:
+        if online and "packs" in online:
+            print("conflicts and pads " + ("written" if soccmore.update(ROOT, WORK, checkout, online) else "unchanged"))
+    except Exception as ex:  # noqa: BLE001 - see above
+        warn(f"no new conflicts and pads: {type(ex).__name__}: {ex}")
     return 0
 
 

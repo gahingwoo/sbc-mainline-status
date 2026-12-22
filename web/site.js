@@ -1255,3 +1255,18 @@ document.addEventListener('change', function (ev) {
     if (card) card.classList.toggle('show-nodes', t.checked);
   }
 });
+
+// A field that hides the rows of one table without the words typed: the pads
+// of a board, here and on the check page
+document.addEventListener('input', function (ev) {
+  var t = ev.target, table = t && t.dataset && t.dataset.filterRows && document.getElementById(t.dataset.filterRows);
+  if (!table) return;
+  var words = t.value.toLowerCase().split(/\s+/).filter(Boolean), n = 0;
+  Array.prototype.forEach.call(table.tBodies[0].rows, function (tr) {
+    var text = tr.textContent.toLowerCase();
+    tr.hidden = !words.every(function (w) { return text.indexOf(w) >= 0; });
+    if (!tr.hidden) n++;
+  });
+  var count = document.getElementById(t.getAttribute('aria-describedby'));
+  if (count) count.textContent = words.length ? count.dataset.text.replace('{n}', n) : '';
+});

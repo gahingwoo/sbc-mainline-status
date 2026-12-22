@@ -176,15 +176,16 @@ def summarise(boards: dict) -> dict:
     return dict(sorted(out.items()))
 
 
-def publish(work: Path, data: dict, boards: list[dict], dst: Path) -> str:
+def publish(work: Path, data: dict, boards: list[dict], dst: Path, more: dict | None = None) -> str:
     """Put runtime, wheel and packs into dst, the page's assets; return the
     name of the index its script starts from. What can change has its version
-    or hash in its name: a browser may keep it and never mixes two."""
+    or hash in its name: a browser may keep it and never mixes two.
+    more: what else goes into that index (soccmore.publish)."""
     shutil.copytree(pyodide(work), dst / f"pyodide-{PYODIDE}")
     whl = wheel(work, data["wheel"])
     shutil.copy(whl, dst)
     index = {"tag": data["tag"], "pyodide": f"pyodide-{PYODIDE}", "wheel": whl.name, "packs": {}, "socs": summarise(data["boards"]),
-             "boards": {b["compatible"][0]: [b["id"], b["model"] or b["id"]] for b in reversed(boards) if b["compatible"]}}
+             "boards": {b["compatible"][0]: [b["id"], b["model"] or b["id"]] for b in reversed(boards) if b["compatible"]}, **(more or {})}
     for v, sha256 in data["packs"].items():
         shutil.copy(work / "check" / _pack_name(v, sha256), dst)
         with zipfile.ZipFile(dst / _pack_name(v, sha256)) as z:

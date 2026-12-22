@@ -88,9 +88,12 @@ over the last 30 days: the one sign on the site that a board runs.
   linux-next, marked unreleased.
 - **Check a device tree** (`check/`): socc on the reader's own .dts or .dtb, in
   the browser (Pyodide in a worker; the file is not uploaded, and a
-  Content-Security-Policy keeps the page to this site). A finding says on how
-  many of mainline's own boards of that SoC it is too. Results only for SoCs
-  socc has data of.
+  Content-Security-Policy keeps the page to this site). The board need not be
+  in mainline. What mainline has too, in its own file of the board or on most
+  boards of the SoC, is folded away. Below the findings: address and
+  interrupt conflicts, what differs from mainline's tree of the board, and the
+  pads. On a SoC socc was not tried on, findings are shown only on request and
+  with a warning. The report can be copied, or saved as text, JSON or SARIF.
 - **Method**: the rules, how "in mainline since" is reckoned, what the counts
   are out of, how Armbian boards are paired, and what is checked.
 - **Search** (masthead): boards (also by their Armbian names), SoCs, releases
@@ -181,6 +184,10 @@ What would otherwise need a person is handled in code:
   online by itself; one that fails on many boards, checks fewer, or suddenly
   finds errors on many is not used, and the last results stay with their own
   version and release (`sbcml/socc.py`: the limits, and how to hold a version);
+- conflicts and pads follow the socc and the release that are online
+  (`sbcml/soccmore.py`); conflicts that turn up on many boards at once are left
+  off the board pages, with a warning, and an example of the check page that no
+  longer shows what it should is not offered;
 - the check page's files come from two CDNs or PyPI, else from the published
   site itself, so an outage does not take the page away;
 - if armbian/build, the apt index, a kernel package, U-Boot, KernelCI or a

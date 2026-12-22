@@ -844,3 +844,31 @@ code.nowrap { white-space: nowrap; }
 .socc-more { margin-block-start: var(--pf-t--global--spacer--lg); }
 #socc-stop[hidden] { display: none; }
 .check-own { margin-block: var(--pf-t--global--spacer--md) 0; }
+
+/* The check page's further results, and the pads of a board page */
+#socc.socc-over { outline: 2px dashed var(--pf-t--global--border--color--brand--default); outline-offset: var(--pf-t--global--spacer--md); }
+#socc-chosen, #socc-text-note { margin-block: var(--pf-t--global--spacer--xs) 0; overflow-wrap: anywhere; }
+.socc-examples { margin: 0; }
+.socc-examples .pf-v6-c-button { margin-inline-start: var(--pf-t--global--spacer--sm); }
+.socc-why { display: block; margin-block-start: var(--pf-t--global--spacer--sm); color: var(--pf-t--global--text--color--regular); max-width: 789px; }
+.socc-lack { margin-block: var(--pf-t--global--spacer--md); overflow-wrap: anywhere; }
+.socc-lack p { margin: 0; }
+.socc-tools { display: inline-flex; flex-wrap: wrap; gap: var(--pf-t--global--spacer--xs) var(--pf-t--global--spacer--md); }
+.socc-place { color: var(--pf-t--global--text--color--subtle); }
+.socc-places { margin: var(--pf-t--global--spacer--sm) 0 0; padding: 0; list-style: none; }
+.socc-places > li { padding-block: var(--pf-t--global--spacer--sm); border-block-start: 1px solid var(--pf-t--global--border--color--default); }
+.socc-places .badge-code { margin-block: var(--pf-t--global--spacer--xs); }
+.socc-findings > .socc-finding:first-child { border-block-start: 0; }
+.socc-line { font-weight: var(--pf-t--global--font--weight--body--bold); }
+.socc-diff .diff-theirs { color: var(--pf-t--global--text--color--status--danger--default); }
+.socc-diff .diff-yours { color: var(--pf-t--global--text--color--status--success--default); }
+.pads-filter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pf-t--global--spacer--sm) var(--pf-t--global--spacer--md); margin-block: var(--pf-t--global--spacer--sm); }
+.pads-filter .pf-v6-c-text-input-group { flex: 0 1 22rem; }
+.pads-table td, .socc-table td { overflow-wrap: break-word; }
+@media (max-width: 47.99rem) {
+  .pads-table td.none, .socc-table td.none { display: none; }
+  .pads-table td:first-child, .socc-table td:first-child { font-weight: var(--pf-t--global--font--weight--body--bold); }
+}
+@media (min-width: 48rem) {
+  .pads-table :is(td, th):first-child, #socc-pads-table :is(td, th):first-child { white-space: nowrap; }
+}
