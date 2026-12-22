@@ -25,7 +25,7 @@ import shutil
 from .zhterms import hand as zh_hand, merged
 from pathlib import Path
 
-from . import socc, soccmore, webcheck
+from . import pagedates, socc, soccmore, webcheck
 from .judge import describe
 from .patches import norm_subject as _norm_subject
 
@@ -3374,7 +3374,9 @@ class Site:
             (out / f"{b['id']}.svg").write_text(badge_svg(f"mainline {self.tag}", value, title))
 
     def sitemap(self) -> None:
-        """sitemap.xml lists every page with its other-language twin; robots.txt points to it."""
+        """sitemap.xml lists every page with its other-language twin and the day its
+        content last changed (pagedates.py); robots.txt points to it."""
+        dates = pagedates.load(self.root_data)
         rels = [p.parent.relative_to(self.out).as_posix() for p in sorted(self.out.glob("**/index.html"))]
         rels = sorted({r[3:] if r.startswith("zh/") else ("" if r in (".", "zh") else r) for r in rels})
         urls = []
@@ -3383,7 +3385,10 @@ class Site:
             alts = "".join(f'<xhtml:link rel="alternate" hreflang="{"zh-Hans" if l == "zh" else "en"}" href="{e(SITE_URL + self.page_path(l, rel))}"/>'
                            for l in LANGS) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{e(SITE_URL + self.page_path("en", rel))}"/>'
             for l in LANGS:
-                urls.append(f"<url><loc>{e(SITE_URL + self.page_path(l, rel))}</loc>{alts}</url>")
+                path = self.page_path(l, rel)
+                day = dates.get(path.rstrip("/") or ".")
+                lastmod = f"<lastmod>{day[0]}</lastmod>" if day else ""
+                urls.append(f"<url><loc>{e(SITE_URL + path)}</loc>{lastmod}{alts}</url>")
         (self.out / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")

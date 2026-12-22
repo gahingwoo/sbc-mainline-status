@@ -209,6 +209,22 @@ def cmd_socc(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_pagedates(a: argparse.Namespace) -> int:
+    """Render to a scratch directory and note which pages changed (sbcml/pagedates.py)."""
+    import tempfile
+    from . import pagedates
+    from .render import render
+
+    day = json.loads((ROOT / "data/boards.json").read_text())["generated"][:10]
+    with tempfile.TemporaryDirectory() as tmp:
+        render(ROOT, Path(tmp) / "site")
+        old = pagedates.load(ROOT / "data")
+        new = pagedates.update(old, Path(tmp) / "site", day)
+    pagedates.save(ROOT / "data", new)
+    print(f"{sum(old.get(rel) != row for rel, row in new.items())} of {len(new)} pages changed")
+    return 0
+
+
 def cmd_render(a: argparse.Namespace) -> int:
     from .render import render
 
@@ -278,6 +294,8 @@ def main(argv: list[str] | None = None) -> int:
     so = sub.add_parser("socc", help="look for contradictions in mainline's boards with the newest socc")
     so.add_argument("--linux", help="a kernel tree at the newest release (default: work/linux)")
     so.set_defaults(fn=cmd_socc)
+    pd = sub.add_parser("pagedates", help="note in data/page-dates.json which pages changed, for the sitemap")
+    pd.set_defaults(fn=cmd_pagedates)
     r = sub.add_parser("render", help="render the static site from data/boards.json")
     r.add_argument("--out", help="output directory (default: site/)")
     r.add_argument("--report-url", help="where readers report a wrong result (e.g. the repo's new-issue URL)")

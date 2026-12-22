@@ -116,6 +116,11 @@ jobs:
             --exclude cache/openwrt-patches.json --exclude cache/patchwork.json \
             --exclude cache/zh-terms.json --exclude cache/socc
 
+      - name: Note which pages changed
+        # for <lastmod> in sitemap.xml; without it the pages keep the day they have
+        continue-on-error: true
+        run: python -m sbcml pagedates
+
       - name: Commit data
         id: data
         run: |

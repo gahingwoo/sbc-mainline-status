@@ -118,7 +118,8 @@ a `schema` number that changes on any incompatible change.
 Also published: `data/search-<lang>.json` (the search index),
 `badge/<board>.svg` (a README badge, e.g. `mainline v7.3 | 19/26 described`),
 `feed/<board>.xml` and `zh/feed/<board>.xml` (RSS per board),
-`sitemap.xml`.
+`sitemap.xml` (each page with the day its content last changed, kept in
+`data/page-dates.json`).
 
 ## Where the data comes from
 
