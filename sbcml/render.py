@@ -221,7 +221,7 @@ T = {
         "sc_card": "Problems in the kernel source",
         "sc_card_note": "In Linux {tag}, parts of this board's device tree source contradict each other. These are mistakes in the kernel's description, not faults of your board. Found by {socc} by reading the source; nothing was tried on hardware.",
         "m_socc": "Kernel source check",
-        "m_socc_body": ["{socc} {v} reads each board's device tree at {tag} and looks for parts that contradict each other: a pad that two enabled devices select, a node named for another address than its reg. The board pages list its errors; its warnings are left out.",
+        "m_socc_body": ["{socc} {v} reads each board's device tree at {tag} and looks for parts that contradict each other: a pad that two enabled devices select, a node named for another address than its reg. The board pages list its errors; its warnings are left out. They also list devices that claim the same registers or the same interrupt of the SoC, but not several chips wired to one interrupt pin, nor what overlaps RAM: whether that is wrong depends on the board and on the boot loader.",
                         "It checks the source against itself and against the pin and address data of the SoC. A board without errors is not a board that works, and nothing is said for a SoC socc has no data of: those boards say Not checked. At {tag}: {checked} boards checked, {bad} of them with errors, {no} not checked."],
         "chk": "Check a device tree",
         "chk_sub": "Finds contradictions inside a device tree: two devices on one pad, a supply that is no regulator, addresses that overlap. For the .dts you are writing, or a compiled .dtb.",
@@ -233,7 +233,8 @@ T = {
         "chk_paste": "Or paste the source", "chk_go": "Check", "chk_stop": "Stop", "chk_result": "Result",
         "chk_nojs": "This page needs JavaScript: the check runs in the browser.",
         "chk_private": "Where your file goes",
-        "pads_show": "Show the {n} pads", "pads_filter": "Filter pads", "pads_filter_hint": "For example gpio0, i2c or uart2", "pads_some": "{n} shown",
+        "pads_card": "Pads in use", "pads_show": "Show the {n} pads", "pads_filter": "Filter pads", "pads_filter_hint": "For example gpio0, i2c or uart2", "pads_some": "{n} shown",
+        "sc_same": "{n} of the {of} {soc} boards here have the same, so the mistake is probably in a .dtsi they share.",
         "chk_private_body": ["Nowhere. The check runs in this browser tab, in Python compiled to WebAssembly, and the page's security policy lets it connect to this site only. This site is a set of files with nothing to receive an upload.",
                              "What the host sees is that the page was opened and which chip maker's include files were fetched, for example rockchip. The first check downloads about {mb} MB; the browser keeps it for the next."],
         "chk_covers": "What it can tell",
@@ -594,7 +595,7 @@ T = {
         "sc_card": "内核源码里的问题",
         "sc_card_note": "在 Linux {tag} 里，这块板子的设备树源码有自相矛盾的地方。这是内核描述里的错误，不是你的板子有故障。由 {socc} 读源码找出，没有在硬件上试过。具体说明为英文。",
         "m_socc": "内核源码检查",
-        "m_socc_body": ["{socc} {v} 读每块板子在 {tag} 的设备树，找互相矛盾的地方：两个启用的设备选了同一个引脚，节点名里的地址和 reg 不一样。板子页面列出它报的错误，警告不列。",
+        "m_socc_body": ["{socc} {v} 读每块板子在 {tag} 的设备树，找互相矛盾的地方：两个启用的设备选了同一个引脚，节点名里的地址和 reg 不一样。板子页面列出它报的错误，警告不列。占用同一段寄存器或同一条 SoC 中断的设备也会列出；几个芯片接在同一个中断脚上，或者和内存重叠的，不列，因为那算不算错要看板子和引导程序。",
                         "它把源码和自身对照，再和这颗 SoC 的引脚、地址数据对照。没有错误不等于板子能用。socc 没有数据的 SoC 不作判断，那些板子写“未检查”。{tag} 的情况：检查了 {checked} 块板子，其中 {bad} 块有错误，{no} 块未检查。"],
         "chk": "检查设备树",
         "chk_sub": "找出一份设备树里自相矛盾的地方：两个设备用同一个引脚、供电指向的不是稳压器、地址重叠。可以检查正在写的 .dts，也可以检查编译好的 .dtb。",
@@ -606,7 +607,8 @@ T = {
         "chk_paste": "或者粘贴源码", "chk_go": "检查", "chk_stop": "停止", "chk_result": "结果",
         "chk_nojs": "这个页面需要 JavaScript：检查在浏览器里进行。",
         "chk_private": "你的文件去了哪里",
-        "pads_show": "显示 {n} 个引脚", "pads_filter": "筛选引脚", "pads_filter_hint": "例如 gpio0、i2c、uart2", "pads_some": "显示 {n} 个",
+        "pads_card": "用到的引脚", "pads_show": "显示 {n} 个引脚", "pads_filter": "筛选引脚", "pads_filter_hint": "例如 gpio0、i2c、uart2", "pads_some": "显示 {n} 个",
+        "sc_same": "这里的 {of} 块 {soc} 板子有 {n} 块也这样，所以错误多半在它们共用的 .dtsi 里。",
         "chk_private_body": ["哪里也没去。检查在这个浏览器标签页里进行，用的是编译成 WebAssembly 的 Python。页面的安全策略只允许它连接本站，而本站只是一组静态文件，没有接收上传的东西。",
                              "主机能看到的只有：这个页面被打开过，以及取了哪家芯片厂商的包含文件，例如 rockchip。第一次检查要下载约 {mb} MB，之后浏览器会留着。"],
         "chk_covers": "能查出什么",
@@ -1527,11 +1529,16 @@ class Site:
             fields["release"] = release
         return f"{REPO}/issues/new?{urllib.parse.urlencode(fields)}"
 
+    def source_errors(self, b: dict) -> list[dict] | None:
+        """socc's errors on a board and its conflicts; None: not checked."""
+        found = socc.errors(self.socc, b["dts"])
+        return found if found is None else found + soccmore.source_errors(self.more, b["dts"])
+
     def socc_line(self, lang: str, b: dict) -> str:
         """The summary's row: how many errors, none, or not checked and why.
         No icon and no "passed": none found is not a sign that a board works."""
         t, d = T[lang], self.socc
-        found = socc.errors(d, b["dts"])
+        found = self.source_errors(b)
         if found is None:
             r = d["boards"].get(b["dts"])
             why = "sc_not_new" if r is None else "sc_not_soc" if r.get("why") == "soc" else "sc_not_failed"
@@ -1545,15 +1552,27 @@ class Site:
 
     def socc_card(self, lang: str, b: dict) -> str:
         """socc's errors, for a board that has any."""
-        t, found = T[lang], socc.errors(self.socc, b["dts"]) if self.socc else None
+        t, found = T[lang], self.source_errors(b) if self.socc else None
         if not found:
             return ""
-        items = "".join(f'<li lang="en">{e(f["message"])}<span class="meta">{e(f["code"])} · <code>{e(f["location"])}</code></span></li>' for f in found)
+        def item(f: dict) -> str:
+            at = f.get("location") or ", ".join(n[0] for n in f["nodes"])
+            n, of = (self.conflict_count(f, b) if "key" in f else (0, 0))
+            also = f'<span class="meta" lang="{"zh-Hans" if lang == "zh" else "en"}">{e(t["sc_same"].format(n=n, of=of, soc=self.chip(b["soc"])))}</span>' if n > 1 else ""
+            return f'<li lang="en">{e(f["message"])}<span class="meta">{e(f["code"])} · <code>{e(at)}</code></span>{also}</li>'
+        items = "".join(item(f) for f in found)
         note = e(t["sc_card_note"].format(tag=self.socc["tag"], socc="{socc}")).replace(
             "{socc}", f'<a href="{SOCC_REPO}">socc</a> {e(self.socc["socc"])}')
         own = (f'<p class="card-note check-own"><a href="{e(self.href(lang, f"board/{b["id"]}/", "check/"))}">{e(t["chk_card_own"])}</a></p>'
                if self.chk else "")
         return f'<p class="card-note">{note}</p><ul class="plain-list source-errors">{items}</ul>{own}'
+
+    def conflict_count(self, f: dict, b: dict) -> tuple[int, int]:
+        """On how many boards with this board's SoC a conflict is, and of how many."""
+        if not hasattr(self, "_conflicts"):
+            self._conflicts = soccmore.counts(self.more)
+        soc = self.more["boards"][b["dts"]]["soc"]
+        return self._conflicts[f["key"]].get(soc, 0), sum(r["soc"] == soc for r in self.more["boards"].values())
 
     def pads_filter(self, lang: str, table: str) -> str:
         """A search field that hides the rows of a table (site.js)."""
@@ -1562,6 +1581,24 @@ class Site:
                 f'<span class="pf-v6-c-text-input-group__icon">{ICON_SEARCH}</span><input class="pf-v6-c-text-input-group__text-input" type="search" data-filter-rows="{table}"'
                 f' placeholder="{e(t["pads_filter_hint"])}" aria-label="{e(t["pads_filter"])}" aria-describedby="{table}-count" autocomplete="off" spellcheck="false"></span></div></div>'
                 f'<span class="meta" id="{table}-count" role="status" data-text="{e(t["pads_some"])}"></span></div>')
+
+    def pads_card(self, lang: str, b: dict) -> tuple[str, int]:
+        """The pads a Rockchip board uses, and how many."""
+        t, js = T[lang], T[lang]["chk_js"]
+        pads = ((self.more or {}).get("boards", {}).get(b["dts"]) or {}).get("pads")
+        if not pads:
+            return "", 0
+        def user(path: str) -> str:
+            p = [x for x in path.split("/") if x]
+            return "/".join(p[-2:] if len(p) > 1 and re.match("i2c|spi|mdio|pmic|usb|pcie", p[-2]) else p[-1:])
+        rows = "".join('<tr class="pf-v6-c-table__tr">' + "".join(
+            f'<td class="pf-v6-c-table__td{"" if v else " none"}" data-label="{e(h)}">{e(v or "-").replace("/", "/<wbr>")}</td>' for h, v in zip(js["pads_head"], (
+                name, function + (f', {js["direction"].get(way, way)}' if way else ""), js["pull"].get(pull, pull), drive,
+                ", ".join(user(u) for u in by.split("; "))))) + "</tr>" for name, function, way, pull, drive, by in pads)
+        head = "".join(f'<th class="pf-v6-c-table__th pf-m-wrap" scope="col">{e(h)}</th>' for h in js["pads_head"])
+        return (f'<p class="card-note">{e(js["pads_note"])}</p><details class="dt-more"><summary>{e(t["pads_show"].format(n=len(pads)))}</summary>'
+                f'{self.pads_filter(lang, "pads-table")}<table class="pf-v6-c-table pf-m-compact pf-m-grid-md pads-table" id="pads-table" aria-label="{e(t["pads_card"])}">'
+                f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr">{head}</tr></thead><tbody class="pf-v6-c-table__tbody">{rows}</tbody></table></details>'), len(pads)
 
     def kci_line(self, lang: str, k: dict) -> str:
         """Boots in KernelCI's labs: the one sign here that a board runs."""
@@ -2066,6 +2103,10 @@ class Site:
                 rail_items.append(("vs-why", t["vs_partial"]))
         if periph:
             rail_items.append(("peripherals", t["peripherals"]))
+        pads, n_pads = self.pads_card(lang, b)
+        if pads:
+            body += self.card("pads", t["pads_card"], pads, str(n_pads))
+            rail_items.append(("pads", t["pads_card"]))
         # a badge for the board's README, linking back here
         page_url = SITE_URL + self.page_path("en", f"board/{b['id']}/")
         badge_url = f"{SITE_URL}badge/{b['id']}.svg"
@@ -2105,7 +2146,7 @@ class Site:
             rail_items.append(("openwrt-patches", t["opt"]))
         sc = self.socc_card(lang, b)
         if sc:
-            body += self.card("source-check", t["sc_card"], sc, str(len(socc.errors(self.socc, b["dts"]))))
+            body += self.card("source-check", t["sc_card"], sc, str(len(self.source_errors(b))))
             rail_items.append(("source-check", t["sc_card"]))
         body += self.card("badge", t["badge"], badge)
         # report a problem with this board: each issue form, its board filled in
@@ -3148,7 +3189,7 @@ class Site:
         patches = "".join(f"<p>{e(p)}</p>" for p in t["m_patches_body"]) + self.kv([(k, e(v)) for k, v in t["m_patch_states"]])
         sc = ""
         if self.socc:
-            found = [socc.errors(self.socc, b["dts"]) for b in d["boards"]]
+            found = [self.source_errors(b) for b in d["boards"]]
             sc = "".join("<p>" + e(p.format(v=self.socc["socc"], tag=self.socc["tag"], checked=sum(f is not None for f in found),
                                              bad=sum(bool(f) for f in found), no=sum(f is None for f in found), socc="{socc}"))
                          .replace("{socc}", f'<a href="{SOCC_REPO}">socc</a>') + "</p>" for p in t["m_socc_body"])

@@ -129,6 +129,32 @@ class Judge(unittest.TestCase):
 
 
 class Words(unittest.TestCase):
+    def setUp(self):
+        self.site = Site.__new__(Site)
+        self.site.chk = None
+        self.site.d = {"socs": {}, "boards": []}
+        self.site.socc = {"tag": "v9.9", "socc": "1.2.3", "boards": {b: {"soc": "s", "findings": []} for b in "ab"} | {"c": {"why": "soc"}}}
+        self.site.more = results({"a": ("s", [CLASH]), "b": ("s", [CLASH]), "c": ("s", [])})
+
+    def test_a_conflict_is_the_kernels_and_escaped(self):
+        a = {"dts": "a", "soc": "s"}
+        self.assertIn("1 problem in the kernel source", self.site.socc_line("en", a))
+        for lang in ("en", "zh"):
+            card = self.site.socc_card(lang, a)
+            self.assertIn("&lt;b&gt;", card)
+            self.assertIn(A, card)
+            self.assertIn(render.e(T[lang]["sc_same"].format(n=2, of=3, soc="S")), card)
+        self.assertTrue(self.site.socc_line("en", {"dts": "c", "soc": "s"}).startswith("Not checked"))
+
+    def test_pads(self):
+        self.site.more["boards"]["a"]["pads"] = [["GPIO0_A1", "<i>", "input", "up", "level 2", "/soc/i2c@1/rtc@51; /serial@2"]]
+        for lang, pull in (("en", ">up<"), ("zh", ">上拉<")):
+            card, n = self.site.pads_card(lang, {"dts": "a"})
+            self.assertEqual(n, 1)
+            for text in ("&lt;i&gt;", pull, "i2c@1/<wbr>rtc@51, serial@2", 'data-filter-rows="pads-table"'):
+                self.assertIn(text, card)
+        self.assertEqual(self.site.pads_card("en", {"dts": "b"}), ("", 0))
+
     def test_both_languages_say_the_same_things(self):
         en, zh = T["en"]["chk_js"], T["zh"]["chk_js"]
         self.assertEqual(en.keys(), zh.keys())

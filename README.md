@@ -59,8 +59,11 @@ over the last 30 days: the one sign on the site that a board runs.
   change something; a **badge** for the board's README; an **RSS feed**.
 - **Kernel source check** (on each board page): the errors
   [socc](https://github.com/gahingwoo/SoC-Consistency) finds in the board's
-  mainline tree, as problems of the kernel source; a SoC socc has no data of
-  is "not checked", and a board without errors is not said to work.
+  mainline tree, and devices that claim the same registers or the same
+  interrupt of the SoC, as problems of the kernel source; a SoC socc has no
+  data of is "not checked", and a board without errors is not said to work.
+- **Pads in use** (Rockchip boards): each pad an enabled device selects or
+  names as GPIO, with its function, pull, drive strength and user.
 - **A SoC**: when each feature's node entered the SoC device tree and when a
   driver first claimed it, then all its boards against all its features, on
   mainline or on any Armbian branch.
