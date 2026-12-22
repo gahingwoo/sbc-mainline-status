@@ -836,7 +836,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-22T13:10:38+00:00",
+ "generated": "2026-12-22T15:17:30+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -47476,7 +47476,7 @@
  },
  "openwrt_patches_meta": {
   "armbian": null,
-  "openwrt": "b6a410b",
+  "openwrt": "fab6c81",
   "release": "v7.4",
   "next": "next-20261221"
  },
@@ -66397,7 +66397,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-a64-pine64-plus",
     "boot": {
-     "PASS": 811,
+     "PASS": 812,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -91458,14 +91458,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/bcm2711-rpi-4-b",
     "boot": {
-     "PASS": 3283,
+     "PASS": 3289,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 303743,
-     "FAIL": 14822,
-     "INCONCLUSIVE": 178939
+     "PASS": 307017,
+     "FAIL": 14846,
+     "INCONCLUSIVE": 179858
     }
    }
   },
@@ -99972,7 +99972,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12b-a311d-khadas-vim3",
     "boot": {
-     "PASS": 584,
+     "PASS": 587,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -117386,7 +117386,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-gxl-s905x-libretech-cc",
     "boot": {
-     "PASS": 190,
+     "PASS": 191,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -126184,7 +126184,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-h5-libretech-all-h3-cc",
     "boot": {
-     "PASS": 798,
+     "PASS": 799,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -153662,7 +153662,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mm-innocomm-wb15-evk",
     "boot": {
-     "PASS": 739,
+     "PASS": 740,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -178520,7 +178520,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-evk",
     "boot": {
-     "PASS": 162,
+     "PASS": 163,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -189655,7 +189655,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-tqma8mpql-mba8mpxl",
     "boot": {
-     "PASS": 779,
+     "PASS": 780,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -195160,7 +195160,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-verdin-nonwifi-dahlia",
     "boot": {
-     "PASS": 91,
+     "PASS": 92,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -219470,7 +219470,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx93-11x11-frdm",
     "boot": {
-     "PASS": 471,
+     "PASS": 472,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -277426,7 +277426,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8390-genio-700-evk",
     "boot": {
-     "PASS": 314,
+     "PASS": 315,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -278756,7 +278756,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8395-genio-1200-evk",
     "boot": {
-     "PASS": 132,
+     "PASS": 133,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -319732,7 +319732,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
     "boot": {
-     "PASS": 718,
+     "PASS": 721,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -326091,7 +326091,7 @@
    "openwrt_patches": [
     {
      "subject": "[PATCH] arm64: dts: rockchip: Add HINLINK H28K",
-     "file": "101-arm64-dts-rockchip-Add-HINLINK-H28K.patch",
+     "file": "079-v7.3-arm64-dts-rockchip-Add-HINLINK-H28K.patch",
      "dir": "rockchip/patches-6.18",
      "status": {
       "how": "file",
@@ -326647,6 +326647,37 @@
    ],
    "openwrt_patches": [
     {
+     "subject": "[PATCH] arm64: dts: rockchip: Add MangoPi M28K",
+     "file": "080-v7.4-arm64-dts-rockchip-Add-MangoPi-M28K.patch",
+     "dir": "rockchip/patches-6.18",
+     "status": {
+      "how": "file",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "branches": [
+      "rockchip 6.18"
+     ],
+     "files": [
+      "rockchip/Makefile",
+      "rockchip/rk3528-mangopi-m28k.dts"
+     ]
+    },
+    {
+     "subject": "",
+     "file": "126-arm64-dts-rockchip-add-led-aliases-for-mangopi.patch",
+     "dir": "rockchip/patches-6.18",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "rockchip 6.18"
+     ],
+     "files": [
+      "rockchip/rk3528-mangopi-m28k.dts"
+     ]
+    },
+    {
      "subject": "[PATCH] arm64: dts: rockchip: Add PCIe Gen2x1 controller for RK3528",
      "file": "070-26-v6.19-arm64-dts-rockchip-Add-PCIe-Gen2x1-controller-for-RK3528.patch",
      "dir": "rockchip/patches-6.18",
@@ -326731,6 +326762,42 @@
      ]
     }
    ],
+   "openwrt": [
+    {
+     "id": "widora_mangopi-m28k",
+     "kernel": "6.18",
+     "model": "MangoPi M28K",
+     "own_tree": false,
+     "target": "rockchip/armv8",
+     "trees": [
+      "rk3528-mangopi-m28k"
+     ],
+     "url": "https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=rockchip%2Farmv8&id=widora_mangopi-m28k",
+     "vendor": "Widora"
+    }
+   ],
+   "openwrt_judged": {
+    "rockchip/armv8": {
+     "base": "v6.18",
+     "failed": [
+      "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+     ],
+     "features": {
+      "adc": "described",
+      "emmc": "described",
+      "ethernet": "described",
+      "gpu": "described",
+      "pcie": "described",
+      "rtc": "absent",
+      "sd": "described",
+      "sdio_wifi": "described",
+      "spi_flash": "absent",
+      "usb2": "partial",
+      "usb3": "described",
+      "usbc_pd": "absent"
+     }
+    }
+   },
    "io": {
     "ethernet": [
      {
@@ -368257,7 +368324,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3568-rock3a",
     "boot": {
-     "PASS": 801,
+     "PASS": 802,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -379623,7 +379690,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1617,
+     "PASS": 1619,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -460482,7 +460549,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sm8350-hdk",
     "boot": {
-     "PASS": 1166,
+     "PASS": 1167,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },

@@ -2025,18 +2025,7 @@
      "subject": "[PATCH] arm64: dts: rockchip: Add devicetree for the FriendlyElec NanoPi R28S"
     },
     {
-     "file": "100-rockchip-use-system-LED-for-OpenWrt.patch",
-     "files": [
-      "rockchip/rk3328-nanopi-r2.dtsi",
-      "rockchip/rk3328-roc.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] rockchip: use system LED for OpenWrt"
-    },
-    {
-     "file": "101-arm64-dts-rockchip-Add-HINLINK-H28K.patch",
+     "file": "079-v7.3-arm64-dts-rockchip-Add-HINLINK-H28K.patch",
      "files": [
       "rockchip/Makefile",
       "rockchip/rk3528-hinlink-h28k.dts"
@@ -2050,6 +2039,33 @@
       "where": "next"
      },
      "subject": "[PATCH] arm64: dts: rockchip: Add HINLINK H28K"
+    },
+    {
+     "file": "080-v7.4-arm64-dts-rockchip-Add-MangoPi-M28K.patch",
+     "files": [
+      "rockchip/Makefile",
+      "rockchip/rk3528-mangopi-m28k.dts"
+     ],
+     "new": [
+      "rockchip/rk3528-mangopi-m28k.dts"
+     ],
+     "status": {
+      "how": "file",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: Add MangoPi M28K"
+    },
+    {
+     "file": "100-rockchip-use-system-LED-for-OpenWrt.patch",
+     "files": [
+      "rockchip/rk3328-nanopi-r2.dtsi",
+      "rockchip/rk3328-roc.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] rockchip: use system LED for OpenWrt"
     },
     {
      "file": "103-arm64-rockchip-add-OF-node-for-USB-eth-on-NanoPi-R2S.patch",
@@ -2258,6 +2274,16 @@
       "where": "none"
      },
      "subject": "[PATCH] arm64: dts: rockchip: Update LED properties for ArmSom Sige7"
+    },
+    {
+     "file": "126-arm64-dts-rockchip-add-led-aliases-for-mangopi.patch",
+     "files": [
+      "rockchip/rk3528-mangopi-m28k.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": ""
     },
     {
      "file": "127-arm64-dts-rockchip-rk3566-Nanopi-R3S-update-LED.patch",
@@ -3274,6 +3300,6 @@
   }
  },
  "next": "next-20261221",
- "openwrt": "b6a410b",
+ "openwrt": "fab6c81",
  "release": "v7.4"
 }

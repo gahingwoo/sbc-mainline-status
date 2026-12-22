@@ -1149,6 +1149,28 @@
     }
    }
   },
+  "rk3528-mangopi-m28k": {
+   "rockchip/armv8": {
+    "base": "v6.18",
+    "failed": [
+     "400-2-arm64-dts-rockchip-Fix-regulators-gmac-and-naming-on.patch"
+    ],
+    "features": {
+     "adc": "described",
+     "emmc": "described",
+     "ethernet": "described",
+     "gpu": "described",
+     "pcie": "described",
+     "rtc": "absent",
+     "sd": "described",
+     "sdio_wifi": "described",
+     "spi_flash": "absent",
+     "usb2": "partial",
+     "usb3": "described",
+     "usbc_pd": "absent"
+    }
+   }
+  },
   "rk3528-nanopi-r28s": {
    "rockchip/armv8": {
     "base": "v6.18",
@@ -2529,6 +2551,6 @@
    }
   }
  },
- "key": "d857a15debb87ce7",
- "openwrt": "b6a410b66046"
+ "key": "340995ad0c14e549",
+ "openwrt": "fab6c816b916"
 }
