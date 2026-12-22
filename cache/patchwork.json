@@ -5594,7 +5594,7 @@
  },
  "131:arm64: dts: rockchip: update led properties for radxa": {
   "asked": "2026-12-22",
-  "hash": "338cd3ceb383f6ffe43c5845b7e6486a9a9fe08d",
+  "hash": "eb230983d986dad8cbfbf9dfdb867e9802a146be",
   "hit": null
  },
  "131:arm64: dts: rockchip: update led properties for radxa rock 5a": {
@@ -7669,7 +7669,7 @@
  },
  "131:improve sd card compatibility on radxa e25 (#5165)": {
   "asked": "2026-12-22",
-  "hash": "e2d570e7fc3bcd6867284afaa63de6276d95fe6f",
+  "hash": "05ebe9519100e6cf87dd5adc0d0ce74bddff9842",
   "hit": null
  },
  "131:increase performance with rk3399-dev": {
@@ -9866,7 +9866,7 @@
  },
  "131:rk3588 add hdmi sound, add support for opi5 max #7884": {
   "asked": "2026-12-22",
-  "hash": "65db422b18f784e41917d2fbcb83644ac083c1fa",
+  "hash": "48bbbdb692100ad47652db3a7c18a8a0d633a91e",
   "hit": null
  },
  "131:rk3588 rock 5b plus: add gpio-line-names": {
@@ -9995,7 +9995,7 @@
  },
  "131:rockchip64: rock-2: enable usb and power the wi-fi module (6.18)": {
   "asked": "2026-12-22",
-  "hash": "168009295de41327fbc9fb124057684fbd69bbdd",
+  "hash": "678815f8d6131914ac57797b9133837375ef8e51",
   "hit": null
  },
  "131:rockchip64: rock-2: run the sd card at 50 mhz": {
@@ -10159,7 +10159,7 @@
  },
  "131:update rockchip64 edge to 5.19 (#4039)": {
   "asked": "2026-12-22",
-  "hash": "fef007633100db52505bd6e2e208717d8d023de6",
+  "hash": "80b76ca0b7e62a006bc5afcff1772731a0902f51",
   "hit": null
  },
  "131:usb3 reset properties": {
@@ -17917,7 +17917,7 @@
  },
  "221:net: ethernet: mtk_eth_soc: add lro support": {
   "asked": "2026-12-22",
-  "hash": "60cf212561ffcfb659a9dcfb65bdacd9c65b7895",
+  "hash": "1eaae8f5788a4ef1f9f21747e0282433d21e834e",
   "hit": {
    "date": "2026-05-09",
    "dts": null,
@@ -17927,7 +17927,7 @@
     "url": "https://patchwork.kernel.org/series/1092105/",
     "version": 8
    },
-   "match": "content",
+   "match": "subject",
    "now": {
     "date": "2026-05-09",
     "dts": null,
@@ -18025,7 +18025,7 @@
  },
  "221:net: ethernet: mtk_eth_soc: add rss support": {
   "asked": "2026-12-22",
-  "hash": "3f55b6fca5b445967fe43e71ea3e350849b409b1",
+  "hash": "d9ea2173aa462002f764d7efc63e28ecde28b7fd",
   "hit": {
    "date": "2026-05-09",
    "dts": null,
@@ -18124,35 +18124,8 @@
  },
  "221:net: pcs: airoha: add pcs driver for airoha soc": {
   "asked": "2026-12-22",
-  "hash": "c5d923ecc08619449657bfd70ba59caaef0cb3b2",
-  "hit": {
-   "date": "2025-04-06",
-   "dts": null,
-   "latest": {
-    "date": "2026-12-10",
-    "id": 1238548,
-    "url": "https://patchwork.kernel.org/series/1238548/",
-    "version": 26
-   },
-   "match": "content",
-   "now": {
-    "date": "2026-12-10",
-    "dts": null,
-    "match": "files",
-    "name": "net: pcs: implement Firmware node support for PCS driver",
-    "state": "new",
-    "url": "https://lore.kernel.org/r/20261210-phylink-generic-pcs-v26-4-5d6de3c16e33@gmail.com",
-    "version": 26
-   },
-   "series": "net: pcs: Introduce support for fwnode PCS",
-   "state": "new",
-   "subject": "net: pcs: airoha: add PCS driver for Airoha SoC",
-   "url": "https://lore.kernel.org/r/20250406221423.9723-10-ansuelsmth@gmail.com",
-   "version": 2,
-   "versions": [
-    2
-   ]
-  }
+  "hash": "cad7efaac34be8f2d5306a265e1729b25127de41",
+  "hit": null
  },
  "221:net: pcs: drop downstream kconfig backup": {
   "asked": "2026-12-17",
@@ -18300,7 +18273,7 @@
  },
  "221:net: phylink: add phylink_release_pcs() to externally release a pcs": {
   "asked": "2026-12-22",
-  "hash": "1253b7a4ce5a69da8dcac90c0bffc557cadd52ff",
+  "hash": "9210378e3a91152c935ab14b2fb9243d160f807f",
   "hit": {
    "date": "2026-07-30",
    "dts": null,
@@ -18324,7 +18297,7 @@
  },
  "221:net: phylink: introduce internal phylink pcs handling": {
   "asked": "2026-12-22",
-  "hash": "368cc36baf67aa4ac837d8bcc5d2c2579d8c6692",
+  "hash": "fae101b9daffc8bd449081f7e1bdbd1a6125d4a7",
   "hit": {
    "date": "2026-12-10",
    "dts": null,
@@ -18356,7 +18329,41 @@
  },
  "221:net: phylink: keep and use mac supported_interfaces in phylink struct": {
   "asked": "2026-12-22",
-  "hash": "db1975d6e3986ce80ea1f008a3b8cdf98e25eb18",
+  "hash": "044f352d9a05c0d3ba5b16afdbf6aa776c4b609d",
+  "hit": {
+   "date": "2026-06-18",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-10",
+    "id": 1238548,
+    "url": "https://patchwork.kernel.org/series/1238548/",
+    "version": 26
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-10",
+    "dts": null,
+    "match": "subject",
+    "name": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261210-phylink-generic-pcs-v26-2-5d6de3c16e33@gmail.com",
+    "version": 26
+   },
+   "series": "net: pcs: Introduce support for fwnode PCS",
+   "state": "new",
+   "subject": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
+   "url": "https://lore.kernel.org/r/20260618125752.1223-2-ansuelsmth@gmail.com",
+   "version": 8,
+   "versions": [
+    8,
+    9,
+    10
+   ]
+  }
+ },
+ "221:net: phylink: support late pcs provider attach": {
+  "asked": "2026-12-22",
+  "hash": "d1de0ccbf5bd42147451270dd13aa722faad5682",
   "hit": {
    "date": "2026-12-10",
    "dts": null,
@@ -18371,38 +18378,6 @@
     "date": "2026-12-10",
     "dts": null,
     "match": "same",
-    "name": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
-    "state": "new",
-    "url": "https://lore.kernel.org/r/20261210-phylink-generic-pcs-v26-2-5d6de3c16e33@gmail.com",
-    "version": 26
-   },
-   "series": "net: pcs: Introduce support for fwnode PCS",
-   "state": "new",
-   "subject": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
-   "url": "https://lore.kernel.org/r/20261210-phylink-generic-pcs-v26-2-5d6de3c16e33@gmail.com",
-   "version": 26,
-   "versions": [
-    26
-   ]
-  }
- },
- "221:net: phylink: support late pcs provider attach": {
-  "asked": "2026-12-22",
-  "hash": "3c75e322d53b1bfb7e01ee762154a975f52b81ed",
-  "hit": {
-   "date": "2025-04-06",
-   "dts": null,
-   "latest": {
-    "date": "2026-12-10",
-    "id": 1238548,
-    "url": "https://patchwork.kernel.org/series/1238548/",
-    "version": 26
-   },
-   "match": "content",
-   "now": {
-    "date": "2026-12-10",
-    "dts": null,
-    "match": "subject",
     "name": "net: phylink: support late PCS provider attach",
     "state": "new",
     "url": "https://lore.kernel.org/r/20261210-phylink-generic-pcs-v26-9-5d6de3c16e33@gmail.com",
@@ -18411,10 +18386,10 @@
    "series": "net: pcs: Introduce support for fwnode PCS",
    "state": "new",
    "subject": "net: phylink: support late PCS provider attach",
-   "url": "https://lore.kernel.org/r/20250406221423.9723-8-ansuelsmth@gmail.com",
-   "version": 2,
+   "url": "https://lore.kernel.org/r/20261210-phylink-generic-pcs-v26-9-5d6de3c16e33@gmail.com",
+   "version": 26,
    "versions": [
-    2
+    26
    ]
   }
  },
@@ -19187,7 +19162,7 @@
  },
  "337:add missing cpu opp values for clocking g12b / n2+ higher": {
   "asked": "2026-12-22",
-  "hash": "4b63ecc3c25b971f19be1f761246c094630707d6",
+  "hash": "43b4453bd0b11da61e86ff8ea4fdaadebf811d19",
   "hit": null
  },
  "337:add radxa zero gpio names to support libgpiod (#7563)": {
@@ -19197,7 +19172,7 @@
  },
  "337:add rc keymaps for sunvell t95z plus": {
   "asked": "2026-12-22",
-  "hash": "c252b247703a0dd8002f7e7a649f62ebb99378b9",
+  "hash": "e7241fc7149624367bb40090f4b8cf7236a2bf09",
   "hit": null
  },
  "337:add uarta and uartc for odroid-c2": {
@@ -20148,7 +20123,7 @@
  },
  "337:asoc: meson: aiu: fix hdmi codec control selection": {
   "asked": "2026-12-22",
-  "hash": "06eb28c8f0bd1c5fbfb1d21af70fc2781a0e9ed5",
+  "hash": "4c6564f12bcb8d1cbddeac0379d495e699931a0f",
   "hit": {
    "date": "2021-10-02",
    "dts": null,
@@ -20694,7 +20669,7 @@
  },
  "337:fix: meson64: add gpio irq (patch from https://lkml.org/lkml/2020/11/27/8)": {
   "asked": "2026-12-22",
-  "hash": "287b48e9fabe62af980061cc672472c8549b5ca8",
+  "hash": "6097ff453c0cf8a557f5b7c725bebceb345980ae",
   "hit": null
  },
  "337:fixup! drm/meson: encoder_hdmi: fix undefined err_put_node label": {
@@ -21841,7 +21816,7 @@
  },
  "337:hwmon: emc2305: fixups for driver submitted to mailing lists": {
   "asked": "2026-12-22",
-  "hash": "2ff27ddcd0f204092294a3f1480d3638739960fb",
+  "hash": "7470c26778de4277f66b362f148036d1d1cc3fb7",
   "hit": null
  },
  "337:irqchip/meson-gpio: allow gpio interrupts to act as wakeup sources": {
@@ -22335,7 +22310,7 @@
  },
  "337:rockchip64: edge: 6.10.5 drv:spi:spidev remove warnings": {
   "asked": "2026-12-22",
-  "hash": "5e401a09b8d683340b1ad8cb37bf6937eca5e194",
+  "hash": "c583c27d0da65ca3b93f8df73583b2d897c832c5",
   "hit": null
  },
  "337:rtc: hym8563: try multiple times to init device": {
@@ -22414,7 +22389,7 @@
  },
  "337:soc: amlogic: meson-gx-socinfo: move common code to header file": {
   "asked": "2026-12-22",
-  "hash": "fbd032e74d3c0b40a6a23832eaf0ffa964aad9cd",
+  "hash": "c71414cbf836c3894dd5fa035a98912ca52355b3",
   "hit": {
    "date": "2024-06-10",
    "dts": null,
@@ -22555,7 +22530,7 @@
  },
  "337:wip: drivers: meson: vdec: add hevc decode codec": {
   "asked": "2026-12-22",
-  "hash": "630bd469c6aa6d8c13216d6a60ea820e306fdcbd",
+  "hash": "cd99befbfa17945823c105aecdbf84d9cbead016",
   "hit": null
  },
  "337:wip: drivers: meson: vdec: add hevc support to gxbb": {
@@ -24413,7 +24388,7 @@
  },
  "421:arm64: dts: freescale: enable symbols in debix model a dtb": {
   "asked": "2026-12-22",
-  "hash": "1abf8bd757f6af1472b0a864613163b391a43c37",
+  "hash": "b2daf5cd0f897893e7dc72eb8daf5c4ad99d6b98",
   "hit": null
  },
  "421:arm64: dts: freescale: enable symbols in tq dtb's": {
@@ -24493,7 +24468,7 @@
  },
  "421:asoc: fsl-asoc-card: use physical width as sai slot width for tlv320aic32x4": {
   "asked": "2026-12-22",
-  "hash": "bfc76afe0c0863d3a9dd06de4f24397bf0c22c14",
+  "hash": "bafaa95103c4ae09b439031b89b15077403248af",
   "hit": null
  },
  "421:drm/bridge: dw-hdmi-cec: restart transmit after error_init": {
@@ -28293,7 +28268,7 @@
  },
  "62:": {
   "asked": "2026-12-22",
-  "hash": "7e870c0f7d89aa02fd78ac8e1f3712451ac6ad16",
+  "hash": "399ad5d8ab0bbd2c8035e24b58b58c64a5fccdb0",
   "hit": null
  },
  "62:add bananapi bpi-m4-zero pinctrl": {
@@ -30621,9 +30596,9 @@
  },
  "62:arm64: dts: allwinner: sun55i: add thermal sensors": {
   "asked": "2026-12-22",
-  "hash": "e697864cd46f49c9d413acd270f24b67ad9a5b93",
+  "hash": "1bc938279bc29b507ff79e569cfb60ef463dc95f",
   "hit": {
-   "date": "2026-12-04",
+   "date": "2026-09-13",
    "dts": {
     "diff": "diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi\nindex 85ef492ff..ced544154 100644\n--- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi\n+++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi\n@@ -11,6 +11,7 @@\n #include <dt-bindings/reset/sun55i-a523-r-ccu.h>\n #include <dt-bindings/power/allwinner,sun55i-a523-ppu.h>\n #include <dt-bindings/power/allwinner,sun55i-a523-pck-600.h>\n+#include <dt-bindings/thermal/thermal.h>\n \n / {\n \tinterrupt-parent = <&gic>;\n@@ -26,6 +27,7 @@ cpu0: cpu@0 {\n \t\t\tdevice_type = \"cpu\";\n \t\t\treg = <0x000>;\n \t\t\tenable-method = \"psci\";\n+\t\t\t#cooling-cells = <2>;\n \t\t};\n \n \t\tcpu1: cpu@100 {\n@@ -33,6 +35,7 @@ cpu1: cpu@100 {\n \t\t\tdevice_type = \"cpu\";\n \t\t\treg = <0x100>;\n \t\t\tenable-method = \"psci\";\n+\t\t\t#cooling-cells = <2>;\n \t\t};\n \n \t\tcpu2: cpu@200 {\n@@ -40,6 +43,7 @@ cpu2: cpu@200 {\n \t\t\tdevice_type = \"cpu\";\n \t\t\treg = <0x200>;\n \t\t\tenable-method = \"psci\";\n+\t\t\t#cooling-cells = <2>;\n \t\t};\n \n \t\tcpu3: cpu@300 {\n@@ -47,6 +51,7 @@ cpu3: cpu@300 {\n \t\t\tdevice_type = \"cpu\";\n \t\t\treg = <0x300>;\n \t\t\tenable-method = \"psci\";\n+\t\t\t#cooling-cells = <2>;\n \t\t};\n \n \t\tcpu4: cpu@400 {\n@@ -54,6 +59,7 @@ cpu4: cpu@400 {\n \t\t\tdevice_type = \"cpu\";\n \t\t\treg = <0x400>;\n \t\t\tenable-method = \"psci\";\n+\t\t\t#cooling-cells = <2>;\n \t\t};\n \n \t\tcpu5: cpu@500 {\n@@ -61,6 +67,7 @@ cpu5: cpu@500 {\n \t\t\tdevice_type = \"cpu\";\n \t\t\treg = <0x500>;\n \t\t\tenable-method = \"psci\";\n+\t\t\t#cooling-cells = <2>;\n \t\t};\n \n \t\tcpu6: cpu@600 {\n@@ -68,6 +75,7 @@ cpu6: cpu@600 {\n \t\t\tdevice_type = \"cpu\";\n \t\t\treg = <0x600>;\n \t\t\tenable-method = \"psci\";\n+\t\t\t#cooling-cells = <2>;\n \t\t};\n \n \t\tcpu7: cpu@700 {\n@@ -75,6 +83,7 @@ cpu7: cpu@700 {\n \t\t\tdevice_type = \"cpu\";\n \t\t\treg = <0x700>;\n \t\t\tenable-method = \"psci\";\n+\t\t\t#cooling-cells = <2>;\n \t\t};\n \t};\n \n@@ -380,6 +389,30 @@ gpadc: adc@2009000 {\n \t\t\tstatus = \"disabled\";\n \t\t};\n \n+\t\tths1: thermal-sensor@2009400 {\n+\t\t\tcompatible = \"allwinner,sun55i-a523-ths1\";\n+\t\t\treg = <0x02009400 0x400>;\n+\t\t\tinterrupts = <GIC_SPI 62 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&ccu CLK_BUS_THS>, <&ccu CLK_GPADC1>;\n+\t\t\tclock-names = \"bus\", \"mod\";\n+\t\t\tresets = <&ccu RST_BUS_THS>;\n+\t\t\tnvmem-cells = <&ths_calibration0>, <&ths_calibration1>;\n+\t\t\tnvmem-cell-names = \"calibration\", \"calibration-second-part\";\n+\t\t\t#thermal-sensor-cells = <1>;\n+\t\t};\n+\n+\t\tths0: thermal-sensor@200a000 {\n+\t\t\tcompatible = \"allwinner,sun55i-a523-ths0\";\n+\t\t\treg = <0x0200a000 0x400>;\n+\t\t\tinterrupts = <GIC_SPI 39 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&ccu CLK_BUS_THS>, <&ccu CLK_GPADC0>;\n+\t\t\tclock-names = \"bus\", \"mod\";\n+\t\t\tresets = <&ccu RST_BUS_THS>;\n+\t\t\tnvmem-cells = <&ths_calibration0>, <&ths_calibration1>;\n+\t\t\tnvmem-cell-names = \"calibration\", \"calibration-second-part\";\n+\t\t\t#thermal-sensor-cells = <0>;\n+\t\t};\n+\n \t\twdt: watchdog@2050000 {\n \t\t\tcompatible = \"allwinner,sun55i-a523-wdt\";\n \t\t\treg = <0x2050000 0x20>;\n@@ -611,6 +644,14 @@ sid: efuse@3006000 {\n \t\t\treg = <0x03006000 0x1000>;\n \t\t\t#address-cells = <1>;\n \t\t\t#size-cells = <1>;\n+\n+\t\t\tths_calibration0: ths-calibration0@38 {\n+\t\t\t\treg = <0x38 0x8>;\n+\t\t\t};\n+\n+\t\t\tths_calibration1: ths-calibration1@44 {\n+\t\t\t\treg = <0x44 0x8>;\n+\t\t\t};\n \t\t};\n \n \t\tgic: interrupt-controller@3400000 {\n@@ -1145,4 +1186,135 @@ npu: npu@7122000 {\n \t\t\tpower-domains = <&ppu PD_NPU>;\n \t\t};\n \t};\n+\n+\tthermal-zones {\n+\t\tcpu0-thermal {\n+\t\t\tpolling-delay-passive = <100>;\n+\t\t\tpolling-delay = <1000>;\n+\t\t\tthermal-sensors = <&ths1 1>;\n+\t\t\tsustainable-power = <1200>;\n+\n+\t\t\ttrips {\n+\t\t\t\tcpu-trip-0 {\n+\t\t\t\t\ttemperature = <70000>;\n+\t\t\t\t\ttype = \"passive\";\n+\t\t\t\t\thysteresis = <0>;\n+\t\t\t\t};\n+\n+\t\t\t\tcpu0_target: cpu-trip-1 {\n+\t\t\t\t\ttemperature = <90000>;\n+\t\t\t\t\ttype = \"passive\";\n+\t\t\t\t\thysteresis = <0>;\n+\t\t\t\t};\n+\n+\t\t\t\tcpu-trip-2 {\n+\t\t\t\t\ttemperature = <110000>;\n+\t\t\t\t\ttype = \"critical\";\n+\t\t\t\t\thysteresis = <0>;\n+\t\t\t\t};\n+\t\t\t};\n+\n+\t\t\tcooling-maps {\n+\t\t\t\tmap0 {\n+\t\t\t\t\ttrip = <&cpu0_target>;\n+\t\t\t\t\tcooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,\n+\t\t\t\t\t\t\t <&cpu1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,\n+\t\t\t\t\t\t\t <&cpu2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,\n+\t\t\t\t\t\t\t <&cpu3 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;\n+\t\t\t\t};\n+\t\t\t};\n+\t\t};\n+\n+\t\tcpu4-thermal {\n+\t\t\tpolling-delay-passive = <100>;\n+\t\t\tpolling-delay = <1000>;\n+\t\t\tthermal-sensors = <&ths1 0>;\n+\t\t\tsustainable-power = <1600>;\n+\n+\t\t\ttrips {\n+\t\t\t\tcpu-trip-0 {\n+\t\t\t\t\ttemperature = <70000>;\n+\t\t\t\t\ttype = \"passive\";\n+\t\t\t\t\thysteresis = <0>;\n+\t\t\t\t};\n+\n+\t\t\t\tcpu4_target: cpu-trip-1 {\n+\t\t\t\t\ttemperature = <90000>;\n+\t\t\t\t\ttype = \"passive\";\n+\t\t\t\t\thysteresis = <0>;\n+\t\t\t\t};\n+\n+\t\t\t\tcpu-trip-2 {\n+\t\t\t\t\ttemperature = <110000>;\n+\t\t\t\t\ttype = \"critical\";\n+\t\t\t\t\thysteresis = <0>;\n+\t\t\t\t};\n+\t\t\t};\n+\n+\t\t\tcooling-maps {\n+\t\t\t\tmap0 {\n+\t\t\t\t\ttrip = <&cpu4_target>;\n+\t\t\t\t\tcooling-device = <&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,\n+\t\t\t\t\t\t\t <&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,\n+\t\t\t\t\t\t\t <&cpu6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,\n+\t\t\t\t\t\t\t <&cpu7 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;\n+\t\t\t\t};\n+\t\t\t};\n+\t\t};\n+\n+\t\tgpu-thermal {\n+\t\t\tpolling-delay-passive = <100>;\n+\t\t\tpolling-delay = <1000>;\n+\t\t\tthermal-sensors = <&ths1 2>;\n+\t\t\tsustainable-power = <2400>;\n+\n+\t\t\ttrips {\n+\t\t\t\tgpu-trip-0 {\n+\t\t\t\t\ttemperature = <60000>;\n+\t\t\t\t\ttype = \"passive\";\n+\t\t\t\t\thysteresis = <0>;\n+\t\t\t\t};\n+\n+\t\t\t\tgpu-trip-1 {\n+\t\t\t\t\ttemperature = <90000>;\n+\t\t\t\t\ttype = \"passive\";\n+\t\t\t\t\thysteresis = <0>;\n+\t\t\t\t};\n+\n+\t\t\t\tgpu-trip-2 {\n+\t\t\t\t\ttemperature = <110000>;\n+\t\t\t\t\ttype = \"critical\";\n+\t\t\t\t\thysteresis = <0>;\n+\t\t\t\t};\n+\t\t\t};\n+\t\t};\n+\n+\t\tnpu-thermal {\n+\t\t\tpolling-delay-passive = <100>;\n+\t\t\tpolling-delay = <1000>;\n+\t\t\tthermal-sensors = <&ths1 3>;\n+\n+\t\t\ttrips {\n+\t\t\t\tnpu-trip-0 {\n+\t\t\t\t\ttemperature = <110000>;\n+\t\t\t\t\ttype = \"critical\";\n+\t\t\t\t\thysteresis = <0>;\n+\t\t\t\t};\n+\t\t\t};\n+\t\t};\n+\n+\t\tddr-thermal {\n+\t\t\tpolling-delay-passive = <0>;\n+\t\t\tpolling-delay = <0>;\n+\t\t\tthermal-sensors = <&ths0>;\n+\n+\t\t\ttrips {\n+\t\t\t\tddr-trip-0 {\n+\t\t\t\t\ttemperature = <110000>;\n+\t\t\t\t\ttype = \"critical\";\n+\t\t\t\t\thysteresis = <0>;\n+\t\t\t\t};\n+\t\t\t};\n+\t\t};\n+\t};\n };\n",
     "files": [
@@ -30637,7 +30612,7 @@
     "url": "https://patchwork.kernel.org/series/1231875/",
     "version": 7
    },
-   "match": "subject",
+   "match": "content",
    "now": {
     "date": "2026-12-04",
     "dts": {
@@ -30656,9 +30631,10 @@
    "series": "Allwinner: A523: add support for A523 THS0/1 controllers",
    "state": "new",
    "subject": "arm64: dts: allwinner: sun55i: add thermal sensors",
-   "url": "https://lore.kernel.org/r/662a31b046d756f60cd58253bc06cc519b35a6af.1796378254.git.iuncuim@gmail.com",
-   "version": 7,
+   "url": "https://lore.kernel.org/r/20260913145527.18148-6-iuncuim@gmail.com",
+   "version": 6,
    "versions": [
+    6,
     7
    ]
   }
@@ -30700,7 +30676,7 @@
  },
  "62:arm64: dts: allwinner: t527: avaota-a1: enable wifi and bluetooth": {
   "asked": "2026-12-22",
-  "hash": "9ba35b7fc76f64169919e37dd9e10b5089e61472",
+  "hash": "242f75fc26dc13dd152c7876d7426280fdfd352d",
   "hit": null
  },
  "62:arm64: dts: allwinner: t527: orangepi-4a: enable ethernet port": {
@@ -39760,7 +39736,7 @@
  },
  "62:sunxi-7.1: add e906 risc-v remoteproc support": {
   "asked": "2026-12-22",
-  "hash": "398068f5c921e6d952a702a20d968d22c6c0b426",
+  "hash": "2d51984e90f073f4f09a5299bd17f79c060046ff",
   "hit": null
  },
  "62:sunxi: pin mmc and i2c controllers to active to break circular pm deadlock (#10120)": {
@@ -41518,7 +41494,7 @@
  },
  "92:arm64: dts: qcom: sm8550: describe gpu_cc power plumbing requirements": {
   "asked": "2026-12-22",
-  "hash": "a44b112522874e149d4e1397c0b95636325e5a18",
+  "hash": "5be7fc2181640fd7c25454cb8462ad4f7a1e9ca3",
   "hit": {
    "date": "2025-07-28",
    "dts": {
@@ -41534,7 +41510,7 @@
     "url": "https://patchwork.kernel.org/series/986477/",
     "version": 1
    },
-   "match": "subject",
+   "match": "content",
    "now": {
     "date": "2025-07-28",
     "dts": {
@@ -43082,7 +43058,7 @@
  },
  "92:drm: panel: add ddic ch13726a panel signed-off-by: teguh sobirin <teguh@sobir.in>": {
   "asked": "2026-12-22",
-  "hash": "d9809142ecdeab7b53d50b6abd0255dca6e6d1ed",
+  "hash": "682ee7874e98befbd2faac8e86e663d18851b533",
   "hit": null
  },
  "92:drm: panel: jd9365da-h3: add enable callback": {
@@ -44589,7 +44565,7 @@
  },
  "92:pwm: add si-en sn3112 pwm support": {
   "asked": "2026-12-22",
-  "hash": "0cf379058416216574d542b6cb93604d122dad94",
+  "hash": "f5ca4dbd6e30a75a53873e5de35400e9701bde93",
   "hit": {
    "date": "2024-04-24",
    "dts": null,
@@ -44656,12 +44632,12 @@
  },
  "92:revert \"misc: fastrpc: add support for multiple pd from one process\"": {
   "asked": "2026-12-22",
-  "hash": "b1c173d84854a7d35d17779c1714be67ab3d2e71",
+  "hash": "38a0420f78ef5cd72ac491bce26e35271cc8df6e",
   "hit": null
  },
  "92:revert \"misc: fastrpc: rename tgid and pid to client_id\"": {
   "asked": "2026-12-22",
-  "hash": "c30e6f4a1c86da9243736511e98cc344c4e45607",
+  "hash": "7679e912e64447b2310baa89399161ad7a688910",
   "hit": null
  },
  "92:rmi4: silence spam irq errors": {
