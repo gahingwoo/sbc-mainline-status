@@ -23,6 +23,7 @@ import shutil
 from .zhterms import hand as zh_hand, merged
 from pathlib import Path
 
+from . import socc
 from .judge import describe
 from .patches import norm_subject as _norm_subject
 
@@ -208,6 +209,17 @@ T = {
         "generic_note": "These boards use SoCs that have no feature map of their own yet, so each feature is judged by a generic rule: any enabled node of that kind, claimed by a driver. Partial is not reported for them.",
         "finder": "Find a board",
         "finder_sub": "Answer a few questions; the boards that fit are listed at the end.",
+        "sc": "Kernel source check",
+        "sc_errors": "{n} problems in the kernel source", "sc_error": "1 problem in the kernel source",
+        "sc_none": "No contradiction found in the kernel source",
+        "sc_none_meta": "socc {v} on Linux {tag}. It compares parts of the source with each other; whether the board works is another question.",
+        "sc_errors_meta": "socc {v} on Linux {tag}. They are in the kernel's description of the board, not in your board.",
+        "sc_not": "Not checked", "sc_not_soc": "socc {v} has no data of this SoC.", "sc_not_failed": "socc {v} did not finish on this board's tree.",
+        "sc_card": "Problems in the kernel source",
+        "sc_card_note": "In Linux {tag}, parts of this board's device tree source contradict each other. These are mistakes in the kernel's description, not faults of your board. Found by {socc} by reading the source; nothing was tried on hardware.",
+        "m_socc": "Kernel source check",
+        "m_socc_body": ["{socc} {v} reads each board's device tree at {tag} and looks for parts that contradict each other: a pad that two enabled devices select, a node named for another address than its reg. The board pages list its errors; its warnings are left out.",
+                        "It checks the source against itself and against the pin and address data of the SoC. A board without errors is not a board that works, and nothing is said for a SoC socc has no data of: those boards say Not checked. At {tag}: {checked} boards checked, {bad} of them with errors, {no} not checked."],
         "finder_nojs": "This page needs JavaScript. The board list on the Boards page works without it.",
         "f_step_kernel": "Kernel", "f_step_armbian": "Armbian", "f_step_needs": "Features", "f_step_soc": "SoC", "f_step_result": "Boards",
         "f_kernel_q": "Which kernel will the board run?",
@@ -508,6 +520,17 @@ T = {
         "generic_note": "这些板子用的 SoC 还没有专门的功能映射，所以每个功能按通用规则判定：只要有这类节点启用并且有驱动匹配就算。它们不会出现部分这一状态。",
         "finder": "找板子",
         "finder_sub": "回答几个问题，最后列出符合条件的板子。",
+        "sc": "内核源码检查",
+        "sc_errors": "内核源码里有 {n} 处问题", "sc_error": "内核源码里有 1 处问题",
+        "sc_none": "没在内核源码里找到矛盾",
+        "sc_none_meta": "socc {v}，Linux {tag}。它只把源码的各部分互相对照，板子能不能用是另一回事。",
+        "sc_errors_meta": "socc {v}，Linux {tag}。问题在内核对这块板子的描述里，不在你的板子上。",
+        "sc_not": "未检查", "sc_not_soc": "socc {v} 没有这颗 SoC 的数据。", "sc_not_failed": "socc {v} 没能检查完这块板子的设备树。",
+        "sc_card": "内核源码里的问题",
+        "sc_card_note": "在 Linux {tag} 里，这块板子的设备树源码有自相矛盾的地方。这是内核描述里的错误，不是你的板子有故障。由 {socc} 读源码找出，没有在硬件上试过。具体说明为英文。",
+        "m_socc": "内核源码检查",
+        "m_socc_body": ["{socc} {v} 读每块板子在 {tag} 的设备树，找互相矛盾的地方：两个启用的设备选了同一个引脚，节点名里的地址和 reg 不一样。板子页面列出它报的错误，警告不列。",
+                        "它把源码和自身对照，再和这颗 SoC 的引脚、地址数据对照。没有错误不等于板子能用。socc 没有数据的 SoC 不作判断，那些板子写“未检查”。{tag} 的情况：检查了 {checked} 块板子，其中 {bad} 块有错误，{no} 块未检查。"],
         "finder_nojs": "这个页面需要 JavaScript。板子页的列表不用 JavaScript 也能用。",
         "f_step_kernel": "内核", "f_step_armbian": "Armbian", "f_step_needs": "功能", "f_step_soc": "SoC", "f_step_result": "结果",
         "f_kernel_q": "板子要跑哪种内核？",
@@ -647,6 +670,7 @@ OWNER = {
     ],
 }
 REPO = "https://github.com/gahingwoo/sbc-mainline-status"
+SOCC_REPO = "https://github.com/gahingwoo/SoC-Consistency"
 
 ICON_MOON = '<svg class="pf-v6-svg icon-moon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" role="img" width="1em" height="1em"><path d="M10.6 2a8 8 0 1 0 7.4 11 6.6 6.6 0 0 1-7.4-11Z"/></svg>'
 ICON_SUN = '<svg class="pf-v6-svg icon-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" role="img" width="1em" height="1em"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.5v2.2M10 16.3v2.2M1.5 10h2.2M16.3 10h2.2M4 4l1.6 1.6M14.4 14.4 16 16M4 16l1.6-1.6M14.4 5.6 16 4"/></svg>'
@@ -877,6 +901,8 @@ class Site:
             self.dp = json.loads((self.root_data / "driver-patches.json").read_text())
         except (OSError, ValueError):
             self.dp = {}
+        # what socc finds in mainline's trees (socc.py); None: not run yet
+        self.socc = socc.load(web.parent)
 
     def soc_vendor(self, soc: str) -> str:
         for b in self.d["boards"]:
@@ -1333,6 +1359,31 @@ class Site:
             fields["release"] = release
         return f"{REPO}/issues/new?{urllib.parse.urlencode(fields)}"
 
+    def socc_line(self, lang: str, b: dict) -> str:
+        """The summary's row: how many errors, none, or not checked and why.
+        No icon and no "passed": none found is not a sign that a board works."""
+        t, d = T[lang], self.socc
+        found = socc.errors(d, b["dts"])
+        if found is None:
+            why = "sc_not_soc" if d["boards"].get(b["dts"], {}).get("why") == "soc" else "sc_not_failed"
+            text, meta = e(t["sc_not"]), t[why]
+        elif found:
+            text = f'<a href="#source-check">{e(t["sc_error"] if len(found) == 1 else t["sc_errors"].format(n=len(found)))}</a>'
+            meta = t["sc_errors_meta"]
+        else:
+            text, meta = e(t["sc_none"]), t["sc_none_meta"]
+        return text + f'<span class="meta">{e(meta.format(v=d["socc"], tag=d["tag"]))}</span>'
+
+    def socc_card(self, lang: str, b: dict) -> str:
+        """socc's errors, for a board that has any."""
+        t, found = T[lang], socc.errors(self.socc, b["dts"]) if self.socc else None
+        if not found:
+            return ""
+        items = "".join(f'<li lang="en">{e(f["message"])}<span class="meta">{e(f["code"])} · <code>{e(f["location"])}</code></span></li>' for f in found)
+        note = e(t["sc_card_note"].format(tag=self.socc["tag"], socc="{socc}")).replace(
+            "{socc}", f'<a href="{SOCC_REPO}">socc</a> {e(self.socc["socc"])}')
+        return f'<p class="card-note">{note}</p><ul class="plain-list source-errors">{items}</ul>'
+
     def kci_line(self, lang: str, k: dict) -> str:
         """Boots in KernelCI's labs: the one sign here that a board runs."""
         t, boot = T[lang], k["boot"]
@@ -1629,7 +1680,8 @@ class Site:
             (t["dts"], f'<a href="{e(b["dts_url"])}"><code>{e(b["dts"])}</code></a>'),
             (t["since"], e(self.since(lang, b["first_tag"], b.get("first_tag_exact")))),
         ] + ([(t["cov_term"], self.cov_line(lang, b))] if b["armbian"] else [])
-          + ([(t["kci"], self.kci_line(lang, b["kernelci"]))] if b.get("kernelci") else []) + [
+          + ([(t["kci"], self.kci_line(lang, b["kernelci"]))] if b.get("kernelci") else [])
+          + ([(t["sc"], self.socc_line(lang, b))] if self.socc else []) + [
             (t["compatible"], "<br>".join(f"<code>{e(c)}</code>" for c in b["compatible"])),
         ])
 
@@ -1872,6 +1924,10 @@ class Site:
         if opc:
             body += self.card("openwrt-patches", t["opt"], opc, str(len(b["openwrt_patches"])))
             rail_items.append(("openwrt-patches", t["opt"]))
+        sc = self.socc_card(lang, b)
+        if sc:
+            body += self.card("source-check", t["sc_card"], sc, str(len(socc.errors(self.socc, b["dts"]))))
+            rail_items.append(("source-check", t["sc_card"]))
         body += self.card("badge", t["badge"], badge)
         # report a problem with this board: each issue form, its board filled in
         def issue(template: str, kind: str) -> str:
@@ -2840,14 +2896,22 @@ class Site:
         from .build import COVER_MIN
         cover = "".join(f"<p>{e(p.format(n=COVER_MIN))}</p>" for p in t["m_cover_body"])
         patches = "".join(f"<p>{e(p)}</p>" for p in t["m_patches_body"]) + self.kv([(k, e(v)) for k, v in t["m_patch_states"]])
+        sc = ""
+        if self.socc:
+            found = [socc.errors(self.socc, b["dts"]) for b in d["boards"]]
+            sc = "".join("<p>" + e(p.format(v=self.socc["socc"], tag=self.socc["tag"], checked=sum(f is not None for f in found),
+                                             bad=sum(bool(f) for f in found), no=sum(f is None for f in found), socc="{socc}"))
+                         .replace("{socc}", f'<a href="{SOCC_REPO}">socc</a>') + "</p>" for p in t["m_socc_body"])
         body = (self.head(t["about_title"]) + self.card("rules", t["rules"], rules) + self.card("terms", t["m_terms"], terms)
                 + self.card("since", t["m_since"], since) + self.card("denominators", t["m_denom"], denom)
                 + self.card("pairing", t["m_pair"], pair) + self.card("cover", t["m_cover"], cover) + self.card("patches", t["m_patches"], patches)
+                + (self.card("source-check", t["m_socc"], sc) if sc else "")
                 + self.card("accuracy", t["m_accuracy"], accuracy)
                 + self.card("sources", t["sources"], sources) + self.card("data", t["data"], self.kv(data_rows)))
         self.write(lang, rel, self.shell(lang, rel, t["about_title"], body,
                                          rail=self.rail(lang, [("rules", t["rules"]), ("terms", t["m_terms"]), ("since", t["m_since"]),
                                                                ("denominators", t["m_denom"]), ("pairing", t["m_pair"]), ("cover", t["m_cover"]), ("patches", t["m_patches"]),
+                                                               *([("source-check", t["m_socc"])] if sc else []),
                                                                ("accuracy", t["m_accuracy"]), ("sources", t["sources"]), ("data", t["data"])]),
                                          description=t["meta_about"]))
 

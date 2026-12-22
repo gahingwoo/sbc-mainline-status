@@ -91,6 +91,14 @@ jobs:
       - name: Build boards.json
         run: python -m sbcml build --refresh $([ "$FULL" = true ] && echo --force-armbian)
 
+      - name: Check mainline's boards with socc
+        # only for a new release or another socc (the version is pinned in
+        # sbcml/socc.py). Whatever goes wrong is a warning: the command never
+        # fails, and a hang is cut off here
+        continue-on-error: true
+        timeout-minutes: 30
+        run: python -m sbcml socc
+
       - name: Compare full rescan with the cache
         if: env.FULL == 'true'
         run: |

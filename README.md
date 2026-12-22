@@ -57,6 +57,10 @@ over the last 30 days: the one sign on the site that a board runs.
   not-comparable cell linked to its reason; the chips on its buses with their
   driver status; a **linux-next preview** when the next release is likely to
   change something; a **badge** for the board's README; an **RSS feed**.
+- **Kernel source check** (on each board page): the errors
+  [socc](https://github.com/gahingwoo/SoC-Consistency) finds in the board's
+  mainline tree, as problems of the kernel source; a SoC socc has no data of
+  is "not checked", and a board without errors is not said to work.
 - **A SoC**: when each feature's node entered the SoC device tree and when a
   driver first claimed it, then all its boards against all its features, on
   mainline or on any Armbian branch.
@@ -115,6 +119,7 @@ Also published: `data/search-<lang>.json` (the search index),
 | U-Boot (u-boot/u-boot) | `CONFIG_DEFAULT_DEVICE_TREE` of an Armbian board's `BOOTCONFIG`, to pair boards whose file names no tree |
 | KernelCI dashboard | Boots and tests per hardware platform over 30 days |
 | `features/<soc>.yaml` | Which device tree nodes make up each feature (the hand-written part) |
+| socc, one release pinned in `sbcml/socc.py` | Contradictions inside each board's tree at the newest release |
 | `overrides.yaml` | The few pairings Armbian's and U-Boot's data cannot give (a board sold under two names) |
 
 ## Running it
@@ -125,6 +130,7 @@ Needs Python 3, `git`, a C compiler (for `cc -E`) and `dtc`.
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m sbcml scan --since v6.1          # kernel releases (and linux-next) -> cache/, work/next
 .venv/bin/python -m sbcml build --armbian PATH       # armbian/build checkout -> data/boards.json
+.venv/bin/python -m sbcml socc                       # -> cache/socc/ (optional)
 .venv/bin/python -m sbcml render                     # -> site/
 ```
 
@@ -165,6 +171,8 @@ What would otherwise need a person is handled in code:
   listed with its reason, never as a bare "not in mainline";
 - a SoC without a feature map of its own is judged by
   `features/_generic.yaml`, and its page says so;
+- a board on which socc crashes or hangs is "not checked", and if socc cannot
+  run at all the last results are kept;
 - if armbian/build, the apt index, a kernel package, U-Boot, KernelCI or a
   photo cannot be read, the last good data is kept while the rest updates.
 
