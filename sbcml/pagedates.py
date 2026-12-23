@@ -16,8 +16,10 @@ FILE = "page-dates.json"  # in data/: {"zh/board/x": ["2026-12-22", "<hash>"], .
 
 _MAIN = re.compile(r"<main\b.*?</main>", re.S)
 _NOT_WORDS = re.compile(r"<(script|style|svg|footer)\b.*?</\1>|<[^>]*>", re.S)
-# when it was built, and which commit of a source was read: other in each build
+# when it was built, which commit of a source was read, and the version of socc that
+# looked at the board: what it found is on the page as well
 _BUILD = re.compile(r"\d{4}-\d\d-\d\dT[\d:.]+(?:Z|[+-][\d:]+)?|\b(?=[0-9a-f]*\d)[0-9a-f]{7,40}\b"
+                    r"|(?<=\bsocc)\s+\d+\.\d+\.\d+"
                     r"|(?<=, updated )[^\n]*|(?<=，)[^\n，]*(?= 更新)")
 
 
