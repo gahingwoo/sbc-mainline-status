@@ -836,7 +836,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-22T23:50:40+00:00",
+ "generated": "2026-12-23T00:49:46+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -865,7 +865,7 @@
    "v7.4"
   ],
   "latest_tag": "v7.4",
-  "armbian_build": "cc963f6 2026-12-23",
+  "armbian_build": "6d3e2d7 2026-12-23",
   "armbian_apt": "apt.armbian.com apt-noble-Packages.gz"
  },
  "levels": {
@@ -47469,7 +47469,7 @@
   ]
  },
  "patches_meta": {
-  "armbian": "cc963f6",
+  "armbian": "6d3e2d7",
   "openwrt": null,
   "release": "v7.4",
   "next": "next-20261221"
@@ -66397,14 +66397,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-a64-pine64-plus",
     "boot": {
-     "PASS": 819,
+     "PASS": 801,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 110247,
-     "FAIL": 2718,
-     "INCONCLUSIVE": 64815
+     "PASS": 107697,
+     "FAIL": 2647,
+     "INCONCLUSIVE": 63175
     }
    }
   },
@@ -91458,14 +91458,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/bcm2711-rpi-4-b",
     "boot": {
-     "PASS": 3315,
+     "PASS": 3246,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 312651,
-     "FAIL": 14993,
-     "INCONCLUSIVE": 182639
+     "PASS": 302064,
+     "FAIL": 13027,
+     "INCONCLUSIVE": 173089
     }
    }
   },
@@ -99972,14 +99972,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12b-a311d-khadas-vim3",
     "boot": {
-     "PASS": 604,
+     "PASS": 603,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 6731,
+     "PASS": 6556,
      "FAIL": 2,
-     "INCONCLUSIVE": 579
+     "INCONCLUSIVE": 564
     }
    }
   },
@@ -126184,14 +126184,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-h5-libretech-all-h3-cc",
     "boot": {
-     "PASS": 804,
+     "PASS": 786,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 44856,
-     "FAIL": 1789,
-     "INCONCLUSIVE": 65605
+     "PASS": 43807,
+     "FAIL": 1751,
+     "INCONCLUSIVE": 63978
     }
    }
   },
@@ -153662,7 +153662,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mm-innocomm-wb15-evk",
     "boot": {
-     "PASS": 742,
+     "PASS": 725,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -189655,7 +189655,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-tqma8mpql-mba8mpxl",
     "boot": {
-     "PASS": 784,
+     "PASS": 768,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -277431,9 +277431,9 @@
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 32354,
+     "PASS": 31542,
      "FAIL": 603,
-     "INCONCLUSIVE": 3902
+     "INCONCLUSIVE": 3848
     }
    }
   },
@@ -278761,9 +278761,9 @@
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 32744,
+     "PASS": 31925,
      "FAIL": 603,
-     "INCONCLUSIVE": 4073
+     "INCONCLUSIVE": 4018
     }
    }
   },
@@ -319732,14 +319732,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
     "boot": {
-     "PASS": 738,
+     "PASS": 735,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 25474,
+     "PASS": 24804,
      "FAIL": 10,
-     "INCONCLUSIVE": 2090
+     "INCONCLUSIVE": 2035
     }
    }
   },
@@ -368324,7 +368324,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3568-rock3a",
     "boot": {
-     "PASS": 807,
+     "PASS": 789,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -379351,19 +379351,19 @@
      "status": {
       "date": "2026-09-12",
       "latest": {
-       "date": "2026-11-24",
-       "id": 1220202,
-       "url": "https://patchwork.kernel.org/series/1220202/",
-       "version": 18
+       "date": "2026-12-22",
+       "id": 1250928,
+       "url": "https://patchwork.kernel.org/series/1250928/",
+       "version": 19
       },
       "match": "content",
       "now": {
-       "date": "2026-11-24",
+       "date": "2026-12-22",
        "match": "same",
        "name": "arm64: dts: rockchip: enable the NPU on rk3576-rock-4d",
        "state": "new",
-       "url": "https://lore.kernel.org/r/0bcd73278a4c7a0cb2e1b8bdb9aba306355384cb.1795478392.git.gahing@gahingwoo.com",
-       "version": 18
+       "url": "https://lore.kernel.org/r/8e9eb05a52abc8a64ed5becdcb634273ef7d3e40.1797916149.git.gahing@gahingwoo.com",
+       "version": 19
       },
       "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
       "state": "new",
@@ -379377,7 +379377,8 @@
        15,
        16,
        17,
-       18
+       18,
+       19
       ],
       "where": "list"
      },
@@ -379690,14 +379691,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1630,
+     "PASS": 1593,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 25157,
+     "PASS": 24354,
      "FAIL": 0,
-     "INCONCLUSIVE": 1682
+     "INCONCLUSIVE": 1632
     }
    }
   },
@@ -410494,14 +410495,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
     "boot": {
-     "PASS": 1899,
+     "PASS": 1858,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 28260,
+     "PASS": 27440,
      "FAIL": 0,
-     "INCONCLUSIVE": 1895
+     "INCONCLUSIVE": 1840
     }
    }
   },
@@ -460558,7 +460559,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sm8350-hdk",
     "boot": {
-     "PASS": 1178,
+     "PASS": 1156,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
