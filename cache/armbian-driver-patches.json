@@ -1,5 +1,5 @@
 {
- "armbian": "ae98f5d",
+ "armbian": "2ad060b",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -15390,6 +15390,16 @@
       "where": "none"
      },
      "subject": "accel: rocket: Change the NPU rate only between jobs"
+    },
+    {
+     "file": "rocket-rk356x-25-iommu-rockchip-Keep-RK3576-NPU-and-RK3562-on-v2-ops.patch",
+     "files": [
+      "drivers/iommu/rockchip-iommu.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "iommu: rockchip: Keep the RK3576 NPU and RK3562 on the plain v2 ops"
     },
     {
      "file": "temporary-workaround-dma-reset.patch",
