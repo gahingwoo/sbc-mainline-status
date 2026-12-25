@@ -112267,8 +112267,7 @@
    },
    {
     "branches": [
-     "current 7.3",
-     "edge 7.4"
+     "current 7.3"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rk3576-npu-v18.patch (6/7)",
@@ -112282,29 +112281,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-11-24",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-11-24",
-      "id": 1220202,
-      "url": "https://patchwork.kernel.org/series/1220202/",
-      "version": 18
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
      },
      "match": "subject",
      "now": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel/rocket: add RK3576 NPU (RKNN) support",
       "state": "new",
-      "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-      "version": 18
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
      },
      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
      "state": "new",
      "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
-     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-     "version": 18,
+     "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+     "version": 19,
      "versions": [
-      18
+      19
      ],
      "where": "list"
     },
@@ -112644,7 +112643,8 @@
    },
    {
     "branches": [
-     "current 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
@@ -112657,29 +112657,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-12-17",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-12-17",
-      "id": 1246088,
-      "url": "https://patchwork.kernel.org/series/1246088/",
-      "version": 8
+      "date": "2026-12-22",
+      "id": 1251343,
+      "url": "https://patchwork.kernel.org/series/1251343/",
+      "version": 13
      },
      "match": "subject",
      "now": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel: rocket: Derive DMA width and core count from match data",
       "state": "new",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-      "version": 8
+      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+      "version": 13
      },
-     "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
      "state": "new",
      "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-     "version": 8,
+     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+     "version": 13,
      "versions": [
-      8
+      13
      ],
      "where": "list"
     },
@@ -112923,6 +112923,51 @@
      "where": "list"
     },
     "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset"
+   },
+   {
+    "branches": [
+     "edge 7.4"
+    ],
+    "dir": "archive/rockchip64-7.4",
+    "file": "rk3576-npu-v18-rocket.patch (6/8)",
+    "files": [
+     "drivers/accel/rocket/rocket_device.c",
+     "drivers/accel/rocket/rocket_device.h",
+     "drivers/accel/rocket/rocket_drv.c",
+     "drivers/accel/rocket/rocket_job.c",
+     "drivers/accel/rocket/rocket_registers.h",
+     "include/uapi/drm/rocket_accel.h"
+    ],
+    "group": "drivers/accel/rocket",
+    "status": {
+     "date": "2026-11-24",
+     "latest": {
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
+     },
+     "match": "content",
+     "now": {
+      "date": "2026-12-22",
+      "match": "same",
+      "name": "accel/rocket: add RK3576 NPU (RKNN) support",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
+     },
+     "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+     "state": "new",
+     "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
+     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
+     "version": 18,
+     "versions": [
+      18,
+      19
+     ],
+     "where": "list"
+    },
+    "subject": "accel/rocket: add RK3576 NPU (RKNN) support"
    },
    {
     "branches": [
@@ -113586,49 +113631,6 @@
      "where": "next"
     },
     "subject": "phy: rockchip: inno-usb2: move suspend handling into clock prepare/unprepare for RK3588/RK3576"
-   },
-   {
-    "branches": [
-     "edge 7.4"
-    ],
-    "dir": "archive/rockchip64-7.4",
-    "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
-    "files": [
-     "drivers/accel/rocket/rocket_core.c",
-     "drivers/accel/rocket/rocket_core.h",
-     "drivers/accel/rocket/rocket_device.c",
-     "drivers/accel/rocket/rocket_device.h",
-     "drivers/accel/rocket/rocket_drv.c"
-    ],
-    "group": "drivers/accel/rocket",
-    "status": {
-     "date": "2026-12-22",
-     "latest": {
-      "date": "2026-12-22",
-      "id": 1251343,
-      "url": "https://patchwork.kernel.org/series/1251343/",
-      "version": 13
-     },
-     "match": "subject",
-     "now": {
-      "date": "2026-12-22",
-      "match": "same",
-      "name": "accel: rocket: Derive DMA width and core count from match data",
-      "state": "new",
-      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-      "version": 13
-     },
-     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
-     "state": "new",
-     "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-     "version": 13,
-     "versions": [
-      13
-     ],
-     "where": "list"
-    },
-    "subject": "accel: rocket: Derive DMA width and core count from match data"
    }
   ],
   "rk3582-radxa-e54c": [
@@ -114846,8 +114848,7 @@
    },
    {
     "branches": [
-     "current 7.3",
-     "edge 7.4"
+     "current 7.3"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rk3576-npu-v18.patch (6/7)",
@@ -114861,29 +114862,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-11-24",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-11-24",
-      "id": 1220202,
-      "url": "https://patchwork.kernel.org/series/1220202/",
-      "version": 18
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
      },
      "match": "subject",
      "now": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel/rocket: add RK3576 NPU (RKNN) support",
       "state": "new",
-      "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-      "version": 18
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
      },
      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
      "state": "new",
      "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
-     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-     "version": 18,
+     "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+     "version": 19,
      "versions": [
-      18
+      19
      ],
      "where": "list"
     },
@@ -115538,7 +115539,8 @@
    },
    {
     "branches": [
-     "current 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
@@ -115551,29 +115553,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-12-17",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-12-17",
-      "id": 1246088,
-      "url": "https://patchwork.kernel.org/series/1246088/",
-      "version": 8
+      "date": "2026-12-22",
+      "id": 1251343,
+      "url": "https://patchwork.kernel.org/series/1251343/",
+      "version": 13
      },
      "match": "subject",
      "now": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel: rocket: Derive DMA width and core count from match data",
       "state": "new",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-      "version": 8
+      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+      "version": 13
      },
-     "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
      "state": "new",
      "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-     "version": 8,
+     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+     "version": 13,
      "versions": [
-      8
+      13
      ],
      "where": "list"
     },
@@ -115817,6 +115819,51 @@
      "where": "list"
     },
     "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset"
+   },
+   {
+    "branches": [
+     "edge 7.4"
+    ],
+    "dir": "archive/rockchip64-7.4",
+    "file": "rk3576-npu-v18-rocket.patch (6/8)",
+    "files": [
+     "drivers/accel/rocket/rocket_device.c",
+     "drivers/accel/rocket/rocket_device.h",
+     "drivers/accel/rocket/rocket_drv.c",
+     "drivers/accel/rocket/rocket_job.c",
+     "drivers/accel/rocket/rocket_registers.h",
+     "include/uapi/drm/rocket_accel.h"
+    ],
+    "group": "drivers/accel/rocket",
+    "status": {
+     "date": "2026-11-24",
+     "latest": {
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
+     },
+     "match": "content",
+     "now": {
+      "date": "2026-12-22",
+      "match": "same",
+      "name": "accel/rocket: add RK3576 NPU (RKNN) support",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
+     },
+     "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+     "state": "new",
+     "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
+     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
+     "version": 18,
+     "versions": [
+      18,
+      19
+     ],
+     "where": "list"
+    },
+    "subject": "accel/rocket: add RK3576 NPU (RKNN) support"
    },
    {
     "branches": [
@@ -116670,49 +116717,6 @@
      "where": "list"
     },
     "subject": "drm/rockchip: vop2: Add clock rate mode check"
-   },
-   {
-    "branches": [
-     "edge 7.4"
-    ],
-    "dir": "archive/rockchip64-7.4",
-    "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
-    "files": [
-     "drivers/accel/rocket/rocket_core.c",
-     "drivers/accel/rocket/rocket_core.h",
-     "drivers/accel/rocket/rocket_device.c",
-     "drivers/accel/rocket/rocket_device.h",
-     "drivers/accel/rocket/rocket_drv.c"
-    ],
-    "group": "drivers/accel/rocket",
-    "status": {
-     "date": "2026-12-22",
-     "latest": {
-      "date": "2026-12-22",
-      "id": 1251343,
-      "url": "https://patchwork.kernel.org/series/1251343/",
-      "version": 13
-     },
-     "match": "subject",
-     "now": {
-      "date": "2026-12-22",
-      "match": "same",
-      "name": "accel: rocket: Derive DMA width and core count from match data",
-      "state": "new",
-      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-      "version": 13
-     },
-     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
-     "state": "new",
-     "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-     "version": 13,
-     "versions": [
-      13
-     ],
-     "where": "list"
-    },
-    "subject": "accel: rocket: Derive DMA width and core count from match data"
    }
   ],
   "rk3588-armsom-sige7": [
@@ -126799,8 +126803,7 @@
    },
    {
     "branches": [
-     "current 7.3",
-     "edge 7.4"
+     "current 7.3"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rk3576-npu-v18.patch (6/7)",
@@ -126814,29 +126817,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-11-24",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-11-24",
-      "id": 1220202,
-      "url": "https://patchwork.kernel.org/series/1220202/",
-      "version": 18
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
      },
      "match": "subject",
      "now": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel/rocket: add RK3576 NPU (RKNN) support",
       "state": "new",
-      "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-      "version": 18
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
      },
      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
      "state": "new",
      "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
-     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-     "version": 18,
+     "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+     "version": 19,
      "versions": [
-      18
+      19
      ],
      "where": "list"
     },
@@ -127491,7 +127494,8 @@
    },
    {
     "branches": [
-     "current 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
@@ -127504,29 +127508,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-12-17",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-12-17",
-      "id": 1246088,
-      "url": "https://patchwork.kernel.org/series/1246088/",
-      "version": 8
+      "date": "2026-12-22",
+      "id": 1251343,
+      "url": "https://patchwork.kernel.org/series/1251343/",
+      "version": 13
      },
      "match": "subject",
      "now": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel: rocket: Derive DMA width and core count from match data",
       "state": "new",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-      "version": 8
+      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+      "version": 13
      },
-     "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
      "state": "new",
      "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-     "version": 8,
+     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+     "version": 13,
      "versions": [
-      8
+      13
      ],
      "where": "list"
     },
@@ -127770,6 +127774,51 @@
      "where": "list"
     },
     "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset"
+   },
+   {
+    "branches": [
+     "edge 7.4"
+    ],
+    "dir": "archive/rockchip64-7.4",
+    "file": "rk3576-npu-v18-rocket.patch (6/8)",
+    "files": [
+     "drivers/accel/rocket/rocket_device.c",
+     "drivers/accel/rocket/rocket_device.h",
+     "drivers/accel/rocket/rocket_drv.c",
+     "drivers/accel/rocket/rocket_job.c",
+     "drivers/accel/rocket/rocket_registers.h",
+     "include/uapi/drm/rocket_accel.h"
+    ],
+    "group": "drivers/accel/rocket",
+    "status": {
+     "date": "2026-11-24",
+     "latest": {
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
+     },
+     "match": "content",
+     "now": {
+      "date": "2026-12-22",
+      "match": "same",
+      "name": "accel/rocket: add RK3576 NPU (RKNN) support",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
+     },
+     "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+     "state": "new",
+     "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
+     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
+     "version": 18,
+     "versions": [
+      18,
+      19
+     ],
+     "where": "list"
+    },
+    "subject": "accel/rocket: add RK3576 NPU (RKNN) support"
    },
    {
     "branches": [
@@ -128684,49 +128733,6 @@
      "where": "list"
     },
     "subject": "drm/rockchip: vop2: Add clock rate mode check"
-   },
-   {
-    "branches": [
-     "edge 7.4"
-    ],
-    "dir": "archive/rockchip64-7.4",
-    "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
-    "files": [
-     "drivers/accel/rocket/rocket_core.c",
-     "drivers/accel/rocket/rocket_core.h",
-     "drivers/accel/rocket/rocket_device.c",
-     "drivers/accel/rocket/rocket_device.h",
-     "drivers/accel/rocket/rocket_drv.c"
-    ],
-    "group": "drivers/accel/rocket",
-    "status": {
-     "date": "2026-12-22",
-     "latest": {
-      "date": "2026-12-22",
-      "id": 1251343,
-      "url": "https://patchwork.kernel.org/series/1251343/",
-      "version": 13
-     },
-     "match": "subject",
-     "now": {
-      "date": "2026-12-22",
-      "match": "same",
-      "name": "accel: rocket: Derive DMA width and core count from match data",
-      "state": "new",
-      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-      "version": 13
-     },
-     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
-     "state": "new",
-     "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-     "version": 13,
-     "versions": [
-      13
-     ],
-     "where": "list"
-    },
-    "subject": "accel: rocket: Derive DMA width and core count from match data"
    }
   ],
   "rk3588-h96-max-v58": [
@@ -132353,8 +132359,7 @@
    },
    {
     "branches": [
-     "current 7.3",
-     "edge 7.4"
+     "current 7.3"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rk3576-npu-v18.patch (6/7)",
@@ -132368,29 +132373,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-11-24",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-11-24",
-      "id": 1220202,
-      "url": "https://patchwork.kernel.org/series/1220202/",
-      "version": 18
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
      },
      "match": "subject",
      "now": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel/rocket: add RK3576 NPU (RKNN) support",
       "state": "new",
-      "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-      "version": 18
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
      },
      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
      "state": "new",
      "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
-     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-     "version": 18,
+     "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+     "version": 19,
      "versions": [
-      18
+      19
      ],
      "where": "list"
     },
@@ -133045,7 +133050,8 @@
    },
    {
     "branches": [
-     "current 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
@@ -133058,29 +133064,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-12-17",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-12-17",
-      "id": 1246088,
-      "url": "https://patchwork.kernel.org/series/1246088/",
-      "version": 8
+      "date": "2026-12-22",
+      "id": 1251343,
+      "url": "https://patchwork.kernel.org/series/1251343/",
+      "version": 13
      },
      "match": "subject",
      "now": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel: rocket: Derive DMA width and core count from match data",
       "state": "new",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-      "version": 8
+      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+      "version": 13
      },
-     "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
      "state": "new",
      "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-     "version": 8,
+     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+     "version": 13,
      "versions": [
-      8
+      13
      ],
      "where": "list"
     },
@@ -133324,6 +133330,51 @@
      "where": "list"
     },
     "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset"
+   },
+   {
+    "branches": [
+     "edge 7.4"
+    ],
+    "dir": "archive/rockchip64-7.4",
+    "file": "rk3576-npu-v18-rocket.patch (6/8)",
+    "files": [
+     "drivers/accel/rocket/rocket_device.c",
+     "drivers/accel/rocket/rocket_device.h",
+     "drivers/accel/rocket/rocket_drv.c",
+     "drivers/accel/rocket/rocket_job.c",
+     "drivers/accel/rocket/rocket_registers.h",
+     "include/uapi/drm/rocket_accel.h"
+    ],
+    "group": "drivers/accel/rocket",
+    "status": {
+     "date": "2026-11-24",
+     "latest": {
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
+     },
+     "match": "content",
+     "now": {
+      "date": "2026-12-22",
+      "match": "same",
+      "name": "accel/rocket: add RK3576 NPU (RKNN) support",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
+     },
+     "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+     "state": "new",
+     "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
+     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
+     "version": 18,
+     "versions": [
+      18,
+      19
+     ],
+     "where": "list"
+    },
+    "subject": "accel/rocket: add RK3576 NPU (RKNN) support"
    },
    {
     "branches": [
@@ -134441,49 +134492,6 @@
      "where": "list"
     },
     "subject": "drm/rockchip: vop2: Add clock rate mode check"
-   },
-   {
-    "branches": [
-     "edge 7.4"
-    ],
-    "dir": "archive/rockchip64-7.4",
-    "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
-    "files": [
-     "drivers/accel/rocket/rocket_core.c",
-     "drivers/accel/rocket/rocket_core.h",
-     "drivers/accel/rocket/rocket_device.c",
-     "drivers/accel/rocket/rocket_device.h",
-     "drivers/accel/rocket/rocket_drv.c"
-    ],
-    "group": "drivers/accel/rocket",
-    "status": {
-     "date": "2026-12-22",
-     "latest": {
-      "date": "2026-12-22",
-      "id": 1251343,
-      "url": "https://patchwork.kernel.org/series/1251343/",
-      "version": 13
-     },
-     "match": "subject",
-     "now": {
-      "date": "2026-12-22",
-      "match": "same",
-      "name": "accel: rocket: Derive DMA width and core count from match data",
-      "state": "new",
-      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-      "version": 13
-     },
-     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
-     "state": "new",
-     "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-     "version": 13,
-     "versions": [
-      13
-     ],
-     "where": "list"
-    },
-    "subject": "accel: rocket: Derive DMA width and core count from match data"
    }
   ],
   "rk3588-nanopc-t6": [
@@ -135661,8 +135669,7 @@
    },
    {
     "branches": [
-     "current 7.3",
-     "edge 7.4"
+     "current 7.3"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rk3576-npu-v18.patch (6/7)",
@@ -135676,29 +135683,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-11-24",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-11-24",
-      "id": 1220202,
-      "url": "https://patchwork.kernel.org/series/1220202/",
-      "version": 18
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
      },
      "match": "subject",
      "now": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel/rocket: add RK3576 NPU (RKNN) support",
       "state": "new",
-      "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-      "version": 18
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
      },
      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
      "state": "new",
      "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
-     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-     "version": 18,
+     "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+     "version": 19,
      "versions": [
-      18
+      19
      ],
      "where": "list"
     },
@@ -136353,7 +136360,8 @@
    },
    {
     "branches": [
-     "current 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
@@ -136366,29 +136374,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-12-17",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-12-17",
-      "id": 1246088,
-      "url": "https://patchwork.kernel.org/series/1246088/",
-      "version": 8
+      "date": "2026-12-22",
+      "id": 1251343,
+      "url": "https://patchwork.kernel.org/series/1251343/",
+      "version": 13
      },
      "match": "subject",
      "now": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel: rocket: Derive DMA width and core count from match data",
       "state": "new",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-      "version": 8
+      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+      "version": 13
      },
-     "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
      "state": "new",
      "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-     "version": 8,
+     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+     "version": 13,
      "versions": [
-      8
+      13
      ],
      "where": "list"
     },
@@ -136632,6 +136640,51 @@
      "where": "list"
     },
     "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset"
+   },
+   {
+    "branches": [
+     "edge 7.4"
+    ],
+    "dir": "archive/rockchip64-7.4",
+    "file": "rk3576-npu-v18-rocket.patch (6/8)",
+    "files": [
+     "drivers/accel/rocket/rocket_device.c",
+     "drivers/accel/rocket/rocket_device.h",
+     "drivers/accel/rocket/rocket_drv.c",
+     "drivers/accel/rocket/rocket_job.c",
+     "drivers/accel/rocket/rocket_registers.h",
+     "include/uapi/drm/rocket_accel.h"
+    ],
+    "group": "drivers/accel/rocket",
+    "status": {
+     "date": "2026-11-24",
+     "latest": {
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
+     },
+     "match": "content",
+     "now": {
+      "date": "2026-12-22",
+      "match": "same",
+      "name": "accel/rocket: add RK3576 NPU (RKNN) support",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
+     },
+     "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+     "state": "new",
+     "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
+     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
+     "version": 18,
+     "versions": [
+      18,
+      19
+     ],
+     "where": "list"
+    },
+    "subject": "accel/rocket: add RK3576 NPU (RKNN) support"
    },
    {
     "branches": [
@@ -137546,49 +137599,6 @@
      "where": "list"
     },
     "subject": "drm/rockchip: vop2: Add clock rate mode check"
-   },
-   {
-    "branches": [
-     "edge 7.4"
-    ],
-    "dir": "archive/rockchip64-7.4",
-    "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
-    "files": [
-     "drivers/accel/rocket/rocket_core.c",
-     "drivers/accel/rocket/rocket_core.h",
-     "drivers/accel/rocket/rocket_device.c",
-     "drivers/accel/rocket/rocket_device.h",
-     "drivers/accel/rocket/rocket_drv.c"
-    ],
-    "group": "drivers/accel/rocket",
-    "status": {
-     "date": "2026-12-22",
-     "latest": {
-      "date": "2026-12-22",
-      "id": 1251343,
-      "url": "https://patchwork.kernel.org/series/1251343/",
-      "version": 13
-     },
-     "match": "subject",
-     "now": {
-      "date": "2026-12-22",
-      "match": "same",
-      "name": "accel: rocket: Derive DMA width and core count from match data",
-      "state": "new",
-      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-      "version": 13
-     },
-     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
-     "state": "new",
-     "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-     "version": 13,
-     "versions": [
-      13
-     ],
-     "where": "list"
-    },
-    "subject": "accel: rocket: Derive DMA width and core count from match data"
    }
   ],
   "rk3588-nanopc-t6-lts": [
@@ -138766,8 +138776,7 @@
    },
    {
     "branches": [
-     "current 7.3",
-     "edge 7.4"
+     "current 7.3"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rk3576-npu-v18.patch (6/7)",
@@ -138781,29 +138790,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-11-24",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-11-24",
-      "id": 1220202,
-      "url": "https://patchwork.kernel.org/series/1220202/",
-      "version": 18
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
      },
      "match": "subject",
      "now": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel/rocket: add RK3576 NPU (RKNN) support",
       "state": "new",
-      "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-      "version": 18
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
      },
      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
      "state": "new",
      "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
-     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-     "version": 18,
+     "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+     "version": 19,
      "versions": [
-      18
+      19
      ],
      "where": "list"
     },
@@ -139458,7 +139467,8 @@
    },
    {
     "branches": [
-     "current 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
@@ -139471,29 +139481,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-12-17",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-12-17",
-      "id": 1246088,
-      "url": "https://patchwork.kernel.org/series/1246088/",
-      "version": 8
+      "date": "2026-12-22",
+      "id": 1251343,
+      "url": "https://patchwork.kernel.org/series/1251343/",
+      "version": 13
      },
      "match": "subject",
      "now": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel: rocket: Derive DMA width and core count from match data",
       "state": "new",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-      "version": 8
+      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+      "version": 13
      },
-     "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
      "state": "new",
      "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-     "version": 8,
+     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+     "version": 13,
      "versions": [
-      8
+      13
      ],
      "where": "list"
     },
@@ -139737,6 +139747,51 @@
      "where": "list"
     },
     "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset"
+   },
+   {
+    "branches": [
+     "edge 7.4"
+    ],
+    "dir": "archive/rockchip64-7.4",
+    "file": "rk3576-npu-v18-rocket.patch (6/8)",
+    "files": [
+     "drivers/accel/rocket/rocket_device.c",
+     "drivers/accel/rocket/rocket_device.h",
+     "drivers/accel/rocket/rocket_drv.c",
+     "drivers/accel/rocket/rocket_job.c",
+     "drivers/accel/rocket/rocket_registers.h",
+     "include/uapi/drm/rocket_accel.h"
+    ],
+    "group": "drivers/accel/rocket",
+    "status": {
+     "date": "2026-11-24",
+     "latest": {
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
+     },
+     "match": "content",
+     "now": {
+      "date": "2026-12-22",
+      "match": "same",
+      "name": "accel/rocket: add RK3576 NPU (RKNN) support",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
+     },
+     "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+     "state": "new",
+     "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
+     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
+     "version": 18,
+     "versions": [
+      18,
+      19
+     ],
+     "where": "list"
+    },
+    "subject": "accel/rocket: add RK3576 NPU (RKNN) support"
    },
    {
     "branches": [
@@ -140651,49 +140706,6 @@
      "where": "list"
     },
     "subject": "drm/rockchip: vop2: Add clock rate mode check"
-   },
-   {
-    "branches": [
-     "edge 7.4"
-    ],
-    "dir": "archive/rockchip64-7.4",
-    "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
-    "files": [
-     "drivers/accel/rocket/rocket_core.c",
-     "drivers/accel/rocket/rocket_core.h",
-     "drivers/accel/rocket/rocket_device.c",
-     "drivers/accel/rocket/rocket_device.h",
-     "drivers/accel/rocket/rocket_drv.c"
-    ],
-    "group": "drivers/accel/rocket",
-    "status": {
-     "date": "2026-12-22",
-     "latest": {
-      "date": "2026-12-22",
-      "id": 1251343,
-      "url": "https://patchwork.kernel.org/series/1251343/",
-      "version": 13
-     },
-     "match": "subject",
-     "now": {
-      "date": "2026-12-22",
-      "match": "same",
-      "name": "accel: rocket: Derive DMA width and core count from match data",
-      "state": "new",
-      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-      "version": 13
-     },
-     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
-     "state": "new",
-     "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-     "version": 13,
-     "versions": [
-      13
-     ],
-     "where": "list"
-    },
-    "subject": "accel: rocket: Derive DMA width and core count from match data"
    }
   ],
   "rk3588-orangepi-5-max": [
@@ -141839,8 +141851,7 @@
    },
    {
     "branches": [
-     "current 7.3",
-     "edge 7.4"
+     "current 7.3"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rk3576-npu-v18.patch (6/7)",
@@ -141854,29 +141865,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-11-24",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-11-24",
-      "id": 1220202,
-      "url": "https://patchwork.kernel.org/series/1220202/",
-      "version": 18
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
      },
      "match": "subject",
      "now": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel/rocket: add RK3576 NPU (RKNN) support",
       "state": "new",
-      "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-      "version": 18
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
      },
      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
      "state": "new",
      "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
-     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-     "version": 18,
+     "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+     "version": 19,
      "versions": [
-      18
+      19
      ],
      "where": "list"
     },
@@ -142496,7 +142507,8 @@
    },
    {
     "branches": [
-     "current 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
@@ -142509,29 +142521,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-12-17",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-12-17",
-      "id": 1246088,
-      "url": "https://patchwork.kernel.org/series/1246088/",
-      "version": 8
+      "date": "2026-12-22",
+      "id": 1251343,
+      "url": "https://patchwork.kernel.org/series/1251343/",
+      "version": 13
      },
      "match": "subject",
      "now": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel: rocket: Derive DMA width and core count from match data",
       "state": "new",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-      "version": 8
+      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+      "version": 13
      },
-     "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
      "state": "new",
      "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-     "version": 8,
+     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+     "version": 13,
      "versions": [
-      8
+      13
      ],
      "where": "list"
     },
@@ -142775,6 +142787,51 @@
      "where": "list"
     },
     "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset"
+   },
+   {
+    "branches": [
+     "edge 7.4"
+    ],
+    "dir": "archive/rockchip64-7.4",
+    "file": "rk3576-npu-v18-rocket.patch (6/8)",
+    "files": [
+     "drivers/accel/rocket/rocket_device.c",
+     "drivers/accel/rocket/rocket_device.h",
+     "drivers/accel/rocket/rocket_drv.c",
+     "drivers/accel/rocket/rocket_job.c",
+     "drivers/accel/rocket/rocket_registers.h",
+     "include/uapi/drm/rocket_accel.h"
+    ],
+    "group": "drivers/accel/rocket",
+    "status": {
+     "date": "2026-11-24",
+     "latest": {
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
+     },
+     "match": "content",
+     "now": {
+      "date": "2026-12-22",
+      "match": "same",
+      "name": "accel/rocket: add RK3576 NPU (RKNN) support",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
+     },
+     "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+     "state": "new",
+     "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
+     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
+     "version": 18,
+     "versions": [
+      18,
+      19
+     ],
+     "where": "list"
+    },
+    "subject": "accel/rocket: add RK3576 NPU (RKNN) support"
    },
    {
     "branches": [
@@ -143479,49 +143536,6 @@
      "where": "list"
     },
     "subject": "drm/rockchip: vop2: Add clock rate mode check"
-   },
-   {
-    "branches": [
-     "edge 7.4"
-    ],
-    "dir": "archive/rockchip64-7.4",
-    "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
-    "files": [
-     "drivers/accel/rocket/rocket_core.c",
-     "drivers/accel/rocket/rocket_core.h",
-     "drivers/accel/rocket/rocket_device.c",
-     "drivers/accel/rocket/rocket_device.h",
-     "drivers/accel/rocket/rocket_drv.c"
-    ],
-    "group": "drivers/accel/rocket",
-    "status": {
-     "date": "2026-12-22",
-     "latest": {
-      "date": "2026-12-22",
-      "id": 1251343,
-      "url": "https://patchwork.kernel.org/series/1251343/",
-      "version": 13
-     },
-     "match": "subject",
-     "now": {
-      "date": "2026-12-22",
-      "match": "same",
-      "name": "accel: rocket: Derive DMA width and core count from match data",
-      "state": "new",
-      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-      "version": 13
-     },
-     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
-     "state": "new",
-     "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-     "version": 13,
-     "versions": [
-      13
-     ],
-     "where": "list"
-    },
-    "subject": "accel: rocket: Derive DMA width and core count from match data"
    }
   ],
   "rk3588-orangepi-5-plus": [
@@ -144699,8 +144713,7 @@
    },
    {
     "branches": [
-     "current 7.3",
-     "edge 7.4"
+     "current 7.3"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rk3576-npu-v18.patch (6/7)",
@@ -144714,29 +144727,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-11-24",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-11-24",
-      "id": 1220202,
-      "url": "https://patchwork.kernel.org/series/1220202/",
-      "version": 18
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
      },
      "match": "subject",
      "now": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel/rocket: add RK3576 NPU (RKNN) support",
       "state": "new",
-      "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-      "version": 18
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
      },
      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
      "state": "new",
      "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
-     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-     "version": 18,
+     "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+     "version": 19,
      "versions": [
-      18
+      19
      ],
      "where": "list"
     },
@@ -145391,7 +145404,8 @@
    },
    {
     "branches": [
-     "current 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
@@ -145404,29 +145418,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-12-17",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-12-17",
-      "id": 1246088,
-      "url": "https://patchwork.kernel.org/series/1246088/",
-      "version": 8
+      "date": "2026-12-22",
+      "id": 1251343,
+      "url": "https://patchwork.kernel.org/series/1251343/",
+      "version": 13
      },
      "match": "subject",
      "now": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel: rocket: Derive DMA width and core count from match data",
       "state": "new",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-      "version": 8
+      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+      "version": 13
      },
-     "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
      "state": "new",
      "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-     "version": 8,
+     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+     "version": 13,
      "versions": [
-      8
+      13
      ],
      "where": "list"
     },
@@ -145670,6 +145684,51 @@
      "where": "list"
     },
     "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset"
+   },
+   {
+    "branches": [
+     "edge 7.4"
+    ],
+    "dir": "archive/rockchip64-7.4",
+    "file": "rk3576-npu-v18-rocket.patch (6/8)",
+    "files": [
+     "drivers/accel/rocket/rocket_device.c",
+     "drivers/accel/rocket/rocket_device.h",
+     "drivers/accel/rocket/rocket_drv.c",
+     "drivers/accel/rocket/rocket_job.c",
+     "drivers/accel/rocket/rocket_registers.h",
+     "include/uapi/drm/rocket_accel.h"
+    ],
+    "group": "drivers/accel/rocket",
+    "status": {
+     "date": "2026-11-24",
+     "latest": {
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
+     },
+     "match": "content",
+     "now": {
+      "date": "2026-12-22",
+      "match": "same",
+      "name": "accel/rocket: add RK3576 NPU (RKNN) support",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
+     },
+     "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+     "state": "new",
+     "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
+     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
+     "version": 18,
+     "versions": [
+      18,
+      19
+     ],
+     "where": "list"
+    },
+    "subject": "accel/rocket: add RK3576 NPU (RKNN) support"
    },
    {
     "branches": [
@@ -146584,49 +146643,6 @@
      "where": "list"
     },
     "subject": "drm/rockchip: vop2: Add clock rate mode check"
-   },
-   {
-    "branches": [
-     "edge 7.4"
-    ],
-    "dir": "archive/rockchip64-7.4",
-    "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
-    "files": [
-     "drivers/accel/rocket/rocket_core.c",
-     "drivers/accel/rocket/rocket_core.h",
-     "drivers/accel/rocket/rocket_device.c",
-     "drivers/accel/rocket/rocket_device.h",
-     "drivers/accel/rocket/rocket_drv.c"
-    ],
-    "group": "drivers/accel/rocket",
-    "status": {
-     "date": "2026-12-22",
-     "latest": {
-      "date": "2026-12-22",
-      "id": 1251343,
-      "url": "https://patchwork.kernel.org/series/1251343/",
-      "version": 13
-     },
-     "match": "subject",
-     "now": {
-      "date": "2026-12-22",
-      "match": "same",
-      "name": "accel: rocket: Derive DMA width and core count from match data",
-      "state": "new",
-      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-      "version": 13
-     },
-     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
-     "state": "new",
-     "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-     "version": 13,
-     "versions": [
-      13
-     ],
-     "where": "list"
-    },
-    "subject": "accel: rocket: Derive DMA width and core count from match data"
    }
   ],
   "rk3588-orangepi-5-ultra": [
@@ -147772,8 +147788,7 @@
    },
    {
     "branches": [
-     "current 7.3",
-     "edge 7.4"
+     "current 7.3"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rk3576-npu-v18.patch (6/7)",
@@ -147787,29 +147802,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-11-24",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-11-24",
-      "id": 1220202,
-      "url": "https://patchwork.kernel.org/series/1220202/",
-      "version": 18
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
      },
      "match": "subject",
      "now": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel/rocket: add RK3576 NPU (RKNN) support",
       "state": "new",
-      "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-      "version": 18
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
      },
      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
      "state": "new",
      "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
-     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-     "version": 18,
+     "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+     "version": 19,
      "versions": [
-      18
+      19
      ],
      "where": "list"
     },
@@ -148429,7 +148444,8 @@
    },
    {
     "branches": [
-     "current 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
@@ -148442,29 +148458,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-12-17",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-12-17",
-      "id": 1246088,
-      "url": "https://patchwork.kernel.org/series/1246088/",
-      "version": 8
+      "date": "2026-12-22",
+      "id": 1251343,
+      "url": "https://patchwork.kernel.org/series/1251343/",
+      "version": 13
      },
      "match": "subject",
      "now": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel: rocket: Derive DMA width and core count from match data",
       "state": "new",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-      "version": 8
+      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+      "version": 13
      },
-     "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
      "state": "new",
      "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-     "version": 8,
+     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+     "version": 13,
      "versions": [
-      8
+      13
      ],
      "where": "list"
     },
@@ -148708,6 +148724,51 @@
      "where": "list"
     },
     "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset"
+   },
+   {
+    "branches": [
+     "edge 7.4"
+    ],
+    "dir": "archive/rockchip64-7.4",
+    "file": "rk3576-npu-v18-rocket.patch (6/8)",
+    "files": [
+     "drivers/accel/rocket/rocket_device.c",
+     "drivers/accel/rocket/rocket_device.h",
+     "drivers/accel/rocket/rocket_drv.c",
+     "drivers/accel/rocket/rocket_job.c",
+     "drivers/accel/rocket/rocket_registers.h",
+     "include/uapi/drm/rocket_accel.h"
+    ],
+    "group": "drivers/accel/rocket",
+    "status": {
+     "date": "2026-11-24",
+     "latest": {
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
+     },
+     "match": "content",
+     "now": {
+      "date": "2026-12-22",
+      "match": "same",
+      "name": "accel/rocket: add RK3576 NPU (RKNN) support",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
+     },
+     "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+     "state": "new",
+     "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
+     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
+     "version": 18,
+     "versions": [
+      18,
+      19
+     ],
+     "where": "list"
+    },
+    "subject": "accel/rocket: add RK3576 NPU (RKNN) support"
    },
    {
     "branches": [
@@ -149412,49 +149473,6 @@
      "where": "list"
     },
     "subject": "drm/rockchip: vop2: Add clock rate mode check"
-   },
-   {
-    "branches": [
-     "edge 7.4"
-    ],
-    "dir": "archive/rockchip64-7.4",
-    "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
-    "files": [
-     "drivers/accel/rocket/rocket_core.c",
-     "drivers/accel/rocket/rocket_core.h",
-     "drivers/accel/rocket/rocket_device.c",
-     "drivers/accel/rocket/rocket_device.h",
-     "drivers/accel/rocket/rocket_drv.c"
-    ],
-    "group": "drivers/accel/rocket",
-    "status": {
-     "date": "2026-12-22",
-     "latest": {
-      "date": "2026-12-22",
-      "id": 1251343,
-      "url": "https://patchwork.kernel.org/series/1251343/",
-      "version": 13
-     },
-     "match": "subject",
-     "now": {
-      "date": "2026-12-22",
-      "match": "same",
-      "name": "accel: rocket: Derive DMA width and core count from match data",
-      "state": "new",
-      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-      "version": 13
-     },
-     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
-     "state": "new",
-     "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-     "version": 13,
-     "versions": [
-      13
-     ],
-     "where": "list"
-    },
-    "subject": "accel: rocket: Derive DMA width and core count from match data"
    }
   ],
   "rk3588-rock-5-itx": [
@@ -150664,8 +150682,7 @@
    },
    {
     "branches": [
-     "current 7.3",
-     "edge 7.4"
+     "current 7.3"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rk3576-npu-v18.patch (6/7)",
@@ -150679,29 +150696,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-11-24",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-11-24",
-      "id": 1220202,
-      "url": "https://patchwork.kernel.org/series/1220202/",
-      "version": 18
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
      },
      "match": "subject",
      "now": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel/rocket: add RK3576 NPU (RKNN) support",
       "state": "new",
-      "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-      "version": 18
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
      },
      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
      "state": "new",
      "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
-     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-     "version": 18,
+     "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+     "version": 19,
      "versions": [
-      18
+      19
      ],
      "where": "list"
     },
@@ -151356,7 +151373,8 @@
    },
    {
     "branches": [
-     "current 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
@@ -151369,29 +151387,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-12-17",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-12-17",
-      "id": 1246088,
-      "url": "https://patchwork.kernel.org/series/1246088/",
-      "version": 8
+      "date": "2026-12-22",
+      "id": 1251343,
+      "url": "https://patchwork.kernel.org/series/1251343/",
+      "version": 13
      },
      "match": "subject",
      "now": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel: rocket: Derive DMA width and core count from match data",
       "state": "new",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-      "version": 8
+      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+      "version": 13
      },
-     "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
      "state": "new",
      "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-     "version": 8,
+     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+     "version": 13,
      "versions": [
-      8
+      13
      ],
      "where": "list"
     },
@@ -151635,6 +151653,51 @@
      "where": "list"
     },
     "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset"
+   },
+   {
+    "branches": [
+     "edge 7.4"
+    ],
+    "dir": "archive/rockchip64-7.4",
+    "file": "rk3576-npu-v18-rocket.patch (6/8)",
+    "files": [
+     "drivers/accel/rocket/rocket_device.c",
+     "drivers/accel/rocket/rocket_device.h",
+     "drivers/accel/rocket/rocket_drv.c",
+     "drivers/accel/rocket/rocket_job.c",
+     "drivers/accel/rocket/rocket_registers.h",
+     "include/uapi/drm/rocket_accel.h"
+    ],
+    "group": "drivers/accel/rocket",
+    "status": {
+     "date": "2026-11-24",
+     "latest": {
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
+     },
+     "match": "content",
+     "now": {
+      "date": "2026-12-22",
+      "match": "same",
+      "name": "accel/rocket: add RK3576 NPU (RKNN) support",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
+     },
+     "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+     "state": "new",
+     "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
+     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
+     "version": 18,
+     "versions": [
+      18,
+      19
+     ],
+     "where": "list"
+    },
+    "subject": "accel/rocket: add RK3576 NPU (RKNN) support"
    },
    {
     "branches": [
@@ -152752,49 +152815,6 @@
      "where": "list"
     },
     "subject": "drm/rockchip: vop2: Add clock rate mode check"
-   },
-   {
-    "branches": [
-     "edge 7.4"
-    ],
-    "dir": "archive/rockchip64-7.4",
-    "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
-    "files": [
-     "drivers/accel/rocket/rocket_core.c",
-     "drivers/accel/rocket/rocket_core.h",
-     "drivers/accel/rocket/rocket_device.c",
-     "drivers/accel/rocket/rocket_device.h",
-     "drivers/accel/rocket/rocket_drv.c"
-    ],
-    "group": "drivers/accel/rocket",
-    "status": {
-     "date": "2026-12-22",
-     "latest": {
-      "date": "2026-12-22",
-      "id": 1251343,
-      "url": "https://patchwork.kernel.org/series/1251343/",
-      "version": 13
-     },
-     "match": "subject",
-     "now": {
-      "date": "2026-12-22",
-      "match": "same",
-      "name": "accel: rocket: Derive DMA width and core count from match data",
-      "state": "new",
-      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-      "version": 13
-     },
-     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
-     "state": "new",
-     "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-     "version": 13,
-     "versions": [
-      13
-     ],
-     "where": "list"
-    },
-    "subject": "accel: rocket: Derive DMA width and core count from match data"
    }
   ],
   "rk3588-rock-5b": [
@@ -153956,8 +153976,7 @@
    },
    {
     "branches": [
-     "current 7.3",
-     "edge 7.4"
+     "current 7.3"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rk3576-npu-v18.patch (6/7)",
@@ -153971,29 +153990,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-11-24",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-11-24",
-      "id": 1220202,
-      "url": "https://patchwork.kernel.org/series/1220202/",
-      "version": 18
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
      },
      "match": "subject",
      "now": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel/rocket: add RK3576 NPU (RKNN) support",
       "state": "new",
-      "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-      "version": 18
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
      },
      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
      "state": "new",
      "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
-     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-     "version": 18,
+     "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+     "version": 19,
      "versions": [
-      18
+      19
      ],
      "where": "list"
     },
@@ -154613,7 +154632,8 @@
    },
    {
     "branches": [
-     "current 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
@@ -154626,29 +154646,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-12-17",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-12-17",
-      "id": 1246088,
-      "url": "https://patchwork.kernel.org/series/1246088/",
-      "version": 8
+      "date": "2026-12-22",
+      "id": 1251343,
+      "url": "https://patchwork.kernel.org/series/1251343/",
+      "version": 13
      },
      "match": "subject",
      "now": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel: rocket: Derive DMA width and core count from match data",
       "state": "new",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-      "version": 8
+      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+      "version": 13
      },
-     "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
      "state": "new",
      "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-     "version": 8,
+     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+     "version": 13,
      "versions": [
-      8
+      13
      ],
      "where": "list"
     },
@@ -154892,6 +154912,51 @@
      "where": "list"
     },
     "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset"
+   },
+   {
+    "branches": [
+     "edge 7.4"
+    ],
+    "dir": "archive/rockchip64-7.4",
+    "file": "rk3576-npu-v18-rocket.patch (6/8)",
+    "files": [
+     "drivers/accel/rocket/rocket_device.c",
+     "drivers/accel/rocket/rocket_device.h",
+     "drivers/accel/rocket/rocket_drv.c",
+     "drivers/accel/rocket/rocket_job.c",
+     "drivers/accel/rocket/rocket_registers.h",
+     "include/uapi/drm/rocket_accel.h"
+    ],
+    "group": "drivers/accel/rocket",
+    "status": {
+     "date": "2026-11-24",
+     "latest": {
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
+     },
+     "match": "content",
+     "now": {
+      "date": "2026-12-22",
+      "match": "same",
+      "name": "accel/rocket: add RK3576 NPU (RKNN) support",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
+     },
+     "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+     "state": "new",
+     "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
+     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
+     "version": 18,
+     "versions": [
+      18,
+      19
+     ],
+     "where": "list"
+    },
+    "subject": "accel/rocket: add RK3576 NPU (RKNN) support"
    },
    {
     "branches": [
@@ -155627,49 +155692,6 @@
      "where": "list"
     },
     "subject": "drm/rockchip: vop2: Add clock rate mode check"
-   },
-   {
-    "branches": [
-     "edge 7.4"
-    ],
-    "dir": "archive/rockchip64-7.4",
-    "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
-    "files": [
-     "drivers/accel/rocket/rocket_core.c",
-     "drivers/accel/rocket/rocket_core.h",
-     "drivers/accel/rocket/rocket_device.c",
-     "drivers/accel/rocket/rocket_device.h",
-     "drivers/accel/rocket/rocket_drv.c"
-    ],
-    "group": "drivers/accel/rocket",
-    "status": {
-     "date": "2026-12-22",
-     "latest": {
-      "date": "2026-12-22",
-      "id": 1251343,
-      "url": "https://patchwork.kernel.org/series/1251343/",
-      "version": 13
-     },
-     "match": "subject",
-     "now": {
-      "date": "2026-12-22",
-      "match": "same",
-      "name": "accel: rocket: Derive DMA width and core count from match data",
-      "state": "new",
-      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-      "version": 13
-     },
-     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
-     "state": "new",
-     "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-     "version": 13,
-     "versions": [
-      13
-     ],
-     "where": "list"
-    },
-    "subject": "accel: rocket: Derive DMA width and core count from match data"
    }
   ],
   "rk3588-rock-5b-plus": [
@@ -156831,8 +156853,7 @@
    },
    {
     "branches": [
-     "current 7.3",
-     "edge 7.4"
+     "current 7.3"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rk3576-npu-v18.patch (6/7)",
@@ -156846,29 +156867,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-11-24",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-11-24",
-      "id": 1220202,
-      "url": "https://patchwork.kernel.org/series/1220202/",
-      "version": 18
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
      },
      "match": "subject",
      "now": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel/rocket: add RK3576 NPU (RKNN) support",
       "state": "new",
-      "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-      "version": 18
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
      },
      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
      "state": "new",
      "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
-     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-     "version": 18,
+     "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+     "version": 19,
      "versions": [
-      18
+      19
      ],
      "where": "list"
     },
@@ -157488,7 +157509,8 @@
    },
    {
     "branches": [
-     "current 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
@@ -157501,29 +157523,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-12-17",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-12-17",
-      "id": 1246088,
-      "url": "https://patchwork.kernel.org/series/1246088/",
-      "version": 8
+      "date": "2026-12-22",
+      "id": 1251343,
+      "url": "https://patchwork.kernel.org/series/1251343/",
+      "version": 13
      },
      "match": "subject",
      "now": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel: rocket: Derive DMA width and core count from match data",
       "state": "new",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-      "version": 8
+      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+      "version": 13
      },
-     "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
      "state": "new",
      "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-     "version": 8,
+     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+     "version": 13,
      "versions": [
-      8
+      13
      ],
      "where": "list"
     },
@@ -157767,6 +157789,51 @@
      "where": "list"
     },
     "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset"
+   },
+   {
+    "branches": [
+     "edge 7.4"
+    ],
+    "dir": "archive/rockchip64-7.4",
+    "file": "rk3576-npu-v18-rocket.patch (6/8)",
+    "files": [
+     "drivers/accel/rocket/rocket_device.c",
+     "drivers/accel/rocket/rocket_device.h",
+     "drivers/accel/rocket/rocket_drv.c",
+     "drivers/accel/rocket/rocket_job.c",
+     "drivers/accel/rocket/rocket_registers.h",
+     "include/uapi/drm/rocket_accel.h"
+    ],
+    "group": "drivers/accel/rocket",
+    "status": {
+     "date": "2026-11-24",
+     "latest": {
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
+     },
+     "match": "content",
+     "now": {
+      "date": "2026-12-22",
+      "match": "same",
+      "name": "accel/rocket: add RK3576 NPU (RKNN) support",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
+     },
+     "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+     "state": "new",
+     "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
+     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
+     "version": 18,
+     "versions": [
+      18,
+      19
+     ],
+     "where": "list"
+    },
+    "subject": "accel/rocket: add RK3576 NPU (RKNN) support"
    },
    {
     "branches": [
@@ -158502,49 +158569,6 @@
      "where": "list"
     },
     "subject": "drm/rockchip: vop2: Add clock rate mode check"
-   },
-   {
-    "branches": [
-     "edge 7.4"
-    ],
-    "dir": "archive/rockchip64-7.4",
-    "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
-    "files": [
-     "drivers/accel/rocket/rocket_core.c",
-     "drivers/accel/rocket/rocket_core.h",
-     "drivers/accel/rocket/rocket_device.c",
-     "drivers/accel/rocket/rocket_device.h",
-     "drivers/accel/rocket/rocket_drv.c"
-    ],
-    "group": "drivers/accel/rocket",
-    "status": {
-     "date": "2026-12-22",
-     "latest": {
-      "date": "2026-12-22",
-      "id": 1251343,
-      "url": "https://patchwork.kernel.org/series/1251343/",
-      "version": 13
-     },
-     "match": "subject",
-     "now": {
-      "date": "2026-12-22",
-      "match": "same",
-      "name": "accel: rocket: Derive DMA width and core count from match data",
-      "state": "new",
-      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-      "version": 13
-     },
-     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
-     "state": "new",
-     "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-     "version": 13,
-     "versions": [
-      13
-     ],
-     "where": "list"
-    },
-    "subject": "accel: rocket: Derive DMA width and core count from match data"
    }
   ],
   "rk3588-rock-5t": [
@@ -159706,8 +159730,7 @@
    },
    {
     "branches": [
-     "current 7.3",
-     "edge 7.4"
+     "current 7.3"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rk3576-npu-v18.patch (6/7)",
@@ -159721,29 +159744,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-11-24",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-11-24",
-      "id": 1220202,
-      "url": "https://patchwork.kernel.org/series/1220202/",
-      "version": 18
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
      },
      "match": "subject",
      "now": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel/rocket: add RK3576 NPU (RKNN) support",
       "state": "new",
-      "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-      "version": 18
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
      },
      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
      "state": "new",
      "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
-     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-     "version": 18,
+     "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+     "version": 19,
      "versions": [
-      18
+      19
      ],
      "where": "list"
     },
@@ -160363,7 +160386,8 @@
    },
    {
     "branches": [
-     "current 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
@@ -160376,29 +160400,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-12-17",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-12-17",
-      "id": 1246088,
-      "url": "https://patchwork.kernel.org/series/1246088/",
-      "version": 8
+      "date": "2026-12-22",
+      "id": 1251343,
+      "url": "https://patchwork.kernel.org/series/1251343/",
+      "version": 13
      },
      "match": "subject",
      "now": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel: rocket: Derive DMA width and core count from match data",
       "state": "new",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-      "version": 8
+      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+      "version": 13
      },
-     "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
      "state": "new",
      "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-     "version": 8,
+     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+     "version": 13,
      "versions": [
-      8
+      13
      ],
      "where": "list"
     },
@@ -160642,6 +160666,51 @@
      "where": "list"
     },
     "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset"
+   },
+   {
+    "branches": [
+     "edge 7.4"
+    ],
+    "dir": "archive/rockchip64-7.4",
+    "file": "rk3576-npu-v18-rocket.patch (6/8)",
+    "files": [
+     "drivers/accel/rocket/rocket_device.c",
+     "drivers/accel/rocket/rocket_device.h",
+     "drivers/accel/rocket/rocket_drv.c",
+     "drivers/accel/rocket/rocket_job.c",
+     "drivers/accel/rocket/rocket_registers.h",
+     "include/uapi/drm/rocket_accel.h"
+    ],
+    "group": "drivers/accel/rocket",
+    "status": {
+     "date": "2026-11-24",
+     "latest": {
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
+     },
+     "match": "content",
+     "now": {
+      "date": "2026-12-22",
+      "match": "same",
+      "name": "accel/rocket: add RK3576 NPU (RKNN) support",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
+     },
+     "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+     "state": "new",
+     "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
+     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
+     "version": 18,
+     "versions": [
+      18,
+      19
+     ],
+     "where": "list"
+    },
+    "subject": "accel/rocket: add RK3576 NPU (RKNN) support"
    },
    {
     "branches": [
@@ -161377,49 +161446,6 @@
      "where": "list"
     },
     "subject": "drm/rockchip: vop2: Add clock rate mode check"
-   },
-   {
-    "branches": [
-     "edge 7.4"
-    ],
-    "dir": "archive/rockchip64-7.4",
-    "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
-    "files": [
-     "drivers/accel/rocket/rocket_core.c",
-     "drivers/accel/rocket/rocket_core.h",
-     "drivers/accel/rocket/rocket_device.c",
-     "drivers/accel/rocket/rocket_device.h",
-     "drivers/accel/rocket/rocket_drv.c"
-    ],
-    "group": "drivers/accel/rocket",
-    "status": {
-     "date": "2026-12-22",
-     "latest": {
-      "date": "2026-12-22",
-      "id": 1251343,
-      "url": "https://patchwork.kernel.org/series/1251343/",
-      "version": 13
-     },
-     "match": "subject",
-     "now": {
-      "date": "2026-12-22",
-      "match": "same",
-      "name": "accel: rocket: Derive DMA width and core count from match data",
-      "state": "new",
-      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-      "version": 13
-     },
-     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
-     "state": "new",
-     "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-     "version": 13,
-     "versions": [
-      13
-     ],
-     "where": "list"
-    },
-    "subject": "accel: rocket: Derive DMA width and core count from match data"
    }
   ],
   "rk3588-turing-rk1": [
@@ -162556,8 +162582,7 @@
    },
    {
     "branches": [
-     "current 7.3",
-     "edge 7.4"
+     "current 7.3"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rk3576-npu-v18.patch (6/7)",
@@ -162571,29 +162596,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-11-24",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-11-24",
-      "id": 1220202,
-      "url": "https://patchwork.kernel.org/series/1220202/",
-      "version": 18
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
      },
      "match": "subject",
      "now": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel/rocket: add RK3576 NPU (RKNN) support",
       "state": "new",
-      "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-      "version": 18
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
      },
      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
      "state": "new",
      "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
-     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-     "version": 18,
+     "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+     "version": 19,
      "versions": [
-      18
+      19
      ],
      "where": "list"
     },
@@ -162933,7 +162958,8 @@
    },
    {
     "branches": [
-     "current 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
@@ -162946,29 +162972,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-12-17",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-12-17",
-      "id": 1246088,
-      "url": "https://patchwork.kernel.org/series/1246088/",
-      "version": 8
+      "date": "2026-12-22",
+      "id": 1251343,
+      "url": "https://patchwork.kernel.org/series/1251343/",
+      "version": 13
      },
      "match": "subject",
      "now": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel: rocket: Derive DMA width and core count from match data",
       "state": "new",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-      "version": 8
+      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+      "version": 13
      },
-     "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
      "state": "new",
      "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-     "version": 8,
+     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+     "version": 13,
      "versions": [
-      8
+      13
      ],
      "where": "list"
     },
@@ -163212,6 +163238,51 @@
      "where": "list"
     },
     "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset"
+   },
+   {
+    "branches": [
+     "edge 7.4"
+    ],
+    "dir": "archive/rockchip64-7.4",
+    "file": "rk3576-npu-v18-rocket.patch (6/8)",
+    "files": [
+     "drivers/accel/rocket/rocket_device.c",
+     "drivers/accel/rocket/rocket_device.h",
+     "drivers/accel/rocket/rocket_drv.c",
+     "drivers/accel/rocket/rocket_job.c",
+     "drivers/accel/rocket/rocket_registers.h",
+     "include/uapi/drm/rocket_accel.h"
+    ],
+    "group": "drivers/accel/rocket",
+    "status": {
+     "date": "2026-11-24",
+     "latest": {
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
+     },
+     "match": "content",
+     "now": {
+      "date": "2026-12-22",
+      "match": "same",
+      "name": "accel/rocket: add RK3576 NPU (RKNN) support",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
+     },
+     "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+     "state": "new",
+     "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
+     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
+     "version": 18,
+     "versions": [
+      18,
+      19
+     ],
+     "where": "list"
+    },
+    "subject": "accel/rocket: add RK3576 NPU (RKNN) support"
    },
    {
     "branches": [
@@ -163875,49 +163946,6 @@
      "where": "next"
     },
     "subject": "phy: rockchip: inno-usb2: move suspend handling into clock prepare/unprepare for RK3588/RK3576"
-   },
-   {
-    "branches": [
-     "edge 7.4"
-    ],
-    "dir": "archive/rockchip64-7.4",
-    "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
-    "files": [
-     "drivers/accel/rocket/rocket_core.c",
-     "drivers/accel/rocket/rocket_core.h",
-     "drivers/accel/rocket/rocket_device.c",
-     "drivers/accel/rocket/rocket_device.h",
-     "drivers/accel/rocket/rocket_drv.c"
-    ],
-    "group": "drivers/accel/rocket",
-    "status": {
-     "date": "2026-12-22",
-     "latest": {
-      "date": "2026-12-22",
-      "id": 1251343,
-      "url": "https://patchwork.kernel.org/series/1251343/",
-      "version": 13
-     },
-     "match": "subject",
-     "now": {
-      "date": "2026-12-22",
-      "match": "same",
-      "name": "accel: rocket: Derive DMA width and core count from match data",
-      "state": "new",
-      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-      "version": 13
-     },
-     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
-     "state": "new",
-     "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-     "version": 13,
-     "versions": [
-      13
-     ],
-     "where": "list"
-    },
-    "subject": "accel: rocket: Derive DMA width and core count from match data"
    }
   ],
   "rk3588-youyeetoo-yy3588": [
@@ -165145,8 +165173,7 @@
    },
    {
     "branches": [
-     "current 7.3",
-     "edge 7.4"
+     "current 7.3"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rk3576-npu-v18.patch (6/7)",
@@ -165160,29 +165187,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-11-24",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-11-24",
-      "id": 1220202,
-      "url": "https://patchwork.kernel.org/series/1220202/",
-      "version": 18
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
      },
      "match": "subject",
      "now": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel/rocket: add RK3576 NPU (RKNN) support",
       "state": "new",
-      "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-      "version": 18
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
      },
      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
      "state": "new",
      "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
-     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-     "version": 18,
+     "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+     "version": 19,
      "versions": [
-      18
+      19
      ],
      "where": "list"
     },
@@ -165837,7 +165864,8 @@
    },
    {
     "branches": [
-     "current 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
@@ -165850,29 +165878,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-12-17",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-12-17",
-      "id": 1246088,
-      "url": "https://patchwork.kernel.org/series/1246088/",
-      "version": 8
+      "date": "2026-12-22",
+      "id": 1251343,
+      "url": "https://patchwork.kernel.org/series/1251343/",
+      "version": 13
      },
      "match": "subject",
      "now": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel: rocket: Derive DMA width and core count from match data",
       "state": "new",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-      "version": 8
+      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+      "version": 13
      },
-     "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
      "state": "new",
      "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-     "version": 8,
+     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+     "version": 13,
      "versions": [
-      8
+      13
      ],
      "where": "list"
     },
@@ -166116,6 +166144,51 @@
      "where": "list"
     },
     "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset"
+   },
+   {
+    "branches": [
+     "edge 7.4"
+    ],
+    "dir": "archive/rockchip64-7.4",
+    "file": "rk3576-npu-v18-rocket.patch (6/8)",
+    "files": [
+     "drivers/accel/rocket/rocket_device.c",
+     "drivers/accel/rocket/rocket_device.h",
+     "drivers/accel/rocket/rocket_drv.c",
+     "drivers/accel/rocket/rocket_job.c",
+     "drivers/accel/rocket/rocket_registers.h",
+     "include/uapi/drm/rocket_accel.h"
+    ],
+    "group": "drivers/accel/rocket",
+    "status": {
+     "date": "2026-11-24",
+     "latest": {
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
+     },
+     "match": "content",
+     "now": {
+      "date": "2026-12-22",
+      "match": "same",
+      "name": "accel/rocket: add RK3576 NPU (RKNN) support",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
+     },
+     "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+     "state": "new",
+     "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
+     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
+     "version": 18,
+     "versions": [
+      18,
+      19
+     ],
+     "where": "list"
+    },
+    "subject": "accel/rocket: add RK3576 NPU (RKNN) support"
    },
    {
     "branches": [
@@ -167030,49 +167103,6 @@
      "where": "list"
     },
     "subject": "drm/rockchip: vop2: Add clock rate mode check"
-   },
-   {
-    "branches": [
-     "edge 7.4"
-    ],
-    "dir": "archive/rockchip64-7.4",
-    "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
-    "files": [
-     "drivers/accel/rocket/rocket_core.c",
-     "drivers/accel/rocket/rocket_core.h",
-     "drivers/accel/rocket/rocket_device.c",
-     "drivers/accel/rocket/rocket_device.h",
-     "drivers/accel/rocket/rocket_drv.c"
-    ],
-    "group": "drivers/accel/rocket",
-    "status": {
-     "date": "2026-12-22",
-     "latest": {
-      "date": "2026-12-22",
-      "id": 1251343,
-      "url": "https://patchwork.kernel.org/series/1251343/",
-      "version": 13
-     },
-     "match": "subject",
-     "now": {
-      "date": "2026-12-22",
-      "match": "same",
-      "name": "accel: rocket: Derive DMA width and core count from match data",
-      "state": "new",
-      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-      "version": 13
-     },
-     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
-     "state": "new",
-     "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-     "version": 13,
-     "versions": [
-      13
-     ],
-     "where": "list"
-    },
-    "subject": "accel: rocket: Derive DMA width and core count from match data"
    }
   ],
   "rk3588s-indiedroid-nova": [
@@ -168228,8 +168258,7 @@
    },
    {
     "branches": [
-     "current 7.3",
-     "edge 7.4"
+     "current 7.3"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rk3576-npu-v18.patch (6/7)",
@@ -168243,29 +168272,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-11-24",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-11-24",
-      "id": 1220202,
-      "url": "https://patchwork.kernel.org/series/1220202/",
-      "version": 18
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
      },
      "match": "subject",
      "now": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel/rocket: add RK3576 NPU (RKNN) support",
       "state": "new",
-      "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-      "version": 18
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
      },
      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
      "state": "new",
      "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
-     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-     "version": 18,
+     "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+     "version": 19,
      "versions": [
-      18
+      19
      ],
      "where": "list"
     },
@@ -168920,7 +168949,8 @@
    },
    {
     "branches": [
-     "current 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
@@ -168933,29 +168963,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-12-17",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-12-17",
-      "id": 1246088,
-      "url": "https://patchwork.kernel.org/series/1246088/",
-      "version": 8
+      "date": "2026-12-22",
+      "id": 1251343,
+      "url": "https://patchwork.kernel.org/series/1251343/",
+      "version": 13
      },
      "match": "subject",
      "now": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel: rocket: Derive DMA width and core count from match data",
       "state": "new",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-      "version": 8
+      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+      "version": 13
      },
-     "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
      "state": "new",
      "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-     "version": 8,
+     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+     "version": 13,
      "versions": [
-      8
+      13
      ],
      "where": "list"
     },
@@ -169199,6 +169229,51 @@
      "where": "list"
     },
     "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset"
+   },
+   {
+    "branches": [
+     "edge 7.4"
+    ],
+    "dir": "archive/rockchip64-7.4",
+    "file": "rk3576-npu-v18-rocket.patch (6/8)",
+    "files": [
+     "drivers/accel/rocket/rocket_device.c",
+     "drivers/accel/rocket/rocket_device.h",
+     "drivers/accel/rocket/rocket_drv.c",
+     "drivers/accel/rocket/rocket_job.c",
+     "drivers/accel/rocket/rocket_registers.h",
+     "include/uapi/drm/rocket_accel.h"
+    ],
+    "group": "drivers/accel/rocket",
+    "status": {
+     "date": "2026-11-24",
+     "latest": {
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
+     },
+     "match": "content",
+     "now": {
+      "date": "2026-12-22",
+      "match": "same",
+      "name": "accel/rocket: add RK3576 NPU (RKNN) support",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
+     },
+     "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+     "state": "new",
+     "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
+     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
+     "version": 18,
+     "versions": [
+      18,
+      19
+     ],
+     "where": "list"
+    },
+    "subject": "accel/rocket: add RK3576 NPU (RKNN) support"
    },
    {
     "branches": [
@@ -170285,49 +170360,6 @@
      "where": "list"
     },
     "subject": "drm/rockchip: vop2: Add clock rate mode check"
-   },
-   {
-    "branches": [
-     "edge 7.4"
-    ],
-    "dir": "archive/rockchip64-7.4",
-    "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
-    "files": [
-     "drivers/accel/rocket/rocket_core.c",
-     "drivers/accel/rocket/rocket_core.h",
-     "drivers/accel/rocket/rocket_device.c",
-     "drivers/accel/rocket/rocket_device.h",
-     "drivers/accel/rocket/rocket_drv.c"
-    ],
-    "group": "drivers/accel/rocket",
-    "status": {
-     "date": "2026-12-22",
-     "latest": {
-      "date": "2026-12-22",
-      "id": 1251343,
-      "url": "https://patchwork.kernel.org/series/1251343/",
-      "version": 13
-     },
-     "match": "subject",
-     "now": {
-      "date": "2026-12-22",
-      "match": "same",
-      "name": "accel: rocket: Derive DMA width and core count from match data",
-      "state": "new",
-      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-      "version": 13
-     },
-     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
-     "state": "new",
-     "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-     "version": 13,
-     "versions": [
-      13
-     ],
-     "where": "list"
-    },
-    "subject": "accel: rocket: Derive DMA width and core count from match data"
    }
   ],
   "rk3588s-khadas-edge2": [
@@ -175743,8 +175775,7 @@
    },
    {
     "branches": [
-     "current 7.3",
-     "edge 7.4"
+     "current 7.3"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rk3576-npu-v18.patch (6/7)",
@@ -175758,29 +175789,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-11-24",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-11-24",
-      "id": 1220202,
-      "url": "https://patchwork.kernel.org/series/1220202/",
-      "version": 18
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
      },
      "match": "subject",
      "now": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel/rocket: add RK3576 NPU (RKNN) support",
       "state": "new",
-      "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-      "version": 18
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
      },
      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
      "state": "new",
      "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
-     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-     "version": 18,
+     "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+     "version": 19,
      "versions": [
-      18
+      19
      ],
      "where": "list"
     },
@@ -176400,7 +176431,8 @@
    },
    {
     "branches": [
-     "current 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
@@ -176413,29 +176445,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-12-17",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-12-17",
-      "id": 1246088,
-      "url": "https://patchwork.kernel.org/series/1246088/",
-      "version": 8
+      "date": "2026-12-22",
+      "id": 1251343,
+      "url": "https://patchwork.kernel.org/series/1251343/",
+      "version": 13
      },
      "match": "subject",
      "now": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel: rocket: Derive DMA width and core count from match data",
       "state": "new",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-      "version": 8
+      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+      "version": 13
      },
-     "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
      "state": "new",
      "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-     "version": 8,
+     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+     "version": 13,
      "versions": [
-      8
+      13
      ],
      "where": "list"
     },
@@ -176679,6 +176711,51 @@
      "where": "list"
     },
     "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset"
+   },
+   {
+    "branches": [
+     "edge 7.4"
+    ],
+    "dir": "archive/rockchip64-7.4",
+    "file": "rk3576-npu-v18-rocket.patch (6/8)",
+    "files": [
+     "drivers/accel/rocket/rocket_device.c",
+     "drivers/accel/rocket/rocket_device.h",
+     "drivers/accel/rocket/rocket_drv.c",
+     "drivers/accel/rocket/rocket_job.c",
+     "drivers/accel/rocket/rocket_registers.h",
+     "include/uapi/drm/rocket_accel.h"
+    ],
+    "group": "drivers/accel/rocket",
+    "status": {
+     "date": "2026-11-24",
+     "latest": {
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
+     },
+     "match": "content",
+     "now": {
+      "date": "2026-12-22",
+      "match": "same",
+      "name": "accel/rocket: add RK3576 NPU (RKNN) support",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
+     },
+     "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+     "state": "new",
+     "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
+     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
+     "version": 18,
+     "versions": [
+      18,
+      19
+     ],
+     "where": "list"
+    },
+    "subject": "accel/rocket: add RK3576 NPU (RKNN) support"
    },
    {
     "branches": [
@@ -177383,49 +177460,6 @@
      "where": "list"
     },
     "subject": "drm/rockchip: vop2: Add clock rate mode check"
-   },
-   {
-    "branches": [
-     "edge 7.4"
-    ],
-    "dir": "archive/rockchip64-7.4",
-    "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
-    "files": [
-     "drivers/accel/rocket/rocket_core.c",
-     "drivers/accel/rocket/rocket_core.h",
-     "drivers/accel/rocket/rocket_device.c",
-     "drivers/accel/rocket/rocket_device.h",
-     "drivers/accel/rocket/rocket_drv.c"
-    ],
-    "group": "drivers/accel/rocket",
-    "status": {
-     "date": "2026-12-22",
-     "latest": {
-      "date": "2026-12-22",
-      "id": 1251343,
-      "url": "https://patchwork.kernel.org/series/1251343/",
-      "version": 13
-     },
-     "match": "subject",
-     "now": {
-      "date": "2026-12-22",
-      "match": "same",
-      "name": "accel: rocket: Derive DMA width and core count from match data",
-      "state": "new",
-      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-      "version": 13
-     },
-     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
-     "state": "new",
-     "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-     "version": 13,
-     "versions": [
-      13
-     ],
-     "where": "list"
-    },
-    "subject": "accel: rocket: Derive DMA width and core count from match data"
    }
   ],
   "rk3588s-nanopi-r6c": [
@@ -178621,8 +178655,7 @@
    },
    {
     "branches": [
-     "current 7.3",
-     "edge 7.4"
+     "current 7.3"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rk3576-npu-v18.patch (6/7)",
@@ -178636,29 +178669,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-11-24",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-11-24",
-      "id": 1220202,
-      "url": "https://patchwork.kernel.org/series/1220202/",
-      "version": 18
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
      },
      "match": "subject",
      "now": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel/rocket: add RK3576 NPU (RKNN) support",
       "state": "new",
-      "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-      "version": 18
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
      },
      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
      "state": "new",
      "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
-     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-     "version": 18,
+     "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+     "version": 19,
      "versions": [
-      18
+      19
      ],
      "where": "list"
     },
@@ -179278,7 +179311,8 @@
    },
    {
     "branches": [
-     "current 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
@@ -179291,29 +179325,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-12-17",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-12-17",
-      "id": 1246088,
-      "url": "https://patchwork.kernel.org/series/1246088/",
-      "version": 8
+      "date": "2026-12-22",
+      "id": 1251343,
+      "url": "https://patchwork.kernel.org/series/1251343/",
+      "version": 13
      },
      "match": "subject",
      "now": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel: rocket: Derive DMA width and core count from match data",
       "state": "new",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-      "version": 8
+      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+      "version": 13
      },
-     "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
      "state": "new",
      "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-     "version": 8,
+     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+     "version": 13,
      "versions": [
-      8
+      13
      ],
      "where": "list"
     },
@@ -179557,6 +179591,51 @@
      "where": "list"
     },
     "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset"
+   },
+   {
+    "branches": [
+     "edge 7.4"
+    ],
+    "dir": "archive/rockchip64-7.4",
+    "file": "rk3576-npu-v18-rocket.patch (6/8)",
+    "files": [
+     "drivers/accel/rocket/rocket_device.c",
+     "drivers/accel/rocket/rocket_device.h",
+     "drivers/accel/rocket/rocket_drv.c",
+     "drivers/accel/rocket/rocket_job.c",
+     "drivers/accel/rocket/rocket_registers.h",
+     "include/uapi/drm/rocket_accel.h"
+    ],
+    "group": "drivers/accel/rocket",
+    "status": {
+     "date": "2026-11-24",
+     "latest": {
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
+     },
+     "match": "content",
+     "now": {
+      "date": "2026-12-22",
+      "match": "same",
+      "name": "accel/rocket: add RK3576 NPU (RKNN) support",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
+     },
+     "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+     "state": "new",
+     "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
+     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
+     "version": 18,
+     "versions": [
+      18,
+      19
+     ],
+     "where": "list"
+    },
+    "subject": "accel/rocket: add RK3576 NPU (RKNN) support"
    },
    {
     "branches": [
@@ -180261,49 +180340,6 @@
      "where": "list"
     },
     "subject": "drm/rockchip: vop2: Add clock rate mode check"
-   },
-   {
-    "branches": [
-     "edge 7.4"
-    ],
-    "dir": "archive/rockchip64-7.4",
-    "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
-    "files": [
-     "drivers/accel/rocket/rocket_core.c",
-     "drivers/accel/rocket/rocket_core.h",
-     "drivers/accel/rocket/rocket_device.c",
-     "drivers/accel/rocket/rocket_device.h",
-     "drivers/accel/rocket/rocket_drv.c"
-    ],
-    "group": "drivers/accel/rocket",
-    "status": {
-     "date": "2026-12-22",
-     "latest": {
-      "date": "2026-12-22",
-      "id": 1251343,
-      "url": "https://patchwork.kernel.org/series/1251343/",
-      "version": 13
-     },
-     "match": "subject",
-     "now": {
-      "date": "2026-12-22",
-      "match": "same",
-      "name": "accel: rocket: Derive DMA width and core count from match data",
-      "state": "new",
-      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-      "version": 13
-     },
-     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
-     "state": "new",
-     "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-     "version": 13,
-     "versions": [
-      13
-     ],
-     "where": "list"
-    },
-    "subject": "accel: rocket: Derive DMA width and core count from match data"
    }
   ],
   "rk3588s-nanopi-r6s": [
@@ -181499,8 +181535,7 @@
    },
    {
     "branches": [
-     "current 7.3",
-     "edge 7.4"
+     "current 7.3"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rk3576-npu-v18.patch (6/7)",
@@ -181514,29 +181549,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-11-24",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-11-24",
-      "id": 1220202,
-      "url": "https://patchwork.kernel.org/series/1220202/",
-      "version": 18
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
      },
      "match": "subject",
      "now": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel/rocket: add RK3576 NPU (RKNN) support",
       "state": "new",
-      "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-      "version": 18
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
      },
      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
      "state": "new",
      "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
-     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-     "version": 18,
+     "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+     "version": 19,
      "versions": [
-      18
+      19
      ],
      "where": "list"
     },
@@ -182156,7 +182191,8 @@
    },
    {
     "branches": [
-     "current 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
@@ -182169,29 +182205,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-12-17",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-12-17",
-      "id": 1246088,
-      "url": "https://patchwork.kernel.org/series/1246088/",
-      "version": 8
+      "date": "2026-12-22",
+      "id": 1251343,
+      "url": "https://patchwork.kernel.org/series/1251343/",
+      "version": 13
      },
      "match": "subject",
      "now": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel: rocket: Derive DMA width and core count from match data",
       "state": "new",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-      "version": 8
+      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+      "version": 13
      },
-     "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
      "state": "new",
      "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-     "version": 8,
+     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+     "version": 13,
      "versions": [
-      8
+      13
      ],
      "where": "list"
     },
@@ -182435,6 +182471,51 @@
      "where": "list"
     },
     "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset"
+   },
+   {
+    "branches": [
+     "edge 7.4"
+    ],
+    "dir": "archive/rockchip64-7.4",
+    "file": "rk3576-npu-v18-rocket.patch (6/8)",
+    "files": [
+     "drivers/accel/rocket/rocket_device.c",
+     "drivers/accel/rocket/rocket_device.h",
+     "drivers/accel/rocket/rocket_drv.c",
+     "drivers/accel/rocket/rocket_job.c",
+     "drivers/accel/rocket/rocket_registers.h",
+     "include/uapi/drm/rocket_accel.h"
+    ],
+    "group": "drivers/accel/rocket",
+    "status": {
+     "date": "2026-11-24",
+     "latest": {
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
+     },
+     "match": "content",
+     "now": {
+      "date": "2026-12-22",
+      "match": "same",
+      "name": "accel/rocket: add RK3576 NPU (RKNN) support",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
+     },
+     "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+     "state": "new",
+     "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
+     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
+     "version": 18,
+     "versions": [
+      18,
+      19
+     ],
+     "where": "list"
+    },
+    "subject": "accel/rocket: add RK3576 NPU (RKNN) support"
    },
    {
     "branches": [
@@ -183139,49 +183220,6 @@
      "where": "list"
     },
     "subject": "drm/rockchip: vop2: Add clock rate mode check"
-   },
-   {
-    "branches": [
-     "edge 7.4"
-    ],
-    "dir": "archive/rockchip64-7.4",
-    "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
-    "files": [
-     "drivers/accel/rocket/rocket_core.c",
-     "drivers/accel/rocket/rocket_core.h",
-     "drivers/accel/rocket/rocket_device.c",
-     "drivers/accel/rocket/rocket_device.h",
-     "drivers/accel/rocket/rocket_drv.c"
-    ],
-    "group": "drivers/accel/rocket",
-    "status": {
-     "date": "2026-12-22",
-     "latest": {
-      "date": "2026-12-22",
-      "id": 1251343,
-      "url": "https://patchwork.kernel.org/series/1251343/",
-      "version": 13
-     },
-     "match": "subject",
-     "now": {
-      "date": "2026-12-22",
-      "match": "same",
-      "name": "accel: rocket: Derive DMA width and core count from match data",
-      "state": "new",
-      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-      "version": 13
-     },
-     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
-     "state": "new",
-     "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-     "version": 13,
-     "versions": [
-      13
-     ],
-     "where": "list"
-    },
-    "subject": "accel: rocket: Derive DMA width and core count from match data"
    }
   ],
   "rk3588s-odroid-m2": [
@@ -184409,8 +184447,7 @@
    },
    {
     "branches": [
-     "current 7.3",
-     "edge 7.4"
+     "current 7.3"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rk3576-npu-v18.patch (6/7)",
@@ -184424,29 +184461,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-11-24",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-11-24",
-      "id": 1220202,
-      "url": "https://patchwork.kernel.org/series/1220202/",
-      "version": 18
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
      },
      "match": "subject",
      "now": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel/rocket: add RK3576 NPU (RKNN) support",
       "state": "new",
-      "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-      "version": 18
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
      },
      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
      "state": "new",
      "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
-     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-     "version": 18,
+     "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+     "version": 19,
      "versions": [
-      18
+      19
      ],
      "where": "list"
     },
@@ -185101,7 +185138,8 @@
    },
    {
     "branches": [
-     "current 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
@@ -185114,29 +185152,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-12-17",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-12-17",
-      "id": 1246088,
-      "url": "https://patchwork.kernel.org/series/1246088/",
-      "version": 8
+      "date": "2026-12-22",
+      "id": 1251343,
+      "url": "https://patchwork.kernel.org/series/1251343/",
+      "version": 13
      },
      "match": "subject",
      "now": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel: rocket: Derive DMA width and core count from match data",
       "state": "new",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-      "version": 8
+      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+      "version": 13
      },
-     "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
      "state": "new",
      "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-     "version": 8,
+     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+     "version": 13,
      "versions": [
-      8
+      13
      ],
      "where": "list"
     },
@@ -185380,6 +185418,51 @@
      "where": "list"
     },
     "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset"
+   },
+   {
+    "branches": [
+     "edge 7.4"
+    ],
+    "dir": "archive/rockchip64-7.4",
+    "file": "rk3576-npu-v18-rocket.patch (6/8)",
+    "files": [
+     "drivers/accel/rocket/rocket_device.c",
+     "drivers/accel/rocket/rocket_device.h",
+     "drivers/accel/rocket/rocket_drv.c",
+     "drivers/accel/rocket/rocket_job.c",
+     "drivers/accel/rocket/rocket_registers.h",
+     "include/uapi/drm/rocket_accel.h"
+    ],
+    "group": "drivers/accel/rocket",
+    "status": {
+     "date": "2026-11-24",
+     "latest": {
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
+     },
+     "match": "content",
+     "now": {
+      "date": "2026-12-22",
+      "match": "same",
+      "name": "accel/rocket: add RK3576 NPU (RKNN) support",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
+     },
+     "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+     "state": "new",
+     "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
+     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
+     "version": 18,
+     "versions": [
+      18,
+      19
+     ],
+     "where": "list"
+    },
+    "subject": "accel/rocket: add RK3576 NPU (RKNN) support"
    },
    {
     "branches": [
@@ -186263,49 +186346,6 @@
      "where": "list"
     },
     "subject": "drm/rockchip: vop2: Add clock rate mode check"
-   },
-   {
-    "branches": [
-     "edge 7.4"
-    ],
-    "dir": "archive/rockchip64-7.4",
-    "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
-    "files": [
-     "drivers/accel/rocket/rocket_core.c",
-     "drivers/accel/rocket/rocket_core.h",
-     "drivers/accel/rocket/rocket_device.c",
-     "drivers/accel/rocket/rocket_device.h",
-     "drivers/accel/rocket/rocket_drv.c"
-    ],
-    "group": "drivers/accel/rocket",
-    "status": {
-     "date": "2026-12-22",
-     "latest": {
-      "date": "2026-12-22",
-      "id": 1251343,
-      "url": "https://patchwork.kernel.org/series/1251343/",
-      "version": 13
-     },
-     "match": "subject",
-     "now": {
-      "date": "2026-12-22",
-      "match": "same",
-      "name": "accel: rocket: Derive DMA width and core count from match data",
-      "state": "new",
-      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-      "version": 13
-     },
-     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
-     "state": "new",
-     "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-     "version": 13,
-     "versions": [
-      13
-     ],
-     "where": "list"
-    },
-    "subject": "accel: rocket: Derive DMA width and core count from match data"
    }
   ],
   "rk3588s-orangepi-5": [
@@ -187523,8 +187563,7 @@
    },
    {
     "branches": [
-     "current 7.3",
-     "edge 7.4"
+     "current 7.3"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rk3576-npu-v18.patch (6/7)",
@@ -187538,29 +187577,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-11-24",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-11-24",
-      "id": 1220202,
-      "url": "https://patchwork.kernel.org/series/1220202/",
-      "version": 18
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
      },
      "match": "subject",
      "now": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel/rocket: add RK3576 NPU (RKNN) support",
       "state": "new",
-      "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-      "version": 18
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
      },
      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
      "state": "new",
      "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
-     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-     "version": 18,
+     "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+     "version": 19,
      "versions": [
-      18
+      19
      ],
      "where": "list"
     },
@@ -188215,7 +188254,8 @@
    },
    {
     "branches": [
-     "current 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
@@ -188228,29 +188268,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-12-17",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-12-17",
-      "id": 1246088,
-      "url": "https://patchwork.kernel.org/series/1246088/",
-      "version": 8
+      "date": "2026-12-22",
+      "id": 1251343,
+      "url": "https://patchwork.kernel.org/series/1251343/",
+      "version": 13
      },
      "match": "subject",
      "now": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel: rocket: Derive DMA width and core count from match data",
       "state": "new",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-      "version": 8
+      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+      "version": 13
      },
-     "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
      "state": "new",
      "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-     "version": 8,
+     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+     "version": 13,
      "versions": [
-      8
+      13
      ],
      "where": "list"
     },
@@ -188494,6 +188534,51 @@
      "where": "list"
     },
     "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset"
+   },
+   {
+    "branches": [
+     "edge 7.4"
+    ],
+    "dir": "archive/rockchip64-7.4",
+    "file": "rk3576-npu-v18-rocket.patch (6/8)",
+    "files": [
+     "drivers/accel/rocket/rocket_device.c",
+     "drivers/accel/rocket/rocket_device.h",
+     "drivers/accel/rocket/rocket_drv.c",
+     "drivers/accel/rocket/rocket_job.c",
+     "drivers/accel/rocket/rocket_registers.h",
+     "include/uapi/drm/rocket_accel.h"
+    ],
+    "group": "drivers/accel/rocket",
+    "status": {
+     "date": "2026-11-24",
+     "latest": {
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
+     },
+     "match": "content",
+     "now": {
+      "date": "2026-12-22",
+      "match": "same",
+      "name": "accel/rocket: add RK3576 NPU (RKNN) support",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
+     },
+     "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+     "state": "new",
+     "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
+     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
+     "version": 18,
+     "versions": [
+      18,
+      19
+     ],
+     "where": "list"
+    },
+    "subject": "accel/rocket: add RK3576 NPU (RKNN) support"
    },
    {
     "branches": [
@@ -189347,49 +189432,6 @@
      "where": "list"
     },
     "subject": "drm/rockchip: vop2: Add clock rate mode check"
-   },
-   {
-    "branches": [
-     "edge 7.4"
-    ],
-    "dir": "archive/rockchip64-7.4",
-    "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
-    "files": [
-     "drivers/accel/rocket/rocket_core.c",
-     "drivers/accel/rocket/rocket_core.h",
-     "drivers/accel/rocket/rocket_device.c",
-     "drivers/accel/rocket/rocket_device.h",
-     "drivers/accel/rocket/rocket_drv.c"
-    ],
-    "group": "drivers/accel/rocket",
-    "status": {
-     "date": "2026-12-22",
-     "latest": {
-      "date": "2026-12-22",
-      "id": 1251343,
-      "url": "https://patchwork.kernel.org/series/1251343/",
-      "version": 13
-     },
-     "match": "subject",
-     "now": {
-      "date": "2026-12-22",
-      "match": "same",
-      "name": "accel: rocket: Derive DMA width and core count from match data",
-      "state": "new",
-      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-      "version": 13
-     },
-     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
-     "state": "new",
-     "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-     "version": 13,
-     "versions": [
-      13
-     ],
-     "where": "list"
-    },
-    "subject": "accel: rocket: Derive DMA width and core count from match data"
    }
   ],
   "rk3588s-orangepi-5-pro": [
@@ -190535,8 +190577,7 @@
    },
    {
     "branches": [
-     "current 7.3",
-     "edge 7.4"
+     "current 7.3"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rk3576-npu-v18.patch (6/7)",
@@ -190550,29 +190591,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-11-24",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-11-24",
-      "id": 1220202,
-      "url": "https://patchwork.kernel.org/series/1220202/",
-      "version": 18
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
      },
      "match": "subject",
      "now": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel/rocket: add RK3576 NPU (RKNN) support",
       "state": "new",
-      "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-      "version": 18
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
      },
      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
      "state": "new",
      "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
-     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-     "version": 18,
+     "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+     "version": 19,
      "versions": [
-      18
+      19
      ],
      "where": "list"
     },
@@ -191192,7 +191233,8 @@
    },
    {
     "branches": [
-     "current 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
@@ -191205,29 +191247,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-12-17",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-12-17",
-      "id": 1246088,
-      "url": "https://patchwork.kernel.org/series/1246088/",
-      "version": 8
+      "date": "2026-12-22",
+      "id": 1251343,
+      "url": "https://patchwork.kernel.org/series/1251343/",
+      "version": 13
      },
      "match": "subject",
      "now": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel: rocket: Derive DMA width and core count from match data",
       "state": "new",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-      "version": 8
+      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+      "version": 13
      },
-     "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
      "state": "new",
      "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-     "version": 8,
+     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+     "version": 13,
      "versions": [
-      8
+      13
      ],
      "where": "list"
     },
@@ -191471,6 +191513,51 @@
      "where": "list"
     },
     "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset"
+   },
+   {
+    "branches": [
+     "edge 7.4"
+    ],
+    "dir": "archive/rockchip64-7.4",
+    "file": "rk3576-npu-v18-rocket.patch (6/8)",
+    "files": [
+     "drivers/accel/rocket/rocket_device.c",
+     "drivers/accel/rocket/rocket_device.h",
+     "drivers/accel/rocket/rocket_drv.c",
+     "drivers/accel/rocket/rocket_job.c",
+     "drivers/accel/rocket/rocket_registers.h",
+     "include/uapi/drm/rocket_accel.h"
+    ],
+    "group": "drivers/accel/rocket",
+    "status": {
+     "date": "2026-11-24",
+     "latest": {
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
+     },
+     "match": "content",
+     "now": {
+      "date": "2026-12-22",
+      "match": "same",
+      "name": "accel/rocket: add RK3576 NPU (RKNN) support",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
+     },
+     "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+     "state": "new",
+     "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
+     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
+     "version": 18,
+     "versions": [
+      18,
+      19
+     ],
+     "where": "list"
+    },
+    "subject": "accel/rocket: add RK3576 NPU (RKNN) support"
    },
    {
     "branches": [
@@ -192175,49 +192262,6 @@
      "where": "list"
     },
     "subject": "drm/rockchip: vop2: Add clock rate mode check"
-   },
-   {
-    "branches": [
-     "edge 7.4"
-    ],
-    "dir": "archive/rockchip64-7.4",
-    "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
-    "files": [
-     "drivers/accel/rocket/rocket_core.c",
-     "drivers/accel/rocket/rocket_core.h",
-     "drivers/accel/rocket/rocket_device.c",
-     "drivers/accel/rocket/rocket_device.h",
-     "drivers/accel/rocket/rocket_drv.c"
-    ],
-    "group": "drivers/accel/rocket",
-    "status": {
-     "date": "2026-12-22",
-     "latest": {
-      "date": "2026-12-22",
-      "id": 1251343,
-      "url": "https://patchwork.kernel.org/series/1251343/",
-      "version": 13
-     },
-     "match": "subject",
-     "now": {
-      "date": "2026-12-22",
-      "match": "same",
-      "name": "accel: rocket: Derive DMA width and core count from match data",
-      "state": "new",
-      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-      "version": 13
-     },
-     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
-     "state": "new",
-     "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-     "version": 13,
-     "versions": [
-      13
-     ],
-     "where": "list"
-    },
-    "subject": "accel: rocket: Derive DMA width and core count from match data"
    }
   ],
   "rk3588s-orangepi-5b": [
@@ -193145,8 +193189,7 @@
    },
    {
     "branches": [
-     "current 7.3",
-     "edge 7.4"
+     "current 7.3"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rk3576-npu-v18.patch (6/7)",
@@ -193160,29 +193203,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-11-24",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-11-24",
-      "id": 1220202,
-      "url": "https://patchwork.kernel.org/series/1220202/",
-      "version": 18
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
      },
      "match": "subject",
      "now": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel/rocket: add RK3576 NPU (RKNN) support",
       "state": "new",
-      "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-      "version": 18
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
      },
      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
      "state": "new",
      "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
-     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-     "version": 18,
+     "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+     "version": 19,
      "versions": [
-      18
+      19
      ],
      "where": "list"
     },
@@ -193837,7 +193880,8 @@
    },
    {
     "branches": [
-     "current 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/rockchip64-7.3",
     "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
@@ -193850,29 +193894,29 @@
     ],
     "group": "drivers/accel/rocket",
     "status": {
-     "date": "2026-12-17",
+     "date": "2026-12-22",
      "latest": {
-      "date": "2026-12-17",
-      "id": 1246088,
-      "url": "https://patchwork.kernel.org/series/1246088/",
-      "version": 8
+      "date": "2026-12-22",
+      "id": 1251343,
+      "url": "https://patchwork.kernel.org/series/1251343/",
+      "version": 13
      },
      "match": "subject",
      "now": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "match": "same",
       "name": "accel: rocket: Derive DMA width and core count from match data",
       "state": "new",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-      "version": 8
+      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+      "version": 13
      },
-     "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
      "state": "new",
      "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-     "version": 8,
+     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+     "version": 13,
      "versions": [
-      8
+      13
      ],
      "where": "list"
     },
@@ -194116,6 +194160,51 @@
      "where": "list"
     },
     "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset"
+   },
+   {
+    "branches": [
+     "edge 7.4"
+    ],
+    "dir": "archive/rockchip64-7.4",
+    "file": "rk3576-npu-v18-rocket.patch (6/8)",
+    "files": [
+     "drivers/accel/rocket/rocket_device.c",
+     "drivers/accel/rocket/rocket_device.h",
+     "drivers/accel/rocket/rocket_drv.c",
+     "drivers/accel/rocket/rocket_job.c",
+     "drivers/accel/rocket/rocket_registers.h",
+     "include/uapi/drm/rocket_accel.h"
+    ],
+    "group": "drivers/accel/rocket",
+    "status": {
+     "date": "2026-11-24",
+     "latest": {
+      "date": "2026-12-22",
+      "id": 1250928,
+      "url": "https://patchwork.kernel.org/series/1250928/",
+      "version": 19
+     },
+     "match": "content",
+     "now": {
+      "date": "2026-12-22",
+      "match": "same",
+      "name": "accel/rocket: add RK3576 NPU (RKNN) support",
+      "state": "new",
+      "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+      "version": 19
+     },
+     "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+     "state": "new",
+     "subject": "accel/rocket: add RK3576 NPU (RKNN) support",
+     "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
+     "version": 18,
+     "versions": [
+      18,
+      19
+     ],
+     "where": "list"
+    },
+    "subject": "accel/rocket: add RK3576 NPU (RKNN) support"
    },
    {
     "branches": [
@@ -194999,49 +195088,6 @@
      "where": "list"
     },
     "subject": "drm/rockchip: vop2: Add clock rate mode check"
-   },
-   {
-    "branches": [
-     "edge 7.4"
-    ],
-    "dir": "archive/rockchip64-7.4",
-    "file": "rocket-rk356x-06-accel-rocket-Derive-DMA-width-and-core-count-from-ma.patch",
-    "files": [
-     "drivers/accel/rocket/rocket_core.c",
-     "drivers/accel/rocket/rocket_core.h",
-     "drivers/accel/rocket/rocket_device.c",
-     "drivers/accel/rocket/rocket_device.h",
-     "drivers/accel/rocket/rocket_drv.c"
-    ],
-    "group": "drivers/accel/rocket",
-    "status": {
-     "date": "2026-12-22",
-     "latest": {
-      "date": "2026-12-22",
-      "id": 1251343,
-      "url": "https://patchwork.kernel.org/series/1251343/",
-      "version": 13
-     },
-     "match": "subject",
-     "now": {
-      "date": "2026-12-22",
-      "match": "same",
-      "name": "accel: rocket: Derive DMA width and core count from match data",
-      "state": "new",
-      "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-      "version": 13
-     },
-     "series": "RK3568 NPU support for the rocket accelerator (driver series)",
-     "state": "new",
-     "subject": "accel: rocket: Derive DMA width and core count from match data",
-     "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
-     "version": 13,
-     "versions": [
-      13
-     ],
-     "where": "list"
-    },
-    "subject": "accel: rocket: Derive DMA width and core count from match data"
    }
   ],
   "rk3588s-orangepi-cm5-base": [
@@ -280475,7 +280521,7 @@
   ]
  },
  "meta": {
-  "armbian": "7fb234e",
+  "armbian": "ffa70d0",
   "next": "next-20261221",
   "openwrt": null,
   "release": "v7.4"
