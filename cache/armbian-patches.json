@@ -1,5 +1,5 @@
 {
- "armbian": "e6387e9",
+ "armbian": "7fb234e",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -1108,11 +1108,11 @@
    ],
    "vendor": "amlogic"
   },
-  "archive/meson64-6.18": {
+  "archive/meson64-7.3": {
    "branches": [
     "current"
    ],
-   "kernel": "6.18",
+   "kernel": "7.3",
    "patches": [
     {
      "file": "board-bananapi-cm4-cm4io.patch",
@@ -1238,19 +1238,6 @@
       "where": "none"
      },
      "subject": "nanopik2 - enable eMMC"
-    },
-    {
-     "file": "board-odroid-sm1-regulators-boot-on.patch",
-     "files": [
-      "amlogic/meson-sm1-odroid-hc4.dts",
-      "amlogic/meson-sm1-odroid.dtsi"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261221",
-      "where": "next"
-     },
-     "subject": "Eliminate Odroid HC4 power glitches during boot."
     },
     {
      "file": "board-odroid-sm1-reset.patch",
@@ -1530,6 +1517,17 @@
      "subject": "arm64: dts: jethub-j1xx: add eeprom node"
     },
     {
+     "file": "jethome-0003-arm64-dts-meson-add-dts-links-to-secure-monitor-for-jethub.patch",
+     "files": [
+      "amlogic/meson-axg-jethome-jethub-j1xx.dtsi",
+      "amlogic/meson-gxl-s905w-jethome-jethub-j80.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: meson: add dts links to secure-monitor for JetHub devices"
+    },
+    {
      "file": "meson-g12a-pinctrl-add-missing-ir-options.patch",
      "files": [
       "amlogic/meson-g12-common.dtsi"
@@ -1614,11 +1612,11 @@
    ],
    "vendor": "amlogic"
   },
-  "archive/meson64-7.3": {
+  "archive/meson64-7.4": {
    "branches": [
     "edge"
    ],
-   "kernel": "7.3",
+   "kernel": "7.4",
    "patches": [
     {
      "file": "board-bananapi-cm4-cm4io.patch",
@@ -2451,1425 +2449,9 @@
    ],
    "vendor": "qcom"
   },
-  "archive/rockchip64-6.18": {
-   "branches": [
-    "current"
-   ],
-   "kernel": "6.18",
-   "patches": [
-    {
-     "file": "add-board-helios64.patch",
-     "files": [
-      "rockchip/rk3399-kobol-helios64.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Add board Helios64"
-    },
-    {
-     "file": "board-firefly-rk3399-dts.patch",
-     "files": [
-      "rockchip/rk3399-firefly.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] firefly-rk3399: move to rockchip64 family"
-    },
-    {
-     "file": "board-helios64-dts-fix-stability-issues.patch",
-     "files": [
-      "rockchip/rk3399-kobol-helios64.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Attempt to improve stability on Helios64 (#2680)"
-    },
-    {
-     "file": "board-helios64-remove-pcie-ep-gpios.patch",
-     "files": [
-      "rockchip/rk3399-kobol-helios64.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Remove PCIE ep-gpios from Helios64"
-    },
-    {
-     "file": "board-nanopc-t4-add-typec-dp.patch",
-     "files": [
-      "rockchip/rk3399-nanopc-t4.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Enable type-c dp alt mode for nanopc t4 in the device tree"
-    },
-    {
-     "file": "board-nanopi-m4v2-dts-add-sound-card.patch",
-     "files": [
-      "rockchip/rk3399-nanopi4.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] Initial addition of NanoPi M4V2"
-    },
-    {
-     "file": "board-nanopi-m5-add-wifi-bt-ufs-and-misc.patch",
-     "files": [
-      "rockchip/rk3576-nanopi-m5.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: rockchip: Complete NanoPi M5 board description (6.18)"
-    },
-    {
-     "file": "board-nanopi-m5-enable-hdmi-sound.patch",
-     "files": [
-      "rockchip/rk3576-nanopi-m5.dts"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261221",
-      "where": "next"
-     },
-     "subject": "arm64: dts: rockchip: Enable HDMI sound on FriendlyElec NanoPi M5"
-    },
-    {
-     "file": "board-nanopi-r2c-plus.patch",
-     "files": [
-      "rockchip/rk3328-nanopi-r2c-plus.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] rockchip64: bump rockchip64-edge kernel to 6.5"
-    },
-    {
-     "file": "board-nanopi-r2s.patch",
-     "files": [
-      "rockchip/rk3328-nanopi-r2.dtsi",
-      "rockchip/rk3328-nanopi-r2s.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "rockchip64: consolidate nanopi r2s device trees"
-    },
-    {
-     "file": "board-nanopi-r3s-fix-leds.patch",
-     "files": [
-      "rockchip/rk3566-nanopi-r3s.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Patching NanoPi-R3S LEDs"
-    },
-    {
-     "file": "board-nanopi-r4s-pwmfan.patch",
-     "files": [
-      "rockchip/rk3399-nanopi-r4s.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Add pwm-fan support to nanopi r4s"
-    },
-    {
-     "file": "board-nanopi-zero2-enable-pcie.patch",
-     "files": [
-      "rockchip/rk3528-nanopi-zero2.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: rockchip: Enable PCIe on NanoPi Zero2"
-    },
-    {
-     "file": "board-odroidm1-add-nodes-for-i2c-pwm-uart-spi.patch",
-     "files": [
-      "rockchip/rk3568-odroid-m1.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "rk3568-odroid-m1: add nodes for i2c/pwm/spi/uart overlays"
-    },
-    {
-     "file": "board-odroidm2-enable-hdmi-audio.patch",
-     "files": [
-      "rockchip/rk3588s-odroid-m2.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] Odroid-M2: Enable HDMI audio"
-    },
-    {
-     "file": "board-odroidm2-fix-for-ethernet.patch",
-     "files": [
-      "rockchip/rk3588s-odroid-m2.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] Fix for ethernet warnings in dmesg output"
-    },
-    {
-     "file": "board-odroidm2-fix-usbc-in-otg-mode.patch",
-     "files": [
-      "rockchip/rk3588s-odroid-m2.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Odroid-M2: Make USB-C port working in OTG mode"
-    },
-    {
-     "file": "board-odroidm2-support-for-vu8s-panel.patch",
-     "files": [
-      "rockchip/rk3588s-odroid-m2.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Odroid-M2: Add support for Hardkernel ODROID-Vu8S panel"
-    },
-    {
-     "file": "board-orangepi-r1-plus.patch",
-     "files": [
-      "rockchip/rk3328-orangepi-r1-plus.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] Initial ROCK Pi E support (as WIP) (#2042)"
-    },
-    {
-     "file": "board-orangepi-rk3399-pcie.patch",
-     "files": [
-      "rockchip/rk3399-orangepi.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: rockchip: add pcie support to orangepi rk3399 board"
-    },
-    {
-     "file": "board-orangepi3b-add-uwe5622-wifi-bt-nodes.patch",
-     "files": [
-      "rockchip/rk3566-orangepi-3b-v1.1.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arch: arm64: dts: add uwe5622 wifi/bt nodes to orangepi3b v1.1"
-    },
-    {
-     "file": "board-orangepi5-sata-supply.patch",
-     "files": [
-      "rockchip/rk3588s-orangepi-5.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Add sata node for Orange-Pi-5's overlay (#8707)"
-    },
-    {
-     "file": "board-orangepi5-sd-drop-sdr104.patch",
-     "files": [
-      "rockchip/rk3588s-orangepi-5.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "orangepi5: drop sd-uhs-sdr104 (SD card reliability)"
-    },
-    {
-     "file": "board-orangepi5plus-fix-hym8563-irq-pin.patch",
-     "files": [
-      "rockchip/rk3588-orangepi-5-plus.dts"
-     ],
-     "status": {
-      "date": "2026-12-18",
-      "latest": {
-       "date": "2026-12-18",
-       "id": 1248150,
-       "url": "https://patchwork.kernel.org/series/1248150/",
-       "version": 1
-      },
-      "match": "subject",
-      "now": {
-       "date": "2026-12-18",
-       "match": "same",
-       "name": "arm64: dts: rockchip: Fix hym8563 interrupt pin on Orange Pi 5 Plus",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20261218150410.104673-1-vlwwwwww@gmail.com",
-       "version": 1
-      },
-      "series": "arm64: dts: rockchip: Fix hym8563 interrupt pin on Orange Pi 5 Plus",
-      "state": "new",
-      "subject": "arm64: dts: rockchip: Fix hym8563 interrupt pin on Orange Pi 5 Plus",
-      "url": "https://lore.kernel.org/r/20261218150410.104673-1-vlwwwwww@gmail.com",
-      "version": 1,
-      "versions": [
-       1
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: rockchip: Fix hym8563 interrupt pin on Orange Pi 5 Plus"
-    },
-    {
-     "file": "board-pbp-add-dp-alt-mode.patch",
-     "files": [
-      "rockchip/rk3399-pinebook-pro.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Add dp alt mode to pinebook pro"
-    },
-    {
-     "file": "board-radxa-e25-sdmmc0-fix.patch",
-     "files": [
-      "rockchip/rk3568-radxa-e25.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] Improve SD card compatibility on Radxa E25 (#5165)"
-    },
-    {
-     "file": "board-radxa-e25-usb3-and-emmc-fix.patch",
-     "files": [
-      "rockchip/rk3568-radxa-cm3i.dtsi",
-      "rockchip/rk3568-radxa-e25.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] Improve SD card compatibility on Radxa E25 (#5165)"
-    },
-    {
-     "file": "board-rk3328-roc-cc-dts-enable-dmc.patch",
-     "files": [
-      "rockchip/rk3328-roc.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "enable roc-cc dmc"
-    },
-    {
-     "file": "board-rk3328-roc-cc-dts-ram-profile.patch",
-     "files": [
-      "rockchip/rk3328-dram-renegade-timing.dtsi"
-     ],
-     "new": [
-      "rockchip/rk3328-dram-renegade-timing.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "board-rk3328-roc-cc-adjust-DMC-opps"
-    },
-    {
-     "file": "board-rk3328-roc-pc-dts-ram-profile.patch",
-     "files": [
-      "rockchip/rk3328-roc-pc-dram-timing.dtsi"
-     ],
-     "new": [
-      "rockchip/rk3328-roc-pc-dram-timing.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] Add files via upload"
-    },
-    {
-     "file": "board-rk3328-roc-pc.patch",
-     "files": [
-      "rockchip/rk3328-roc-pc.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "enable dmc for rk3328-roc-pc"
-    },
-    {
-     "file": "board-rock3a-0001-emmc-sfc.patch",
-     "files": [
-      "rockchip/rk3568-rock-3a.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] update rockchip64 edge to 5.19 (#4039)"
-    },
-    {
-     "file": "board-rock3a-0002-usb3.patch",
-     "files": [
-      "rockchip/rk3568-rock-3a.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] update rockchip64 edge to 5.19 (#4039)"
-    },
-    {
-     "file": "board-rock3a-0003-add-gpio-names.patch",
-     "files": [
-      "rockchip/rk3568-rock-3a.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "add gpio names for rock-3a"
-    },
-    {
-     "file": "board-rock5c-add-gpio-names.patch",
-     "files": [
-      "rockchip/rk3588s-rock-5c.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "rock-5c: add gpio names"
-    },
-    {
-     "file": "board-rock64-mail-supply.patch",
-     "files": [
-      "rockchip/rk3328-rock64.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "board_rock64_mali-usb-supply"
-    },
-    {
-     "file": "board-rockpi-4a-cap-spi-nor-frequency.patch",
-     "files": [
-      "rockchip/rk3399-rock-pi-4a.dts"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261221",
-      "where": "next"
-     },
-     "subject": "arm64: dts: rockchip: cap SPI NOR frequency on ROCK Pi 4A"
-    },
-    {
-     "file": "board-rockpi-4b-cap-spi-nor-frequency.patch",
-     "files": [
-      "rockchip/rk3399-rock-pi-4b.dts"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261221",
-      "where": "next"
-     },
-     "subject": "arm64: dts: rockchip: cap SPI NOR frequency on ROCK Pi 4B"
-    },
-    {
-     "file": "board-rockpi-4c-cap-spi-nor-frequency.patch",
-     "files": [
-      "rockchip/rk3399-rock-pi-4c.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: rockchip: cap SPI NOR frequency on ROCK Pi 4C"
-    },
-    {
-     "file": "board-rockpi3-enable-dmc.patch",
-     "files": [
-      "rockchip/rk3328-rock-pi-e.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] rockchip64: enable dmc on Rock PI E board"
-    },
-    {
-     "file": "board-rockpi4-0003-arm64-dts-pcie.patch",
-     "files": [
-      "rockchip/rk3399-rock-pi-4.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] Rock Pi 4 enable PCIe in device tree for \"dev\" target (#1624)"
-    },
-    {
-     "file": "board-rockpi4-gmac-describe-phy.patch",
-     "files": [
-      "rockchip/rk3399-rock-pi-4.dtsi"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261221",
-      "where": "next"
-     },
-     "subject": "arm64: dts: rockchip: rock-pi-4: describe the Ethernet PHY"
-    },
-    {
-     "file": "board-rockpi4-sound-dit-disabled-by-default.patch",
-     "files": [
-      "rockchip/rk3399-rock-pi-4.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: rockchip: rock-pi-4: disable S/PDIF card by default"
-    },
-    {
-     "file": "board-rockpis-dts-fixes.patch",
-     "files": [
-      "rockchip/rk3308-rock-pi-s.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "rk3308: fixes for rock pi s dts (sans pcm5102)"
-    },
-    {
-     "file": "board-rockpro64-0001-Add-pcie-bus-scan-delay.patch",
-     "files": [
-      "rockchip/rk3399-rockpro64.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Rockpro64 add pcie bus scan delay"
-    },
-    {
-     "file": "board-rockpro64-change-rx_delay-for-gmac.patch",
-     "files": [
-      "rockchip/rk3399-rockpro64.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "ayufan: dts: rockpro64: change rx_delay for gmac"
-    },
-    {
-     "file": "board-rockpro64-fix-emmc.patch",
-     "files": [
-      "rockchip/rk3399-rockpro64.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "rockpro64: sdhci keep-power-in-suspend and set chosen bootargs mmc_cmdqueue=0 and earlycon"
-    },
-    {
-     "file": "board-rockpro64-fix-spi1-flash-speed.patch",
-     "files": [
-      "rockchip/rk3399-rockpro64.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "slow SPIFlash to avoid errors"
-    },
-    {
-     "file": "board-rockpro64-work-led-heartbeat.patch",
-     "files": [
-      "rockchip/rk3399-rockpro64.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Switch RockPro64 work led to heartbeat trigger"
-    },
-    {
-     "file": "board-rocks0.patch",
-     "files": [
-      "rockchip/rk3308-rock-s0.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Add some missing nodes in rk3308-rock-so device tree"
-    },
-    {
-     "file": "board-sakurapi-rk3308b-fix-vop-panel.patch",
-     "files": [
-      "rockchip/rk3308-sakurapi-rk3308b.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Enable vop panel output for Sakura Pi RK3308B"
-    },
-    {
-     "file": "board-sakurapi-rk3308b-fix-wlan-broken.patch",
-     "files": [
-      "rockchip/rk3308-sakurapi-rk3308b.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Fix Sakura Pi RK3308B WLAN broken"
-    },
-    {
-     "file": "board-sakurapi-rk3308b-spidev.patch",
-     "files": [
-      "rockchip/rk3308-sakurapi-rk3308b.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Sakura Pi RK3308B spidev"
-    },
-    {
-     "file": "board-station-m2.patch",
-     "files": [
-      "rockchip/rk3566-roc-pc.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "fix rk3566-roc-pc"
-    },
-    {
-     "file": "board-station-p2.patch",
-     "files": [
-      "rockchip/rk3568-roc-pc.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] fix rk3568-roc-pc"
-    },
-    {
-     "file": "general-rk3328-dtsi-trb-ent-quirk.patch",
-     "files": [
-      "rockchip/rk3328.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] Enable rockchip64: XHCI HCD USB TRB ENT quirk for RK3328 (#3763)"
-    },
-    {
-     "file": "general-v4l2-iep-driver.patch",
-     "files": [
-      "rockchip/rk3328.dtsi",
-      "rockchip/rk3399-base.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Rockchip IEP driver"
-    },
-    {
-     "file": "media-0001-Add-rkvdec-Support-v5.patch (10/24)",
-     "files": [
-      "rockchip/rk3588-base.dtsi"
-     ],
-     "status": {
-      "date": "2025-06-23",
-      "latest": {
-       "date": "2025-06-23",
-       "id": 975005,
-       "url": "https://patchwork.kernel.org/series/975005/",
-       "version": 1
-      },
-      "match": "content",
-      "now": {
-       "date": "2025-06-23",
-       "match": "same",
-       "name": "arm64: dts: rockchip: Add the vdpu381 Video Decoders on RK3588",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20250623160722.55938-4-detlev.casanova@collabora.com",
-       "version": 1
-      },
-      "series": "Prepare for new rkvdec variants",
-      "state": "new",
-      "subject": "arm64: dts: rockchip: Add the vdpu381 Video Decoders on RK3588",
-      "url": "https://lore.kernel.org/r/20250623160722.55938-4-detlev.casanova@collabora.com",
-      "version": 1,
-      "versions": [
-       1
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: rockchip: Add the vdpu381 Video Decoders on RK3588"
-    },
-    {
-     "file": "media-0001-Add-rkvdec-Support-v5.patch (11/24)",
-     "files": [
-      "rockchip/rk3576.dtsi"
-     ],
-     "status": {
-      "date": "2025-06-23",
-      "latest": {
-       "date": "2025-06-23",
-       "id": 975005,
-       "url": "https://patchwork.kernel.org/series/975005/",
-       "version": 1
-      },
-      "match": "content",
-      "now": {
-       "date": "2025-10-20",
-       "match": "same",
-       "name": "arm64: dts: rockchip: Add the vdpu383 Video Decoder on rk3576",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20251020212009.8852-3-detlev.casanova@collabora.com",
-       "version": 3
-      },
-      "series": "Prepare for new rkvdec variants",
-      "state": "new",
-      "subject": "arm64: dts: rockchip: Add the vdpu383 Video Decoder on rk3576",
-      "url": "https://lore.kernel.org/r/20250623160722.55938-5-detlev.casanova@collabora.com",
-      "version": 1,
-      "versions": [
-       1,
-       3
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: rockchip: Add the vdpu383 Video Decoder on rk3576"
-    },
-    {
-     "file": "media-0003-rk3568-disable-hantro-h264.patch",
-     "files": [
-      "rockchip/rk3588-base.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] rockchip64-edge: disable hantro g1 h264 decoder on rk356x"
-    },
-    {
-     "file": "media-0007-add-verisilicon-AV1-iommu-driver.patch (3/3)",
-     "files": [
-      "rockchip/rk3588-base.dtsi"
-     ],
-     "status": {
-      "date": "2025-06-23",
-      "latest": {
-       "date": "2026-04-15",
-       "id": 1081425,
-       "url": "https://patchwork.kernel.org/series/1081425/",
-       "version": 14
-      },
-      "match": "content",
-      "now": {
-       "date": "2026-04-15",
-       "match": "same",
-       "name": "arm64: dts: rockchip: Add verisilicon IOMMU node on RK3588",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20260415072349.44237-5-benjamin.gaignard@collabora.com",
-       "version": 14
-      },
-      "series": "Add support for Verisilicon IOMMU used by media codec blocks",
-      "state": "new",
-      "subject": "arm64: dts: rockchip: Add verisilicon IOMMU node on RK3588",
-      "url": "https://lore.kernel.org/r/20250623153931.158765-5-benjamin.gaignard@collabora.com",
-      "version": 4,
-      "versions": [
-       4,
-       5,
-       6,
-       7,
-       8,
-       9,
-       10,
-       11,
-       12,
-       13,
-       14
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: rockchip: Add verisilicon IOMMU node on RK3588"
-    },
-    {
-     "file": "orangepi5-ultra-hdmirx-dts-fix.patch",
-     "files": [
-      "rockchip/rk3588-orangepi-5-ultra.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: rk3588-orangepi-5-ultra: Enable HDMI RX with HPD detection arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-ultra.dts"
-    },
-    {
-     "file": "rk3308-acodec-vendor-driver.patch",
-     "files": [
-      "rockchip/rk3308.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "revert rk3308 analog codec to vendor code for kernel 6.16"
-    },
-    {
-     "file": "rk3308-add-gmac-alias.patch",
-     "files": [
-      "rockchip/rk3308.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: rk3308: Add mac node at dtsi level"
-    },
-    {
-     "file": "rk3308-add-missing-i2s-controllers.patch",
-     "files": [
-      "rockchip/rk3308.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "add missing i2s controllers"
-    },
-    {
-     "file": "rk3308-dts-legacy-cryptov2.patch",
-     "files": [
-      "rockchip/rk3308.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "rk3308: add cryptov2 dts node"
-    },
-    {
-     "file": "rk3308-dts-thermal-zones.patch",
-     "files": [
-      "rockchip/rk3308.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: rockchip: add cpu's thermal config for rk3308"
-    },
-    {
-     "file": "rk3308-fix-uart-dma.patch",
-     "files": [
-      "rockchip/rk3308.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "rk3308: fix uart dma."
-    },
-    {
-     "file": "rk3308-vop-output.patch",
-     "files": [
-      "rockchip/rk3308.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "rk3308: rk3308 vop output"
-    },
-    {
-     "file": "rk3328-add-dmc-driver.patch",
-     "files": [
-      "rockchip/rk3328-dram-default-timing.dtsi",
-      "rockchip/rk3328.dtsi"
-     ],
-     "new": [
-      "rockchip/rk3328-dram-default-timing.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "rk3328 dmc driver"
-    },
-    {
-     "file": "rk3328-add-rga-node.patch",
-     "files": [
-      "rockchip/rk3328.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "rk3328: add RGA node"
-    },
-    {
-     "file": "rk3328-dtsi-spdif.patch",
-     "files": [
-      "rockchip/rk3328.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] rockchip64: tidy up rk3328 patches"
-    },
-    {
-     "file": "rk3328-dtsi-usb3-reset-properties.patch",
-     "files": [
-      "rockchip/rk3328.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "usb3 reset properties"
-    },
-    {
-     "file": "rk3328-inno-usb3phy-driver.patch",
-     "files": [
-      "rockchip/rk3328.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Add rockchip Innosilicon USB3 phy driver"
-    },
-    {
-     "file": "rk3328-roc-cc-add-missing-nodes.patch",
-     "files": [
-      "rockchip/rk3328-roc.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "rk3328-roc-cc add missing nodes"
-    },
-    {
-     "file": "rk3399-dts-add-watchdog-reset-line.patch",
-     "files": [
-      "rockchip/rk3399-base.dtsi"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261221",
-      "where": "next"
-     },
-     "subject": "arm64: dts: rockchip: add the reset line of the rk3399 watchdog"
-    },
-    {
-     "file": "rk3399-enable-dwc3-xhci-usb-trb-quirk.patch",
-     "files": [
-      "rockchip/rk3399-base.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] Fix 2.5G Ethernet on Helios64 Mainline kernel (#2567)"
-    },
-    {
-     "file": "rk3399-sd-drive-level-8ma.patch",
-     "files": [
-      "rockchip/rk3399-base.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] add better strength on SDCard and put back previous speed setting"
-    },
-    {
-     "file": "rk3399-sd-pwr-pinctrl.patch",
-     "files": [
-      "rockchip/rk3399-base.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "rk3399: add sd power pin to pinctrl node"
-    },
-    {
-     "file": "rk3399-unlock-temperature.patch",
-     "files": [
-      "rockchip/rk3399-base.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] Increase performance with rk3399-dev"
-    },
-    {
-     "file": "rk3528-01-arm64-dts-rockchip-Add-PCIe-Gen2x1-controller-for-RK.patch",
-     "files": [
-      "rockchip/rk3528.dtsi"
-     ],
-     "status": {
-      "date": "2025-09-18",
-      "latest": {
-       "date": "2025-09-18",
-       "id": 1003898,
-       "url": "https://patchwork.kernel.org/series/1003898/",
-       "version": 2
-      },
-      "match": "content",
-      "now": {
-       "date": "2025-09-18",
-       "match": "same",
-       "name": "arm64: dts: rockchip: Add PCIe Gen2x1 controller for RK3528",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20250918153057.56023-3-ziyao@disroot.org",
-       "version": 2
-      },
-      "series": "Add PCIe Gen2x1 controller support for RK3528",
-      "state": "new",
-      "subject": "arm64: dts: rockchip: Add PCIe Gen2x1 controller for RK3528",
-      "url": "https://lore.kernel.org/r/20250918153057.56023-3-ziyao@disroot.org",
-      "version": 2,
-      "versions": [
-       2
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: rockchip: Add PCIe Gen2x1 controller for RK3528"
-    },
-    {
-     "file": "rk3528-02-arm64-dts-rockchip-Add-SFC-node-for-RK3528.patch",
-     "files": [
-      "rockchip/rk3528.dtsi"
-     ],
-     "status": {
-      "date": "2025-07-27",
-      "latest": {
-       "date": "2025-07-27",
-       "id": 986207,
-       "url": "https://patchwork.kernel.org/series/986207/",
-       "version": 1
-      },
-      "match": "subject",
-      "now": {
-       "date": "2025-07-27",
-       "match": "same",
-       "name": "arm64: dts: rockchip: Add SFC node for RK3528",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20250727144409.327740-2-jonas@kwiboo.se",
-       "version": 1
-      },
-      "series": "arm64: dts: rockchip: Add Radxa E24C",
-      "state": "new",
-      "subject": "arm64: dts: rockchip: Add SFC node for RK3528",
-      "url": "https://lore.kernel.org/r/20250727144409.327740-2-jonas@kwiboo.se",
-      "version": 1,
-      "versions": [
-       1
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: rockchip: Add SFC node for RK3528"
-    },
-    {
-     "file": "rk3528-11-arm64-dts-rockchip-rk3528-Add-USB-controller-and-PHY-nodes.patch",
-     "files": [
-      "rockchip/rk3528.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: rockchip: rk3528: Add USB controller and PHY nodes"
-    },
-    {
-     "file": "rk3528-12-arm64-dts-rockchip-nanopi-zero2-Enable-USB.patch",
-     "files": [
-      "rockchip/rk3528-nanopi-zero2.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: rockchip: nanopi-zero2: Enable USB"
-    },
-    {
-     "file": "rk3528-14-arm64-dts-rockchip-nanopi-zero2-fix-ethernet-phy-reset.patch",
-     "files": [
-      "rockchip/rk3528-nanopi-zero2.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: rockchip: nanopi-zero2: fix ethernet PHY reset"
-    },
-    {
-     "file": "rk3528-15-arm64-dts-rockchip-rock-2-enable-USB.patch",
-     "files": [
-      "rockchip/rk3528-rock-2.dtsi",
-      "rockchip/rk3528-rock-2f.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] rockchip64: rock-2: enable USB and power the Wi-Fi module (6.18)"
-    },
-    {
-     "file": "rk3528-16-arm64-dts-rockchip-rock-2-power-the-Wi-Fi-module.patch",
-     "files": [
-      "rockchip/rk3528-rock-2.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] rockchip64: rock-2: enable USB and power the Wi-Fi module (6.18)"
-    },
-    {
-     "file": "rk3528-17-arm64-dts-rockchip-rock-2-run-the-SD-card-at-50-MHz.patch",
-     "files": [
-      "rockchip/rk3528-rock-2.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] rockchip64: rock-2: run the SD card at 50 MHz"
-    },
-    {
-     "file": "rk3528-18-arm64-rockchip-rk3528-add-thermal-support-backport.patch",
-     "files": [
-      "rockchip/rk3528-rock-2.dtsi",
-      "rockchip/rk3528.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] rockchip64-7.3: rk3528: add thermal driver"
-    },
-    {
-     "file": "rk3528-19-arm64-dts-rockchip-rock-2a-enable-the-USB-3.0-port.patch",
-     "files": [
-      "rockchip/rk3528-rock-2a.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] rock-2a: add current kernel, U-Boot v2026.10, newer blobs"
-    },
-    {
-     "file": "rk356x-add-rkvdec2-support.patch",
-     "files": [
-      "rockchip/rk356x-base.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] rockchip64-edge: add rkvdec2 for rk356x"
-    },
-    {
-     "file": "rk3576-0008-arm64-dts-rk3576-add-pwm-nodes.patch",
-     "files": [
-      "rockchip/rk3576.dtsi"
-     ],
-     "status": {
-      "date": "2025-06-02",
-      "latest": {
-       "date": "2026-04-20",
-       "id": 1083345,
-       "url": "https://patchwork.kernel.org/series/1083345/",
-       "version": 5
-      },
-      "match": "content",
-      "now": {
-       "date": "2026-04-20",
-       "match": "same",
-       "name": "arm64: dts: rockchip: add PWM nodes to RK3576 SoC dtsi",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20260420-rk3576-pwm-v5-5-ae7cfbbe5427@collabora.com",
-       "version": 5
-      },
-      "series": "Add Rockchip RK3576 PWM Support Through MFPWM",
-      "state": "new",
-      "subject": "arm64: dts: rockchip: add PWM nodes to RK3576 SoC dtsi",
-      "url": "https://lore.kernel.org/r/20250602-rk3576-pwm-v2-7-a6434b0ce60c@collabora.com",
-      "version": 2,
-      "versions": [
-       2,
-       3,
-       4,
-       5
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: rockchip: add PWM nodes to RK3576 SoC dtsi"
-    },
-    {
-     "file": "rk3576-0009-arm64-dts-rk3576-add-dma-coherent-pcie-gmac.patch",
-     "files": [
-      "rockchip/rk3576.dtsi"
-     ],
-     "status": {
-      "date": "2025-11-28",
-      "latest": {
-       "date": "2025-11-28",
-       "id": 1028555,
-       "url": "https://patchwork.kernel.org/series/1028555/",
-       "version": 1
-      },
-      "match": "content",
-      "now": {
-       "date": "2025-11-28",
-       "match": "same",
-       "name": "arm64: dts: rockchip: add dma-coherent for pcie and gmac of RK3576",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/1764313762-78063-1-git-send-email-shawn.lin@rock-chips.com",
-       "version": 1
-      },
-      "series": "arm64: dts: rockchip: add dma-coherent for pcie and gmac of RK3576",
-      "state": "new",
-      "subject": "arm64: dts: rockchip: add dma-coherent for pcie and gmac of RK3576",
-      "url": "https://lore.kernel.org/r/1764313762-78063-1-git-send-email-shawn.lin@rock-chips.com",
-      "version": 1,
-      "versions": [
-       1
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: rockchip: add dma-coherent for pcie and gmac of RK3576"
-    },
-    {
-     "file": "rk3588-0025-add-missing-op-nodes.patch",
-     "files": [
-      "rockchip/rk3588-opp.dtsi"
-     ],
-     "status": {
-      "date": "2025-04-03",
-      "latest": {
-       "date": "2025-04-03",
-       "id": 949497,
-       "url": "https://patchwork.kernel.org/series/949497/",
-       "version": 1
-      },
-      "match": "content",
-      "now": {
-       "date": "2025-04-03",
-       "match": "same",
-       "name": "rockchip: dts: rk3588: add missing OPP nodes for lower frequencies",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20250403091840.3349637-1-hello@superkali.me",
-       "version": 1
-      },
-      "series": "rockchip: dts: rk3588: add missing OPP nodes for lower frequencies",
-      "state": "new",
-      "subject": "rockchip: dts: rk3588: add missing OPP nodes for lower frequencies",
-      "url": "https://lore.kernel.org/r/20250403091840.3349637-1-hello@superkali.me",
-      "version": 1,
-      "versions": [
-       1
-      ],
-      "where": "list"
-     },
-     "subject": "Rockchip RK3588 adding missing opp nodes"
-    },
-    {
-     "file": "rk3588-1010-arm64-dts-rock-5b-Slow-down-emmc-to-hs200.patch",
-     "files": [
-      "rockchip/rk3588-rock-5b-5bp-5t.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: rock-5b: Slow down emmc freq and add tsadc node"
-    },
-    {
-     "file": "rk3588-1040-board-khadas-edge2-add-nodes.patch",
-     "files": [
-      "rockchip/rk3588s-khadas-edge2.dts"
-     ],
-     "status": {
-      "date": "2024-06-24",
-      "latest": {
-       "date": "2024-06-24",
-       "id": 864794,
-       "url": "https://patchwork.kernel.org/series/864794/",
-       "version": 4
-      },
-      "match": "subject",
-      "now": {
-       "date": "2024-06-24",
-       "match": "same",
-       "name": "arm64: dts: rockchip: Add USB-C to Khadas Edge 2",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20240624083236.1401673-2-jacobe.zang@wesion.com",
-       "version": 4
-      },
-      "series": "arm64: dts: Add board support for Khadas Edge2",
-      "state": "new",
-      "subject": "arm64: dts: rockchip: Add USB-C to Khadas Edge 2",
-      "url": "https://lore.kernel.org/r/20240624083236.1401673-2-jacobe.zang@wesion.com",
-      "version": 4,
-      "versions": [
-       4
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: rockchip: Add USB-C to Khadas Edge 2"
-    },
-    {
-     "file": "rk3588-1041-board-khadas-edge2-mcu.patch (5/6)",
-     "files": [
-      "rockchip/rk3588s-khadas-edge2.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: rockchip: Add MCU to Khadas Edge 2"
-    },
-    {
-     "file": "rk3588-1041-board-khadas-edge2-mcu.patch (6/6)",
-     "files": [
-      "rockchip/rk3588s-khadas-edge2.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: rockchip: Add automatic fan control to Khadas Edge 2"
-    },
-    {
-     "file": "rk3588-1051-board-nanopc-t6-fan-support.patch",
-     "files": [
-      "rockchip/rk3588-nanopc-t6.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Adding FAN support for NanoPC T6 & LTS"
-    },
-    {
-     "file": "rk3588-1052-board-nanopc-t6-fix-usb3-a.patch",
-     "files": [
-      "rockchip/rk3588-nanopc-t6.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Fixing USB-A 3.0 on NanoPC T6"
-    },
-    {
-     "file": "rk3588-1064-arm64-dts-rockchip-Add-missing-hym8563-clock-frequen.patch",
-     "files": [
-      "rockchip/rk3588-turing-rk1.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: rockchip: Add missing hym8563 clock-frequency for Turing RK1"
-    },
-    {
-     "file": "rk3588-1100-arm64-dts-rockchip-opi5-max-add-2nd-hdmi.patch",
-     "files": [
-      "rockchip/rk3588-orangepi-5-max.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] RK3588 add HDMI sound, add support for OPi5 Max #7884"
-    },
-    {
-     "file": "rk3588-1101-arm64-dts-rockchip-opi5-max-add-hdmi-sound.patch",
-     "files": [
-      "rockchip/rk3588-orangepi-5-max.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] RK3588 add HDMI sound, add support for OPi5 Max #7884"
-    },
-    {
-     "file": "rk3588-1102-arm64-dts-rockchip-opi5-compact-fix-bluetooth.patch",
-     "files": [
-      "rockchip/rk3588-orangepi-5-compact.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Orange Pi 5 Max/Ultra: fix Bluetooth"
-    },
-    {
-     "file": "rk3588-1200-arm64-dts-rockchip-Enable-the-NPU-on-NanoPC-T6-LTS.patch",
-     "files": [
-      "rockchip/rk3588-nanopc-t6.dtsi"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261221",
-      "where": "next"
-     },
-     "subject": "arm64: dts: rockchip: Enable the NPU on NanoPC T6(-LTS)"
-    },
-    {
-     "file": "rk3588-1201-arm64-dts-rockchip-Enable-the-NPU-on-CM3588.patch",
-     "files": [
-      "rockchip/rk3588-friendlyelec-cm3588.dtsi"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261221",
-      "where": "next"
-     },
-     "subject": "arm64: dts: rockchip: Enable the NPU on CM3588"
-    },
-    {
-     "file": "rk3588-1202-arm64-dts-rockchip-Enable-the-NPU-on-Turing-RK1.patch",
-     "files": [
-      "rockchip/rk3588-turing-rk1.dtsi"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261221",
-      "where": "next"
-     },
-     "subject": "arm64: dts: rockchip: Enable the NPU on Turing RK1"
-    },
-    {
-     "file": "rk3588-1210-arm64-dts-rockchip-Enable-HDMI1-and-audio-for-HDMI0and1.patch",
-     "files": [
-      "rockchip/rk3588-friendlyelec-cm3588-nas.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: rockchip: Enable HDMI1 and audio for HDMI0/1 on CM3588"
-    },
-    {
-     "file": "rk3588-1211-arm64-dts-rk3588s-roc-pc-Enable-HDMI-audio.patch",
-     "files": [
-      "rockchip/rk3588s-roc-pc.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: rk3588s-roc-pc: Enable HDMI audio"
-    },
-    {
-     "file": "rk3588-1212-arm64-dts-Automatic-fan-speed-and-USB-3.0-Type-A-por.patch",
-     "files": [
-      "rockchip/rk3588s-roc-pc.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: Automatic fan speed and USB 3.0 Type-A port support"
-    },
-    {
-     "file": "rk3588-1213-arm64-dts-rk3588s-roc-pc-Enable-USB-type-C-port.patch",
-     "files": [
-      "rockchip/rk3588s-roc-pc.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: rk3588s-roc-pc: Enable USB type-C port"
-    },
-    {
-     "file": "rk3588-1230-can-rockchip-add-rk3588-can-support.patch",
-     "files": [
-      "rockchip/rk3588-base.dtsi"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261221",
-      "where": "next"
-     },
-     "subject": "can: rockchip: add RK3588 CAN support"
-    }
-   ],
-   "vendor": "rockchip"
-  },
   "archive/rockchip64-7.3": {
    "branches": [
-    "edge"
+    "current"
    ],
    "kernel": "7.3",
    "patches": [
@@ -3906,6 +2488,16 @@
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Add Bluetooth to ArmSoM CM5"
+    },
+    {
+     "file": "board-armsom-sige5-npu.patch",
+     "files": [
+      "rockchip/rk3576-armsom-sige5.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rk3576-armsom-sige5: enable the NPU"
     },
     {
      "file": "board-firefly-rk3399-dts.patch",
@@ -4364,6 +2956,40 @@
       "where": "none"
      },
      "subject": "arm64: dts: rockchip: Complete NanoPi M5 board description"
+    },
+    {
+     "file": "board-nanopi-m5-npu.patch",
+     "files": [
+      "rockchip/rk3576-nanopi-m5.dts"
+     ],
+     "status": {
+      "date": "2026-10-19",
+      "latest": {
+       "date": "2026-10-19",
+       "id": 1188716,
+       "url": "https://patchwork.kernel.org/series/1188716/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-19",
+       "match": "same",
+       "name": "arm64: dts: rockchip: Enable the NPU on NanoPi M5",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261019090348.378183-2-leonard@lausen.nl",
+       "version": 1
+      },
+      "series": "arm64: dts: rockchip: Enable the NPU on NanoPi M5",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: Enable the NPU on NanoPi M5",
+      "url": "https://lore.kernel.org/r/20261019090348.378183-2-leonard@lausen.nl",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: rk3576-nanopi-m5: enable the NPU"
     },
     {
      "file": "board-nanopi-r2c-plus.patch",
@@ -6012,6 +4638,2920 @@
       "where": "none"
      },
      "subject": "RK3588 Rock 5B Plus: add gpio-line-names"
+    },
+    {
+     "file": "rk35xx-panthor-1GHz.patch (1/11)",
+     "files": [
+      "rockchip/rk3566.dtsi",
+      "rockchip/rk3566t.dtsi",
+      "rockchip/rk3568.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rk356x: use gpu 200mhz opp as opp-suspend"
+    },
+    {
+     "file": "rk35xx-panthor-1GHz.patch (2/11)",
+     "files": [
+      "rockchip/rk3576.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rk3576: Fix gpu opp table"
+    },
+    {
+     "file": "rk35xx-panthor-1GHz.patch (4/11)",
+     "files": [
+      "rockchip/rk3576.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rk3576: Use scmi gpu clk as main GPU clock"
+    },
+    {
+     "file": "rk35xx-panthor-1GHz.patch (10/11)",
+     "files": [
+      "rockchip/rk3588-base.dtsi",
+      "rockchip/rk3588-opp.dtsi",
+      "rockchip/rk3588j.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "RFC: arm64: dts: rockchip: rk3588: Use scmi gpu clk as main GPU clock"
+    },
+    {
+     "file": "rk35xx-usb-host-fix-suspend-freeze-usbphy1-clock.patch",
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ],
+     "status": {
+      "date": "2026-06-09",
+      "latest": {
+       "date": "2026-06-24",
+       "id": 1116122,
+       "url": "https://patchwork.kernel.org/series/1116122/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-06-24",
+       "match": "same",
+       "name": "arm64: dts: rockchip: Fix devices suspend freeze on RK3568/RK3566",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260624192726.781864-3-jonas@kwiboo.se",
+       "version": 2
+      },
+      "series": "rockchip: Fix devices suspend freeze on RK3568/RK3566",
+      "state": "superseded",
+      "subject": "arm64: dts: rockchip: Fix devices suspend freeze on RK3568/RK3566",
+      "url": "https://lore.kernel.org/r/20260609154124.445182-3-jonas@kwiboo.se",
+      "version": 1,
+      "versions": [
+       1,
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: Fix devices suspend freeze on RK3568/RK3566"
+    },
+    {
+     "file": "rocket-rk356x-02-arm64-dts-rockchip-rk356x-Add-the-NPU-and-its-IOMMU.patch",
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ],
+     "status": {
+      "date": "2026-12-17",
+      "latest": {
+       "date": "2026-12-17",
+       "id": 1246088,
+       "url": "https://patchwork.kernel.org/series/1246088/",
+       "version": 8
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-17",
+       "match": "same",
+       "name": "arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261217001735.3242899-3-midgy971@gmail.com",
+       "version": 8
+      },
+      "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU",
+      "url": "https://lore.kernel.org/r/20261217001735.3242899-3-midgy971@gmail.com",
+      "version": 8,
+      "versions": [
+       8
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU"
+    },
+    {
+     "file": "rocket-rk356x-03-arm64-dts-rockchip-rk3568-rock-3b-Enable-the-NPU.patch",
+     "files": [
+      "rockchip/rk3568-rock-3b.dts"
+     ],
+     "status": {
+      "date": "2026-12-17",
+      "latest": {
+       "date": "2026-12-17",
+       "id": 1246088,
+       "url": "https://patchwork.kernel.org/series/1246088/",
+       "version": 8
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-17",
+       "match": "same",
+       "name": "arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261217001735.3242899-4-midgy971@gmail.com",
+       "version": 8
+      },
+      "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU",
+      "url": "https://lore.kernel.org/r/20261217001735.3242899-4-midgy971@gmail.com",
+      "version": 8,
+      "versions": [
+       8
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU"
+    },
+    {
+     "file": "rocket-rk356x-04-arm64-dts-rockchip-rk356x-Use-the-RK3568-IOMMU-compa.patch",
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ],
+     "status": {
+      "date": "2026-12-16",
+      "latest": {
+       "date": "2026-12-16",
+       "id": 1245215,
+       "url": "https://patchwork.kernel.org/series/1245215/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-17",
+       "match": "same",
+       "name": "arm64: dts: rockchip: rk356x: Use the RK3568 IOMMU compatible for the NPU MMU",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261217001735.3242899-5-midgy971@gmail.com",
+       "version": 8
+      },
+      "series": "RK3568 NPU support for the rocket accelerator (RFC v7)",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: rk356x: Use the RK3568 IOMMU compatible for the NPU MMU",
+      "url": "https://lore.kernel.org/r/20261216095343.2504526-5-midgy971@gmail.com",
+      "version": 1,
+      "versions": [
+       1,
+       8
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: rk356x: Use the RK3568 IOMMU compatible for the NPU MMU"
+    },
+    {
+     "file": "rocket-rk356x-15-arm64-dts-rockchip-rk3568-rock-3a-Enable-the-NPU.patch",
+     "files": [
+      "rockchip/rk3568-rock-3a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rk3568-rock-3a: Enable the NPU"
+    },
+    {
+     "file": "rocket-rk356x-16-arm64-dts-rockchip-rk3566-rock-3c-Enable-the-NPU.patch",
+     "files": [
+      "rockchip/rk3566-rock-3c.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rk3566-rock-3c: Enable the NPU"
+    },
+    {
+     "file": "rocket-rk356x-17-arm64-dts-rockchip-rk3568-radxa-cm3i-Enable-the-NPU.patch",
+     "files": [
+      "rockchip/rk3568-radxa-cm3i.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rk3568-radxa-cm3i: Enable the NPU"
+    },
+    {
+     "file": "rocket-rk356x-18-arm64-dts-rockchip-rk3566-radxa-zero-3-Enable-the-NPU.patch",
+     "files": [
+      "rockchip/rk3566-radxa-zero-3.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rk3566-radxa-zero-3: Enable the NPU"
+    },
+    {
+     "file": "rocket-rk356x-19-arm64-dts-rockchip-rk3566-orangepi-3b-Enable-the-NPU.patch",
+     "files": [
+      "rockchip/rk3566-orangepi-3b.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rk3566-orangepi-3b: Enable the NPU"
+    },
+    {
+     "file": "rocket-rk356x-20-arm64-dts-rockchip-rk3566-nanopi-r3s-Enable-the-NPU.patch",
+     "files": [
+      "rockchip/rk3566-nanopi-r3s.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rk3566-nanopi-r3s: Enable the NPU"
+    },
+    {
+     "file": "rocket-rk356x-21-arm64-dts-rockchip-rk3568-nanopi-r5s-Enable-the-NPU.patch",
+     "files": [
+      "rockchip/rk3568-nanopi-r5s.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rk3568-nanopi-r5s: Enable the NPU"
+    },
+    {
+     "file": "rocket-rk356x-22-arm64-dts-rockchip-rk3568-bpi-r2-pro-Enable-the-NPU.patch",
+     "files": [
+      "rockchip/rk3568-bpi-r2-pro.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rk3568-bpi-r2-pro: Enable the NPU"
+    },
+    {
+     "file": "rocket-rk356x-23-arm64-dts-rockchip-rk3566-bigtreetech-cb2-Enable-the-NPU.patch",
+     "files": [
+      "rockchip/rk3566-bigtreetech-cb2.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rk3566-bigtreetech-cb2: Enable the NPU"
+    }
+   ],
+   "vendor": "rockchip"
+  },
+  "archive/rockchip64-7.4": {
+   "branches": [
+    "edge"
+   ],
+   "kernel": "7.4",
+   "patches": [
+    {
+     "file": "board-anbernic-rg-vita-pro-dts-armbian-additions.patch",
+     "files": [
+      "rockchip/rk3576-anbernic-rg-vita-pro.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rg-vita-pro: Armbian additions"
+    },
+    {
+     "file": "board-anbernic-rg-vita-pro-dts-panel-generic-dsi.patch",
+     "files": [
+      "rockchip/rk3576-anbernic-rg-vita-pro.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rg-vita-pro: drive the panel with rocknix,generic-dsi"
+    },
+    {
+     "file": "board-anbernic-rg-vita-pro-npu.patch",
+     "files": [
+      "rockchip/rk3576-anbernic-rg-vita-pro.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rk3576-anbernic-rg-vita-pro: enable the NPU"
+    },
+    {
+     "file": "board-armsom-cm5-io-01-typec-vbus.patch",
+     "files": [
+      "rockchip/rk3576-armsom-cm5-io.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: rk3576-armsom-cm5-io: let TCPM own the USB-C VBUS"
+    },
+    {
+     "file": "board-armsom-cm5-io-02-npu.patch",
+     "files": [
+      "rockchip/rk3576-armsom-cm5.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rk3576-armsom-cm5: enable the NPU"
+    },
+    {
+     "file": "board-armsom-cm5-io-03-bluetooth.patch",
+     "files": [
+      "rockchip/rk3576-armsom-cm5.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: Add Bluetooth to ArmSoM CM5"
+    },
+    {
+     "file": "board-armsom-cm5-io-04-gpu-domain-supply.patch",
+     "files": [
+      "rockchip/rk3576-armsom-cm5.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rk3576-armsom-cm5: add the GPU domain supply"
+    },
+    {
+     "file": "board-armsom-sige5-npu.patch",
+     "files": [
+      "rockchip/rk3576-armsom-sige5.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rk3576-armsom-sige5: enable the NPU"
+    },
+    {
+     "file": "board-armsom-sige7-emmc-hs400es.patch",
+     "files": [
+      "rockchip/rk3588-armsom-sige7.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: armsom-sige7: eMMC HS400 with enhanced strobe"
+    },
+    {
+     "file": "board-firefly-rk3399-dts.patch",
+     "files": [
+      "rockchip/rk3399-firefly.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] firefly-rk3399: move to rockchip64 family"
+    },
+    {
+     "file": "board-gameforce-ace-0002-dts.patch",
+     "files": [
+      "rockchip/rk3588s-gameforce-ace.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] Add support for GameForce Ace (RK3588S) (#11633)"
+    },
+    {
+     "file": "board-h96-max-v58-01-rtc-alarm-irq.patch",
+     "files": [
+      "rockchip/rk3588-h96-max-v58.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: correct the V58 RTC alarm interrupt"
+    },
+    {
+     "file": "board-h96-max-v58-02-reboot-to-maskrom.patch",
+     "files": [
+      "rockchip/rk3588-h96-max-v58.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: support V58 reboot to MaskROM"
+    },
+    {
+     "file": "board-h96-max-v58-03-wlan-pcie-supply.patch",
+     "files": [
+      "rockchip/rk3588-h96-max-v58.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: let PCIe enable WLAN on the H96 Max V58"
+    },
+    {
+     "file": "board-h96-max-v58-hdmi-01-ddc.patch",
+     "files": [
+      "rockchip/rk3588-h96-max-v58.dts"
+     ],
+     "status": {
+      "date": "2026-12-10",
+      "latest": {
+       "date": "2026-12-12",
+       "id": 1241179,
+       "url": "https://patchwork.kernel.org/series/1241179/",
+       "version": 5
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-12",
+       "match": "subject",
+       "name": "arm64: dts: rockchip: fix hdmi ddc on rk3588-h96-max-v58",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261212-dw-hdmi-qp-bridge_attach-v5-2-7cd2428bc15c@gmail.com",
+       "version": 5
+      },
+      "series": "arm64: dts: rockchip: fix hdmi on rk3588-h96-max-v58",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: fix hdmi ddc on rk3588-h96-max-v58",
+      "url": "https://lore.kernel.org/r/20261210-dw-hdmi-qp-bridge_attach-v4-1-f68ba87b630a@gmail.com",
+      "version": 4,
+      "versions": [
+       4
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: fix hdmi ddc on rk3588-h96-max-v58"
+    },
+    {
+     "file": "board-h96-max-v58-hdmi-02-audio.patch",
+     "files": [
+      "rockchip/rk3588-h96-max-v58.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: enable HDMI audio on H96 Max V58"
+    },
+    {
+     "file": "board-h96-max-v58-ir-03-dts-select-handset.patch",
+     "files": [
+      "rockchip/rk3588-h96-max-v58.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: select the H96 Max V58 infrared keymap"
+    },
+    {
+     "file": "board-h96-max-v58-npu.patch",
+     "files": [
+      "rockchip/rk3588-h96-max-v58.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: enable the H96 Max V58 NPU"
+    },
+    {
+     "file": "board-h96-max-v58-panel.patch",
+     "files": [
+      "rockchip/rk3588-h96-max-v58.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: wire the H96 Max V58 FD6551 display"
+    },
+    {
+     "file": "board-helios64-03-beeper.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: helios64: add the buzzer"
+    },
+    {
+     "file": "board-helios64-04-usb-hub-labels.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: helios64: label the internal USB hub"
+    },
+    {
+     "file": "board-helios64-05-leds-front-panel.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: helios64: add the front panel LEDs"
+    },
+    {
+     "file": "board-helios64-06-leds-system.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: helios64: Armbian names for the system LEDs"
+    },
+    {
+     "file": "board-helios64-07-leds-power-pwm.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: helios64: add the power LED on PWM3"
+    },
+    {
+     "file": "board-helios64-08-gpu.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: helios64: enable the GPU"
+    },
+    {
+     "file": "board-helios64-09-emmc-hs400es.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: helios64: enable eMMC HS400 enhanced strobe"
+    },
+    {
+     "file": "board-helios64-11-usb-host0.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: helios64: enable USB host0"
+    },
+    {
+     "file": "board-helios64-13-gpio-expander.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: helios64: add the PCA9655 GPIO expander"
+    },
+    {
+     "file": "board-helios64-14-charger.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: helios64: add the battery charger"
+    },
+    {
+     "file": "board-helios64-15-fan-node-names.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: helios64: name the fans after their headers"
+    },
+    {
+     "file": "board-helios64-16-fan-cooling-cells.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: helios64: fan cooling cells"
+    },
+    {
+     "file": "board-helios64-17-cpufreq-all-opps.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: helios64: keep all CPU OPPs"
+    },
+    {
+     "file": "board-helios64-18-power-tree.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: helios64: describe more of the power tree"
+    },
+    {
+     "file": "board-helios64-19-unused-regulators.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: helios64: name the unused RK808 outputs"
+    },
+    {
+     "file": "board-helios64-20-vdd-center-log.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: helios64: add vdd_center and vdd_log"
+    },
+    {
+     "file": "board-helios64-21-vdd-cpu-b.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: helios64: vdd_cpu_b VSEL pin and ramp delay"
+    },
+    {
+     "file": "board-helios64-23-pcie-pwr-en-name.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: helios64: rename the PCIe power pin group"
+    },
+    {
+     "file": "board-helios64-25-sdmmc-sdr104.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: helios64: allow SDR104 on the SD card"
+    },
+    {
+     "file": "board-helios64-26-sdmmc-power-pin.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: helios64: drive the SD power pin high"
+    },
+    {
+     "file": "board-helios64-27-typec-dp.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: helios64: USB-C with DisplayPort alt mode"
+    },
+    {
+     "file": "board-helios64-28-hdmi-dp-sound.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: helios64: DisplayPort audio node"
+    },
+    {
+     "file": "board-helios64-29-i2c7-i2c8.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: helios64: enable the UEXT and external I2C buses"
+    },
+    {
+     "file": "board-helios64-30-uart0.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: helios64: enable uart0"
+    },
+    {
+     "file": "board-helios64-31-rk808-buck-steps.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Attempt to improve stability on Helios64 (#2680)"
+    },
+    {
+     "file": "board-helios64-32-phy-wol.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: helios64: describe the Ethernet PHY for Wake-on-LAN"
+    },
+    {
+     "file": "board-helios64-33-pcie-no-ep-gpios.patch",
+     "files": [
+      "rockchip/rk3399-kobol-helios64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Remove PCIE ep-gpios from Helios64"
+    },
+    {
+     "file": "board-hinlink-opc-rk809-audio-pwm-fan-rfkill.patch",
+     "files": [
+      "rockchip/rk3568-hinlink-opc.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: hinlink-opc: add RK809 audio, PWM fan and rfkill"
+    },
+    {
+     "file": "board-lckfb-tspi-3m-01-onboard-hardware.patch",
+     "files": [
+      "rockchip/rk3576-lckfb-tspi-3m.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: lckfb-tspi-3m: enable GPU, NPU, fan, audio, USB-A power, DP and the mini-PCIe slot"
+    },
+    {
+     "file": "board-lckfb-tspi-3m-02-usb-c-dp-graph.patch",
+     "files": [
+      "rockchip/rk3576-lckfb-tspi-3m.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: lckfb-tspi-3m: describe the USB-C DP output"
+    },
+    {
+     "file": "board-lckfb-tspi-3m-03-gpu-domain-supply.patch",
+     "files": [
+      "rockchip/rk3576-lckfb-tspi-3m.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: lckfb-tspi-3m: add the GPU domain supply"
+    },
+    {
+     "file": "board-nanopc-t4-add-typec-dp.patch",
+     "files": [
+      "rockchip/rk3399-nanopc-t4.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Enable type-c dp alt mode for nanopc t4 in the device tree"
+    },
+    {
+     "file": "board-nanopi-m4v2-dts-add-sound-card.patch",
+     "files": [
+      "rockchip/rk3399-nanopi4.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] Initial addition of NanoPi M4V2"
+    },
+    {
+     "file": "board-nanopi-m5-add-wifi-bt-and-misc.patch",
+     "files": [
+      "rockchip/rk3576-nanopi-m5.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: Complete NanoPi M5 board description"
+    },
+    {
+     "file": "board-nanopi-r2c-plus.patch",
+     "files": [
+      "rockchip/rk3328-nanopi-r2c-plus.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] rockchip64: bump rockchip64-edge kernel to 6.5"
+    },
+    {
+     "file": "board-nanopi-r2s.patch",
+     "files": [
+      "rockchip/rk3328-nanopi-r2.dtsi",
+      "rockchip/rk3328-nanopi-r2s.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "rockchip64: consolidate nanopi r2s device trees"
+    },
+    {
+     "file": "board-nanopi-r3s-fix-leds.patch",
+     "files": [
+      "rockchip/rk3566-nanopi-r3s.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Patching NanoPi-R3S LEDs"
+    },
+    {
+     "file": "board-nanopi-r3s-fix-missing-ethernet1-alias.patch",
+     "files": [
+      "rockchip/rk3566-nanopi-r3s.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: nanopi-r3s: Add \"ethernet1\" alias for the LAN port"
+    },
+    {
+     "file": "board-nanopi-r4s-pwmfan.patch",
+     "files": [
+      "rockchip/rk3399-nanopi-r4s.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Add pwm-fan support to nanopi r4s"
+    },
+    {
+     "file": "board-nanopi-r6-emmc-hs400es.patch",
+     "files": [
+      "rockchip/rk3588s-nanopi.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: nanopi-r6: eMMC HS400 with enhanced strobe"
+    },
+    {
+     "file": "board-nanopi-r76s-led-labels.patch",
+     "files": [
+      "rockchip/rk3576-nanopi-r76s.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: nanopi-r76s: add LED labels for armbian-leds"
+    },
+    {
+     "file": "board-nanopi-r76s-npu-r8125-header.patch",
+     "files": [
+      "rockchip/rk3576-nanopi-r76s.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: nanopi-r76s: add NPU, R8125 nodes and header"
+    },
+    {
+     "file": "board-nanopi-zero2-enable-pcie.patch",
+     "files": [
+      "rockchip/rk3528-nanopi-zero2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: Enable PCIe on NanoPi Zero2"
+    },
+    {
+     "file": "board-odroidm1-add-nodes-for-i2c-pwm-uart-spi.patch",
+     "files": [
+      "rockchip/rk3568-odroid-m1.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "rk3568-odroid-m1: add nodes for i2c/pwm/spi/uart overlays"
+    },
+    {
+     "file": "board-odroidm1-change-ethernet-TXD-timing-delay-value.patch",
+     "files": [
+      "rockchip/rk3568-odroid-m1.dts"
+     ],
+     "status": {
+      "date": "2025-08-19",
+      "latest": {
+       "date": "2025-08-19",
+       "id": 992850,
+       "url": "https://patchwork.kernel.org/series/992850/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2025-08-19",
+       "match": "same",
+       "name": "arm64: dts: rockchip: Change ethernet TXD timing delay value",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20250819075522.2238643-1-tobetter@gmail.com",
+       "version": 2
+      },
+      "series": "arm64: dts: rockchip: Change ethernet TXD timing delay value",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: Change ethernet TXD timing delay value",
+      "url": "https://lore.kernel.org/r/20250819045018.2094282-1-tobetter@gmail.com",
+      "version": 1,
+      "versions": [
+       1,
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: Change ethernet TXD timing delay value"
+    },
+    {
+     "file": "board-odroidm1-sd-uhs-sdr104.patch",
+     "files": [
+      "rockchip/rk3568-odroid-m1.dts"
+     ],
+     "status": {
+      "date": "2026-11-10",
+      "latest": {
+       "date": "2026-11-10",
+       "id": 1206629,
+       "url": "https://patchwork.kernel.org/series/1206629/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-10",
+       "match": "same",
+       "name": "arm64: dts: rockchip: Enable SDR104 on the ODROID-M1 SD card",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261110-odroid-m1-sdr104-v1-1-8edc6d5c1bf6@iav.lv",
+       "version": 1
+      },
+      "series": "arm64: dts: rockchip: Enable SDR104 on the ODROID-M1 SD card",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: Enable SDR104 on the ODROID-M1 SD card",
+      "url": "https://lore.kernel.org/r/20261110-odroid-m1-sdr104-v1-1-8edc6d5c1bf6@iav.lv",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: Enable SDR104 on the ODROID-M1 SD card"
+    },
+    {
+     "file": "board-odroidm2-enable-hdmi-audio.patch",
+     "files": [
+      "rockchip/rk3588s-odroid-m2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] Odroid-M2: Enable HDMI audio"
+    },
+    {
+     "file": "board-odroidm2-fix-for-ethernet.patch",
+     "files": [
+      "rockchip/rk3588s-odroid-m2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] Fix for ethernet warnings in dmesg output"
+    },
+    {
+     "file": "board-odroidm2-fix-usbc-in-otg-mode.patch",
+     "files": [
+      "rockchip/rk3588s-odroid-m2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Odroid-M2: Make USB-C port working in OTG mode"
+    },
+    {
+     "file": "board-odroidm2-support-for-vu8s-panel.patch",
+     "files": [
+      "rockchip/rk3588s-odroid-m2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Odroid-M2: Add support for Hardkernel ODROID-Vu8S panel"
+    },
+    {
+     "file": "board-orangepi-5-es8388-route-mclk-to-io.patch",
+     "files": [
+      "rockchip/rk3588s-orangepi-5-5b.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: rk3588s-orangepi-5: route ES8388 MCLK to the IO pin"
+    },
+    {
+     "file": "board-orangepi-cm5-npu.patch",
+     "files": [
+      "rockchip/rk3588s-orangepi-cm5.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: orangepi-cm5: enable the NPU"
+    },
+    {
+     "file": "board-orangepi-r1-plus.patch",
+     "files": [
+      "rockchip/rk3328-orangepi-r1-plus.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] Initial ROCK Pi E support (as WIP) (#2042)"
+    },
+    {
+     "file": "board-orangepi-rk3399-pcie.patch",
+     "files": [
+      "rockchip/rk3399-orangepi.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: add pcie support to orangepi rk3399 board"
+    },
+    {
+     "file": "board-orangepi3b-0001-add-uwe5622-wifi-bt-nodes.patch",
+     "files": [
+      "rockchip/rk3566-orangepi-3b-v1.1.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arch: arm64: dts: add uwe5622 wifi/bt nodes to orangepi3b v1.1"
+    },
+    {
+     "file": "board-orangepi3b-0002-specify-target-supply-for-sata2.patch",
+     "files": [
+      "rockchip/rk3566-orangepi-3b.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "rk3566-orangepi-3b: Specify target-supply for sata2"
+    },
+    {
+     "file": "board-orangepi5-sata-supply.patch",
+     "files": [
+      "rockchip/rk3588s-orangepi-5.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Add sata node for Orange-Pi-5's overlay (#8707)"
+    },
+    {
+     "file": "board-orangepi5-sd-drop-sdr104.patch",
+     "files": [
+      "rockchip/rk3588s-orangepi-5.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "orangepi5: drop sd-uhs-sdr104 (SD card reliability)"
+    },
+    {
+     "file": "board-orangepi5plus-fix-hym8563-irq-pin.patch",
+     "files": [
+      "rockchip/rk3588-orangepi-5-plus.dts"
+     ],
+     "status": {
+      "date": "2026-12-18",
+      "latest": {
+       "date": "2026-12-18",
+       "id": 1248150,
+       "url": "https://patchwork.kernel.org/series/1248150/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-09-06",
+       "match": "same",
+       "name": "arm64: dts: rockchip: fix hym8563 interrupt pin on Orange Pi 5 Plus",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260906181622.11991-1-royalnet026@gmail.com",
+       "version": 1
+      },
+      "series": "arm64: dts: rockchip: Fix hym8563 interrupt pin on Orange Pi 5 Plus",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: Fix hym8563 interrupt pin on Orange Pi 5 Plus",
+      "url": "https://lore.kernel.org/r/20261218150410.104673-1-vlwwwwww@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: Fix hym8563 interrupt pin on Orange Pi 5 Plus"
+    },
+    {
+     "file": "board-pbp-add-dp-alt-mode.patch",
+     "files": [
+      "rockchip/rk3399-pinebook-pro.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Add dp alt mode to pinebook pro"
+    },
+    {
+     "file": "board-radxa-e20c-rtc.patch",
+     "files": [
+      "rockchip/rk3528-radxa-e20c.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: radxa-e20c: add RTC"
+    },
+    {
+     "file": "board-radxa-e20c-tsadc.patch",
+     "files": [
+      "rockchip/rk3528-radxa-e20c.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: radxa-e20c: enable TSADC"
+    },
+    {
+     "file": "board-radxa-e20c-wan-jack-leds.patch",
+     "files": [
+      "rockchip/rk3528-radxa-e20c.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: radxa-e20c: configure the WAN jack LEDs"
+    },
+    {
+     "file": "board-radxa-e25-sdmmc0-fix.patch",
+     "files": [
+      "rockchip/rk3568-radxa-e25.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] Improve SD card compatibility on Radxa E25 (#5165)"
+    },
+    {
+     "file": "board-radxa-e25-usb3-and-emmc-fix.patch",
+     "files": [
+      "rockchip/rk3568-radxa-cm3i.dtsi",
+      "rockchip/rk3568-radxa-e25.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] Improve SD card compatibility on Radxa E25 (#5165)"
+    },
+    {
+     "file": "board-rgds-03-goodix-no-cfg-from-disk.patch",
+     "files": [
+      "rockchip/rk3568-anbernic-rg-ds.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] board: add Anbernic RG DS (RK3568 dual 4\" 640x480 handheld) as CSC (#9934)"
+    },
+    {
+     "file": "board-rgds-04-usb-otg-dual-role.patch",
+     "files": [
+      "rockchip/rk3568-anbernic-rg-ds.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rg-ds: make OTG-C port dual-role so USB hubs work"
+    },
+    {
+     "file": "board-rk3328-roc-cc-dts-enable-dmc.patch",
+     "files": [
+      "rockchip/rk3328-roc.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "enable roc-cc dmc"
+    },
+    {
+     "file": "board-rk3328-roc-cc-dts-ram-profile.patch",
+     "files": [
+      "rockchip/rk3328-dram-renegade-timing.dtsi"
+     ],
+     "new": [
+      "rockchip/rk3328-dram-renegade-timing.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "board-rk3328-roc-cc-adjust-DMC-opps"
+    },
+    {
+     "file": "board-rk3328-roc-pc-dts-ram-profile.patch",
+     "files": [
+      "rockchip/rk3328-roc-pc-dram-timing.dtsi"
+     ],
+     "new": [
+      "rockchip/rk3328-roc-pc-dram-timing.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] Add files via upload"
+    },
+    {
+     "file": "board-rk3328-roc-pc.patch",
+     "files": [
+      "rockchip/rk3328-roc-pc.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "enable dmc for rk3328-roc-pc"
+    },
+    {
+     "file": "board-rock-2-enable-ohci-tsadc-and-wifi-power.patch",
+     "files": [
+      "rockchip/rk3528-rock-2.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rock-2: Enable OHCI, TSADC and WiFi power"
+    },
+    {
+     "file": "board-rock-2f-enable-pcie.patch",
+     "files": [
+      "rockchip/rk3528-rock-2f.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rock-2f: Enable PCIe"
+    },
+    {
+     "file": "board-rock-5-itx-emmc-hs400-200mhz.patch",
+     "files": [
+      "rockchip/rk3588-rock-5-itx.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: rock-5-itx: eMMC HS400 at 200 MHz again"
+    },
+    {
+     "file": "board-rock3a-0001-emmc-sfc.patch",
+     "files": [
+      "rockchip/rk3568-rock-3a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] update rockchip64 edge to 5.19 (#4039)"
+    },
+    {
+     "file": "board-rock3a-0002-usb3.patch",
+     "files": [
+      "rockchip/rk3568-rock-3a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] update rockchip64 edge to 5.19 (#4039)"
+    },
+    {
+     "file": "board-rock3a-0003-add-gpio-names.patch",
+     "files": [
+      "rockchip/rk3568-rock-3a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "add gpio names for rock-3a"
+    },
+    {
+     "file": "board-rock5c-add-gpio-names.patch",
+     "files": [
+      "rockchip/rk3588s-rock-5c.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "rock-5c: add gpio names"
+    },
+    {
+     "file": "board-rockpi-4a-cap-spi-nor-frequency.patch",
+     "files": [
+      "rockchip/rk3399-rock-pi-4a.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: cap SPI NOR frequency on ROCK Pi 4A"
+    },
+    {
+     "file": "board-rockpi-4b-cap-spi-nor-frequency.patch",
+     "files": [
+      "rockchip/rk3399-rock-pi-4b.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: cap SPI NOR frequency on ROCK Pi 4B"
+    },
+    {
+     "file": "board-rockpi-4c-cap-spi-nor-frequency.patch",
+     "files": [
+      "rockchip/rk3399-rock-pi-4c.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: cap SPI NOR frequency on ROCK Pi 4C"
+    },
+    {
+     "file": "board-rockpi3-enable-dmc.patch",
+     "files": [
+      "rockchip/rk3328-rock-pi-e.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] rockchip64: enable dmc on Rock PI E board"
+    },
+    {
+     "file": "board-rockpi4-0003-arm64-dts-pcie.patch",
+     "files": [
+      "rockchip/rk3399-rock-pi-4.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] Rock Pi 4 enable PCIe in device tree for \"dev\" target (#1624)"
+    },
+    {
+     "file": "board-rockpi4-gmac-describe-phy.patch",
+     "files": [
+      "rockchip/rk3399-rock-pi-4.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: rock-pi-4: describe the Ethernet PHY"
+    },
+    {
+     "file": "board-rockpi4-sd-uhs.patch",
+     "files": [
+      "rockchip/rk3399-rock-pi-4.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: Enable SD UHS-I modes on ROCK Pi 4"
+    },
+    {
+     "file": "board-rockpi4-sound-dit-disabled-by-default.patch",
+     "files": [
+      "rockchip/rk3399-rock-pi-4.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rock-pi-4: disable S/PDIF card by default"
+    },
+    {
+     "file": "board-rockpis-dts-fixes.patch",
+     "files": [
+      "rockchip/rk3308-rock-pi-s.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "rk3308: fixes for rock pi s dts (sans pcm5102)"
+    },
+    {
+     "file": "board-rockpro64-0001-Add-pcie-bus-scan-delay.patch",
+     "files": [
+      "rockchip/rk3399-rockpro64.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Rockpro64 add pcie bus scan delay"
+    },
+    {
+     "file": "board-rockpro64-change-rx_delay-for-gmac.patch",
+     "files": [
+      "rockchip/rk3399-rockpro64.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "ayufan: dts: rockpro64: change rx_delay for gmac"
+    },
+    {
+     "file": "board-rockpro64-fix-emmc.patch",
+     "files": [
+      "rockchip/rk3399-rockpro64.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "rockpro64: sdhci keep-power-in-suspend and set chosen bootargs mmc_cmdqueue=0 and earlycon"
+    },
+    {
+     "file": "board-rockpro64-fix-spi1-flash-speed.patch",
+     "files": [
+      "rockchip/rk3399-rockpro64.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "slow SPIFlash to avoid errors"
+    },
+    {
+     "file": "board-rockpro64-work-led-heartbeat.patch",
+     "files": [
+      "rockchip/rk3399-rockpro64.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Switch RockPro64 work led to heartbeat trigger"
+    },
+    {
+     "file": "board-rocks0.patch",
+     "files": [
+      "rockchip/rk3308-rock-s0.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Add some missing nodes in rk3308-rock-s0 device tree"
+    },
+    {
+     "file": "board-sakurapi-rk3308b-enable-tsadc.patch",
+     "files": [
+      "rockchip/rk3308-sakurapi-rk3308b.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: sakurapi-rk3308b: enable tsadc"
+    },
+    {
+     "file": "board-sakurapi-rk3308b-fix-vop-panel.patch",
+     "files": [
+      "rockchip/rk3308-sakurapi-rk3308b.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Enable vop panel output for Sakura Pi RK3308B"
+    },
+    {
+     "file": "board-sakurapi-rk3308b-fix-wlan-broken.patch",
+     "files": [
+      "rockchip/rk3308-sakurapi-rk3308b.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Fix Sakura Pi RK3308B WLAN broken"
+    },
+    {
+     "file": "board-sakurapi-rk3308b-mmc-high-speed.patch",
+     "files": [
+      "rockchip/rk3308-sakurapi-rk3308b.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: sakurapi-rk3308b: add MMC high-speed modes"
+    },
+    {
+     "file": "board-sakurapi-rk3308b-spidev.patch",
+     "files": [
+      "rockchip/rk3308-sakurapi-rk3308b.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Sakura Pi RK3308B spidev"
+    },
+    {
+     "file": "board-station-m2.patch",
+     "files": [
+      "rockchip/rk3566-roc-pc.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "fix rk3566-roc-pc"
+    },
+    {
+     "file": "board-station-p2.patch",
+     "files": [
+      "rockchip/rk3568-roc-pc.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] fix rk3568-roc-pc"
+    },
+    {
+     "file": "board-youyeetoo-yy3588-01-led-colors.patch",
+     "files": [
+      "rockchip/rk3588-youyeetoo-yy3588.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: fix LED colors on yy3588"
+    },
+    {
+     "file": "board-youyeetoo-yy3588-02-pd-supplies.patch",
+     "files": [
+      "rockchip/rk3588-youyeetoo-yy3588.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: add GPU and NPU power domain supplies on yy3588"
+    },
+    {
+     "file": "board-youyeetoo-yy3588-03-codec-mclk-gate.patch",
+     "files": [
+      "rockchip/rk3588-youyeetoo-yy3588.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: use the I2S0 MCLK output gate for the yy3588 codec"
+    },
+    {
+     "file": "general-rk3328-dtsi-trb-ent-quirk.patch",
+     "files": [
+      "rockchip/rk3328.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] Enable rockchip64: XHCI HCD USB TRB ENT quirk for RK3328 (#3763)"
+    },
+    {
+     "file": "general-v4l2-iep-driver.patch",
+     "files": [
+      "rockchip/rk3328.dtsi",
+      "rockchip/rk3399-base.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Rockchip IEP driver"
+    },
+    {
+     "file": "media-0003-rk3568-disable-hantro-h264.patch",
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] rockchip64-edge: disable hantro g1 h264 decoder on rk356x"
+    },
+    {
+     "file": "orangepi5-ultra-hdmirx-dts-fix.patch",
+     "files": [
+      "rockchip/rk3588-orangepi-5-ultra.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rk3588-orangepi-5-ultra: Enable HDMI RX with HPD detection arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-ultra.dts"
+    },
+    {
+     "file": "rk3308-acodec-vendor-driver.patch",
+     "files": [
+      "rockchip/rk3308.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Revert to RK3308 Vendor Codec driver for linux 6.19"
+    },
+    {
+     "file": "rk3308-add-gmac-alias.patch",
+     "files": [
+      "rockchip/rk3308.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rk3308: Add mac node at dtsi level"
+    },
+    {
+     "file": "rk3308-add-missing-i2s-controllers.patch",
+     "files": [
+      "rockchip/rk3308.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "add missing i2s controllers"
+    },
+    {
+     "file": "rk3308-dts-legacy-cryptov2.patch",
+     "files": [
+      "rockchip/rk3308.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "rk3308: add cryptov2 dts node"
+    },
+    {
+     "file": "rk3308-dts-thermal-zones.patch",
+     "files": [
+      "rockchip/rk3308.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: add cpu's thermal config for rk3308"
+    },
+    {
+     "file": "rk3308-fix-uart-dma.patch",
+     "files": [
+      "rockchip/rk3308.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "rk3308: fix uart dma."
+    },
+    {
+     "file": "rk3308-vop-output.patch",
+     "files": [
+      "rockchip/rk3308.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "rk3308: rk3308 vop output"
+    },
+    {
+     "file": "rk3328-add-dmc-driver.patch",
+     "files": [
+      "rockchip/rk3328-dram-default-timing.dtsi",
+      "rockchip/rk3328.dtsi"
+     ],
+     "new": [
+      "rockchip/rk3328-dram-default-timing.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "rk3328 dmc driver"
+    },
+    {
+     "file": "rk3328-add-rga-node.patch",
+     "files": [
+      "rockchip/rk3328.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "rk3328: add RGA node"
+    },
+    {
+     "file": "rk3328-dtsi-spdif.patch",
+     "files": [
+      "rockchip/rk3328.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] rockchip64: tidy up rk3328 patches"
+    },
+    {
+     "file": "rk3328-dtsi-usb3-reset-properties.patch",
+     "files": [
+      "rockchip/rk3328.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "usb3 reset properties"
+    },
+    {
+     "file": "rk3328-inno-usb3phy-driver.patch",
+     "files": [
+      "rockchip/rk3328.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Add rockchip Innosilicon USB3 phy driver"
+    },
+    {
+     "file": "rk3328-roc-cc-add-missing-nodes.patch",
+     "files": [
+      "rockchip/rk3328-roc.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "rk3328-roc-cc add missing nodes"
+    },
+    {
+     "file": "rk3399-dts-add-watchdog-reset-line.patch",
+     "files": [
+      "rockchip/rk3399-base.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: add the reset line of the rk3399 watchdog"
+    },
+    {
+     "file": "rk3399-enable-dwc3-xhci-usb-trb-quirk.patch",
+     "files": [
+      "rockchip/rk3399-base.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] Fix 2.5G Ethernet on Helios64 Mainline kernel (#2567)"
+    },
+    {
+     "file": "rk3399-sd-drive-level-8ma.patch",
+     "files": [
+      "rockchip/rk3399-base.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] add better strength on SDCard and put back previous speed setting"
+    },
+    {
+     "file": "rk3399-sd-pwr-pinctrl.patch",
+     "files": [
+      "rockchip/rk3399-base.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "rk3399: add sd power pin to pinctrl node"
+    },
+    {
+     "file": "rk3399-unlock-temperature.patch",
+     "files": [
+      "rockchip/rk3399-base.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] Increase performance with rk3399-dev"
+    },
+    {
+     "file": "rk3528-02-arm64-dts-rockchip-Add-SFC-node-for-RK3528.patch",
+     "files": [
+      "rockchip/rk3528.dtsi"
+     ],
+     "status": {
+      "date": "2025-07-27",
+      "latest": {
+       "date": "2025-07-27",
+       "id": 986207,
+       "url": "https://patchwork.kernel.org/series/986207/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-07-27",
+       "match": "same",
+       "name": "arm64: dts: rockchip: Add SFC node for RK3528",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20250727144409.327740-2-jonas@kwiboo.se",
+       "version": 1
+      },
+      "series": "arm64: dts: rockchip: Add Radxa E24C",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: Add SFC node for RK3528",
+      "url": "https://lore.kernel.org/r/20250727144409.327740-2-jonas@kwiboo.se",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: Add SFC node for RK3528"
+    },
+    {
+     "file": "rk3528-14-arm64-dts-rockchip-nanopi-zero2-fix-ethernet-phy-reset.patch",
+     "files": [
+      "rockchip/rk3528-nanopi-zero2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: nanopi-zero2: fix ethernet PHY reset"
+    },
+    {
+     "file": "rk3528-17-arm64-dts-rockchip-rock-2-run-the-SD-card-at-50-MHz.patch",
+     "files": [
+      "rockchip/rk3528-rock-2.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] rockchip64: rock-2: run the SD card at 50 MHz"
+    },
+    {
+     "file": "rk3528-thermal.patch (3/3)",
+     "files": [
+      "rockchip/rk3528.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: Add TSADC node and thermal zones for RK3528"
+    },
+    {
+     "file": "rk3562-0001-arm64-dts-rockchip-Add-RNG-node-for-RK3562.patch",
+     "files": [
+      "rockchip/rk3562.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: Add RNG node for RK3562"
+    },
+    {
+     "file": "rk3562-0002-arm64-dts-rockchip-add-USB3.0-and-USB2.0-nodes-for-R.patch",
+     "files": [
+      "rockchip/rk3562.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: add USB3.0 and USB2.0 nodes for RK3562"
+    },
+    {
+     "file": "rk3562-0004-arm64-dts-rockchip-add-RK3562-CSU-node.patch",
+     "files": [
+      "rockchip/rk3562.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: add RK3562 CSU node"
+    },
+    {
+     "file": "rk3562-0006-arm64-dts-rockchip-add-RK3562-GMAC-nodes.patch",
+     "files": [
+      "rockchip/rk3562.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: add RK3562 GMAC nodes"
+    },
+    {
+     "file": "rk3562-0012-arm64-dts-rockchip-add-RK3562-display-nodes.patch",
+     "files": [
+      "rockchip/rk3562.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: add RK3562 display nodes"
+    },
+    {
+     "file": "rk3562-0013-arm64-dts-rockchip-add-SAI-nodes-for-RK3562.patch",
+     "files": [
+      "rockchip/rk3562.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: add SAI nodes for RK3562"
+    },
+    {
+     "file": "rk3562-0017-arm64-dts-rockchip-mark-the-RK3562-GPU-power-domain-.patch",
+     "files": [
+      "rockchip/rk3562.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: mark the RK3562 GPU power domain as always-on"
+    },
+    {
+     "file": "rk3562-0020-arm64-dts-rockchip-add-TSADC-and-thermal-zones.patch",
+     "files": [
+      "rockchip/rk3562.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: add RK3562 TSADC and thermal zones"
+    },
+    {
+     "file": "rk3562-0022-arm64-dts-add-DFI-monitoring.patch",
+     "files": [
+      "rockchip/rk3562.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: add RK3562 DFI monitoring"
+    },
+    {
+     "file": "rk3562-0023-arm64-dts-add-watchdog.patch",
+     "files": [
+      "rockchip/rk3562.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: add the RK3562 non-secure watchdog"
+    },
+    {
+     "file": "rk3562-0025-arm64-dts-add-DDR-memory-controller.patch",
+     "files": [
+      "rockchip/rk3562.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: add RK3562 DDR memory controller"
+    },
+    {
+     "file": "rk3562-0027-arm64-dts-add-JPEG-decoder.patch",
+     "files": [
+      "rockchip/rk3562.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: add the RK3562 JPEG decoder"
+    },
+    {
+     "file": "rk3562-0031-arm64-dts-add-VDPU382-decoder.patch",
+     "files": [
+      "rockchip/rk3562.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: add RK3562 VDPU382 decoder"
+    },
+    {
+     "file": "rk3562-0033-arm64-dts-add-RGA2e.patch",
+     "files": [
+      "rockchip/rk3562.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: add RK3562 RGA2e"
+    },
+    {
+     "file": "rk356x-add-rkvdec2-support.patch",
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] rockchip64-edge: add rkvdec2 for rk356x"
+    },
+    {
+     "file": "rk3576-0017-pmdomain-gpu-domain-supply-lausen.patch",
+     "files": [
+      "rockchip/rk3576-nanopi-m5.dts",
+      "rockchip/rk3576.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: Fix GPU domain supply on NanoPi M5"
+    },
+    {
+     "file": "rk3576-0021-arm64-dts-rockchip-rk3576-dp-sound.patch",
+     "files": [
+      "rockchip/rk3576.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: Add DP sound support to RK3576 device tree"
+    },
+    {
+     "file": "rk3576-npu-nanopi-m5.patch",
+     "files": [
+      "rockchip/rk3576-nanopi-m5.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rk3576-nanopi-m5: enable the NPU"
+    },
+    {
+     "file": "rk3576-npu-v18-rocket.patch (7/8)",
+     "files": [
+      "rockchip/rk3576.dtsi"
+     ],
+     "status": {
+      "date": "2026-11-08",
+      "latest": {
+       "date": "2026-11-24",
+       "id": 1220202,
+       "url": "https://patchwork.kernel.org/series/1220202/",
+       "version": 18
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-24",
+       "match": "same",
+       "name": "arm64: dts: rockchip: add NPU (RKNN) nodes to rk3576",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/f1d20ec832e10a80dc813aa10697632e8024a685.1795478392.git.gahing@gahingwoo.com",
+       "version": 18
+      },
+      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add NPU (RKNN) nodes to rk3576",
+      "url": "https://lore.kernel.org/r/20261108065917.135194-16-gahing@gahingwoo.com",
+      "version": 16,
+      "versions": [
+       16,
+       17,
+       18
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: add NPU (RKNN) nodes to rk3576"
+    },
+    {
+     "file": "rk3576-npu-v18-rocket.patch (8/8)",
+     "files": [
+      "rockchip/rk3576-rock-4d.dts"
+     ],
+     "status": {
+      "date": "2026-09-12",
+      "latest": {
+       "date": "2026-12-22",
+       "id": 1250928,
+       "url": "https://patchwork.kernel.org/series/1250928/",
+       "version": 19
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-22",
+       "match": "same",
+       "name": "arm64: dts: rockchip: enable the NPU on rk3576-rock-4d",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/8e9eb05a52abc8a64ed5becdcb634273ef7d3e40.1797916149.git.gahing@gahingwoo.com",
+       "version": 19
+      },
+      "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: enable the NPU on rk3576-rock-4d",
+      "url": "https://lore.kernel.org/r/20260912065053.1519165-15-gahing@gahingwoo.com",
+      "version": 12,
+      "versions": [
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: enable the NPU on rk3576-rock-4d"
+    },
+    {
+     "file": "rk3576-pwm-v5-with-fix-for-v7.2.patch (7/7)",
+     "files": [
+      "rockchip/rk3576.dtsi"
+     ],
+     "status": {
+      "date": "2025-06-02",
+      "latest": {
+       "date": "2026-04-20",
+       "id": 1083345,
+       "url": "https://patchwork.kernel.org/series/1083345/",
+       "version": 5
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-04-20",
+       "match": "same",
+       "name": "arm64: dts: rockchip: add PWM nodes to RK3576 SoC dtsi",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260420-rk3576-pwm-v5-5-ae7cfbbe5427@collabora.com",
+       "version": 5
+      },
+      "series": "Add Rockchip RK3576 PWM Support Through MFPWM",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add PWM nodes to RK3576 SoC dtsi",
+      "url": "https://lore.kernel.org/r/20250602-rk3576-pwm-v2-7-a6434b0ce60c@collabora.com",
+      "version": 2,
+      "versions": [
+       2,
+       3,
+       4,
+       5
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: add PWM nodes to RK3576 SoC dtsi"
+    },
+    {
+     "file": "rk3576-rock-4d-gpu-domain-supply.patch",
+     "files": [
+      "rockchip/rk3576-rock-4d.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rk3576-rock-4d: add the GPU domain supply"
+    },
+    {
+     "file": "rk3588-0025-add-missing-op-nodes.patch",
+     "files": [
+      "rockchip/rk3588-opp.dtsi"
+     ],
+     "status": {
+      "date": "2025-04-03",
+      "latest": {
+       "date": "2025-04-03",
+       "id": 949497,
+       "url": "https://patchwork.kernel.org/series/949497/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2025-04-03",
+       "match": "same",
+       "name": "rockchip: dts: rk3588: add missing OPP nodes for lower frequencies",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20250403091840.3349637-1-hello@superkali.me",
+       "version": 1
+      },
+      "series": "rockchip: dts: rk3588: add missing OPP nodes for lower frequencies",
+      "state": "new",
+      "subject": "rockchip: dts: rk3588: add missing OPP nodes for lower frequencies",
+      "url": "https://lore.kernel.org/r/20250403091840.3349637-1-hello@superkali.me",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "Rockchip RK3588 adding missing opp nodes"
+    },
+    {
+     "file": "rk3588-1040-board-khadas-edge2-add-nodes.patch",
+     "files": [
+      "rockchip/rk3588s-khadas-edge2.dts"
+     ],
+     "status": {
+      "date": "2024-06-24",
+      "latest": {
+       "date": "2024-06-24",
+       "id": 864794,
+       "url": "https://patchwork.kernel.org/series/864794/",
+       "version": 4
+      },
+      "match": "subject",
+      "now": {
+       "date": "2024-06-24",
+       "match": "same",
+       "name": "arm64: dts: rockchip: Add USB-C to Khadas Edge 2",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240624083236.1401673-2-jacobe.zang@wesion.com",
+       "version": 4
+      },
+      "series": "arm64: dts: Add board support for Khadas Edge2",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: Add USB-C to Khadas Edge 2",
+      "url": "https://lore.kernel.org/r/20240624083236.1401673-2-jacobe.zang@wesion.com",
+      "version": 4,
+      "versions": [
+       4
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: Add USB-C to Khadas Edge 2"
+    },
+    {
+     "file": "rk3588-1041-board-khadas-edge2-mcu.patch (4/4)",
+     "files": [
+      "rockchip/rk3588s-khadas-edge2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: add Khadas MCU and fan control to Khadas Edge 2"
+    },
+    {
+     "file": "rk3588-1051-board-nanopc-t6-fan-support.patch",
+     "files": [
+      "rockchip/rk3588-nanopc-t6.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Adding FAN support for NanoPC T6 & LTS"
+    },
+    {
+     "file": "rk3588-1052-board-nanopc-t6-fix-usb3-a.patch",
+     "files": [
+      "rockchip/rk3588-nanopc-t6.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Fixing USB-A 3.0 on NanoPC T6"
+    },
+    {
+     "file": "rk3588-1064-arm64-dts-rockchip-Add-missing-hym8563-clock-frequen.patch",
+     "files": [
+      "rockchip/rk3588-turing-rk1.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: Add missing hym8563 clock-frequency for Turing RK1"
+    },
+    {
+     "file": "rk3588-1102-arm64-dts-rockchip-opi5-compact-fix-bluetooth.patch",
+     "files": [
+      "rockchip/rk3588-orangepi-5-compact.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Orange Pi 5 Max/Ultra: fix Bluetooth"
+    },
+    {
+     "file": "rk3588-1210-arm64-dts-rockchip-Enable-HDMI1-and-audio-for-HDMI0and1.patch",
+     "files": [
+      "rockchip/rk3588-friendlyelec-cm3588-nas.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: Enable HDMI audio for HDMI0/1 on CM3588"
+    },
+    {
+     "file": "rk3588-1211-arm64-dts-rk3588s-roc-pc-Enable-HDMI-audio.patch",
+     "files": [
+      "rockchip/rk3588s-roc-pc.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rk3588s-roc-pc: Enable HDMI audio"
+    },
+    {
+     "file": "rk3588-1212-arm64-dts-Automatic-fan-speed-and-USB-3.0-Type-A-por.patch",
+     "files": [
+      "rockchip/rk3588s-roc-pc.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: Automatic fan speed and USB 3.0 Type-A port support"
+    },
+    {
+     "file": "rk3588-1213-arm64-dts-rk3588s-roc-pc-Enable-USB-type-C-port.patch",
+     "files": [
+      "rockchip/rk3588s-roc-pc.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rk3588s-roc-pc: Enable USB type-C port"
+    },
+    {
+     "file": "rk3588-1220-arm64-dts-rockchip-describe-pcie-ethernets-on-many-boards.patch (1/6)",
+     "files": [
+      "rockchip/rk3588-nanopc-t6.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPC-T6"
+    },
+    {
+     "file": "rk3588-1220-arm64-dts-rockchip-describe-pcie-ethernets-on-many-boards.patch (2/6)",
+     "files": [
+      "rockchip/rk3588-rock-5b-5bp-5t.dtsi",
+      "rockchip/rk3588-rock-5t.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on ROCK 5 family"
+    },
+    {
+     "file": "rk3588-1220-arm64-dts-rockchip-describe-pcie-ethernets-on-many-boards.patch (3/6)",
+     "files": [
+      "rockchip/rk3588-friendlyelec-cm3588.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on CM3588"
+    },
+    {
+     "file": "rk3588-1220-arm64-dts-rockchip-describe-pcie-ethernets-on-many-boards.patch (4/6)",
+     "files": [
+      "rockchip/rk3568-nanopi-r5s.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPi R5S"
+    },
+    {
+     "file": "rk3588-1220-arm64-dts-rockchip-describe-pcie-ethernets-on-many-boards.patch (5/6)",
+     "files": [
+      "rockchip/rk3588s-nanopi-r6c.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPi R6C"
+    },
+    {
+     "file": "rk3588-1220-arm64-dts-rockchip-describe-pcie-ethernets-on-many-boards.patch (6/6)",
+     "files": [
+      "rockchip/rk3588-rock-5-itx.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on ROCK 5 ITX"
+    },
+    {
+     "file": "rk3588-1221-arm64-fix-typec-for-orangepi-5-5b.patch",
+     "files": [
+      "rockchip/rk3588s-orangepi-5-5b.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] Fix USB Type-C port for Orangepi 5/5B"
+    },
+    {
+     "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: describe the RK3588 PMU0 GRF"
+    },
+    {
+     "file": "rk3588-1234-arm64-dts-rockchip-add-HDMI-RX-audio-on-RK3588.patch (1/2)",
+     "files": [
+      "rockchip/rk3588-extra.dtsi"
+     ],
+     "status": {
+      "date": "2026-07-21",
+      "latest": {
+       "date": "2026-07-21",
+       "id": 1131353,
+       "url": "https://patchwork.kernel.org/series/1131353/",
+       "version": 4
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-07-21",
+       "match": "same",
+       "name": "arm64: dts: rockchip: add HDMI RX audio on RK3588",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260721064115.64809-4-royalnet026@gmail.com",
+       "version": 4
+      },
+      "series": "media: synopsys: hdmirx: add HDMI audio capture support",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add HDMI RX audio on RK3588",
+      "url": "https://lore.kernel.org/r/20260721064115.64809-4-royalnet026@gmail.com",
+      "version": 4,
+      "versions": [
+       4
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: add HDMI RX audio on RK3588"
+    },
+    {
+     "file": "rk3588-1234-arm64-dts-rockchip-add-HDMI-RX-audio-on-RK3588.patch (2/2)",
+     "files": [
+      "rockchip/rk3588-orangepi-5-plus.dts"
+     ],
+     "status": {
+      "date": "2026-07-21",
+      "latest": {
+       "date": "2026-07-21",
+       "id": 1131353,
+       "url": "https://patchwork.kernel.org/series/1131353/",
+       "version": 4
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-07-21",
+       "match": "same",
+       "name": "arm64: dts: rockchip: enable HDMI RX audio capture on Orange Pi 5 Plus",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260721064115.64809-5-royalnet026@gmail.com",
+       "version": 4
+      },
+      "series": "media: synopsys: hdmirx: add HDMI audio capture support",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: enable HDMI RX audio capture on Orange Pi 5 Plus",
+      "url": "https://lore.kernel.org/r/20260721064115.64809-5-royalnet026@gmail.com",
+      "version": 4,
+      "versions": [
+       4
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: enable HDMI RX audio capture on Orange Pi 5 Plus"
+    },
+    {
+     "file": "rk3588-npu-dvfs-v2.patch (3/7)",
+     "files": [
+      "rockchip/rk3588-opp.dtsi"
+     ],
+     "status": {
+      "date": "2026-09-22",
+      "latest": {
+       "date": "2026-09-22",
+       "id": 1171089,
+       "url": "https://patchwork.kernel.org/series/1171089/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-09-22",
+       "match": "same",
+       "name": "arm64: dts: rockchip: rk3588: add an OPP table for the NPU",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260922080114.44662-8-royalnet026@gmail.com",
+       "version": 2
+      },
+      "series": "accel/rocket: DVFS for the RK3588 NPU",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: rk3588: add an OPP table for the NPU",
+      "url": "https://lore.kernel.org/r/20260922080114.44662-8-royalnet026@gmail.com",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: rk3588: add an OPP table for the NPU"
+    },
+    {
+     "file": "rk3588-npu-dvfs-v2.patch (7/7)",
+     "files": [
+      "rockchip/rk3588-base.dtsi"
+     ],
+     "status": {
+      "date": "2026-09-04",
+      "latest": {
+       "date": "2026-09-22",
+       "id": 1171089,
+       "url": "https://patchwork.kernel.org/series/1171089/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-09-22",
+       "match": "same",
+       "name": "arm64: dts: rockchip: rk3588: add passive cooling to the NPU thermal zone",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260922080114.44662-12-royalnet026@gmail.com",
+       "version": 2
+      },
+      "series": "accel/rocket: DVFS for the RK3588 NPU",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: rk3588: add passive cooling to the NPU thermal zone",
+      "url": "https://lore.kernel.org/r/20260904130858.27803-8-royalnet026@gmail.com",
+      "version": 1,
+      "versions": [
+       1,
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: rk3588: add passive cooling to the NPU thermal zone"
+    },
+    {
+     "file": "rk3588-rock-5b-plus-add-gpio-line-names.patch",
+     "files": [
+      "rockchip/rk3588-rock-5b-plus.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "RK3588 Rock 5B Plus: add gpio-line-names"
+    },
+    {
+     "file": "rk35xx-1258-arm64-dts-rockchip-lubancat-4-usb-c-pd-altmode.patch (1/2)",
+     "files": [
+      "rockchip/rk3588s-lubancat-4.dts"
+     ],
+     "status": {
+      "date": "2026-11-10",
+      "latest": {
+       "date": "2026-11-10",
+       "id": 1207576,
+       "url": "https://patchwork.kernel.org/series/1207576/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-10",
+       "match": "same",
+       "name": "arm64: dts: rockchip: add USB-C PD support to LubanCat 4",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261110193028.512456-2-cyan2254650260@gmail.com",
+       "version": 1
+      },
+      "series": "arm64: dts: rockchip: add USB-C PD and DP altmode to LubanCat 4",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add USB-C PD support to LubanCat 4",
+      "url": "https://lore.kernel.org/r/20261110193028.512456-2-cyan2254650260@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: add USB-C PD support to LubanCat 4"
+    },
+    {
+     "file": "rk35xx-1258-arm64-dts-rockchip-lubancat-4-usb-c-pd-altmode.patch (2/2)",
+     "files": [
+      "rockchip/rk3588s-lubancat-4.dts"
+     ],
+     "status": {
+      "date": "2026-11-10",
+      "latest": {
+       "date": "2026-11-10",
+       "id": 1207576,
+       "url": "https://patchwork.kernel.org/series/1207576/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-10",
+       "match": "same",
+       "name": "arm64: dts: rockchip: add USB-C DP altmode support to LubanCat 4",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261110193028.512456-3-cyan2254650260@gmail.com",
+       "version": 1
+      },
+      "series": "arm64: dts: rockchip: add USB-C PD and DP altmode to LubanCat 4",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add USB-C DP altmode support to LubanCat 4",
+      "url": "https://lore.kernel.org/r/20261110193028.512456-3-cyan2254650260@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: add USB-C DP altmode support to LubanCat 4"
+    },
+    {
+     "file": "rk35xx-1259-arm64-dts-rockchip-rk3588-evb1-dt-updates.patch (1/5)",
+     "files": [
+      "rockchip/rk3588-evb1-v10.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: Add missing PCIe wake pinmux on RK3588 EVB1"
+    },
+    {
+     "file": "rk35xx-1259-arm64-dts-rockchip-rk3588-evb1-dt-updates.patch (2/5)",
+     "files": [
+      "rockchip/rk3588-evb1-v10.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: Enable NPU on RK3588 EVB1"
+    },
+    {
+     "file": "rk35xx-1259-arm64-dts-rockchip-rk3588-evb1-dt-updates.patch (3/5)",
+     "files": [
+      "rockchip/rk3588-evb1-v10.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: Enable HDMI sound on RK3588 EVB1"
+    },
+    {
+     "file": "rk35xx-1259-arm64-dts-rockchip-rk3588-evb1-dt-updates.patch (4/5)",
+     "files": [
+      "rockchip/rk3588-evb1-v10.dts"
+     ],
+     "status": {
+      "date": "2026-11-06",
+      "latest": {
+       "date": "2026-11-06",
+       "id": 1204568,
+       "url": "https://patchwork.kernel.org/series/1204568/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-06",
+       "match": "same",
+       "name": "arm64: dts: rockchip: Add DSI panel to RK3588 EVB1",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261106-rk3588-evb1-dt-updates-v1-4-bdbe16223589@collabora.com",
+       "version": 1
+      },
+      "series": "arm64: dts: rockchip: Enable more features on RK3588 EVB1",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: Add DSI panel to RK3588 EVB1",
+      "url": "https://lore.kernel.org/r/20261106-rk3588-evb1-dt-updates-v1-4-bdbe16223589@collabora.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: Add DSI panel to RK3588 EVB1"
+    },
+    {
+     "file": "rk35xx-1259-arm64-dts-rockchip-rk3588-evb1-dt-updates.patch (5/5)",
+     "files": [
+      "rockchip/rk3588-evb1-v10.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: Add Bluetooth to RK3588 EVB1"
+    },
+    {
+     "file": "rk35xx-1260-arm64-dts-rockchip-usb-c-dp-altmode-v1.patch (1/11)",
+     "files": [
+      "rockchip/rk3576-anbernic-rg-vita-pro.dts",
+      "rockchip/rk3576-armsom-cm5-io.dts",
+      "rockchip/rk3576-armsom-sige5.dts",
+      "rockchip/rk3588-lubancat-5io.dts",
+      "rockchip/rk3588-rock-5b-5bp-5t.dtsi",
+      "rockchip/rk3588s-indiedroid-nova.dts",
+      "rockchip/rk3588s-lubancat-4.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: Fix USB-C DP AltMode vdo"
+    },
+    {
+     "file": "rk35xx-1260-arm64-dts-rockchip-usb-c-dp-altmode-v1.patch (2/11)",
+     "files": [
+      "rockchip/rk3588-lubancat-5io.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: Fix USBDP ports for LubanCat 5IO board"
+    },
+    {
+     "file": "rk35xx-1260-arm64-dts-rockchip-usb-c-dp-altmode-v1.patch (3/11)",
+     "files": [
+      "rockchip/rk3588s-indiedroid-nova.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: Fix USBDP ports for Indiedroid Nova"
+    },
+    {
+     "file": "rk35xx-1260-arm64-dts-rockchip-usb-c-dp-altmode-v1.patch (4/11)",
+     "files": [
+      "rockchip/rk3588-evb1-v10.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: Add USB-C DP AltMode for RK3588 EVB1"
+    },
+    {
+     "file": "rk35xx-1260-arm64-dts-rockchip-usb-c-dp-altmode-v1.patch (5/11)",
+     "files": [
+      "rockchip/rk3588-rock-5b-5bp-5t.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: Add USB-C DP AltMode for ROCK 5B family"
+    },
+    {
+     "file": "rk35xx-1260-arm64-dts-rockchip-usb-c-dp-altmode-v1.patch (6/11)",
+     "files": [
+      "rockchip/rk3576-armsom-sige5.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: Add USB-C DP AltMode for ArmSom Sige5"
+    },
+    {
+     "file": "rk35xx-1260-arm64-dts-rockchip-usb-c-dp-altmode-v1.patch (7/11)",
+     "files": [
+      "rockchip/rk3588s-gameforce-ace.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: Add USB-C DP AltMode for Gameforce Ace"
+    },
+    {
+     "file": "rk35xx-1260-arm64-dts-rockchip-usb-c-dp-altmode-v1.patch (8/11)",
+     "files": [
+      "rockchip/rk3576-anbernic-rg-vita-pro.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: Add USB-C DP AltMode for RG-Vita-Pro"
+    },
+    {
+     "file": "rk35xx-1260-arm64-dts-rockchip-usb-c-dp-altmode-v1.patch (9/11)",
+     "files": [
+      "rockchip/rk3576-armsom-cm5-io.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: Add USB-C DP AltMode for CM5-IO"
+    },
+    {
+     "file": "rk35xx-1260-arm64-dts-rockchip-usb-c-dp-altmode-v1.patch (10/11)",
+     "files": [
+      "rockchip/rk3588-firefly-itx-3588j.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: Add USB-C DP AltMode for Firefly ITX 3588J"
+    },
+    {
+     "file": "rk35xx-1260-arm64-dts-rockchip-usb-c-dp-altmode-v1.patch (11/11)",
+     "files": [
+      "rockchip/rk3588-jaguar.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: Add USB-C DP AltMode for RK3588 Jaguar"
     },
     {
      "file": "rk35xx-panthor-1GHz.patch (1/11)",

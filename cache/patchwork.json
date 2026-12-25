@@ -1262,7 +1262,7 @@
   "hit": null
  },
  "131:": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "9bf3680d8a06b1902f1512d7c75410e7b36c4c01",
   "hit": null
  },
@@ -1336,26 +1336,26 @@
   }
  },
  "131:accel/rocket: add rk3576 npu (rknn) support": {
-  "asked": "2026-12-19",
-  "hash": "0ce81750451b6f30f681ed17a96acb6c7ae2b96f",
+  "asked": "2026-12-25",
+  "hash": "8085d0e15a8ae25181df6fb3aa138a9ea63c6978",
   "hit": {
    "date": "2026-11-24",
    "dts": null,
    "latest": {
-    "date": "2026-11-24",
-    "id": 1220202,
-    "url": "https://patchwork.kernel.org/series/1220202/",
-    "version": 18
+    "date": "2026-12-22",
+    "id": 1250928,
+    "url": "https://patchwork.kernel.org/series/1250928/",
+    "version": 19
    },
-   "match": "subject",
+   "match": "content",
    "now": {
-    "date": "2026-11-24",
+    "date": "2026-12-22",
     "dts": null,
     "match": "same",
     "name": "accel/rocket: add RK3576 NPU (RKNN) support",
     "state": "new",
-    "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
-    "version": 18
+    "url": "https://lore.kernel.org/r/19644a7d6b1f11f0012b357f27de168c117dc87c.1797916149.git.gahing@gahingwoo.com",
+    "version": 19
    },
    "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
    "state": "new",
@@ -1363,7 +1363,8 @@
    "url": "https://lore.kernel.org/r/c57db6883bb9c977f65d34569f1ed9cb5405bdda.1795478392.git.gahing@gahingwoo.com",
    "version": 18,
    "versions": [
-    18
+    18,
+    19
    ]
   }
  },
@@ -1845,34 +1846,34 @@
   }
  },
  "131:accel: rocket: derive dma width and core count from match data": {
-  "asked": "2026-12-19",
-  "hash": "502e98d69b1b88bec1bce7b8b6f52b4491790ec2",
+  "asked": "2026-12-25",
+  "hash": "f9a3a149e79b1e0392b7364c276d79baadb899c8",
   "hit": {
-   "date": "2026-12-17",
+   "date": "2026-12-22",
    "dts": null,
    "latest": {
-    "date": "2026-12-17",
-    "id": 1246088,
-    "url": "https://patchwork.kernel.org/series/1246088/",
-    "version": 8
+    "date": "2026-12-22",
+    "id": 1251343,
+    "url": "https://patchwork.kernel.org/series/1251343/",
+    "version": 13
    },
    "match": "subject",
    "now": {
-    "date": "2026-12-17",
+    "date": "2026-12-22",
     "dts": null,
     "match": "same",
     "name": "accel: rocket: Derive DMA width and core count from match data",
     "state": "new",
-    "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-    "version": 8
+    "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+    "version": 13
    },
-   "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+   "series": "RK3568 NPU support for the rocket accelerator (driver series)",
    "state": "new",
    "subject": "accel: rocket: Derive DMA width and core count from match data",
-   "url": "https://lore.kernel.org/r/20261217001735.3242899-7-midgy971@gmail.com",
-   "version": 8,
+   "url": "https://lore.kernel.org/r/20261222134433.120031-3-midgy971@gmail.com",
+   "version": 13,
    "versions": [
-    8
+    13
    ]
   }
  },
@@ -1941,34 +1942,34 @@
   }
  },
  "131:accel: rocket: keep gem buffer pages below 4 gib on 32-bit npu socs": {
-  "asked": "2026-12-19",
-  "hash": "31ab1943324d16227fbbaa2ca0f9b31c8ca1ebd2",
+  "asked": "2026-12-25",
+  "hash": "0b52ca3e13b3d297779738d559aaf09fdc9e888f",
   "hit": {
-   "date": "2026-12-17",
+   "date": "2026-12-22",
    "dts": null,
    "latest": {
-    "date": "2026-12-17",
-    "id": 1246088,
-    "url": "https://patchwork.kernel.org/series/1246088/",
-    "version": 8
+    "date": "2026-12-22",
+    "id": 1251343,
+    "url": "https://patchwork.kernel.org/series/1251343/",
+    "version": 13
    },
    "match": "subject",
    "now": {
-    "date": "2026-12-17",
+    "date": "2026-12-22",
     "dts": null,
     "match": "same",
     "name": "accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs",
     "state": "new",
-    "url": "https://lore.kernel.org/r/20261217001735.3242899-12-midgy971@gmail.com",
-    "version": 8
+    "url": "https://lore.kernel.org/r/20261222134433.120031-7-midgy971@gmail.com",
+    "version": 13
    },
-   "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+   "series": "RK3568 NPU support for the rocket accelerator (driver series)",
    "state": "new",
    "subject": "accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs",
-   "url": "https://lore.kernel.org/r/20261217001735.3242899-12-midgy971@gmail.com",
-   "version": 8,
+   "url": "https://lore.kernel.org/r/20261222134433.120031-7-midgy971@gmail.com",
+   "version": 13,
    "versions": [
-    8
+    13
    ]
   }
  },
@@ -2068,6 +2069,11 @@
    ]
   }
  },
+ "131:accel: rocket: scale the register command limit with the soc": {
+  "asked": "2026-12-25",
+  "hash": "d1cc47dbb3f207380b851e5fcaffa944af0520ee",
+  "hit": null
+ },
  "131:add better strength on sdcard and put back previous speed setting": {
   "asked": "2026-12-23",
   "hash": "cd361cbed3398bfeba090118aeb3549010f88119",
@@ -2109,8 +2115,8 @@
   "hit": null
  },
  "131:add pcie hack bus-scan-delay-ms": {
-  "asked": "2026-12-24",
-  "hash": "dee3e123c0ed9718354a9f48df7f6d6ced28e16a",
+  "asked": "2026-12-25",
+  "hash": "8add5bbc4b3e0b0ae69dec0a2050a1004f69aafb",
   "hit": null
  },
  "131:add possibility of disabling rk808-rtc": {
@@ -2149,8 +2155,8 @@
   "hit": null
  },
  "131:adding fan support for nanopc t6 & lts": {
-  "asked": "2026-12-24",
-  "hash": "562624b322bcbc2b6448246ee41ba0a045d1117e",
+  "asked": "2026-12-25",
+  "hash": "906d19e19be4391ece899f81e6bdc16e90ef50a8",
   "hit": null
  },
  "131:allows to change the way that buck1 and buck2 of rk808 pmic": {
@@ -2389,6 +2395,55 @@
    ]
   }
  },
+ "131:arm64: dts: rockchip: add dp sound support to rk3576 device tree": {
+  "asked": "2026-12-25",
+  "hash": "cffcd451b177ac27891a39b9c3e31e624c97d855",
+  "hit": null
+ },
+ "131:arm64: dts: rockchip: add dsi panel to rk3588 evb1": {
+  "asked": "2026-12-25",
+  "hash": "8bb9fa80d7d7503d42af6b479fa0c99f214804d3",
+  "hit": {
+   "date": "2026-11-06",
+   "dts": {
+    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588-evb1-v10.dts b/arch/arm64/boot/dts/rockchip/rk3588-evb1-v10.dts\nindex 6a95a8bb6fb8..327ca13b60f0 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588-evb1-v10.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3588-evb1-v10.dts\n@@ -204,6 +204,15 @@ vcc12v_dcin: regulator-vcc12v-dcin {\n \t\tregulator-max-microvolt = <12000000>;\n \t};\n \n+\tvcc3v3_lcd_mipi: regulator-vcc3v3-lcd-mipi {\n+\t\tcompatible = \"regulator-fixed\";\n+\t\tregulator-name = \"vcc3v3_lcd_mipi\";\n+\t\tregulator-boot-on;\n+\t\tenable-active-high;\n+\t\tgpio = <&gpio1 RK_PC4 GPIO_ACTIVE_HIGH>;\n+\t\tvin-supply = <&vcc_3v3_s0>;\n+\t};\n+\n \tvcc3v3_pcie30: regulator-vcc3v3-pcie30 {\n \t\tcompatible = \"regulator-fixed\";\n \t\tregulator-name = \"vcc3v3_pcie30\";\n@@ -338,6 +347,43 @@ &cpu_l3 {\n \tcpu-supply = <&vdd_cpu_lit_s0>;\n };\n \n+&dsi0 {\n+\t#address-cells = <1>;\n+\t#size-cells = <0>;\n+\tstatus = \"okay\";\n+\n+\tpanel@0 {\n+\t\tcompatible = \"wanchanglong,w552793baa\", \"raydium,rm67200\";\n+\t\treg = <0>;\n+\t\tbacklight = <&backlight>;\n+\t\tpinctrl-names = \"default\";\n+\t\tpinctrl-0 = <&lcd_rst_gpio>;\n+\t\tvdd-supply = <&vcc3v3_lcd_mipi>;\n+\t\tiovcc-supply = <&vcc3v3_lcd_mipi>;\n+\t\tvsp-supply = <&vcc5v0_sys>;\n+\t\tvsn-supply = <&vcc5v0_sys>;\n+\t\treset-gpios = <&gpio2 RK_PB4 GPIO_ACTIVE_LOW>;\n+\n+\t\tport {\n+\t\t\tmipi_panel_in: endpoint {\n+\t\t\t\tremote-endpoint = <&dsi0_out_panel>;\n+\t\t\t};\n+\t\t};\n+\t};\n+};\n+\n+&dsi0_in {\n+\tdsi0_in_vp3: endpoint {\n+\t\tremote-endpoint = <&vp3_out_dsi0>;\n+\t};\n+};\n+\n+&dsi0_out {\n+\tdsi0_out_panel: endpoint {\n+\t\tremote-endpoint = <&mipi_panel_in>;\n+\t};\n+};\n+\n &gmac0 {\n \tclock_in_out = \"output\";\n \tphy-handle = <&rgmii_phy>;\n@@ -495,6 +541,22 @@ hym8563: rtc@51 {\n \t};\n };\n \n+&i2c6 {\n+\tstatus = \"okay\";\n+\n+\tgt1x: touchscreen@14 {\n+\t\tcompatible = \"goodix,gt1158\";\n+\t\treg = <0x14>;\n+\t\tinterrupt-parent = <&gpio0>;\n+\t\tinterrupts = <RK_PD3 IRQ_TYPE_LEVEL_LOW>;\n+\t\tpinctrl-names = \"default\";\n+\t\tpinctrl-0 = <&touchscreen_pins>;\n+\t\treset-gpios = <&gpio0 RK_PD2 GPIO_ACTIVE_HIGH>;\n+\t\tAVDD28-supply = <&vcc3v3_lcd_mipi>;\n+\t\tVDDIO-supply = <&vcc3v3_lcd_mipi>;\n+\t};\n+};\n+\n &i2c7 {\n \tstatus = \"okay\";\n \n@@ -543,6 +605,10 @@ rgmii_phy: ethernet-phy@1 {\n \t};\n };\n \n+&mipidcphy0 {\n+\tstatus = \"okay\";\n+};\n+\n &pcie2x1l0 {\n \tpinctrl-names = \"default\";\n \tpinctrl-0 = <&pcie2_0_rst>, <&pcie2_0_wake>, <&pcie2_0_clkreq>, <&wifi_host_wake_irq>;\n@@ -664,6 +730,12 @@ hym8563_int: hym8563-int {\n \t\t};\n \t};\n \n+\tmipi_dsi {\n+\t\tlcd_rst_gpio: lcd-rst {\n+\t\t\trockchip,pins = <2 RK_PB4 RK_FUNC_GPIO &pcfg_pull_up>;\n+\t\t};\n+\t};\n+\n \tpcie2 {\n \t\tpcie2_0_rst: pcie2-0-rst {\n \t\t\trockchip,pins = <4 RK_PA5 RK_FUNC_GPIO &pcfg_pull_none>;\n@@ -692,6 +764,14 @@ vcc3v3_pcie30_en: vcc3v3-pcie30-en {\n \t\t};\n \t};\n \n+\ttouchscreen {\n+\t\ttouchscreen_pins: touchscreen-pins {\n+\t\t\trockchip,pins =\n+\t\t\t\t<0 RK_PD2 RK_FUNC_GPIO &pcfg_pull_up>,\n+\t\t\t\t<0 RK_PD3 RK_FUNC_GPIO &pcfg_pull_up>;\n+\t\t};\n+\t};\n+\n \tusb {\n \t\tvcc5v0_host_en: vcc5v0-host-en {\n \t\t\trockchip,pins = <4 RK_PB0 RK_FUNC_GPIO &pcfg_pull_none>;\n@@ -1534,3 +1614,13 @@ vp1_out_hdmi1: endpoint@ROCKCHIP_VOP2_EP_HDMI1 {\n \t\tremote-endpoint = <&hdmi1_in_vp1>;\n \t};\n };\n+\n+&vp3 {\n+\t#address-cells = <1>;\n+\t#size-cells = <0>;\n+\n+\tvp3_out_dsi0: endpoint@ROCKCHIP_VOP2_EP_MIPI0 {\n+\t\treg = <ROCKCHIP_VOP2_EP_MIPI0>;\n+\t\tremote-endpoint = <&dsi0_in_vp3>;\n+\t};\n+};\n",
+    "files": [
+     "arch/arm64/boot/dts/rockchip/rk3588-evb1-v10.dts"
+    ],
+    "new": []
+   },
+   "latest": {
+    "date": "2026-11-06",
+    "id": 1204568,
+    "url": "https://patchwork.kernel.org/series/1204568/",
+    "version": 1
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-06",
+    "dts": {
+     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588-evb1-v10.dts b/arch/arm64/boot/dts/rockchip/rk3588-evb1-v10.dts\nindex 6a95a8bb6fb8..327ca13b60f0 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588-evb1-v10.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3588-evb1-v10.dts\n@@ -204,6 +204,15 @@ vcc12v_dcin: regulator-vcc12v-dcin {\n \t\tregulator-max-microvolt = <12000000>;\n \t};\n \n+\tvcc3v3_lcd_mipi: regulator-vcc3v3-lcd-mipi {\n+\t\tcompatible = \"regulator-fixed\";\n+\t\tregulator-name = \"vcc3v3_lcd_mipi\";\n+\t\tregulator-boot-on;\n+\t\tenable-active-high;\n+\t\tgpio = <&gpio1 RK_PC4 GPIO_ACTIVE_HIGH>;\n+\t\tvin-supply = <&vcc_3v3_s0>;\n+\t};\n+\n \tvcc3v3_pcie30: regulator-vcc3v3-pcie30 {\n \t\tcompatible = \"regulator-fixed\";\n \t\tregulator-name = \"vcc3v3_pcie30\";\n@@ -338,6 +347,43 @@ &cpu_l3 {\n \tcpu-supply = <&vdd_cpu_lit_s0>;\n };\n \n+&dsi0 {\n+\t#address-cells = <1>;\n+\t#size-cells = <0>;\n+\tstatus = \"okay\";\n+\n+\tpanel@0 {\n+\t\tcompatible = \"wanchanglong,w552793baa\", \"raydium,rm67200\";\n+\t\treg = <0>;\n+\t\tbacklight = <&backlight>;\n+\t\tpinctrl-names = \"default\";\n+\t\tpinctrl-0 = <&lcd_rst_gpio>;\n+\t\tvdd-supply = <&vcc3v3_lcd_mipi>;\n+\t\tiovcc-supply = <&vcc3v3_lcd_mipi>;\n+\t\tvsp-supply = <&vcc5v0_sys>;\n+\t\tvsn-supply = <&vcc5v0_sys>;\n+\t\treset-gpios = <&gpio2 RK_PB4 GPIO_ACTIVE_LOW>;\n+\n+\t\tport {\n+\t\t\tmipi_panel_in: endpoint {\n+\t\t\t\tremote-endpoint = <&dsi0_out_panel>;\n+\t\t\t};\n+\t\t};\n+\t};\n+};\n+\n+&dsi0_in {\n+\tdsi0_in_vp3: endpoint {\n+\t\tremote-endpoint = <&vp3_out_dsi0>;\n+\t};\n+};\n+\n+&dsi0_out {\n+\tdsi0_out_panel: endpoint {\n+\t\tremote-endpoint = <&mipi_panel_in>;\n+\t};\n+};\n+\n &gmac0 {\n \tclock_in_out = \"output\";\n \tphy-handle = <&rgmii_phy>;\n@@ -495,6 +541,22 @@ hym8563: rtc@51 {\n \t};\n };\n \n+&i2c6 {\n+\tstatus = \"okay\";\n+\n+\tgt1x: touchscreen@14 {\n+\t\tcompatible = \"goodix,gt1158\";\n+\t\treg = <0x14>;\n+\t\tinterrupt-parent = <&gpio0>;\n+\t\tinterrupts = <RK_PD3 IRQ_TYPE_LEVEL_LOW>;\n+\t\tpinctrl-names = \"default\";\n+\t\tpinctrl-0 = <&touchscreen_pins>;\n+\t\treset-gpios = <&gpio0 RK_PD2 GPIO_ACTIVE_HIGH>;\n+\t\tAVDD28-supply = <&vcc3v3_lcd_mipi>;\n+\t\tVDDIO-supply = <&vcc3v3_lcd_mipi>;\n+\t};\n+};\n+\n &i2c7 {\n \tstatus = \"okay\";\n \n@@ -543,6 +605,10 @@ rgmii_phy: ethernet-phy@1 {\n \t};\n };\n \n+&mipidcphy0 {\n+\tstatus = \"okay\";\n+};\n+\n &pcie2x1l0 {\n \tpinctrl-names = \"default\";\n \tpinctrl-0 = <&pcie2_0_rst>, <&pcie2_0_wake>, <&pcie2_0_clkreq>, <&wifi_host_wake_irq>;\n@@ -664,6 +730,12 @@ hym8563_int: hym8563-int {\n \t\t};\n \t};\n \n+\tmipi_dsi {\n+\t\tlcd_rst_gpio: lcd-rst {\n+\t\t\trockchip,pins = <2 RK_PB4 RK_FUNC_GPIO &pcfg_pull_up>;\n+\t\t};\n+\t};\n+\n \tpcie2 {\n \t\tpcie2_0_rst: pcie2-0-rst {\n \t\t\trockchip,pins = <4 RK_PA5 RK_FUNC_GPIO &pcfg_pull_none>;\n@@ -692,6 +764,14 @@ vcc3v3_pcie30_en: vcc3v3-pcie30-en {\n \t\t};\n \t};\n \n+\ttouchscreen {\n+\t\ttouchscreen_pins: touchscreen-pins {\n+\t\t\trockchip,pins =\n+\t\t\t\t<0 RK_PD2 RK_FUNC_GPIO &pcfg_pull_up>,\n+\t\t\t\t<0 RK_PD3 RK_FUNC_GPIO &pcfg_pull_up>;\n+\t\t};\n+\t};\n+\n \tusb {\n \t\tvcc5v0_host_en: vcc5v0-host-en {\n \t\t\trockchip,pins = <4 RK_PB0 RK_FUNC_GPIO &pcfg_pull_none>;\n@@ -1534,3 +1614,13 @@ vp1_out_hdmi1: endpoint@ROCKCHIP_VOP2_EP_HDMI1 {\n \t\tremote-endpoint = <&hdmi1_in_vp1>;\n \t};\n };\n+\n+&vp3 {\n+\t#address-cells = <1>;\n+\t#size-cells = <0>;\n+\n+\tvp3_out_dsi0: endpoint@ROCKCHIP_VOP2_EP_MIPI0 {\n+\t\treg = <ROCKCHIP_VOP2_EP_MIPI0>;\n+\t\tremote-endpoint = <&dsi0_in_vp3>;\n+\t};\n+};\n",
+     "files": [
+      "arch/arm64/boot/dts/rockchip/rk3588-evb1-v10.dts"
+     ],
+     "new": []
+    },
+    "match": "same",
+    "name": "arm64: dts: rockchip: Add DSI panel to RK3588 EVB1",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261106-rk3588-evb1-dt-updates-v1-4-bdbe16223589@collabora.com",
+    "version": 1
+   },
+   "series": "arm64: dts: rockchip: Enable more features on RK3588 EVB1",
+   "state": "new",
+   "subject": "arm64: dts: rockchip: Add DSI panel to RK3588 EVB1",
+   "url": "https://lore.kernel.org/r/20261106-rk3588-evb1-dt-updates-v1-4-bdbe16223589@collabora.com",
+   "version": 1,
+   "versions": [
+    1
+   ]
+  }
+ },
  "131:arm64: dts: rockchip: add emmc cqe support for rk3588": {
   "asked": "2026-12-05",
   "hash": "bcd8b2eb2470eb6707092b4db3c33a627cea123e",
@@ -2475,6 +2530,50 @@
    "version": 1,
    "versions": [
     1
+   ]
+  }
+ },
+ "131:arm64: dts: rockchip: add hdmi rx audio on rk3588": {
+  "asked": "2026-12-25",
+  "hash": "ec0ba9656e8ae054d0bb2804786b930c68bc04c6",
+  "hit": {
+   "date": "2026-07-21",
+   "dts": {
+    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588-extra.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-extra.dtsi\nindex a264001..e0dce15 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588-extra.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3588-extra.dtsi\n@@ -23,6 +23,23 @@\n \t\t};\n \t};\n \n+\thdmi_receiver_sound: hdmi-receiver-sound {\n+\t\tcompatible = \"simple-audio-card\";\n+\t\tsimple-audio-card,format = \"i2s\";\n+\t\tsimple-audio-card,name = \"RK3588 HDMI-IN\";\n+\t\tsimple-audio-card,bitclock-master = <&hdmiin_codec>;\n+\t\tsimple-audio-card,frame-master = <&hdmiin_codec>;\n+\t\tstatus = \"disabled\";\n+\n+\t\thdmiin_codec: simple-audio-card,codec {\n+\t\t\tsound-dai = <&hdmi_receiver 0>;\n+\t\t};\n+\n+\t\tsimple-audio-card,cpu {\n+\t\t\tsound-dai = <&i2s7_8ch>;\n+\t\t};\n+\t};\n+\n \treserved-memory {\n \t\t#address-cells = <2>;\n \t\t#size-cells = <2>;\n@@ -338,6 +355,7 @@\n \t\treset-names = \"axi\", \"apb\", \"ref\", \"biu\";\n \t\trockchip,grf = <&sys_grf>;\n \t\trockchip,vo1-grf = <&vo1_grf>;\n+\t\t#sound-dai-cells = <1>;\n \t\tstatus = \"disabled\";\n \t};\n \n",
+    "files": [
+     "arch/arm64/boot/dts/rockchip/rk3588-extra.dtsi"
+    ],
+    "new": []
+   },
+   "latest": {
+    "date": "2026-07-21",
+    "id": 1131353,
+    "url": "https://patchwork.kernel.org/series/1131353/",
+    "version": 4
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-07-21",
+    "dts": {
+     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588-extra.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-extra.dtsi\nindex a264001..e0dce15 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588-extra.dtsi\n+++ b/arch/arm64/boot/dts/rockchip/rk3588-extra.dtsi\n@@ -23,6 +23,23 @@\n \t\t};\n \t};\n \n+\thdmi_receiver_sound: hdmi-receiver-sound {\n+\t\tcompatible = \"simple-audio-card\";\n+\t\tsimple-audio-card,format = \"i2s\";\n+\t\tsimple-audio-card,name = \"RK3588 HDMI-IN\";\n+\t\tsimple-audio-card,bitclock-master = <&hdmiin_codec>;\n+\t\tsimple-audio-card,frame-master = <&hdmiin_codec>;\n+\t\tstatus = \"disabled\";\n+\n+\t\thdmiin_codec: simple-audio-card,codec {\n+\t\t\tsound-dai = <&hdmi_receiver 0>;\n+\t\t};\n+\n+\t\tsimple-audio-card,cpu {\n+\t\t\tsound-dai = <&i2s7_8ch>;\n+\t\t};\n+\t};\n+\n \treserved-memory {\n \t\t#address-cells = <2>;\n \t\t#size-cells = <2>;\n@@ -338,6 +355,7 @@\n \t\treset-names = \"axi\", \"apb\", \"ref\", \"biu\";\n \t\trockchip,grf = <&sys_grf>;\n \t\trockchip,vo1-grf = <&vo1_grf>;\n+\t\t#sound-dai-cells = <1>;\n \t\tstatus = \"disabled\";\n \t};\n \n",
+     "files": [
+      "arch/arm64/boot/dts/rockchip/rk3588-extra.dtsi"
+     ],
+     "new": []
+    },
+    "match": "same",
+    "name": "arm64: dts: rockchip: add HDMI RX audio on RK3588",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20260721064115.64809-4-royalnet026@gmail.com",
+    "version": 4
+   },
+   "series": "media: synopsys: hdmirx: add HDMI audio capture support",
+   "state": "new",
+   "subject": "arm64: dts: rockchip: add HDMI RX audio on RK3588",
+   "url": "https://lore.kernel.org/r/20260721064115.64809-4-royalnet026@gmail.com",
+   "version": 4,
+   "versions": [
+    4
    ]
   }
  },
@@ -2572,6 +2671,11 @@
     3
    ]
   }
+ },
+ "131:arm64: dts: rockchip: add khadas mcu and fan control to khadas edge 2": {
+  "asked": "2026-12-25",
+  "hash": "35e5317c2e5df8929fe5b44dce9eaf1bc4950de7",
+  "hit": null
  },
  "131:arm64: dts: rockchip: add led aliases for nanopi rk3528 boards": {
   "asked": "2026-12-21",
@@ -3343,6 +3447,94 @@
    ]
   }
  },
+ "131:arm64: dts: rockchip: add usb-c dp altmode support to lubancat 4": {
+  "asked": "2026-12-25",
+  "hash": "081b1081361f47bc8b97663ee8d07bb22ceba407",
+  "hit": {
+   "date": "2026-11-10",
+   "dts": {
+    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts b/arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts\nindex a94aaddb2..6c5a942df 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts\n@@ -323,6 +323,13 @@ usb_con: connector {\n \t\t\tsource-pdos =\n \t\t\t\t<PDO_FIXED(5000, 2000, PDO_FIXED_USB_COMM)>;\n \n+\t\t\taltmodes {\n+\t\t\t\tdisplayport {\n+\t\t\t\t\tsvid = /bits/ 16 <0xff01>;\n+\t\t\t\t\tvdo = <0xffffffff>;\n+\t\t\t\t};\n+\t\t\t};\n+\n \t\t\tports {\n \t\t\t\t#address-cells = <1>;\n \t\t\t\t#size-cells = <0>;\n@@ -342,6 +349,14 @@ usbc0_ss: endpoint {\n \t\t\t\t\t\tremote-endpoint = <&usbdp_phy0_ss_out>;\n \t\t\t\t\t};\n \t\t\t\t};\n+\n+\t\t\t\tport@2 {\n+\t\t\t\t\treg = <2>;\n+\n+\t\t\t\t\tusbc0_sbu: endpoint {\n+\t\t\t\t\t\tremote-endpoint = <&usbdp_phy0_dp_out>;\n+\t\t\t\t\t};\n+\t\t\t\t};\n \t\t\t};\n \t\t};\n \t};\n@@ -857,6 +872,9 @@ &usb_host2_xhci {\n \n &usbdp_phy0 {\n \torientation-switch;\n+\tmode-switch;\n+\tsbu1-dc-gpios = <&gpio4 RK_PB3 GPIO_ACTIVE_HIGH>;\n+\tsbu2-dc-gpios = <&gpio4 RK_PB4 GPIO_ACTIVE_HIGH>;\n \tstatus = \"okay\";\n \n \tports {\n@@ -878,6 +896,22 @@ usbdp_phy0_ss_in: endpoint {\n \t\t\t\tremote-endpoint = <&usb_host0_xhci_ss>;\n \t\t\t};\n \t\t};\n+\n+\t\tport@2 {\n+\t\t\treg = <2>;\n+\n+\t\t\tusbdp_phy0_dp_in: endpoint {\n+\t\t\t\tremote-endpoint = <&dp0_out_con>;\n+\t\t\t};\n+\t\t};\n+\n+\t\tport@3 {\n+\t\t\treg = <3>;\n+\n+\t\t\tusbdp_phy0_dp_out: endpoint {\n+\t\t\t\tremote-endpoint = <&usbc0_sbu>;\n+\t\t\t};\n+\t\t};\n \t};\n };\n \n@@ -895,3 +929,26 @@ vp0_out_hdmi0: endpoint@ROCKCHIP_VOP2_EP_HDMI0 {\n \t\tremote-endpoint = <&hdmi0_in_vp0>;\n \t};\n };\n+\n+&dp0 {\n+\tstatus = \"okay\";\n+};\n+\n+&dp0_in {\n+\tdp0_in_vp1: endpoint {\n+\t\tremote-endpoint = <&vp1_out_dp0>;\n+\t};\n+};\n+\n+&dp0_out {\n+\tdp0_out_con: endpoint {\n+\t\tremote-endpoint = <&usbdp_phy0_dp_in>;\n+\t};\n+};\n+\n+&vp1 {\n+\tvp1_out_dp0: endpoint@a {\n+\t\treg = <ROCKCHIP_VOP2_EP_DP0>;\n+\t\tremote-endpoint = <&dp0_in_vp1>;\n+\t};\n+};\n",
+    "files": [
+     "arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts"
+    ],
+    "new": []
+   },
+   "latest": {
+    "date": "2026-11-10",
+    "id": 1207576,
+    "url": "https://patchwork.kernel.org/series/1207576/",
+    "version": 1
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-10",
+    "dts": {
+     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts b/arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts\nindex a94aaddb2..6c5a942df 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts\n@@ -323,6 +323,13 @@ usb_con: connector {\n \t\t\tsource-pdos =\n \t\t\t\t<PDO_FIXED(5000, 2000, PDO_FIXED_USB_COMM)>;\n \n+\t\t\taltmodes {\n+\t\t\t\tdisplayport {\n+\t\t\t\t\tsvid = /bits/ 16 <0xff01>;\n+\t\t\t\t\tvdo = <0xffffffff>;\n+\t\t\t\t};\n+\t\t\t};\n+\n \t\t\tports {\n \t\t\t\t#address-cells = <1>;\n \t\t\t\t#size-cells = <0>;\n@@ -342,6 +349,14 @@ usbc0_ss: endpoint {\n \t\t\t\t\t\tremote-endpoint = <&usbdp_phy0_ss_out>;\n \t\t\t\t\t};\n \t\t\t\t};\n+\n+\t\t\t\tport@2 {\n+\t\t\t\t\treg = <2>;\n+\n+\t\t\t\t\tusbc0_sbu: endpoint {\n+\t\t\t\t\t\tremote-endpoint = <&usbdp_phy0_dp_out>;\n+\t\t\t\t\t};\n+\t\t\t\t};\n \t\t\t};\n \t\t};\n \t};\n@@ -857,6 +872,9 @@ &usb_host2_xhci {\n \n &usbdp_phy0 {\n \torientation-switch;\n+\tmode-switch;\n+\tsbu1-dc-gpios = <&gpio4 RK_PB3 GPIO_ACTIVE_HIGH>;\n+\tsbu2-dc-gpios = <&gpio4 RK_PB4 GPIO_ACTIVE_HIGH>;\n \tstatus = \"okay\";\n \n \tports {\n@@ -878,6 +896,22 @@ usbdp_phy0_ss_in: endpoint {\n \t\t\t\tremote-endpoint = <&usb_host0_xhci_ss>;\n \t\t\t};\n \t\t};\n+\n+\t\tport@2 {\n+\t\t\treg = <2>;\n+\n+\t\t\tusbdp_phy0_dp_in: endpoint {\n+\t\t\t\tremote-endpoint = <&dp0_out_con>;\n+\t\t\t};\n+\t\t};\n+\n+\t\tport@3 {\n+\t\t\treg = <3>;\n+\n+\t\t\tusbdp_phy0_dp_out: endpoint {\n+\t\t\t\tremote-endpoint = <&usbc0_sbu>;\n+\t\t\t};\n+\t\t};\n \t};\n };\n \n@@ -895,3 +929,26 @@ vp0_out_hdmi0: endpoint@ROCKCHIP_VOP2_EP_HDMI0 {\n \t\tremote-endpoint = <&hdmi0_in_vp0>;\n \t};\n };\n+\n+&dp0 {\n+\tstatus = \"okay\";\n+};\n+\n+&dp0_in {\n+\tdp0_in_vp1: endpoint {\n+\t\tremote-endpoint = <&vp1_out_dp0>;\n+\t};\n+};\n+\n+&dp0_out {\n+\tdp0_out_con: endpoint {\n+\t\tremote-endpoint = <&usbdp_phy0_dp_in>;\n+\t};\n+};\n+\n+&vp1 {\n+\tvp1_out_dp0: endpoint@a {\n+\t\treg = <ROCKCHIP_VOP2_EP_DP0>;\n+\t\tremote-endpoint = <&dp0_in_vp1>;\n+\t};\n+};\n",
+     "files": [
+      "arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts"
+     ],
+     "new": []
+    },
+    "match": "same",
+    "name": "arm64: dts: rockchip: add USB-C DP altmode support to LubanCat 4",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261110193028.512456-3-cyan2254650260@gmail.com",
+    "version": 1
+   },
+   "series": "arm64: dts: rockchip: add USB-C PD and DP altmode to LubanCat 4",
+   "state": "new",
+   "subject": "arm64: dts: rockchip: add USB-C DP altmode support to LubanCat 4",
+   "url": "https://lore.kernel.org/r/20261110193028.512456-3-cyan2254650260@gmail.com",
+   "version": 1,
+   "versions": [
+    1
+   ]
+  }
+ },
+ "131:arm64: dts: rockchip: add usb-c pd support to lubancat 4": {
+  "asked": "2026-12-25",
+  "hash": "7f3fccdc5e4ace82c0a4cec13e94faa35514bd79",
+  "hit": {
+   "date": "2026-11-10",
+   "dts": {
+    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts b/arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts\nindex 0d28c6165..a94aaddb2 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts\n@@ -8,9 +8,11 @@\n /dts-v1/;\n \n #include <dt-bindings/gpio/gpio.h>\n+#include <dt-bindings/interrupt-controller/irq.h>\n #include <dt-bindings/leds/common.h>\n #include <dt-bindings/pinctrl/rockchip.h>\n #include <dt-bindings/soc/rockchip,vop2.h>\n+#include <dt-bindings/usb/pd.h>\n #include \"rk3588s.dtsi\"\n \n / {\n@@ -116,6 +118,18 @@ vcc5v0_usb30_host: regulator-vcc5v0-usb30-host {\n \t\tvin-supply = <&vcc5v0_sys>;\n \t};\n \n+\tvbus5v0_typec: regulator-vbus5v0-typec {\n+\t\tcompatible = \"regulator-fixed\";\n+\t\tregulator-name = \"vbus5v0_typec\";\n+\t\tregulator-min-microvolt = <5000000>;\n+\t\tregulator-max-microvolt = <5000000>;\n+\t\tenable-active-high;\n+\t\tgpio = <&gpio1 RK_PC1 GPIO_ACTIVE_HIGH>;\n+\t\tpinctrl-names = \"default\";\n+\t\tpinctrl-0 = <&typec_vbus_en>;\n+\t\tvin-supply = <&vcc5v0_sys>;\n+\t};\n+\n \tfan: pwm-fan {\n \t\tcompatible = \"pwm-fan\";\n \t\tcooling-levels = <0 100 150 200 255>;\n@@ -286,6 +300,51 @@ regulator-state-mem {\n \t\t\tregulator-off-in-suspend;\n \t\t};\n \t};\n+\n+\tusbc0: usb-typec@22 {\n+\t\tcompatible = \"fcs,fusb302\";\n+\t\treg = <0x22>;\n+\t\tinterrupt-parent = <&gpio0>;\n+\t\tinterrupts = <RK_PC6 IRQ_TYPE_LEVEL_LOW>;\n+\t\tpinctrl-names = \"default\";\n+\t\tpinctrl-0 = <&fusb302_int>;\n+\t\tvbus-supply = <&vbus5v0_typec>;\n+\t\tstatus = \"okay\";\n+\n+\t\tusb_con: connector {\n+\t\t\tcompatible = \"usb-c-connector\";\n+\t\t\tlabel = \"USB-C\";\n+\t\t\tdata-role = \"dual\";\n+\t\t\tpower-role = \"dual\";\n+\t\t\ttry-power-role = \"source\";\n+\t\t\top-sink-microwatt = <1000000>;\n+\t\t\tsink-pdos =\n+\t\t\t\t<PDO_FIXED(5000, 1000, PDO_FIXED_USB_COMM)>;\n+\t\t\tsource-pdos =\n+\t\t\t\t<PDO_FIXED(5000, 2000, PDO_FIXED_USB_COMM)>;\n+\n+\t\t\tports {\n+\t\t\t\t#address-cells = <1>;\n+\t\t\t\t#size-cells = <0>;\n+\n+\t\t\t\tport@0 {\n+\t\t\t\t\treg = <0>;\n+\n+\t\t\t\t\tusbc0_hs: endpoint {\n+\t\t\t\t\t\tremote-endpoint = <&usb_host0_xhci_hs>;\n+\t\t\t\t\t};\n+\t\t\t\t};\n+\n+\t\t\t\tport@1 {\n+\t\t\t\t\treg = <1>;\n+\n+\t\t\t\t\tusbc0_ss: endpoint {\n+\t\t\t\t\t\tremote-endpoint = <&usbdp_phy0_ss_out>;\n+\t\t\t\t\t};\n+\t\t\t\t};\n+\t\t\t};\n+\t\t};\n+\t};\n };\n \n &mdio1 {\n@@ -346,6 +405,16 @@ usb30_host_pwr_en: usb30-host-pwr-en {\n \t\t\trockchip,pins = <1 RK_PC4 RK_FUNC_GPIO &pcfg_pull_none>;\n \t\t};\n \t};\n+\n+\tusb-typec {\n+\t\tfusb302_int: fusb302-int {\n+\t\t\trockchip,pins = <0 RK_PC6 RK_FUNC_GPIO &pcfg_pull_up>;\n+\t\t};\n+\n+\t\ttypec_vbus_en: typec-vbus-en {\n+\t\t\trockchip,pins = <1 RK_PC1 RK_FUNC_GPIO &pcfg_pull_none>;\n+\t\t};\n+\t};\n };\n \n &pwm0 {\n@@ -748,8 +817,30 @@ &usb_host0_ohci {\n };\n \n &usb_host0_xhci {\n-\tdr_mode = \"host\";\n+\tdr_mode = \"otg\";\n+\tusb-role-switch;\n \tstatus = \"okay\";\n+\n+\tports {\n+\t\t#address-cells = <1>;\n+\t\t#size-cells = <0>;\n+\n+\t\tport@0 {\n+\t\t\treg = <0>;\n+\n+\t\t\tusb_host0_xhci_hs: endpoint {\n+\t\t\t\tremote-endpoint = <&usbc0_hs>;\n+\t\t\t};\n+\t\t};\n+\n+\t\tport@1 {\n+\t\t\treg = <1>;\n+\n+\t\t\tusb_host0_xhci_ss: endpoint {\n+\t\t\t\tremote-endpoint = <&usbdp_phy0_ss_in>;\n+\t\t\t};\n+\t\t};\n+\t};\n };\n \n &usb_host1_ehci {\n@@ -765,7 +856,29 @@ &usb_host2_xhci {\n };\n \n &usbdp_phy0 {\n+\torientation-switch;\n \tstatus = \"okay\";\n+\n+\tports {\n+\t\t#address-cells = <1>;\n+\t\t#size-cells = <0>;\n+\n+\t\tport@0 {\n+\t\t\treg = <0>;\n+\n+\t\t\tusbdp_phy0_ss_out: endpoint {\n+\t\t\t\tremote-endpoint = <&usbc0_ss>;\n+\t\t\t};\n+\t\t};\n+\n+\t\tport@1 {\n+\t\t\treg = <1>;\n+\n+\t\t\tusbdp_phy0_ss_in: endpoint {\n+\t\t\t\tremote-endpoint = <&usb_host0_xhci_ss>;\n+\t\t\t};\n+\t\t};\n+\t};\n };\n \n &vop {\n",
+    "files": [
+     "arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts"
+    ],
+    "new": []
+   },
+   "latest": {
+    "date": "2026-11-10",
+    "id": 1207576,
+    "url": "https://patchwork.kernel.org/series/1207576/",
+    "version": 1
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-10",
+    "dts": {
+     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts b/arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts\nindex 0d28c6165..a94aaddb2 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts\n@@ -8,9 +8,11 @@\n /dts-v1/;\n \n #include <dt-bindings/gpio/gpio.h>\n+#include <dt-bindings/interrupt-controller/irq.h>\n #include <dt-bindings/leds/common.h>\n #include <dt-bindings/pinctrl/rockchip.h>\n #include <dt-bindings/soc/rockchip,vop2.h>\n+#include <dt-bindings/usb/pd.h>\n #include \"rk3588s.dtsi\"\n \n / {\n@@ -116,6 +118,18 @@ vcc5v0_usb30_host: regulator-vcc5v0-usb30-host {\n \t\tvin-supply = <&vcc5v0_sys>;\n \t};\n \n+\tvbus5v0_typec: regulator-vbus5v0-typec {\n+\t\tcompatible = \"regulator-fixed\";\n+\t\tregulator-name = \"vbus5v0_typec\";\n+\t\tregulator-min-microvolt = <5000000>;\n+\t\tregulator-max-microvolt = <5000000>;\n+\t\tenable-active-high;\n+\t\tgpio = <&gpio1 RK_PC1 GPIO_ACTIVE_HIGH>;\n+\t\tpinctrl-names = \"default\";\n+\t\tpinctrl-0 = <&typec_vbus_en>;\n+\t\tvin-supply = <&vcc5v0_sys>;\n+\t};\n+\n \tfan: pwm-fan {\n \t\tcompatible = \"pwm-fan\";\n \t\tcooling-levels = <0 100 150 200 255>;\n@@ -286,6 +300,51 @@ regulator-state-mem {\n \t\t\tregulator-off-in-suspend;\n \t\t};\n \t};\n+\n+\tusbc0: usb-typec@22 {\n+\t\tcompatible = \"fcs,fusb302\";\n+\t\treg = <0x22>;\n+\t\tinterrupt-parent = <&gpio0>;\n+\t\tinterrupts = <RK_PC6 IRQ_TYPE_LEVEL_LOW>;\n+\t\tpinctrl-names = \"default\";\n+\t\tpinctrl-0 = <&fusb302_int>;\n+\t\tvbus-supply = <&vbus5v0_typec>;\n+\t\tstatus = \"okay\";\n+\n+\t\tusb_con: connector {\n+\t\t\tcompatible = \"usb-c-connector\";\n+\t\t\tlabel = \"USB-C\";\n+\t\t\tdata-role = \"dual\";\n+\t\t\tpower-role = \"dual\";\n+\t\t\ttry-power-role = \"source\";\n+\t\t\top-sink-microwatt = <1000000>;\n+\t\t\tsink-pdos =\n+\t\t\t\t<PDO_FIXED(5000, 1000, PDO_FIXED_USB_COMM)>;\n+\t\t\tsource-pdos =\n+\t\t\t\t<PDO_FIXED(5000, 2000, PDO_FIXED_USB_COMM)>;\n+\n+\t\t\tports {\n+\t\t\t\t#address-cells = <1>;\n+\t\t\t\t#size-cells = <0>;\n+\n+\t\t\t\tport@0 {\n+\t\t\t\t\treg = <0>;\n+\n+\t\t\t\t\tusbc0_hs: endpoint {\n+\t\t\t\t\t\tremote-endpoint = <&usb_host0_xhci_hs>;\n+\t\t\t\t\t};\n+\t\t\t\t};\n+\n+\t\t\t\tport@1 {\n+\t\t\t\t\treg = <1>;\n+\n+\t\t\t\t\tusbc0_ss: endpoint {\n+\t\t\t\t\t\tremote-endpoint = <&usbdp_phy0_ss_out>;\n+\t\t\t\t\t};\n+\t\t\t\t};\n+\t\t\t};\n+\t\t};\n+\t};\n };\n \n &mdio1 {\n@@ -346,6 +405,16 @@ usb30_host_pwr_en: usb30-host-pwr-en {\n \t\t\trockchip,pins = <1 RK_PC4 RK_FUNC_GPIO &pcfg_pull_none>;\n \t\t};\n \t};\n+\n+\tusb-typec {\n+\t\tfusb302_int: fusb302-int {\n+\t\t\trockchip,pins = <0 RK_PC6 RK_FUNC_GPIO &pcfg_pull_up>;\n+\t\t};\n+\n+\t\ttypec_vbus_en: typec-vbus-en {\n+\t\t\trockchip,pins = <1 RK_PC1 RK_FUNC_GPIO &pcfg_pull_none>;\n+\t\t};\n+\t};\n };\n \n &pwm0 {\n@@ -748,8 +817,30 @@ &usb_host0_ohci {\n };\n \n &usb_host0_xhci {\n-\tdr_mode = \"host\";\n+\tdr_mode = \"otg\";\n+\tusb-role-switch;\n \tstatus = \"okay\";\n+\n+\tports {\n+\t\t#address-cells = <1>;\n+\t\t#size-cells = <0>;\n+\n+\t\tport@0 {\n+\t\t\treg = <0>;\n+\n+\t\t\tusb_host0_xhci_hs: endpoint {\n+\t\t\t\tremote-endpoint = <&usbc0_hs>;\n+\t\t\t};\n+\t\t};\n+\n+\t\tport@1 {\n+\t\t\treg = <1>;\n+\n+\t\t\tusb_host0_xhci_ss: endpoint {\n+\t\t\t\tremote-endpoint = <&usbdp_phy0_ss_in>;\n+\t\t\t};\n+\t\t};\n+\t};\n };\n \n &usb_host1_ehci {\n@@ -765,7 +856,29 @@ &usb_host2_xhci {\n };\n \n &usbdp_phy0 {\n+\torientation-switch;\n \tstatus = \"okay\";\n+\n+\tports {\n+\t\t#address-cells = <1>;\n+\t\t#size-cells = <0>;\n+\n+\t\tport@0 {\n+\t\t\treg = <0>;\n+\n+\t\t\tusbdp_phy0_ss_out: endpoint {\n+\t\t\t\tremote-endpoint = <&usbc0_ss>;\n+\t\t\t};\n+\t\t};\n+\n+\t\tport@1 {\n+\t\t\treg = <1>;\n+\n+\t\t\tusbdp_phy0_ss_in: endpoint {\n+\t\t\t\tremote-endpoint = <&usb_host0_xhci_ss>;\n+\t\t\t};\n+\t\t};\n+\t};\n };\n \n &vop {\n",
+     "files": [
+      "arch/arm64/boot/dts/rockchip/rk3588s-lubancat-4.dts"
+     ],
+     "new": []
+    },
+    "match": "same",
+    "name": "arm64: dts: rockchip: add USB-C PD support to LubanCat 4",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261110193028.512456-2-cyan2254650260@gmail.com",
+    "version": 1
+   },
+   "series": "arm64: dts: rockchip: add USB-C PD and DP altmode to LubanCat 4",
+   "state": "new",
+   "subject": "arm64: dts: rockchip: add USB-C PD support to LubanCat 4",
+   "url": "https://lore.kernel.org/r/20261110193028.512456-2-cyan2254650260@gmail.com",
+   "version": 1,
+   "versions": [
+    1
+   ]
+  }
+ },
  "131:arm64: dts: rockchip: add usb-c to khadas edge 2": {
   "asked": "2026-12-23",
   "hash": "21442f388a533ca46429cacbadef27a3eca32e37",
@@ -3490,6 +3682,11 @@
    ]
   }
  },
+ "131:arm64: dts: rockchip: armsom-sige7: emmc hs400 with enhanced strobe": {
+  "asked": "2026-12-25",
+  "hash": "eaf031957f00472c5120a660bc709232bd5f418c",
+  "hit": null
+ },
  "131:arm64: dts: rockchip: cap spi nor frequency on rock pi 4a": {
   "asked": "2026-12-02",
   "hash": "3f2eca220bd06e2844fd7db1734577f50615c8d5",
@@ -3551,8 +3748,8 @@
   }
  },
  "131:arm64: dts: rockchip: complete nanopi m5 board description": {
-  "asked": "2026-12-23",
-  "hash": "f9acdcb9e66833959e5a6ac5d86873bbe396c09e",
+  "asked": "2026-12-25",
+  "hash": "f120fe7e7a397ba607723f5aaf4931b19e596731",
   "hit": null
  },
  "131:arm64: dts: rockchip: complete nanopi m5 board description (6.18)": {
@@ -3842,10 +4039,59 @@
   "hash": "46697fbfc48e37b1f083e1190c9d47cde389ed9b",
   "hit": null
  },
+ "131:arm64: dts: rockchip: enable hdmi audio for hdmi0/1 on cm3588": {
+  "asked": "2026-12-25",
+  "hash": "bb402c34c51fc515d286b4bac757fb2b45892d1a",
+  "hit": null
+ },
  "131:arm64: dts: rockchip: enable hdmi audio on h96 max v58": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "00ff0616d4f954f710dc7055b320e50fc98afb00",
   "hit": null
+ },
+ "131:arm64: dts: rockchip: enable hdmi rx audio capture on orange pi 5 plus": {
+  "asked": "2026-12-25",
+  "hash": "44caba1f1fa2223991ae5de9087e6cf89ba0225c",
+  "hit": {
+   "date": "2026-07-21",
+   "dts": {
+    "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts b/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts\nindex 9950d11..9f9a303 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts\n@@ -171,6 +171,10 @@\n \tstatus = \"okay\";\n };\n \n+&hdmi_receiver_sound {\n+\tstatus = \"okay\";\n+};\n+\n &hdptxphy0 {\n \tstatus = \"okay\";\n };\n@@ -247,6 +251,10 @@\n \tstatus = \"okay\";\n };\n \n+&i2s7_8ch {\n+\tstatus = \"okay\";\n+};\n+\n &led_blue_gpio {\n \tgpios = <&gpio3 RK_PA6 GPIO_ACTIVE_HIGH>;\n \tstatus = \"okay\";\n",
+    "files": [
+     "arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts"
+    ],
+    "new": []
+   },
+   "latest": {
+    "date": "2026-07-21",
+    "id": 1131353,
+    "url": "https://patchwork.kernel.org/series/1131353/",
+    "version": 4
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-07-21",
+    "dts": {
+     "diff": "diff --git a/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts b/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts\nindex 9950d11..9f9a303 100644\n--- a/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts\n+++ b/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts\n@@ -171,6 +171,10 @@\n \tstatus = \"okay\";\n };\n \n+&hdmi_receiver_sound {\n+\tstatus = \"okay\";\n+};\n+\n &hdptxphy0 {\n \tstatus = \"okay\";\n };\n@@ -247,6 +251,10 @@\n \tstatus = \"okay\";\n };\n \n+&i2s7_8ch {\n+\tstatus = \"okay\";\n+};\n+\n &led_blue_gpio {\n \tgpios = <&gpio3 RK_PA6 GPIO_ACTIVE_HIGH>;\n \tstatus = \"okay\";\n",
+     "files": [
+      "arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts"
+     ],
+     "new": []
+    },
+    "match": "same",
+    "name": "arm64: dts: rockchip: enable HDMI RX audio capture on Orange Pi 5 Plus",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20260721064115.64809-5-royalnet026@gmail.com",
+    "version": 4
+   },
+   "series": "media: synopsys: hdmirx: add HDMI audio capture support",
+   "state": "new",
+   "subject": "arm64: dts: rockchip: enable HDMI RX audio capture on Orange Pi 5 Plus",
+   "url": "https://lore.kernel.org/r/20260721064115.64809-5-royalnet026@gmail.com",
+   "version": 4,
+   "versions": [
+    4
+   ]
+  }
  },
  "131:arm64: dts: rockchip: enable hdmi sound on friendlyelec nanopi m5": {
   "asked": "2026-12-05",
@@ -4073,8 +4319,8 @@
   }
  },
  "131:arm64: dts: rockchip: enable pcie on nanopi zero2": {
-  "asked": "2026-12-23",
-  "hash": "0972b1a49b5b4edb5f6bcc9c2beda0cabd765988",
+  "asked": "2026-12-25",
+  "hash": "4ad52aca5ff206591eaf424d934ae7b689d834a3",
   "hit": null
  },
  "131:arm64: dts: rockchip: enable sd uhs-i modes on rock pi 4": {
@@ -4772,8 +5018,8 @@
   "hit": null
  },
  "131:arm64: dts: rockchip: helios64: add the battery charger": {
-  "asked": "2026-12-23",
-  "hash": "41b7be688a1d0dd02ba239a0c6cf65183af96362",
+  "asked": "2026-12-25",
+  "hash": "2f19662c12c12861ced85549ae37a709474d2e47",
   "hit": null
  },
  "131:arm64: dts: rockchip: helios64: add the buzzer": {
@@ -4782,13 +5028,13 @@
   "hit": null
  },
  "131:arm64: dts: rockchip: helios64: add the front panel leds": {
-  "asked": "2026-12-23",
-  "hash": "0abcd0709806508e06e36dee3083270d5d89858e",
+  "asked": "2026-12-25",
+  "hash": "a8815e3b6ba2aa51f3626715c75e0ba5bbe0fe15",
   "hit": null
  },
  "131:arm64: dts: rockchip: helios64: add the pca9655 gpio expander": {
-  "asked": "2026-12-23",
-  "hash": "2561811b21a00373e7e78ae944975ad47eafe056",
+  "asked": "2026-12-25",
+  "hash": "ad1a565fb8586f622421a727965cb9989e364985",
   "hit": null
  },
  "131:arm64: dts: rockchip: helios64: add the power led on pwm3": {
@@ -4896,8 +5142,8 @@
   "hit": null
  },
  "131:arm64: dts: rockchip: helios64: fan cooling cells": {
-  "asked": "2026-12-23",
-  "hash": "d312272b989dbdbea923317ad549f23925bf07d7",
+  "asked": "2026-12-25",
+  "hash": "5e30eb1459578da9df3d4cf4e809df20cfc06e71",
   "hit": null
  },
  "131:arm64: dts: rockchip: helios64: keep all cpu opps": {
@@ -4911,8 +5157,8 @@
   "hit": null
  },
  "131:arm64: dts: rockchip: helios64: name the fans after their headers": {
-  "asked": "2026-12-23",
-  "hash": "fd89d607d9f1b8b6f428c877adbb2bdb356dbfd0",
+  "asked": "2026-12-25",
+  "hash": "be8a88455917e1e7ad24130e3a83162ad7843116",
   "hit": null
  },
  "131:arm64: dts: rockchip: helios64: name the unused rk808 outputs": {
@@ -4933,6 +5179,11 @@
  "131:arm64: dts: rockchip: helios64: vdd_cpu_b vsel pin and ramp delay": {
   "asked": "2026-12-23",
   "hash": "556fd618a810e045a95b1a1f8a052d0b13a32cae",
+  "hit": null
+ },
+ "131:arm64: dts: rockchip: hinlink-opc: add rk809 audio, pwm fan and rfkill": {
+  "asked": "2026-12-25",
+  "hash": "5516518baebd1497281da3e72f3acaa882959e33",
   "hit": null
  },
  "131:arm64: dts: rockchip: improve leds on nanopi r6c/r6s": {
@@ -4988,6 +5239,16 @@
   "hash": "28fa6d8e1c9413f89659d41e2133ba0566e29fa1",
   "hit": null
  },
+ "131:arm64: dts: rockchip: lckfb-tspi-3m: add the gpu domain supply": {
+  "asked": "2026-12-25",
+  "hash": "e57b8d14687e9bfce45b5dfa4ddaddde22783a08",
+  "hit": null
+ },
+ "131:arm64: dts: rockchip: lckfb-tspi-3m: describe the usb-c dp output": {
+  "asked": "2026-12-25",
+  "hash": "3c1e08857f7e4a662da9d4c027d4952b805b271d",
+  "hit": null
+ },
  "131:arm64: dts: rockchip: lckfb-tspi-3m: enable gpu, npu, fan, audio, usb-a power, dp and the mini-pcie slot": {
   "asked": "2026-12-23",
   "hash": "971654f3f47ec0591aaf4e29060ba4528fd7d0db",
@@ -5008,14 +5269,34 @@
   "hash": "101b41e973a15af16afaf71c24c1e0fdf2c7b3d1",
   "hit": null
  },
+ "131:arm64: dts: rockchip: nanopi-r6: emmc hs400 with enhanced strobe": {
+  "asked": "2026-12-25",
+  "hash": "68e5389cec513e55a27c1dcbb031c39e3ab5e57a",
+  "hit": null
+ },
+ "131:arm64: dts: rockchip: nanopi-r76s: add led labels for armbian-leds": {
+  "asked": "2026-12-25",
+  "hash": "f42fafad1008e4d04aeb771a0839b163c11776d9",
+  "hit": null
+ },
+ "131:arm64: dts: rockchip: nanopi-r76s: add npu, r8125 nodes and header": {
+  "asked": "2026-12-25",
+  "hash": "30b2324a7b380c65767fd6fc714575418ca0f616",
+  "hit": null
+ },
  "131:arm64: dts: rockchip: nanopi-zero2: enable usb": {
   "asked": "2026-12-23",
   "hash": "947d8cd3faddc08930792bf15ef8ef94ff535fd8",
   "hit": null
  },
  "131:arm64: dts: rockchip: nanopi-zero2: fix ethernet phy reset": {
-  "asked": "2026-12-23",
-  "hash": "0122ec1f5e54a515a45e6416b0c22ebe801a85ef",
+  "asked": "2026-12-25",
+  "hash": "9c47850a9325ae5382700809b195c097ee6285c0",
+  "hit": null
+ },
+ "131:arm64: dts: rockchip: orangepi-cm5: enable the npu": {
+  "asked": "2026-12-25",
+  "hash": "9edafd4c2b1600d2a3344d390b4c8894fc33c49f",
   "hit": null
  },
  "131:arm64: dts: rockchip: radxa-e20c: add rtc": {
@@ -5036,6 +5317,16 @@
  "131:arm64: dts: rockchip: rg-ds: make otg-c port dual-role so usb hubs work": {
   "asked": "2026-12-23",
   "hash": "53e0515c24be8044021d6cc9bef1135fa68c7a03",
+  "hit": null
+ },
+ "131:arm64: dts: rockchip: rg-vita-pro: armbian additions": {
+  "asked": "2026-12-25",
+  "hash": "19e3efe3d4af5fd7ab0afbef5c72d414ae1f797c",
+  "hit": null
+ },
+ "131:arm64: dts: rockchip: rg-vita-pro: drive the panel with rocknix,generic-dsi": {
+  "asked": "2026-12-25",
+  "hash": "5724ea8928e625629a30d25c75bd47e6103d480a",
   "hit": null
  },
  "131:arm64: dts: rockchip: rk3528: add usb controller and phy nodes": {
@@ -5302,6 +5593,11 @@
    ]
   }
  },
+ "131:arm64: dts: rockchip: rk3576-anbernic-rg-vita-pro: enable the npu": {
+  "asked": "2026-12-25",
+  "hash": "72adbc12643a142f12b702bb98cb9a4b99208adf",
+  "hit": null
+ },
  "131:arm64: dts: rockchip: rk3576-armsom-cm5-io: let tcpm own the usb-c vbus": {
   "asked": "2026-12-05",
   "hash": "fb12cb68d0c404fafba3ae119dec422affda503b",
@@ -5346,9 +5642,29 @@
    ]
   }
  },
+ "131:arm64: dts: rockchip: rk3576-armsom-cm5: add the gpu domain supply": {
+  "asked": "2026-12-25",
+  "hash": "1bcae951ffce6a86a8a492da1e45108b5f97c98e",
+  "hit": null
+ },
  "131:arm64: dts: rockchip: rk3576-armsom-cm5: enable the npu": {
   "asked": "2026-12-23",
   "hash": "288716910d140b18ef9ecdb486aa896966ff8c4e",
+  "hit": null
+ },
+ "131:arm64: dts: rockchip: rk3576-armsom-sige5: enable the npu": {
+  "asked": "2026-12-25",
+  "hash": "0082c292108e2af8564bf5369e87f61a8910e0f9",
+  "hit": null
+ },
+ "131:arm64: dts: rockchip: rk3576-nanopi-m5: enable the npu": {
+  "asked": "2026-12-25",
+  "hash": "e0a18664de4afd6a5364895ff7e3eab3b4fec3e3",
+  "hit": null
+ },
+ "131:arm64: dts: rockchip: rk3576-rock-4d: add the gpu domain supply": {
+  "asked": "2026-12-25",
+  "hash": "12be4b2069f164bee3f37e999641bbdf50c318fc",
   "hit": null
  },
  "131:arm64: dts: rockchip: rk3576: fix gpu opp table": {
@@ -5504,6 +5820,11 @@
   "hash": "98f5709220cabbfba64857386b06eee9d6bb6d85",
   "hit": null
  },
+ "131:arm64: dts: rockchip: rock-5-itx: emmc hs400 at 200 mhz again": {
+  "asked": "2026-12-25",
+  "hash": "19318b26eef2e07cff604c7d49f5d9938d7a157f",
+  "hit": null
+ },
  "131:arm64: dts: rockchip: rock-pi-4: describe the ethernet phy": {
   "asked": "2026-12-05",
   "hash": "e55b67990dc9d09ba5bac577f485184348799550",
@@ -5553,6 +5874,16 @@
   "hash": "594c45734d329b0bfd4d6be8e1b4750ae1953e87",
   "hit": null
  },
+ "131:arm64: dts: rockchip: sakurapi-rk3308b: add mmc high-speed modes": {
+  "asked": "2026-12-25",
+  "hash": "5327df069f9469a1e693d8c96727b96371ea722c",
+  "hit": null
+ },
+ "131:arm64: dts: rockchip: sakurapi-rk3308b: enable tsadc": {
+  "asked": "2026-12-25",
+  "hash": "ee19e9d94a1d1b4fded2c2d34f263f25a0097c7c",
+  "hit": null
+ },
  "131:arm64: dts: rockchip: select the h96 max v58 infrared keymap": {
   "asked": "2026-12-24",
   "hash": "acab634b29a0b9bf5f7002744f5ebfa2781305fc",
@@ -5594,8 +5925,8 @@
   "hit": null
  },
  "131:arm64: dts: rockchip: update led properties for radxa": {
-  "asked": "2026-12-24",
-  "hash": "eb230983d986dad8cbfbf9dfdb867e9802a146be",
+  "asked": "2026-12-25",
+  "hash": "338cd3ceb383f6ffe43c5845b7e6486a9a9fe08d",
   "hit": null
  },
  "131:arm64: dts: rockchip: update led properties for radxa rock 5a": {
@@ -6152,6 +6483,11 @@
    ]
   }
  },
+ "131:clk: send post_rate_change whenever pre_rate_change was sent": {
+  "asked": "2026-12-25",
+  "hash": "82f155f30f82c7c67eaf3b40df17e4e3d4ea4022",
+  "hit": null
+ },
  "131:compile .scr and install overlays in right path": {
   "asked": "2026-12-24",
   "hash": "76258efeebf600436e3ce1c172e0f5b1f13e8f04",
@@ -6200,8 +6536,8 @@
   "hit": null
  },
  "131:debug: usb: typec: tcpm/fusb302: console pd tracing for blade 3 (do not upstream)": {
-  "asked": "2026-12-24",
-  "hash": "f1113f845c523321eac13a9458dba020d574bb9a",
+  "asked": "2026-12-25",
+  "hash": "48c95e8eaf8c2f57f7d348c9c869a70f174080d2",
   "hit": null
  },
  "131:devfreq: add rk3562 ddr firmware frequency control": {
@@ -6215,8 +6551,8 @@
   "hit": null
  },
  "131:disable mtu validation": {
-  "asked": "2026-12-24",
-  "hash": "ad214ab192041bdf1e2399470899648b847c8ec8",
+  "asked": "2026-12-25",
+  "hash": "639d93bc8786f7c684c565a3f8f26f24ded55519",
   "hit": null
  },
  "131:dmaengine: pl330: fix unbalanced runtime pm": {
@@ -6302,6 +6638,47 @@
     9,
     10,
     11
+   ]
+  }
+ },
+ "131:drm/bridge: add out-of-band hpd notify handler": {
+  "asked": "2026-12-25",
+  "hash": "3be3ae665fe3e5bdb97bd572b9d2e702b3dba36a",
+  "hit": {
+   "date": "2026-07-21",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-12",
+    "id": 1241375,
+    "url": "https://patchwork.kernel.org/series/1241375/",
+    "version": 13
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-12",
+    "dts": null,
+    "match": "same",
+    "name": "drm/bridge: Add out-of-band HPD notify handler",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261212-synopsys-dw-dp-improvements-v13-11-0570a9844237@collabora.com",
+    "version": 13
+   },
+   "series": "Synopsys DisplayPort Controller improvements for Rockchip platforms",
+   "state": "new",
+   "subject": "drm/bridge: Add out-of-band HPD notify handler",
+   "url": "https://lore.kernel.org/r/20260721-synopsys-dw-dp-improvements-v4-4-f0f4a4ede712@collabora.com",
+   "version": 4,
+   "versions": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
    ]
   }
  },
@@ -6541,7 +6918,7 @@
   "hit": null
  },
  "131:drm/bridge: remove redundant error check in drm_bridge_helper_reset_crtc()": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "2bf4e9e0c93458cd456f31cc9609562770fd7d14",
   "hit": {
    "date": "2026-04-26",
@@ -6574,6 +6951,630 @@
   "asked": "2026-12-24",
   "hash": "d23552ef8407e31da5dbcfc97ad03859edd79b64",
   "hit": null
+ },
+ "131:drm/bridge: synopsys: dw-dp: add audio support": {
+  "asked": "2026-12-25",
+  "hash": "526e631e9e9c1ea8dc1461f1dee1604f33ef1d34",
+  "hit": {
+   "date": "2026-11-14",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-12",
+    "id": 1241375,
+    "url": "https://patchwork.kernel.org/series/1241375/",
+    "version": 13
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-12",
+    "dts": null,
+    "match": "subject",
+    "name": "drm/bridge: synopsys: dw-dp: Add audio support",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261212-synopsys-dw-dp-improvements-v13-22-0570a9844237@collabora.com",
+    "version": 13
+   },
+   "series": "Synopsys DisplayPort Controller improvements for Rockchip platforms",
+   "state": "new",
+   "subject": "drm/bridge: synopsys: dw-dp: Add audio support",
+   "url": "https://lore.kernel.org/r/20261114-synopsys-dw-dp-improvements-v12-22-d42d3dc5bdd4@collabora.com",
+   "version": 12,
+   "versions": [
+    12
+   ]
+  }
+ },
+ "131:drm/bridge: synopsys: dw-dp: add follow-up bridge support": {
+  "asked": "2026-12-25",
+  "hash": "ec140c8da11831afbf0e4ee60ec2c44f2ddb8931",
+  "hit": {
+   "date": "2026-11-14",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-12",
+    "id": 1241375,
+    "url": "https://patchwork.kernel.org/series/1241375/",
+    "version": 13
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-12",
+    "dts": null,
+    "match": "subject",
+    "name": "drm/bridge: synopsys: dw-dp: Add follow-up bridge support",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261212-synopsys-dw-dp-improvements-v13-10-0570a9844237@collabora.com",
+    "version": 13
+   },
+   "series": "Synopsys DisplayPort Controller improvements for Rockchip platforms",
+   "state": "new",
+   "subject": "drm/bridge: synopsys: dw-dp: Add follow-up bridge support",
+   "url": "https://lore.kernel.org/r/20261114-synopsys-dw-dp-improvements-v12-10-d42d3dc5bdd4@collabora.com",
+   "version": 12,
+   "versions": [
+    12
+   ]
+  }
+ },
+ "131:drm/bridge: synopsys: dw-dp: add missing mutex cleanups on module removal": {
+  "asked": "2026-12-25",
+  "hash": "7d17051efab1768232d850c898218724d29f5e56",
+  "hit": {
+   "date": "2026-07-23",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-12",
+    "id": 1241375,
+    "url": "https://patchwork.kernel.org/series/1241375/",
+    "version": 13
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-12",
+    "dts": null,
+    "match": "subject",
+    "name": "drm/bridge: synopsys: dw-dp: Add missing mutex cleanups on module removal",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261212-synopsys-dw-dp-improvements-v13-5-0570a9844237@collabora.com",
+    "version": 13
+   },
+   "series": "Synopsys DisplayPort Controller improvements for Rockchip platforms",
+   "state": "new",
+   "subject": "drm/bridge: synopsys: dw-dp: Add missing mutex cleanups on module removal",
+   "url": "https://lore.kernel.org/r/20260724-synopsys-dw-dp-improvements-v5-3-9445c2e87441@collabora.com",
+   "version": 5,
+   "versions": [
+    5,
+    6,
+    10,
+    11,
+    12
+   ]
+  }
+ },
+ "131:drm/bridge: synopsys: dw-dp: add runtime pm support": {
+  "asked": "2026-12-25",
+  "hash": "82efbaf5a69996ad5e017b8ea049d73ab18cd72b",
+  "hit": {
+   "date": "2026-11-14",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-12",
+    "id": 1241375,
+    "url": "https://patchwork.kernel.org/series/1241375/",
+    "version": 13
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-12",
+    "dts": null,
+    "match": "subject",
+    "name": "drm/bridge: synopsys: dw-dp: Add Runtime PM support",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261212-synopsys-dw-dp-improvements-v13-14-0570a9844237@collabora.com",
+    "version": 13
+   },
+   "series": "Synopsys DisplayPort Controller improvements for Rockchip platforms",
+   "state": "new",
+   "subject": "drm/bridge: synopsys: dw-dp: Add Runtime PM support",
+   "url": "https://lore.kernel.org/r/20261114-synopsys-dw-dp-improvements-v12-14-d42d3dc5bdd4@collabora.com",
+   "version": 12,
+   "versions": [
+    12
+   ]
+  }
+ },
+ "131:drm/bridge: synopsys: dw-dp: clear only enabled sdps on atomic disable": {
+  "asked": "2026-12-25",
+  "hash": "b3189f3455d6a2b2d2ab47fb7934889532b8377b",
+  "hit": {
+   "date": "2026-11-14",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-12",
+    "id": 1241375,
+    "url": "https://patchwork.kernel.org/series/1241375/",
+    "version": 13
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-12",
+    "dts": null,
+    "match": "same",
+    "name": "drm/bridge: synopsys: dw-dp: Clear only enabled SDPs on atomic disable",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261212-synopsys-dw-dp-improvements-v13-19-0570a9844237@collabora.com",
+    "version": 13
+   },
+   "series": "Synopsys DisplayPort Controller improvements for Rockchip platforms",
+   "state": "new",
+   "subject": "drm/bridge: synopsys: dw-dp: Clear only enabled SDPs on atomic disable",
+   "url": "https://lore.kernel.org/r/20261114-synopsys-dw-dp-improvements-v12-19-d42d3dc5bdd4@collabora.com",
+   "version": 12,
+   "versions": [
+    12,
+    13
+   ]
+  }
+ },
+ "131:drm/bridge: synopsys: dw-dp: document missing reset line deassert": {
+  "asked": "2026-12-25",
+  "hash": "9bf169bdd8cc36c408b724e11c843a8206dbeb35",
+  "hit": {
+   "date": "2026-07-31",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-12",
+    "id": 1241375,
+    "url": "https://patchwork.kernel.org/series/1241375/",
+    "version": 13
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-12",
+    "dts": null,
+    "match": "same",
+    "name": "drm/bridge: synopsys: dw-dp: Document missing reset line deassert",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261212-synopsys-dw-dp-improvements-v13-4-0570a9844237@collabora.com",
+    "version": 13
+   },
+   "series": "Synopsys DisplayPort Controller improvements for Rockchip platforms",
+   "state": "new",
+   "subject": "drm/bridge: synopsys: dw-dp: Document missing reset line deassert",
+   "url": "https://lore.kernel.org/r/20260731-synopsys-dw-dp-improvements-v8-4-ac1e6a75782f@collabora.com",
+   "version": 8,
+   "versions": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  }
+ },
+ "131:drm/bridge: synopsys: dw-dp: drop useless reservation of first slot": {
+  "asked": "2026-12-25",
+  "hash": "8a90b734c27d9e2cc441142a22b2d5130a352885",
+  "hit": {
+   "date": "2026-07-31",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-12",
+    "id": 1241375,
+    "url": "https://patchwork.kernel.org/series/1241375/",
+    "version": 13
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-12",
+    "dts": null,
+    "match": "same",
+    "name": "drm/bridge: synopsys: dw-dp: Drop useless reservation of first slot",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261212-synopsys-dw-dp-improvements-v13-18-0570a9844237@collabora.com",
+    "version": 13
+   },
+   "series": "Synopsys DisplayPort Controller improvements for Rockchip platforms",
+   "state": "new",
+   "subject": "drm/bridge: synopsys: dw-dp: Drop useless reservation of first slot",
+   "url": "https://lore.kernel.org/r/20260731-synopsys-dw-dp-improvements-v8-17-ac1e6a75782f@collabora.com",
+   "version": 8,
+   "versions": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  }
+ },
+ "131:drm/bridge: synopsys: dw-dp: fix aux transfer timeout race condition": {
+  "asked": "2026-12-25",
+  "hash": "f1065952818c280742c10fb92130bae8bd28920c",
+  "hit": {
+   "date": "2026-07-31",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-12",
+    "id": 1241375,
+    "url": "https://patchwork.kernel.org/series/1241375/",
+    "version": 13
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-12",
+    "dts": null,
+    "match": "subject",
+    "name": "drm/bridge: synopsys: dw-dp: Fix AUX transfer timeout race condition",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261212-synopsys-dw-dp-improvements-v13-6-0570a9844237@collabora.com",
+    "version": 13
+   },
+   "series": "Synopsys DisplayPort Controller improvements for Rockchip platforms",
+   "state": "new",
+   "subject": "drm/bridge: synopsys: dw-dp: Fix AUX transfer timeout race condition",
+   "url": "https://lore.kernel.org/r/20260731-synopsys-dw-dp-improvements-v8-6-ac1e6a75782f@collabora.com",
+   "version": 8,
+   "versions": [
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  }
+ },
+ "131:drm/bridge: synopsys: dw-dp: fix error handling for dp link enablement": {
+  "asked": "2026-12-25",
+  "hash": "9edf2e2d9299ade6d75356d67fe94beb3ada89d1",
+  "hit": {
+   "date": "2026-11-14",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-12",
+    "id": 1241375,
+    "url": "https://patchwork.kernel.org/series/1241375/",
+    "version": 13
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-12",
+    "dts": null,
+    "match": "same",
+    "name": "drm/bridge: synopsys: dw-dp: Fix error handling for DP link enablement",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261212-synopsys-dw-dp-improvements-v13-3-0570a9844237@collabora.com",
+    "version": 13
+   },
+   "series": "Synopsys DisplayPort Controller improvements for Rockchip platforms",
+   "state": "new",
+   "subject": "drm/bridge: synopsys: dw-dp: Fix error handling for DP link enablement",
+   "url": "https://lore.kernel.org/r/20261114-synopsys-dw-dp-improvements-v12-3-d42d3dc5bdd4@collabora.com",
+   "version": 12,
+   "versions": [
+    12,
+    13
+   ]
+  }
+ },
+ "131:drm/bridge: synopsys: dw-dp: fix incorrect resource lifetimes in bind callback": {
+  "asked": "2026-12-25",
+  "hash": "54601ac547b6a7d700623da7a9cb22421a680166",
+  "hit": {
+   "date": "2026-11-14",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-12",
+    "id": 1241375,
+    "url": "https://patchwork.kernel.org/series/1241375/",
+    "version": 13
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-12",
+    "dts": null,
+    "match": "subject",
+    "name": "drm/bridge: synopsys: dw-dp: Fix incorrect resource lifetimes in bind callback",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261212-synopsys-dw-dp-improvements-v13-2-0570a9844237@collabora.com",
+    "version": 13
+   },
+   "series": "Synopsys DisplayPort Controller improvements for Rockchip platforms",
+   "state": "new",
+   "subject": "drm/bridge: synopsys: dw-dp: Fix incorrect resource lifetimes in bind callback",
+   "url": "https://lore.kernel.org/r/20261114-synopsys-dw-dp-improvements-v12-2-d42d3dc5bdd4@collabora.com",
+   "version": 12,
+   "versions": [
+    12
+   ]
+  }
+ },
+ "131:drm/bridge: synopsys: dw-dp: fix support for short i2c reads": {
+  "asked": "2026-12-25",
+  "hash": "23bfd74246d91302c25f13938e652ea0f326d847",
+  "hit": {
+   "date": "2026-08-03",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-12",
+    "id": 1241375,
+    "url": "https://patchwork.kernel.org/series/1241375/",
+    "version": 13
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-12",
+    "dts": null,
+    "match": "same",
+    "name": "drm/bridge: synopsys: dw-dp: Fix support for short I2C reads",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261212-synopsys-dw-dp-improvements-v13-7-0570a9844237@collabora.com",
+    "version": 13
+   },
+   "series": "Synopsys DisplayPort Controller improvements for Rockchip platforms",
+   "state": "new",
+   "subject": "drm/bridge: synopsys: dw-dp: Fix support for short I2C reads",
+   "url": "https://lore.kernel.org/r/20260803-synopsys-dw-dp-improvements-v9-8-2e6e46135312@collabora.com",
+   "version": 9,
+   "versions": [
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  }
+ },
+ "131:drm/bridge: synopsys: dw-dp: free output_fmts when none are valid": {
+  "asked": "2026-12-25",
+  "hash": "d3594d7be622c4b1db2b1c04fafe7b971b2d0373",
+  "hit": {
+   "date": "2026-07-24",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-12",
+    "id": 1241375,
+    "url": "https://patchwork.kernel.org/series/1241375/",
+    "version": 13
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-12",
+    "dts": null,
+    "match": "same",
+    "name": "drm/bridge: synopsys: dw-dp: Free output_fmts when none are valid",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261212-synopsys-dw-dp-improvements-v13-8-0570a9844237@collabora.com",
+    "version": 13
+   },
+   "series": "Synopsys DisplayPort Controller improvements for Rockchip platforms",
+   "state": "new",
+   "subject": "drm/bridge: synopsys: dw-dp: Free output_fmts when none are valid",
+   "url": "https://lore.kernel.org/r/20260724-synopsys-dw-dp-improvements-v6-5-041d99a19c4e@collabora.com",
+   "version": 6,
+   "versions": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  }
+ },
+ "131:drm/bridge: synopsys: dw-dp: protect sdp_reg_bank from concurrent access": {
+  "asked": "2026-12-25",
+  "hash": "bbdb92c6239a454b9b88956bf28c734385746271",
+  "hit": {
+   "date": "2026-07-31",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-12",
+    "id": 1241375,
+    "url": "https://patchwork.kernel.org/series/1241375/",
+    "version": 13
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-12",
+    "dts": null,
+    "match": "same",
+    "name": "drm/bridge: synopsys: dw-dp: Protect sdp_reg_bank from concurrent access",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261212-synopsys-dw-dp-improvements-v13-17-0570a9844237@collabora.com",
+    "version": 13
+   },
+   "series": "Synopsys DisplayPort Controller improvements for Rockchip platforms",
+   "state": "new",
+   "subject": "drm/bridge: synopsys: dw-dp: Protect sdp_reg_bank from concurrent access",
+   "url": "https://lore.kernel.org/r/20260731-synopsys-dw-dp-improvements-v8-16-ac1e6a75782f@collabora.com",
+   "version": 8,
+   "versions": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  }
+ },
+ "131:drm/bridge: synopsys: dw-dp: register dp aux on bridge attach": {
+  "asked": "2026-12-25",
+  "hash": "4606cc865eb780729b5820d90c4dd1d134e8fc21",
+  "hit": {
+   "date": "2026-11-14",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-12",
+    "id": 1241375,
+    "url": "https://patchwork.kernel.org/series/1241375/",
+    "version": 13
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-12",
+    "dts": null,
+    "match": "subject",
+    "name": "drm/bridge: synopsys: dw-dp: Register DP AUX on bridge attach",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261212-synopsys-dw-dp-improvements-v13-1-0570a9844237@collabora.com",
+    "version": 13
+   },
+   "series": "Synopsys DisplayPort Controller improvements for Rockchip platforms",
+   "state": "new",
+   "subject": "drm/bridge: synopsys: dw-dp: Register DP AUX on bridge attach",
+   "url": "https://lore.kernel.org/r/20261114-synopsys-dw-dp-improvements-v12-1-d42d3dc5bdd4@collabora.com",
+   "version": 12,
+   "versions": [
+    12
+   ]
+  }
+ },
+ "131:drm/bridge: synopsys: dw-dp: retrain on hotplug with pre-enabled link": {
+  "asked": "2026-12-25",
+  "hash": "2cfc631735d031d8e9afadd499adcfed6ec26d0b",
+  "hit": {
+   "date": "2026-11-14",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-12",
+    "id": 1241375,
+    "url": "https://patchwork.kernel.org/series/1241375/",
+    "version": 13
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-12",
+    "dts": null,
+    "match": "subject",
+    "name": "drm/bridge: synopsys: dw-dp: Retrain on hotplug with pre-enabled link",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261212-synopsys-dw-dp-improvements-v13-23-0570a9844237@collabora.com",
+    "version": 13
+   },
+   "series": "Synopsys DisplayPort Controller improvements for Rockchip platforms",
+   "state": "new",
+   "subject": "drm/bridge: synopsys: dw-dp: Retrain on hotplug with pre-enabled link",
+   "url": "https://lore.kernel.org/r/20261114-synopsys-dw-dp-improvements-v12-23-d42d3dc5bdd4@collabora.com",
+   "version": 12,
+   "versions": [
+    12
+   ]
+  }
+ },
+ "131:drm/bridge: synopsys: dw-dp: support media_bus_fmt_fixed": {
+  "asked": "2026-12-25",
+  "hash": "226acb0440c78fdf1d07a4452133540fbfd3ea88",
+  "hit": {
+   "date": "2026-07-24",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-12",
+    "id": 1241375,
+    "url": "https://patchwork.kernel.org/series/1241375/",
+    "version": 13
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-12",
+    "dts": null,
+    "match": "same",
+    "name": "drm/bridge: synopsys: dw-dp: Support MEDIA_BUS_FMT_FIXED",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261212-synopsys-dw-dp-improvements-v13-9-0570a9844237@collabora.com",
+    "version": 13
+   },
+   "series": "Synopsys DisplayPort Controller improvements for Rockchip platforms",
+   "state": "new",
+   "subject": "drm/bridge: synopsys: dw-dp: Support MEDIA_BUS_FMT_FIXED",
+   "url": "https://lore.kernel.org/r/20260724-synopsys-dw-dp-improvements-v6-6-041d99a19c4e@collabora.com",
+   "version": 6,
+   "versions": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  }
+ },
+ "131:drm/bridge: synopsys: dw-dp: support software triggered oob hpd": {
+  "asked": "2026-12-25",
+  "hash": "a63880506b76cc03fdcbf16712fd8babc25ff756",
+  "hit": {
+   "date": "2026-11-14",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-12",
+    "id": 1241375,
+    "url": "https://patchwork.kernel.org/series/1241375/",
+    "version": 13
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-12",
+    "dts": null,
+    "match": "subject",
+    "name": "drm/bridge: synopsys: dw-dp: Support software triggered OOB HPD",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261212-synopsys-dw-dp-improvements-v13-12-0570a9844237@collabora.com",
+    "version": 13
+   },
+   "series": "Synopsys DisplayPort Controller improvements for Rockchip platforms",
+   "state": "new",
+   "subject": "drm/bridge: synopsys: dw-dp: Support software triggered OOB HPD",
+   "url": "https://lore.kernel.org/r/20261114-synopsys-dw-dp-improvements-v12-12-d42d3dc5bdd4@collabora.com",
+   "version": 12,
+   "versions": [
+    12
+   ]
+  }
+ },
+ "131:drm/bridge: synopsys: dw-dp: use regmap_set_bits in dw_dp_send_sdp": {
+  "asked": "2026-12-25",
+  "hash": "8dbc362997873f39301728ff8aeca237d18f29d9",
+  "hit": {
+   "date": "2026-07-31",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-12",
+    "id": 1241375,
+    "url": "https://patchwork.kernel.org/series/1241375/",
+    "version": 13
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-12",
+    "dts": null,
+    "match": "same",
+    "name": "drm/bridge: synopsys: dw-dp: Use regmap_set_bits in dw_dp_send_sdp",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261212-synopsys-dw-dp-improvements-v13-20-0570a9844237@collabora.com",
+    "version": 13
+   },
+   "series": "Synopsys DisplayPort Controller improvements for Rockchip platforms",
+   "state": "new",
+   "subject": "drm/bridge: synopsys: dw-dp: Use regmap_set_bits in dw_dp_send_sdp",
+   "url": "https://lore.kernel.org/r/20260731-synopsys-dw-dp-improvements-v8-19-ac1e6a75782f@collabora.com",
+   "version": 8,
+   "versions": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  }
  },
  "131:drm/connector: add drmm_connector_hdmi_init() with new signature": {
   "asked": "2026-12-24",
@@ -6620,6 +7621,38 @@
    "version": 11,
    "versions": [
     11
+   ]
+  }
+ },
+ "131:drm/connector: cache out-of-band hotplug events": {
+  "asked": "2026-12-25",
+  "hash": "cff28000c951907ee289c9559cf54083018dfe59",
+  "hit": {
+   "date": "2026-08-21",
+   "dts": null,
+   "latest": {
+    "date": "2026-08-21",
+    "id": 1149876,
+    "url": "https://patchwork.kernel.org/series/1149876/",
+    "version": 1
+   },
+   "match": "subject",
+   "now": {
+    "date": "2026-08-21",
+    "dts": null,
+    "match": "same",
+    "name": "drm/connector: Cache out-of-band hotplug events",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20260821-drm-connector-oob-hotplug-cache-v1-1-e92e146fdc7b@collabora.com",
+    "version": 1
+   },
+   "series": "drm/connector: Cache out-of-band hotplug events",
+   "state": "new",
+   "subject": "drm/connector: Cache out-of-band hotplug events",
+   "url": "https://lore.kernel.org/r/20260821-drm-connector-oob-hotplug-cache-v1-1-e92e146fdc7b@collabora.com",
+   "version": 1,
+   "versions": [
+    1
    ]
   }
  },
@@ -7019,8 +8052,8 @@
   "hit": null
  },
  "131:drm/panfrost: enable extra clocks described by firmware": {
-  "asked": "2026-12-24",
-  "hash": "5c097f28bdc57707c3267e4985aec8f57d6eb59a",
+  "asked": "2026-12-25",
+  "hash": "f3435cb15d0cc167b0e00e8d592a7824854d2acf",
   "hit": null
  },
  "131:drm/panfrost: gate the rk3399 gpu clocks in runtime suspend": {
@@ -7082,8 +8115,8 @@
   }
  },
  "131:drm/rockchip: add rk3562 mipi dsi support": {
-  "asked": "2026-12-24",
-  "hash": "05a8bcdfe0af556e73c1b7fa3667800d546cb34a",
+  "asked": "2026-12-25",
+  "hash": "82e3cb0c8d65dd4c5ab8ce097bbfe825a311297f",
   "hit": null
  },
  "131:drm/rockchip: add rk3562 vop2 support": {
@@ -7092,14 +8125,114 @@
   "hit": null
  },
  "131:drm/rockchip: dw-hdmi-qp: support inverted hpd": {
-  "asked": "2026-12-24",
-  "hash": "c3774d87c287b3b5a122d692e83c98ab6cfd2dc9",
+  "asked": "2026-12-25",
+  "hash": "a9aef588a627cfa253a54dc9f47b2ef6d19afa45",
   "hit": null
  },
  "131:drm/rockchip: dw-mipi-dsi: fix hsclk calculation for non-burst video modes": {
   "asked": "2026-12-20",
   "hash": "c094650262b6bf2bab60292e15a005645f4e83ab",
   "hit": null
+ },
+ "131:drm/rockchip: dw_dp: add runtime pm support": {
+  "asked": "2026-12-25",
+  "hash": "dc89016677af55cdfcbe503f3e814c5f935fd8c8",
+  "hit": {
+   "date": "2026-08-06",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-12",
+    "id": 1241375,
+    "url": "https://patchwork.kernel.org/series/1241375/",
+    "version": 13
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-12",
+    "dts": null,
+    "match": "same",
+    "name": "drm/rockchip: dw_dp: Add runtime PM support",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261212-synopsys-dw-dp-improvements-v13-15-0570a9844237@collabora.com",
+    "version": 13
+   },
+   "series": "Synopsys DisplayPort Controller improvements for Rockchip platforms",
+   "state": "new",
+   "subject": "drm/rockchip: dw_dp: Add runtime PM support",
+   "url": "https://lore.kernel.org/r/20260806-synopsys-dw-dp-improvements-v10-15-d84a26c303d6@collabora.com",
+   "version": 10,
+   "versions": [
+    10,
+    11,
+    12,
+    13
+   ]
+  }
+ },
+ "131:drm/rockchip: dw_dp: add system pm support": {
+  "asked": "2026-12-25",
+  "hash": "2c7b165058b6eaf80fe75b66c0a11fa521553289",
+  "hit": {
+   "date": "2026-11-14",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-12",
+    "id": 1241375,
+    "url": "https://patchwork.kernel.org/series/1241375/",
+    "version": 13
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-12",
+    "dts": null,
+    "match": "same",
+    "name": "drm/rockchip: dw_dp: Add system PM support",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261212-synopsys-dw-dp-improvements-v13-16-0570a9844237@collabora.com",
+    "version": 13
+   },
+   "series": "Synopsys DisplayPort Controller improvements for Rockchip platforms",
+   "state": "new",
+   "subject": "drm/rockchip: dw_dp: Add system PM support",
+   "url": "https://lore.kernel.org/r/20261114-synopsys-dw-dp-improvements-v12-16-d42d3dc5bdd4@collabora.com",
+   "version": 12,
+   "versions": [
+    12,
+    13
+   ]
+  }
+ },
+ "131:drm/rockchip: dw_dp: implement out-of-band hpd handling": {
+  "asked": "2026-12-25",
+  "hash": "8259243c0231c2037ad517a1c1fb1a762c7e995e",
+  "hit": {
+   "date": "2026-11-14",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-12",
+    "id": 1241375,
+    "url": "https://patchwork.kernel.org/series/1241375/",
+    "version": 13
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-12",
+    "dts": null,
+    "match": "subject",
+    "name": "drm/rockchip: dw_dp: Implement out-of-band HPD handling",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261212-synopsys-dw-dp-improvements-v13-13-0570a9844237@collabora.com",
+    "version": 13
+   },
+   "series": "Synopsys DisplayPort Controller improvements for Rockchip platforms",
+   "state": "new",
+   "subject": "drm/rockchip: dw_dp: Implement out-of-band HPD handling",
+   "url": "https://lore.kernel.org/r/20261114-synopsys-dw-dp-improvements-v12-13-d42d3dc5bdd4@collabora.com",
+   "version": 12,
+   "versions": [
+    12
+   ]
+  }
  },
  "131:drm/rockchip: dw_hdmi_qp: avoid spurious hpd irq thread wakeups": {
   "asked": "2026-12-24",
@@ -7421,6 +8554,38 @@
    ]
   }
  },
+ "131:drm/rockchip: vop2: add clock rate mode check": {
+  "asked": "2026-12-25",
+  "hash": "956cde6dad337fc4289ce3ea9ae6604856c4e192",
+  "hit": {
+   "date": "2026-04-09",
+   "dts": null,
+   "latest": {
+    "date": "2026-04-09",
+    "id": 1079452,
+    "url": "https://patchwork.kernel.org/series/1079452/",
+    "version": 2
+   },
+   "match": "subject",
+   "now": {
+    "date": "2026-04-09",
+    "dts": null,
+    "match": "same",
+    "name": "drm/rockchip: vop2: Add clock rate mode check",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20260409-vop2-clk-rate-check-v2-1-b207cfc427d7@collabora.com",
+    "version": 2
+   },
+   "series": "[RFC,v2] drm/rockchip: vop2: Add clock rate mode check",
+   "state": "new",
+   "subject": "drm/rockchip: vop2: Add clock rate mode check",
+   "url": "https://lore.kernel.org/r/20260409-vop2-clk-rate-check-v2-1-b207cfc427d7@collabora.com",
+   "version": 2,
+   "versions": [
+    2
+   ]
+  }
+ },
  "131:drm/rockchip: vop2: fix gamma lut port select on rk3576": {
   "asked": "2026-12-24",
   "hash": "2df4c7529227b8d601290f9a0d6353f6e36f548f",
@@ -7601,8 +8766,8 @@
   "hit": null
  },
  "131:fixed sound from rt5651 on orangepi 4 (#1870)": {
-  "asked": "2026-12-24",
-  "hash": "7922f084eaf39f48542ecb1772de0763841e14d3",
+  "asked": "2026-12-25",
+  "hash": "1fe9643c51d5a8223d679c438904a8602f5a0e9b",
   "hit": null
  },
  "131:fixing usb-a 3.0 on nanopc t6": {
@@ -7669,8 +8834,8 @@
   "hit": null
  },
  "131:improve sd card compatibility on radxa e25 (#5165)": {
-  "asked": "2026-12-24",
-  "hash": "05ebe9519100e6cf87dd5adc0d0ce74bddff9842",
+  "asked": "2026-12-25",
+  "hash": "e2d570e7fc3bcd6867284afaa63de6276d95fe6f",
   "hit": null
  },
  "131:increase performance with rk3399-dev": {
@@ -7718,6 +8883,11 @@
   "hash": "f7c6ad12d1684b40039b86e4528a3c1992b095cb",
   "hit": null
  },
+ "131:input: joystick: gameforce-joypad: fix settings and input handling": {
+  "asked": "2026-12-25",
+  "hash": "cfcb3f5910395ffb39e14d0b1e8fc94c219f0a74",
+  "hit": null
+ },
  "131:input: joystick: spi-mcu-joypad - input device": {
   "asked": "2026-12-24",
   "hash": "fdbff6f2ae158b2d02da1c4255ed36843fe07fb9",
@@ -7732,6 +8902,38 @@
   "asked": "2026-12-24",
   "hash": "b8e420d624f838b01eb980971ba31a689bfd8a74",
   "hit": null
+ },
+ "131:iommu/rockchip: disable paging on banks that still page before a force reset": {
+  "asked": "2026-12-25",
+  "hash": "ddc636ec9eaa7d8d33d29def8a70b088f7a07b6c",
+  "hit": {
+   "date": "2026-11-23",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-23",
+    "id": 1220196,
+    "url": "https://patchwork.kernel.org/series/1220196/",
+    "version": 1
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-23",
+    "dts": null,
+    "match": "same",
+    "name": "iommu/rockchip: Disable paging on banks that still page before a force reset",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261123235154.315460-1-gahing@gahingwoo.com",
+    "version": 1
+   },
+   "series": "iommu/rockchip: Disable paging on banks that still page before a force reset",
+   "state": "new",
+   "subject": "iommu/rockchip: Disable paging on banks that still page before a force reset",
+   "url": "https://lore.kernel.org/r/20261123235154.315460-1-gahing@gahingwoo.com",
+   "version": 1,
+   "versions": [
+    1
+   ]
+  }
  },
  "131:iommu/rockchip: drop global rk_ops in favor of per-device ops": {
   "asked": "2026-12-24",
@@ -8609,6 +9811,16 @@
   "hash": "dfaa4111d15775f93dc8c056c0582da535e5456c",
   "hit": null
  },
+ "131:media: synopsys: hdmirx: queue the audio work on system_dfl_wq": {
+  "asked": "2026-12-25",
+  "hash": "99a94dc31bb68857ae4ac4775ed9c730746e3a55",
+  "hit": null
+ },
+ "131:media: synopsys: hdmirx: reset the audio domain when enabling it": {
+  "asked": "2026-12-25",
+  "hash": "613b4fa6a1df5b99905242b4046fcce2e6b210d0",
+  "hit": null
+ },
  "131:media: v4l2-core: initialize h264 frame_mbs_only_flag as 1": {
   "asked": "2026-12-24",
   "hash": "c011b76be07e1b544b1872468a2465d5388e8205",
@@ -8708,6 +9920,11 @@
  "131:mfd: khadas-mcu: add edge2 registers": {
   "asked": "2026-12-24",
   "hash": "7a9aca058e4108005d6e33372f333ad26807178b",
+  "hit": null
+ },
+ "131:mfd: khadas-mcu: add khadas edge2 mcu variant": {
+  "asked": "2026-12-25",
+  "hash": "eb7d50e84d0aa9f7a6db4a8f10192706683f0e19",
   "hit": null
  },
  "131:mfd: khadas-mcu: drop unused code": {
@@ -8810,14 +10027,24 @@
   "hash": "2ccfee130325d3c0743f4a8d60af54e11d6ec51f",
   "hit": null
  },
+ "131:mmc: sdhci-of-dwcmshc: fix rk3588 hs400 tx dll tap": {
+  "asked": "2026-12-25",
+  "hash": "e77f315b92f9e3b32c079b50d66c97ada5616b97",
+  "hit": null
+ },
+ "131:mmc: sdhci-of-dwcmshc: support clk-phase-mmc-hs400 on rockchip": {
+  "asked": "2026-12-25",
+  "hash": "0668939c66c6e7c01e8c55164d2abf0e36ddbeb1",
+  "hit": null
+ },
  "131:mmc: sdio: skip the 1.8v switch when the host already signals at 1.8v": {
   "asked": "2026-12-24",
   "hash": "fc54e5bc0b84551f89b37fd853bcc8476834e38b",
   "hit": null
  },
  "131:net: dsa: realtek: add support for use of an optional mdio node": {
-  "asked": "2026-12-24",
-  "hash": "a226ef0f71b5cf5f73077dce9647f0d7d09c8634",
+  "asked": "2026-12-25",
+  "hash": "872cf167c52583da9df3601c1799ccea1efae429",
   "hit": {
    "date": "2025-07-27",
    "dts": null,
@@ -8827,7 +10054,7 @@
     "url": "https://patchwork.kernel.org/series/986228/",
     "version": 1
    },
-   "match": "content",
+   "match": "subject",
    "now": {
     "date": "2025-07-27",
     "dts": null,
@@ -8848,8 +10075,8 @@
   }
  },
  "131:net: dsa: realtek: fix reset-gpios handling": {
-  "asked": "2026-12-24",
-  "hash": "d1251d3ea65d6cd1df51c74ea3ffc3c52ccca1c2",
+  "asked": "2026-12-25",
+  "hash": "0048e9317f7080a7896dfc8d220e5860a60a7de5",
   "hit": null
  },
  "131:net: dsa: realtek: remove unused user_mii_bus from realtek_priv": {
@@ -8904,6 +10131,16 @@
   "hash": "f393b787ff5635616b16384310e195ac6c22c2eb",
   "hit": null
  },
+ "131:net: phy: realtek: re-init after reset": {
+  "asked": "2026-12-25",
+  "hash": "209b3434bca7c06bde0baa6a38d45c9439272e9a",
+  "hit": null
+ },
+ "131:net: phy: realtek: reset after clock enable": {
+  "asked": "2026-12-25",
+  "hash": "cdc23f65c9f97ea6eaa4b807d83e46327e7880bc",
+  "hit": null
+ },
  "131:net: stmmac: add generic suspend/resume helper for pci-based controllers": {
   "asked": "2026-12-05",
   "hash": "4ca0e96e0a2e9412a628dcb4e2f1a28ad849766a",
@@ -8925,13 +10162,13 @@
   "hit": null
  },
  "131:net: stmmac: dwmac-rk: add rk3562 gmac support": {
-  "asked": "2026-12-24",
-  "hash": "915ef42274fa5c36163458c6e2063cac3a2bc9bc",
+  "asked": "2026-12-25",
+  "hash": "9109a0cde1e4e5680534e4f1754b2baf485f9642",
   "hit": null
  },
  "131:net: stmmac: dwmac-rk: keep the gmac powered when the phy wakes the system": {
-  "asked": "2026-12-24",
-  "hash": "aed8c0168079a70640fd6dc9a3b63ece5ed0e555",
+  "asked": "2026-12-25",
+  "hash": "82d9c9b4de2757888cfcc0820cfc7ac7f82a75e0",
   "hit": {
    "date": "2026-09-30",
    "dts": null,
@@ -8941,7 +10178,7 @@
     "url": "https://patchwork.kernel.org/series/1177204/",
     "version": 1
    },
-   "match": "content",
+   "match": "subject",
    "now": {
     "date": "2026-09-30",
     "dts": null,
@@ -8987,8 +10224,8 @@
   "hit": null
  },
  "131:of: dt-overlay configfs interface": {
-  "asked": "2026-12-19",
-  "hash": "316a24e1c88963bbb116216f8d916fefe244301f",
+  "asked": "2026-12-25",
+  "hash": "6886b53d1b58298b2169b6d2e45b24cbca032986",
   "hit": null
  },
  "131:orange pi 5 max/ultra: fix bluetooth": {
@@ -9049,8 +10286,8 @@
   }
  },
  "131:pci: dw-rockchip: add helper function for dll interrupts": {
-  "asked": "2026-12-19",
-  "hash": "04cb8c19555760089e0833981532b426acfd8a69",
+  "asked": "2026-12-25",
+  "hash": "943002d199b3715cc779d06f4cd9376f73faf18f",
   "hit": {
    "date": "2026-11-05",
    "dts": null,
@@ -9147,8 +10384,8 @@
   }
  },
  "131:pci: dw-rockchip: add system pm support": {
-  "asked": "2026-12-18",
-  "hash": "9abc0d7a2b0badec764fd736b66e7d5e8189cca5",
+  "asked": "2026-12-25",
+  "hash": "8db3da5447e1baa8aa197d18f94db6e4b56d5491",
   "hit": {
    "date": "2026-11-05",
    "dts": null,
@@ -9316,7 +10553,7 @@
   }
  },
  "131:pci: dwc: add suspend_poweroff flag for platforms with rc power loss": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "c100d3872328ddb1705bd04965c8a845256eb58b",
   "hit": null
  },
@@ -9387,6 +10624,171 @@
   "hash": "ccf7a6ceb9d0597e379729b3ab636641f21c082a",
   "hit": null
  },
+ "131:phy: rockchip: inno-usb2: ignore regmap_write return codes": {
+  "asked": "2026-12-25",
+  "hash": "7ef50d9d4f3cc3b931c59b3429fced195e4cd570",
+  "hit": {
+   "date": "2026-11-10",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-10",
+    "id": 1207500,
+    "url": "https://patchwork.kernel.org/series/1207500/",
+    "version": 5
+   },
+   "match": "subject",
+   "now": {
+    "date": "2026-11-10",
+    "dts": null,
+    "match": "same",
+    "name": "phy: rockchip: inno-usb2: ignore regmap_write return codes",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261110-phy-rockchip-inno-usb2-clock-fix-v5-2-d2e24582ab22@collabora.com",
+    "version": 5
+   },
+   "series": "phy: rockchip: inno-usb2: ensure PHY is running when clock is requested",
+   "state": "new",
+   "subject": "phy: rockchip: inno-usb2: ignore regmap_write return codes",
+   "url": "https://lore.kernel.org/r/20261110-phy-rockchip-inno-usb2-clock-fix-v5-2-d2e24582ab22@collabora.com",
+   "version": 5,
+   "versions": [
+    5
+   ]
+  }
+ },
+ "131:phy: rockchip: inno-usb2: ignore reset_control return codes": {
+  "asked": "2026-12-25",
+  "hash": "8942f70142726c9bad61276aeb38b2c0d5fa02ab",
+  "hit": {
+   "date": "2026-11-10",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-10",
+    "id": 1207500,
+    "url": "https://patchwork.kernel.org/series/1207500/",
+    "version": 5
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-10",
+    "dts": null,
+    "match": "same",
+    "name": "phy: rockchip: inno-usb2: ignore reset_control return codes",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261110-phy-rockchip-inno-usb2-clock-fix-v5-3-d2e24582ab22@collabora.com",
+    "version": 5
+   },
+   "series": "phy: rockchip: inno-usb2: ensure PHY is running when clock is requested",
+   "state": "new",
+   "subject": "phy: rockchip: inno-usb2: ignore reset_control return codes",
+   "url": "https://lore.kernel.org/r/20261110-phy-rockchip-inno-usb2-clock-fix-v4-3-51acc071634f@collabora.com",
+   "version": 4,
+   "versions": [
+    4,
+    5
+   ]
+  }
+ },
+ "131:phy: rockchip: inno-usb2: move suspend handling into new function": {
+  "asked": "2026-12-25",
+  "hash": "1325f3fb2c5631f62e7597117d6a4c5429b162bd",
+  "hit": {
+   "date": "2026-11-10",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-10",
+    "id": 1207500,
+    "url": "https://patchwork.kernel.org/series/1207500/",
+    "version": 5
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-10",
+    "dts": null,
+    "match": "same",
+    "name": "phy: rockchip: inno-usb2: move suspend handling into new function",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261110-phy-rockchip-inno-usb2-clock-fix-v5-5-d2e24582ab22@collabora.com",
+    "version": 5
+   },
+   "series": "phy: rockchip: inno-usb2: ensure PHY is running when clock is requested",
+   "state": "new",
+   "subject": "phy: rockchip: inno-usb2: move suspend handling into new function",
+   "url": "https://lore.kernel.org/r/20261110-phy-rockchip-inno-usb2-clock-fix-v4-4-51acc071634f@collabora.com",
+   "version": 4,
+   "versions": [
+    4,
+    5
+   ]
+  }
+ },
+ "131:phy: rockchip: inno-usb2: simplify and unify phy op debug messages": {
+  "asked": "2026-12-25",
+  "hash": "f27898aab294f30eb706bb2255d24e65df127dfc",
+  "hit": {
+   "date": "2026-10-01",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-10",
+    "id": 1207500,
+    "url": "https://patchwork.kernel.org/series/1207500/",
+    "version": 5
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-10",
+    "dts": null,
+    "match": "same",
+    "name": "phy: rockchip: inno-usb2: simplify and unify PHY op debug messages",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261110-phy-rockchip-inno-usb2-clock-fix-v5-1-d2e24582ab22@collabora.com",
+    "version": 5
+   },
+   "series": "phy: rockchip: inno-usb2: ensure PHY is running when clock is requested",
+   "state": "new",
+   "subject": "phy: rockchip: inno-usb2: simplify and unify PHY op debug messages",
+   "url": "https://lore.kernel.org/r/20261001-phy-rockchip-inno-usb2-clock-fix-v2-1-e01bf509359e@collabora.com",
+   "version": 2,
+   "versions": [
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ "131:phy: rockchip: inno-usb2: use devm for 480m clock registration": {
+  "asked": "2026-12-25",
+  "hash": "8da08d8756e5d7fb17710ca84575465f1df42ef3",
+  "hit": {
+   "date": "2026-11-10",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-10",
+    "id": 1207500,
+    "url": "https://patchwork.kernel.org/series/1207500/",
+    "version": 5
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-10",
+    "dts": null,
+    "match": "same",
+    "name": "phy: rockchip: inno-usb2: use devm for 480m clock registration",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261110-phy-rockchip-inno-usb2-clock-fix-v5-4-d2e24582ab22@collabora.com",
+    "version": 5
+   },
+   "series": "phy: rockchip: inno-usb2: ensure PHY is running when clock is requested",
+   "state": "new",
+   "subject": "phy: rockchip: inno-usb2: use devm for 480m clock registration",
+   "url": "https://lore.kernel.org/r/20261110-phy-rockchip-inno-usb2-clock-fix-v5-4-d2e24582ab22@collabora.com",
+   "version": 5,
+   "versions": [
+    5
+   ]
+  }
+ },
  "131:phy: rockchip: naneng-combphy: fix rk3588 sata pipe_con1 register offset": {
   "asked": "2026-12-24",
   "hash": "0acfb6d4cf2489cd7e2acf4eda1471e8a9d7d96f",
@@ -9425,10 +10827,220 @@
   "hash": "d54d4627bc574dea11b83920b3b732d9205e5cd3",
   "hit": null
  },
+ "131:phy: rockchip: usbdp: add dp lane setup to power state update": {
+  "asked": "2026-12-25",
+  "hash": "00eaef4a1aace1ce8ea60f9bfd933c61a536db72",
+  "hit": {
+   "date": "2026-11-14",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-19",
+    "id": 1216617,
+    "url": "https://patchwork.kernel.org/series/1216617/",
+    "version": 18
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-19",
+    "dts": null,
+    "match": "same",
+    "name": "phy: rockchip: usbdp: Add DP lane setup to power state update",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261119-b4-rockchip-usbdp-cleanup-part3-v18-7-fb325e336494@collabora.com",
+    "version": 18
+   },
+   "series": "phy: rockchip: usbdp: Fix runtime muxing between USB3 and DP",
+   "state": "new",
+   "subject": "phy: rockchip: usbdp: Add DP lane setup to power state update",
+   "url": "https://lore.kernel.org/r/20261114-b4-rockchip-usbdp-cleanup-part3-v17-7-1af5f566408e@collabora.com",
+   "version": 17,
+   "versions": [
+    17,
+    18
+   ]
+  }
+ },
+ "131:phy: rockchip: usbdp: add usb-c state without dp enabled": {
+  "asked": "2026-12-25",
+  "hash": "922b307f68729e07f8d27d353515cf93a595063b",
+  "hit": {
+   "date": "2026-11-19",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-19",
+    "id": 1216617,
+    "url": "https://patchwork.kernel.org/series/1216617/",
+    "version": 18
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-19",
+    "dts": null,
+    "match": "same",
+    "name": "phy: rockchip: usbdp: Add USB-C state without DP enabled",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261119-b4-rockchip-usbdp-cleanup-part3-v18-6-fb325e336494@collabora.com",
+    "version": 18
+   },
+   "series": "phy: rockchip: usbdp: Fix runtime muxing between USB3 and DP",
+   "state": "new",
+   "subject": "phy: rockchip: usbdp: Add USB-C state without DP enabled",
+   "url": "https://lore.kernel.org/r/20261119-b4-rockchip-usbdp-cleanup-part3-v18-6-fb325e336494@collabora.com",
+   "version": 18,
+   "versions": [
+    18
+   ]
+  }
+ },
  "131:phy: rockchip: usbdp: apply a pending dp hpd state on dp phy init": {
   "asked": "2026-12-20",
   "hash": "ef1a89c7eae24560a63ee45e1de101a0bbe88617",
   "hit": null
+ },
+ "131:phy: rockchip: usbdp: disable usb3 port during normal power-on": {
+  "asked": "2026-12-25",
+  "hash": "316a9904b50335c4cd81aa7fcf8e96ace326857e",
+  "hit": {
+   "date": "2026-11-14",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-19",
+    "id": 1216617,
+    "url": "https://patchwork.kernel.org/series/1216617/",
+    "version": 18
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-19",
+    "dts": null,
+    "match": "same",
+    "name": "phy: rockchip: usbdp: Disable USB3 port during normal power-on",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261119-b4-rockchip-usbdp-cleanup-part3-v18-1-fb325e336494@collabora.com",
+    "version": 18
+   },
+   "series": "phy: rockchip: usbdp: Fix runtime muxing between USB3 and DP",
+   "state": "new",
+   "subject": "phy: rockchip: usbdp: Disable USB3 port during normal power-on",
+   "url": "https://lore.kernel.org/r/20261114-b4-rockchip-usbdp-cleanup-part3-v17-1-1af5f566408e@collabora.com",
+   "version": 17,
+   "versions": [
+    17,
+    18
+   ]
+  }
+ },
+ "131:phy: rockchip: usbdp: drop -eprobe_defer hack": {
+  "asked": "2026-12-25",
+  "hash": "f72a30ed41a5666658c4f4d006fe047d3a7c9056",
+  "hit": {
+   "date": "2026-07-03",
+   "dts": null,
+   "latest": {
+    "date": "2026-08-13",
+    "id": 1145712,
+    "url": "https://patchwork.kernel.org/series/1145712/",
+    "version": 14
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-19",
+    "dts": null,
+    "match": "same",
+    "name": "phy: rockchip: usbdp: Drop -EPROBE_DEFER hack",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261119-b4-rockchip-usbdp-cleanup-part3-v18-2-fb325e336494@collabora.com",
+    "version": 18
+   },
+   "series": "phy: rockchip: usbdp: Clean up the mess",
+   "state": "new",
+   "subject": "phy: rockchip: usbdp: Drop -EPROBE_DEFER hack",
+   "url": "https://lore.kernel.org/r/20260703-rockchip-usbdp-cleanup-v10-32-a392711ca8a9@collabora.com",
+   "version": 10,
+   "versions": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ]
+  }
+ },
+ "131:phy: rockchip: usbdp: fix power state handling": {
+  "asked": "2026-12-25",
+  "hash": "1b31216897f11ff57759100d57d6846ee9efe09b",
+  "hit": {
+   "date": "2026-11-19",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-19",
+    "id": 1216617,
+    "url": "https://patchwork.kernel.org/series/1216617/",
+    "version": 18
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-19",
+    "dts": null,
+    "match": "same",
+    "name": "phy: rockchip: usbdp: Fix power state handling",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261119-b4-rockchip-usbdp-cleanup-part3-v18-4-fb325e336494@collabora.com",
+    "version": 18
+   },
+   "series": "phy: rockchip: usbdp: Fix runtime muxing between USB3 and DP",
+   "state": "new",
+   "subject": "phy: rockchip: usbdp: Fix power state handling",
+   "url": "https://lore.kernel.org/r/20261119-b4-rockchip-usbdp-cleanup-part3-v18-4-fb325e336494@collabora.com",
+   "version": 18,
+   "versions": [
+    18
+   ]
+  }
+ },
+ "131:phy: rockchip: usbdp: re-init phy on mux change": {
+  "asked": "2026-12-25",
+  "hash": "d056dc1bedf90f7ba1d34cad73dd27aaae761e06",
+  "hit": {
+   "date": "2026-07-03",
+   "dts": null,
+   "latest": {
+    "date": "2026-08-13",
+    "id": 1145712,
+    "url": "https://patchwork.kernel.org/series/1145712/",
+    "version": 14
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-19",
+    "dts": null,
+    "match": "same",
+    "name": "phy: rockchip: usbdp: Re-init PHY on mux change",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261119-b4-rockchip-usbdp-cleanup-part3-v18-5-fb325e336494@collabora.com",
+    "version": 18
+   },
+   "series": "phy: rockchip: usbdp: Clean up the mess",
+   "state": "new",
+   "subject": "phy: rockchip: usbdp: Re-init PHY on mux change",
+   "url": "https://lore.kernel.org/r/20260703-rockchip-usbdp-cleanup-v10-35-a392711ca8a9@collabora.com",
+   "version": 10,
+   "versions": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ]
+  }
  },
  "131:phy: rockchip: usbdp: re-init the phy on orientation change": {
   "asked": "2026-12-20",
@@ -9470,6 +11082,39 @@
     13,
     14,
     15
+   ]
+  }
+ },
+ "131:phy: rockchip: usbdp: rename mode to hw_mode": {
+  "asked": "2026-12-25",
+  "hash": "10dbfdd3d6506fc7d2230b45398463a205a0ba26",
+  "hit": {
+   "date": "2026-11-14",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-19",
+    "id": 1216617,
+    "url": "https://patchwork.kernel.org/series/1216617/",
+    "version": 18
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-19",
+    "dts": null,
+    "match": "same",
+    "name": "phy: rockchip: usbdp: Rename mode to hw_mode",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261119-b4-rockchip-usbdp-cleanup-part3-v18-3-fb325e336494@collabora.com",
+    "version": 18
+   },
+   "series": "phy: rockchip: usbdp: Fix runtime muxing between USB3 and DP",
+   "state": "new",
+   "subject": "phy: rockchip: usbdp: Rename mode to hw_mode",
+   "url": "https://lore.kernel.org/r/20261114-b4-rockchip-usbdp-cleanup-part3-v17-3-1af5f566408e@collabora.com",
+   "version": 17,
+   "versions": [
+    17,
+    18
    ]
   }
  },
@@ -9771,8 +11416,8 @@
   "hit": null
  },
  "131:revert to rk3308 vendor codec driver for linux 6.19": {
-  "asked": "2026-12-23",
-  "hash": "2528f5d28488b115b2fd4335710e6900fb18010b",
+  "asked": "2026-12-25",
+  "hash": "77d35101ed51c11b546ee61e73c286dd125090eb",
   "hit": null
  },
  "131:rfc: arm64: dts: rockchip: rk3588: use scmi gpu clk as main gpu clock": {
@@ -10153,6 +11798,11 @@
    ]
   }
  },
+ "131:thermal: khadas_mcu_fan: support the khadas edge2 mcu": {
+  "asked": "2026-12-25",
+  "hash": "1f9c20413c9acb2f21ebcfc40941ffba3085e8b0",
+  "hit": null
+ },
  "131:thermal: rockchip: add calibrated rk3562 temperature monitoring": {
   "asked": "2026-12-24",
   "hash": "9c21f08930be6b2efbe5ff158cd4d373f489c99f",
@@ -10164,14 +11814,51 @@
   "hit": null
  },
  "131:update rockchip64 edge to 5.19 (#4039)": {
-  "asked": "2026-12-24",
-  "hash": "80b76ca0b7e62a006bc5afcff1772731a0902f51",
+  "asked": "2026-12-25",
+  "hash": "fef007633100db52505bd6e2e208717d8d023de6",
   "hit": null
  },
  "131:usb3 reset properties": {
   "asked": "2026-12-23",
   "hash": "26fd47dad1b7a861a8d78edcb14d7066355a3d00",
   "hit": null
+ },
+ "131:usb: dwc3: core: add post phy registration hook for platform glue": {
+  "asked": "2026-12-25",
+  "hash": "c52aefdac1dda720644c0756db04b88a8c48e140",
+  "hit": {
+   "date": "2026-09-15",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-14",
+    "id": 1211103,
+    "url": "https://patchwork.kernel.org/series/1211103/",
+    "version": 19
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-11-14",
+    "dts": null,
+    "match": "same",
+    "name": "usb: dwc3: core: add post PHY registration hook for platform glue",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261114-b4-rockchip-dwc3-rockchip-glue-v19-4-b79fb5f4b42a@collabora.com",
+    "version": 19
+   },
+   "series": "usb: dwc3: introduce Rockchip glue driver",
+   "state": "new",
+   "subject": "usb: dwc3: core: add post PHY registration hook for platform glue",
+   "url": "https://lore.kernel.org/r/20260915-b4-rockchip-dwc3-rockchip-glue-v1-3-763bb546824e@collabora.com",
+   "version": 1,
+   "versions": [
+    1,
+    14,
+    16,
+    17,
+    18,
+    19
+   ]
+  }
  },
  "131:usb: dwc3: extend reset quirk support to include role-switch": {
   "asked": "2026-12-24",
@@ -10188,9 +11875,111 @@
   "hash": "cbd372eebdf61a5dc647ea56fc6f812311de9d13",
   "hit": null
  },
+ "131:usb: typec: fusb302: don't stop toggling at a lone ra": {
+  "asked": "2026-12-25",
+  "hash": "c55bdaa6a75318b275ef503aee12638092f520a8",
+  "hit": null
+ },
+ "131:usb: typec: fusb302: drain the rx fifo on each pd interrupt": {
+  "asked": "2026-12-25",
+  "hash": "6dafd8649d0604f91e2f22df78bfb19faa67a40a",
+  "hit": {
+   "date": "2026-11-27",
+   "dts": null,
+   "latest": {
+    "date": "2026-11-27",
+    "id": 1224315,
+    "url": "https://patchwork.kernel.org/series/1224315/",
+    "version": 2
+   },
+   "match": "subject",
+   "now": {
+    "date": "2026-11-27",
+    "dts": null,
+    "match": "same",
+    "name": "usb: typec: fusb302: Drain the RX FIFO on each PD interrupt",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261127-fusb302-getsourcecap-v2-2-6770eb1e7945@flipper.net",
+    "version": 2
+   },
+   "series": "usb: typec: fusb302: Make full PD 3.0 work on the 2.0-only FUSB302",
+   "state": "new",
+   "subject": "usb: typec: fusb302: Drain the RX FIFO on each PD interrupt",
+   "url": "https://lore.kernel.org/r/20261127-fusb302-getsourcecap-v2-2-6770eb1e7945@flipper.net",
+   "version": 2,
+   "versions": [
+    2
+   ]
+  }
+ },
+ "131:usb: typec: fusb302: drop custom gpio interrupt logic": {
+  "asked": "2026-12-25",
+  "hash": "9ac76220dd47dfdcdd9a2340df8dfb666cf15969",
+  "hit": null
+ },
+ "131:usb: typec: fusb302: move gpio_int_n into function local scope": {
+  "asked": "2026-12-25",
+  "hash": "912a4a5db340da6b713a930ece117d076a8223bb",
+  "hit": null
+ },
+ "131:usb: typec: fusb302: rename init_gpio into fusb302_init_irq": {
+  "asked": "2026-12-25",
+  "hash": "ce26b59996b5f1dd6d49e2180f092e5502843801",
+  "hit": null
+ },
+ "131:usb: typec: fusb302: rework gpio_int_n_irq handling": {
+  "asked": "2026-12-25",
+  "hash": "60f47d0d114d96b4415353c76a467269d34047d4",
+  "hit": null
+ },
+ "131:usb: typec: fusb302: send pd messages longer than one smbus block": {
+  "asked": "2026-12-25",
+  "hash": "f44168ed71fb9596765e592e3fdec9188efed69d",
+  "hit": null
+ },
+ "131:usb: typec: fusb302: switch to device managed resources": {
+  "asked": "2026-12-25",
+  "hash": "8efa9d04b7bbd50404af011bd3e5c43992679d48",
+  "hit": null
+ },
+ "131:usb: typec: fusb302: switch to devm_pm_set_wake_irq": {
+  "asked": "2026-12-25",
+  "hash": "2111fa2b5022e526b7b035593f89dd409161e3eb",
+  "hit": null
+ },
+ "131:usb: typec: mux: initialize mux switch array": {
+  "asked": "2026-12-25",
+  "hash": "f081fe8d0ff99f049107f73c8f4497957e1dbdd3",
+  "hit": null
+ },
+ "131:usb: typec: tcpci: register a dp hpd bridge for the connector": {
+  "asked": "2026-12-25",
+  "hash": "ebb08bbd38dd3c04e93b7dbcf8c087fc0424acc0",
+  "hit": null
+ },
  "131:usb: typec: tcpci_rt1711h: add hynetek husb311 ids": {
   "asked": "2026-12-24",
   "hash": "bd5f05db40d6eb38d7054da434919a0a2c6d12f2",
+  "hit": null
+ },
+ "131:usb: typec: tcpci_rt1711h: enable sop' communication": {
+  "asked": "2026-12-25",
+  "hash": "0973e0141605082cb78b55df7a81e46f9087c03d",
+  "hit": null
+ },
+ "131:usb: typec: tcpm: add device managed port registration": {
+  "asked": "2026-12-25",
+  "hash": "2d621910ec7e08d9d87335786d63ad21b2268b14",
+  "hit": null
+ },
+ "131:usb: typec: tcpm: allocate pd_list entries non device managed": {
+  "asked": "2026-12-25",
+  "hash": "5ff39e7d551796204722d2b17c07470025494ebc",
+  "hit": null
+ },
+ "131:usb: typec: tcpm: also use snk_wait_capabilities_timeout for vbus_never_low": {
+  "asked": "2026-12-25",
+  "hash": "af0137638ca9dcfdbb3bf9c6e217016d8540a97c",
   "hit": null
  },
  "131:usb: typec: tcpm: fix pd devices/capabilities registration": {
@@ -17922,8 +19711,8 @@
   "hit": null
  },
  "221:net: ethernet: mtk_eth_soc: add lro support": {
-  "asked": "2026-12-24",
-  "hash": "60cf212561ffcfb659a9dcfb65bdacd9c65b7895",
+  "asked": "2026-12-25",
+  "hash": "1eaae8f5788a4ef1f9f21747e0282433d21e834e",
   "hit": {
    "date": "2026-05-09",
    "dts": null,
@@ -17933,7 +19722,7 @@
     "url": "https://patchwork.kernel.org/series/1092105/",
     "version": 8
    },
-   "match": "content",
+   "match": "subject",
    "now": {
     "date": "2026-05-09",
     "dts": null,
@@ -17959,8 +19748,8 @@
   "hit": null
  },
  "221:net: ethernet: mtk_eth_soc: add paths and serdes modes for mt7988": {
-  "asked": "2026-12-24",
-  "hash": "325d681850198ccfec19b88e50ba68a4609e0f9a",
+  "asked": "2026-12-25",
+  "hash": "2671164cfa75394354168f3f8c3197258fde9a6a",
   "hit": {
    "date": "2023-12-12",
    "dts": null,
@@ -18030,8 +19819,8 @@
   }
  },
  "221:net: ethernet: mtk_eth_soc: add rss support": {
-  "asked": "2026-12-24",
-  "hash": "d9ea2173aa462002f764d7efc63e28ecde28b7fd",
+  "asked": "2026-12-25",
+  "hash": "3f55b6fca5b445967fe43e71ea3e350849b409b1",
   "hit": {
    "date": "2026-05-09",
    "dts": null,
@@ -18097,8 +19886,8 @@
   "hit": null
  },
  "221:net: pcs: add driver for mediatek usxgmii pcs": {
-  "asked": "2026-12-24",
-  "hash": "3e95ccddc88cc24f03a141bb0b99c691edd65413",
+  "asked": "2026-12-25",
+  "hash": "d63d16e739a32cf0cbcae9113cfb00b66a741931",
   "hit": {
    "date": "2023-12-12",
    "dts": null,
@@ -18129,9 +19918,36 @@
   }
  },
  "221:net: pcs: airoha: add pcs driver for airoha soc": {
-  "asked": "2026-12-24",
-  "hash": "cad7efaac34be8f2d5306a265e1729b25127de41",
-  "hit": null
+  "asked": "2026-12-25",
+  "hash": "c5d923ecc08619449657bfd70ba59caaef0cb3b2",
+  "hit": {
+   "date": "2025-04-06",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-22",
+    "id": 1251443,
+    "url": "https://patchwork.kernel.org/series/1251443/",
+    "version": 27
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-22",
+    "dts": null,
+    "match": "files",
+    "name": "net: pcs: implement Firmware node support for PCS driver",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-4-b8ad23a7bcc1@gmail.com",
+    "version": 27
+   },
+   "series": "net: pcs: Introduce support for fwnode PCS",
+   "state": "new",
+   "subject": "net: pcs: airoha: add PCS driver for Airoha SoC",
+   "url": "https://lore.kernel.org/r/20250406221423.9723-10-ansuelsmth@gmail.com",
+   "version": 2,
+   "versions": [
+    2
+   ]
+  }
  },
  "221:net: pcs: drop downstream kconfig backup": {
   "asked": "2026-12-24",
@@ -18196,8 +20012,8 @@
   "hit": null
  },
  "221:net: pcs: pcs-mtk-lynxi: add platform driver for mt7988": {
-  "asked": "2026-12-24",
-  "hash": "64c8cc89d173761a7ffee14ba87efb4308f22531",
+  "asked": "2026-12-25",
+  "hash": "a555c91b76be6a6284c4eb2f612ec9cdf143ab32",
   "hit": {
    "date": "2023-12-12",
    "dts": null,
@@ -18278,8 +20094,8 @@
   }
  },
  "221:net: phylink: add phylink_release_pcs() to externally release a pcs": {
-  "asked": "2026-12-24",
-  "hash": "9210378e3a91152c935ab14b2fb9243d160f807f",
+  "asked": "2026-12-25",
+  "hash": "1253b7a4ce5a69da8dcac90c0bffc557cadd52ff",
   "hit": {
    "date": "2026-07-30",
    "dts": null,
@@ -18302,8 +20118,8 @@
   }
  },
  "221:net: phylink: introduce internal phylink pcs handling": {
-  "asked": "2026-12-24",
-  "hash": "368cc36baf67aa4ac837d8bcc5d2c2579d8c6692",
+  "asked": "2026-12-25",
+  "hash": "fae101b9daffc8bd449081f7e1bdbd1a6125d4a7",
   "hit": {
    "date": "2026-12-22",
    "dts": null,
@@ -18334,8 +20150,41 @@
   }
  },
  "221:net: phylink: keep and use mac supported_interfaces in phylink struct": {
-  "asked": "2026-12-24",
-  "hash": "db1975d6e3986ce80ea1f008a3b8cdf98e25eb18",
+  "asked": "2026-12-25",
+  "hash": "044f352d9a05c0d3ba5b16afdbf6aa776c4b609d",
+  "hit": {
+   "date": "2026-07-17",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-22",
+    "id": 1251443,
+    "url": "https://patchwork.kernel.org/series/1251443/",
+    "version": 27
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-12-22",
+    "dts": null,
+    "match": "subject",
+    "name": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-2-b8ad23a7bcc1@gmail.com",
+    "version": 27
+   },
+   "series": "net: pcs: Introduce support for fwnode PCS",
+   "state": "new",
+   "subject": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
+   "url": "https://lore.kernel.org/r/20260717065448.1498335-2-ansuelsmth@gmail.com",
+   "version": 9,
+   "versions": [
+    9,
+    10
+   ]
+  }
+ },
+ "221:net: phylink: support late pcs provider attach": {
+  "asked": "2026-12-25",
+  "hash": "d1de0ccbf5bd42147451270dd13aa722faad5682",
   "hit": {
    "date": "2026-12-22",
    "dts": null,
@@ -18350,38 +20199,6 @@
     "date": "2026-12-22",
     "dts": null,
     "match": "same",
-    "name": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
-    "state": "new",
-    "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-2-b8ad23a7bcc1@gmail.com",
-    "version": 27
-   },
-   "series": "net: pcs: Introduce support for fwnode PCS",
-   "state": "new",
-   "subject": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
-   "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-2-b8ad23a7bcc1@gmail.com",
-   "version": 27,
-   "versions": [
-    27
-   ]
-  }
- },
- "221:net: phylink: support late pcs provider attach": {
-  "asked": "2026-12-24",
-  "hash": "3c75e322d53b1bfb7e01ee762154a975f52b81ed",
-  "hit": {
-   "date": "2025-04-06",
-   "dts": null,
-   "latest": {
-    "date": "2026-12-22",
-    "id": 1251443,
-    "url": "https://patchwork.kernel.org/series/1251443/",
-    "version": 27
-   },
-   "match": "content",
-   "now": {
-    "date": "2026-12-22",
-    "dts": null,
-    "match": "subject",
     "name": "net: phylink: support late PCS provider attach",
     "state": "new",
     "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-9-b8ad23a7bcc1@gmail.com",
@@ -18390,10 +20207,10 @@
    "series": "net: pcs: Introduce support for fwnode PCS",
    "state": "new",
    "subject": "net: phylink: support late PCS provider attach",
-   "url": "https://lore.kernel.org/r/20250406221423.9723-8-ansuelsmth@gmail.com",
-   "version": 2,
+   "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-9-b8ad23a7bcc1@gmail.com",
+   "version": 27,
    "versions": [
-    2
+    27
    ]
   }
  },
@@ -20121,13 +21938,13 @@
   "hit": null
  },
  "337:asoc: meson: add s4 tohdmitx control": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "6a11bea70f7f7b09af07753ae3428acae4d4754f",
   "hit": null
  },
  "337:asoc: meson: aiu: fix hdmi codec control selection": {
-  "asked": "2026-12-24",
-  "hash": "06eb28c8f0bd1c5fbfb1d21af70fc2781a0e9ed5",
+  "asked": "2026-12-25",
+  "hash": "4c6564f12bcb8d1cbddeac0379d495e699931a0f",
   "hit": {
    "date": "2021-10-02",
    "dts": null,
@@ -20272,7 +22089,7 @@
   }
  },
  "337:clk: meson: g12a: restore the cpu clocks after a firmware suspend": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "3c15411c3fa7a4a90fdf19fcc346b17f40a62d96",
   "hit": {
    "date": "2026-12-17",
@@ -22323,7 +24140,7 @@
   "hit": null
  },
  "337:serial: meson: restore the port after hibernation": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "2e1660c3a162ea80b68f06b101fb620ed5714bfe",
   "hit": {
    "date": "2026-12-18",
@@ -22392,8 +24209,8 @@
   }
  },
  "337:soc: amlogic: meson-gx-socinfo: move common code to header file": {
-  "asked": "2026-12-24",
-  "hash": "fbd032e74d3c0b40a6a23832eaf0ffa964aad9cd",
+  "asked": "2026-12-25",
+  "hash": "c71414cbf836c3894dd5fa035a98912ca52355b3",
   "hit": {
    "date": "2024-06-10",
    "dts": null,
@@ -24391,8 +26208,8 @@
   "hit": null
  },
  "421:arm64: dts: freescale: enable symbols in debix model a dtb": {
-  "asked": "2026-12-24",
-  "hash": "b2daf5cd0f897893e7dc72eb8daf5c4ad99d6b98",
+  "asked": "2026-12-25",
+  "hash": "1abf8bd757f6af1472b0a864613163b391a43c37",
   "hit": null
  },
  "421:arm64: dts: freescale: enable symbols in tq dtb's": {
@@ -24471,8 +26288,8 @@
   "hit": null
  },
  "421:asoc: fsl-asoc-card: use physical width as sai slot width for tlv320aic32x4": {
-  "asked": "2026-12-24",
-  "hash": "bfc76afe0c0863d3a9dd06de4f24397bf0c22c14",
+  "asked": "2026-12-25",
+  "hash": "bafaa95103c4ae09b439031b89b15077403248af",
   "hit": null
  },
  "421:drm/bridge: dw-hdmi-cec: restart transmit after error_init": {
@@ -24501,8 +26318,8 @@
   "hit": null
  },
  "421:phy: freescale: fsl-samsung-hdmi: keep runtime pm active": {
-  "asked": "2026-12-24",
-  "hash": "9454368804db22c22247f36f856764f78b9fc756",
+  "asked": "2026-12-25",
+  "hash": "233fb7b41ce18457eec0a4eeaa7f0f94042f55bf",
   "hit": null
  },
  "429:compile .scr and install overlays in right path": {
@@ -28271,7 +30088,7 @@
   }
  },
  "62:": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "7e870c0f7d89aa02fd78ac8e1f3712451ac6ad16",
   "hit": null
  },
@@ -28326,7 +30143,7 @@
   "hit": null
  },
  "62:add sunxi-addr driver - used to fix uwe5622 bluetooth mac addresses": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "c217c322f82b5d1f9d6c12b3ff4cd2f234dfe168",
   "hit": null
  },
@@ -28341,7 +30158,7 @@
   "hit": null
  },
  "62:add: ws2812 rgb driver for allwinner h616": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "92ebf8c4d88de9b6e82feee81426403e1df27ef1",
   "hit": null
  },
@@ -28707,7 +30524,7 @@
   }
  },
  "62:arm64: dts: allwinner: a523: add dwc3 usb3 node": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "96d2617e281df2d9ae0f5527f867a5e21dcfcc78",
   "hit": null
  },
@@ -29039,7 +30856,7 @@
   }
  },
  "62:arm64: dts: allwinner: a527-cubie-a5e: enable pcie/usb-c combophy": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "9e2f5ae991124da4b285cc7d916a209399ce4d7e",
   "hit": null
  },
@@ -29527,12 +31344,12 @@
   "hit": null
  },
  "62:arm64: dts: allwinner: h616 orangepi zero2: enable expansion board usb ports": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "3f3ed137fcc889daa6ac30e90e57050dc07dee39",
   "hit": null
  },
  "62:arm64: dts: allwinner: h616: add display pipeline": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "ebbe001dc2c1463e084f8259abef5e5f91a4e24a",
   "hit": {
    "date": "2026-11-26",
@@ -29640,7 +31457,7 @@
   "hit": null
  },
  "62:arm64: dts: allwinner: h616: add the lcd0 pin groups": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "73bbd03d85bbc2b45358b2d14bcc0c4ee73a8d99",
   "hit": null
  },
@@ -29822,7 +31639,7 @@
   "hit": null
  },
  "62:arm64: dts: allwinner: h700: update the cpu opps": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "b0efc0e69e0e03d17d8068179695c83a25526924",
   "hit": null
  },
@@ -30367,7 +32184,7 @@
   "hit": null
  },
  "62:arm64: dts: allwinner: sun55i-a523: add iommu and pcie/usb-c nodes": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "639bfb1a4ddc78911f10e2b7a2cfca723d0a903f",
   "hit": null
  },
@@ -30460,7 +32277,7 @@
   }
  },
  "62:arm64: dts: allwinner: sun55i-t527-avaota-a1: enable spi lcd": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "f3d7261dfd3431f3aaedb9160b1a311baca83239",
   "hit": null
  },
@@ -30599,10 +32416,10 @@
   }
  },
  "62:arm64: dts: allwinner: sun55i: add thermal sensors": {
-  "asked": "2026-12-24",
-  "hash": "1bc938279bc29b507ff79e569cfb60ef463dc95f",
+  "asked": "2026-12-25",
+  "hash": "e697864cd46f49c9d413acd270f24b67ad9a5b93",
   "hit": {
-   "date": "2026-09-13",
+   "date": "2026-12-04",
    "dts": {
     "diff": "diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi\nindex 85ef492ff..ced544154 100644\n--- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi\n+++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi\n@@ -11,6 +11,7 @@\n #include <dt-bindings/reset/sun55i-a523-r-ccu.h>\n #include <dt-bindings/power/allwinner,sun55i-a523-ppu.h>\n #include <dt-bindings/power/allwinner,sun55i-a523-pck-600.h>\n+#include <dt-bindings/thermal/thermal.h>\n \n / {\n \tinterrupt-parent = <&gic>;\n@@ -26,6 +27,7 @@ cpu0: cpu@0 {\n \t\t\tdevice_type = \"cpu\";\n \t\t\treg = <0x000>;\n \t\t\tenable-method = \"psci\";\n+\t\t\t#cooling-cells = <2>;\n \t\t};\n \n \t\tcpu1: cpu@100 {\n@@ -33,6 +35,7 @@ cpu1: cpu@100 {\n \t\t\tdevice_type = \"cpu\";\n \t\t\treg = <0x100>;\n \t\t\tenable-method = \"psci\";\n+\t\t\t#cooling-cells = <2>;\n \t\t};\n \n \t\tcpu2: cpu@200 {\n@@ -40,6 +43,7 @@ cpu2: cpu@200 {\n \t\t\tdevice_type = \"cpu\";\n \t\t\treg = <0x200>;\n \t\t\tenable-method = \"psci\";\n+\t\t\t#cooling-cells = <2>;\n \t\t};\n \n \t\tcpu3: cpu@300 {\n@@ -47,6 +51,7 @@ cpu3: cpu@300 {\n \t\t\tdevice_type = \"cpu\";\n \t\t\treg = <0x300>;\n \t\t\tenable-method = \"psci\";\n+\t\t\t#cooling-cells = <2>;\n \t\t};\n \n \t\tcpu4: cpu@400 {\n@@ -54,6 +59,7 @@ cpu4: cpu@400 {\n \t\t\tdevice_type = \"cpu\";\n \t\t\treg = <0x400>;\n \t\t\tenable-method = \"psci\";\n+\t\t\t#cooling-cells = <2>;\n \t\t};\n \n \t\tcpu5: cpu@500 {\n@@ -61,6 +67,7 @@ cpu5: cpu@500 {\n \t\t\tdevice_type = \"cpu\";\n \t\t\treg = <0x500>;\n \t\t\tenable-method = \"psci\";\n+\t\t\t#cooling-cells = <2>;\n \t\t};\n \n \t\tcpu6: cpu@600 {\n@@ -68,6 +75,7 @@ cpu6: cpu@600 {\n \t\t\tdevice_type = \"cpu\";\n \t\t\treg = <0x600>;\n \t\t\tenable-method = \"psci\";\n+\t\t\t#cooling-cells = <2>;\n \t\t};\n \n \t\tcpu7: cpu@700 {\n@@ -75,6 +83,7 @@ cpu7: cpu@700 {\n \t\t\tdevice_type = \"cpu\";\n \t\t\treg = <0x700>;\n \t\t\tenable-method = \"psci\";\n+\t\t\t#cooling-cells = <2>;\n \t\t};\n \t};\n \n@@ -380,6 +389,30 @@ gpadc: adc@2009000 {\n \t\t\tstatus = \"disabled\";\n \t\t};\n \n+\t\tths1: thermal-sensor@2009400 {\n+\t\t\tcompatible = \"allwinner,sun55i-a523-ths1\";\n+\t\t\treg = <0x02009400 0x400>;\n+\t\t\tinterrupts = <GIC_SPI 62 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&ccu CLK_BUS_THS>, <&ccu CLK_GPADC1>;\n+\t\t\tclock-names = \"bus\", \"mod\";\n+\t\t\tresets = <&ccu RST_BUS_THS>;\n+\t\t\tnvmem-cells = <&ths_calibration0>, <&ths_calibration1>;\n+\t\t\tnvmem-cell-names = \"calibration\", \"calibration-second-part\";\n+\t\t\t#thermal-sensor-cells = <1>;\n+\t\t};\n+\n+\t\tths0: thermal-sensor@200a000 {\n+\t\t\tcompatible = \"allwinner,sun55i-a523-ths0\";\n+\t\t\treg = <0x0200a000 0x400>;\n+\t\t\tinterrupts = <GIC_SPI 39 IRQ_TYPE_LEVEL_HIGH>;\n+\t\t\tclocks = <&ccu CLK_BUS_THS>, <&ccu CLK_GPADC0>;\n+\t\t\tclock-names = \"bus\", \"mod\";\n+\t\t\tresets = <&ccu RST_BUS_THS>;\n+\t\t\tnvmem-cells = <&ths_calibration0>, <&ths_calibration1>;\n+\t\t\tnvmem-cell-names = \"calibration\", \"calibration-second-part\";\n+\t\t\t#thermal-sensor-cells = <0>;\n+\t\t};\n+\n \t\twdt: watchdog@2050000 {\n \t\t\tcompatible = \"allwinner,sun55i-a523-wdt\";\n \t\t\treg = <0x2050000 0x20>;\n@@ -611,6 +644,14 @@ sid: efuse@3006000 {\n \t\t\treg = <0x03006000 0x1000>;\n \t\t\t#address-cells = <1>;\n \t\t\t#size-cells = <1>;\n+\n+\t\t\tths_calibration0: ths-calibration0@38 {\n+\t\t\t\treg = <0x38 0x8>;\n+\t\t\t};\n+\n+\t\t\tths_calibration1: ths-calibration1@44 {\n+\t\t\t\treg = <0x44 0x8>;\n+\t\t\t};\n \t\t};\n \n \t\tgic: interrupt-controller@3400000 {\n@@ -1145,4 +1186,135 @@ npu: npu@7122000 {\n \t\t\tpower-domains = <&ppu PD_NPU>;\n \t\t};\n \t};\n+\n+\tthermal-zones {\n+\t\tcpu0-thermal {\n+\t\t\tpolling-delay-passive = <100>;\n+\t\t\tpolling-delay = <1000>;\n+\t\t\tthermal-sensors = <&ths1 1>;\n+\t\t\tsustainable-power = <1200>;\n+\n+\t\t\ttrips {\n+\t\t\t\tcpu-trip-0 {\n+\t\t\t\t\ttemperature = <70000>;\n+\t\t\t\t\ttype = \"passive\";\n+\t\t\t\t\thysteresis = <0>;\n+\t\t\t\t};\n+\n+\t\t\t\tcpu0_target: cpu-trip-1 {\n+\t\t\t\t\ttemperature = <90000>;\n+\t\t\t\t\ttype = \"passive\";\n+\t\t\t\t\thysteresis = <0>;\n+\t\t\t\t};\n+\n+\t\t\t\tcpu-trip-2 {\n+\t\t\t\t\ttemperature = <110000>;\n+\t\t\t\t\ttype = \"critical\";\n+\t\t\t\t\thysteresis = <0>;\n+\t\t\t\t};\n+\t\t\t};\n+\n+\t\t\tcooling-maps {\n+\t\t\t\tmap0 {\n+\t\t\t\t\ttrip = <&cpu0_target>;\n+\t\t\t\t\tcooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,\n+\t\t\t\t\t\t\t <&cpu1 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,\n+\t\t\t\t\t\t\t <&cpu2 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,\n+\t\t\t\t\t\t\t <&cpu3 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;\n+\t\t\t\t};\n+\t\t\t};\n+\t\t};\n+\n+\t\tcpu4-thermal {\n+\t\t\tpolling-delay-passive = <100>;\n+\t\t\tpolling-delay = <1000>;\n+\t\t\tthermal-sensors = <&ths1 0>;\n+\t\t\tsustainable-power = <1600>;\n+\n+\t\t\ttrips {\n+\t\t\t\tcpu-trip-0 {\n+\t\t\t\t\ttemperature = <70000>;\n+\t\t\t\t\ttype = \"passive\";\n+\t\t\t\t\thysteresis = <0>;\n+\t\t\t\t};\n+\n+\t\t\t\tcpu4_target: cpu-trip-1 {\n+\t\t\t\t\ttemperature = <90000>;\n+\t\t\t\t\ttype = \"passive\";\n+\t\t\t\t\thysteresis = <0>;\n+\t\t\t\t};\n+\n+\t\t\t\tcpu-trip-2 {\n+\t\t\t\t\ttemperature = <110000>;\n+\t\t\t\t\ttype = \"critical\";\n+\t\t\t\t\thysteresis = <0>;\n+\t\t\t\t};\n+\t\t\t};\n+\n+\t\t\tcooling-maps {\n+\t\t\t\tmap0 {\n+\t\t\t\t\ttrip = <&cpu4_target>;\n+\t\t\t\t\tcooling-device = <&cpu4 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,\n+\t\t\t\t\t\t\t <&cpu5 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,\n+\t\t\t\t\t\t\t <&cpu6 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>,\n+\t\t\t\t\t\t\t <&cpu7 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;\n+\t\t\t\t};\n+\t\t\t};\n+\t\t};\n+\n+\t\tgpu-thermal {\n+\t\t\tpolling-delay-passive = <100>;\n+\t\t\tpolling-delay = <1000>;\n+\t\t\tthermal-sensors = <&ths1 2>;\n+\t\t\tsustainable-power = <2400>;\n+\n+\t\t\ttrips {\n+\t\t\t\tgpu-trip-0 {\n+\t\t\t\t\ttemperature = <60000>;\n+\t\t\t\t\ttype = \"passive\";\n+\t\t\t\t\thysteresis = <0>;\n+\t\t\t\t};\n+\n+\t\t\t\tgpu-trip-1 {\n+\t\t\t\t\ttemperature = <90000>;\n+\t\t\t\t\ttype = \"passive\";\n+\t\t\t\t\thysteresis = <0>;\n+\t\t\t\t};\n+\n+\t\t\t\tgpu-trip-2 {\n+\t\t\t\t\ttemperature = <110000>;\n+\t\t\t\t\ttype = \"critical\";\n+\t\t\t\t\thysteresis = <0>;\n+\t\t\t\t};\n+\t\t\t};\n+\t\t};\n+\n+\t\tnpu-thermal {\n+\t\t\tpolling-delay-passive = <100>;\n+\t\t\tpolling-delay = <1000>;\n+\t\t\tthermal-sensors = <&ths1 3>;\n+\n+\t\t\ttrips {\n+\t\t\t\tnpu-trip-0 {\n+\t\t\t\t\ttemperature = <110000>;\n+\t\t\t\t\ttype = \"critical\";\n+\t\t\t\t\thysteresis = <0>;\n+\t\t\t\t};\n+\t\t\t};\n+\t\t};\n+\n+\t\tddr-thermal {\n+\t\t\tpolling-delay-passive = <0>;\n+\t\t\tpolling-delay = <0>;\n+\t\t\tthermal-sensors = <&ths0>;\n+\n+\t\t\ttrips {\n+\t\t\t\tddr-trip-0 {\n+\t\t\t\t\ttemperature = <110000>;\n+\t\t\t\t\ttype = \"critical\";\n+\t\t\t\t\thysteresis = <0>;\n+\t\t\t\t};\n+\t\t\t};\n+\t\t};\n+\t};\n };\n",
     "files": [
@@ -30616,7 +32433,7 @@
     "url": "https://patchwork.kernel.org/series/1231875/",
     "version": 7
    },
-   "match": "content",
+   "match": "subject",
    "now": {
     "date": "2026-12-04",
     "dts": {
@@ -30635,10 +32452,9 @@
    "series": "Allwinner: A523: add support for A523 THS0/1 controllers",
    "state": "new",
    "subject": "arm64: dts: allwinner: sun55i: add thermal sensors",
-   "url": "https://lore.kernel.org/r/20260913145527.18148-6-iuncuim@gmail.com",
-   "version": 6,
+   "url": "https://lore.kernel.org/r/662a31b046d756f60cd58253bc06cc519b35a6af.1796378254.git.iuncuim@gmail.com",
+   "version": 7,
    "versions": [
-    6,
     7
    ]
   }
@@ -30649,7 +32465,7 @@
   "hit": null
  },
  "62:arm64: dts: allwinner: t527: avaota-a1: enable second ethernet port": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "91db098598c4b9a5452dbce0a6c6f1246012e4e7",
   "hit": {
    "date": "2025-09-23",
@@ -30679,8 +32495,8 @@
   }
  },
  "62:arm64: dts: allwinner: t527: avaota-a1: enable wifi and bluetooth": {
-  "asked": "2026-12-24",
-  "hash": "242f75fc26dc13dd152c7876d7426280fdfd352d",
+  "asked": "2026-12-25",
+  "hash": "9ba35b7fc76f64169919e37dd9e10b5089e61472",
   "hit": null
  },
  "62:arm64: dts: allwinner: t527: orangepi-4a: enable ethernet port": {
@@ -31075,7 +32891,7 @@
   "hit": null
  },
  "62:arm64: dts: sun50i-a64-pinephone: fix mailbox wifi power": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "a43251f1ada102c89d473a5e6cd832cf45a0d8eb",
   "hit": null
  },
@@ -31165,7 +32981,7 @@
   "hit": null
  },
  "62:arm64: dts: sun50i-h616-x96-mate: enable emac1 with rmii phy": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "2d9fffea8c1f065bf6060de74df04879349b359e",
   "hit": null
  },
@@ -31185,7 +33001,7 @@
   "hit": null
  },
  "62:arm64: dts: sun50i-h616: add pwm nodes support": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "3b899716833d9424c96b340f61f8743a4d12e11f",
   "hit": null
  },
@@ -31270,7 +33086,7 @@
   "hit": null
  },
  "62:arm64:dts: sun50i-h5-orangepi-pc2 add spi flash": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "0cf0ee238af08f9dda8bcaf50cf2cd066b708b3a",
   "hit": null
  },
@@ -31973,7 +33789,7 @@
   "hit": null
  },
  "62:arm: dts: sun8i: h3: reduce opp-microvolt to prevent not supported by regulator error": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "82873ab9be3a577198df541fa6c2ae214b63ef71",
   "hit": null
  },
@@ -32138,7 +33954,7 @@
   "hit": null
  },
  "62:arm:dts: h3-nanopi-neo add regulator, mmc2": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "11586f08d5f5524eadcd7bb5b396b0637a06e887",
   "hit": null
  },
@@ -32148,7 +33964,7 @@
   "hit": null
  },
  "62:arm:dts: h3-nanopi-neo-air add regulator camera wifi otg": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "7f994fc1e1780fe52b317526d5f66a6fcfc2d4dd",
   "hit": null
  },
@@ -32193,7 +34009,7 @@
   "hit": null
  },
  "62:arm:dts: sun8i-s3-pinecube enable sound codec": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "9edc940205018fb370e2705ebca547d5a97a4f26",
   "hit": null
  },
@@ -32363,7 +34179,7 @@
   "hit": null
  },
  "62:asoc: sun4i-codec: add the amplifier supply and suspend handling": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "26e624e8340682ac687db0cd94d6d70ac89d09fa",
   "hit": null
  },
@@ -32510,7 +34326,7 @@
   "hit": null
  },
  "62:clk: gate: add support for regmap based gates": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "eeb0ea9f3d4821c538adc52255f5b7a2a42a5bee",
   "hit": null
  },
@@ -32862,7 +34678,7 @@
   "hit": null
  },
  "62:clk: sunxi-ng: ccu_common: replace ktime-dependent lock wait loop with udelay (#10119)": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "61c956110ee2894b5ee6184adc84f41ee2094acf",
   "hit": null
  },
@@ -32909,7 +34725,7 @@
   "hit": null
  },
  "62:clk: sunxi-ng: de2: export register regmap for de33": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "fad09671d1c44fa10c4ae6e61b4eaf5350f86268",
   "hit": {
    "date": "2026-05-09",
@@ -33381,7 +35197,7 @@
   }
  },
  "62:dmaengine: sun6i: add a80 support": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "3e04e92043e881cd2d0b667e818742dbec4b1944",
   "hit": null
  },
@@ -33391,7 +35207,7 @@
   "hit": null
  },
  "62:drivers: pwm: add pwm-sunxi-enhance driver for h616": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "b18c2cc3df8d5c31fd21f161f1527da502a29188",
   "hit": null
  },
@@ -33569,7 +35385,7 @@
   "hit": null
  },
  "62:drm/panel: add a generic mipi-dsi/dpi panel driver": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "0ea92381b5d7c79e580a9fb924ad4bac7ca35a16",
   "hit": null
  },
@@ -33711,7 +35527,7 @@
   "hit": null
  },
  "62:drm/sun4i: add a523 de33 rcq display engine and hdmi phy": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "73c857c2c9c77072c04131cd6d5c0935e285a894",
   "hit": null
  },
@@ -33773,7 +35589,7 @@
   "hit": null
  },
  "62:drm/sun4i: add h616 tcon tv support": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "0e178391bb1bb444299e54935c6db7c39099c273",
   "hit": {
    "date": "2026-11-26",
@@ -33984,7 +35800,7 @@
   "hit": null
  },
  "62:drm/sun4i: backend: expose the hardware cursor as a cursor plane": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "8eb7f3228258343a37c015e4fa7fc01d96eddd20",
   "hit": null
  },
@@ -34303,7 +36119,7 @@
   "hit": null
  },
  "62:drm/sun4i: expose the rgb connector as dpi": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "069eb6c8d1dac1af194d4a8429490bb35731a08d",
   "hit": null
  },
@@ -34318,7 +36134,7 @@
   "hit": null
  },
  "62:drm/sun4i: gate the display pipeline across system suspend": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "ba00cc099d36d8fffdfb378bbada9585064eaf72",
   "hit": null
  },
@@ -34550,7 +36366,7 @@
   }
  },
  "62:drm/sun4i: let a video player under x show an overlay plane (opt-in)": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "1caf57e45ac7e4bceb70e117a84da02865a393a8",
   "hit": null
  },
@@ -34875,7 +36691,7 @@
   "hit": null
  },
  "62:drm/sun4i: share the de33 dma address space": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "b2bb5b3b21ae064dd73db2cc313e9d1461ee2e4b",
   "hit": null
  },
@@ -34910,12 +36726,12 @@
   "hit": null
  },
  "62:drm/sun4i: support the h3 and h5 tv encoders": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "c524c8d56a5cbae12db423d4c45e245397d100ef",
   "hit": null
  },
  "62:drm/sun4i: switch de33 to new bindings": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "f8cd9ad9c4515de58d2425ad58895ed4b6a9d767",
   "hit": {
    "date": "2026-05-09",
@@ -34989,7 +36805,7 @@
   "hit": null
  },
  "62:drm/sun4i: tcon-top: keep the port selection across system suspend": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "6fc6d75f81a59d96d8a489eb3000136fcdd02272",
   "hit": null
  },
@@ -35132,7 +36948,7 @@
   }
  },
  "62:drm/sun4i: tcon: support the tv encoder as vga output on a10/a20": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "452e89c1121189c9191327b03da9db7896073544",
   "hit": null
  },
@@ -35142,7 +36958,7 @@
   "hit": null
  },
  "62:drm/sun4i: tv: add vga output for a10/a20": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "0c7a622a5e16a629140a59c716848fee7da4862e",
   "hit": null
  },
@@ -35435,7 +37251,7 @@
   "hit": null
  },
  "62:drm/sun4i: vi_layer: limit formats for de33": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "c1f2ab44e0d7ceaae2868753022b321644dbb3db",
   "hit": {
    "date": "2026-05-09",
@@ -35725,7 +37541,7 @@
   "hit": null
  },
  "62:drv: net: phy: add maxio mae0621 phy driver": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "2194b886a454d235db464a4951d04a82357ce6f5",
   "hit": null
  },
@@ -35740,7 +37556,7 @@
   "hit": null
  },
  "62:drv:gpu:drm:sun4i: add hdmi audio support": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "4868962a91c97772ed795df925548ccb58dc2353",
   "hit": null
  },
@@ -35825,7 +37641,7 @@
   "hit": null
  },
  "62:drv:spi:spidev add armbian spi-dev compatible": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "7aa2e74d7796a2b6ea3c68fc8571c5856ebdfbfa",
   "hit": null
  },
@@ -35835,17 +37651,17 @@
   "hit": null
  },
  "62:drv:staging:media:sunxi:cedrus: add h616/h618 h.264 hardware encoder": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "638340d3c67c8fce42f24ede7275cb4a23bdfa5f",
   "hit": null
  },
  "62:drv:staging:rtl8723bs: ap bugfix": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "619ef3bfdca55488ab1357497bcf02aad691237f",
   "hit": null
  },
  "62:drv:thermal:sun8i: guard against null caldata in calibrate functions": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "76f5615f173f352b0063d6a424afb291bc2c6670",
   "hit": null
  },
@@ -35935,7 +37751,7 @@
   "hit": null
  },
  "62:feature/sunxi mainline stmmac ac300 (#9952)": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "ab93b0c5952740fef27704ff0541e7e3353c3878",
   "hit": null
  },
@@ -35989,7 +37805,7 @@
   "hit": null
  },
  "62:fix: cpu opp table sun8i-a83t": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "1690e50cbaa7cc4913dc08a9fc110e2384b3ab9d",
   "hit": null
  },
@@ -36092,7 +37908,7 @@
   "hit": null
  },
  "62:iio: adc: sun4i-gpadc-iio: allow to use sun5i-a13-gpadc-iio from dt": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "6129e9f6cf451c11d5e87483a3cfe0b92b55e021",
   "hit": null
  },
@@ -36102,17 +37918,17 @@
   "hit": null
  },
  "62:iio: adc: sun4i-gpadc: unregister the thermal zone with the iio device": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "323705e82ff522e9c7ae241d7ef709b42d1b4f68",
   "hit": null
  },
  "62:iio: light: stk3310: add support for i2c regulator": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "bb0ea7cb99a5ee4b264d8312f48774ee841e3d74",
   "hit": null
  },
  "62:iio: light: stk3310: implement vdd supply and power it off during suspend": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "0a0760b8e69ee75b2e9bf175c7c8784c12dca628",
   "hit": {
    "date": "2024-04-23",
@@ -36181,12 +37997,12 @@
   "hit": null
  },
  "62:input: add the input-polldev helper": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "b3f22b4325e6e778fe1a0f95623b3d896e1428b1",
   "hit": null
  },
  "62:input: add the rocknix single-adc joypad driver": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "45d76c856946a384759f140239bb33f397e66083",
   "hit": null
  },
@@ -36201,7 +38017,7 @@
   "hit": null
  },
  "62:input: axp20x-pek: skip the press that woke the system": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "46f883baab5c7ff49792bed0aed0d59944698690",
   "hit": null
  },
@@ -36477,12 +38293,12 @@
   "hit": null
  },
  "62:iommu: sun50i: support dram above 4 gib": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "3eeda0daf9db3f1ff3b12be5c55a396570094bd9",
   "hit": null
  },
  "62:iommu: sunxi: add sun55i (a523) iommu driver": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "19d37f33b5b52627dfd8bea7356cef7e13856537",
   "hit": null
  },
@@ -36554,7 +38370,7 @@
   "hit": null
  },
  "62:maintainers: add entry for himax hm5065": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "71f9c860494e993529448fd3c9f3792fe12ae489",
   "hit": null
  },
@@ -36579,7 +38395,7 @@
   "hit": null
  },
  "62:media: cedrus: a10/a20: refuse buffers outside the ve's 256 mb window": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "1f3dd8f68d4b47d5cfbc02a524d1ca6a78473060",
   "hit": null
  },
@@ -36589,7 +38405,7 @@
   "hit": null
  },
  "62:media: cedrus: add a523 video engine variant": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "db96aa24bcf0a0a2806ee8ee6beb5126aad5d57f",
   "hit": null
  },
@@ -36630,6 +38446,11 @@
    ]
   }
  },
+ "62:media: cedrus: allow cache hints on the a20": {
+  "asked": "2026-12-25",
+  "hash": "8f17ce66a6d94e2079b750d4d243b5e766021be0",
+  "hit": null
+ },
  "62:media: cedrus: allow cache hints on the a523 capture queue": {
   "asked": "2026-12-21",
   "hash": "309225d8026b829d58d42c309562a7f218281f71",
@@ -36638,6 +38459,11 @@
  "62:media: cedrus: allow cache hints on the h616 queues": {
   "asked": "2026-12-21",
   "hash": "b20647ea8e4beec0550cf8518b46e38622cef34e",
+  "hit": null
+ },
+ "62:media: cedrus: decode 4:2:2 jpegs on the a10/a20 into tiled 4:2:2": {
+  "asked": "2026-12-25",
+  "hash": "89a3e58686b3b41aa63c272cf1de03fce4cd9595",
   "hit": null
  },
  "62:media: cedrus: don't cpu map source buffers": {
@@ -36710,7 +38536,7 @@
   }
  },
  "62:media: cedrus: enable the h.264 encoder on the h3": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "855b75037a7b0be741ab5fbf0f0f7d91cd79cb12",
   "hit": null
  },
@@ -36724,13 +38550,18 @@
   "hash": "92f113727ff298985b4a13d8e345ceb8b9fff070",
   "hit": null
  },
+ "62:media: cedrus: h264 enc: export the mb information of the a10/a20": {
+  "asked": "2026-12-25",
+  "hash": "2e95f9fc896ec703255c6071d4ff87f8716745cd",
+  "hit": null
+ },
  "62:media: cedrus: h264 enc: fix the frame rate in the vui": {
   "asked": "2026-12-22",
   "hash": "95612da2643be3f382c8b31e5d28aa1bad4ddc02",
   "hit": null
  },
  "62:media: cedrus: h264 enc: keep the reference buffers in the context": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "d043b02c85bdde839bb2023de41c01eb0654dfd7",
   "hit": null
  },
@@ -36770,7 +38601,7 @@
   "hit": null
  },
  "62:media: cedrus: request the module clock rate at every power-up on a10/a20": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "4790c50ea5b12ab2f2cbd5f0a3ac93efea6252d2",
   "hit": null
  },
@@ -37042,7 +38873,7 @@
   "hit": null
  },
  "62:media: hm5065: add subdev driver for himax hm5065 camera sensor": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "80a927a926b4a62ec4be74d7fe9d7d0213693697",
   "hit": null
  },
@@ -37778,8 +39609,8 @@
   "hit": null
  },
  "62:mfd: add support for x-powers ac200 ephy syscon": {
-  "asked": "2026-12-24",
-  "hash": "163dc8232dc12bcebea976f1cf162ba418c7cc0b",
+  "asked": "2026-12-25",
+  "hash": "beb08fb700da1d10785a154b53cbd1d58b2e064f",
   "hit": null
  },
  "62:mfd: axp20x-i2c: fix i2c instantiation": {
@@ -37840,7 +39671,7 @@
   "hit": null
  },
  "62:mfd: axp20x: refactor axp20x_is_polyphase_slave()": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "5f1a0e8864b42c8627b6b758a5d858f355ca6668",
   "hit": {
    "date": "2025-09-19",
@@ -37914,7 +39745,7 @@
   "hit": null
  },
  "62:misc: modem-power: power manager for modems": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "b1c54ccf4cd3cb6c7196797019ed3ec9fbf7cffa",
   "hit": null
  },
@@ -38054,7 +39885,7 @@
   "hit": null
  },
  "62:net: phy: add support for ac200 ephy": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "bcf68c6e261f4df9f7e26fc31d3516af9a933358",
   "hit": {
    "date": "2020-04-16",
@@ -38217,12 +40048,12 @@
   }
  },
  "62:net: stmmac: dwmac-sun8i: make the phy-io regulator optional": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "c7b24321dbf3f5ce7f11f3d618c4c9d4e4a6a1d7",
   "hit": null
  },
  "62:net: stmmac: sun8i: add support for enabling a regulator for phy i/o pins": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "8a183c6cceef5c6b9b538f6154a361bd385ec0b9",
   "hit": {
    "date": "2019-08-20",
@@ -38254,7 +40085,7 @@
   }
  },
  "62:net: stmmac: sun8i: rename phy regulator variable to regulator_phy": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "0d1dabcd1474db5a9148e3ed556c9e77a4361bc2",
   "hit": {
    "date": "2019-08-20",
@@ -38320,7 +40151,7 @@
   }
  },
  "62:net: stmmac: sun8i: use devm_regulator_get for phy regulator": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "38ba56567c7abdd197d4730fabd536fa1c322d91",
   "hit": {
    "date": "2019-08-20",
@@ -38357,7 +40188,7 @@
   "hit": null
  },
  "62:net: usb: r8152: add led configuration from of": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "48bcb174afbb0fd009042874030c827347eed7d0",
   "hit": null
  },
@@ -38432,12 +40263,12 @@
   "hit": null
  },
  "62:optimize: tsc2007 touchscreen add polling method": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "5064ea3f67645fa4896391ea89548a2a02d97651",
   "hit": null
  },
  "62:orangepizero2w/zero3: add dvfs patch more cleanly": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "76f5d0d241cafb214748843684eeb15b02f92003",
   "hit": null
  },
@@ -38472,7 +40303,7 @@
   "hit": null
  },
  "62:pci: sunxi: add sun55i pcie rc and dma support": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "de3f393361b9cf83bf12c51b2bcb4f5f3f72419f",
   "hit": null
  },
@@ -38675,7 +40506,7 @@
   "hit": null
  },
  "62:phy: sun4i-usb: keep vbus off after unbind and fix otg role changes": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "acf741dd780559f06ca0b18661ac28b2bc896dde",
   "hit": null
  },
@@ -38742,7 +40573,7 @@
   "hit": null
  },
  "62:pinctrl: sunxi: add an lcd0 suspend state for the h616": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "82bf46e5f2953158171a0330404e765dddb2e85f",
   "hit": null
  },
@@ -39241,7 +41072,7 @@
   "hit": null
  },
  "62:pwm: add pwm_set_period()": {
-  "asked": "2026-12-18",
+  "asked": "2026-12-25",
   "hash": "1ea03fa5fe2aa2e9f58b3d0d63ea54542fafc6c5",
   "hit": null
  },
@@ -39308,7 +41139,7 @@
   "hit": null
  },
  "62:regulator: axp20x: turn n_vbusen to input on x-powers,sense-vbus-en": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "4dd3a2157fbde4efd6c42b9f6fd350dd990e38bb",
   "hit": null
  },
@@ -39328,7 +41159,7 @@
   "hit": null
  },
  "62:remoteproc: copy the loaded resource table into mmio memory": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "cf76d0bb80dde2eb0c2cdc1ccce1410f78de1501",
   "hit": null
  },
@@ -39488,7 +41319,7 @@
   "hit": null
  },
  "62:scripts: add overlay compilation support": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "0e7650c6787e3aadf577971a2b7ac449c0ce12f2",
   "hit": null
  },
@@ -39624,7 +41455,7 @@
   "hit": null
  },
  "62:sound for h616, h618 allwinner socs": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "3dbb5ad494a56eb69f5ecbe106d7fb588b501cfe",
   "hit": null
  },
@@ -39744,12 +41575,12 @@
   "hit": null
  },
  "62:sunxi-7.1: add e906 risc-v remoteproc support": {
-  "asked": "2026-12-24",
-  "hash": "2d51984e90f073f4f09a5299bd17f79c060046ff",
+  "asked": "2026-12-25",
+  "hash": "398068f5c921e6d952a702a20d968d22c6c0b426",
   "hit": null
  },
  "62:sunxi: pin mmc and i2c controllers to active to break circular pm deadlock (#10120)": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "713d16673aecfc80643ad623fa9c13df4432409c",
   "hit": null
  },
@@ -40203,7 +42034,7 @@
   "hit": null
  },
  "62:video: fbdev: eink display driver for a13 based pocketbooks": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "6cd9e7a64cbdde55316fba75d808bb680a25901f",
   "hit": null
  },
@@ -40283,8 +42114,8 @@
   "hit": null
  },
  "92:": {
-  "asked": "2026-12-24",
-  "hash": "b44e20112094b49df8f3d22167e71ce836a9b13a",
+  "asked": "2026-12-25",
+  "hash": "ffd4e003c2a0243fea64fd086bd5b18f0f291262",
   "hit": null
  },
  "92:add silergy sy7758 backlight driver": {
@@ -41502,8 +43333,8 @@
   }
  },
  "92:arm64: dts: qcom: sm8550: describe gpu_cc power plumbing requirements": {
-  "asked": "2026-12-24",
-  "hash": "a44b112522874e149d4e1397c0b95636325e5a18",
+  "asked": "2026-12-25",
+  "hash": "5be7fc2181640fd7c25454cb8462ad4f7a1e9ca3",
   "hit": {
    "date": "2025-07-28",
    "dts": {
@@ -41519,7 +43350,7 @@
     "url": "https://patchwork.kernel.org/series/986477/",
     "version": 1
    },
-   "match": "subject",
+   "match": "content",
    "now": {
     "date": "2025-07-28",
     "dts": {
@@ -41590,7 +43421,7 @@
   }
  },
  "92:asoc: codecs: aw88166: ayn sm8550 specific modification": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "158c5f30da05b5efffeb7c4f74a57b180ac9da42",
   "hit": null
  },
@@ -42027,7 +43858,7 @@
   "hit": null
  },
  "92:crypto: qce - add runtime pm and interconnect bandwidth scaling support": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "a88ff6e67cc7950edff135122b21e3af26ca52c3",
   "hit": {
    "date": "2026-02-10",
@@ -42091,7 +43922,7 @@
   }
  },
  "92:drivers: use soc serial for wifi and bluetooth": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "d2dd47fef94a0f1dfd5282d35d41b087ef1df2a3",
   "hit": null
  },
@@ -43001,7 +44832,7 @@
   "hit": null
  },
  "92:drm/panel: add panel driver for ddic ch13726a based panels": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "af0dbe1327e56e64cf8f24f5d2cb4947a056ed60",
   "hit": null
  },
@@ -43011,7 +44842,7 @@
   "hit": null
  },
  "92:drm/panel: add panel driver for xm-plus xm91080g based panels": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "a6c38652ca1c84aae46d9f29a55b61cdf36d4ead",
   "hit": null
  },
@@ -43026,7 +44857,7 @@
   "hit": null
  },
  "92:drm/panel: add wip panel driver for ayn odin 2": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "b607aa6f5c738a22199b5d96a9e4ff007ca6edbf",
   "hit": null
  },
@@ -43066,8 +44897,8 @@
   "hit": null
  },
  "92:drm: panel: add ddic ch13726a panel signed-off-by: teguh sobirin <teguh@sobir.in>": {
-  "asked": "2026-12-24",
-  "hash": "682ee7874e98befbd2faac8e86e663d18851b533",
+  "asked": "2026-12-25",
+  "hash": "d9809142ecdeab7b53d50b6abd0255dca6e6d1ed",
   "hit": null
  },
  "92:drm: panel: jd9365da-h3: add enable callback": {
@@ -43244,12 +45075,12 @@
   "hit": null
  },
  "92:gpu: panel: add pocket ace panel driver": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "08ab64284bc9194b4f2a12784ad5363374f5da59",
   "hit": null
  },
  "92:gpu: panel: add pocket dmg panel driver": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "8d2f50d2c626ffd956c06289098f3456a0ca1290",
   "hit": null
  },
@@ -43269,7 +45100,7 @@
   "hit": null
  },
  "92:input: add driver for rsinput gamepad": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "a10403d766a1e21659a1c1b8c477e6390a8fc069",
   "hit": null
  },
@@ -43366,7 +45197,7 @@
   "hit": null
  },
  "92:interconnect: qcom: sm8550: enable qos configuration": {
-  "asked": "2026-12-24",
+  "asked": "2026-12-25",
   "hash": "7c0d1c9fdd1f93ee6b4ecc4d72c07087fae285df",
   "hit": {
    "date": "2026-12-10",
@@ -44573,8 +46404,8 @@
   "hit": null
  },
  "92:pwm: add si-en sn3112 pwm support": {
-  "asked": "2026-12-24",
-  "hash": "0cf379058416216574d542b6cb93604d122dad94",
+  "asked": "2026-12-25",
+  "hash": "f5ca4dbd6e30a75a53873e5de35400e9701bde93",
   "hit": {
    "date": "2024-04-24",
    "dts": null,
@@ -44640,13 +46471,13 @@
   "hit": null
  },
  "92:revert \"misc: fastrpc: add support for multiple pd from one process\"": {
-  "asked": "2026-12-24",
-  "hash": "b1c173d84854a7d35d17779c1714be67ab3d2e71",
+  "asked": "2026-12-25",
+  "hash": "38a0420f78ef5cd72ac491bce26e35271cc8df6e",
   "hit": null
  },
  "92:revert \"misc: fastrpc: rename tgid and pid to client_id\"": {
-  "asked": "2026-12-24",
-  "hash": "c30e6f4a1c86da9243736511e98cc344c4e45607",
+  "asked": "2026-12-25",
+  "hash": "7679e912e64447b2310baa89399161ad7a688910",
   "hit": null
  },
  "92:rmi4: silence spam irq errors": {
