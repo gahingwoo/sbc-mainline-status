@@ -1,5 +1,5 @@
 {
- "armbian": "ffa70d0",
+ "armbian": "9e4fcf6",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -2445,6 +2445,16 @@
       "where": "none"
      },
      "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: drop pcie1 iommu-map from the KVM overlay"
+    },
+    {
+     "file": "0708-arm64-dts-qcom-qcs6490-radxa-dragon-q6a-fix-boot-err.patch",
+     "files": [
+      "qcom/qcs6490-radxa-dragon-q6a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: fix boot errors"
     }
    ],
    "vendor": "qcom"
@@ -4210,19 +4220,19 @@
      "status": {
       "date": "2026-11-08",
       "latest": {
-       "date": "2026-11-24",
-       "id": 1220202,
-       "url": "https://patchwork.kernel.org/series/1220202/",
-       "version": 18
+       "date": "2026-12-22",
+       "id": 1250928,
+       "url": "https://patchwork.kernel.org/series/1250928/",
+       "version": 19
       },
       "match": "content",
       "now": {
-       "date": "2026-11-24",
+       "date": "2026-12-22",
        "match": "same",
        "name": "arm64: dts: rockchip: add NPU (RKNN) nodes to rk3576",
        "state": "new",
-       "url": "https://lore.kernel.org/r/f1d20ec832e10a80dc813aa10697632e8024a685.1795478392.git.gahing@gahingwoo.com",
-       "version": 18
+       "url": "https://lore.kernel.org/r/def755476617057024a788c5e8bd7a7ce9030754.1797916149.git.gahing@gahingwoo.com",
+       "version": 19
       },
       "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
       "state": "new",
@@ -4232,7 +4242,8 @@
       "versions": [
        16,
        17,
-       18
+       18,
+       19
       ],
       "where": "list"
      },
@@ -4767,12 +4778,12 @@
       },
       "match": "content",
       "now": {
-       "date": "2026-12-17",
+       "date": "2026-12-22",
        "match": "same",
        "name": "arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU",
        "state": "new",
-       "url": "https://lore.kernel.org/r/20261217001735.3242899-4-midgy971@gmail.com",
-       "version": 8
+       "url": "https://lore.kernel.org/r/20261222134443.120120-4-midgy971@gmail.com",
+       "version": 13
       },
       "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
       "state": "new",
@@ -4780,7 +4791,12 @@
       "url": "https://lore.kernel.org/r/20261217001735.3242899-4-midgy971@gmail.com",
       "version": 8,
       "versions": [
-       8
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
       ],
       "where": "list"
      },
@@ -6751,19 +6767,19 @@
      "status": {
       "date": "2026-11-08",
       "latest": {
-       "date": "2026-11-24",
-       "id": 1220202,
-       "url": "https://patchwork.kernel.org/series/1220202/",
-       "version": 18
+       "date": "2026-12-22",
+       "id": 1250928,
+       "url": "https://patchwork.kernel.org/series/1250928/",
+       "version": 19
       },
       "match": "content",
       "now": {
-       "date": "2026-11-24",
+       "date": "2026-12-22",
        "match": "same",
        "name": "arm64: dts: rockchip: add NPU (RKNN) nodes to rk3576",
        "state": "new",
-       "url": "https://lore.kernel.org/r/f1d20ec832e10a80dc813aa10697632e8024a685.1795478392.git.gahing@gahingwoo.com",
-       "version": 18
+       "url": "https://lore.kernel.org/r/def755476617057024a788c5e8bd7a7ce9030754.1797916149.git.gahing@gahingwoo.com",
+       "version": 19
       },
       "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
       "state": "new",
@@ -6773,7 +6789,8 @@
       "versions": [
        16,
        17,
-       18
+       18,
+       19
       ],
       "where": "list"
      },
@@ -7681,12 +7698,12 @@
       },
       "match": "content",
       "now": {
-       "date": "2026-12-17",
+       "date": "2026-12-22",
        "match": "same",
        "name": "arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU",
        "state": "new",
-       "url": "https://lore.kernel.org/r/20261217001735.3242899-4-midgy971@gmail.com",
-       "version": 8
+       "url": "https://lore.kernel.org/r/20261222134443.120120-4-midgy971@gmail.com",
+       "version": 13
       },
       "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
       "state": "new",
@@ -7694,7 +7711,12 @@
       "url": "https://lore.kernel.org/r/20261217001735.3242899-4-midgy971@gmail.com",
       "version": 8,
       "versions": [
-       8
+       8,
+       9,
+       10,
+       11,
+       12,
+       13
       ],
       "where": "list"
      },

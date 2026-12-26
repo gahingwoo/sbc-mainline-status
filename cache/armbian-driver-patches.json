@@ -1,5 +1,5 @@
 {
- "armbian": "ffa70d0",
+ "armbian": "9e4fcf6",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -8045,26 +8045,6 @@
      "subject": "iommu/arm-smmu: Add interconnect bandwidth voting support"
     },
     {
-     "file": "0219-misc-fastrpc-release-contexts-left-pending-when-the-.patch",
-     "files": [
-      "drivers/misc/fastrpc.c"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "misc: fastrpc: release contexts left pending when the device is closed"
-    },
-    {
-     "file": "0220-misc-fastrpc-only-keep-the-heap-pages-of-a-process-t.patch",
-     "files": [
-      "drivers/misc/fastrpc.c"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "misc: fastrpc: only keep the heap pages of a process the DSP did not release"
-    },
-    {
      "file": "0221-misc-fastrpc-let-buffers-find-their-channel-without-.patch",
      "files": [
       "drivers/misc/fastrpc.c"
@@ -8500,6 +8480,16 @@
       "where": "none"
      },
      "subject": "ASoC: codecs: lpass-tx-macro: restore SWR mic clocks on runtime resume"
+    },
+    {
+     "file": "0709-soundwire-qcom-report-only-too-many-ports-as-an-erro.patch",
+     "files": [
+      "drivers/soundwire/qcom.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "soundwire: qcom: report only too many ports as an error"
     },
     {
      "file": "general-dtc-enable-symbols-node.patch",
@@ -9873,6 +9863,16 @@
      "subject": "rk3308: rk3308 vop output"
     },
     {
+     "file": "rk3308b-pinctrl-gpio2c0-sel-plus.patch",
+     "files": [
+      "drivers/pinctrl/pinctrl-rockchip.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "pinctrl: rockchip: handle rk3308b/b-s gpio2c0_sel_plus mux"
+    },
+    {
      "file": "rk3328-add-dmc-driver.patch",
      "files": [
       "drivers/clk/rockchip/clk-ddr.c",
@@ -10851,19 +10851,19 @@
      "status": {
       "date": "2026-11-24",
       "latest": {
-       "date": "2026-11-24",
-       "id": 1220202,
-       "url": "https://patchwork.kernel.org/series/1220202/",
-       "version": 18
+       "date": "2026-12-22",
+       "id": 1250928,
+       "url": "https://patchwork.kernel.org/series/1250928/",
+       "version": 19
       },
       "match": "content",
       "now": {
-       "date": "2026-11-24",
+       "date": "2026-12-22",
        "match": "same",
        "name": "accel/rocket: factor the completion tail out of the IRQ handler",
        "state": "new",
-       "url": "https://lore.kernel.org/r/ae95aed747f543e38e49c3d07fd7fa50382ae803.1795478392.git.gahing@gahingwoo.com",
-       "version": 18
+       "url": "https://lore.kernel.org/r/555180581739a280e44e67270449114f14b77693.1797916149.git.gahing@gahingwoo.com",
+       "version": 19
       },
       "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
       "state": "new",
@@ -10871,7 +10871,8 @@
       "url": "https://lore.kernel.org/r/ae95aed747f543e38e49c3d07fd7fa50382ae803.1795478392.git.gahing@gahingwoo.com",
       "version": 18,
       "versions": [
-       18
+       18,
+       19
       ],
       "where": "list"
      },
@@ -10885,29 +10886,29 @@
       "drivers/accel/rocket/rocket_drv.c"
      ],
      "status": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "latest": {
-       "date": "2026-11-24",
-       "id": 1220202,
-       "url": "https://patchwork.kernel.org/series/1220202/",
-       "version": 18
+       "date": "2026-12-22",
+       "id": 1250928,
+       "url": "https://patchwork.kernel.org/series/1250928/",
+       "version": 19
       },
       "match": "subject",
       "now": {
-       "date": "2026-11-24",
+       "date": "2026-12-22",
        "match": "same",
        "name": "accel/rocket: take the core clocks and resets from the devicetree",
        "state": "new",
-       "url": "https://lore.kernel.org/r/82329b6681958350294846c830598ebde29b874a.1795478392.git.gahing@gahingwoo.com",
-       "version": 18
+       "url": "https://lore.kernel.org/r/e2bba709ff5b38aed366c801d37a7cb2b517fd53.1797916149.git.gahing@gahingwoo.com",
+       "version": 19
       },
       "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
       "state": "new",
       "subject": "accel/rocket: take the core clocks and resets from the devicetree",
-      "url": "https://lore.kernel.org/r/82329b6681958350294846c830598ebde29b874a.1795478392.git.gahing@gahingwoo.com",
-      "version": 18,
+      "url": "https://lore.kernel.org/r/e2bba709ff5b38aed366c801d37a7cb2b517fd53.1797916149.git.gahing@gahingwoo.com",
+      "version": 19,
       "versions": [
-       18
+       19
       ],
       "where": "list"
      },
@@ -10924,19 +10925,19 @@
      "status": {
       "date": "2026-11-24",
       "latest": {
-       "date": "2026-11-24",
-       "id": 1220202,
-       "url": "https://patchwork.kernel.org/series/1220202/",
-       "version": 18
+       "date": "2026-12-22",
+       "id": 1250928,
+       "url": "https://patchwork.kernel.org/series/1250928/",
+       "version": 19
       },
       "match": "content",
       "now": {
-       "date": "2026-11-24",
-       "match": "same",
+       "date": "2026-12-22",
+       "match": "subject",
        "name": "accel/rocket: add a GET_PARAM ioctl for the hardware version",
        "state": "new",
-       "url": "https://lore.kernel.org/r/cbb77a43deedadb6667a84bd1c57030cf1c9ce74.1795478392.git.gahing@gahingwoo.com",
-       "version": 18
+       "url": "https://lore.kernel.org/r/d3a2aabafb4a921792878ef5aa6b5d2a4b350fde.1797916149.git.gahing@gahingwoo.com",
+       "version": 19
       },
       "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
       "state": "new",
@@ -12415,29 +12416,29 @@
       "drivers/accel/rocket/rocket_drv.c"
      ],
      "status": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "latest": {
-       "date": "2026-12-17",
-       "id": 1246088,
-       "url": "https://patchwork.kernel.org/series/1246088/",
-       "version": 8
+       "date": "2026-12-22",
+       "id": 1251343,
+       "url": "https://patchwork.kernel.org/series/1251343/",
+       "version": 13
       },
       "match": "subject",
       "now": {
-       "date": "2026-12-17",
+       "date": "2026-12-22",
        "match": "same",
        "name": "accel: rocket: Introduce per-SoC rocket_soc_data",
        "state": "new",
-       "url": "https://lore.kernel.org/r/20261217001735.3242899-6-midgy971@gmail.com",
-       "version": 8
+       "url": "https://lore.kernel.org/r/20261222134433.120031-2-midgy971@gmail.com",
+       "version": 13
       },
-      "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+      "series": "RK3568 NPU support for the rocket accelerator (driver series)",
       "state": "new",
       "subject": "accel: rocket: Introduce per-SoC rocket_soc_data",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-6-midgy971@gmail.com",
-      "version": 8,
+      "url": "https://lore.kernel.org/r/20261222134433.120031-2-midgy971@gmail.com",
+      "version": 13,
       "versions": [
-       8
+       13
       ],
       "where": "list"
      },
@@ -12487,29 +12488,29 @@
       "drivers/accel/rocket/rocket_drv.c"
      ],
      "status": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "latest": {
-       "date": "2026-12-17",
-       "id": 1246088,
-       "url": "https://patchwork.kernel.org/series/1246088/",
-       "version": 8
+       "date": "2026-12-22",
+       "id": 1251343,
+       "url": "https://patchwork.kernel.org/series/1251343/",
+       "version": 13
       },
       "match": "subject",
       "now": {
-       "date": "2026-12-17",
+       "date": "2026-12-22",
        "match": "same",
        "name": "accel: rocket: Add RK3568 SoC support",
        "state": "new",
-       "url": "https://lore.kernel.org/r/20261217001735.3242899-8-midgy971@gmail.com",
-       "version": 8
+       "url": "https://lore.kernel.org/r/20261222134433.120031-4-midgy971@gmail.com",
+       "version": 13
       },
-      "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+      "series": "RK3568 NPU support for the rocket accelerator (driver series)",
       "state": "new",
       "subject": "accel: rocket: Add RK3568 SoC support",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-8-midgy971@gmail.com",
-      "version": 8,
+      "url": "https://lore.kernel.org/r/20261222134433.120031-4-midgy971@gmail.com",
+      "version": 13,
       "versions": [
-       8
+       13
       ],
       "where": "list"
      },
@@ -12524,29 +12525,29 @@
       "drivers/accel/rocket/rocket_job.c"
      ],
      "status": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "latest": {
-       "date": "2026-12-17",
-       "id": 1246088,
-       "url": "https://patchwork.kernel.org/series/1246088/",
-       "version": 8
+       "date": "2026-12-22",
+       "id": 1251343,
+       "url": "https://patchwork.kernel.org/series/1251343/",
+       "version": 13
       },
       "match": "subject",
       "now": {
-       "date": "2026-12-17",
+       "date": "2026-12-22",
        "match": "same",
        "name": "accel: rocket: Reset the NPU before detaching the IOMMU on timeout",
        "state": "new",
-       "url": "https://lore.kernel.org/r/20261217001735.3242899-9-midgy971@gmail.com",
-       "version": 8
+       "url": "https://lore.kernel.org/r/20261222134433.120031-5-midgy971@gmail.com",
+       "version": 13
       },
-      "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+      "series": "RK3568 NPU support for the rocket accelerator (driver series)",
       "state": "new",
       "subject": "accel: rocket: Reset the NPU before detaching the IOMMU on timeout",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-9-midgy971@gmail.com",
-      "version": 8,
+      "url": "https://lore.kernel.org/r/20261222134433.120031-5-midgy971@gmail.com",
+      "version": 13,
       "versions": [
-       8
+       13
       ],
       "where": "list"
      },
@@ -12562,29 +12563,29 @@
       "drivers/accel/rocket/rocket_job.c"
      ],
      "status": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "latest": {
-       "date": "2026-12-17",
-       "id": 1246088,
-       "url": "https://patchwork.kernel.org/series/1246088/",
-       "version": 8
+       "date": "2026-12-22",
+       "id": 1251343,
+       "url": "https://patchwork.kernel.org/series/1251343/",
+       "version": 13
       },
       "match": "subject",
       "now": {
-       "date": "2026-12-17",
+       "date": "2026-12-22",
        "match": "same",
        "name": "accel: rocket: Keep the IOMMU domain attached across jobs",
        "state": "new",
-       "url": "https://lore.kernel.org/r/20261217001735.3242899-10-midgy971@gmail.com",
-       "version": 8
+       "url": "https://lore.kernel.org/r/20261222134433.120031-6-midgy971@gmail.com",
+       "version": 13
       },
-      "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+      "series": "RK3568 NPU support for the rocket accelerator (driver series)",
       "state": "new",
       "subject": "accel: rocket: Keep the IOMMU domain attached across jobs",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-10-midgy971@gmail.com",
-      "version": 8,
+      "url": "https://lore.kernel.org/r/20261222134433.120031-6-midgy971@gmail.com",
+      "version": 13,
       "versions": [
-       8
+       13
       ],
       "where": "list"
      },
@@ -12598,29 +12599,29 @@
       "drivers/accel/rocket/rocket_job.c"
      ],
      "status": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "latest": {
-       "date": "2026-12-17",
-       "id": 1246088,
-       "url": "https://patchwork.kernel.org/series/1246088/",
-       "version": 8
+       "date": "2026-12-22",
+       "id": 1251297,
+       "url": "https://patchwork.kernel.org/series/1251297/",
+       "version": 12
       },
       "match": "subject",
       "now": {
-       "date": "2026-12-17",
+       "date": "2026-12-22",
        "match": "same",
        "name": "accel: rocket: Count the RK3568 command stream in single entries",
        "state": "new",
-       "url": "https://lore.kernel.org/r/20261217001735.3242899-11-midgy971@gmail.com",
-       "version": 8
+       "url": "https://lore.kernel.org/r/20261222123341.89205-7-midgy971@gmail.com",
+       "version": 12
       },
-      "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+      "series": "RK3568 NPU support for the rocket accelerator",
       "state": "new",
       "subject": "accel: rocket: Count the RK3568 command stream in single entries",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-11-midgy971@gmail.com",
-      "version": 8,
+      "url": "https://lore.kernel.org/r/20261222123341.89205-7-midgy971@gmail.com",
+      "version": 12,
       "versions": [
-       8
+       12
       ],
       "where": "list"
      },
@@ -14074,6 +14075,16 @@
      "subject": "rk3308: rk3308 vop output"
     },
     {
+     "file": "rk3308b-pinctrl-gpio2c0-sel-plus.patch",
+     "files": [
+      "drivers/pinctrl/pinctrl-rockchip.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "pinctrl: rockchip: handle rk3308b/b-s gpio2c0_sel_plus mux"
+    },
+    {
      "file": "rk3328-add-dmc-driver.patch",
      "files": [
       "drivers/clk/rockchip/clk-ddr.c",
@@ -15133,19 +15144,19 @@
      "status": {
       "date": "2026-11-24",
       "latest": {
-       "date": "2026-11-24",
-       "id": 1220202,
-       "url": "https://patchwork.kernel.org/series/1220202/",
-       "version": 18
+       "date": "2026-12-22",
+       "id": 1250928,
+       "url": "https://patchwork.kernel.org/series/1250928/",
+       "version": 19
       },
       "match": "content",
       "now": {
-       "date": "2026-11-24",
+       "date": "2026-12-22",
        "match": "same",
        "name": "accel/rocket: factor the completion tail out of the IRQ handler",
        "state": "new",
-       "url": "https://lore.kernel.org/r/ae95aed747f543e38e49c3d07fd7fa50382ae803.1795478392.git.gahing@gahingwoo.com",
-       "version": 18
+       "url": "https://lore.kernel.org/r/555180581739a280e44e67270449114f14b77693.1797916149.git.gahing@gahingwoo.com",
+       "version": 19
       },
       "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
       "state": "new",
@@ -15153,7 +15164,8 @@
       "url": "https://lore.kernel.org/r/ae95aed747f543e38e49c3d07fd7fa50382ae803.1795478392.git.gahing@gahingwoo.com",
       "version": 18,
       "versions": [
-       18
+       18,
+       19
       ],
       "where": "list"
      },
@@ -15167,29 +15179,29 @@
       "drivers/accel/rocket/rocket_drv.c"
      ],
      "status": {
-      "date": "2026-11-24",
+      "date": "2026-12-22",
       "latest": {
-       "date": "2026-11-24",
-       "id": 1220202,
-       "url": "https://patchwork.kernel.org/series/1220202/",
-       "version": 18
+       "date": "2026-12-22",
+       "id": 1250928,
+       "url": "https://patchwork.kernel.org/series/1250928/",
+       "version": 19
       },
       "match": "subject",
       "now": {
-       "date": "2026-11-24",
+       "date": "2026-12-22",
        "match": "same",
        "name": "accel/rocket: take the core clocks and resets from the devicetree",
        "state": "new",
-       "url": "https://lore.kernel.org/r/82329b6681958350294846c830598ebde29b874a.1795478392.git.gahing@gahingwoo.com",
-       "version": 18
+       "url": "https://lore.kernel.org/r/e2bba709ff5b38aed366c801d37a7cb2b517fd53.1797916149.git.gahing@gahingwoo.com",
+       "version": 19
       },
       "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
       "state": "new",
       "subject": "accel/rocket: take the core clocks and resets from the devicetree",
-      "url": "https://lore.kernel.org/r/82329b6681958350294846c830598ebde29b874a.1795478392.git.gahing@gahingwoo.com",
-      "version": 18,
+      "url": "https://lore.kernel.org/r/e2bba709ff5b38aed366c801d37a7cb2b517fd53.1797916149.git.gahing@gahingwoo.com",
+      "version": 19,
       "versions": [
-       18
+       19
       ],
       "where": "list"
      },
@@ -15206,19 +15218,19 @@
      "status": {
       "date": "2026-11-24",
       "latest": {
-       "date": "2026-11-24",
-       "id": 1220202,
-       "url": "https://patchwork.kernel.org/series/1220202/",
-       "version": 18
+       "date": "2026-12-22",
+       "id": 1250928,
+       "url": "https://patchwork.kernel.org/series/1250928/",
+       "version": 19
       },
       "match": "content",
       "now": {
-       "date": "2026-11-24",
-       "match": "same",
+       "date": "2026-12-22",
+       "match": "subject",
        "name": "accel/rocket: add a GET_PARAM ioctl for the hardware version",
        "state": "new",
-       "url": "https://lore.kernel.org/r/cbb77a43deedadb6667a84bd1c57030cf1c9ce74.1795478392.git.gahing@gahingwoo.com",
-       "version": 18
+       "url": "https://lore.kernel.org/r/d3a2aabafb4a921792878ef5aa6b5d2a4b350fde.1797916149.git.gahing@gahingwoo.com",
+       "version": 19
       },
       "series": "accel/rocket: RK3576 NPU (RKNN) enablement",
       "state": "new",
@@ -17489,29 +17501,29 @@
       "drivers/accel/rocket/rocket_drv.c"
      ],
      "status": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "latest": {
-       "date": "2026-12-17",
-       "id": 1246088,
-       "url": "https://patchwork.kernel.org/series/1246088/",
-       "version": 8
+       "date": "2026-12-22",
+       "id": 1251343,
+       "url": "https://patchwork.kernel.org/series/1251343/",
+       "version": 13
       },
       "match": "subject",
       "now": {
-       "date": "2026-12-17",
+       "date": "2026-12-22",
        "match": "same",
        "name": "accel: rocket: Introduce per-SoC rocket_soc_data",
        "state": "new",
-       "url": "https://lore.kernel.org/r/20261217001735.3242899-6-midgy971@gmail.com",
-       "version": 8
+       "url": "https://lore.kernel.org/r/20261222134433.120031-2-midgy971@gmail.com",
+       "version": 13
       },
-      "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+      "series": "RK3568 NPU support for the rocket accelerator (driver series)",
       "state": "new",
       "subject": "accel: rocket: Introduce per-SoC rocket_soc_data",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-6-midgy971@gmail.com",
-      "version": 8,
+      "url": "https://lore.kernel.org/r/20261222134433.120031-2-midgy971@gmail.com",
+      "version": 13,
       "versions": [
-       8
+       13
       ],
       "where": "list"
      },
@@ -17561,29 +17573,29 @@
       "drivers/accel/rocket/rocket_drv.c"
      ],
      "status": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "latest": {
-       "date": "2026-12-17",
-       "id": 1246088,
-       "url": "https://patchwork.kernel.org/series/1246088/",
-       "version": 8
+       "date": "2026-12-22",
+       "id": 1251343,
+       "url": "https://patchwork.kernel.org/series/1251343/",
+       "version": 13
       },
       "match": "subject",
       "now": {
-       "date": "2026-12-17",
+       "date": "2026-12-22",
        "match": "same",
        "name": "accel: rocket: Add RK3568 SoC support",
        "state": "new",
-       "url": "https://lore.kernel.org/r/20261217001735.3242899-8-midgy971@gmail.com",
-       "version": 8
+       "url": "https://lore.kernel.org/r/20261222134433.120031-4-midgy971@gmail.com",
+       "version": 13
       },
-      "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+      "series": "RK3568 NPU support for the rocket accelerator (driver series)",
       "state": "new",
       "subject": "accel: rocket: Add RK3568 SoC support",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-8-midgy971@gmail.com",
-      "version": 8,
+      "url": "https://lore.kernel.org/r/20261222134433.120031-4-midgy971@gmail.com",
+      "version": 13,
       "versions": [
-       8
+       13
       ],
       "where": "list"
      },
@@ -17598,29 +17610,29 @@
       "drivers/accel/rocket/rocket_job.c"
      ],
      "status": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "latest": {
-       "date": "2026-12-17",
-       "id": 1246088,
-       "url": "https://patchwork.kernel.org/series/1246088/",
-       "version": 8
+       "date": "2026-12-22",
+       "id": 1251343,
+       "url": "https://patchwork.kernel.org/series/1251343/",
+       "version": 13
       },
       "match": "subject",
       "now": {
-       "date": "2026-12-17",
+       "date": "2026-12-22",
        "match": "same",
        "name": "accel: rocket: Reset the NPU before detaching the IOMMU on timeout",
        "state": "new",
-       "url": "https://lore.kernel.org/r/20261217001735.3242899-9-midgy971@gmail.com",
-       "version": 8
+       "url": "https://lore.kernel.org/r/20261222134433.120031-5-midgy971@gmail.com",
+       "version": 13
       },
-      "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+      "series": "RK3568 NPU support for the rocket accelerator (driver series)",
       "state": "new",
       "subject": "accel: rocket: Reset the NPU before detaching the IOMMU on timeout",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-9-midgy971@gmail.com",
-      "version": 8,
+      "url": "https://lore.kernel.org/r/20261222134433.120031-5-midgy971@gmail.com",
+      "version": 13,
       "versions": [
-       8
+       13
       ],
       "where": "list"
      },
@@ -17636,29 +17648,29 @@
       "drivers/accel/rocket/rocket_job.c"
      ],
      "status": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "latest": {
-       "date": "2026-12-17",
-       "id": 1246088,
-       "url": "https://patchwork.kernel.org/series/1246088/",
-       "version": 8
+       "date": "2026-12-22",
+       "id": 1251343,
+       "url": "https://patchwork.kernel.org/series/1251343/",
+       "version": 13
       },
       "match": "subject",
       "now": {
-       "date": "2026-12-17",
+       "date": "2026-12-22",
        "match": "same",
        "name": "accel: rocket: Keep the IOMMU domain attached across jobs",
        "state": "new",
-       "url": "https://lore.kernel.org/r/20261217001735.3242899-10-midgy971@gmail.com",
-       "version": 8
+       "url": "https://lore.kernel.org/r/20261222134433.120031-6-midgy971@gmail.com",
+       "version": 13
       },
-      "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+      "series": "RK3568 NPU support for the rocket accelerator (driver series)",
       "state": "new",
       "subject": "accel: rocket: Keep the IOMMU domain attached across jobs",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-10-midgy971@gmail.com",
-      "version": 8,
+      "url": "https://lore.kernel.org/r/20261222134433.120031-6-midgy971@gmail.com",
+      "version": 13,
       "versions": [
-       8
+       13
       ],
       "where": "list"
      },
@@ -17672,29 +17684,29 @@
       "drivers/accel/rocket/rocket_job.c"
      ],
      "status": {
-      "date": "2026-12-17",
+      "date": "2026-12-22",
       "latest": {
-       "date": "2026-12-17",
-       "id": 1246088,
-       "url": "https://patchwork.kernel.org/series/1246088/",
-       "version": 8
+       "date": "2026-12-22",
+       "id": 1251297,
+       "url": "https://patchwork.kernel.org/series/1251297/",
+       "version": 12
       },
       "match": "subject",
       "now": {
-       "date": "2026-12-17",
+       "date": "2026-12-22",
        "match": "same",
        "name": "accel: rocket: Count the RK3568 command stream in single entries",
        "state": "new",
-       "url": "https://lore.kernel.org/r/20261217001735.3242899-11-midgy971@gmail.com",
-       "version": 8
+       "url": "https://lore.kernel.org/r/20261222123341.89205-7-midgy971@gmail.com",
+       "version": 12
       },
-      "series": "RK3568 NPU support for the rocket accelerator (RFC v8)",
+      "series": "RK3568 NPU support for the rocket accelerator",
       "state": "new",
       "subject": "accel: rocket: Count the RK3568 command stream in single entries",
-      "url": "https://lore.kernel.org/r/20261217001735.3242899-11-midgy971@gmail.com",
-      "version": 8,
+      "url": "https://lore.kernel.org/r/20261222123341.89205-7-midgy971@gmail.com",
+      "version": 12,
       "versions": [
-       8
+       12
       ],
       "where": "list"
      },
