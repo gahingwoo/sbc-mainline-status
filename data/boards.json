@@ -836,7 +836,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-26T05:16:40+00:00",
+ "generated": "2026-12-26T17:10:07+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -865,7 +865,7 @@
    "v7.4"
   ],
   "latest_tag": "v7.4",
-  "armbian_build": "9e4fcf6 2026-12-26",
+  "armbian_build": "07c1154 2026-12-26",
   "armbian_apt": "apt.armbian.com apt-noble-Packages.gz"
  },
  "levels": {
@@ -47469,14 +47469,14 @@
   ]
  },
  "patches_meta": {
-  "armbian": "9e4fcf6",
+  "armbian": "07c1154",
   "openwrt": null,
   "release": "v7.4",
   "next": "next-20261221"
  },
  "openwrt_patches_meta": {
   "armbian": null,
-  "openwrt": "b1a5dd5",
+  "openwrt": "52083cc",
   "release": "v7.4",
   "next": "next-20261221"
  },
@@ -66397,7 +66397,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-a64-pine64-plus",
     "boot": {
-     "PASS": 763,
+     "PASS": 765,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -91461,14 +91461,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/bcm2711-rpi-4-b",
     "boot": {
-     "PASS": 3022,
+     "PASS": 3031,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 338221,
-     "FAIL": 11103,
-     "INCONCLUSIVE": 178088
+     "PASS": 340106,
+     "FAIL": 11232,
+     "INCONCLUSIVE": 179619
     }
    }
   },
@@ -99981,14 +99981,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12b-a311d-khadas-vim3",
     "boot": {
-     "PASS": 672,
+     "PASS": 677,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 6821,
+     "PASS": 6856,
      "FAIL": 2,
-     "INCONCLUSIVE": 585
+     "INCONCLUSIVE": 588
     }
    }
   },
@@ -117416,7 +117416,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-gxl-s905x-libretech-cc",
     "boot": {
-     "PASS": 244,
+     "PASS": 246,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -120232,6 +120232,21 @@
      ],
      "files": [
       "amlogic/meson-gx.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: amlogic: meson-gxm-khadas-vim2: throttle the CPUs at the passive trip",
+     "file": "board-khadas-vim2-throttle-cpus-at-passive-trip.patch",
+     "dir": "archive/meson64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "amlogic/meson-gxm-khadas-vim2.dts"
      ]
     },
     {
@@ -126220,7 +126235,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-h5-libretech-all-h3-cc",
     "boot": {
-     "PASS": 735,
+     "PASS": 737,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -153698,7 +153713,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mm-innocomm-wb15-evk",
     "boot": {
-     "PASS": 679,
+     "PASS": 681,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -178556,7 +178571,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-evk",
     "boot": {
-     "PASS": 194,
+     "PASS": 196,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -189691,7 +189706,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-tqma8mpql-mba8mpxl",
     "boot": {
-     "PASS": 720,
+     "PASS": 722,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -195196,7 +195211,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-verdin-nonwifi-dahlia",
     "boot": {
-     "PASS": 136,
+     "PASS": 138,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -219506,7 +219521,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx93-11x11-frdm",
     "boot": {
-     "PASS": 517,
+     "PASS": 519,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -277462,14 +277477,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8390-genio-700-evk",
     "boot": {
-     "PASS": 417,
+     "PASS": 422,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 34988,
+     "PASS": 35092,
      "FAIL": 879,
-     "INCONCLUSIVE": 4777
+     "INCONCLUSIVE": 4785
     }
    }
   },
@@ -278792,14 +278807,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8395-genio-1200-evk",
     "boot": {
-     "PASS": 198,
+     "PASS": 200,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 35483,
+     "PASS": 35646,
      "FAIL": 867,
-     "INCONCLUSIVE": 5045
+     "INCONCLUSIVE": 5056
     }
    }
   },
@@ -319765,14 +319780,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
     "boot": {
-     "PASS": 761,
+     "PASS": 766,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 25864,
+     "PASS": 25998,
      "FAIL": 10,
-     "INCONCLUSIVE": 2114
+     "INCONCLUSIVE": 2125
     }
    }
   },
@@ -368082,7 +368097,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3568-rock3a",
     "boot": {
-     "PASS": 743,
+     "PASS": 745,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -379170,14 +379185,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1502,
+     "PASS": 1507,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 25132,
+     "PASS": 25262,
      "FAIL": 0,
-     "INCONCLUSIVE": 1677
+     "INCONCLUSIVE": 1686
     }
    }
   },
@@ -408770,14 +408785,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
     "boot": {
-     "PASS": 1734,
+     "PASS": 1739,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 28477,
+     "PASS": 28641,
      "FAIL": 0,
-     "INCONCLUSIVE": 1905
+     "INCONCLUSIVE": 1916
     }
    }
   },
@@ -452943,7 +452958,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-sm1-s905d3-libretech-cc",
     "boot": {
-     "PASS": 25,
+     "PASS": 26,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -456920,7 +456935,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sm8350-hdk",
     "boot": {
-     "PASS": 1073,
+     "PASS": 1076,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
