@@ -1,5 +1,5 @@
 {
- "armbian": "573bd30",
+ "armbian": "d2b12f2",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -31252,6 +31252,16 @@
      "subject": "drv:iio:adc:axp20x_adc arm64:dts:axp803 hwmon enable thermal"
     },
     {
+     "file": "patches.armbian/drv-iio-adc-sun4i-gpadc-add-a-hwmon-interface-for-the-thermal-zone.patch",
+     "files": [
+      "drivers/iio/adc/sun4i-gpadc-iio.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 2/2] iio: adc: sun4i-gpadc: add a hwmon interface for the thermal zone"
+    },
+    {
      "file": "patches.armbian/drv-iio-adc-sun4i-gpadc-unregister-the-thermal-zone-with-the-IIO-device.patch",
      "files": [
       "drivers/iio/adc/sun4i-gpadc-iio.c"
@@ -32554,6 +32564,17 @@
       "where": "none"
      },
      "subject": "drv:staging:rtl8723bs: AP bugfix"
+    },
+    {
+     "file": "patches.armbian/drv-thermal-hwmon-make-thermal_add_hwmon_sysfs-available.patch",
+     "files": [
+      "drivers/thermal/thermal_hwmon.h",
+      "include/linux/thermal.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 1/2] thermal: hwmon: make thermal_add_hwmon_sysfs() available outside the core"
     },
     {
      "file": "patches.armbian/drv-thermal-sun8i-guard-against-null-caldata.patch",

@@ -1,5 +1,5 @@
 {
- "armbian": "573bd30",
+ "armbian": "d2b12f2",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -5845,6 +5845,16 @@
      "subject": "arm64: dts: rockchip: Fix hym8563 interrupt pin on Orange Pi 5 Plus"
     },
     {
+     "file": "board-orangepi5plus-usb-c-dp-altmode.patch",
+     "files": [
+      "rockchip/rk3588-orangepi-5-plus.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: Add USB-C DP AltMode for Orange Pi 5 Plus"
+    },
+    {
      "file": "board-pbp-add-dp-alt-mode.patch",
      "files": [
       "rockchip/rk3399-pinebook-pro.dts"
@@ -7136,14 +7146,17 @@
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on ROCK 5 ITX"
     },
     {
-     "file": "rk3588-1221-arm64-fix-typec-for-orangepi-5-5b.patch",
+     "file": "rk3588-1222-arm64-dts-rockchip-orangepi-5-5b-usb-c-dp-altmode-v2.patch",
      "files": [
-      "rockchip/rk3588s-orangepi-5-5b.dtsi"
+      "rockchip/rk3588s-orangepi-5-5b.dtsi",
+      "rockchip/rk3588s-orangepi-5.dtsi"
      ],
      "status": {
-      "where": "none"
+      "how": "same",
+      "tag": "next-20261221",
+      "where": "next"
      },
-     "subject": "[ARCHEOLOGY] Fix USB Type-C port for Orangepi 5/5B"
+     "subject": "[PATCH v2 1/3] arm64: dts: rockchip: use rgmii-id for the Orange Pi 5/5B ethernet PHY"
     },
     {
      "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
