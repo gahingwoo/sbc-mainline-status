@@ -857,7 +857,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-28T09:49:15+00:00",
+ "generated": "2026-12-28T10:41:08+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -27508,7 +27508,15 @@
  },
  "soc_spec": {
   "code": "e78dcc74fa8e",
-  "devices": [],
+  "devices": [
+   "allwinner/sun50i-a64-pinebook.dts",
+   "allwinner/sun50i-a64-teres-i.dts",
+   "rockchip/rk3399-pinebook-pro.dts",
+   "rockchip/rk3568-anbernic-rg-ds.dts",
+   "rockchip/rk3576-anbernic-rg-vita-pro.dts",
+   "rockchip/rk3588-coolpi-cm5-genbook.dts",
+   "rockchip/rk3588s-gameforce-ace.dts"
+  ],
   "socs": {
    "a1": {
     "a1": {
@@ -67176,7 +67184,24 @@
       "allwinner/sun50i-a64.dtsi"
      ]
     }
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1a000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/soc/usb@1c1b000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-a64-sopine-baseboard",
@@ -68614,7 +68639,19 @@
       "allwinner/sun50i-a64.dtsi"
      ]
     }
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/soc/usb@1c1b000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": []
+   }
   },
   {
    "id": "sun50i-h64-remix-mini-pc",
@@ -92883,7 +92920,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/bcm2711-rpi-4-b",
     "boot": {
-     "PASS": 2794,
+     "PASS": 2795,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -316121,7 +316158,41 @@
       "rockchip/rk3399.dtsi"
      ]
     }
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 1,
+      "lanes": 4,
+      "node": "/pcie@f8000000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fe380000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fe3c0000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fe800000",
+      "role": "host",
+      "speed": null
+     },
+     {
+      "node": "/usb@fe900000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3399-puma-haikou",
@@ -353865,7 +353936,25 @@
       "rockchip/rk356x-base.dtsi"
      ]
     }
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [],
+    "usb2": [
+     {
+      "node": "/usb@fd800000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fcc00000",
+      "role": "peripheral",
+      "speed": "high-speed"
+     }
+    ]
+   }
   },
   {
    "id": "rk3568-bpi-r2-pro",
@@ -374343,7 +374432,25 @@
       "rockchip/rk3576.dtsi"
      ]
     }
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/soc/pcie@22000000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/soc/usb@23000000",
+      "role": "otg",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3576-armsom-cm5-io",
@@ -390546,7 +390653,46 @@
       "rockchip/rk3588-base.dtsi"
      ]
     }
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 3,
+      "lanes": 4,
+      "node": "/pcie@fe150000"
+     },
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe170000"
+     }
+    ],
+    "usb2": [
+     {
+      "node": "/usb@fc800000",
+      "role": null,
+      "speed": null
+     },
+     {
+      "node": "/usb@fc880000",
+      "role": null,
+      "speed": null
+     }
+    ],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "peripheral",
+      "speed": "high-speed"
+     },
+     {
+      "node": "/usb@fc400000",
+      "role": "host",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588-edgeble-neu6a-io",
@@ -428013,7 +428159,25 @@
       "rockchip/rk3588-base.dtsi"
      ]
     }
-   ]
+   ],
+   "io": {
+    "ethernet": [],
+    "pcie": [
+     {
+      "gen": 2,
+      "lanes": 1,
+      "node": "/pcie@fe180000"
+     }
+    ],
+    "usb2": [],
+    "usb3": [
+     {
+      "node": "/usb@fc000000",
+      "role": "otg",
+      "speed": null
+     }
+    ]
+   }
   },
   {
    "id": "rk3588s-indiedroid-nova",

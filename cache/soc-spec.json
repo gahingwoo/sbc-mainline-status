@@ -261,6 +261,23 @@
    ],
    "usb3": []
   },
+  "allwinner/sun50i-a64-pinebook.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [
+    {
+     "node": "/soc/usb@1c1a000",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/soc/usb@1c1b000",
+     "role": null,
+     "speed": null
+    }
+   ],
+   "usb3": []
+  },
   "allwinner/sun50i-a64-sopine-baseboard.dts": {
    "ethernet": [
     {
@@ -276,6 +293,18 @@
      "role": null,
      "speed": null
     },
+    {
+     "node": "/soc/usb@1c1b000",
+     "role": null,
+     "speed": null
+    }
+   ],
+   "usb3": []
+  },
+  "allwinner/sun50i-a64-teres-i.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [
     {
      "node": "/soc/usb@1c1b000",
      "role": null,
@@ -15629,6 +15658,40 @@
     }
    ]
   },
+  "rockchip/rk3399-pinebook-pro.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": 1,
+     "lanes": 4,
+     "node": "/pcie@f8000000"
+    }
+   ],
+   "usb2": [
+    {
+     "node": "/usb@fe380000",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/usb@fe3c0000",
+     "role": null,
+     "speed": null
+    }
+   ],
+   "usb3": [
+    {
+     "node": "/usb@fe800000",
+     "role": "host",
+     "speed": null
+    },
+    {
+     "node": "/usb@fe900000",
+     "role": "host",
+     "speed": null
+    }
+   ]
+  },
   "rockchip/rk3399-puma-haikou.dts": {
    "ethernet": [
     {
@@ -17234,6 +17297,24 @@
     }
    ]
   },
+  "rockchip/rk3568-anbernic-rg-ds.dts": {
+   "ethernet": [],
+   "pcie": [],
+   "usb2": [
+    {
+     "node": "/usb@fd800000",
+     "role": null,
+     "speed": null
+    }
+   ],
+   "usb3": [
+    {
+     "node": "/usb@fcc00000",
+     "role": "peripheral",
+     "speed": "high-speed"
+    }
+   ]
+  },
   "rockchip/rk3568-bpi-r2-pro.dts": {
    "ethernet": [
     {
@@ -18149,6 +18230,24 @@
     }
    ]
   },
+  "rockchip/rk3576-anbernic-rg-vita-pro.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": 2,
+     "lanes": 1,
+     "node": "/soc/pcie@22000000"
+    }
+   ],
+   "usb2": [],
+   "usb3": [
+    {
+     "node": "/soc/usb@23000000",
+     "role": "otg",
+     "speed": null
+    }
+   ]
+  },
   "rockchip/rk3576-armsom-cm5-io.dts": {
    "ethernet": [
     {
@@ -18620,6 +18719,45 @@
     }
    ],
    "usb3": []
+  },
+  "rockchip/rk3588-coolpi-cm5-genbook.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": 3,
+     "lanes": 4,
+     "node": "/pcie@fe150000"
+    },
+    {
+     "gen": 2,
+     "lanes": 1,
+     "node": "/pcie@fe170000"
+    }
+   ],
+   "usb2": [
+    {
+     "node": "/usb@fc800000",
+     "role": null,
+     "speed": null
+    },
+    {
+     "node": "/usb@fc880000",
+     "role": null,
+     "speed": null
+    }
+   ],
+   "usb3": [
+    {
+     "node": "/usb@fc000000",
+     "role": "peripheral",
+     "speed": "high-speed"
+    },
+    {
+     "node": "/usb@fc400000",
+     "role": "host",
+     "speed": null
+    }
+   ]
   },
   "rockchip/rk3588-edgeble-neu6a-io.dts": {
    "ethernet": [],
@@ -19859,6 +19997,24 @@
      "speed": null
     }
    ],
+   "usb3": [
+    {
+     "node": "/usb@fc000000",
+     "role": "otg",
+     "speed": null
+    }
+   ]
+  },
+  "rockchip/rk3588s-gameforce-ace.dts": {
+   "ethernet": [],
+   "pcie": [
+    {
+     "gen": 2,
+     "lanes": 1,
+     "node": "/pcie@fe180000"
+    }
+   ],
+   "usb2": [],
    "usb3": [
     {
      "node": "/usb@fc000000",
@@ -22066,7 +22222,15 @@
   }
  },
  "code": "e78dcc74fa8e",
- "devices": [],
+ "devices": [
+  "allwinner/sun50i-a64-pinebook.dts",
+  "allwinner/sun50i-a64-teres-i.dts",
+  "rockchip/rk3399-pinebook-pro.dts",
+  "rockchip/rk3568-anbernic-rg-ds.dts",
+  "rockchip/rk3576-anbernic-rg-vita-pro.dts",
+  "rockchip/rk3588-coolpi-cm5-genbook.dts",
+  "rockchip/rk3588s-gameforce-ace.dts"
+ ],
  "socs": {
   "a1": {
    "a1": {
