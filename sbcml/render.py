@@ -185,14 +185,35 @@ T = {
         "col_board": "Board", "col_soc": "SoC", "col_vendor": "Vendor", "col_since": "In mainline since",
         "col_described": "Features described", "col_armbian": "Armbian", "col_openwrt": "OpenWrt", "not_in_openwrt": "Not in OpenWrt",
         "not_in_armbian": "Not in Armbian",
-        "armbian_only": "In Armbian, not paired with mainline",
-        "armbian_only_note": "Armbian builds these, and no mainline device tree could be paired with them. The last column says why: most have a tree of Armbian's own that mainline does not carry; a few boot a mainline tree whose name is not plainly theirs, so they are not paired on a guess.",
-        "col_why": "Why", "chassis": {"handset": "phone or handheld", "tablet": "tablet", "laptop": "laptop", "convertible": "convertible", "watch": "watch",
+        "armbian_only": "Only in Armbian", "ao_sub": "{n} boards, mainline {tag}", "ao_about": "About these boards",
+        "ao_intro": "Boards that Armbian supports and mainline has no device tree for. Each page lists the features that Armbian's kernels enable, and whether a mainline board with the same SoC uses them.",
+        "ao_state": {"ready": "Only the device tree", "partly": "Some features too", "vendor": "Vendor kernel only", "nosoc": "The SoC too", "generic": "Not comparable", "nodata": "Device tree not read"},
+        "ao_state_d": {"ready": "Armbian has a kernel close to mainline, and mainline boards with the same SoC use every feature it enables.",
+                       "partly": "The same, but no mainline board with this SoC uses some of the features yet.",
+                       "vendor": "Armbian has only the chip maker's kernel for it.",
+                       "nosoc": "No board in mainline has this SoC.",
+                       "generic": "Its device tree in Armbian names the SoC in another way than mainline does, so it cannot be compared.",
+                       "nodata": "Its device tree was not found in Armbian's kernel packages."},
+        "ao_sorts": [["name:asc", "Name"], ["state:asc", "Missing in mainline"], ["described:desc", "Features enabled"], ["armbian:desc", "Armbian kernel"], ["soc:asc", "SoC"]],
+        "ao_missing": "Missing in mainline", "ao_features": "Features enabled", "ao_tree": "Device tree", "ao_next": "In linux-next",
+        "ao_tree_v": {"own_tree": "Not in mainline. Armbian's is {t}", "uboot_missing": "Not in mainline. Its U-Boot boots {t}",
+                      "uboot_tree": "None in mainline that is plainly this board's. Its U-Boot boots mainline's {t}", "none": "None in mainline, and Armbian does not name one."},
+        "ao_soc_ok": "{soc} is supported, {n} boards in mainline", "ao_soc_no": "No board in mainline has {soc}.",
+        "ao_feat_ok": "Armbian enables {n}. Mainline boards with the same SoC use all of them.",
+        "ao_feat_lack": "Armbian enables {n}. Mainline boards with the same SoC use {m} of them. Not used yet: {l}.",
+        "ao_next_v": "Its device tree is in {t}, but in no release yet.",
+        "ao_caveat": "This compares device trees; nothing was tried on hardware. Chips on the board, such as Wi-Fi or Ethernet, may differ from those of the mainline boards.",
+        "ao_board_sub": "{soc}, not in mainline {tag}", "ao_board_sub0": "Not in mainline {tag}",
+        "ao_feat_note": "This board in Armbian's kernels, read from {dtb} in the kernel packages. The last column is the first release in which a mainline board with this SoC can have the feature; blank means none yet.",
+        "ao_col_ml": "Mainline", "ao_col_ml_hint": "same SoC", "ao_no_feat": {"nodata": "The device tree of this board is not in the Armbian kernel packages that were read, so its features are not known.",
+                       "nosoc": "This site lists features by SoC, from mainline's device trees, and mainline has none with this SoC.", "generic": "Armbian's device tree for this board names the SoC in another way than mainline does, so its features cannot be listed."},
+        "ao_home": "Armbian supports {n} more boards that are not in mainline. {r} of them lack only a device tree.", "ao_home_link": "See these boards",
+        "ao_meta": "Boards that Armbian supports and mainline Linux has no device tree for, and what each still lacks.",
+        "ao_moved": "{name} is in mainline", "ao_feed_not": "Not in mainline {tag}", "ao_feed_next": "Its device tree is in linux-next", "ao_feed_in": "In mainline: {model}",
+        "ao_feed_desc": "Armbian's kernels for this board, and its way into mainline Linux.", "ao_compare": "not in mainline", "ao_device": "Kind",
+        "chassis": {"handset": "phone or handheld", "tablet": "tablet", "laptop": "laptop", "convertible": "convertible", "watch": "watch",
                     "battery": "battery-powered device (its tree describes the battery)", "keyboard": "laptop (its tree describes a built-in keyboard or its controller)", "input": "laptop or tablet (its tree describes a built-in keyboard, touchpad or touchscreen)", "gamepad": "handheld console (its tree describes a game controller)",
-                    "screen": "device with its own screen (its tree describes a panel made for it)"}, "why_own_tree": "Armbian's tree {tree} is not in mainline",
-        "why_uboot_tree": "boots mainline's {tree}, under another name: not paired", "why_none": "no tree named for it",
-        "why_uboot_missing": "its U-Boot boots {tree}, which is not in mainline",
-        "why_not_sbc": "mainline's {tree} is a {chassis}, not a board: outside this site",
+                    "screen": "device with its own screen (its tree describes a panel made for it)"},
         "col_support": "Support", "col_branches": "Branches",
         "summary": "Summary", "features": "Features", "notes": "Notes", "armbian": "Armbian",
         "soc": "SoC", "vendor": "Vendor", "dts": "Device tree", "since": "In mainline since",
@@ -373,7 +394,7 @@ T = {
             ("2", "Its name is plainly one tree's: same SoC, its model codes, and well ahead of the next."),
             ("override", "overrides.yaml, for what the data cannot say (a board sold under two names)."),
         ],
-        "m_pair_counts": "Armbian boards paired, by rule: {counts}. Not paired: {n}, each with its reason in the table on the home page: Armbian's own tree that mainline does not carry, a mainline tree booted under another name (not paired on a guess), or no tree named. A board on a mainline page is never also in that table.",
+        "m_pair_counts": "Armbian boards paired, by rule: {counts}. Not paired: {n}, each on a page of its own under Only in Armbian, with its reason: Armbian's own tree that mainline does not carry, a mainline tree booted under another name (not paired on a guess), or no tree named. A board on a mainline page is never also there.",
         "m_terms": "Words in the Mainline and Armbian table", "m_terms_rows": [
             ("Partial", "The feature's own node is there and enabled, but a node it needs is disabled, missing or unclaimed. The reason is linked."),
             ("No node", "A mainline-based Armbian tree (edge, current) lacks a node mainline has at the release it is based on: a real gap. The reason names the node and where mainline has it."),
@@ -566,14 +587,35 @@ T = {
         "col_board": "板子", "col_soc": "SoC", "col_vendor": "厂商", "col_since": "进入主线",
         "col_described": "已描述的功能", "col_armbian": "Armbian", "col_openwrt": "OpenWrt", "not_in_openwrt": "OpenWrt 不支持",
         "not_in_armbian": "Armbian 不支持",
-        "armbian_only": "Armbian 支持但没有配上主线",
-        "armbian_only_note": "Armbian 为这些板子构建镜像，但没有能配上的主线设备树。最后一列写原因：多数是 Armbian 用自己的设备树，主线里没有；少数启动时用的是主线的某个设备树，但名字对不上，不靠猜来配对。",
-        "col_why": "原因", "chassis": {"handset": "手机或掌机", "tablet": "平板", "laptop": "笔记本", "convertible": "二合一", "watch": "手表",
+        "armbian_only": "只在 Armbian", "ao_sub": "{n} 块板子，主线 {tag}", "ao_about": "关于这些板子",
+        "ao_intro": "Armbian 能装，主线里没有对应设备树的板子。每块板子的页面写着 Armbian 的内核启用了哪些功能，以及这些功能在主线里有没有同芯片的板子在用。",
+        "ao_state": {"ready": "只缺设备树", "partly": "还缺部分功能", "vendor": "只有厂商内核", "nosoc": "芯片也没有", "generic": "无法对比", "nodata": "读不到设备树"},
+        "ao_state_d": {"ready": "Armbian 用接近主线的内核，它启用的功能，主线里都有同芯片的板子在用。",
+                       "partly": "同上，但有的功能主线里还没有同芯片的板子用过。",
+                       "vendor": "Armbian 只有芯片厂商的内核，没有接近主线的。",
+                       "nosoc": "主线里还没有用这颗芯片的板子。",
+                       "generic": "Armbian 的设备树里芯片的写法和主线不同，没法对比。",
+                       "nodata": "Armbian 的内核包里没读到它的设备树。"},
+        "ao_sorts": [["name:asc", "名称"], ["state:asc", "离主线还差什么"], ["described:desc", "启用的功能"], ["armbian:desc", "Armbian 内核"], ["soc:asc", "SoC"]],
+        "ao_missing": "离主线还差什么", "ao_features": "启用的功能", "ao_tree": "设备树", "ao_next": "linux-next",
+        "ao_tree_v": {"own_tree": "主线没有。Armbian 的是 {t}", "uboot_missing": "主线没有。它的 U-Boot 启动 {t}",
+                      "uboot_tree": "主线里没有明确属于这块板子的。它的 U-Boot 启动主线的 {t}", "none": "主线没有，Armbian 也没写明用哪个设备树。"},
+        "ao_soc_ok": "主线支持 {soc}，有 {n} 块板子在用", "ao_soc_no": "主线里还没有用 {soc} 的板子。",
+        "ao_feat_ok": "Armbian 启用了 {n} 项，主线里都有同芯片的板子在用。",
+        "ao_feat_lack": "Armbian 启用了 {n} 项，其中 {m} 项主线里有同芯片的板子在用。没有的：{l}。",
+        "ao_next_v": "它的设备树已进 {t}，还没随正式版本发布。",
+        "ao_caveat": "这里只比对设备树，没有在硬件上试过。Wi-Fi、网卡之类外接芯片的型号可能和主线板子不同。",
+        "ao_board_sub": "{soc}，主线 {tag} 里没有", "ao_board_sub0": "主线 {tag} 里没有",
+        "ao_feat_note": "这块板子在 Armbian 内核里的状态，读自内核包里的 {dtb}。最后一列是主线里同芯片的板子从哪一版起有这个功能，空白是还没有。",
+        "ao_col_ml": "主线", "ao_col_ml_hint": "同芯片的板子", "ao_no_feat": {"nodata": "这块板子的设备树不在已读到的 Armbian 内核包里，所以列不出功能。",
+                       "nosoc": "本站的功能表按芯片从主线设备树得来，主线里还没有这颗芯片。", "generic": "Armbian 给这块板子的设备树里，芯片的写法和主线不同，所以列不出功能。"},
+        "ao_home": "Armbian 还支持 {n} 块主线里没有的板子，其中 {r} 块只缺设备树。", "ao_home_link": "查看这些板子",
+        "ao_meta": "Armbian 支持、主线 Linux 里没有设备树的板子，以及每块还差什么。",
+        "ao_moved": "{name} 已进入主线", "ao_feed_not": "主线 {tag} 里没有", "ao_feed_next": "设备树已进 linux-next", "ao_feed_in": "已进入主线：{model}",
+        "ao_feed_desc": "Armbian 为这块板子提供的内核，以及它进入主线 Linux 的进展。", "ao_compare": "不在主线", "ao_device": "类型",
+        "chassis": {"handset": "手机或掌机", "tablet": "平板", "laptop": "笔记本", "convertible": "二合一", "watch": "手表",
                     "battery": "带电池的整机（设备树描述了电池）", "keyboard": "笔记本（设备树描述了内置键盘或它的控制器）", "input": "笔记本或平板（设备树描述了内置键盘、触摸板或触摸屏）", "gamepad": "游戏掌机（设备树描述了摇杆）",
-                    "screen": "自带屏幕的整机（设备树描述了专为它做的屏）"}, "why_own_tree": "Armbian 自己的设备树 {tree} 主线里没有",
-        "why_uboot_tree": "启动用主线的 {tree}，但名字对不上，未配对", "why_none": "没有指定设备树",
-        "why_uboot_missing": "它的 U-Boot 启动 {tree}，主线里没有",
-        "why_not_sbc": "主线的 {tree} 是{chassis}，不是开发板，不在本站范围",
+                    "screen": "自带屏幕的整机（设备树描述了专为它做的屏）"},
         "col_support": "支持等级", "col_branches": "分支",
         "summary": "概要", "features": "功能", "notes": "备注", "armbian": "Armbian",
         "soc": "SoC", "vendor": "厂商", "dts": "设备树", "since": "进入主线",
@@ -754,7 +796,7 @@ T = {
             ("2", "名字明显就是某一个设备树：SoC 相同、型号代码相同、并且远高于第二名。"),
             ("override", "overrides.yaml，用于数据说明不了的事实（同一块板子用两个名字卖）。"),
         ],
-        "m_pair_counts": "按规则配上的 Armbian 板子：{counts}。没配上的 {n} 块，首页的表里每块都写了原因：Armbian 用自己的设备树、主线里没有；启动用的是主线某个设备树但名字不同（不靠猜来配对）；或者没有指定设备树。出现在主线板子页上的板子，不会同时出现在那张表里。",
+        "m_pair_counts": "按规则配上的 Armbian 板子：{counts}。没配上的 {n} 块在“只在 Armbian”里各有一页，写了原因：Armbian 用自己的设备树、主线里没有；启动用的是主线某个设备树但名字不同（不靠猜来配对）；或者没有指定设备树。出现在主线板子页上的板子，不会同时出现在那里。",
         "m_terms": "主线与 Armbian 表里的词", "m_terms_rows": [
             ("部分", "功能自己的节点在并且启用了，但它需要的某个节点没启用、没有或没有驱动。原因可以点开。"),
             ("无节点", "基于主线的 Armbian 设备树（edge、current）缺少主线在它所基于的版本里有的节点：真实的缺口。原因写出缺的节点和它在主线里的路径。"),
@@ -1178,6 +1220,7 @@ class Site:
                     f'<ul class="pf-v6-c-nav__list" role="list">{"".join(items)}</ul></section>')
 
         site = [link(self.href(lang, rel, ""), t["boards"], rel == "" or rel.startswith("board/")),
+                link(self.href(lang, rel, "armbian/"), t["armbian_only"], rel.startswith("armbian/")),
                 link(self.href(lang, rel, "finder/"), t["finder"], rel == "finder/"),
                 link(self.href(lang, rel, "compare/"), t["compare"], rel == "compare/"),
                 *([link(self.href(lang, rel, "check/"), t["chk"], rel == "check/")] if self.chk else []),
@@ -1211,7 +1254,7 @@ class Site:
         # a few links a column, as gahingwoo.com has it: the chip makers are in
         # the side navigation and on the home page, not here
         pages = [(self.href(lang, rel, r), t[k]) for k, r in
-                 [("boards", ""), ("finder", "finder/"), ("compare", "compare/")] + ([("chk", "check/")] if self.chk else []) + [("releases", "releases/"), ("about", "about/")]]
+                 [("boards", ""), ("armbian_only", "armbian/"), ("finder", "finder/"), ("compare", "compare/")] + ([("chk", "check/")] if self.chk else []) + [("releases", "releases/"), ("about", "about/")]]
         data_page = (self.href(lang, rel, "use/"), t["use"])
         data = [data_page, (f"{up}data/boards.json", "boards.json"), (f"{up}data/changelog.json", t["changelog"]), (REPO, t["source"])]
         if self.report_url:
@@ -1287,7 +1330,7 @@ class Site:
         t, d = T[lang], self.d
         url = lambda rel: "/" + self.page_path(lang, rel)
         out = [{"t": t[k], "u": url(r), "p": t["search_page"], "x": "socc dts dtb dtsi device tree 设备树 检查" if k == "chk" else ""} for k, r in
-               [("boards", ""), ("finder", "finder/"), ("compare", "compare/")] + ([("chk", "check/")] if self.chk else []) + [("releases", "releases/"), ("about_title", "about/")]]
+               [("boards", ""), ("armbian_only", "armbian/"), ("finder", "finder/"), ("compare", "compare/")] + ([("chk", "check/")] if self.chk else []) + [("releases", "releases/"), ("about_title", "about/")]]
         for vendor, socs in self.vendors().items():
             out.append({"t": VENDOR_NAMES.get(vendor, vendor.title()), "u": url(f"vendor/{vendor}/"),
                         "p": t["search_page"], "x": " ".join(socs)})
@@ -1308,8 +1351,9 @@ class Site:
                         "s": ("Armbian: " + ", ".join(arm)) if arm else "",
                         "x": f"{split_words(b['model'] or '')} {b['id']} {VENDOR_NAMES.get(self.soc_vendor(b['soc_family']), '')} {b.get('vendor') or ''} {' '.join(b['compatible'])} {' '.join(a['id'] + ' ' + (a.get('vendor') or '') for a in b.get('armbian') or [])}"})
         for a in d.get("armbian_only", []):
-            out.append({"t": a.get("name") or a["id"], "u": a.get("page") or "", "p": t["search_armbian_only"],
-                        "x": f"{split_words(a.get('name') or '')} {a['id']} {a.get('vendor') or ''}", "o": 1})
+            chip = self.ao_chip(a)
+            out.append({"t": self.ao_label(a), "u": url(f"armbian/{a['id']}/"), "p": t["search_armbian_only"] + (f" · {chip}" if chip else ""),
+                        "x": f"{split_words(a.get('name') or '')} {a['id']} {a.get('vendor') or ''} {' '.join(a.get('compatible') or [])}", "o": 1})
         return [r for r in out if r["u"]]
 
     def lang_dialog(self, lang: str, rel: str) -> str:
@@ -1695,33 +1739,66 @@ class Site:
         return "<br>".join(f'<span class="nowrap">{e(tg)} {e(k)}</span>' for tg, k in seen)
 
     # ---- pages -------------------------------------------------------------
+    @staticmethod
+    def filter_select(key, label, groups):
+        """A checkbox menu (PatternFly menu toggle + menu): several values
+        of one filter may be chosen, a board passes if it has any of them;
+        each chosen value also shows as a removable label (site.js).
+        groups: [(title or None, [(value, text, count), ...]), ...]"""
+        body = ""
+        for title, opts in groups:
+            items = "".join(
+                f'<li class="pf-v6-c-menu__list-item" role="none"><label class="pf-v6-c-menu__item" role="menuitemcheckbox">'
+                f'<span class="pf-v6-c-menu__item-main"><span class="pf-v6-c-menu__item-check"><span class="pf-v6-c-check pf-m-standalone">'
+                f'<input class="pf-v6-c-check__input" type="checkbox" value="{e(v)}" data-text="{e(text)}"></span></span>'
+                f'<span class="pf-v6-c-menu__item-text">{e(text)}</span><span class="filter-n">{n}</span></span></label></li>'
+                for v, text, n in opts)
+            head = f'<h3 class="pf-v6-c-menu__group-title">{e(title)}</h3>' if title else ""
+            body += f'<section class="pf-v6-c-menu__group">{head}<ul class="pf-v6-c-menu__list" role="menu">{items}</ul></section>'
+        return (f'<div class="pf-v6-c-toolbar__item filter-select" data-filter="{key}" data-category="{e(label)}">'
+                f'<button class="pf-v6-c-menu-toggle" type="button" aria-expanded="false" aria-haspopup="true">'
+                f'<span class="pf-v6-c-menu-toggle__text">{e(label)}</span>'
+                f'<span class="pf-v6-c-menu-toggle__count" hidden><span class="pf-v6-c-badge pf-m-read"></span></span>'
+                f'<span class="pf-v6-c-menu-toggle__controls"><span class="pf-v6-c-menu-toggle__toggle-icon">{ICON_ANGLE}</span></span></button>'
+                f'<div class="pf-v6-c-menu filter-menu" hidden><div class="pf-v6-c-menu__content">{body}</div></div></div>')
+
+    def table_toolbar(self, lang: str, rel: str, n: int, filters: str, sorts: list) -> str:
+        """The search field, filters and Sort select over a board table (site.js)."""
+        t = T[lang]
+        return f"""<div class="pf-v6-c-toolbar card-toolbar" id="board-toolbar"><div class="pf-v6-c-toolbar__content"><div class="pf-v6-c-toolbar__content-section">
+<div class="pf-v6-c-toolbar__item search-item"><div class="pf-v6-c-text-input-group"><div class="pf-v6-c-text-input-group__main pf-m-icon">
+<span class="pf-v6-c-text-input-group__text"><span class="pf-v6-c-text-input-group__icon">{ICON_SEARCH}</span>
+<input class="pf-v6-c-text-input-group__text-input" type="search" id="board-search" placeholder="{e(t['search'])}" data-terms="{e(self.up(lang, rel))}data/zh-terms.json?v={self.search_ver}" aria-label="{e(t['search'])}" autocomplete="off" spellcheck="false" data-category="{e(t['filter_search'])}"></span></div></div></div>
+{filters}
+<div class="pf-v6-c-toolbar__item sort-item"><span class="pf-v6-c-form-control">
+<select aria-label="{e(t['sort_label'])}" id="board-sort">{''.join(f'<option value="{e(v)}">{e(t["sort_label"])}: {e(n)}</option>' for v, n in sorts)}</select>
+<span class="pf-v6-c-form-control__utilities"><span class="pf-v6-c-form-control__toggle-icon">{ICON_ANGLE}</span></span></span></div>
+<div class="pf-v6-c-toolbar__item result-count" id="result-count" aria-live="polite" data-all="{e(t['count_all'])}" data-some="{e(t['count_some'])}">{e(t['count_all'].format(n=n))}</div>
+</div></div>
+<div class="pf-v6-c-toolbar__content active-filters" id="active-filters" hidden>
+<div class="pf-v6-c-toolbar__group pf-m-label-group" id="filter-labels" data-remove="{e(t['remove_filter'])}"></div>
+<div class="pf-v6-c-toolbar__item"><button class="pf-v6-c-button pf-m-link pf-m-inline" type="button" id="clear-filters"><span class="pf-v6-c-button__text">{e(t['clear_filters'])}</span></button></div>
+</div></div>"""
+
+    @staticmethod
+    def sort_head(label: str, key: str, first: bool = False) -> str:
+        sel = " pf-m-selected" if first else ""
+        return (f'<th class="pf-v6-c-table__th pf-v6-c-table__sort pf-m-wrap{sel}" scope="col" data-sort="{key}" aria-sort="{"ascending" if first else "none"}">'
+                f'<button class="pf-v6-c-table__button" type="button"><div class="pf-v6-c-table__button-content">'
+                f'<span class="pf-v6-c-table__text">{e(label)}</span>'
+                f'<span class="pf-v6-c-table__sort-indicator">{SORT_INDICATOR}</span></div></button></th>')
+
+    @staticmethod
+    def table_empty(t: dict) -> str:
+        return f"""<div class="pf-v6-c-empty-state" id="board-empty" hidden><div class="pf-v6-c-empty-state__content"><div class="pf-v6-c-empty-state__header">
+<div class="pf-v6-c-empty-state__title"><h2 class="pf-v6-c-empty-state__title-text">{e(t['no_match'])}</h2></div></div>
+<div class="pf-v6-c-empty-state__body">{e(t['no_match_body'])}</div></div></div>"""
+
     def home(self, lang: str) -> None:
         t, d, rel = T[lang], self.d, ""
         boards = d["boards"]
         socs = sorted({b["soc"] for b in boards})
         vendors = sorted({b["vendor"] for b in boards if b["vendor"]})
-
-        def select(key, label, groups):
-            """A checkbox menu (PatternFly menu toggle + menu): several values
-            of one filter may be chosen, a board passes if it has any of them;
-            each chosen value also shows as a removable label (site.js).
-            groups: [(title or None, [(value, text, count), ...]), ...]"""
-            body = ""
-            for title, opts in groups:
-                items = "".join(
-                    f'<li class="pf-v6-c-menu__list-item" role="none"><label class="pf-v6-c-menu__item" role="menuitemcheckbox">'
-                    f'<span class="pf-v6-c-menu__item-main"><span class="pf-v6-c-menu__item-check"><span class="pf-v6-c-check pf-m-standalone">'
-                    f'<input class="pf-v6-c-check__input" type="checkbox" value="{e(v)}" data-text="{e(text)}"></span></span>'
-                    f'<span class="pf-v6-c-menu__item-text">{e(text)}</span><span class="filter-n">{n}</span></span></label></li>'
-                    for v, text, n in opts)
-                head = f'<h3 class="pf-v6-c-menu__group-title">{e(title)}</h3>' if title else ""
-                body += f'<section class="pf-v6-c-menu__group">{head}<ul class="pf-v6-c-menu__list" role="menu">{items}</ul></section>'
-            return (f'<div class="pf-v6-c-toolbar__item filter-select" data-filter="{key}" data-category="{e(label)}">'
-                    f'<button class="pf-v6-c-menu-toggle" type="button" aria-expanded="false" aria-haspopup="true">'
-                    f'<span class="pf-v6-c-menu-toggle__text">{e(label)}</span>'
-                    f'<span class="pf-v6-c-menu-toggle__count" hidden><span class="pf-v6-c-badge pf-m-read"></span></span>'
-                    f'<span class="pf-v6-c-menu-toggle__controls"><span class="pf-v6-c-menu-toggle__toggle-icon">{ICON_ANGLE}</span></span></button>'
-                    f'<div class="pf-v6-c-menu filter-menu" hidden><div class="pf-v6-c-menu__content">{body}</div></div></div>')
 
         def counted(values, key, show):
             n = {v: sum(1 for b in boards if b[key] == v) for v in values}
@@ -1734,25 +1811,12 @@ class Site:
                       for m in self.vendors() if any(soc_maker[x] == m for x in socs)]
         n_arm = sum(1 for b in boards if b["armbian"])
         n_ow = sum(1 for b in boards if b.get("openwrt"))
-        toolbar = f"""<div class="pf-v6-c-toolbar card-toolbar" id="board-toolbar"><div class="pf-v6-c-toolbar__content"><div class="pf-v6-c-toolbar__content-section">
-<div class="pf-v6-c-toolbar__item search-item"><div class="pf-v6-c-text-input-group"><div class="pf-v6-c-text-input-group__main pf-m-icon">
-<span class="pf-v6-c-text-input-group__text"><span class="pf-v6-c-text-input-group__icon">{ICON_SEARCH}</span>
-<input class="pf-v6-c-text-input-group__text-input" type="search" id="board-search" placeholder="{e(t['search'])}" data-terms="{e(self.up(lang, rel))}data/zh-terms.json?v={self.search_ver}" aria-label="{e(t['search'])}" autocomplete="off" spellcheck="false" data-category="{e(t['filter_search'])}"></span></div></div></div>
-{select('soc', t['filter_soc'], soc_groups)}
-{select('vendor', t['filter_vendor'], [(None, counted(vendors, 'vendor', str))])}
-{select('armbian', t['filter_armbian'], [(None, [("yes", t["armbian_yes"], n_arm), ("no", t["armbian_no"], len(boards) - n_arm)])])}
-{select('openwrt', t['filter_openwrt'], [(None, [("yes", t["openwrt_yes"], n_ow), ("no", t["openwrt_no"], len(boards) - n_ow)])])}
-{select('cover', t['filter_cover'], [(None, [(k, v, n) for k, v in t["cover_opts"].items() if (n := sum(1 for b in boards if (b.get("coverage") or {}).get("state", "unknown") == k))])])}
-{select('source', t['filter_source'], [(None, [(k, v, n) for k, v in t["source_opts"].items() if (n := sum(1 for b in boards if self.source_state(b) == k))])]) if self.socc else ""}
-<div class="pf-v6-c-toolbar__item sort-item"><span class="pf-v6-c-form-control">
-<select aria-label="{e(t['sort_label'])}" id="board-sort">{''.join(f'<option value="{e(v)}">{e(t["sort_label"])}: {e(n)}</option>' for v, n in t["sorts"])}</select>
-<span class="pf-v6-c-form-control__utilities"><span class="pf-v6-c-form-control__toggle-icon">{ICON_ANGLE}</span></span></span></div>
-<div class="pf-v6-c-toolbar__item result-count" id="result-count" aria-live="polite" data-all="{e(t['count_all'])}" data-some="{e(t['count_some'])}">{e(t['count_all'].format(n=len(boards)))}</div>
-</div></div>
-<div class="pf-v6-c-toolbar__content active-filters" id="active-filters" hidden>
-<div class="pf-v6-c-toolbar__group pf-m-label-group" id="filter-labels" data-remove="{e(t['remove_filter'])}"></div>
-<div class="pf-v6-c-toolbar__item"><button class="pf-v6-c-button pf-m-link pf-m-inline" type="button" id="clear-filters"><span class="pf-v6-c-button__text">{e(t['clear_filters'])}</span></button></div>
-</div></div>"""
+        toolbar = self.table_toolbar(lang, rel, len(boards), f"""{self.filter_select('soc', t['filter_soc'], soc_groups)}
+{self.filter_select('vendor', t['filter_vendor'], [(None, counted(vendors, 'vendor', str))])}
+{self.filter_select('armbian', t['filter_armbian'], [(None, [("yes", t["armbian_yes"], n_arm), ("no", t["armbian_no"], len(boards) - n_arm)])])}
+{self.filter_select('openwrt', t['filter_openwrt'], [(None, [("yes", t["openwrt_yes"], n_ow), ("no", t["openwrt_no"], len(boards) - n_ow)])])}
+{self.filter_select('cover', t['filter_cover'], [(None, [(k, v, n) for k, v in t["cover_opts"].items() if (n := sum(1 for b in boards if (b.get("coverage") or {}).get("state", "unknown") == k))])])}
+{self.filter_select('source', t['filter_source'], [(None, [(k, v, n) for k, v in t["source_opts"].items() if (n := sum(1 for b in boards if self.source_state(b) == k))])]) if self.socc else ""}""", t["sorts"])
 
         rows = []
         for b in sorted(boards, key=lambda b: (b["model"] or b["id"]).lower()):
@@ -1770,7 +1834,8 @@ class Site:
                 f' data-k-armbian="{max([_vkey(v.get("kernel")) for a in b["armbian"] for v in a["branches"].values()] or [-1])}"'
                 f' data-k-openwrt="{max([_vkey(o.get("kernel")) for o in b.get("openwrt") or []] or [-1])}">'
                 f'<td class="pf-v6-c-table__td" data-label="{e(t["col_board"])}"><a href="{e(link)}">{e(b["model"] or b["id"])}</a>'
-                + (f'<span class="hint">{e(b["id"])}</span>' if self.shared_name(b) else "") + '</td>'
+                + (f'<span class="hint">{e(b["id"])}</span>' if self.shared_name(b) else "")
+                + (f'<span class="hint">{e(self.kind(lang, b))}</span>' if b.get("device") else "") + '</td>'
                 f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_soc"])}">{e(self.chip(b["soc"]))}</td>'
                 f'<td class="pf-v6-c-table__td" data-label="{e(t["col_since"])}">{e(self.since(lang, b["first_tag"], b.get("first_tag_exact")))}</td>'
                 f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_described"])}">{e(t["of"].format(a=described, b=relevant))}</td>'
@@ -1778,49 +1843,17 @@ class Site:
                 f'<td class="pf-v6-c-table__td" data-label="{e(t["col_openwrt"])}">{self.openwrt_summary(lang, b.get("openwrt"))}</td>'
                 f'<td class="pf-v6-c-table__td pf-m-fit-content compare-cell" data-label="{e(t["cl_col"])}"><span class="pf-v6-c-check pf-m-standalone">'
                 f'<input class="pf-v6-c-check__input" type="checkbox" data-compare-add="{e(b["id"])}" data-name="{e(b["model"] or b["id"])}" aria-label="{e(t["cl_add"])}: {e(b["model"] or b["id"])}" title="{e(t["cl_add"])}"></span></td></tr>')
-        def sort_th(col, key, first=False):
-            cls = ""
-            sel = " pf-m-selected" if first else ""
-            return (f'<th class="pf-v6-c-table__th pf-v6-c-table__sort pf-m-wrap{sel}{cls}" scope="col" data-sort="{key}" aria-sort="{"ascending" if first else "none"}">'
-                    f'<button class="pf-v6-c-table__button" type="button"><div class="pf-v6-c-table__button-content">'
-                    f'<span class="pf-v6-c-table__text">{e(t[col])}</span>'
-                    f'<span class="pf-v6-c-table__sort-indicator">{SORT_INDICATOR}</span></div></button></th>')
-        th = (sort_th("col_board", "name", True) + sort_th("col_soc", "soc") + sort_th("col_since", "since")
-              + sort_th("col_described", "described") + sort_th("col_armbian", "armbian") + sort_th("col_openwrt", "openwrt")
+        th = (self.sort_head(t["col_board"], "name", True) + self.sort_head(t["col_soc"], "soc") + self.sort_head(t["col_since"], "since")
+              + self.sort_head(t["col_described"], "described") + self.sort_head(t["col_armbian"], "armbian") + self.sort_head(t["col_openwrt"], "openwrt")
               + f'<th class="pf-v6-c-table__th pf-m-fit-content" scope="col">{e(t["cl_col"])}</th>')
-        empty = f"""<div class="pf-v6-c-empty-state" id="board-empty" hidden><div class="pf-v6-c-empty-state__content"><div class="pf-v6-c-empty-state__header">
-<div class="pf-v6-c-empty-state__title"><h2 class="pf-v6-c-empty-state__title-text">{e(t['no_match'])}</h2></div></div>
-<div class="pf-v6-c-empty-state__body">{e(t['no_match_body'])}</div></div></div>"""
+        empty = self.table_empty(t)
         table = (f'<div class="table-scroll"><table class="pf-v6-c-table pf-m-compact pf-m-grid-md board-table" id="board-table" aria-label="{e(t["boards"])}">'
                  f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr">{th}</tr></thead>'
                  f'<tbody class="pf-v6-c-table__tbody">{"".join(rows)}</tbody></table></div>{empty}')
 
-        # a maker's own spelling (ArmSoM, not Armsom), from mainline's model names
-        makers = {}
-        for bd in d["boards"]:
-            m, v = bd.get("model") or "", (bd.get("vendor") or "").lower()
-            if v and m.lower().startswith(v):
-                makers.setdefault(v, m[:len(v)])
-        only_rows = []
-        for a in d["armbian_only"]:
-            brs = branch_list({b: v["kernel_major_minor"] or "" for b, v in a["branches"].items()})
-            # the maker with the name: "Edge 2" alone reads as Khadas Edge2
-            maker = makers.get(a.get("vendor") or "", (a.get("vendor") or "").replace("-", " ").title())
-            name = a["name"] or a["id"]
-            label = name if not maker or name.lower().startswith(maker.lower().split()[0]) else f"{maker} {name}"
-            why = (a.get("link") or {}).get("why") or {"kind": "none"}
-            reason = t["why_" + why["kind"]].format(tree=Path(why.get("tree") or "").stem,
-                                                    chassis=t["chassis"].get(why.get("chassis") or "", why.get("chassis") or ""))
-            only_rows.append(
-                f'<tr class="pf-v6-c-table__tr"><td class="pf-v6-c-table__td" data-label="{e(t["col_board"])}"><a href="{e(a["page"])}">{e(label)}</a></td>'
-                f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_support"])}">{e(support(a["support"], lang))}</td>'
-                f'<td class="pf-v6-c-table__td" data-label="{e(t["col_branches"])}">{e(brs)}</td>'
-                f'<td class="pf-v6-c-table__td" data-label="{e(t["col_why"])}">{e(reason)}</td></tr>')
-        only_th = "".join(f'<th class="pf-v6-c-table__th" scope="col">{e(t[c])}</th>' for c in ["col_board", "col_support", "col_branches", "col_why"])
-        only = (f'<p class="card-note">{e(t["armbian_only_note"])}</p>'
-                f'<table class="pf-v6-c-table pf-m-compact pf-m-grid-md board-table" aria-label="{e(t["armbian_only"])}">'
-                f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr">{only_th}</tr></thead>'
-                f'<tbody class="pf-v6-c-table__tbody">{"".join(only_rows)}</tbody></table>')
+        alone = d["armbian_only"]
+        only = (f'<p>{e(t["ao_home"].format(n=len(alone), r=sum(1 for a in alone if a["mainline"]["state"] == "ready")))} '
+                f'<a href="{e(self.href(lang, rel, "armbian/"))}">{e(t["ao_home_link"])}</a></p>')
 
         vendors = t["list_sep"].join(VENDOR_NAMES.get(v, v.title()) for v in self.vendors())
         # where to go from here: a sentence on what the site is, then the ways in
@@ -1835,7 +1868,7 @@ class Site:
         body = (self.head(t["boards"], t["home_sub"].format(n=len(boards), tag=self.tag, date=self.date(lang)), action=action)
                 + self.card("intro", t["about_page"], about)
                 + self.card("boards", t["boards"], toolbar + table, str(len(boards)))
-                + self.card("armbian-only", t["armbian_only"], only, str(len(d["armbian_only"]))))
+                + self.card("armbian-only", t["armbian_only"], only))
         rail = self.rail(lang, [("intro", t["about_page"]), ("boards", t["boards"]), ("armbian-only", t["armbian_only"])])
         self.write(lang, rel, self.shell(lang, rel, t["site"], body, rail=rail))
 
@@ -1867,6 +1900,199 @@ class Site:
         text = self.since(lang, since_tag, short=True) if level == "described" and since_tag else T[lang]["levels"][level]
         title = f' title="{e(T[lang]["levels"][level])}"' if level == "described" else ""
         return f'<td class="pf-v6-c-table__td cell-{e(level)}"{title}>{e(text)}</td>'
+
+    def kind(self, lang: str, b: dict) -> str:
+        """What a device that is no bare board is, by its tree (build.device_kind)."""
+        return T[lang]["chassis"].get(b["device"], b["device"])
+
+    def board_buttons(self, lang: str, rel: str, bid: str, name: str, chip: str) -> str:
+        """Add to compare, search the web, follow: the top of every board page."""
+        t = T[lang]
+        # the name and SoC, as anyone would type them into Google
+        query = urllib.parse.quote_plus(f"{name} {chip}".strip())
+        return (f'<button class="pf-v6-c-button pf-m-secondary" type="button" data-compare-add="{e(bid)}" data-name="{e(name)}"'
+                f' data-on="{e(t["cl_added"])}" data-off="{e(t["cl_add"])}" aria-pressed="false">'
+                f'<span class="pf-v6-c-button__text">{e(t["cl_add"])}</span></button>'
+                f'<a class="pf-v6-c-button pf-m-secondary" href="https://www.google.com/search?q={query}" rel="noopener" target="_blank">'
+                f'<span class="pf-v6-c-button__icon pf-m-start">{ICON_SEARCH}</span><span class="pf-v6-c-button__text">{e(t["search_web"])}</span></a>'
+                f'<a class="pf-v6-c-button pf-m-secondary" href="{e(self.up(lang, rel))}{self.page_path(lang, "feed/")}{e(bid)}.xml">'
+                f'<span class="pf-v6-c-button__icon pf-m-start">{ICON_RSS}</span><span class="pf-v6-c-button__text">{e(t["subscribe"])}</span></a>')
+
+    @staticmethod
+    def branch_lines(t: dict, branches: dict) -> str:
+        """An Armbian board's kernels, a line per branch."""
+        lines = []
+        for name, v in sorted(branches.items(), key=lambda kv: branch_key(kv[0])):
+            if v.get("kernel"):
+                detail = t["vendor_kernel"] if v["vendor_kernel"] else (t["mainline_plus"].format(tag=v["mainline_tag"]) if v.get("mainline_tag") else "")
+                line = f"{e(name)}: {e(t['kernel'].format(v=v['kernel']))}"
+                if detail:
+                    line += f'<span class="meta">{e(detail)}</span>'
+            else:
+                line = f"{e(name)}: <span class=\"pf-v6-u-text-color-subtle\">{e(t['no_package'])}</span>"
+            lines.append(f"<li>{line}</li>")
+        return f'<ul class="plain-list">{"".join(lines)}</ul>'
+
+    @staticmethod
+    def with_photo(t: dict, summary: str, photo: str | None, name: str) -> str:
+        if not photo:
+            return summary
+        return (f'<div class="summary-with-photo">{summary}<figure class="board-photo">'
+                f'<img src="{e(photo)}" data-alt="{e(photo_alt(photo))}" alt="{e(name)}" width="272" height="153" decoding="async" '
+                f'onerror="{e(PHOTO_ONERROR)}">'
+                f'<figcaption>{e(t["photo_credit"])}</figcaption></figure></div>')
+
+    # ---- boards only Armbian has -------------------------------------------
+    AO_STATES = ("ready", "partly", "vendor", "nosoc", "generic", "nodata")
+
+    @staticmethod
+    def ao_id(a: dict) -> str:
+        """Its id where mainline's boards are listed too: the compare page, feeds
+        and data files. A dts may have the name of an Armbian board."""
+        return "armbian-" + a["id"]
+
+    def ao_label(self, a: dict) -> str:
+        """The maker with the name ("Edge 2" alone reads as Khadas Edge2), in
+        the maker's own spelling (ArmSoM, not Armsom), from mainline's models."""
+        if not hasattr(self, "_makers"):
+            self._makers: dict[str, str] = {}
+            for b in self.d["boards"]:
+                m, v = b.get("model") or "", (b.get("vendor") or "").lower()
+                if v and m.lower().startswith(v):
+                    self._makers.setdefault(v, m[:len(v)])
+        maker = self._makers.get(a.get("vendor") or "", (a.get("vendor") or "").replace("-", " ").title())
+        name = a.get("name") or a["id"]
+        return name if not maker or maker == "Generic" or name.lower().startswith(maker.lower().split()[0]) else f"{maker} {name}"
+
+    def ao_chip(self, a: dict) -> str:
+        chip = a.get("soc") or a.get("chip")
+        return self.chip(chip) if chip else ""
+
+    def armbian_list(self, lang: str) -> None:
+        """/armbian/: the boards Armbian supports and mainline has no tree for."""
+        from collections import Counter
+        t, rel, boards = T[lang], "armbian/", self.d["armbian_only"]
+        n = Counter(a["mainline"]["state"] for a in boards)
+        states = [s for s in self.AO_STATES if n[s]]
+        about = f'<p>{e(t["ao_intro"])}</p>' + self.kv([(f'{t["ao_state"][s]} ({n[s]})', e(t["ao_state_d"][s])) for s in states])
+        chips = Counter(c for a in boards if (c := self.ao_chip(a)))
+        toolbar = self.table_toolbar(lang, rel, len(boards),
+                                     self.filter_select("soc", t["filter_soc"], [(None, [(c, c, k) for c, k in sorted(chips.items())])])
+                                     + self.filter_select("state", t["ao_missing"], [(None, [(s, t["ao_state"][s], n[s]) for s in states])]), t["ao_sorts"])
+        rows = []
+        for a in sorted(boards, key=lambda a: self.ao_label(a).lower()):
+            m, name, chip = a["mainline"], self.ao_label(a), self.ao_chip(a)
+            lacks = e(t["ao_state"][m["state"]])
+            if m["state"] == "partly":
+                names = {f["id"]: fname(f, lang) for f in self.d["features"][a["soc_family"]]}
+                lacks += f'<span class="meta">{e(t["list_sep"].join(names[f] for f in m["lack"]))}</span>'
+            if m.get("next"):
+                lacks += f'<span class="meta">{e(t["ao_feed_next"])}</span>'
+            on = len(m["on"]) if "on" in m else ""
+            newest = max([_vkey(v.get("kernel")) for v in a["branches"].values()] or [-1])
+            rows.append(
+                f'<tr class="pf-v6-c-table__tr" data-search="{e(" ".join([name, a["id"], chip, a.get("vendor") or ""]).lower())}" data-soc="{e(chip)}" data-state="{m["state"]}"'
+                f' data-k-name="{e(name.lower())}" data-k-soc="{e(chip.lower())}" data-k-state="{self.AO_STATES.index(m["state"])}" data-k-described="{on or 0}" data-k-armbian="{newest}">'
+                f'<td class="pf-v6-c-table__td" data-label="{e(t["col_board"])}"><a href="{e(self.href(lang, rel, f"armbian/{a["id"]}/"))}">{e(name)}</a></td>'
+                f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["col_soc"])}">{e(chip)}</td>'
+                f'<td class="pf-v6-c-table__td" data-label="{e(t["ao_missing"])}">{lacks}</td>'
+                f'<td class="pf-v6-c-table__td nowrap-md" data-label="{e(t["ao_features"])}">{on}</td>'
+                f'<td class="pf-v6-c-table__td" data-label="{e(t["col_armbian"])}">{self.armbian_summary(lang, [a])}</td>'
+                f'<td class="pf-v6-c-table__td pf-m-fit-content compare-cell" data-label="{e(t["cl_col"])}"><span class="pf-v6-c-check pf-m-standalone">'
+                f'<input class="pf-v6-c-check__input" type="checkbox" data-compare-add="{e(self.ao_id(a))}" data-name="{e(name)}" aria-label="{e(t["cl_add"])}: {e(name)}" title="{e(t["cl_add"])}"></span></td></tr>')
+        th = (self.sort_head(t["col_board"], "name", True) + self.sort_head(t["col_soc"], "soc") + self.sort_head(t["ao_missing"], "state")
+              + self.sort_head(t["ao_features"], "described") + self.sort_head(t["col_armbian"], "armbian")
+              + f'<th class="pf-v6-c-table__th pf-m-fit-content" scope="col">{e(t["cl_col"])}</th>')
+        table = (f'<div class="table-scroll"><table class="pf-v6-c-table pf-m-compact pf-m-grid-md board-table" id="board-table" aria-label="{e(t["armbian_only"])}">'
+                 f'<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr">{th}</tr></thead>'
+                 f'<tbody class="pf-v6-c-table__tbody">{"".join(rows)}</tbody></table></div>{self.table_empty(t)}')
+        body = (self.head(t["armbian_only"], t["ao_sub"].format(n=len(boards), tag=self.tag)) + self.card("intro", t["ao_about"], about)
+                + self.card("boards", t["boards"], toolbar + table, str(len(boards))))
+        self.write(lang, rel, self.shell(lang, rel, t["armbian_only"], body, description=t["ao_meta"],
+                                         rail=self.rail(lang, [("intro", t["ao_about"]), ("boards", t["boards"])])))
+
+    def armbian_board(self, lang: str, a: dict) -> None:
+        """/armbian/<id>/: one of them, and what mainline lacks for it."""
+        t, rel, m = T[lang], f"armbian/{a['id']}/", a["mainline"]
+        name, chip, soc = self.ao_label(a), self.ao_chip(a), a.get("soc_family")
+        chip_html = f'<a href="{e(self.href(lang, rel, f"soc/{soc}/"))}">{e(chip)}</a>' if soc else e(chip)
+        summary = self.with_photo(t, self.kv(
+            ([(t["soc"], chip_html)] if chip else []) + ([(t["vendor"], e(a["vendor"]))] if a.get("vendor") else [])
+            + ([(t["compatible"], "<br>".join(f"<code>{e(c)}</code>" for c in a["compatible"]))] if a.get("compatible") else [])
+            + [(t["armbian_board"], f'<a href="{e(a["page"])}">{e(a.get("name") or a["id"])}</a><span class="meta"><code>{e(a["id"])}</code></span>'),
+               (t["support"], e(support(a["support"], lang))), (t["maintainers"], e(", ".join(a["maintainers"]) or t["none"])),
+               (t["branches"], self.branch_lines(t, a["branches"]))]), a.get("image"), name)
+        why = (a.get("link") or {}).get("why") or {"kind": "none"}
+        tree = e(t["ao_tree_v"].get(why["kind"], t["ao_tree_v"]["none"])).replace("{t}", f'<code>{e(why.get("tree") or "")}</code>')
+        lacks = [(t["ao_tree"], tree)]
+        if m.get("next"):
+            lacks.append((t["ao_next"], e(t["ao_next_v"].format(t=m["next"]))))
+        if soc:
+            lacks.append((t["soc"], e(t["ao_soc_ok"].format(soc=self.soc_name(soc), n=sum(1 for b in self.d["boards"] if b["soc_family"] == soc)))))
+        elif m["state"] == "nosoc":
+            lacks.append((t["soc"], e(t["ao_soc_no"].format(soc=chip))))
+        judged = sorted(((br, v) for br, v in a["branches"].items() if v.get("features")), key=lambda kv: branch_key(kv[0]))
+        if judged:
+            feats = self.d["features"][soc]
+            names = {f["id"]: fname(f, lang) for f in feats}
+            if m["on"]:
+                lacks.append((t["features"], e(t["ao_feat_lack"].format(n=len(m["on"]), m=len(m["on"]) - len(m["lack"]), l=t["list_sep"].join(names[f] for f in m["lack"]))
+                                               if m["lack"] else t["ao_feat_ok"].format(n=len(m["on"])))))
+            rows = []
+            for f in feats:
+                levels = [v["features"].get(f["id"], "absent") for _, v in judged]
+                if set(levels) == {"absent"}:
+                    continue
+                cells = "".join(f'<td class="pf-v6-c-table__td level-{e(l)}">'
+                                + (f'<span class="status-icon">{LEVEL_ICON[l]}</span>' if l in LEVEL_ICON else "") + f'{e(t["levels"][l])}</td>' for l in levels)
+                rows.append(f'<tr class="pf-v6-c-table__tr"><th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="row">{e(names[f["id"]])}</th>'
+                            f'{cells}<td class="pf-v6-c-table__td">{e(self.since(lang, m["ready"].get(f["id"]), short=True))}</td></tr>')
+            head = (f'<th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="col">{e(t["col_feature"])}</th>'
+                    + "".join(f'<th class="pf-v6-c-table__th pf-m-wrap" scope="col">Armbian {e(br)}<span class="hint">{e(t["kernel"].format(v=v.get("kernel") or ""))}</span>'
+                              + (f'<span class="hint">{e(t["vs_vendor_note"])}</span>' if v.get("vendor_kernel") else "") + '</th>' for br, v in judged)
+                    + f'<th class="pf-v6-c-table__th pf-m-wrap" scope="col">{e(t["ao_col_ml"])}<span class="hint">{e(t["ao_col_ml_hint"])}</span></th>')
+            nodt = sorted((br for br, v in a["branches"].items() if v.get("kernel") and not v.get("dtb")), key=branch_key)
+            features = (f'<p class="card-note">{e(t["ao_feat_note"].format(dtb=judged[0][1]["dtb"]))}</p>'
+                        f'<div class="pf-v6-c-scroll-outer-wrapper matrix-wrap"><div class="pf-v6-c-scroll-inner-wrapper">'
+                        f'<table class="pf-v6-c-table pf-m-compact matrix vs-table" aria-label="{e(t["features"])}"><thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr">{head}</tr></thead>'
+                        f'<tbody class="pf-v6-c-table__tbody">{"".join(rows)}</tbody></table></div></div>'
+                        + (f'<p class="card-note">{e(t["vs_no_tree"].format(branches=t["list_sep"].join(nodt)))}</p>' if nodt else ""))
+        else:
+            features = f'<p>{e(t["ao_no_feat"].get(m["state"], t["ao_no_feat"]["nodata"]))}</p>'
+        missing = self.kv(lacks) + (f'<p class="card-note after">{e(t["ao_caveat"])}</p>' if judged and m["on"] else "")
+        self.feed_link = (f'{self.up(lang, rel)}{self.page_path(lang, "feed/")}{self.ao_id(a)}.xml', t["feed_title"].format(model=name))
+        sub = t["ao_board_sub"].format(soc=chip, tag=self.tag) if chip else t["ao_board_sub0"].format(tag=self.tag)
+        cards = [("summary", t["summary"], summary), ("missing", t["ao_missing"], missing), ("features", t["features"], features)]
+        body = self.head(name, sub, action=self.board_buttons(lang, rel, self.ao_id(a), name, chip)) + "".join(self.card(*c) for c in cards)
+        self.write(lang, rel, self.shell(lang, rel, name, body, description=f"{name}: {sub}", rail=self.rail(lang, [c[:2] for c in cards])))
+
+    def paired_since(self) -> dict[str, dict]:
+        """Armbian boards that had a page here and are now on a mainline board's:
+        their Armbian id -> that board (changelog.json's armbian_paired)."""
+        if not hasattr(self, "_paired"):
+            try:
+                log = json.loads((self.root_data / "changelog.json").read_text())
+            except (OSError, ValueError):
+                log = []
+            alone = {a["id"] for a in self.d["armbian_only"]}
+            now = {a["id"]: b for b in reversed(self.d["boards"]) for a in b.get("armbian") or []}
+            self._paired = {}
+            for entry in log:
+                for p in entry.get("armbian_paired", []):
+                    if p["board"] in now and p["board"] not in alone:
+                        self._paired.setdefault(p["board"], {"board": now[p["board"]], "date": entry["date"]})
+        return self._paired
+
+    def armbian_moved(self, lang: str) -> None:
+        """The old page of each board that is in mainline now leads to its new one."""
+        t = T[lang]
+        for aid, p in self.paired_since().items():
+            rel, b = f"armbian/{aid}/", p["board"]
+            to = self.href(lang, rel, f"board/{b['id']}/")
+            name = t["ao_moved"].format(name=b["model"] or b["id"])
+            self.write(lang, rel, f'<!doctype html>\n<html lang="{"zh-Hans" if lang == "zh" else "en"}"><head><meta charset="utf-8"><title>{e(name)}</title>'
+                                  f'<meta name="robots" content="noindex"><link rel="canonical" href="{e(SITE_URL + self.page_path(lang, f"board/{b["id"]}/"))}">'
+                                  f'<meta http-equiv="refresh" content="0; url={e(to)}"></head><body><p><a href="{e(to)}">{e(name)}</a></p></body></html>\n')
 
     def board(self, lang: str, b: dict) -> None:
         t, rel = T[lang], f"board/{b['id']}/"
@@ -1920,6 +2146,7 @@ class Site:
         summary = self.kv([
             (t["soc"], e(self.chip(b["soc"]))),
             (t["vendor"], e(b["vendor"])),
+        ] + ([(t["ao_device"], e(self.kind(lang, b)))] if b.get("device") else []) + [
             (t["dts"], f'<a href="{e(b["dts_url"])}"><code>{e(b["dts"])}</code></a>'),
             (t["since"], e(self.since(lang, b["first_tag"], b.get("first_tag_exact")))),
         ] + ([(t["cov_term"], self.cov_line(lang, b))] if b["armbian"] else [])
@@ -1931,49 +2158,27 @@ class Site:
         if b["armbian"]:
             blocks = []
             for a in b["armbian"]:
-                br_lines = []
-                for name, v in sorted(a["branches"].items(), key=lambda kv: branch_key(kv[0])):
-                    if v.get("kernel"):
-                        detail = t["vendor_kernel"] if v["vendor_kernel"] else (t["mainline_plus"].format(tag=v["mainline_tag"]) if v.get("mainline_tag") else "")
-                        line = f"{e(name)}: {e(t['kernel'].format(v=v['kernel']))}"
-                        if detail:
-                            line += f'<span class="meta">{e(detail)}</span>'
-                    else:
-                        line = f"{e(name)}: <span class=\"pf-v6-u-text-color-subtle\">{e(t['no_package'])}</span>"
-                    br_lines.append(f"<li>{line}</li>")
                 maint = ", ".join(a["maintainers"]) or t["none"]
                 blocks.append(self.kv([
                     (t["armbian_board"], f'<a href="{e(a["page"])}">{e(a["name"] or a["id"])}</a><span class="meta"><code>{e(a["id"])}</code>'
                      + (f' · {e(t["arm_vendor"])} <code>{e(a["vendor"])}</code>' if a.get("vendor") and a["vendor"] != b.get("vendor") else "") + '</span>'),
                     (t["support"], e(support(a["support"], lang))),
                     (t["maintainers"], e(maint)),
-                    (t["branches"], f'<ul class="plain-list">{"".join(br_lines)}</ul>'),
+                    (t["branches"], self.branch_lines(t, a["branches"])),
                 ]))
             armbian = "".join(blocks)
         else:
             armbian = f'<p>{e(t["no_armbian"])}</p>'
 
-        if photo:
-            summary = (f'<div class="summary-with-photo">{summary}<figure class="board-photo">'
-                       f'<img src="{e(photo)}" data-alt="{e(photo_alt(photo))}" alt="{e(b["model"] or b["id"])}" width="272" height="153" decoding="async" '
-                       f'onerror="{e(PHOTO_ONERROR)}">'
-                       f'<figcaption>{e(T[lang]["photo_credit"])}</figcaption></figure></div>')
+        summary = self.with_photo(t, summary, photo, b["model"] or b["id"])
         feats_all = self.d["features"][b["soc_family"]]
         title = b["model"] or b["id"]
         # a model name several trees share (Google Scarlet x3) takes its tree's name
         if sum(1 for x in self.d["boards"] if (x["model"] or x["id"]) == title) > 1:
             title = f'{title} ({b["id"]})'
-        # The board's name and SoC, as anyone would type them into Google.
-        query = urllib.parse.quote_plus(f'{b["model"] or b["id"]} {self.chip(b["soc"])}')
-        search = (f'<a class="pf-v6-c-button pf-m-secondary" href="https://www.google.com/search?q={query}" rel="noopener" target="_blank">'
-                  f'<span class="pf-v6-c-button__icon pf-m-start">{ICON_SEARCH}</span><span class="pf-v6-c-button__text">{e(t["search_web"])}</span></a>')
-        feed = (f'<a class="pf-v6-c-button pf-m-secondary" href="{e(self.up(lang, rel))}{self.page_path(lang, "feed/")}{e(b["id"])}.xml">'
-                f'<span class="pf-v6-c-button__icon pf-m-start">{ICON_RSS}</span><span class="pf-v6-c-button__text">{e(t["subscribe"])}</span></a>')
-        compare = (f'<button class="pf-v6-c-button pf-m-secondary" type="button" data-compare-add="{e(b["id"])}" data-name="{e(b["model"] or b["id"])}"'
-                   f' data-on="{e(t["cl_added"])}" data-off="{e(t["cl_add"])}" aria-pressed="false">'
-                   f'<span class="pf-v6-c-button__text">{e(t["cl_add"])}</span></button>')
+        buttons = self.board_buttons(lang, rel, b["id"], b["model"] or b["id"], self.chip(b["soc"]))
         self.feed_link = (f'{self.up(lang, rel)}{self.page_path(lang, "feed/")}{b["id"]}.xml', t["feed_title"].format(model=b["model"] or b["id"]))
-        body = self.head(title, t["board_sub"].format(soc=self.chip(b["soc"]), since=self.since(lang, b["first_tag"], b.get("first_tag_exact"))), action=compare + search + feed) + self.card("summary", t["summary"], summary) \
+        body = self.head(title, t["board_sub"].format(soc=self.chip(b["soc"]), since=self.since(lang, b["first_tag"], b.get("first_tag_exact"))), action=buttons) + self.card("summary", t["summary"], summary) \
             + self.card("profile", t["prof"], self.profile(lang, b)) \
             + (self.card("io", t["io"], self.interfaces(lang, b)) if b.get("io") else "") \
             + self.card("life", t["life"], self.lifecycle(lang, b)) \
@@ -2740,10 +2945,26 @@ class Site:
                         and kind_of.get(k, k) in KIND_NAMES)
             out[b["id"]] = {"nc": nc, "arm": arm, "armv": armv, "name": b["model"] or b["id"], "soc": self.name_hint(b) if self.shared_name(b) else self.chip(b["soc"]), "maker": VENDOR_NAMES.get(self.soc_vendor(b["soc_family"]), ""),
                             "url": self.page_path(lang, f"board/{b['id']}/"), "cells": cells, "levels": levels}
+        # Armbian's boards without a mainline tree: no level in mainline, the
+        # page shows what each Armbian branch enables
+        for a in self.d["armbian_only"]:
+            fam, judged = a.get("soc_family"), {br: v for br, v in a["branches"].items() if v.get("features")}
+            spec = self.board_spec({"soc_family": fam, "soc": a["soc"]}) if fam else {}
+            cells = {"soc": e(self.ao_chip(a)), "vendor": e(a.get("vendor") or ""), "since": e(t["ao_compare"]),
+                     "cpu": "<br>".join(e(l) for l in self.cpu_lines(lang, spec)),
+                     "gpu": e(spec["gpu"]["model"]) if spec.get("gpu") else "",
+                     "npu": e(t["spec_cores"].format(n=spec["npu"]["cores"])) if spec.get("npu") else "",
+                     "arm_board": f'<a href="{e(a["page"])}">{e(a.get("name") or a["id"])}</a>', "arm_support": e(support(a["support"], lang)),
+                     "arm_branches": self.armbian_summary(lang, [a])}
+            listed = merged({f["id"]: "absent" for f in self.d["features"].get(fam, [])}) if fam else {}
+            out[self.ao_id(a)] = {"only": 1, "nc": [], "arm": {br: {"f:" + k: l for k, l in merged(v["features"]).items()} for br, v in judged.items()},
+                                  "armv": {br: bool(v.get("vendor_kernel")) for br, v in judged.items()}, "name": self.ao_label(a), "soc": self.ao_chip(a),
+                                  "maker": VENDOR_NAMES.get(self.soc_vendor(fam), "") if fam else "", "url": self.page_path(lang, f"armbian/{a['id']}/"),
+                                  "cells": cells, "levels": {"f:" + k: ["", ""] for k in listed}}
         secs = [{"key": k, "title": t["compare_sec"][k].format(tag=self.tag), "rows": [[rk, rl] for rk, rl in v]} for k, v in rows.items()]
         return {"sections": secs, "boards": out, "icons": LEVEL_ICON,
                 "levels": {k: v or t["no_node"] for k, v in t["levels"].items()}, "since": t["compare_since"],
-                "not_listed": t["compare_not_listed"], "no_controller": t["compare_no_controller"], "no_branch": t["compare_no_branch"], "na": t["vs_na"],
+                "not_listed": t["compare_not_listed"], "no_controller": t["compare_no_controller"], "no_branch": t["compare_no_branch"], "only": t["ao_compare"], "na": t["vs_na"],
                 "sec_branch": t["compare_sec_branch"]}
 
     def compare(self, lang: str) -> None:
@@ -2754,6 +2975,8 @@ class Site:
             groups.setdefault(f'{VENDOR_NAMES.get(self.soc_vendor(b["soc_family"]), "")} {self.chip(b["soc"])}', []).append(b)
         opts = "".join(f'<optgroup label="{e(g)}">' + "".join(f'<option value="{e(b["id"])}">{e(b["model"] or b["id"])}{" (" + e(b["id"]) + ")" if self.shared_name(b) else ""}</option>' for b in bs) + "</optgroup>"
                        for g, bs in groups.items())
+        opts += f'<optgroup label="{e(t["armbian_only"])}">' + "".join(
+            f'<option value="{e(self.ao_id(a))}">{e(self.ao_label(a))}</option>' for a in sorted(self.d["armbian_only"], key=lambda a: self.ao_label(a).lower())) + "</optgroup>"
         slots = "".join(
             f'<div class="pf-v6-c-toolbar__item compare-slot"><span class="pf-v6-c-form-control">'
             f'<select aria-label="{e(t["compare_slot"].format(n=i))}" data-slot="{i}"><option value="">{e(t["compare_slot"].format(n=i))}: {e(t["compare_none"])}</option>{opts}</select>'
@@ -2968,7 +3191,7 @@ class Site:
         }
         main = "".join(f'<div class="pf-v6-c-wizard__main-body finder-step" data-step="{k}"{"" if i == 0 else " hidden"}>{bodies[k]}</div>'
                        for i, (k, _) in enumerate(steps))
-        wizard = f"""<div class="pf-v6-c-wizard finder" id="finder" data-src="{e(self.up(lang, rel))}data/boards.json" data-boards="{e(self.href(lang, rel, "board/"))}" data-needs="{e(json.dumps(need_map))}" data-t="{e(json.dumps({"desc": t["of"] + " " + t["levels"]["described"].lower() if lang == "en" else "已描述 " + t["of"], "arm": "Armbian: {b}", "noarm": t["not_in_armbian"], "armonly": t["f_kernel_any"], "on": t["f_on"]}))}">
+        wizard = f"""<div class="pf-v6-c-wizard finder" id="finder" data-src="{e(self.up(lang, rel))}data/boards.json" data-boards="{e(self.href(lang, rel, "board/"))}" data-alone="{e(self.href(lang, rel, "armbian/"))}" data-needs="{e(json.dumps(need_map))}" data-t="{e(json.dumps({"desc": t["of"] + " " + t["levels"]["described"].lower() if lang == "en" else "已描述 " + t["of"], "arm": "Armbian: {b}", "noarm": t["not_in_armbian"], "armonly": t["f_kernel_any"], "on": t["f_on"]}))}">
   <div class="pf-v6-c-wizard__outer-wrap">
     <button class="pf-v6-c-wizard__toggle" type="button" id="finder-toggle" aria-expanded="false" aria-controls="finder-nav">
       <span class="pf-v6-c-wizard__toggle-list"><span class="pf-v6-c-wizard__toggle-list-item">
@@ -3255,6 +3478,10 @@ class Site:
             one = {"schema": self.d["schema"], "generated": self.d["generated"], "sources": self.d["sources"],
                    "levels": self.d["levels"], "features": self.d["features"].get(b["soc_family"], []), "board": b}
             (self.out / f"data/board/{b['id']}.json").write_text(json.dumps(one, ensure_ascii=False))
+        for a in self.d["armbian_only"]:
+            one = {"schema": self.d["schema"], "generated": self.d["generated"], "sources": self.d["sources"],
+                   "levels": self.d["levels"], "features": self.d["features"].get(a.get("soc_family"), []), "board": a}
+            (self.out / f"data/board/{self.ao_id(a)}.json").write_text(json.dumps(one, ensure_ascii=False))
         log = self.root_data / "changelog.json"
         (self.out / "data/changelog.json").write_text(log.read_text() if log.exists() else "[]\n")
         # search indexes first: every page's masthead names their version
@@ -3285,7 +3512,11 @@ class Site:
             (self.out / f"data/compare-{lang}.json").write_text(json.dumps(self.compare_data(lang), ensure_ascii=False, separators=(",", ":")))
             for b in self.d["boards"]:
                 self.board(lang, b)
-            n += 6 + bool(self.chk) + len(self.socs()) + len(self.d["boards"]) + len(self.vendors())
+            self.armbian_list(lang)
+            for a in self.d["armbian_only"]:
+                self.armbian_board(lang, a)
+            self.armbian_moved(lang)
+            n += 7 + len(self.d["armbian_only"]) + bool(self.chk) + len(self.socs()) + len(self.d["boards"]) + len(self.vendors())
         self.badges()
         self.feeds()
         self.sitemap()
@@ -3313,6 +3544,18 @@ class Site:
         def date_of(tag: str) -> str | None:
             d = dates.get(tag)
             return email.utils.format_datetime(_dt.datetime.fromisoformat(d.replace("Z", "+00:00"))) if d else None
+
+        def day(date: str) -> str:
+            return email.utils.format_datetime(_dt.datetime.fromisoformat(date).replace(tzinfo=_dt.timezone.utc))
+
+        def save(out: Path, lang: str, name: str, model: str, page: str, desc: str, items: list) -> None:
+            xi = "".join(f"<item><title>{e(ti)}</title><link>{e(page)}</link><guid isPermaLink=\"false\">{e(g)}</guid>"
+                         + (f"<description>{e(de)}</description>" if de else "") + (f"<pubDate>{pd}</pubDate>" if pd else "") + "</item>"
+                         for g, ti, de, pd in items)
+            (out / f"{name}.xml").write_text(
+                '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+                f"<title>{e(T[lang]['feed_title'].format(model=model))}</title><link>{e(page)}</link><description>{e(desc)}</description>"
+                f"<language>{'zh-cn' if lang == 'zh' else 'en'}</language>{xi}</channel></rss>\n")
         for lang in LANGS:
             t = T[lang]
             out = self.out / self.page_path(lang, "feed/")
@@ -3329,9 +3572,8 @@ class Site:
                     lines += [t["feed_kernel"].format(branch=c["branch"], kernel=c["to"]) if c["to"] else t["feed_kernel_gone"].format(branch=c["branch"])
                               for c in entry.get("armbian_kernels", []) if arm_of.get(c["board"]) == b["id"]]
                     if lines:
-                        when = _dt.datetime.fromisoformat(entry["date"]).replace(tzinfo=_dt.timezone.utc)
                         items.append((f"{b['id']}/{entry['date']}/{len(items)}", t["feed_day"].format(date=entry["date"]), "; ".join(lines),
-                                      email.utils.format_datetime(when)))
+                                      day(entry["date"])))
                 # each release that changed something, newest first
                 by_tag: dict[str, list[str]] = {}
                 for fid, f in b["features"].items():
@@ -3342,14 +3584,29 @@ class Site:
                 for tag in sorted(by_tag, key=lambda x: tags.index(x) if x in tags else -1, reverse=True):
                     items.append((f"{b['id']}/{tag}", t["feed_release"].format(tag=tag), "; ".join(by_tag[tag]), date_of(tag)))
                 items.append((f"{b['id']}/{b['first_tag']}-added", t["feed_added"].format(tag=b["first_tag"]), "", date_of(b["first_tag"])))
-                xi = "".join(f"<item><title>{e(ti)}</title><link>{e(page)}</link><guid isPermaLink=\"false\">{e(g)}</guid>"
-                             + (f"<description>{e(de)}</description>" if de else "") + (f"<pubDate>{pd}</pubDate>" if pd else "") + "</item>"
-                             for g, ti, de, pd in items)
-                title = t["feed_title"].format(model=b["model"] or b["id"])
-                (out / f"{b['id']}.xml").write_text(
-                    '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
-                    f"<title>{e(title)}</title><link>{e(page)}</link><description>{e(t['feed_desc'])}</description>"
-                    f"<language>{'zh-cn' if lang == 'zh' else 'en'}</language>{xi}</channel></rss>\n")
+                save(out, lang, b["id"], b["model"] or b["id"], page, t["feed_desc"], items)
+            # the boards only Armbian has: its kernels, linux-next, mainline
+            def kernels(aid: str) -> list:
+                rows = []
+                for entry in log:
+                    lines = [t["feed_kernel"].format(branch=c["branch"], kernel=c["to"]) if c["to"] else t["feed_kernel_gone"].format(branch=c["branch"])
+                             for c in entry.get("armbian_kernels", []) if c["board"] == aid]
+                    if lines:
+                        rows.append((f"armbian-{aid}/{entry['date']}/{len(rows)}", t["feed_day"].format(date=entry["date"]), "; ".join(lines), day(entry["date"])))
+                return rows
+            tag = self.tag
+            for a in self.d["armbian_only"]:
+                nxt = a["mainline"].get("next")
+                self_id, page = self.ao_id(a), SITE_URL + self.page_path(lang, f"armbian/{a['id']}/")
+                items = ([(f"{self_id}/next", t["ao_feed_next"], t["ao_next_v"].format(t=nxt), None)] if nxt else []) + kernels(a["id"])
+                items.append((f"{self_id}/{tag}", t["ao_feed_not"].format(tag=tag), "", date_of(tag)))
+                save(out, lang, self_id, self.ao_label(a), page, t["ao_feed_desc"], items)
+            # and the ones that made it: whoever follows them hears of it
+            for aid, p in self.paired_since().items():
+                b = p["board"]
+                name = b["model"] or b["id"]
+                save(out, lang, f"armbian-{aid}", name, SITE_URL + self.page_path(lang, f"board/{b['id']}/"), t["ao_feed_desc"],
+                     [(f"armbian-{aid}/mainline", t["ao_feed_in"].format(model=name), "", day(p["date"]))])
 
     def badges(self) -> None:
         """badge/<board>.svg for every board: what mainline describes, at the
@@ -3379,8 +3636,11 @@ class Site:
         dates = pagedates.load(self.root_data)
         rels = [p.parent.relative_to(self.out).as_posix() for p in sorted(self.out.glob("**/index.html"))]
         rels = sorted({r[3:] if r.startswith("zh/") else ("" if r in (".", "zh") else r) for r in rels})
+        moved = {f"armbian/{aid}" for aid in self.paired_since()}  # those lead to a board's page
         urls = []
         for r in rels:
+            if r in moved:
+                continue
             rel = r + "/" if r else ""
             alts = "".join(f'<xhtml:link rel="alternate" hreflang="{"zh-Hans" if l == "zh" else "en"}" href="{e(SITE_URL + self.page_path(l, rel))}"/>'
                            for l in LANGS) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{e(SITE_URL + self.page_path("en", rel))}"/>'
@@ -3420,6 +3680,8 @@ class Site:
             "## Pages", "",
             f"- [All boards]({SITE_URL}): the table, with search and filters",
             f"- [A board]({SITE_URL}board/rk3588-rock-5b/): board/<id>/, its features by release",
+            f"- [Only in Armbian]({SITE_URL}armbian/): {len(d['armbian_only'])} boards Armbian supports and mainline has no device tree for, "
+            "armbian/<id>/ each, with what mainline still lacks",
             f"- [Releases]({SITE_URL}releases/): what each mainline release added",
             f"- [Find a board]({SITE_URL}finder/) and [Compare boards]({SITE_URL}compare/)",
             *([f"- [Check a device tree]({SITE_URL}check/): socc in the browser, for a .dts or .dtb"] if self.chk else []),

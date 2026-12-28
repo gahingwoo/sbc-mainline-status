@@ -25,8 +25,14 @@ tablets, laptops and handheld consoles are left out: by their own
 `chassis-type`, or, in trees that do not set it, because the tree describes a
 battery (plain or smart), a Chromebook's keyboard, a game controller or a
 screen made for the device, a built-in keyboard, touchpad or touchscreen
-(hid-over-i2c), a screen the bootloader lights, or a panel backlight. Retail routers stay: people run their own kernels
-on them too.
+(hid-over-i2c), a screen the bootloader lights, or a panel backlight. One that
+Armbian builds for (Pinebook Pro, a few handhelds) has a page all the same.
+Retail routers stay: people run their own kernels on them too.
+
+Boards that Armbian supports and mainline has no device tree for are under
+`/armbian/`, each with what mainline still lacks: the device tree alone, some
+features, or the SoC. They are judged on the trees in Armbian's kernel
+packages. When one reaches mainline, its page and its feed lead to the new one.
 
 ## What "described" means
 

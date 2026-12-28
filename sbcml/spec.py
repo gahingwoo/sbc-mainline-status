@@ -249,9 +249,16 @@ def update(root: Path, cache: Path) -> None:
     out = cache / "soc-spec.json"
     tags, data = load_cache(cache)
     tag = tags[-1]
+    # the laptops and handhelds on the site (build.py): their interfaces too,
+    # from the last boards.json, so a new one has them at the next run
+    try:
+        devices = sorted(b["dts"].removeprefix("arch/arm64/boot/dts/")
+                         for b in json.loads((root / "data/boards.json").read_text())["boards"] if b.get("device"))
+    except (OSError, ValueError, KeyError):
+        devices = []
     try:
         have = json.loads(out.read_text())
-        if have.get("tag") == tag and have.get("code") == code():
+        if have.get("tag") == tag and have.get("code") == code() and have.get("devices", []) == devices:
             return
     except (OSError, ValueError):
         pass
@@ -290,4 +297,11 @@ def update(root: Path, cache: Path) -> None:
                     io_all[dts] = board_io(tr, idx)
                 if (u := not_covered(fm, trees, idx, common, enabled)):
                     uncovered.setdefault(fm["soc"], []).extend(x for x in u if x not in uncovered.get(fm["soc"], []))
-    out.write_text(json.dumps({"tag": tag, "code": code(), "socs": socs, "boards": io_all, "uncovered": uncovered}, indent=1, sort_keys=True) + "\n")
+    # apart from the boards: a laptop's tree is no measure of its SoC
+    for dts in devices:
+        if dts in data[tag]["boards"]:
+            try:
+                io_all[dts] = board_io(tree_links(compile_blob(root / "work/linux", root / "work/linux/arch/arm64/boot/dts" / dts)), idx)
+            except subprocess.CalledProcessError:
+                continue
+    out.write_text(json.dumps({"tag": tag, "code": code(), "devices": devices, "socs": socs, "boards": io_all, "uncovered": uncovered}, indent=1, sort_keys=True) + "\n")

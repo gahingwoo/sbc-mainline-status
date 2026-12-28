@@ -38,12 +38,24 @@ def diff(old: dict, new: dict) -> dict:
             for br, v in a["branches"].items():
                 if before.get((a["id"], br)) != v.get("kernel") and (a["id"], br) in before:
                     kernels.append({"board": a["id"], "branch": br, "from": before[(a["id"], br)], "to": v.get("kernel")})
+    # Armbian's boards without a mainline tree: their kernels, and the ones that
+    # got a page as a mainline board (their old page and feed lead there)
+    oa = {a["id"]: a for a in old.get("armbian_only", [])}
+    for a in new.get("armbian_only", []):
+        before = {br: v.get("kernel") for br, v in oa.get(a["id"], {}).get("branches", {}).items()}
+        kernels += [{"board": a["id"], "branch": br, "from": before[br], "to": v.get("kernel")}
+                    for br, v in a["branches"].items() if br in before and before[br] != v.get("kernel")]
     entry["armbian_kernels"] = kernels
+    pages: dict[str, str] = {}
+    for b in new.get("boards", []):
+        for a in b["armbian"]:
+            pages.setdefault(a["id"], b["id"])
+    entry["armbian_paired"] = [{"board": i, "page": pages[i]} for i in sorted(oa) if i in pages]
     return entry
 
 
 def is_empty(entry: dict) -> bool:
-    return not any(entry.get(k) for k in ("new_release", "boards_added", "boards_removed", "features", "armbian_kernels"))
+    return not any(entry.get(k) for k in ("new_release", "boards_added", "boards_removed", "features", "armbian_kernels", "armbian_paired"))
 
 
 def append(path: Path, entry: dict, date: str) -> None:

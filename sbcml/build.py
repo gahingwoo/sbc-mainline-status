@@ -195,7 +195,7 @@ def releases(boards: list[dict], tags: list[str]) -> list[dict]:
     return list(reversed(out))
 
 
-def soc_support(fm: dict, tags: list[str], data: dict, judged: dict) -> dict:
+def soc_support(fm: dict, tags: list[str], data: dict, judged: dict, devices: dict | tuple = ()) -> dict:
     """Per feature, Collabora-style columns derived from the scans:
     soc_dt  first release whose SoC device tree has the feature's node,
     driver  first release in which an in-tree driver claims that node, counted
@@ -227,7 +227,7 @@ def soc_support(fm: dict, tags: list[str], data: dict, judged: dict) -> dict:
                     break
         latest = tags[-1]
         cells = [m[feat["id"]] for dts, m in judged["boards"].items()
-                 if latest in m[feat["id"]] and is_sbc(data[latest]["boards"].get(dts, {}))]
+                 if latest in m[feat["id"]] and (dts in devices or is_sbc(data[latest]["boards"].get(dts, {})))]
         rec["boards"] = len(cells)
         rec["described"] = sum(1 for c in cells if c[latest]["level"] == "described")
         firsts = [since(c, tags) for c in cells]
@@ -242,8 +242,9 @@ def soc_support(fm: dict, tags: list[str], data: dict, judged: dict) -> dict:
 # amlogic,s922x -> s922x (the chip; a family-only board keeps its family)
 SOC_COMPAT = re.compile(r"(?:rockchip,(rk\d{4}[a-z]*|px\d+)|allwinner,sun\d+i-([a-z]\d+[a-z]?)|amlogic,([sat]\d{3,4}[a-z]*\d*)|brcm,(bcm\d{4})|mediatek,(mt\d{4}[a-z]?)|ti,((?:am|j7)\d+[a-z0-9]*)|(?:fsl|nxp),((?:imx|ls|lx|s32[a-z])\d+[a-z0-9]*)|cix,(sky\d+)|qcom,((?:apq|msm|mdm|sdm|sda|sm|sc|sa|sar|qcs|qcm|qdu|qru|qrb|ipq|sdx|x1e|x1p)\d+[a-z0-9]*)|nvidia,(tegra\d+))")
 # Not single-board computers, as the tree itself says (chassis-type); a
-# tree without one counts as a board. Chromebooks, PinePhone, Pinebook,
-# handheld consoles and the like.
+# tree without one counts as a board. Chromebooks, phones, tablets and the
+# like. One that Armbian builds for (Pinebook Pro) is on the site all the
+# same: build_boards keeps every tree an Armbian board is paired with.
 NOT_SBC = {"handset", "tablet", "laptop", "convertible", "watch"}
 
 
@@ -283,7 +284,7 @@ def is_sbc(board: dict) -> bool:
 TRUSTED_TIERS = {"1", "1s", "1p", "u", "ua", "c", "m", "2", "override"}
 
 
-def _unlinked_why(link: dict, uboot: dict, mainline: dict, boards: dict | None = None) -> dict:
+def _unlinked_why(link: dict, uboot: dict, mainline: dict) -> dict:
     """Why an Armbian board has no mainline page: its own tree is not in
     mainline; or it boots a mainline tree U-Boot names that is not plainly
     this board (Renegade on rk3328-roc-cc); or nothing names one."""
@@ -292,9 +293,6 @@ def _unlinked_why(link: dict, uboot: dict, mainline: dict, boards: dict | None =
         return {"kind": "own_tree", "tree": fdt}
     tree = (uboot or {}).get(str(link.get("bootconfig_seen") or ""))
     d = next((d for d in mainline if Path(d).stem == Path(tree).stem), None) if tree else None
-    if d and not is_sbc((boards or {}).get(d, {})):
-        # boots a mainline tree that is a laptop or phone (Pinebook, TERES-I)
-        return {"kind": "not_sbc", "tree": d, "chassis": device_kind(boards[d])}
     if d:
         return {"kind": "uboot_tree", "tree": tree}
     if tree:  # U-Boot (mainline's or Armbian's own) boots a tree mainline lacks
@@ -303,11 +301,14 @@ def _unlinked_why(link: dict, uboot: dict, mainline: dict, boards: dict | None =
 
 
 def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str], data: dict,
-                        armbian_by_dts: dict, feature_maps: dict, judged: dict, force: bool = False) -> list[str]:
+                        armbian_by_dts: dict, feature_maps: dict, judged: dict, force: bool = False,
+                        unpaired: list[dict] = ()) -> list[str]:
     """Judge each Armbian branch's own device tree, as its kernel package ships
     it, with the same feature maps, so a board page can set mainline beside
-    Armbian current, edge and vendor. Packages are fetched only when a version
-    is not cached yet; any failure leaves that branch without the comparison."""
+    Armbian current, edge and vendor. The boards of unpaired, which mainline
+    has no tree for, are judged the same way, on Armbian's trees alone.
+    Packages are fetched only when a version is not cached yet; any failure
+    leaves that branch without the comparison."""
     from . import kernel as K
     from .armbian_kernels import build_package_cache, is_current, load, packages_index
     from .judge import covers, judge_feature, specific_roots
@@ -348,6 +349,32 @@ def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str
                 for v in rec["branches"].values():
                     if v.get("package"):
                         own_ov.setdefault(v["package"], set()).add((Path(fdt).stem, rec["board_overlays"]))
+
+    def package(image: str | None, rec: dict) -> dict | None:
+        """A kernel package's trees and drivers: the cached ones, or fetched."""
+        if not image:
+            return None
+        if image not in loaded:
+            info = pkgs.get(image)
+            try:
+                cached = kcache / f"{image}_{info['version']}.json.gz" if info else None
+                ov = tuple(rec.get("overlays") or ())
+                bov = tuple(sorted(own_ov.get(image, ())))
+                have = load(kcache, image, info["version"]) if info and is_current(cached) else {}
+                stale_ov = info and is_current(cached) and (tuple(have.get("overlays") or ()) != ov
+                                                             or tuple(map(tuple, have.get("board_overlays") or ())) != bov)
+                if info and (force or not is_current(cached) or stale_ov):
+                    from .cli import VENDORS
+                    build_package_cache(kcache, image, pkgs, kernel_tree(), source_drivers, tuple(VENDORS), force=True, overlays=ov,
+                                        board_overlays=bov)
+                loaded[image] = load(kcache, image, info["version"]) if info else None
+            except Exception as ex:  # noqa: BLE001
+                # a re-fetch that fails keeps the comparison on the copy we have
+                stale = load(kcache, image, info["version"]) if info else None
+                warnings.append(f"{image}: {type(ex).__name__}: {ex}" + ("; using the cached copy" if stale else ""))
+                loaded[image] = stale
+        return loaded[image]
+
     for dts, recs in armbian_by_dts.items():
         soc = next((s for s, fm in feature_maps.items()
                     if covers(fm["root_compatible"] if isinstance(fm["root_compatible"], list) else [fm["root_compatible"]],
@@ -356,29 +383,7 @@ def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str
             continue
         for rec in recs:
             for br, v in rec["branches"].items():
-                image = v.get("package")
-                if not image:
-                    continue
-                if image not in loaded:
-                    info = pkgs.get(image)
-                    try:
-                        cached = kcache / f"{image}_{info['version']}.json.gz" if info else None
-                        ov = tuple(rec.get("overlays") or ())
-                        bov = tuple(sorted(own_ov.get(image, ())))
-                        have = load(kcache, image, info["version"]) if info and is_current(cached) else {}
-                        stale_ov = info and is_current(cached) and (tuple(have.get("overlays") or ()) != ov
-                                                                     or tuple(map(tuple, have.get("board_overlays") or ())) != bov)
-                        if info and (force or not is_current(cached) or stale_ov):
-                            from .cli import VENDORS
-                            build_package_cache(kcache, image, pkgs, kernel_tree(), source_drivers, tuple(VENDORS), force=True, overlays=ov,
-                                                board_overlays=bov)
-                        loaded[image] = load(kcache, image, info["version"]) if info else None
-                    except Exception as ex:  # noqa: BLE001
-                        # a re-fetch that fails keeps the comparison on the copy we have
-                        stale = load(kcache, image, info["version"]) if info else None
-                        warnings.append(f"{image}: {type(ex).__name__}: {ex}" + ("; using the cached copy" if stale else ""))
-                        loaded[image] = stale
-                pk = loaded[image]
+                pk = package(v.get("package"), rec)
                 if not pk:
                     continue
                 fdt = (rec.get("link") or {}).get("boot_fdt_file") or ""
@@ -443,7 +448,91 @@ def armbian_dt_features(root: Path, cache: Path, apt_index: Path, tags: list[str
                 problems = {fid: ps for fid, ps in problems.items() if ps}
                 if problems:
                     v["problems"] = problems
+
+    # the boards mainline has no tree for
+    for rec in unpaired:
+        link = rec.get("link") or {}
+        name = Path(link.get("boot_fdt_file") or (link.get("why") or {}).get("tree") or "").stem
+        if not name:
+            continue  # nothing says which tree is its own
+        for br, v in rec["branches"].items():
+            pk = package(v.get("package"), rec)
+            board = pk["boards"].get(name) if pk else None
+            if board is None:
+                continue
+            roots = board["root_compatible"]
+            soc = next((s for s, fm in feature_maps.items()
+                        if covers(fm["root_compatible"] if isinstance(fm["root_compatible"], list) else [fm["root_compatible"]],
+                                  board, claimed)), None)
+            v["dtb"] = name + ".dtb"
+            if "compatible" not in rec or not v.get("vendor_kernel"):
+                rec["compatible"] = roots
+            if soc is None or soc == "other":
+                continue  # no feature list for the chip
+            rec["soc_family"], rec["soc"] = soc, soc_of(roots, soc)
+            results = {f["id"]: judge_feature(f, board, pk["drivers"], {}) for f in feature_maps[soc]["features"]}
+            v["features"] = {fid: r["level"] for fid, r in results.items()}
     return warnings
+
+
+# the SoC a tree's file name starts with, in the kernel's way of naming them:
+# sun60i-a733-cubie-a7z, mt7981b-glinet-gl-mt2500, rk3588-boardcon-em-v2
+SOC_IN_NAME = re.compile(r"(?:sun\d+i-([a-z]\d+[a-z]?)|((?:rk|mt|sm|sdm|qcs|qcm|imx|bcm|sky)\d+[a-z]*))(?=-|$)")
+
+
+def unpaired_state(unpaired: list[dict], support: dict, preview: dict | None, mainline: set[str]) -> None:
+    """For each Armbian board mainline has no tree for, what mainline lacks:
+    rec["mainline"] = {state, branch, on, lack, ready, next}. branch is the
+    Armbian kernel nearest to mainline, on the features it has on, ready the
+    release since which a mainline board with this SoC can have each feature,
+    lack those of on that none has. state:
+      ready    lacks its device tree only
+      partly   and some features no mainline board with the SoC uses
+      vendor   Armbian has the chip maker's kernel only, whose trees are
+               written another way, so its features are not held against mainline
+      nosoc    no mainline tree is named for the SoC. Not by the compatible: a
+               vendor's kernel has its own (arm,sun60iw2p1 is the A733,
+               mediatek,mt7981 mainline's mt7981b)
+      generic  the site has no feature list for the SoC
+      nodata   its tree was not found in Armbian's packages
+    next: the linux-next tag that has its tree. mainline: the names of
+    mainline's trees. rec["chip"] is the SoC of a board with no feature list,
+    where its tree's name has it."""
+    from .kernel import tag_key
+    chips = {m.group() for n in mainline if (m := SOC_IN_NAME.match(n))}
+    coming = {b["id"] for b in (preview or {}).get("new_boards", [])}
+    for rec in unpaired:
+        link = rec.get("link") or {}
+        name = Path(link.get("boot_fdt_file") or (link.get("why") or {}).get("tree") or "").stem
+        m: dict = {"state": "nodata"}
+        rec["mainline"] = m
+        if name in coming:
+            m["next"] = preview["tag"]
+        chip = SOC_IN_NAME.match(name)
+        if chip and not rec.get("soc_family"):
+            rec["chip"] = chip.group(1) or chip.group(2)
+        if not rec.get("compatible"):
+            continue
+        judged = [b for b, v in rec["branches"].items() if v.get("features")]
+        if not judged:
+            m["state"] = "nosoc" if chip and chip.group() not in chips else "generic"
+            continue
+        # nearest to mainline: not the vendor's, then the newest kernel
+        best = min(judged, key=lambda b: (bool(rec["branches"][b].get("vendor_kernel")),
+                                          [-int(x) for x in re.findall(r"\d+", rec["branches"][b].get("kernel") or "0")[:3]]))
+        m["branch"] = best
+        have = support.get(rec["soc_family"], {})
+        m["on"] = [f for f, l in rec["branches"][best]["features"].items() if l in ("described", "partial")]
+        m["ready"] = {}
+        for br in judged:
+            for f in rec["branches"][br]["features"]:
+                s = have.get(f) or {}
+                if s.get("soc_dt") and s.get("driver"):
+                    m["ready"][f] = max(s["soc_dt"], s["driver"], key=tag_key)
+                elif s.get("described") and s.get("first_board"):  # a chip on the board, not in the SoC (an RTC)
+                    m["ready"][f] = s["first_board"]
+        m["lack"] = [f for f in m["on"] if f not in m["ready"]]
+        m["state"] = "vendor" if rec["branches"][best].get("vendor_kernel") else "partly" if m["lack"] else "ready"
 
 
 def next_preview(root: Path, latest: dict, boards: list[dict], feature_maps: dict) -> dict | None:
@@ -535,21 +624,18 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
             # own data (see its docstring); the loose name match that once put
             # RK3399 and RK3566 boards on Orange Pi 5 trees is gone.
             trees = [d for d in (link.get("dts_all") or [link["dts"]] if link.get("dts") else [])]
-            sbc_trees = [d for d in trees if is_sbc(latest["boards"].get(d, {}))]
-            if trees and not sbc_trees and link["tier"] in TRUSTED_TIERS:
-                # paired, but mainline says it is a laptop, phone or tablet:
-                # outside this site, and the table says so
-                chassis = device_kind(latest["boards"].get(trees[0], {}))
-                rec["link"]["why"] = {"kind": "not_sbc", "tree": trees[0], "chassis": chassis}
-                armbian_only.append(rec)
-            elif sbc_trees and link["tier"] in TRUSTED_TIERS:
-                # one Armbian file can cover several mainline trees (tier c);
+            # one Armbian file can cover several mainline trees (tier c), the
+            # boards among them if there are any; when all it covers is a
+            # laptop or a handheld, Armbian builds for that (Pinebook Pro)
+            # and it gets a page as a board does
+            trees = [d for d in trees if is_sbc(latest["boards"].get(d, {}))] or trees
+            if trees and link["tier"] in TRUSTED_TIERS:
                 # each page judges its own copy against its own tree
-                for d in sbc_trees:
+                for d in trees:
                     armbian_by_dts.setdefault(d, []).append(copy.deepcopy(rec))
             else:
                 # why it is on its own: never a bare "not in mainline"
-                rec["link"]["why"] = _unlinked_why(link, {**ua, **{c: t for c, t in uboot.items() if t}}, mainline_roots, latest["boards"])
+                rec["link"]["why"] = _unlinked_why(link, {**ua, **{c: t for c, t in uboot.items() if t}}, mainline_roots)
                 armbian_only.append(rec)
         # a board on a mainline page must not also be listed as having none
         both = {r["id"] for r in armbian_only} & {r["id"] for rs in armbian_by_dts.values() for r in rs}
@@ -573,7 +659,9 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
                     if o and not v.get("kernel"):
                         a["branches"][br] = o
     warnings += armbian_dt_features(root, cache, apt_index, tags, data, armbian_by_dts, feature_maps, judged,
-                                    force=force_armbian)
+                                    force=force_armbian, unpaired=armbian_only)
+    # laptops and handhelds that Armbian builds for: on the site, see above
+    devices = {d: kind for d in armbian_by_dts if (kind := device_kind(latest["boards"].get(d, {})))}
     # SoC nodes of a feature kind that no map names (spec.py): one line for
     # the run's page, each SoC's nodes in the log
     uncovered = _soc_spec(cache).get("uncovered") or {}
@@ -622,7 +710,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
     # last result stands if OpenWrt cannot be read this run
     try:
         from .openwrt import update as openwrt_update
-        openwrt_update(root, cache, {Path(d).stem for d, b in latest["boards"].items() if is_sbc(b)})
+        openwrt_update(root, cache, {Path(d).stem for d, b in latest["boards"].items() if is_sbc(b) or d in devices})
     except Exception as ex:  # noqa: BLE001
         warn(f"OpenWrt not read ({type(ex).__name__}: {ex}); keeping the last result")
     try:
@@ -667,7 +755,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
             if dts not in latest["boards"]:
                 continue  # removed upstream; keep the site about current boards
             b = latest["boards"][dts]
-            if not is_sbc(b):
+            if not is_sbc(b) and dts not in devices:
                 continue  # a phone, laptop, tablet or handheld (device_kind)
             # in mainline since: the first release with this file, older ones
             # from the listing of each release (history.py); without it, the
@@ -691,6 +779,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
                 "compatible": b["root_compatible"],
                 "dts": f"arch/arm64/boot/dts/{dts}", "dts_url": KERNEL_ORG.format(dts=dts, tag=tags[-1]),
                 "first_tag": first, "first_tag_exact": exact, "features": feats,
+                **({"device": devices[dts]} if dts in devices else {}),
                 "peripherals": peripherals(dts, present, data),
                 "armbian": sorted(armbian_by_dts.get(dts, []), key=lambda r: r["id"]),
                 "coverage": coverage(feats, armbian_by_dts.get(dts, []), shared_vendor),
@@ -708,6 +797,8 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
     except Exception as ex:  # noqa: BLE001 - the preview is extra; the rest stands
         warn(f"linux-next preview not built ({type(ex).__name__}: {ex})")
         preview = None
+    support = {soc: soc_support(fm, tags, data, judged[soc], devices) for soc, fm in feature_maps.items()}
+    unpaired_state(armbian_only, support, preview, {Path(d).stem for d in latest["boards"]})
     return {
         "next": preview,
         "schema": SCHEMA,
@@ -722,7 +813,7 @@ def build_boards(root: Path, cache: Path, armbian: Path, apt_index: Path, socs: 
                             "scope": f.get("scope") or ("board" if "board_node" in f else "soc")} for f in fm["features"]]
                      for soc, fm in feature_maps.items()},
         "socs": {soc: fm.get("title", soc.upper()) for soc, fm in feature_maps.items()},
-        "soc_support": {soc: soc_support(fm, tags, data, judged[soc]) for soc, fm in feature_maps.items()},
+        "soc_support": support,
         "lts": lts_branches(cache),
         "accel": {soc: accel_drivers(fm, data[tags[-1]], [b["dts"].removeprefix("arch/arm64/boot/dts/") for b in boards if b["soc_family"] == soc])
                   for soc, fm in feature_maps.items()},

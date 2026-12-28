@@ -30,6 +30,15 @@ class Diff(unittest.TestCase):
         self.assertEqual(e["features"], [{"board": "a", "feature": "hdmi", "from": "disabled", "to": "described"}])
         self.assertEqual(e["armbian_kernels"], [{"board": "arm-a", "branch": "edge", "from": "7.3.5", "to": "7.3.6"}])
 
+    def test_board_only_in_armbian(self):
+        alone = lambda i, k: {"id": i, "branches": {"edge": {"kernel": k}}}
+        old = {**doc("v7.3", [board("a", {})]), "armbian_only": [alone("x", "7.3.5"), alone("arm-b", "7.3.5")]}
+        new = {**doc("v7.3", [board("a", {}), board("b", {}, {"edge": "7.3.6"})]), "armbian_only": [alone("x", "7.3.6"), alone("new", "7.3.6")]}
+        e = diff(old, new)
+        self.assertEqual(e["armbian_kernels"], [{"board": "x", "branch": "edge", "from": "7.3.5", "to": "7.3.6"}])
+        self.assertEqual(e["armbian_paired"], [{"board": "arm-b", "page": "b"}])
+        self.assertFalse(is_empty({"armbian_paired": e["armbian_paired"]}))
+
     def test_append_newest_first(self):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "changelog.json"

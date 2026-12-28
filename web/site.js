@@ -408,7 +408,7 @@ var zhTerms = (function () {
     // in for them on a phone. Ties fall back to the board name.
     var heads = Array.prototype.slice.call(table.querySelectorAll('th[data-sort]'));
     var sortSelect = document.getElementById('board-sort');
-    var numeric = { since: 1, described: 1, armbian: 1, openwrt: 1 };
+    var numeric = { state: 1, since: 1, described: 1, armbian: 1, openwrt: 1 };
     var sortKey = 'name', sortDir = 'asc';
     function sortRows(key, dir) {
       sortKey = key; sortDir = dir;
@@ -706,7 +706,7 @@ var zhTerms = (function () {
         meta.textContent = r.b.soc + ', ' + on + tx.desc.replace('{a}', r.described).replace('{b}', r.relevant)
           + ', ' + (r.branches.length ? tx.arm.replace('{b}', r.branches.join(', ')) : tx.noarm);
       } else {
-        a.href = r.only.page;
+        a.href = root.dataset.alone + encodeURIComponent(r.only.id) + '/';
         a.textContent = r.only.name || r.only.id;
         meta.textContent = tx.armonly + ', ' + tx.arm.replace('{b}', r.branches.join(', '));
       }
@@ -1091,16 +1091,26 @@ var zhTerms = (function () {
   if (!start.length && window.compareList) start = window.compareList.load().map(function (x) { return x.id; });
   start.slice(0, 3).forEach(function (id, i) { slots[i].value = id; });
 
-  // which kernel the feature rows show: mainline, or an Armbian branch
-  var source = 'mainline';
+  // which kernel the feature rows show: mainline, or an Armbian branch. Until
+  // one is chosen, the first that has the most of the boards: mainline, unless
+  // one of them is only in Armbian
+  var source = 'mainline', chosen = false;
   var srcBtns = Array.prototype.slice.call(root.querySelectorAll('[data-source]'));
   srcBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      source = btn.dataset.source;
-      srcBtns.forEach(function (o) { var on = o === btn; o.classList.toggle('pf-m-selected', on); o.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-      draw();
-    });
+    btn.addEventListener('click', function () { chosen = true; setSource(btn.dataset.source); draw(); });
   });
+  function setSource(name) {
+    source = name;
+    srcBtns.forEach(function (o) { var on = o.dataset.source === name; o.classList.toggle('pf-m-selected', on); o.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  function bestSource(bs) {
+    var best = 'mainline', most = -1;
+    srcBtns.forEach(function (o) {
+      var k = o.dataset.source, n = bs.filter(function (b) { return k === 'mainline' ? !b.only : !!b.arm[k]; }).length;
+      if (n > most) { best = k; most = n; }
+    });
+    return best;
+  }
   function level(b, key) {
     if (source === 'mainline') return b.levels[key] ? b.levels[key][0] : '';
     var br = b.arm[source];
@@ -1112,11 +1122,12 @@ var zhTerms = (function () {
     if (key.indexOf('f:') !== 0) return b.cells[key];
     var v = b.levels[key];
     if (!v) return '<span class="hint">' + ((b.nc || []).indexOf(key) !== -1 ? data.no_controller : data.not_listed) + '</span>';
+    if (source === 'mainline' && b.only) return '<span class="hint">' + data.only + '</span>';
     if (source !== 'mainline') {
       var l = level(b, key);
       if (l === null) return '<span class="hint">' + data.no_branch.replace('{branch}', source) + '</span>';
       // a vendor tree with no node where mainline has one is written another way
-      if (l === 'absent' && b.armv[source] && v[0] !== 'absent') return '<span class="hint">' + data.na + '</span>';
+      if (l === 'absent' && b.armv[source] && v[0] !== 'absent' && !b.only) return '<span class="hint">' + data.na + '</span>';
       v = [l, ''];
     }
     var lvl = v[0], icon = data.icons[lvl] ? '<span class="status-icon">' + data.icons[lvl] + '</span>' : '';
@@ -1137,6 +1148,7 @@ var zhTerms = (function () {
     table.textContent = '';
     if (!show) return;
     var bs = ids.map(function (id) { return data.boards[id]; });
+    if (!chosen) setSource(bestSource(bs));
     // the html in cells is written by render.py from the data, escaped there
     var head = '<thead class="pf-v6-c-table__thead"><tr class="pf-v6-c-table__tr"><th class="pf-v6-c-table__th pf-v6-c-table__sticky-cell pf-m-border-right" scope="col"></th>' +
       bs.map(function (b) {
