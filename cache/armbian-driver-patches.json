@@ -1,5 +1,5 @@
 {
- "armbian": "d2b12f2",
+ "armbian": "9ea7208",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -29589,27 +29589,7 @@
      "subject": "mmc/host/sunxi-mmc: Fix H6 emmc"
     },
     {
-     "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-     "files": [
-      "drivers/mmc/host/sunxi-mmc.c"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-    },
-    {
-     "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-     "files": [
-      "drivers/mmc/host/sunxi-mmc.c"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-    },
-    {
-     "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+     "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
      "files": [
       "drivers/mmc/host/sunxi-mmc.c"
      ],
@@ -29619,17 +29599,7 @@
      "subject": "[PATCH] mmc: sunxi: Propagate clock phase errors"
     },
     {
-     "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-     "files": [
-      "drivers/mmc/host/sunxi-mmc.c"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-    },
-    {
-     "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+     "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
      "files": [
       "drivers/mmc/host/sunxi-mmc.c"
      ],
@@ -29639,7 +29609,7 @@
      "subject": "[PATCH] mmc: sunxi: Add A523 clock phases"
     },
     {
-     "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+     "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
      "files": [
       "drivers/mmc/host/sunxi-mmc.c"
      ],
@@ -31515,6 +31485,26 @@
      "subject": "mmc: sunxi: add sun8i-r40-emmc compatible, fixes eMMC boot hang"
     },
     {
+     "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+     "files": [
+      "drivers/mmc/host/sunxi-mmc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+    },
+    {
+     "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+     "files": [
+      "drivers/mmc/host/sunxi-mmc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+    },
+    {
      "file": "patches.armbian/drv-mmc-sunxi-pin-runtime-pm.patch",
      "files": [
       "drivers/mmc/host/sunxi-mmc.c"
@@ -31523,6 +31513,16 @@
       "where": "none"
      },
      "subject": "[ARCHEOLOGY] sunxi: pin mmc and i2c controllers to active to break circular PM deadlock (#10120)"
+    },
+    {
+     "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+     "files": [
+      "drivers/mmc/host/sunxi-mmc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
     },
     {
      "file": "patches.armbian/drv-mtd-nand-add-h27ubg8t2btr-nand.patch",

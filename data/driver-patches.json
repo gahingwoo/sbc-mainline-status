@@ -209341,37 +209341,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -209386,22 +209356,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -209416,7 +209371,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -209476,6 +209431,51 @@
      "where": "none"
     },
     "subject": "cpuidle: psci: register no idle states when the firmware has no CPU_SUSPEND"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -212575,37 +212575,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -212620,22 +212590,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -212650,7 +212605,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -212716,6 +212671,36 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
     "file": "patches.armbian/drv-mmc-sunxi-pin-runtime-pm.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
@@ -212725,6 +212710,21 @@
      "where": "none"
     },
     "subject": "[ARCHEOLOGY] sunxi: pin mmc and i2c controllers to active to break circular PM deadlock (#10120)"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -215883,37 +215883,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -215928,22 +215898,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -215958,7 +215913,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -216024,6 +215979,36 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
     "file": "patches.armbian/drv-mmc-sunxi-pin-runtime-pm.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
@@ -216033,6 +216018,21 @@
      "where": "none"
     },
     "subject": "[ARCHEOLOGY] sunxi: pin mmc and i2c controllers to active to break circular PM deadlock (#10120)"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -219447,37 +219447,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -219492,22 +219462,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -219522,7 +219477,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -219588,6 +219543,36 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
     "file": "patches.armbian/drv-mmc-sunxi-pin-runtime-pm.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
@@ -219597,6 +219582,21 @@
      "where": "none"
     },
     "subject": "[ARCHEOLOGY] sunxi: pin mmc and i2c controllers to active to break circular PM deadlock (#10120)"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -223023,37 +223023,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -223068,22 +223038,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -223098,7 +223053,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -223158,6 +223113,51 @@
      "where": "none"
     },
     "subject": "cpuidle: psci: register no idle states when the firmware has no CPU_SUSPEND"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -226557,37 +226557,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -226602,22 +226572,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -226632,7 +226587,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -226698,6 +226653,36 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
     "file": "patches.armbian/drv-mmc-sunxi-pin-runtime-pm.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
@@ -226707,6 +226692,21 @@
      "where": "none"
     },
     "subject": "[ARCHEOLOGY] sunxi: pin mmc and i2c controllers to active to break circular PM deadlock (#10120)"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -229889,37 +229889,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -229934,22 +229904,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -229964,7 +229919,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -230045,6 +230000,36 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
     "file": "patches.armbian/drv-mmc-sunxi-pin-runtime-pm.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
@@ -230054,6 +230039,21 @@
      "where": "none"
     },
     "subject": "[ARCHEOLOGY] sunxi: pin mmc and i2c controllers to active to break circular PM deadlock (#10120)"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -232953,37 +232953,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -232998,22 +232968,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -233028,7 +232983,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -233109,6 +233064,36 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
     "file": "patches.armbian/drv-mmc-sunxi-pin-runtime-pm.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
@@ -233118,6 +233103,21 @@
      "where": "none"
     },
     "subject": "[ARCHEOLOGY] sunxi: pin mmc and i2c controllers to active to break circular PM deadlock (#10120)"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -235952,37 +235952,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -235997,22 +235967,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -236027,7 +235982,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -236093,6 +236048,36 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
     "file": "patches.armbian/drv-mmc-sunxi-pin-runtime-pm.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
@@ -236102,6 +236087,21 @@
      "where": "none"
     },
     "subject": "[ARCHEOLOGY] sunxi: pin mmc and i2c controllers to active to break circular PM deadlock (#10120)"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -238968,37 +238968,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -239013,22 +238983,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -239043,7 +238998,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -239103,6 +239058,51 @@
      "where": "none"
     },
     "subject": "cpuidle: psci: register no idle states when the firmware has no CPU_SUSPEND"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -242168,37 +242168,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -242213,22 +242183,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -242243,7 +242198,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -242318,6 +242273,51 @@
      "where": "none"
     },
     "subject": "cpuidle: psci: register no idle states when the firmware has no CPU_SUSPEND"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -245331,37 +245331,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -245376,22 +245346,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -245406,7 +245361,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -245487,6 +245442,36 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
     "file": "patches.armbian/drv-mmc-sunxi-pin-runtime-pm.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
@@ -245496,6 +245481,21 @@
      "where": "none"
     },
     "subject": "[ARCHEOLOGY] sunxi: pin mmc and i2c controllers to active to break circular PM deadlock (#10120)"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -248367,37 +248367,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -248412,22 +248382,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -248442,7 +248397,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -248508,6 +248463,36 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
     "file": "patches.armbian/drv-mmc-sunxi-pin-runtime-pm.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
@@ -248517,6 +248502,21 @@
      "where": "none"
     },
     "subject": "[ARCHEOLOGY] sunxi: pin mmc and i2c controllers to active to break circular PM deadlock (#10120)"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -251282,37 +251282,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -251327,22 +251297,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -251357,7 +251312,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -251423,6 +251378,36 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
     "file": "patches.armbian/drv-mmc-sunxi-pin-runtime-pm.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
@@ -251432,6 +251417,21 @@
      "where": "none"
     },
     "subject": "[ARCHEOLOGY] sunxi: pin mmc and i2c controllers to active to break circular PM deadlock (#10120)"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -254166,37 +254166,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -254211,22 +254181,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -254241,7 +254196,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -254331,6 +254286,51 @@
      "where": "none"
     },
     "subject": "iommu: sun50i: Support DRAM above 4 GiB"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -257087,37 +257087,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -257132,22 +257102,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -257162,7 +257117,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -257252,6 +257207,51 @@
      "where": "none"
     },
     "subject": "iommu: sun50i: Support DRAM above 4 GiB"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -260176,37 +260176,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -260221,22 +260191,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -260251,7 +260206,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -260341,6 +260296,51 @@
      "where": "none"
     },
     "subject": "iommu: sun50i: Support DRAM above 4 GiB"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -263352,37 +263352,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -263397,22 +263367,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -263427,7 +263382,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -263517,6 +263472,51 @@
      "where": "none"
     },
     "subject": "iommu: sun50i: Support DRAM above 4 GiB"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -266543,37 +266543,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -266588,22 +266558,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -266618,7 +266573,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -266708,6 +266663,51 @@
      "where": "none"
     },
     "subject": "iommu: sun50i: Support DRAM above 4 GiB"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -269553,37 +269553,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -269598,22 +269568,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -269628,7 +269583,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -269724,6 +269679,36 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
     "file": "patches.armbian/drv-mmc-sunxi-pin-runtime-pm.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
@@ -269733,6 +269718,21 @@
      "where": "none"
     },
     "subject": "[ARCHEOLOGY] sunxi: pin mmc and i2c controllers to active to break circular PM deadlock (#10120)"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -271506,37 +271506,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -271551,22 +271521,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -271581,7 +271536,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -271656,6 +271611,51 @@
      "where": "none"
     },
     "subject": "iommu: sun50i: Support DRAM above 4 GiB"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -273253,37 +273253,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -273298,22 +273268,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -273328,7 +273283,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -273424,6 +273379,36 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
     "file": "patches.armbian/drv-mmc-sunxi-pin-runtime-pm.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
@@ -273433,6 +273418,21 @@
      "where": "none"
     },
     "subject": "[ARCHEOLOGY] sunxi: pin mmc and i2c controllers to active to break circular PM deadlock (#10120)"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -274989,37 +274989,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -275034,22 +275004,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -275064,7 +275019,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -275160,6 +275115,36 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
     "file": "patches.armbian/drv-mmc-sunxi-pin-runtime-pm.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
@@ -275169,6 +275154,21 @@
      "where": "none"
     },
     "subject": "[ARCHEOLOGY] sunxi: pin mmc and i2c controllers to active to break circular PM deadlock (#10120)"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -276797,37 +276797,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -276842,22 +276812,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -276872,7 +276827,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -276947,6 +276902,51 @@
      "where": "none"
     },
     "subject": "iommu: sun50i: Support DRAM above 4 GiB"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -278555,37 +278555,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -278600,22 +278570,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -278630,7 +278585,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -278720,6 +278675,51 @@
      "where": "none"
     },
     "subject": "iommu: sun50i: Support DRAM above 4 GiB"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -280448,37 +280448,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -280493,22 +280463,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -280523,7 +280478,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -280613,6 +280568,51 @@
      "where": "none"
     },
     "subject": "iommu: sun50i: Support DRAM above 4 GiB"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -281983,37 +281983,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -282028,22 +281998,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -282058,7 +282013,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -282084,6 +282039,51 @@
      "where": "none"
     },
     "subject": "cpuidle: psci: register no idle states when the firmware has no CPU_SUSPEND"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -283037,37 +283037,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -283082,22 +283052,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -283112,7 +283067,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -283138,6 +283093,51 @@
      "where": "none"
     },
     "subject": "cpuidle: psci: register no idle states when the firmware has no CPU_SUSPEND"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -283962,37 +283962,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0504-drv-mmc-sunxi-use-readl-poll-timeout.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0505-drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0506-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
+    "file": "patches.armbian/0504-drv-mmc-sunxi-propagate-clock-phase-errors.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -284007,22 +283977,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0507-drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
-    "files": [
-     "drivers/mmc/host/sunxi-mmc.c"
-    ],
-    "group": "drivers/mmc/host",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
-   },
-   {
-    "branches": [
-     "edge 7.3"
-    ],
-    "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0508-drv-mmc-sunxi-add-a523-clock-phases.patch",
+    "file": "patches.armbian/0505-drv-mmc-sunxi-add-a523-clock-phases.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -284037,7 +283992,7 @@
      "edge 7.3"
     ],
     "dir": "archive/sunxi-7.3",
-    "file": "patches.armbian/0509-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
+    "file": "patches.armbian/0506-drv-mmc-sunxi-add-a523-delay-chain-tuning.patch",
     "files": [
      "drivers/mmc/host/sunxi-mmc.c"
     ],
@@ -284063,6 +284018,51 @@
      "where": "none"
     },
     "subject": "cpuidle: psci: register no idle states when the firmware has no CPU_SUSPEND"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-double-module-clock-for-uhs-ddr50.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Double the module clock for UHS DDR50"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-name-cleared-idma-status-bits.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Name cleared IDMA status bits"
+   },
+   {
+    "branches": [
+     "edge 7.3"
+    ],
+    "dir": "archive/sunxi-7.3",
+    "file": "patches.armbian/drv-mmc-sunxi-use-readl-poll-timeout.patch",
+    "files": [
+     "drivers/mmc/host/sunxi-mmc.c"
+    ],
+    "group": "drivers/mmc/host",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] mmc: sunxi: Use readl_poll_timeout()"
    },
    {
     "branches": [
@@ -284276,7 +284276,7 @@
   ]
  },
  "meta": {
-  "armbian": "d2b12f2",
+  "armbian": "9ea7208",
   "next": "next-20261221",
   "openwrt": null,
   "release": "v7.4"
