@@ -1,5 +1,5 @@
 {
- "armbian": "01a7fb4",
+ "armbian": "f23f94e",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -7129,12 +7129,12 @@
        "date": "2026-11-30",
        "match": "same",
        "name": "ASoC: qcom: audioreach: support multichannel PCM formats",
-       "state": "in-next",
+       "state": "mainlined",
        "url": "https://lore.kernel.org/r/20261130100228.3121617-1-zhangfei.gao@oss.qualcomm.com",
        "version": 6
       },
       "series": "[v6] ASoC: qcom: audioreach: support multichannel PCM formats",
-      "state": "in-next",
+      "state": "mainlined",
       "subject": "ASoC: qcom: audioreach: support multichannel PCM formats",
       "url": "https://lore.kernel.org/r/20261130100228.3121617-1-zhangfei.gao@oss.qualcomm.com",
       "version": 6,
@@ -7878,12 +7878,12 @@
        "date": "2026-11-04",
        "match": "same",
        "name": "ASoC: qcom: q6apm-dai: close the graph when compress open fails",
-       "state": "in-next",
+       "state": "mainlined",
        "url": "https://lore.kernel.org/r/20261104024047.1508584-1-vulab@iscas.ac.cn",
        "version": 1
       },
       "series": "ASoC: qcom: q6apm-dai: close the graph when compress open fails",
-      "state": "in-next",
+      "state": "mainlined",
       "subject": "ASoC: qcom: q6apm-dai: close the graph when compress open fails",
       "url": "https://lore.kernel.org/r/20261104024047.1508584-1-vulab@iscas.ac.cn",
       "version": 1,
@@ -8374,12 +8374,12 @@
        "date": "2026-11-26",
        "match": "same",
        "name": "PCI: dwc: Force L2 link entry on shutdown/reboot without D3cold check",
-       "state": "in-next",
+       "state": "mainlined",
        "url": "https://lore.kernel.org/r/20261126-shutdown-v10-2-fed60d9687f2@oss.qualcomm.com",
        "version": 10
       },
       "series": "PCI: qcom: Implement shutdown() to avoid SMMU/NoC errors on reboot",
-      "state": "in-next",
+      "state": "mainlined",
       "subject": "PCI: dwc: Force L2 link entry on shutdown/reboot without D3cold check",
       "url": "https://lore.kernel.org/r/20261126-shutdown-v10-2-fed60d9687f2@oss.qualcomm.com",
       "version": 10,
@@ -8409,12 +8409,12 @@
        "date": "2026-11-26",
        "match": "same",
        "name": "PCI: dwc: Add dw_pcie_mask_msi() to mask chained MSI without freeing domain",
-       "state": "in-next",
+       "state": "mainlined",
        "url": "https://lore.kernel.org/r/20261126-shutdown-v10-3-fed60d9687f2@oss.qualcomm.com",
        "version": 10
       },
       "series": "PCI: qcom: Implement shutdown() to avoid SMMU/NoC errors on reboot",
-      "state": "in-next",
+      "state": "mainlined",
       "subject": "PCI: dwc: Add dw_pcie_mask_msi() to mask chained MSI without freeing domain",
       "url": "https://lore.kernel.org/r/20261126-shutdown-v10-3-fed60d9687f2@oss.qualcomm.com",
       "version": 10,
@@ -8443,12 +8443,12 @@
        "date": "2026-11-26",
        "match": "same",
        "name": "PCI: qcom: Implement shutdown() callback",
-       "state": "in-next",
+       "state": "mainlined",
        "url": "https://lore.kernel.org/r/20261126-shutdown-v10-4-fed60d9687f2@oss.qualcomm.com",
        "version": 10
       },
       "series": "PCI: qcom: Implement shutdown() to avoid SMMU/NoC errors on reboot",
-      "state": "in-next",
+      "state": "mainlined",
       "subject": "PCI: qcom: Implement shutdown() callback",
       "url": "https://lore.kernel.org/r/20261126-shutdown-v10-4-fed60d9687f2@oss.qualcomm.com",
       "version": 10,
@@ -24532,19 +24532,19 @@
      "status": {
       "date": "2026-11-23",
       "latest": {
-       "date": "2026-11-25",
-       "id": 1222207,
-       "url": "https://patchwork.kernel.org/series/1222207/",
-       "version": 3
+       "date": "2026-12-25",
+       "id": 1253817,
+       "url": "https://patchwork.kernel.org/series/1253817/",
+       "version": 5
       },
       "match": "content",
       "now": {
-       "date": "2026-11-25",
+       "date": "2026-12-25",
        "match": "same",
        "name": "phy: sun4i-usb: Fix phy2->clk2 reference imbalance in sun4i_usb_phy_init()",
        "state": "new",
-       "url": "https://lore.kernel.org/r/20261125-usb-sunxi-reset-fix-v3-3-855c43694f78@roadbobek.com",
-       "version": 3
+       "url": "https://lore.kernel.org/r/20261226-usb-sunxi-reset-fix-v5-3-e1f66b70555d@roadbobek.com",
+       "version": 5
       },
       "series": "usb/phy: sunxi: Assert reset before deasserting on init",
       "state": "new",
@@ -24553,7 +24553,9 @@
       "version": 2,
       "versions": [
        2,
-       3
+       3,
+       4,
+       5
       ],
       "where": "list"
      },
