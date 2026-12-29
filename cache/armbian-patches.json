@@ -1,5 +1,5 @@
 {
- "armbian": "f23f94e",
+ "armbian": "97f4686",
  "dirs": {
   "archive/filogic-6.18": {
    "branches": [
@@ -65,7 +65,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "[PATCH] arm64: dts: mediatek: mt7988: Disable 2.5G phy and enable at board layer"
@@ -701,7 +701,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "[PATCH 63/91] arm64: dts: amlogic: t7: Add i2c controller node"
@@ -758,7 +758,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "[PATCH 69/91] arm64: dts: amlogic: t7: Add cooling cells to all CPUs"
@@ -808,7 +808,7 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "url": "https://lore.kernel.org/r/20261016-add-thermal-t7-vim4-v7-3-6eede5450fd4@aliel.fr",
       "version": 7,
       "where": "next"
@@ -822,7 +822,7 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "url": "https://lore.kernel.org/r/20261016-add-thermal-t7-vim4-v7-4-6eede5450fd4@aliel.fr",
       "version": 7,
       "where": "next"
@@ -1051,7 +1051,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "[PATCH 129/135] arm64: dts: amlogic: t7: add the pipeline clock to the MMC controllers"
@@ -1340,7 +1340,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: meson: odroid-hc4: wire the RTC alarm interrupt"
@@ -1436,10 +1436,20 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: amlogic: Enable the npu node for Radxa Zero 2"
+    },
+    {
+     "file": "general-arm64-dts-amlogic-gxm-add-dummy-mali-GPU-regul.patch",
+     "files": [
+      "amlogic/meson-gxm.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] LOCAL: arm64: dts: amlogic: gxm: add dummy mali GPU regulator"
     },
     {
      "file": "general-meson-mmc-2-arm64-amlogic-dts-meson-update-meson-axg-device-tree.patch",
@@ -1854,7 +1864,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: meson: odroid-hc4: wire the RTC alarm interrupt"
@@ -1950,10 +1960,20 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: amlogic: Enable the npu node for Radxa Zero 2"
+    },
+    {
+     "file": "general-arm64-dts-amlogic-gxm-add-dummy-mali-GPU-regul.patch",
+     "files": [
+      "amlogic/meson-gxm.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] LOCAL: arm64: dts: amlogic: gxm: add dummy mali GPU regulator"
     },
     {
      "file": "general-meson-mmc-2-arm64-amlogic-dts-meson-update-meson-axg-device-tree.patch",
@@ -2184,7 +2204,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Enable USB 3.0 and HDMI ports"
@@ -2206,7 +2226,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Use board-specific CDSP firmware"
@@ -2228,7 +2248,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Drop QSPI node and reserve its pins"
@@ -2240,7 +2260,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: qcom: qcs6490-radxa-dragon-q6a: Correct GPIO_27 label"
@@ -2252,7 +2272,7 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "url": "https://lore.kernel.org/r/20261213-dragon-q6a-feat-fixes-v3-9-d8bd3ca545bf@radxa.com",
       "version": 3,
       "where": "next"
@@ -2266,7 +2286,7 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "url": "https://lore.kernel.org/r/20261213-dragon-q6a-feat-fixes-v3-10-d8bd3ca545bf@radxa.com",
       "version": 3,
       "where": "next"
@@ -2330,7 +2350,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: qcom: kodiak: Add sound DAI prefix for DP"
@@ -2342,7 +2362,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: qcom: kodiak: Add I2C aliases for CCI"
@@ -2492,7 +2512,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: rk3576-armsom-cm5-io: let TCPM own the USB-C VBUS"
@@ -2514,7 +2534,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Add Bluetooth to ArmSoM CM5"
@@ -2528,6 +2548,16 @@
       "where": "none"
      },
      "subject": "arm64: dts: rockchip: rk3576-armsom-sige5: enable the NPU"
+    },
+    {
+     "file": "board-coolpi-cm5-add-pmic-system-power-controller.patch",
+     "files": [
+      "rockchip/rk3588-coolpi-cm5.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: add system-power-controller to CoolPi CM5 PMIC"
     },
     {
      "file": "board-firefly-rk3399-dts.patch",
@@ -2740,7 +2770,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: helios64: enable eMMC HS400 enhanced strobe"
@@ -2802,7 +2832,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: helios64: keep all CPU OPPs"
@@ -3208,7 +3238,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: rk3588s-orangepi-5: route ES8388 MCLK to the IO pin"
@@ -3501,7 +3531,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: cap SPI NOR frequency on ROCK Pi 4A"
@@ -3513,7 +3543,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: cap SPI NOR frequency on ROCK Pi 4B"
@@ -3555,7 +3585,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: rock-pi-4: describe the Ethernet PHY"
@@ -3567,7 +3597,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Enable SD UHS-I modes on ROCK Pi 4"
@@ -3709,7 +3739,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: fix LED colors on yy3588"
@@ -3721,7 +3751,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: add GPU and NPU power domain supplies on yy3588"
@@ -3733,7 +3763,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: use the I2S0 MCLK output gate for the yy3588 codec"
@@ -3920,7 +3950,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: add the reset line of the rk3399 watchdog"
@@ -4186,7 +4216,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: label the RK3576 GPU power domain"
@@ -4491,7 +4521,7 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "url": "https://lore.kernel.org/r/20261109-rk3588-dts-rtl-eth-describe-dt-alias-v6-1-91f1efefba0b@pardini.net",
       "version": 6,
       "where": "next"
@@ -4506,7 +4536,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on ROCK 5 family"
@@ -4518,7 +4548,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on CM3588"
@@ -4530,7 +4560,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPi R5S"
@@ -4542,7 +4572,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPi R6C"
@@ -4554,7 +4584,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on ROCK 5 ITX"
@@ -4576,7 +4606,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: add CAN controllers to rk3588-base"
@@ -4993,7 +5023,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: rk3576-armsom-cm5-io: let TCPM own the USB-C VBUS"
@@ -5015,7 +5045,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Add Bluetooth to ArmSoM CM5"
@@ -5241,7 +5271,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: helios64: enable eMMC HS400 enhanced strobe"
@@ -5303,7 +5333,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: helios64: keep all CPU OPPs"
@@ -5735,7 +5765,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: rk3588s-orangepi-5: route ES8388 MCLK to the IO pin"
@@ -6058,7 +6088,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: cap SPI NOR frequency on ROCK Pi 4A"
@@ -6070,7 +6100,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: cap SPI NOR frequency on ROCK Pi 4B"
@@ -6112,7 +6142,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: rock-pi-4: describe the Ethernet PHY"
@@ -6124,7 +6154,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Enable SD UHS-I modes on ROCK Pi 4"
@@ -6286,7 +6316,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: fix LED colors on yy3588"
@@ -6298,7 +6328,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: add GPU and NPU power domain supplies on yy3588"
@@ -6310,7 +6340,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: use the I2S0 MCLK output gate for the yy3588 codec"
@@ -6497,7 +6527,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: add the reset line of the rk3399 watchdog"
@@ -6764,7 +6794,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Fix GPU domain supply on NanoPi M5"
@@ -7079,7 +7109,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPC-T6"
@@ -7092,7 +7122,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on ROCK 5 family"
@@ -7104,7 +7134,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on CM3588"
@@ -7116,7 +7146,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPi R5S"
@@ -7128,7 +7158,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on NanoPi R6C"
@@ -7140,7 +7170,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on ROCK 5 ITX"
@@ -7153,7 +7183,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "[PATCH v2 1/3] arm64: dts: rockchip: use rgmii-id for the Orange Pi 5/5B ethernet PHY"
@@ -7390,7 +7420,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Add missing PCIe wake pinmux on RK3588 EVB1"
@@ -7402,7 +7432,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Enable NPU on RK3588 EVB1"
@@ -7414,7 +7444,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Enable HDMI sound on RK3588 EVB1"
@@ -7460,7 +7490,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Add Bluetooth to RK3588 EVB1"
@@ -7478,7 +7508,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Fix USB-C DP AltMode vdo"
@@ -7490,7 +7520,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Fix USBDP ports for LubanCat 5IO board"
@@ -7502,7 +7532,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Fix USBDP ports for Indiedroid Nova"
@@ -7514,7 +7544,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Add USB-C DP AltMode for RK3588 EVB1"
@@ -7526,7 +7556,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Add USB-C DP AltMode for ROCK 5B family"
@@ -7538,7 +7568,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Add USB-C DP AltMode for ArmSom Sige5"
@@ -7550,7 +7580,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Add USB-C DP AltMode for Gameforce Ace"
@@ -7562,7 +7592,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Add USB-C DP AltMode for RG-Vita-Pro"
@@ -7574,7 +7604,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Add USB-C DP AltMode for CM5-IO"
@@ -7586,7 +7616,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Add USB-C DP AltMode for Firefly ITX 3588J"
@@ -7598,7 +7628,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: rockchip: Add USB-C DP AltMode for RK3588 Jaguar"
@@ -8110,7 +8140,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "[PATCH 45/62] arm64: dts: qcom: sm8250: add refgen regulator and use it for DSI"
@@ -8122,7 +8152,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "[PATCH 46/62] arm64: dts: qcom: sm8250: Add MDSS_CORE reset to mdss"
@@ -8164,7 +8194,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "[PATCH 50/62] arm64: dts: qcom: sm8250-xiaomi-elish: add BT swctrl-gpios to qca6390 PMU"
@@ -8607,7 +8637,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "[PATCH 50/62] arm64: dts: qcom: sm8250-xiaomi-elish: add BT swctrl-gpios to qca6390 PMU"
@@ -8766,7 +8796,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": ""
@@ -8832,7 +8862,7 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "url": "https://lore.kernel.org/r/20260212-sm8550-uart15-v3-1-b90405f94bec@gmail.com",
       "version": 3,
       "where": "next"
@@ -8893,7 +8923,7 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "url": "https://lore.kernel.org/r/20260727-ayn-qcs8550-v9-3-e3db456e10e5@gmail.com",
       "version": 9,
       "where": "next"
@@ -8953,7 +8983,7 @@
      ],
      "status": {
       "how": "list",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "url": "https://lore.kernel.org/r/20260727-ayn-qcs8550-v9-6-e3db456e10e5@gmail.com",
       "version": 9,
       "where": "next"
@@ -9120,7 +9150,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "[PATCH 010/211] arm64: dts: allwinner: add Allwinner A733 SoC"
@@ -9136,7 +9166,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "[PATCH 011/211] arm64: dts: allwinner: add Radxa Cubie A7S"
@@ -9152,7 +9182,7 @@
      ],
      "status": {
       "how": "file",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "[PATCH 020/211] arm64: dts: allwinner: add Radxa Cubie A7A"
@@ -9691,2139 +9721,23 @@
       "where": "none"
      },
      "subject": "[PATCH] arm64: dts: allwinner: cubie-a7a: sync the SPI0 NOR flash with mainline"
-    }
-   ],
-   "vendor": "allwinner"
-  },
-  "archive/sunxi-6.18": {
-   "branches": [
-    "current"
-   ],
-   "kernel": "6.18",
-   "patches": [
-    {
-     "file": "patches.armbian/0301-arm64-dts-sun50i-h616-add-emac1-rmii-pins.patch",
-     "files": [
-      "allwinner/sun50i-h616.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-h616: Add EMAC1 and RMII pins"
-    },
-    {
-     "file": "patches.armbian/0302-arm64-dts-sun50i-h618-orangepi-zero2w-add-emac-sound.patch",
-     "files": [
-      "allwinner/sun50i-h618-orangepi-zero2w.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-h618-orangepi-zero2w: Add missing nodes"
-    },
-    {
-     "file": "patches.armbian/0401-arm64-dts-sun50i-h6-add-ac200-ephy.patch",
-     "files": [
-      "allwinner/sun50i-h6.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: h6: Add AC200 EPHY nodes"
-    },
-    {
-     "file": "patches.armbian/0402-arm64-dts-sun50i-h6-add-ac200-codec.patch",
-     "files": [
-      "allwinner/sun50i-h6.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: h6: add AC200 codec nodes"
-    },
-    {
-     "file": "patches.armbian/0403-arm64-dts-sun50i-h6-enable-ac200-codec.patch",
-     "files": [
-      "allwinner/sun50i-h6-orangepi-3.dts",
-      "allwinner/sun50i-h6-pine-h64.dts",
-      "allwinner/sun50i-h6-tanix-tx6-mini.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: h6: enable AC200 codec"
-    },
-    {
-     "file": "patches.armbian/0701-arm64-dts-sun50i-h616-orangepi-zero-enable-sound.patch",
-     "files": [
-      "allwinner/sun50i-h616-orangepi-zero.dtsi",
-      "allwinner/sun50i-h616.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Sound for H616, H618 Allwinner SOCs"
-    },
-    {
-     "file": "patches.armbian/0702-arm64-dts-sun50i-h616-add-digital-audio-node.patch",
-     "files": [
-      "allwinner/sun50i-h616.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "sun50i-h616: HDMI audio clocking and analog LINEOUT half-rate"
-    },
-    {
-     "file": "patches.armbian/7002-clk-and-dts-sun55i-a523.patch",
-     "files": [
-      "allwinner/sun55i-a523.dtsi",
-      "allwinner/sun55i-a527-cubie-a5e.dts",
-      "allwinner/sun55i-t527-avaota-a1.dts",
-      "allwinner/sun55i-t527-orangepi-4a.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: a523: add HDMI display pipeline and clocks"
-    },
-    {
-     "file": "patches.armbian/7005-clk-and-dts-sun55i-a523-remoteproc.patch",
-     "files": [
-      "allwinner/sun55i-a527-cubie-a5e.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: cubie-a5e: enable the E906 remoteproc"
-    },
-    {
-     "file": "patches.armbian/7006-arm64-dts-sun55i-a523-hdmi-audio.patch",
-     "files": [
-      "allwinner/sun55i-a523.dtsi",
-      "allwinner/sun55i-a527-cubie-a5e.dts",
-      "allwinner/sun55i-t527-avaota-a1.dts",
-      "allwinner/sun55i-t527-orangepi-4a.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: a523: HDMI audio through I2S2 and DW-HDMI"
-    },
-    {
-     "file": "patches.armbian/a5e-0003-arm64-dts-allwinner-a523-add-usb3-node.patch",
-     "files": [
-      "allwinner/sun55i-a523.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: a523: add DWC3 USB3 node"
-    },
-    {
-     "file": "patches.armbian/a5e-0004-arm64-dts-allwinner-a527-cubie-a5e-add-usb3-mux.patch",
-     "files": [
-      "allwinner/sun55i-a527-cubie-a5e.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: a527-cubie-a5e: add USB3 mux state"
-    },
-    {
-     "file": "patches.armbian/arm-arm64-dts-axp209-axp22x-axp81x-axp803-add-led-charger.patch",
-     "files": [
-      "allwinner/axp803.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm:arm64:dts: Add leds axp20x charger"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-add-axp313a-pmic.patch",
-     "files": [
-      "allwinner/axp313a.dtsi"
-     ],
-     "new": [
-      "allwinner/axp313a.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: Add axp313a.dtsi"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-allwinner-h5-add-the-tv-encoder.patch",
-     "files": [
-      "allwinner/sun50i-h5.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: h5: add the TV encoder"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-allwinner-sun55i-a523-add-e906-rproc-node.patch",
-     "files": [
-      "allwinner/sun55i-a523.dtsi",
-      "allwinner/sun55i-t527-avaota-a1.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: a523: add E906 RISC-V remoteproc node"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-allwinner-sun55i-a523-add-ir-receiver-nodes.patch",
-     "files": [
-      "allwinner/sun55i-a523.dtsi"
-     ],
-     "status": {
-      "how": "list",
-      "tag": "next-20261221",
-      "url": "https://lore.kernel.org/r/20260728024916.993224-3-utilityemal77@gmail.com",
-      "version": 4,
-      "where": "next"
-     },
-     "subject": "arm64: dts: allwinner: a523: add IR receiver nodes"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-allwinner-sun55i-t527-avaota-a1-enable-ir.patch",
-     "files": [
-      "allwinner/sun55i-a523.dtsi",
-      "allwinner/sun55i-t527-avaota-a1.dts"
-     ],
-     "status": {
-      "how": "list",
-      "tag": "next-20261221",
-      "url": "https://lore.kernel.org/r/20260728024916.993224-5-utilityemal77@gmail.com",
-      "version": 4,
-      "where": "next"
-     },
-     "subject": "arm64: dts: allwinner: a523: enable IR on the Avaota A1"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-allwinner-sun55i-t527-avaota-a1-enable-spi-lcd.patch",
-     "files": [
-      "allwinner/sun55i-t527-avaota-a1.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: sun55i-t527-avaota-a1: Enable SPI LCD"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-and-drivers-sun55i-t527-avaota-a1-st7789v-lcd-fix.patch",
-     "files": [
-      "allwinner/sun55i-t527-avaota-a1.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Avaota A1: fix ST7789V LCD write errors and panel geometry"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-a64-bananapi-m64-heartbeat-on-red-led.patch",
-     "files": [
-      "allwinner/sun50i-a64-bananapi-m64.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-bananapi-m64: blink red LED as heartbeat"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-a64-bananapi-m64-keep-wifi-power-in-suspend.patch",
-     "files": [
-      "allwinner/sun50i-a64-bananapi-m64.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-bananapi-m64: keep Wi-Fi power in suspend"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-a64-force-mmc0-bus-width.patch",
-     "files": [
-      "allwinner/sun50i-a64.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-a64 force mmc0 bus-width"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-a64-nanopi-fix-ethernet-phy-mode.patch",
-     "files": [
-      "allwinner/sun50i-a64-nanopi-a64.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: nanopi-a64 set right phy-mode to rgmii-id"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-a64-olinuxino-add-regulator-audio-mmc.patch",
-     "files": [
-      "allwinner/sun50i-a64-olinuxino.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: FIXME: a64-olinuxino add regulator audio mmc"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-a64-olinuxino-emmc-enable-bluetooth.patch",
-     "files": [
-      "allwinner/sun50i-a64-olinuxino-emmc.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-a64-olinuxino-emmc: enable bluetooth"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-a64-orangepi-win-add-alias-ethernet1.patch",
-     "files": [
-      "allwinner/sun50i-a64-orangepi-win.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-a64-orangepi-win add aliase ethernet1"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-a64-pine64-add-spi0.patch",
-     "files": [
-      "allwinner/sun50i-a64-pine64.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-a64-pine64 add spi0"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-a64-pine64-enable-wifi-mmc1.patch",
-     "files": [
-      "allwinner/sun50i-a64-pine64.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-a64-pine64 enable wifi mmc1"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-a64-pinephone-fix-mailbox.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinephone: Fix mailbox wifi power"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-a64-sopine-baseboard-enable-Bluetooth.patch",
-     "files": [
-      "allwinner/sun50i-a64-sopine-baseboard.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-a64-sopine-baseboard enable Bluetooth"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-a64-sopine-baseboard-mmc1-status-okay.patch",
-     "files": [
-      "allwinner/sun50i-a64-sopine-baseboard.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-a64-sopine-baseboard: mmc1: status = \"okay\""
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-a64.dtsi-adjust-thermal-trip-points.patch",
-     "files": [
-      "allwinner/sun50i-a64.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts:sun50i-a64.dtsi adjust thermal trip points"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h5-add-cpu-opp-refs.patch",
-     "files": [
-      "allwinner/sun50i-h5-bananapi-m2-plus.dts",
-      "allwinner/sun50i-h5-nanopi-neo-plus2.dts",
-      "allwinner/sun50i-h5-nanopi-neo2.dts",
-      "allwinner/sun50i-h5-orangepi-prime.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts:sun50i-h5 add cpu opp refs"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h5-add-thermal-zones.patch",
-     "files": [
-      "allwinner/sun50i-h5.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts:sun50i-h5 add termal zones"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h5-nanopi-neo-plus2-add-cpu-supply.patch",
-     "files": [
-      "allwinner/sun50i-h5-nanopi-neo-plus2.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-h5-nanopi-neo-plus2: add cpu-supply"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h5-nanopi-neo2-add-regulator-led-trigger.patch",
-     "files": [
-      "allwinner/sun50i-h5-nanopi-neo2.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-h5-nanopi-neo2 add regulator, led triger"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h5-nanopi-r1s-h5-add-ehci1-address-cells.patch",
-     "files": [
-      "allwinner/sun50i-h5-nanopi-r1s-h5.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-h5-nanopi-r1s-h5: add #address-cells/#size-cells to ehci1"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h5-nanopi-r1s-h5-add-rtl8153-support.patch",
-     "files": [
-      "allwinner/sun50i-h5-nanopi-r1s-h5.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-h5-nanopi-r1s-h5: add rtl8153 support"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h5-orangepi-pc2-add-spi-flash.patch",
-     "files": [
-      "allwinner/sun50i-h5-orangepi-pc2.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-h5-orangepi-pc2 add spi flash"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h5-orangepi-prime-add-regulator.patch",
-     "files": [
-      "allwinner/sun50i-h5-orangepi-prime.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-h5-orangepi-prime add regulator"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h5-orangepi-prime-add-rtl8723cs.patch",
-     "files": [
-      "allwinner/sun50i-h5-orangepi-prime.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-h5-orangepi-prime add rtl8723cs"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h5-orangepi-prime-enable-power-button.patch",
-     "files": [
-      "allwinner/sun50i-h5-orangepi-prime.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i: h5: enable power button for orangepi prime"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h5-orangepi-zero-plus-add-regulator.patch",
-     "files": [
-      "allwinner/sun50i-h5-orangepi-zero-plus.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-h5-orangepi-zero-plus add regulator"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h6-Add-r_uart-uart2-3-pins.patch",
-     "files": [
-      "allwinner/sun50i-h6.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-h6 Add r_uart uart2-3 pins"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h6-fix-emmc-compatible.patch",
-     "files": [
-      "allwinner/sun50i-h6.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts/allwinner/sun50i-h6: Fix H6 emmc"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h6-h616-add-sunxi-info-nodes.patch",
-     "files": [
-      "allwinner/sun50i-h6.dtsi",
-      "allwinner/sun50i-h616.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "add nodes for sunxi-info, sunxi-addr and sunxi-dump-reg"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h6-orangepi-3-add-ruart-alias.patch",
-     "files": [
-      "allwinner/sun50i-h6-orangepi-3.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-h6-orangepi-3 add r_uart aliase"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h6-orangepi-3-delete-node-spi0.patch",
-     "files": [
-      "allwinner/sun50i-h6-orangepi-3.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-h6-orangepi-3 delete-node &spi0"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h6-orangepi-add-cpu-opp-refs.patch",
-     "files": [
-      "allwinner/sun50i-h6-orangepi.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-h6-orangepi add cpu opp refs"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h6-orangepi-increase-vdd-cpu-max-volt.patch",
-     "files": [
-      "allwinner/sun50i-h6-orangepi.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-h6-orangepi enable higher clock regulator-max-microvolt"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h6-orangepi-lite2-spi0-usb3phy-dwc3-enable.patch",
-     "files": [
-      "allwinner/sun50i-h6-orangepi-lite2.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-h6-orangepi-lite2 spi0, usb3phy, dwc3 enable"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h6-pine-h64-add-wifi-rtl8723cs.patch",
-     "files": [
-      "allwinner/sun50i-h6-pine-h64.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-h6-pine-h64 add wifi rtl8723cs"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h6-pine-h64-enable-usb3.patch",
-     "files": [
-      "allwinner/sun50i-h6-pine-h64.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-h6-pine-h64 add dwc3 usb3phy"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h6-tanix-enable-ethernet.patch",
-     "files": [
-      "allwinner/sun50i-h6-tanix.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: h6: tanix: enable Ethernet"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h6.dtsi-add-pinctrl-pins-for-spi.patch",
-     "files": [
-      "allwinner/sun50i-h6.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-h6.dtsi add pinctrl pins for spi"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h6.dtsi-improve-thermals.patch",
-     "files": [
-      "allwinner/sun50i-h6.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-h6.dtsi improve thermals"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h616-add-i2c-uart-pinctrl.patch",
-     "files": [
-      "allwinner/sun50i-h616.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: sun50i-h616: Add i2c(2,3,4), uart(2,5) pins"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h616-add-lcd-and-lvds-pins.patch",
-     "files": [
-      "allwinner/sun50i-h616.dtsi"
-     ],
-     "status": {
-      "date": "2025-07-20",
-      "latest": {
-       "date": "2025-07-20",
-       "id": 984067,
-       "url": "https://patchwork.kernel.org/series/984067/",
-       "version": 2
-      },
-      "match": "content",
-      "now": {
-       "date": "2025-07-20",
-       "match": "same",
-       "name": "arm64: dts: allwinner: h616: add LCD and LVDS pins",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20250720085047.5340-12-ryan@testtoast.com",
-       "version": 2
-      },
-      "series": "arm64: dts: allwinner: h616: add LCD timing controller and display engine support",
-      "state": "new",
-      "subject": "arm64: dts: allwinner: h616: add LCD and LVDS pins",
-      "url": "https://lore.kernel.org/r/20250720085047.5340-12-ryan@testtoast.com",
-      "version": 2,
-      "versions": [
-       2
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: allwinner: h616: add LCD and LVDS pins"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h616-add-lcd-sleep-pins.patch",
-     "files": [
-      "allwinner/sun50i-h616.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: h616: add the LCD0 suspend pin group"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h616-add-lcd-tcon-endpoint.patch",
-     "files": [
-      "allwinner/sun50i-h616.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: h616: add lcd tcon endpoint"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h616-add-lradc-keys.patch",
-     "files": [
-      "allwinner/sun50i-h616.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "h616: add keys"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h616-add-pwm-nodes.patch",
-     "files": [
-      "allwinner/sun50i-h616.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-h616: add pwm nodes support"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h616-add-vpu-node.patch",
-     "files": [
-      "allwinner/sun50i-h616.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts:allwinner: sun50i-h616 Add VPU node"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h616-bananapi-m4-berry-fix-rgmii-pins.patch",
-     "files": [
-      "allwinner/sun50i-h616.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: allwinner: Add sun50i-h618-bananapi-m4-berry support"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h616-bananapi-m4-zero-add-pinctrl.patch",
-     "files": [
-      "allwinner/sun50i-h616.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Add BananaPi BPI-M4-Zero pinctrl"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h616-bigtreetech-cb1-emac1-ac300.patch",
-     "files": [
-      "allwinner/sun50i-h616-bigtreetech-cb1.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: BigTreeTech CB1 emac1 ac300"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h616-bigtreetech-cb1.patch",
-     "files": [
-      "allwinner/sun50i-h616-bigtreetech-cb1.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-h616: Add BigTreeTech CB1 board support"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h616-cpu-opp-mark-480mhz-as-the-suspend-opp.patch",
-     "files": [
-      "allwinner/sun50i-h616-cpu-opp.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: h616: mark the 480 MHz OPP as the suspend OPP"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h616-cpu-opp-update-the-h700-opps.patch",
-     "files": [
-      "allwinner/sun50i-h616-cpu-opp.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "h700: update opps"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h616-increase-bl31-reserved-memory.patch",
-     "files": [
-      "allwinner/sun50i-h616.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-h616.dtsi: reserved memory 512K for BL31"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h616-orangepi-zero2-enable-expansion-board-usb.patch",
-     "files": [
-      "allwinner/sun50i-h616-orangepi-zero.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: h616 orangepi zero2: Enable expansion board USB ports"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h616-orangepi-zero2-enable-gpu-mali.patch",
-     "files": [
-      "allwinner/sun50i-h616-orangepi-zero2.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-h616-orangepi-zero2 Enable GPU mali"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h616-orangepi-zero2-enable-usb1-vbus.patch",
-     "files": [
-      "allwinner/sun50i-h616-orangepi-zero.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-h616-orangepi-zero2: reg_usb1_vbus status ok"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h616-orangepi-zero2-fix-led-functions.patch",
-     "files": [
-      "allwinner/sun50i-h616-orangepi-zero.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "LED-green_power_on-red_status_heartbeat arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero.dtsi"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h616-orangepi-zero2-zero3-add-wifi.patch",
-     "files": [
-      "allwinner/sun50i-h616-orangepi-zero.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: h616: add wifi support for orange pi zero 2 and zero3"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h616-x96-mate-enable-emac1.patch",
-     "files": [
-      "allwinner/sun50i-h616-x96-mate.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-h616-x96-mate: Enable EMAC1 with RMII PHY"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h618-orangepi-zero2w-zero3-cpu-dvfs.dtsi.patch",
-     "files": [
-      "allwinner/sun50i-h618-orangepi-zero2w.dts",
-      "allwinner/sun50i-h618-orangepi-zero3.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[ARCHEOLOGY] orangepizero2w/zero3: add dvfs patch more cleanly"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun50i-h618-orangepi-zero3-enable-gpu-mali.patch",
-     "files": [
-      "allwinner/sun50i-h618-orangepi-zero3.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64:dts: sun50i-h618-orangepi-zero3 Enable GPU mali"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun55i-a527-cubie-a5e-cpu-thermal-backstop.patch",
-     "files": [
-      "allwinner/sun55i-a527-cubie-a5e.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: a527: cubie-a5e: Add CPU thermal backstop"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun55i-a527-cubie-a5e-disable-npu.patch",
-     "files": [
-      "allwinner/sun55i-a527-cubie-a5e.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: cubie-a5e: disable the NPU"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun55i-a527-cubie-a5e-enable-spi-nor.patch",
-     "files": [
-      "allwinner/sun55i-a527-cubie-a5e.dts"
-     ],
-     "status": {
-      "date": "2026-05-11",
-      "latest": {
-       "date": "2026-05-11",
-       "id": 1093124,
-       "url": "https://patchwork.kernel.org/series/1093124/",
-       "version": 1
-      },
-      "match": "content",
-      "now": {
-       "date": "2026-05-11",
-       "match": "same",
-       "name": "arm64: dts: allwinner: Cubie A5E: enable SPI flash",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20260511221741.25888-1-andre.przywara@arm.com",
-       "version": 1
-      },
-      "series": "arm64: dts: allwinner: Cubie A5E: enable SPI flash",
-      "state": "new",
-      "subject": "arm64: dts: allwinner: Cubie A5E: enable SPI flash",
-      "url": "https://lore.kernel.org/r/20260511221741.25888-1-andre.przywara@arm.com",
-      "version": 1,
-      "versions": [
-       1
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: allwinner: Cubie A5E: enable SPI flash"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun55i-a527-cubie-a5e-enable-usbc-pcie-combophy.patch",
-     "files": [
-      "allwinner/sun55i-a527-cubie-a5e.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: a527-cubie-a5e: enable PCIe/USB-C combophy"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun55i-a527-cubie-a5e-spi-nor-generic-compatible.patch",
-     "files": [
-      "allwinner/sun55i-a527-cubie-a5e.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: cubie-a5e: let the SPI NOR be probed by JEDEC ID"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun55i-a527-cubie-a5e-spi-nor-supply.patch",
-     "files": [
-      "allwinner/sun55i-a527-cubie-a5e.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: cubie-a5e: describe the SPI NOR supply"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun55i-dtsi-add-iommu-usbc-pcie-combophy-nodes.patch",
-     "files": [
-      "allwinner/sun55i-a523.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: sun55i-a523: add iommu and PCIe/USB-C nodes"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun55i-t527-avaota-a1-enable-wifi-bt.patch",
-     "files": [
-      "allwinner/sun55i-t527-avaota-a1.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: t527: avaota-a1: enable WiFi and Bluetooth"
-    },
-    {
-     "file": "patches.armbian/arm64-dts-sun55i-t527-orangepi-4a-enable-pcie-combophy.patch",
-     "files": [
-      "allwinner/sun55i-t527-orangepi-4a.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: t527-orangepi-4a: enable PCIe combophy"
-    },
-    {
-     "file": "patches.armbian/drv-iio-adc-axp20x-enable-hwmon-thermal.patch",
-     "files": [
-      "allwinner/axp803.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "drv:iio:adc:axp20x_adc arm64:dts:axp803 hwmon enable thermal"
-    },
-    {
-     "file": "patches.armbian/sun55i-a523-cpu-ccu-4-dtsi-cpu-clocks.patch",
-     "files": [
-      "allwinner/sun55i-a523.dtsi"
-     ],
-     "status": {
-      "date": "2026-09-25",
-      "latest": {
-       "date": "2026-09-25",
-       "id": 1174131,
-       "url": "https://patchwork.kernel.org/series/1174131/",
-       "version": 3
-      },
-      "match": "subject",
-      "now": {
-       "date": "2026-09-25",
-       "match": "same",
-       "name": "arm64: dts: allwinner: a523: add CPU clocks",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20260925225112.14081-5-andre.przywara@arm.com",
-       "version": 3
-      },
-      "series": "arm64: allwinner: a523: Enable CPU clocks",
-      "state": "new",
-      "subject": "arm64: dts: allwinner: a523: add CPU clocks",
-      "url": "https://lore.kernel.org/r/20260925225112.14081-5-andre.przywara@arm.com",
-      "version": 3,
-      "versions": [
-       3
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: allwinner: a523: add CPU clocks"
-    },
-    {
-     "file": "patches.armbian/sun55i-a523-speedbin-0004-arm64-dts-allwinner-a523-Add-CPU-OPP-tables.patch",
-     "files": [
-      "allwinner/sun55i-a523-cpu-opp.dtsi",
-      "allwinner/sun55i-a523.dtsi"
-     ],
-     "new": [
-      "allwinner/sun55i-a523-cpu-opp.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: a523: Add CPU OPP tables"
-    },
-    {
-     "file": "patches.armbian/sun55i-a523-speedbin-0005-arm64-dts-allwinner-a527-cubie-a5e-Enable-CPU-freque.patch",
-     "files": [
-      "allwinner/sun55i-a527-cubie-a5e.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: a527: cubie-a5e: Enable CPU frequency scaling"
-    },
-    {
-     "file": "patches.backports/0001-arm64-dts-allwinner-a523-Add-DMA-controller-device-n.patch",
-     "files": [
-      "allwinner/sun55i-a523.dtsi"
-     ],
-     "status": {
-      "date": "2025-10-20",
-      "latest": {
-       "date": "2025-10-27",
-       "id": 1016262,
-       "url": "https://patchwork.kernel.org/series/1016262/",
-       "version": 2
-      },
-      "match": "content",
-      "now": {
-       "date": "2025-10-27",
-       "match": "same",
-       "name": "arm64: dts: allwinner: a523: Add DMA controller device nodes",
-       "state": "accepted",
-       "url": "https://lore.kernel.org/r/20251027125655.793277-6-wens@kernel.org",
-       "version": 2
-      },
-      "series": "allwinner: a523: Enable I2S and SPDIF TX",
-      "state": "superseded",
-      "subject": "arm64: dts: allwinner: a523: Add DMA controller device nodes",
-      "url": "https://lore.kernel.org/r/20251020171059.2786070-8-wens@kernel.org",
-      "version": 1,
-      "versions": [
-       1,
-       2
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: allwinner: a523: Add DMA controller device nodes"
-    },
-    {
-     "file": "patches.backports/0001-arm64-dts-allwinner-a523-Add-GMAC200-ethernet-contro.patch",
-     "files": [
-      "allwinner/sun55i-a523.dtsi"
-     ],
-     "status": {
-      "date": "2025-08-13",
-      "latest": {
-       "date": "2025-09-25",
-       "id": 1006335,
-       "url": "https://patchwork.kernel.org/series/1006335/",
-       "version": 8
-      },
-      "match": "content",
-      "now": null,
-      "series": "net: stmmac: Add support for Allwinner A523 GMAC200",
-      "state": "superseded",
-      "subject": "arm64: dts: allwinner: a523: Add GMAC200 ethernet controller",
-      "url": "https://lore.kernel.org/r/20250813145540.2577789-6-wens@kernel.org",
-      "version": 2,
-      "versions": [
-       2,
-       3,
-       4,
-       5,
-       6,
-       7
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: allwinner: a523: Add GMAC200 ethernet controller"
-    },
-    {
-     "file": "patches.backports/0001-arm64-dts-allwinner-a523-Add-I2S2-pins-on-PI-pin-gro.patch",
-     "files": [
-      "allwinner/sun55i-a523.dtsi"
-     ],
-     "status": {
-      "date": "2025-10-20",
-      "latest": {
-       "date": "2025-10-27",
-       "id": 1016262,
-       "url": "https://patchwork.kernel.org/series/1016262/",
-       "version": 2
-      },
-      "match": "content",
-      "now": {
-       "date": "2025-10-27",
-       "match": "same",
-       "name": "arm64: dts: allwinner: a523: Add I2S2 pins on PI pin group",
-       "state": "accepted",
-       "url": "https://lore.kernel.org/r/20251027125655.793277-9-wens@kernel.org",
-       "version": 2
-      },
-      "series": "allwinner: a523: Enable I2S and SPDIF TX",
-      "state": "superseded",
-      "subject": "arm64: dts: allwinner: a523: Add I2S2 pins on PI pin group",
-      "url": "https://lore.kernel.org/r/20251020171059.2786070-11-wens@kernel.org",
-      "version": 1,
-      "versions": [
-       1,
-       2
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: allwinner: a523: Add I2S2 pins on PI pin group"
-    },
-    {
-     "file": "patches.backports/0001-arm64-dts-allwinner-a523-Add-SPDIF-TX-pin-on-PB-and-.patch",
-     "files": [
-      "allwinner/sun55i-a523.dtsi"
-     ],
-     "status": {
-      "date": "2025-10-27",
-      "latest": {
-       "date": "2025-10-27",
-       "id": 1016262,
-       "url": "https://patchwork.kernel.org/series/1016262/",
-       "version": 2
-      },
-      "match": "content",
-      "now": {
-       "date": "2025-10-27",
-       "match": "same",
-       "name": "arm64: dts: allwinner: a523: Add SPDIF TX pin on PB and PI pins",
-       "state": "accepted",
-       "url": "https://lore.kernel.org/r/20251027125655.793277-10-wens@kernel.org",
-       "version": 2
-      },
-      "series": "allwinner: a523: Enable I2S and SPDIF TX",
-      "state": "accepted",
-      "subject": "arm64: dts: allwinner: a523: Add SPDIF TX pin on PB and PI pins",
-      "url": "https://lore.kernel.org/r/20251027125655.793277-10-wens@kernel.org",
-      "version": 2,
-      "versions": [
-       2
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: allwinner: a523: Add SPDIF TX pin on PB and PI pins"
-    },
-    {
-     "file": "patches.backports/0001-arm64-dts-allwinner-a523-Add-device-node-for-SPDIF-b.patch",
-     "files": [
-      "allwinner/sun55i-a523.dtsi"
-     ],
-     "status": {
-      "date": "2025-10-20",
-      "latest": {
-       "date": "2025-10-27",
-       "id": 1016262,
-       "url": "https://patchwork.kernel.org/series/1016262/",
-       "version": 2
-      },
-      "match": "content",
-      "now": {
-       "date": "2025-10-27",
-       "match": "same",
-       "name": "arm64: dts: allwinner: a523: Add device node for SPDIF block",
-       "state": "accepted",
-       "url": "https://lore.kernel.org/r/20251027125655.793277-7-wens@kernel.org",
-       "version": 2
-      },
-      "series": "allwinner: a523: Enable I2S and SPDIF TX",
-      "state": "superseded",
-      "subject": "arm64: dts: allwinner: a523: Add device node for SPDIF block",
-      "url": "https://lore.kernel.org/r/20251020171059.2786070-9-wens@kernel.org",
-      "version": 1,
-      "versions": [
-       1,
-       2
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: allwinner: a523: Add device node for SPDIF block"
-    },
-    {
-     "file": "patches.backports/0001-arm64-dts-allwinner-a523-Add-device-nodes-for-I2S-co.patch",
-     "files": [
-      "allwinner/sun55i-a523.dtsi"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261221",
-      "where": "next"
-     },
-     "subject": "arm64: dts: allwinner: a523: Add device nodes for I2S controllers"
-    },
-    {
-     "file": "patches.backports/0001-arm64-dts-allwinner-a527-cubie-a5e-Enable-second-Eth.patch",
-     "files": [
-      "allwinner/sun55i-a527-cubie-a5e.dts"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261221",
-      "where": "next"
-     },
-     "subject": "arm64: dts: allwinner: a527: cubie-a5e: Enable second Ethernet port"
-    },
-    {
-     "file": "patches.backports/0001-arm64-dts-allwinner-t527-avaota-a1-enable-second-Eth.patch",
-     "files": [
-      "allwinner/sun55i-t527-avaota-a1.dts"
-     ],
-     "status": {
-      "date": "2025-08-13",
-      "latest": {
-       "date": "2025-09-25",
-       "id": 1006335,
-       "url": "https://patchwork.kernel.org/series/1006335/",
-       "version": 8
-      },
-      "match": "content",
-      "now": null,
-      "series": "net: stmmac: Add support for Allwinner A523 GMAC200",
-      "state": "superseded",
-      "subject": "arm64: dts: allwinner: t527: avaota-a1: enable second Ethernet port",
-      "url": "https://lore.kernel.org/r/20250813145540.2577789-10-wens@kernel.org",
-      "version": 2,
-      "versions": [
-       2,
-       3,
-       4,
-       5,
-       6,
-       7
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: allwinner: t527: avaota-a1: enable second Ethernet port"
-    },
-    {
-     "file": "patches.backports/0001-arm64-dts-allwinner-t527-orangepi-4a-Enable-Ethernet.patch",
-     "files": [
-      "allwinner/sun55i-t527-orangepi-4a.dts"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261221",
-      "where": "next"
-     },
-     "subject": "arm64: dts: allwinner: t527: orangepi-4a: Enable Ethernet port"
-    },
-    {
-     "file": "patches.backports/09-arm64-dts-allwinner-a523-Mark-dual-phased-regulators.patch",
-     "files": [
-      "allwinner/sun55i-a527-cubie-a5e.dts",
-      "allwinner/sun55i-h728-x96qpro+.dts",
-      "allwinner/sun55i-t527-avaota-a1.dts",
-      "allwinner/sun55i-t527-orangepi-4a.dts"
-     ],
-     "status": {
-      "date": "2025-09-19",
-      "latest": {
-       "date": "2025-09-19",
-       "id": 1004044,
-       "url": "https://patchwork.kernel.org/series/1004044/",
-       "version": 1
-      },
-      "match": "content",
-      "now": {
-       "date": "2025-09-19",
-       "match": "same",
-       "name": "arm64: dts: allwinner: a523: Mark dual-phased regulators",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20250919000020.16969-6-andre.przywara@arm.com",
-       "version": 1
-      },
-      "series": "mfd: axp20x: program poly-phased regulators",
-      "state": "new",
-      "subject": "arm64: dts: allwinner: a523: Mark dual-phased regulators",
-      "url": "https://lore.kernel.org/r/20250919000020.16969-6-andre.przywara@arm.com",
-      "version": 1,
-      "versions": [
-       1
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: allwinner: a523: Mark dual-phased regulators"
-    },
-    {
-     "file": "patches.backports/10-Allwinner-A523-add-support-for-A523-THS0-1-controllers.patch (5/5)",
-     "files": [
-      "allwinner/sun55i-a523.dtsi"
-     ],
-     "status": {
-      "date": "2026-12-04",
-      "latest": {
-       "date": "2026-12-04",
-       "id": 1231875,
-       "url": "https://patchwork.kernel.org/series/1231875/",
-       "version": 7
-      },
-      "match": "subject",
-      "now": {
-       "date": "2026-12-04",
-       "match": "same",
-       "name": "arm64: dts: allwinner: sun55i: add thermal sensors",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/662a31b046d756f60cd58253bc06cc519b35a6af.1796378254.git.iuncuim@gmail.com",
-       "version": 7
-      },
-      "series": "Allwinner: A523: add support for A523 THS0/1 controllers",
-      "state": "new",
-      "subject": "arm64: dts: allwinner: sun55i: add thermal sensors",
-      "url": "https://lore.kernel.org/r/662a31b046d756f60cd58253bc06cc519b35a6af.1796378254.git.iuncuim@gmail.com",
-      "version": 7,
-      "versions": [
-       7
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: allwinner: sun55i: add thermal sensors"
-    },
-    {
-     "file": "patches.backports/21-Enable-uart1-on-Radxa-Cubie-A5E.patch",
-     "files": [
-      "allwinner/sun55i-a527-cubie-a5e.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Enable BT on Radxa Cubie A5E"
-    },
-    {
-     "file": "patches.backports/22-Enable-wifi-on-Radxa-Cubie-A5E.patch",
-     "files": [
-      "allwinner/sun55i-a527-cubie-a5e.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Update WiFi node patch on Radxa Cubie A5E"
-    },
-    {
-     "file": "patches.backports/30-allwinner-a523-support-spi-controllers.patch",
-     "files": [
-      "allwinner/sun55i-a523.dtsi",
-      "allwinner/sun55i-t527-orangepi-4a.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: allwinner: a523: Support SPI controllers"
-    },
-    {
-     "file": "patches.backports/34-fix-wifi-regulator-cubie-a5e.patch",
-     "files": [
-      "allwinner/sun55i-a527-cubie-a5e.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Add regulator-always-on for wifi on sun55i-a527-cubie-a5e.dts"
-    },
-    {
-     "file": "patches.drm/0041-arm64-dts-allwinner-h616-Add-display-pipeline.patch",
-     "files": [
-      "allwinner/sun50i-h616.dtsi"
-     ],
-     "status": {
-      "date": "2026-11-26",
-      "latest": {
-       "date": "2026-11-26",
-       "id": 1223765,
-       "url": "https://patchwork.kernel.org/series/1223765/",
-       "version": 1
-      },
-      "match": "subject",
-      "now": {
-       "date": "2026-11-26",
-       "match": "same",
-       "name": "arm64: dts: allwinner: h616: Add display pipeline",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
-       "version": 1
-      },
-      "series": "drm/sun4i: Add H616 display pipeline support",
-      "state": "new",
-      "subject": "arm64: dts: allwinner: h616: Add display pipeline",
-      "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
-      "version": 1,
-      "versions": [
-       1
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: allwinner: h616: Add display pipeline"
-    },
-    {
-     "file": "patches.drm/0042-arm64-dts-allwinner-h616-Enable-HDMI-on-several-boar.patch",
-     "files": [
-      "allwinner/sun50i-h313-tanix-tx1.dts",
-      "allwinner/sun50i-h616-orangepi-zero.dtsi",
-      "allwinner/sun50i-h616-orangepi-zero2.dts",
-      "allwinner/sun50i-h616-x96-mate.dts",
-      "allwinner/sun50i-h618-orangepi-zero3.dts",
-      "allwinner/sun50i-h618-transpeed-8k618-t.dts",
-      "allwinner/sun50i-h618-yuzukihd-chameleon.dts"
-     ],
-     "status": {
-      "date": "2026-11-26",
-      "latest": {
-       "date": "2026-11-26",
-       "id": 1223765,
-       "url": "https://patchwork.kernel.org/series/1223765/",
-       "version": 1
-      },
-      "match": "subject",
-      "now": {
-       "date": "2026-11-26",
-       "match": "same",
-       "name": "arm64: dts: allwinner: h616: Enable HDMI on several boards",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20261126214433.3562326-12-jernej.skrabec@gmail.com",
-       "version": 1
-      },
-      "series": "drm/sun4i: Add H616 display pipeline support",
-      "state": "new",
-      "subject": "arm64: dts: allwinner: h616: Enable HDMI on several boards",
-      "url": "https://lore.kernel.org/r/20261126214433.3562326-12-jernej.skrabec@gmail.com",
-      "version": 1,
-      "versions": [
-       1
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: allwinner: h616: Enable HDMI on several boards"
-    },
-    {
-     "file": "patches.drm/0043-T95-broken-CD.patch",
-     "files": [
-      "allwinner/sun50i-h616-x96-mate.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "T95 broken CD"
-    },
-    {
-     "file": "patches.megous/anx-6.18/0003-regulator-axp20x-Turn-N_VBUSEN-to-input-on-x-powers-.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone-1.2.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "regulator: axp20x: Turn N_VBUSEN to input on x-powers,sense-vbus-en"
-    },
-    {
-     "file": "patches.megous/aw-opp-6.18/0004-arm64-dts-sun50i-h5-Use-my-own-more-aggressive-OPPs-.patch",
-     "files": [
-      "allwinner/sun50i-h5-cpu-opp.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-h5: Use my own more aggressive OPPs on H5"
-    },
-    {
-     "file": "patches.megous/aw-suspend-6.18/0004-ARM-dts-sunxi-h3-h5-Add-SCPI-protocol.patch",
-     "files": [
-      "allwinner/sun50i-h5.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "ARM: dts: sunxi: h3/h5: Add SCPI protocol"
-    },
-    {
-     "file": "patches.megous/fixes-6.18/0002-arm64-dts-sun50i-h5-Add-missing-GPU-trip-point.patch",
-     "files": [
-      "allwinner/sun50i-h5.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-h5: Add missing GPU trip point"
-    },
-    {
-     "file": "patches.megous/fixes-6.18/0003-arm64-dts-allwinner-a64-Fix-LRADC-compatible.patch",
-     "files": [
-      "allwinner/sun50i-a64.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: a64: Fix LRADC compatible"
-    },
-    {
-     "file": "patches.megous/fixes-6.18/0007-arm64-dts-allwinner-Enforce-consistent-MMC-numbering.patch",
-     "files": [
-      "allwinner/sun50i-a64.dtsi",
-      "allwinner/sun50i-h5.dtsi",
-      "allwinner/sun50i-h6.dtsi"
-     ],
-     "status": {
-      "date": "2021-04-19",
-      "latest": {
-       "date": "2021-04-19",
-       "id": 469335,
-       "url": "https://patchwork.kernel.org/series/469335/",
-       "version": 1
-      },
-      "match": "subject",
-      "now": {
-       "date": "2021-04-19",
-       "match": "same",
-       "name": "arm64: dts: allwinner: Enforce consistent MMC numbering",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20210419025246.21722-3-samuel@sholland.org",
-       "version": 1
-      },
-      "series": "sunxi: Enforce consistent MMC numbering",
-      "state": "new",
-      "subject": "arm64: dts: allwinner: Enforce consistent MMC numbering",
-      "url": "https://lore.kernel.org/r/20210419025246.21722-3-samuel@sholland.org",
-      "version": 1,
-      "versions": [
-       1
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: allwinner: Enforce consistent MMC numbering"
-    },
-    {
-     "file": "patches.megous/fixes-6.18/0015-arm64-dts-rockchip-rk356x-Fix-PCIe-register-map-and-.patch",
-     "files": [
-      "rockchip/rk356x-base.dtsi"
-     ],
-     "status": {
-      "date": "2022-11-07",
-      "latest": {
-       "date": "2022-11-07",
-       "id": 692748,
-       "url": "https://patchwork.kernel.org/series/692748/",
-       "version": 3
-      },
-      "match": "subject",
-      "now": {
-       "date": "2022-11-07",
-       "match": "same",
-       "name": "arm64: dts: rockchip: rk356x: Fix PCIe register map and ranges",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20221107130157.1425882-1-megi@xff.cz",
-       "version": 3
-      },
-      "series": "[v3] arm64: dts: rockchip: rk356x: Fix PCIe register map and ranges",
-      "state": "new",
-      "subject": "arm64: dts: rockchip: rk356x: Fix PCIe register map and ranges",
-      "url": "https://lore.kernel.org/r/20221107130157.1425882-1-megi@xff.cz",
-      "version": 3,
-      "versions": [
-       3
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: rockchip: rk356x: Fix PCIe register map and ranges"
-    },
-    {
-     "file": "patches.megous/fixes-6.18/0022-arm64-dts-rk3399-Add-dmc_opp_table.patch",
-     "files": [
-      "rockchip/rk3399.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: rk3399: Add dmc_opp_table"
-    },
-    {
-     "file": "patches.megous/fixes-6.18/0023-arm64-dts-rockchip-rk3399-s-Add-DMC-table.patch",
-     "files": [
-      "rockchip/rk3399-s.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: rockchip: rk3399-s: Add DMC table"
-    },
-    {
-     "file": "patches.megous/hdmi-audio-6.18/0010-arm64-dts-allwinner-h6-Add-hdmi-sound-card.patch",
-     "files": [
-      "allwinner/sun50i-h6.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: h6: Add hdmi sound card"
-    },
-    {
-     "file": "patches.megous/hdmi-audio-6.18/0011-arm64-dts-allwinner-h6-Enable-hdmi-sound-card-on-boa.patch",
-     "files": [
-      "allwinner/sun50i-h6-beelink-gs1.dts",
-      "allwinner/sun50i-h6-orangepi-3.dts",
-      "allwinner/sun50i-h6-orangepi.dtsi",
-      "allwinner/sun50i-h6-pine-h64.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: h6: Enable hdmi sound card on boards with hdmi"
-    },
-    {
-     "file": "patches.megous/hdmi-audio-6.18/0012-arm64-dts-allwinner-a64-Add-hdmi-sound-card.patch",
-     "files": [
-      "allwinner/sun50i-a64.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: a64: Add hdmi sound card"
-    },
-    {
-     "file": "patches.megous/hdmi-audio-6.18/0013-arm64-dts-allwinner-a64-Enable-hdmi-sound-card-on-bo.patch",
-     "files": [
-      "allwinner/sun50i-a64-bananapi-m64.dts",
-      "allwinner/sun50i-a64-nanopi-a64.dts",
-      "allwinner/sun50i-a64-olinuxino.dts",
-      "allwinner/sun50i-a64-orangepi-win.dts",
-      "allwinner/sun50i-a64-pine64.dts",
-      "allwinner/sun50i-a64-sopine-baseboard.dts",
-      "allwinner/sun50i-a64-teres-i.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: a64: Enable hdmi sound card on boards with hdmi"
-    },
-    {
-     "file": "patches.megous/hdmi-audio-6.18/0014-arm64-dts-allwinner-h5-Enable-hdmi-sound-card-on-boa.patch",
-     "files": [
-      "allwinner/sun50i-h5-emlid-neutis-n5-devboard.dts",
-      "allwinner/sun50i-h5-orangepi-pc2.dts",
-      "allwinner/sun50i-h5-orangepi-prime.dts",
-      "allwinner/sun50i-h5-orangepi-zero-plus2.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: h5: Enable hdmi sound card on boards with hdmi"
-    },
-    {
-     "file": "patches.megous/hdmi-audio-6.18/0015-Move-a-node-to-avoid-merge-conflict.patch",
-     "files": [
-      "allwinner/sun50i-h6-orangepi-3.dts",
-      "allwinner/sun50i-h6.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH 15/15] Move a node to avoid merge conflict"
-    },
-    {
-     "file": "patches.megous/opi3-eth-6.18/0004-arm64-dts-allwinner-orange-pi-3-Enable-ethernet.patch",
-     "files": [
-      "allwinner/sun50i-h6-orangepi-3.dts"
-     ],
-     "status": {
-      "date": "2023-12-20",
-      "latest": {
-       "date": "2023-12-20",
-       "id": 811922,
-       "url": "https://patchwork.kernel.org/series/811922/",
-       "version": 5
-      },
-      "match": "subject",
-      "now": {
-       "date": "2023-12-20",
-       "match": "same",
-       "name": "arm64: dts: allwinner: orange-pi-3: Enable ethernet",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20231220203537.83479-3-jernej.skrabec@gmail.com",
-       "version": 5
-      },
-      "series": "arm64: add ethernet to orange pi 3 & one plus",
-      "state": "new",
-      "subject": "arm64: dts: allwinner: orange-pi-3: Enable ethernet",
-      "url": "https://lore.kernel.org/r/20231220203537.83479-3-jernej.skrabec@gmail.com",
-      "version": 5,
-      "versions": [
-       5
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: allwinner: orange-pi-3: Enable ethernet"
-    },
-    {
-     "file": "patches.megous/pinetab-6.18/0001-arm64-dts-allwinner-a64-pinetab-add-front-camera.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinetab.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: a64: pinetab: add front camera"
-    },
-    {
-     "file": "patches.megous/pinetab-6.18/0002-arm64-allwinner-dts-a64-enable-K101-IM2BYL02-panel-f.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinetab.dts"
-     ],
-     "status": {
-      "date": "2020-11-07",
-      "latest": {
-       "date": "2020-11-07",
-       "id": 379579,
-       "url": "https://patchwork.kernel.org/series/379579/",
-       "version": 1
-      },
-      "match": "content",
-      "now": {
-       "date": "2020-11-07",
-       "match": "same",
-       "name": "arm64: allwinner: dts: a64: pinetab: switch LCD panel to production one",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20201107125043.2222367-1-icenowy@aosc.io",
-       "version": 1
-      },
-      "series": "Switch PineTab DT LCD panel to retail one",
-      "state": "new",
-      "subject": "arm64: allwinner: dts: a64: pinetab: switch LCD panel to production one",
-      "url": "https://lore.kernel.org/r/20201107125043.2222367-1-icenowy@aosc.io",
-      "version": 1,
-      "versions": [
-       1
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: allwinner: dts: a64: enable K101-IM2BYL02 panel for PineTab"
-    },
-    {
-     "file": "patches.megous/pinetab-6.18/0003-arm64-dts-sun50i-a64-pinetab-Name-sound-card-PineTab.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinetab.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinetab: Name sound card PineTab"
-    },
-    {
-     "file": "patches.megous/pinetab-6.18/0004-arm64-dts-sun50i-a64-pinetab-Add-accelerometer.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinetab.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinetab: Add accelerometer"
-    },
-    {
-     "file": "patches.megous/pinetab-6.18/0005-arm64-dts-sun50i-a64-pinetab-enable-RTL8723CS-blueto.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinetab.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinetab: enable RTL8723CS bluetooth"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0001-arm64-dts-sun50i-a64-pinephone-Add-front-back-camera.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone.dtsi"
-     ],
-     "status": {
-      "date": "2024-01-23",
-      "latest": {
-       "date": "2024-01-23",
-       "id": 819257,
-       "url": "https://patchwork.kernel.org/series/819257/",
-       "version": 1
-      },
-      "match": "subject",
-      "now": {
-       "date": "2024-01-23",
-       "match": "same",
-       "name": "arm64: dts: sun50i-a64-pinephone: Add front/back cameras",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20240123214729.2852346-1-andrej.skvortzov@gmail.com",
-       "version": 1
-      },
-      "series": "arm64: dts: sun50i-a64-pinephone: Add front/back cameras",
-      "state": "new",
-      "subject": "arm64: dts: sun50i-a64-pinephone: Add front/back cameras",
-      "url": "https://lore.kernel.org/r/20240123214729.2852346-1-andrej.skvortzov@gmail.com",
-      "version": 1,
-      "versions": [
-       1
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinephone: Add front/back cameras"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0002-arm64-dts-sun50i-a64-pinephone-Add-Type-C-support-fo.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone-1.0.dts",
-      "allwinner/sun50i-a64-pinephone-1.1.dts",
-      "allwinner/sun50i-a64-pinephone-1.2.dts",
-      "allwinner/sun50i-a64-pinephone.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinephone: Add Type-C support for all PP variants 1.0-1.2"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0003-arm64-dts-sun50i-a64-pinephone-Add-modem-power-manag.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone-1.0.dts",
-      "allwinner/sun50i-a64-pinephone-1.1.dts",
-      "allwinner/sun50i-a64-pinephone-1.2.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinephone: Add modem power manager"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0004-arm64-dts-sun50i-a64-pinephone-Fix-BH-modem-manager-.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone-1.1.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinephone: Fix BH modem manager behavior"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0005-arm64-dts-sun50i-a64-pinephone-Add-detailed-OCV-to-c.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinephone: Add detailed OCV to capactiy conversion table"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0006-arm64-dts-sun50i-a64-pinephone-Shorten-post-power-on.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinephone: Shorten post-power-on-delay on mmcs"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0007-arm64-dts-sun50i-a64-pinephone-Add-support-for-Bluet.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinephone: Add support for Bluetooth audio"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0008-arm64-dts-sun50i-a64-pinephone-Enable-internal-HMIC-.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone-1.0.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinephone: Enable internal HMIC bias"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0009-arm64-dts-sun50i-a64-pinephone-Add-support-for-modem.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinephone: Add support for modem audio"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0010-arm64-dts-sun50i-a64-pinephone-Bump-I2C-frequency-to.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinephone: Bump I2C frequency to 400kHz"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0011-arm64-dts-sun50i-a64-pinephone-Add-interrupt-pin-for.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinephone: Add interrupt pin for WiFi"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0012-arm64-dts-sun50i-a64-pinephone-Power-off-the-touch-c.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinephone: Power off the touch controller in sleep"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0013-arm64-dts-sun50i-a64-pinephone-Don-t-make-lradc-keys.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinephone: Don't make lradc keys a wakeup source"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0014-arm64-dts-sun50i-a64-pinephone-Set-minimum-backlight.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone-1.1.dts",
-      "allwinner/sun50i-a64-pinephone-1.2.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinephone: Set minimum backlight duty cycle to 10%"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0015-arm64-dts-sun50i-a64-pinephone-Add-supply-for-i2c-bu.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone-1.0.dts",
-      "allwinner/sun50i-a64-pinephone-1.1.dts",
-      "allwinner/sun50i-a64-pinephone-1.2.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinephone: Add supply for i2c bus to anx7688"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0016-arm64-dts-sun50i-a64-pinephone-Workaround-broken-HDM.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone-1.0.dts",
-      "allwinner/sun50i-a64-pinephone-1.1.dts",
-      "allwinner/sun50i-a64-pinephone-1.2.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinephone: Workaround broken HDMI HPD signal"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0017-arm64-dts-sun50i-a64-pinephone-Add-support-for-Pinep.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinephone: Add support for Pinephone keyboard"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0018-arm64-dts-sun50i-a64-pinephone-Enable-Pinephone-Keyb.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinephone: Enable Pinephone Keyboard power manager"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0020-arm64-dts-sun50i-a64-pinephone-Add-power-supply-to-s.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone.dtsi"
-     ],
-     "status": {
-      "date": "2024-04-14",
-      "latest": {
-       "date": "2025-02-08",
-       "id": 931940,
-       "url": "https://patchwork.kernel.org/series/931940/",
-       "version": 5
-      },
-      "match": "content",
-      "now": {
-       "date": "2025-02-08",
-       "match": "files",
-       "name": "arm64: dts: allwinner: pinephone: add power supplies to stk3311",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20250208211325.992280-10-aren@peacevolution.org",
-       "version": 5
-      },
-      "series": "iio: light: stk3310: support powering off during suspend",
-      "state": "new",
-      "subject": "arm64: dts: allwinner: pinephone: Add power supply to stk3311",
-      "url": "https://lore.kernel.org/r/20240414175716.958831-4-aren@peacevolution.org",
-      "version": 1,
-      "versions": [
-       1
-      ],
-      "where": "list"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinephone: Add power supply to stk3311"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0021-arm64-dts-sun50i-a64-pinephone-Add-reboot-mode-drive.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinephone: Add reboot mode driver"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0022-arm64-dts-sun50i-a64-pinephone-Use-newer-jack-detect.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i-a64-pinephone: Use newer jack detection implementaion"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0023-arm64-dts-sun50i-Define-orientation-and-rotation-for.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i: Define orientation and rotation for PinePhone rear camera"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0024-arm64-dts-sun50i-Define-orientation-and-rotation-for.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50i: Define orientation and rotation for PinePhone front camera"
-    },
-    {
-     "file": "patches.megous/pp-6.18/0025-arm64-dts-sun50-a64-pinephone-Define-jack-pins-in-DT.patch",
-     "files": [
-      "allwinner/sun50i-a64-pinephone.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: sun50-a64-pinephone: Define jack pins in DT"
-    },
-    {
-     "file": "patches.megous/private-6.18/0001-Make-microbuttons-on-Orange-Pi-PC-and-PC-2-work-as-p.patch",
-     "files": [
-      "allwinner/sun50i-h5-orangepi-pc2.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "Make microbuttons on Orange Pi PC and PC 2 work as power off buttons"
-    },
-    {
-     "file": "patches.megous/rp64-6.18/0001-arm64-dts-rk3399-rockpro64-Add-DMC-nodes.patch",
-     "files": [
-      "rockchip/rk3399-rockpro64.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: rk3399-rockpro64: Add DMC nodes"
-    },
-    {
-     "file": "patches.megous/rp64-6.18/0002-arm64-dts-rk3399-rockpro64-Add-Type-C-OTG-Alt-DP-sup.patch",
-     "files": [
-      "rockchip/rk3399-rockpro64.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: rk3399-rockpro64: Add Type-C OTG/Alt-DP support"
     },
     {
-     "file": "patches.megous/speed-6.18/0001-arm64-dts-sun50i-a64-Set-fifo-size-for-uarts.patch",
+     "file": "0239-arm64-dts-allwinner-a733-cubie-a7a-add-the-hardware-PWM-fan.patch",
      "files": [
-      "allwinner/sun50i-a64.dtsi"
+      "allwinner/sun60i-a733-cubie-a7a.dts"
      ],
      "status": {
       "where": "none"
      },
-     "subject": "arm64: dts: sun50i-a64: Set fifo-size for uarts"
+     "subject": "[PATCH] arm64: dts: allwinner: a733: cubie-a7a: add hardware PWM fan"
     }
    ],
    "vendor": "allwinner"
   },
   "archive/sunxi-7.3": {
    "branches": [
-    "edge"
+    "current"
    ],
    "kernel": "7.3",
    "patches": [
@@ -12526,7 +10440,7 @@
      ],
      "status": {
       "how": "same",
-      "tag": "next-20261221",
+      "tag": "next-20261229",
       "where": "next"
      },
      "subject": "arm64: dts: allwinner: sun50i-h616: Add video engine"
@@ -13726,8 +11640,1912 @@
     }
    ],
    "vendor": "allwinner"
+  },
+  "archive/sunxi-7.4": {
+   "branches": [
+    "edge"
+   ],
+   "kernel": "7.4",
+   "patches": [
+    {
+     "file": "patches.armbian/0301-arm64-dts-sun50i-h616-add-emac1-rmii-pins.patch",
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: sun50i-h616: Add EMAC1, RMII pins and AC300 EPHY"
+    },
+    {
+     "file": "patches.armbian/0302-arm64-dts-sun50i-h618-orangepi-zero2w-add-emac-sound.patch",
+     "files": [
+      "allwinner/sun50i-h618-orangepi-zero2w.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: sun50i-h618-orangepi-zero2w: Add missing nodes"
+    },
+    {
+     "file": "patches.armbian/0401-arm64-dts-sun50i-h6-add-ac200-ephy.patch",
+     "files": [
+      "allwinner/sun50i-h6.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: h6: Add AC200 nodes"
+    },
+    {
+     "file": "patches.armbian/0402-arm64-dts-sun50i-h6-add-ac200-codec.patch",
+     "files": [
+      "allwinner/sun50i-h6.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: h6: add AC200 codec nodes"
+    },
+    {
+     "file": "patches.armbian/0403-arm64-dts-sun50i-h6-enable-ac200-codec.patch",
+     "files": [
+      "allwinner/sun50i-h6-orangepi-3.dts",
+      "allwinner/sun50i-h6-pine-h64.dts",
+      "allwinner/sun50i-h6-tanix-tx6-mini.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: h6: enable AC200 codec"
+    },
+    {
+     "file": "patches.armbian/0701-arm64-dts-sun50i-h616-orangepi-zero-enable-sound.patch",
+     "files": [
+      "allwinner/sun50i-h616-orangepi-zero.dtsi",
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Sound for H616, H618 Allwinner SOCs"
+    },
+    {
+     "file": "patches.armbian/0702-arm64-dts-sun50i-h616-add-digital-audio-node.patch",
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "sun50i-h616: HDMI audio clocking and analog LINEOUT half-rate"
+    },
+    {
+     "file": "patches.armbian/0904-arm64-dts-sun55i-a523-add-thermal-sensors.patch",
+     "files": [
+      "allwinner/sun55i-a523.dtsi"
+     ],
+     "status": {
+      "date": "2026-09-13",
+      "latest": {
+       "date": "2026-12-04",
+       "id": 1231875,
+       "url": "https://patchwork.kernel.org/series/1231875/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-04",
+       "match": "same",
+       "name": "arm64: dts: allwinner: sun55i: add thermal sensors",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/662a31b046d756f60cd58253bc06cc519b35a6af.1796378254.git.iuncuim@gmail.com",
+       "version": 7
+      },
+      "series": "Allwinner: A523: add support for A523 THS0/1 controllers",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: sun55i: add thermal sensors",
+      "url": "https://lore.kernel.org/r/20260913145527.18148-6-iuncuim@gmail.com",
+      "version": 6,
+      "versions": [
+       6,
+       7
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: allwinner: sun55i: add thermal sensors"
+    },
+    {
+     "file": "patches.armbian/1101-arm64-dts-sun55i-a523-add-e906-rproc-node.patch",
+     "files": [
+      "allwinner/sun55i-a523.dtsi",
+      "allwinner/sun55i-t527-avaota-a1.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: a523: add E906 RISC-V remoteproc node"
+    },
+    {
+     "file": "patches.armbian/1102-arm64-dts-sun55i-a527-cubie-a5e-enable-usbc-pcie-combophy.patch",
+     "files": [
+      "allwinner/sun55i-a527-cubie-a5e.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: a527-cubie-a5e: enable PCIe/USB-C combophy"
+    },
+    {
+     "file": "patches.armbian/1103-arm64-dts-sun55i-t527-avaota-a1-enable-wifi-bt.patch",
+     "files": [
+      "allwinner/sun55i-t527-avaota-a1.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: t527: avaota-a1: enable WiFi and Bluetooth"
+    },
+    {
+     "file": "patches.armbian/1105-arm64-dts-sun55i-a523-add-hdmi-display-pipeline-and-clocks.patch",
+     "files": [
+      "allwinner/sun55i-a523.dtsi",
+      "allwinner/sun55i-a527-cubie-a5e.dts",
+      "allwinner/sun55i-t527-avaota-a1.dts",
+      "allwinner/sun55i-t527-orangepi-4a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: a523: add HDMI display pipeline and clocks"
+    },
+    {
+     "file": "patches.armbian/1106-arm64-dts-sun55i-a527-cubie-a5e-enable-e906-remoteproc.patch",
+     "files": [
+      "allwinner/sun55i-a527-cubie-a5e.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: cubie-a5e: enable the E906 remoteproc"
+    },
+    {
+     "file": "patches.armbian/1107-arm64-dts-sun55i-a523-add-hdmi-audio.patch",
+     "files": [
+      "allwinner/sun55i-a523.dtsi",
+      "allwinner/sun55i-a527-cubie-a5e.dts",
+      "allwinner/sun55i-t527-avaota-a1.dts",
+      "allwinner/sun55i-t527-orangepi-4a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: a523: HDMI audio through I2S2 and DW-HDMI"
+    },
+    {
+     "file": "patches.armbian/1108-arm64-dts-sun55i-a527-cubie-a5e-enable-cpu-frequency-scaling.patch",
+     "files": [
+      "allwinner/sun55i-a527-cubie-a5e.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: a527: cubie-a5e: Enable CPU frequency scaling"
+    },
+    {
+     "file": "patches.armbian/1109-arm64-dts-sun55i-a527-cubie-a5e-cpu-thermal-backstop.patch",
+     "files": [
+      "allwinner/sun55i-a527-cubie-a5e.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: a527: cubie-a5e: Add CPU thermal backstop"
+    },
+    {
+     "file": "patches.armbian/1110-arm64-dts-sun55i-a527-cubie-a5e-disable-npu.patch",
+     "files": [
+      "allwinner/sun55i-a527-cubie-a5e.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: cubie-a5e: disable the NPU"
+    },
+    {
+     "file": "patches.armbian/1112-arm64-dts-sun55i-a527-cubie-a5e-add-usb3-mux.patch",
+     "files": [
+      "allwinner/sun55i-a527-cubie-a5e.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: a527-cubie-a5e: add USB3 mux state"
+    },
+    {
+     "file": "patches.armbian/arm-arm64-dts-axp209-axp22x-axp81x-axp803-add-led-charger.patch",
+     "files": [
+      "allwinner/axp803.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm:arm64:dts: Add leds axp20x charger"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-add-axp313a-pmic.patch",
+     "files": [
+      "allwinner/axp313a.dtsi"
+     ],
+     "new": [
+      "allwinner/axp313a.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: Add axp313a.dtsi"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-allwinner-h5-add-the-tv-encoder.patch",
+     "files": [
+      "allwinner/sun50i-h5.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: h5: add the TV encoder"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-allwinner-sun55i-t527-avaota-a1-enable-spi-lcd.patch",
+     "files": [
+      "allwinner/sun55i-t527-avaota-a1.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun55i-t527-avaota-a1: Enable SPI LCD"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-and-drivers-sun55i-t527-avaota-a1-st7789v-lcd-fix.patch",
+     "files": [
+      "allwinner/sun55i-t527-avaota-a1.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Avaota A1: fix ST7789V LCD write errors and panel geometry"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-a64-bananapi-m64-heartbeat-on-red-led.patch",
+     "files": [
+      "allwinner/sun50i-a64-bananapi-m64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: sun50i-a64-bananapi-m64: blink red LED as heartbeat"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-a64-bananapi-m64-keep-wifi-power-in-suspend.patch",
+     "files": [
+      "allwinner/sun50i-a64-bananapi-m64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: sun50i-a64-bananapi-m64: keep Wi-Fi power in suspend"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-a64-force-mmc0-bus-width.patch",
+     "files": [
+      "allwinner/sun50i-a64.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-a64 force mmc0 bus-width"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-a64-nanopi-fix-ethernet-phy-mode.patch",
+     "files": [
+      "allwinner/sun50i-a64-nanopi-a64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: nanopi-a64 set right phy-mode to rgmii-id"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-a64-olinuxino-add-regulator-audio-mmc.patch",
+     "files": [
+      "allwinner/sun50i-a64-olinuxino.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: FIXME: a64-olinuxino add regulator audio mmc"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-a64-olinuxino-emmc-enable-bluetooth.patch",
+     "files": [
+      "allwinner/sun50i-a64-olinuxino-emmc.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-a64-olinuxino-emmc: enable bluetooth"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-a64-orangepi-win-add-alias-ethernet1.patch",
+     "files": [
+      "allwinner/sun50i-a64-orangepi-win.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-a64-orangepi-win add aliase ethernet1"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-a64-pine64-add-spi0.patch",
+     "files": [
+      "allwinner/sun50i-a64-pine64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-a64-pine64 add spi0"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-a64-pine64-enable-wifi-mmc1.patch",
+     "files": [
+      "allwinner/sun50i-a64-pine64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-a64-pine64 enable wifi mmc1"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-a64-pinephone-fix-mailbox.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: sun50i-a64-pinephone: Fix mailbox wifi power"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-a64-sopine-baseboard-enable-Bluetooth.patch",
+     "files": [
+      "allwinner/sun50i-a64-sopine-baseboard.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-a64-sopine-baseboard enable Bluetooth"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-a64-sopine-baseboard-mmc1-status-okay.patch",
+     "files": [
+      "allwinner/sun50i-a64-sopine-baseboard.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-a64-sopine-baseboard: mmc1: status = \"okay\""
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-a64.dtsi-adjust-thermal-trip-points.patch",
+     "files": [
+      "allwinner/sun50i-a64.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts:sun50i-a64.dtsi adjust thermal trip points"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h5-add-cpu-opp-refs.patch",
+     "files": [
+      "allwinner/sun50i-h5-bananapi-m2-plus.dts",
+      "allwinner/sun50i-h5-nanopi-neo-plus2.dts",
+      "allwinner/sun50i-h5-nanopi-neo2.dts",
+      "allwinner/sun50i-h5-orangepi-prime.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts:sun50i-h5 add cpu opp refs"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h5-add-thermal-zones.patch",
+     "files": [
+      "allwinner/sun50i-h5.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts:sun50i-h5 add termal zones"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h5-nanopi-neo-plus2-add-cpu-supply.patch",
+     "files": [
+      "allwinner/sun50i-h5-nanopi-neo-plus2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: sun50i-h5-nanopi-neo-plus2: add cpu-supply"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h5-nanopi-neo2-add-regulator-led-trigger.patch",
+     "files": [
+      "allwinner/sun50i-h5-nanopi-neo2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-h5-nanopi-neo2 add regulator, led triger"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h5-nanopi-r1s-h5-add-ehci1-address-cells.patch",
+     "files": [
+      "allwinner/sun50i-h5-nanopi-r1s-h5.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: sun50i-h5-nanopi-r1s-h5: add #address-cells/#size-cells to ehci1"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h5-nanopi-r1s-h5-add-rtl8153-support.patch",
+     "files": [
+      "allwinner/sun50i-h5-nanopi-r1s-h5.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: sun50i-h5-nanopi-r1s-h5: add rtl8153 support"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h5-orangepi-pc2-add-spi-flash.patch",
+     "files": [
+      "allwinner/sun50i-h5-orangepi-pc2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-h5-orangepi-pc2 add spi flash"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h5-orangepi-prime-add-regulator.patch",
+     "files": [
+      "allwinner/sun50i-h5-orangepi-prime.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-h5-orangepi-prime add regulator"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h5-orangepi-prime-add-rtl8723cs.patch",
+     "files": [
+      "allwinner/sun50i-h5-orangepi-prime.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-h5-orangepi-prime add rtl8723cs"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h5-orangepi-prime-enable-power-button.patch",
+     "files": [
+      "allwinner/sun50i-h5-orangepi-prime.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: sun50i: h5: enable power button for orangepi prime"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h5-orangepi-zero-plus-add-regulator.patch",
+     "files": [
+      "allwinner/sun50i-h5-orangepi-zero-plus.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-h5-orangepi-zero-plus add regulator"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h6-Add-r_uart-uart2-3-pins.patch",
+     "files": [
+      "allwinner/sun50i-h6.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-h6 Add r_uart uart2-3 pins"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h6-fix-emmc-compatible.patch",
+     "files": [
+      "allwinner/sun50i-h6.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts/allwinner/sun50i-h6: Fix H6 emmc"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h6-h616-add-sunxi-info-nodes.patch",
+     "files": [
+      "allwinner/sun50i-h6.dtsi",
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "add nodes for sunxi-info, sunxi-addr and sunxi-dump-reg"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h6-orangepi-3-add-ruart-alias.patch",
+     "files": [
+      "allwinner/sun50i-h6-orangepi-3.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-h6-orangepi-3 add r_uart aliase"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h6-orangepi-3-delete-node-spi0.patch",
+     "files": [
+      "allwinner/sun50i-h6-orangepi-3.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-h6-orangepi-3 delete-node &spi0"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h6-orangepi-add-cpu-opp-refs.patch",
+     "files": [
+      "allwinner/sun50i-h6-orangepi.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-h6-orangepi add cpu opp refs"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h6-orangepi-increase-vdd-cpu-max-volt.patch",
+     "files": [
+      "allwinner/sun50i-h6-orangepi.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-h6-orangepi enable higher clock regulator-max-microvolt"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h6-orangepi-lite2-spi0-usb3phy-dwc3-enable.patch",
+     "files": [
+      "allwinner/sun50i-h6-orangepi-lite2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-h6-orangepi-lite2 spi0, usb3phy, dwc3 enable"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h6-pine-h64-add-wifi-rtl8723cs.patch",
+     "files": [
+      "allwinner/sun50i-h6-pine-h64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-h6-pine-h64 add wifi rtl8723cs"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h6-pine-h64-enable-usb3.patch",
+     "files": [
+      "allwinner/sun50i-h6-pine-h64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-h6-pine-h64 add dwc3 usb3phy"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h6-tanix-enable-ethernet.patch",
+     "files": [
+      "allwinner/sun50i-h6-tanix.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: h6: tanix: enable Ethernet"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h6.dtsi-add-pinctrl-pins-for-spi.patch",
+     "files": [
+      "allwinner/sun50i-h6.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-h6.dtsi add pinctrl pins for spi"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h6.dtsi-improve-thermals.patch",
+     "files": [
+      "allwinner/sun50i-h6.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-h6.dtsi improve thermals"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-add-cpu-idle-states.patch",
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: h616: add the cpu-sleep idle state"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-add-i2c-uart-pinctrl.patch",
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: sun50i-h616: Add i2c(2,3,4), uart(2,5) pins"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-add-lradc-keys.patch",
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "h616: add keys"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-add-pwm-nodes.patch",
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: sun50i-h616: add pwm nodes support"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-add-the-lcd0-pin-groups.patch",
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: h616: add the lcd0 pin groups"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-bananapi-m4-berry-fix-rgmii-pins.patch",
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: allwinner: Add sun50i-h618-bananapi-m4-berry support"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-bananapi-m4-zero-add-pinctrl.patch",
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Add BananaPi BPI-M4-Zero pinctrl"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-bigtreetech-cb1-emac1-ac300.patch",
+     "files": [
+      "allwinner/sun50i-h616-bigtreetech-cb1.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: BigTreeTech CB1 emac1 ac300"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-bigtreetech-cb1.patch",
+     "files": [
+      "allwinner/sun50i-h616-bigtreetech-cb1.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: sun50i-h616: Add BigTreeTech CB1 board support"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-cpu-opp-update-the-h700-opps.patch",
+     "files": [
+      "allwinner/sun50i-h616-cpu-opp.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: h700: update the CPU OPPs"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-h618-orangepi-vdd-sys-900mv-floor.patch",
+     "files": [
+      "allwinner/sun50i-h616-orangepi-zero2.dts",
+      "allwinner/sun50i-h618-orangepi-zero3.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: orangepi-zero2/zero3: keep VDD-SYS at or above 900 mV"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-increase-bl31-reserved-memory.patch",
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: sun50i-h616.dtsi: reserved memory 512K for BL31"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-orangepi-zero-add-gpu-opp.patch",
+     "files": [
+      "allwinner/sun50i-h616-orangepi-zero.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: orangepi-zero2/zero3: add Mali-G31 OPP table for devfreq"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-orangepi-zero-add-mmc-aliases.patch",
+     "files": [
+      "allwinner/sun50i-h616-orangepi-zero.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: h616: orangepi-zero: add mmc aliases"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-orangepi-zero2-add-spi-nor-supply.patch",
+     "files": [
+      "allwinner/sun50i-h616-orangepi-zero2.dts"
+     ],
+     "status": {
+      "date": "2026-11-10",
+      "latest": {
+       "date": "2026-11-12",
+       "id": 1209352,
+       "url": "https://patchwork.kernel.org/series/1209352/",
+       "version": 3
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-12",
+       "match": "same",
+       "name": "arm64: dts: allwinner: orangepi-zero2: Describe the SPI NOR supply",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261112-h616-zero2-dt-v3-7-1cd2664230c8@gmail.com",
+       "version": 3
+      },
+      "series": "arm64: dts: allwinner: h616: Orange Pi Zero2 fixes, GPU DVFS and GPU cooling",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: orangepi-zero2: Describe the SPI NOR supply",
+      "url": "https://lore.kernel.org/r/20261110-h616-zero2-dt-v1-7-05506d760f21@gmail.com",
+      "version": 1,
+      "versions": [
+       1,
+       2,
+       3
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: allwinner: h616: orangepi-zero2: describe the SPI NOR supply"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-orangepi-zero2-enable-ahub-dam-card.patch",
+     "files": [
+      "allwinner/sun50i-h616-orangepi-zero2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: sun50i-h616-orangepi-zero2: Enable the AHUB DAM card"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-orangepi-zero2-enable-expansion-board-usb.patch",
+     "files": [
+      "allwinner/sun50i-h616-orangepi-zero.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: h616 orangepi zero2: Enable expansion board USB ports"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-orangepi-zero2-enable-gpu-mali.patch",
+     "files": [
+      "allwinner/sun50i-h616-orangepi-zero2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-h616-orangepi-zero2 Enable GPU mali"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-orangepi-zero2-enable-usb1-vbus.patch",
+     "files": [
+      "allwinner/sun50i-h616-orangepi-zero.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: sun50i-h616-orangepi-zero2: reg_usb1_vbus status ok"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-orangepi-zero2-fix-emac-rx-delay.patch",
+     "files": [
+      "allwinner/sun50i-h616-orangepi-zero2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: h616: orangepi-zero2: use PHY RX delay"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-orangepi-zero2-fix-led-functions.patch",
+     "files": [
+      "allwinner/sun50i-h616-orangepi-zero.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "LED-green_power_on-red_status_heartbeat arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero.dtsi"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-orangepi-zero2-spi-nor-dual-read.patch",
+     "files": [
+      "allwinner/sun50i-h616-orangepi-zero2.dts"
+     ],
+     "status": {
+      "date": "2026-11-18",
+      "latest": {
+       "date": "2026-11-18",
+       "id": 1214526,
+       "url": "https://patchwork.kernel.org/series/1214526/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-18",
+       "match": "same",
+       "name": "arm64: dts: allwinner: orangepi-zero2: Read the SPI NOR over two lines",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261118-zero2-spi-nor-dual-read-v1-1-bcdcbf785be0@gmail.com",
+       "version": 1
+      },
+      "series": "arm64: dts: allwinner: orangepi-zero2: Read the SPI NOR over two lines",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: orangepi-zero2: Read the SPI NOR over two lines",
+      "url": "https://lore.kernel.org/r/20261118-zero2-spi-nor-dual-read-v1-1-bcdcbf785be0@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: allwinner: orangepi-zero2: Read the SPI NOR over two lines"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-orangepi-zero2-zero3-add-wifi.patch",
+     "files": [
+      "allwinner/sun50i-h616-orangepi-zero.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: h616: add wifi support for orange pi zero 2 and zero3"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-thermal-gpu-cooling.patch",
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: h616: Make the GPU a cooling device and throttle it from the GPU thermal zone"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-thermal-trips-and-cooling-maps.patch",
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: h616: Give the CPU thermal zone usable trips and cooling maps"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-x96-mate-enable-emac1.patch",
+     "files": [
+      "allwinner/sun50i-h616-x96-mate.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: sun50i-h616-x96-mate: Enable EMAC1 with RMII PHY"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h618-orangepi-zero2w-zero3-cpu-dvfs.dtsi.patch",
+     "files": [
+      "allwinner/sun50i-h618-orangepi-zero2w.dts",
+      "allwinner/sun50i-h618-orangepi-zero3.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[ARCHEOLOGY] orangepizero2w/zero3: add dvfs patch more cleanly"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h618-orangepi-zero3-enable-gpu-mali.patch",
+     "files": [
+      "allwinner/sun50i-h618-orangepi-zero3.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64:dts: sun50i-h618-orangepi-zero3 Enable GPU mali"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun55i-a523-add-cpu-clocks.patch",
+     "files": [
+      "allwinner/sun55i-a523.dtsi"
+     ],
+     "status": {
+      "date": "2026-09-25",
+      "latest": {
+       "date": "2026-09-25",
+       "id": 1174131,
+       "url": "https://patchwork.kernel.org/series/1174131/",
+       "version": 3
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-09-25",
+       "match": "same",
+       "name": "arm64: dts: allwinner: a523: add CPU clocks",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260925225112.14081-5-andre.przywara@arm.com",
+       "version": 3
+      },
+      "series": "arm64: allwinner: a523: Enable CPU clocks",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: a523: add CPU clocks",
+      "url": "https://lore.kernel.org/r/20260925225112.14081-5-andre.przywara@arm.com",
+      "version": 3,
+      "versions": [
+       3
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: allwinner: a523: add CPU clocks"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun55i-a523-add-cpu-opp-tables.patch",
+     "files": [
+      "allwinner/sun55i-a523-cpu-opp.dtsi",
+      "allwinner/sun55i-a523.dtsi"
+     ],
+     "new": [
+      "allwinner/sun55i-a523-cpu-opp.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: a523: Add CPU OPP tables"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun55i-a523-mark-dual-phased-regulators.patch",
+     "files": [
+      "allwinner/sun55i-a527-cubie-a5e.dts",
+      "allwinner/sun55i-h728-x96qpro+.dts",
+      "allwinner/sun55i-t527-avaota-a1.dts",
+      "allwinner/sun55i-t527-orangepi-4a.dts"
+     ],
+     "status": {
+      "date": "2025-09-19",
+      "latest": {
+       "date": "2025-09-19",
+       "id": 1004044,
+       "url": "https://patchwork.kernel.org/series/1004044/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2025-09-19",
+       "match": "same",
+       "name": "arm64: dts: allwinner: a523: Mark dual-phased regulators",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20250919000020.16969-6-andre.przywara@arm.com",
+       "version": 1
+      },
+      "series": "mfd: axp20x: program poly-phased regulators",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: a523: Mark dual-phased regulators",
+      "url": "https://lore.kernel.org/r/20250919000020.16969-6-andre.przywara@arm.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: allwinner: a523: Mark dual-phased regulators"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun55i-a527-cubie-a5e-enable-bluetooth.patch",
+     "files": [
+      "allwinner/sun55i-a527-cubie-a5e.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Enable BT on Radxa Cubie A5E"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun55i-a527-cubie-a5e-enable-spi-nor.patch",
+     "files": [
+      "allwinner/sun55i-a527-cubie-a5e.dts"
+     ],
+     "status": {
+      "date": "2026-05-11",
+      "latest": {
+       "date": "2026-05-11",
+       "id": 1093124,
+       "url": "https://patchwork.kernel.org/series/1093124/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-11",
+       "match": "same",
+       "name": "arm64: dts: allwinner: Cubie A5E: enable SPI flash",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260511221741.25888-1-andre.przywara@arm.com",
+       "version": 1
+      },
+      "series": "arm64: dts: allwinner: Cubie A5E: enable SPI flash",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: Cubie A5E: enable SPI flash",
+      "url": "https://lore.kernel.org/r/20260511221741.25888-1-andre.przywara@arm.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: allwinner: Cubie A5E: enable SPI flash"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun55i-a527-cubie-a5e-enable-wifi.patch",
+     "files": [
+      "allwinner/sun55i-a527-cubie-a5e.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Update WiFi patch on Radxa Cubie A5E"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun55i-a527-cubie-a5e-spi-nor-supply.patch",
+     "files": [
+      "allwinner/sun55i-a527-cubie-a5e.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: cubie-a5e: describe the SPI NOR supply"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun55i-a527-cubie-a5e-spi-nor-use-generic-compatible.patch",
+     "files": [
+      "allwinner/sun55i-a527-cubie-a5e.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: cubie-a5e: let the SPI NOR be probed by JEDEC ID"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun55i-a527-cubie-a5e-wifi-regulator-always-on.patch",
+     "files": [
+      "allwinner/sun55i-a527-cubie-a5e.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Add regulator-always-on for wifi on sun55i-a527-cubie-a5e.dts"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun55i-dtsi-add-iommu-usbc-pcie-combophy-nodes.patch",
+     "files": [
+      "allwinner/sun55i-a523.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun55i-a523: add iommu and PCIe/USB-C nodes"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun55i-dtsi-add-usb3-node.patch",
+     "files": [
+      "allwinner/sun55i-a523.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: a523: add DWC3 USB3 node"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun55i-t527-orangepi-4a-enable-pcie-combophy.patch",
+     "files": [
+      "allwinner/sun55i-t527-orangepi-4a.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: t527-orangepi-4a: enable PCIe combophy"
+    },
+    {
+     "file": "patches.armbian/drv-iio-adc-axp20x-enable-hwmon-thermal.patch",
+     "files": [
+      "allwinner/axp803.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "drv:iio:adc:axp20x_adc arm64:dts:axp803 hwmon enable thermal"
+    },
+    {
+     "file": "patches.drm/0046-arm64-dts-allwinner-h616-Add-display-pipeline.patch",
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "arm64: dts: allwinner: h616: Add display pipeline",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: h616: Add display pipeline",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-11-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: allwinner: h616: Add display pipeline"
+    },
+    {
+     "file": "patches.drm/0047-arm64-dts-allwinner-h616-Enable-HDMI-on-several-boar.patch",
+     "files": [
+      "allwinner/sun50i-h313-tanix-tx1.dts",
+      "allwinner/sun50i-h616-orangepi-zero.dtsi",
+      "allwinner/sun50i-h616-orangepi-zero2.dts",
+      "allwinner/sun50i-h616-x96-mate.dts",
+      "allwinner/sun50i-h618-orangepi-zero3.dts",
+      "allwinner/sun50i-h618-transpeed-8k618-t.dts",
+      "allwinner/sun50i-h618-yuzukihd-chameleon.dts"
+     ],
+     "status": {
+      "date": "2026-11-26",
+      "latest": {
+       "date": "2026-11-26",
+       "id": 1223765,
+       "url": "https://patchwork.kernel.org/series/1223765/",
+       "version": 1
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-11-26",
+       "match": "same",
+       "name": "arm64: dts: allwinner: h616: Enable HDMI on several boards",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261126214433.3562326-12-jernej.skrabec@gmail.com",
+       "version": 1
+      },
+      "series": "drm/sun4i: Add H616 display pipeline support",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: h616: Enable HDMI on several boards",
+      "url": "https://lore.kernel.org/r/20261126214433.3562326-12-jernej.skrabec@gmail.com",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: allwinner: h616: Enable HDMI on several boards"
+    },
+    {
+     "file": "patches.drm/0048-T95-broken-CD.patch",
+     "files": [
+      "allwinner/sun50i-h616-x96-mate.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "T95 broken CD"
+    },
+    {
+     "file": "patches.drm/arm64-dts-allwinner-h616-put-the-de33-planes-behind-the-iommu.patch",
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: h616: Put the DE33 planes behind the IOMMU"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0001-arm64-dts-allwinner-sun50i-a64-Set-fifo-size-for-uar.patch",
+     "files": [
+      "allwinner/sun50i-a64.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64: Set fifo-size for uarts"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0011-arm64-dts-allwinner-sun50i-h6-Add-hdmi-sound-card.patch",
+     "files": [
+      "allwinner/sun50i-h6.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-h6: Add hdmi sound card"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0012-arm64-dts-allwinner-sun50i-h6-Enable-hdmi-sound-card.patch",
+     "files": [
+      "allwinner/sun50i-h6-beelink-gs1.dts",
+      "allwinner/sun50i-h6-orangepi-3.dts",
+      "allwinner/sun50i-h6-orangepi.dtsi",
+      "allwinner/sun50i-h6-pine-h64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-h6: Enable hdmi sound card on boards with hdmi"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0013-arm64-dts-allwinner-sun50i-a64-Add-hdmi-sound-card.patch",
+     "files": [
+      "allwinner/sun50i-a64.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64: Add hdmi sound card"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0014-arm64-dts-allwinner-sun50i-a64-Enable-hdmi-sound-car.patch",
+     "files": [
+      "allwinner/sun50i-a64-bananapi-m64.dts",
+      "allwinner/sun50i-a64-nanopi-a64.dts",
+      "allwinner/sun50i-a64-olinuxino.dts",
+      "allwinner/sun50i-a64-orangepi-win.dts",
+      "allwinner/sun50i-a64-pine64.dts",
+      "allwinner/sun50i-a64-sopine-baseboard.dts",
+      "allwinner/sun50i-a64-teres-i.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64: Enable hdmi sound card on boards with hdmi"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0015-arm64-dts-allwinner-sun50i-h5-Enable-hdmi-sound-card.patch",
+     "files": [
+      "allwinner/sun50i-h5-emlid-neutis-n5-devboard.dts",
+      "allwinner/sun50i-h5-orangepi-pc2.dts",
+      "allwinner/sun50i-h5-orangepi-prime.dts",
+      "allwinner/sun50i-h5-orangepi-zero-plus2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-h5: Enable hdmi sound card on boards with hdmi"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0017-arm64-dts-allwinner-sun50i-h5-Use-my-own-more-aggres.patch",
+     "files": [
+      "allwinner/sun50i-h5-cpu-opp.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-h5: Use my own more aggressive OPPs on H5"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0019-arm64-dts-allwinner-sun50i-a64-Increase-clock-latenc.patch",
+     "files": [
+      "allwinner/sun50i-a64-cpu-opp.dtsi",
+      "allwinner/sun50i-h5-cpu-opp.dtsi",
+      "allwinner/sun50i-h6-cpu-opp.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64: Increase clock-latency-ns to 2ms"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0022-arm64-dts-allwinner-sun50i-h5-Add-missing-GPU-trip-p.patch",
+     "files": [
+      "allwinner/sun50i-h5.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-h5: Add missing GPU trip point"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0023-arm64-dts-allwinner-sun50i-a64-Fix-LRADC-compatible.patch",
+     "files": [
+      "allwinner/sun50i-a64.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64: Fix LRADC compatible"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0024-arm64-dts-allwinner-sun50i-a64-Enforce-consistent-MM.patch",
+     "files": [
+      "allwinner/sun50i-a64.dtsi",
+      "allwinner/sun50i-h5.dtsi",
+      "allwinner/sun50i-h6.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64: Enforce consistent MMC numbering"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0029-ARM-dts-allwinner-sunxi-h3-h5-Add-SCPI-protocol.patch",
+     "files": [
+      "allwinner/sun50i-h5.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "ARM: dts: allwinner: sunxi-h3-h5: Add SCPI protocol"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0031-arm64-dts-allwinner-sun50i-a64-Fix-USB-PHY-phy_ctrl-.patch",
+     "files": [
+      "allwinner/sun50i-a64.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64: Fix USB PHY phy_ctrl register range"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0032-arm64-dts-allwinner-sun50i-a64-Change-A64-SoC-usb-ot.patch",
+     "files": [
+      "allwinner/sun50i-a64.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64: Change A64 SoC usb otg compatible"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0034-arm64-dts-allwinner-sun50i-a64-pinephone-Add-front-b.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Add front/back cameras"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0035-arm64-dts-allwinner-sun50i-a64-pinephone-Add-Type-C-.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone-1.0.dts",
+      "allwinner/sun50i-a64-pinephone-1.1.dts",
+      "allwinner/sun50i-a64-pinephone-1.2.dts",
+      "allwinner/sun50i-a64-pinephone.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Add Type-C support for all PP variants 1.0-1.2"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0036-arm64-dts-allwinner-sun50i-a64-pinephone-Add-modem-p.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone-1.0.dts",
+      "allwinner/sun50i-a64-pinephone-1.1.dts",
+      "allwinner/sun50i-a64-pinephone-1.2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Add modem power manager"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0037-arm64-dts-allwinner-sun50i-a64-pinephone-Fix-BH-mode.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone-1.1.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Fix BH modem manager behavior"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0038-arm64-dts-allwinner-sun50i-a64-pinephone-Add-detaile.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Add detailed OCV to capactiy conversion table"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0039-arm64-dts-allwinner-sun50i-a64-pinephone-Shorten-pos.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Shorten post-power-on-delay on mmcs"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0040-arm64-dts-allwinner-sun50i-a64-pinephone-Add-support.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Add support for Bluetooth audio"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0041-arm64-dts-allwinner-sun50i-a64-pinephone-Enable-inte.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone-1.0.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Enable internal HMIC bias"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0042-arm64-dts-allwinner-sun50i-a64-pinephone-Add-support.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Add support for modem audio"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0043-arm64-dts-allwinner-sun50i-a64-pinephone-Bump-I2C-fr.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Bump I2C frequency to 400kHz"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0044-arm64-dts-allwinner-sun50i-a64-pinephone-Add-interru.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Add interrupt pin for WiFi"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0045-arm64-dts-allwinner-sun50i-a64-pinephone-Power-off-t.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Power off the touch controller in sleep"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0046-arm64-dts-allwinner-sun50i-a64-pinephone-Don-t-make-.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Don't make lradc keys a wakeup source"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0047-arm64-dts-allwinner-sun50i-a64-pinephone-Set-minimum.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone-1.1.dts",
+      "allwinner/sun50i-a64-pinephone-1.2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Set minimum backlight duty cycle to 10%"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0048-arm64-dts-allwinner-sun50i-a64-pinephone-Add-supply-.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone-1.0.dts",
+      "allwinner/sun50i-a64-pinephone-1.1.dts",
+      "allwinner/sun50i-a64-pinephone-1.2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Add supply for i2c bus to anx7688"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0049-arm64-dts-allwinner-sun50i-a64-pinephone-Workaround-.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone-1.0.dts",
+      "allwinner/sun50i-a64-pinephone-1.1.dts",
+      "allwinner/sun50i-a64-pinephone-1.2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Workaround broken HDMI HPD signal"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0050-arm64-dts-allwinner-sun50i-a64-pinephone-Add-support.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Add support for Pinephone keyboard"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0051-arm64-dts-allwinner-sun50i-a64-pinephone-Enable-Pine.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Enable Pinephone Keyboard power manager"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0052-arm64-dts-allwinner-sun50i-a64-pinephone-Add-support.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone-1.2b.dts"
+     ],
+     "new": [
+      "allwinner/sun50i-a64-pinephone-1.2b.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Add support for Pinephone 1.2 beta"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0053-arm64-dts-allwinner-sun50i-a64-pinephone-Add-power-s.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone.dtsi"
+     ],
+     "status": {
+      "date": "2024-04-14",
+      "latest": {
+       "date": "2025-02-08",
+       "id": 931940,
+       "url": "https://patchwork.kernel.org/series/931940/",
+       "version": 5
+      },
+      "match": "content",
+      "now": {
+       "date": "2025-02-08",
+       "match": "files",
+       "name": "arm64: dts: allwinner: pinephone: add power supplies to stk3311",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20250208211325.992280-10-aren@peacevolution.org",
+       "version": 5
+      },
+      "series": "iio: light: stk3310: support powering off during suspend",
+      "state": "new",
+      "subject": "arm64: dts: allwinner: pinephone: Add power supply to stk3311",
+      "url": "https://lore.kernel.org/r/20240414175716.958831-4-aren@peacevolution.org",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Add power supply to stk3311"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0054-arm64-dts-allwinner-sun50i-a64-pinephone-Add-reboot-.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Add reboot mode driver"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0055-arm64-dts-allwinner-sun50i-a64-pinephone-Use-newer-j.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Use newer jack detection implementaion"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0056-arm64-dts-allwinner-sun50i-a64-pinephone-Define-orie.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Define orientation and rotation for PinePhone rear camera"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0057-arm64-dts-allwinner-sun50i-a64-pinephone-Define-orie.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Define orientation and rotation for PinePhone front camera"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0058-arm64-dts-allwinner-sun50i-a64-pinephone-Define-jack.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Define jack pins in DT"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0059-arm64-dts-allwinner-sun50i-a64-pinephone-Increase-ba.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone-1.2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Increase backlight lth-brightness to 12"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0060-arm64-dts-allwinner-sun50i-a64-pinephone-Add-missing.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Add missing ramp-delay to DCDC2 regulator used for CPUX"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0061-arm64-dts-allwinner-sun50i-a64-pinephone-Sense-VBUS-.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone-1.2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Sense VBUS enable on the PMIC"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0062-arm64-dts-allwinner-sun50i-a64-pinephone-Keep-Pineph.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Keep Pinephone WiFi powered in suspend"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0063-arm64-dts-allwinner-sun50i-a64-pinetab-Add-front-cam.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinetab.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinetab: Add front camera"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0064-arm64-dts-allwinner-sun50i-a64-pinetab-Enable-K101-I.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinetab.dts"
+     ],
+     "status": {
+      "date": "2020-11-07",
+      "latest": {
+       "date": "2020-11-07",
+       "id": 379579,
+       "url": "https://patchwork.kernel.org/series/379579/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2020-11-07",
+       "match": "same",
+       "name": "arm64: allwinner: dts: a64: pinetab: switch LCD panel to production one",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20201107125043.2222367-1-icenowy@aosc.io",
+       "version": 1
+      },
+      "series": "Switch PineTab DT LCD panel to retail one",
+      "state": "new",
+      "subject": "arm64: allwinner: dts: a64: pinetab: switch LCD panel to production one",
+      "url": "https://lore.kernel.org/r/20201107125043.2222367-1-icenowy@aosc.io",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinetab: Enable K101-IM2BYL02 panel for PineTab"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0065-arm64-dts-allwinner-sun50i-a64-pinetab-Name-sound-ca.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinetab.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinetab: Name sound card PineTab"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0066-arm64-dts-allwinner-sun50i-a64-pinetab-Add-accelerom.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinetab.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinetab: Add accelerometer"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0067-arm64-dts-allwinner-sun50i-a64-pinetab-Enable-RTL872.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinetab.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinetab: Enable RTL8723CS bluetooth"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0068-arm64-dts-allwinner-sun50i-h6-orangepi-3-Enable-ethe.patch",
+     "files": [
+      "allwinner/sun50i-h6-orangepi-3.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-h6-orangepi-3: Enable ethernet"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0069-arm64-dts-allwinner-Move-nodes-to-avoid-merge-confli.patch",
+     "files": [
+      "allwinner/sun50i-h6-orangepi-3.dts",
+      "allwinner/sun50i-h6.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: Move nodes to avoid merge conflicts"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0088-arm64-dts-allwinner-sun50i-a64-pinephone-Add-speaker.patch",
+     "files": [
+      "allwinner/sun50i-a64-pinephone.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-a64-pinephone: Add speaker amplifier supply"
+    },
+    {
+     "file": "patches.megous/dts-allwinner-7.4/0107-arm64-dts-allwinner-sun50i-h6-orangepi-3-Keep-WiFi-p.patch",
+     "files": [
+      "allwinner/sun50i-h6-orangepi-3.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: sun50i-h6-orangepi-3: Keep WiFi powered in suspend"
+    },
+    {
+     "file": "patches.megous/private-7.4/0001-ARM-dts-allwinner-Make-microbuttons-work-as-power-of.patch",
+     "files": [
+      "allwinner/sun50i-h5-orangepi-pc2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "ARM: dts: allwinner: Make microbuttons work as power off buttons"
+    },
+    {
+     "file": "patches.megous/private-7.4/0004-arm64-dts-allwinner-Enable-uart1-on-Orange-Pi-PC2.patch",
+     "files": [
+      "allwinner/sun50i-h5-orangepi-pc2.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: Enable uart1 on Orange Pi PC2"
+    }
+   ],
+   "vendor": "allwinner"
   }
  },
- "next": "next-20261221",
+ "next": "next-20261229",
  "release": "v7.4"
 }
