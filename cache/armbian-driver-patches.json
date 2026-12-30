@@ -1,661 +1,14 @@
 {
- "armbian": "97f4686",
+ "armbian": "e736c6d",
  "dirs": {
-  "archive/filogic-6.18": {
+  "archive/filogic-7.3": {
    "branches": [
     "current"
    ],
    "families": [
     "filogic"
    ],
-   "kernel": "6.18",
-   "patches": [
-    {
-     "file": "general-fortify-disable-colored-diagnostics-in-test_fortify.patch",
-     "files": [
-      "lib/test_fortify/test_fortify.sh"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "fortify: Disable colored diagnostics in test_fortify.sh"
-    },
-    {
-     "file": "patches.armbian/0033-usb-xhci-mtk-halt-xHCI-controller-on-shutdown.patch",
-     "files": [
-      "drivers/usb/host/xhci-mtk.c"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] usb: xhci-mtk: halt xHCI controller on shutdown"
-    },
-    {
-     "file": "patches.armbian/0035-usb-xhci-mtk-resume-the-controller-before-shutdown.patch",
-     "files": [
-      "drivers/usb/host/xhci-mtk.c"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH 35/41] usb: xhci-mtk: resume the controller before shutdown"
-    },
-    {
-     "file": "patches.armbian/0036-net-ethernet-mtk_eth_soc-free-the-LRO-slot-of-a-repl.patch",
-     "files": [
-      "drivers/net/ethernet/mediatek/mtk_eth_soc.c"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH 36/41] net: ethernet: mtk_eth_soc: free the LRO slot of a replaced rule"
-    },
-    {
-     "file": "patches.armbian/0037-net-phylink-track-the-PCS-list-owner.patch",
-     "files": [
-      "drivers/net/phy/phylink.c",
-      "include/linux/phylink.h"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH 37/41] net: phylink: track the PCS list owner"
-    },
-    {
-     "file": "patches.armbian/0038-net-phylink-unregister-the-PCS-notifier-on-destroy.patch",
-     "files": [
-      "drivers/net/pcs/pcs.c",
-      "drivers/net/phy/phylink.c",
-      "include/linux/pcs/pcs.h"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH 38/41] net: phylink: unregister the PCS notifier on destroy"
-    },
-    {
-     "file": "patches.armbian/0039-net-pcs-use-IS_REACHABLE-for-the-fwnode-PCS-stubs.patch",
-     "files": [
-      "include/linux/pcs/pcs.h"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH 39/41] net: pcs: use IS_REACHABLE() for the fwnode PCS stubs"
-    },
-    {
-     "file": "patches.armbian/0040-net-pcs-mtk-lynxi-return-NULL-from-mtk_pcs_lynxi_cre.patch",
-     "files": [
-      "drivers/net/pcs/pcs-mtk-lynxi.c"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH 40/41] net: pcs: mtk-lynxi: return NULL from mtk_pcs_lynxi_create() on failure"
-    },
-    {
-     "file": "patches.armbian/0041-net-ethernet-mtk_eth_soc-do-not-save-uninitialized-T.patch",
-     "files": [
-      "drivers/net/ethernet/mediatek/mtk_eth_soc.c"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH 41/41] net: ethernet: mtk_eth_soc: do not save uninitialized TDMA state"
-    },
-    {
-     "file": "patches.bpi/0002-net-ethernet-mtk_eth_soc-Add-register-definitions-fo.patch",
-     "files": [
-      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
-      "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
-     ],
-     "status": {
-      "date": "2025-11-08",
-      "latest": {
-       "date": "2026-05-09",
-       "id": 1092105,
-       "url": "https://patchwork.kernel.org/series/1092105/",
-       "version": 8
-      },
-      "match": "content",
-      "now": {
-       "date": "2026-05-09",
-       "match": "same",
-       "name": "net: ethernet: mtk_eth_soc: Add register definitions for RSS and LRO",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20260509190938.169290-2-linux@fw-web.de",
-       "version": 8
-      },
-      "series": "Add RSS and LRO support",
-      "state": "new",
-      "subject": "net: ethernet: mtk_eth_soc: Add register definitions for RSS and LRO",
-      "url": "https://lore.kernel.org/r/20251108113926.102054-2-linux@fw-web.de",
-      "version": 1,
-      "versions": [
-       1,
-       2,
-       3,
-       4,
-       5,
-       6,
-       7,
-       8
-      ],
-      "where": "list"
-     },
-     "subject": "[PATCH] net: ethernet: mtk_eth_soc: Add register definitions for RSS and LRO"
-    },
-    {
-     "file": "patches.bpi/0003-net-ethernet-mtk_eth_soc-Add-RSS-support.patch",
-     "files": [
-      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
-      "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
-     ],
-     "status": {
-      "date": "2026-05-09",
-      "latest": {
-       "date": "2026-05-09",
-       "id": 1092105,
-       "url": "https://patchwork.kernel.org/series/1092105/",
-       "version": 8
-      },
-      "match": "subject",
-      "now": {
-       "date": "2026-05-09",
-       "match": "same",
-       "name": "net: ethernet: mtk_eth_soc: Add RSS support",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20260509190938.169290-3-linux@fw-web.de",
-       "version": 8
-      },
-      "series": "Add RSS and LRO support",
-      "state": "new",
-      "subject": "net: ethernet: mtk_eth_soc: Add RSS support",
-      "url": "https://lore.kernel.org/r/20260509190938.169290-3-linux@fw-web.de",
-      "version": 8,
-      "versions": [
-       8
-      ],
-      "where": "list"
-     },
-     "subject": "[PATCH] net: ethernet: mtk_eth_soc: Add RSS support"
-    },
-    {
-     "file": "patches.bpi/0004-net-ethernet-mtk_eth_soc-Fix-immutable-string-IRQ-se.patch",
-     "files": [
-      "drivers/net/ethernet/mediatek/mtk_eth_soc.c"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] net: ethernet: mtk_eth_soc: Fix immutable string IRQ setup"
-    },
-    {
-     "file": "patches.bpi/0005-net-ethernet-mtk_eth_soc-Add-LRO-support.patch",
-     "files": [
-      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
-      "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
-     ],
-     "status": {
-      "date": "2026-05-09",
-      "latest": {
-       "date": "2026-05-09",
-       "id": 1092105,
-       "url": "https://patchwork.kernel.org/series/1092105/",
-       "version": 8
-      },
-      "match": "subject",
-      "now": {
-       "date": "2026-05-09",
-       "match": "same",
-       "name": "net: ethernet: mtk_eth_soc: Add LRO support",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20260509190938.169290-4-linux@fw-web.de",
-       "version": 8
-      },
-      "series": "Add RSS and LRO support",
-      "state": "new",
-      "subject": "net: ethernet: mtk_eth_soc: Add LRO support",
-      "url": "https://lore.kernel.org/r/20260509190938.169290-4-linux@fw-web.de",
-      "version": 8,
-      "versions": [
-       8
-      ],
-      "where": "list"
-     },
-     "subject": "[PATCH] net: ethernet: mtk_eth_soc: Add LRO support"
-    },
-    {
-     "file": "patches.bpi/0006-net-ethernet-mtk_eth_soc-add-paths-and-SerDes-modes-.patch",
-     "files": [
-      "drivers/net/ethernet/mediatek/mtk_eth_path.c",
-      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
-      "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
-     ],
-     "status": {
-      "date": "2023-12-12",
-      "latest": {
-       "date": "2023-12-12",
-       "id": 809040,
-       "url": "https://patchwork.kernel.org/series/809040/",
-       "version": 3
-      },
-      "match": "subject",
-      "now": {
-       "date": "2023-12-12",
-       "match": "same",
-       "name": "net: ethernet: mtk_eth_soc: add paths and SerDes modes for MT7988",
-       "state": "superseded",
-       "url": "https://lore.kernel.org/r/f8a62fcccacfd1f94d4ef84a104095d352bf252c.1702352117.git.daniel@makrotopia.org",
-       "version": 3
-      },
-      "series": "Add support for 10G Ethernet SerDes on MT7988",
-      "state": "superseded",
-      "subject": "net: ethernet: mtk_eth_soc: add paths and SerDes modes for MT7988",
-      "url": "https://lore.kernel.org/r/f8a62fcccacfd1f94d4ef84a104095d352bf252c.1702352117.git.daniel@makrotopia.org",
-      "version": 3,
-      "versions": [
-       3
-      ],
-      "where": "list"
-     },
-     "subject": "[PATCH] net: ethernet: mtk_eth_soc: add paths and SerDes modes for MT7988"
-    },
-    {
-     "file": "patches.bpi/0007-net-phylink-keep-and-use-MAC-supported_interfaces-in.patch",
-     "files": [
-      "drivers/net/phy/phylink.c"
-     ],
-     "status": {
-      "date": "2026-12-22",
-      "latest": {
-       "date": "2026-12-22",
-       "id": 1251443,
-       "url": "https://patchwork.kernel.org/series/1251443/",
-       "version": 27
-      },
-      "match": "subject",
-      "now": {
-       "date": "2026-12-22",
-       "match": "same",
-       "name": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-2-b8ad23a7bcc1@gmail.com",
-       "version": 27
-      },
-      "series": "net: pcs: Introduce support for fwnode PCS",
-      "state": "new",
-      "subject": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
-      "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-2-b8ad23a7bcc1@gmail.com",
-      "version": 27,
-      "versions": [
-       27
-      ],
-      "where": "list"
-     },
-     "subject": "[PATCH] net: phylink: keep and use MAC supported_interfaces in phylink struct"
-    },
-    {
-     "file": "patches.bpi/0008-net-phylink-introduce-internal-phylink-PCS-handling.patch",
-     "files": [
-      "drivers/net/phy/phylink.c",
-      "include/linux/phylink.h"
-     ],
-     "status": {
-      "date": "2026-12-22",
-      "latest": {
-       "date": "2026-12-22",
-       "id": 1251443,
-       "url": "https://patchwork.kernel.org/series/1251443/",
-       "version": 27
-      },
-      "match": "subject",
-      "now": {
-       "date": "2026-12-22",
-       "match": "same",
-       "name": "net: phylink: introduce internal phylink PCS handling",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-3-b8ad23a7bcc1@gmail.com",
-       "version": 27
-      },
-      "series": "net: pcs: Introduce support for fwnode PCS",
-      "state": "new",
-      "subject": "net: phylink: introduce internal phylink PCS handling",
-      "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-3-b8ad23a7bcc1@gmail.com",
-      "version": 27,
-      "versions": [
-       27
-      ],
-      "where": "list"
-     },
-     "subject": "[PATCH] net: phylink: introduce internal phylink PCS handling"
-    },
-    {
-     "file": "patches.bpi/0009-net-phylink-add-phylink_release_pcs-to-externally-re.patch",
-     "files": [
-      "drivers/net/phy/phylink.c",
-      "include/linux/phylink.h"
-     ],
-     "status": {
-      "date": "2026-07-30",
-      "latest": {
-       "date": "2026-12-22",
-       "id": 1251443,
-       "url": "https://patchwork.kernel.org/series/1251443/",
-       "version": 27
-      },
-      "match": "subject",
-      "now": null,
-      "series": "net: pcs: Introduce support for fwnode PCS",
-      "state": "new",
-      "subject": "net: phylink: add phylink_release_pcs() to externally release a PCS",
-      "url": "https://lore.kernel.org/r/20260730102444.1967900-4-ansuelsmth@gmail.com",
-      "version": 10,
-      "versions": [
-       10
-      ],
-      "where": "list"
-     },
-     "subject": "[PATCH] net: phylink: add phylink_release_pcs() to externally release a PCS"
-    },
-    {
-     "file": "patches.bpi/0010-net-pcs-implement-Firmware-node-support-for-PCS-driv.patch",
-     "files": [
-      "drivers/net/pcs/Kconfig",
-      "drivers/net/pcs/Makefile",
-      "drivers/net/pcs/pcs.c",
-      "include/linux/pcs/pcs-provider.h",
-      "include/linux/pcs/pcs.h"
-     ],
-     "new": [
-      "drivers/net/pcs/pcs.c",
-      "include/linux/pcs/pcs-provider.h",
-      "include/linux/pcs/pcs.h"
-     ],
-     "status": {
-      "date": "2025-04-06",
-      "latest": {
-       "date": "2026-12-22",
-       "id": 1251443,
-       "url": "https://patchwork.kernel.org/series/1251443/",
-       "version": 27
-      },
-      "match": "content",
-      "now": {
-       "date": "2026-12-22",
-       "match": "subject",
-       "name": "net: pcs: implement Firmware node support for PCS driver",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-4-b8ad23a7bcc1@gmail.com",
-       "version": 27
-      },
-      "series": "net: pcs: Introduce support for fwnode PCS",
-      "state": "new",
-      "subject": "net: pcs: implement Firmware node support for PCS driver",
-      "url": "https://lore.kernel.org/r/20250406221423.9723-7-ansuelsmth@gmail.com",
-      "version": 2,
-      "versions": [
-       2
-      ],
-      "where": "list"
-     },
-     "subject": "[PATCH] net: pcs: implement Firmware node support for PCS driver"
-    },
-    {
-     "file": "patches.bpi/0011-net-phylink-support-late-PCS-provider-attach.patch",
-     "files": [
-      "drivers/net/pcs/pcs.c",
-      "drivers/net/phy/phylink.c",
-      "include/linux/pcs/pcs.h"
-     ],
-     "status": {
-      "date": "2025-04-06",
-      "latest": {
-       "date": "2026-12-22",
-       "id": 1251443,
-       "url": "https://patchwork.kernel.org/series/1251443/",
-       "version": 27
-      },
-      "match": "content",
-      "now": {
-       "date": "2026-12-22",
-       "match": "subject",
-       "name": "net: phylink: support late PCS provider attach",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-9-b8ad23a7bcc1@gmail.com",
-       "version": 27
-      },
-      "series": "net: pcs: Introduce support for fwnode PCS",
-      "state": "new",
-      "subject": "net: phylink: support late PCS provider attach",
-      "url": "https://lore.kernel.org/r/20250406221423.9723-8-ansuelsmth@gmail.com",
-      "version": 2,
-      "versions": [
-       2
-      ],
-      "where": "list"
-     },
-     "subject": "[PATCH] net: phylink: support late PCS provider attach"
-    },
-    {
-     "file": "patches.bpi/0012-net-pcs-airoha-add-PCS-driver-for-Airoha-SoC.patch",
-     "files": [
-      "drivers/net/pcs/Kconfig",
-      "drivers/net/pcs/Makefile",
-      "drivers/net/pcs/pcs-airoha.c",
-      "include/linux/pcs/pcs-airoha.h"
-     ],
-     "new": [
-      "drivers/net/pcs/pcs-airoha.c",
-      "include/linux/pcs/pcs-airoha.h"
-     ],
-     "status": {
-      "date": "2025-04-06",
-      "latest": {
-       "date": "2026-12-22",
-       "id": 1251443,
-       "url": "https://patchwork.kernel.org/series/1251443/",
-       "version": 27
-      },
-      "match": "content",
-      "now": {
-       "date": "2026-12-22",
-       "match": "files",
-       "name": "net: pcs: implement Firmware node support for PCS driver",
-       "state": "new",
-       "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-4-b8ad23a7bcc1@gmail.com",
-       "version": 27
-      },
-      "series": "net: pcs: Introduce support for fwnode PCS",
-      "state": "new",
-      "subject": "net: pcs: airoha: add PCS driver for Airoha SoC",
-      "url": "https://lore.kernel.org/r/20250406221423.9723-10-ansuelsmth@gmail.com",
-      "version": 2,
-      "versions": [
-       2
-      ],
-      "where": "list"
-     },
-     "subject": "[PATCH] net: pcs: airoha: add PCS driver for Airoha SoC"
-    },
-    {
-     "file": "patches.bpi/0013-net-pcs-pcs-mtk-lynxi-add-platform-driver-for-MT7988.patch",
-     "files": [
-      "drivers/net/pcs/pcs-mtk-lynxi.c"
-     ],
-     "status": {
-      "date": "2023-12-12",
-      "latest": {
-       "date": "2023-12-12",
-       "id": 809040,
-       "url": "https://patchwork.kernel.org/series/809040/",
-       "version": 3
-      },
-      "match": "subject",
-      "now": {
-       "date": "2023-12-12",
-       "match": "same",
-       "name": "net: pcs: pcs-mtk-lynxi: add platform driver for MT7988",
-       "state": "superseded",
-       "url": "https://lore.kernel.org/r/8aa905080bdb6760875d62cb3b2b41258837f80e.1702352117.git.daniel@makrotopia.org",
-       "version": 3
-      },
-      "series": "Add support for 10G Ethernet SerDes on MT7988",
-      "state": "superseded",
-      "subject": "net: pcs: pcs-mtk-lynxi: add platform driver for MT7988",
-      "url": "https://lore.kernel.org/r/8aa905080bdb6760875d62cb3b2b41258837f80e.1702352117.git.daniel@makrotopia.org",
-      "version": 3,
-      "versions": [
-       3
-      ],
-      "where": "list"
-     },
-     "subject": "[PATCH] net: pcs: pcs-mtk-lynxi: add platform driver for MT7988"
-    },
-    {
-     "file": "patches.bpi/0014-net-pcs-add-driver-for-MediaTek-USXGMII-PCS.patch",
-     "files": [
-      "MAINTAINERS",
-      "drivers/net/pcs/Kconfig",
-      "drivers/net/pcs/Makefile",
-      "drivers/net/pcs/pcs-mtk-usxgmii.c"
-     ],
-     "new": [
-      "drivers/net/pcs/pcs-mtk-usxgmii.c"
-     ],
-     "status": {
-      "date": "2023-12-12",
-      "latest": {
-       "date": "2023-12-12",
-       "id": 809040,
-       "url": "https://patchwork.kernel.org/series/809040/",
-       "version": 3
-      },
-      "match": "subject",
-      "now": {
-       "date": "2023-12-12",
-       "match": "same",
-       "name": "net: pcs: add driver for MediaTek USXGMII PCS",
-       "state": "superseded",
-       "url": "https://lore.kernel.org/r/07845ec900ba41ff992875dce12c622277592c32.1702352117.git.daniel@makrotopia.org",
-       "version": 3
-      },
-      "series": "Add support for 10G Ethernet SerDes on MT7988",
-      "state": "superseded",
-      "subject": "net: pcs: add driver for MediaTek USXGMII PCS",
-      "url": "https://lore.kernel.org/r/07845ec900ba41ff992875dce12c622277592c32.1702352117.git.daniel@makrotopia.org",
-      "version": 3,
-      "versions": [
-       3
-      ],
-      "where": "list"
-     },
-     "subject": "[PATCH] net: pcs: add driver for MediaTek USXGMII PCS"
-    },
-    {
-     "file": "patches.bpi/0015-net-ethernet-mtk_eth_soc-add-more-DMA-monitor-for-MT.patch",
-     "files": [
-      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
-      "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] net: ethernet: mtk_eth_soc: add more DMA monitor for MT7988"
-    },
-    {
-     "file": "patches.bpi/0016-net-pcs-try-to-fix-unmet-depency.patch",
-     "files": [
-      "drivers/net/pcs/Kconfig"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] net: pcs: try to fix unmet depency"
-    },
-    {
-     "file": "patches.bpi/0017-net-sfp-Fixup-for-OEM-SFP-2.5G-T-R-RM-module.patch",
-     "files": [
-      "drivers/net/phy/sfp.c"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] net: sfp: Fixup for OEM SFP-2.5G-T(-R-RM) module"
-    },
-    {
-     "file": "patches.bpi/0018-net-phy-ensure-inband-is-not-none-for-10GBASE-R.patch",
-     "files": [
-      "drivers/net/phy/phylink.c"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] net: phy: ensure inband is not none for 10GBASE-R"
-    },
-    {
-     "file": "patches.bpi/0024-wifi-mt76-mt7996-Use-tx_power-from-default-fw-if-EEP.patch",
-     "files": [
-      "drivers/net/wireless/mediatek/mt76/mt7996/eeprom.c"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] wifi: mt76: mt7996: Use tx_power from default fw if EEPROM contains 0s"
-    },
-    {
-     "file": "patches.bpi/0025-i2c-muxes-pca954x-select-generic-reset-controller.patch",
-     "files": [
-      "drivers/i2c/muxes/Kconfig"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] i2c: muxes: pca954x: select generic reset controller"
-    },
-    {
-     "file": "patches.bpi/0026-net-pcs-mtk_lynxi-support-fwnode_pcs-as-module.patch",
-     "files": [
-      "drivers/net/pcs/pcs-mtk-lynxi.c"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] net: pcs: mtk_lynxi: support fwnode_pcs as module"
-    },
-    {
-     "file": "patches.bpi/0027-net-pcs-mtk-lynxi-fix-link-flapping.patch",
-     "files": [
-      "drivers/net/pcs/pcs-mtk-lynxi.c"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261229",
-      "where": "next"
-     },
-     "subject": "[PATCH] net: pcs: mtk-lynxi: fix link-flapping"
-    },
-    {
-     "file": "patches.bpi/0028-net-pcs-mtk-usxgmii-fix-usxgmii-link-flapping-the-mt.patch",
-     "files": [
-      "drivers/net/pcs/pcs-mtk-usxgmii.c"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] net: pcs: mtk-usxgmii: fix usxgmii link flapping the mtk way"
-    }
-   ],
-   "vendor": "mediatek"
-  },
-  "archive/filogic-7.2": {
-   "branches": [
-    "edge"
-   ],
-   "families": [
-    "filogic"
-   ],
-   "kernel": "7.2",
+   "kernel": "7.3",
    "patches": [
     {
      "file": "general-fortify-disable-colored-diagnostics-in-test_fortify.patch",
@@ -737,6 +90,46 @@
       "where": "none"
      },
      "subject": "[PATCH] usb: xhci-mtk: halt xHCI controller on shutdown"
+    },
+    {
+     "file": "patches.armbian/0048-usb-xhci-mtk-resume-the-controller-before-shutdown.patch",
+     "files": [
+      "drivers/usb/host/xhci-mtk.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] usb: xhci-mtk: resume the controller before shutdown"
+    },
+    {
+     "file": "patches.armbian/0049-net-ethernet-mtk_eth_soc-free-the-LRO-slot-of-a-repl.patch",
+     "files": [
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] net: ethernet: mtk_eth_soc: free the LRO slot of a replaced rule"
+    },
+    {
+     "file": "patches.armbian/0050-net-ethernet-mtk_eth_soc-do-not-save-uninitialized-T.patch",
+     "files": [
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] net: ethernet: mtk_eth_soc: do not save uninitialized TDMA state"
+    },
+    {
+     "file": "patches.armbian/0051-net-mediatek-check-the-DMA-rings-in-the-ring-proc-fi.patch",
+     "files": [
+      "drivers/net/ethernet/mediatek/mtk_eth_dbg.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] net: mediatek: check the DMA rings in the ring proc files"
     },
     {
      "file": "patches.bpi/0001-net-ethernet-mtk_eth_soc-Add-register-definitions-fo.patch",
@@ -829,7 +222,7 @@
        "url": "https://patchwork.kernel.org/series/1092105/",
        "version": 8
       },
-      "match": "content",
+      "match": "subject",
       "now": {
        "date": "2026-05-09",
        "match": "same",
@@ -1323,6 +716,788 @@
       "where": "none"
      },
      "subject": "[PATCH] net: pcs: mtk-usxgmii: fix usxgmii link flapping the mtk way"
+    },
+    {
+     "file": "patches.bpi/0052-net-sfp-Fixup-for-OEM-SFP-2.5G-T-R-RM-module.patch",
+     "files": [
+      "drivers/net/phy/sfp.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] net: sfp: Fixup for OEM SFP-2.5G-T(-R-RM) module"
+    },
+    {
+     "file": "patches.bpi/0054-wifi-mt76-mt7996-Use-tx_power-from-default-fw-if-EEP.patch",
+     "files": [
+      "drivers/net/wireless/mediatek/mt76/mt7996/eeprom.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] wifi: mt76: mt7996: Use tx_power from default fw if EEPROM contains 0s"
+    },
+    {
+     "file": "patches.bpi/0055-net-pcs-mtk-lynxi-fix-link-flapping.patch",
+     "files": [
+      "drivers/net/pcs/pcs-mtk-lynxi.c"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261229",
+      "where": "next"
+     },
+     "subject": "[PATCH] net: pcs: mtk-lynxi: fix link-flapping"
+    }
+   ],
+   "vendor": "mediatek"
+  },
+  "archive/filogic-7.4": {
+   "branches": [
+    "edge"
+   ],
+   "families": [
+    "filogic"
+   ],
+   "kernel": "7.4",
+   "patches": [
+    {
+     "file": "general-fortify-disable-colored-diagnostics-in-test_fortify.patch",
+     "files": [
+      "lib/test_fortify/test_fortify.sh"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "fortify: Disable colored diagnostics in test_fortify.sh"
+    },
+    {
+     "file": "patches.armbian/0036-block-add-support-for-notifications.patch",
+     "files": [
+      "block/Kconfig",
+      "block/Makefile",
+      "block/blk-notify.c",
+      "include/linux/blkdev.h"
+     ],
+     "new": [
+      "block/blk-notify.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] block: add support for notifications"
+    },
+    {
+     "file": "patches.armbian/0037-block-add-genhd-nvmem-flag.patch",
+     "files": [
+      "include/linux/blkdev.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] block: add new genhd flag GENHD_FL_NVMEM"
+    },
+    {
+     "file": "patches.armbian/0038-nvmem-add-block-provider.patch",
+     "files": [
+      "drivers/nvmem/Kconfig",
+      "drivers/nvmem/Makefile",
+      "drivers/nvmem/block.c"
+     ],
+     "new": [
+      "drivers/nvmem/block.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] nvmem: implement block NVMEM provider"
+    },
+    {
+     "file": "patches.armbian/0039-mmc-block-enable-nvmem-provider.patch",
+     "files": [
+      "drivers/mmc/core/block.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] mmc: block: enable NVMEM providers for legacy DT nodes"
+    },
+    {
+     "file": "patches.armbian/0040-net-pcs-mtk-lynxi-cache-link-advertisement.patch",
+     "files": [
+      "drivers/net/pcs/pcs-mtk-lynxi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] net: pcs: mtk-lynxi: cache link advertisement"
+    },
+    {
+     "file": "patches.armbian/0041-usb-xhci-mtk-quiesce-controller-on-shutdown.patch",
+     "files": [
+      "drivers/usb/host/xhci-mtk.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] usb: xhci-mtk: halt xHCI controller on shutdown"
+    },
+    {
+     "file": "patches.armbian/0048-usb-xhci-mtk-resume-the-controller-before-shutdown.patch",
+     "files": [
+      "drivers/usb/host/xhci-mtk.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] usb: xhci-mtk: resume the controller before shutdown"
+    },
+    {
+     "file": "patches.armbian/0049-net-ethernet-mtk_eth_soc-free-the-LRO-slot-of-a-repl.patch",
+     "files": [
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] net: ethernet: mtk_eth_soc: free the LRO slot of a replaced rule"
+    },
+    {
+     "file": "patches.armbian/0050-net-ethernet-mtk_eth_soc-do-not-save-uninitialized-T.patch",
+     "files": [
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] net: ethernet: mtk_eth_soc: do not save uninitialized TDMA state"
+    },
+    {
+     "file": "patches.armbian/0051-net-mediatek-check-the-DMA-rings-in-the-ring-proc-fi.patch",
+     "files": [
+      "drivers/net/ethernet/mediatek/mtk_eth_dbg.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] net: mediatek: check the DMA rings in the ring proc files"
+    },
+    {
+     "file": "patches.bpi/0001-net-ethernet-mtk_eth_soc-Add-register-definitions-fo.patch",
+     "files": [
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
+     ],
+     "status": {
+      "date": "2025-11-08",
+      "latest": {
+       "date": "2026-05-09",
+       "id": 1092105,
+       "url": "https://patchwork.kernel.org/series/1092105/",
+       "version": 8
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-09",
+       "match": "same",
+       "name": "net: ethernet: mtk_eth_soc: Add register definitions for RSS and LRO",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260509190938.169290-2-linux@fw-web.de",
+       "version": 8
+      },
+      "series": "Add RSS and LRO support",
+      "state": "new",
+      "subject": "net: ethernet: mtk_eth_soc: Add register definitions for RSS and LRO",
+      "url": "https://lore.kernel.org/r/20251108113926.102054-2-linux@fw-web.de",
+      "version": 1,
+      "versions": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] net: ethernet: mtk_eth_soc: Add register definitions for RSS and LRO"
+    },
+    {
+     "file": "patches.bpi/0002-net-ethernet-mtk_eth_soc-Add-RSS-support.patch",
+     "files": [
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
+     ],
+     "status": {
+      "date": "2026-05-09",
+      "latest": {
+       "date": "2026-05-09",
+       "id": 1092105,
+       "url": "https://patchwork.kernel.org/series/1092105/",
+       "version": 8
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-05-09",
+       "match": "same",
+       "name": "net: ethernet: mtk_eth_soc: Add RSS support",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260509190938.169290-3-linux@fw-web.de",
+       "version": 8
+      },
+      "series": "Add RSS and LRO support",
+      "state": "new",
+      "subject": "net: ethernet: mtk_eth_soc: Add RSS support",
+      "url": "https://lore.kernel.org/r/20260509190938.169290-3-linux@fw-web.de",
+      "version": 8,
+      "versions": [
+       8
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] net: ethernet: mtk_eth_soc: Add RSS support"
+    },
+    {
+     "file": "patches.bpi/0003-net-ethernet-mtk_eth_soc-Add-LRO-support.patch",
+     "files": [
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
+     ],
+     "status": {
+      "date": "2026-05-09",
+      "latest": {
+       "date": "2026-05-09",
+       "id": 1092105,
+       "url": "https://patchwork.kernel.org/series/1092105/",
+       "version": 8
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-05-09",
+       "match": "same",
+       "name": "net: ethernet: mtk_eth_soc: Add LRO support",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260509190938.169290-4-linux@fw-web.de",
+       "version": 8
+      },
+      "series": "Add RSS and LRO support",
+      "state": "new",
+      "subject": "net: ethernet: mtk_eth_soc: Add LRO support",
+      "url": "https://lore.kernel.org/r/20260509190938.169290-4-linux@fw-web.de",
+      "version": 8,
+      "versions": [
+       8
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] net: ethernet: mtk_eth_soc: Add LRO support"
+    },
+    {
+     "file": "patches.bpi/0004-net-phylink-keep-and-use-MAC-supported_interfaces-in.patch",
+     "files": [
+      "drivers/net/phy/phylink.c"
+     ],
+     "status": {
+      "date": "2026-12-22",
+      "latest": {
+       "date": "2026-12-22",
+       "id": 1251443,
+       "url": "https://patchwork.kernel.org/series/1251443/",
+       "version": 27
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-12-22",
+       "match": "same",
+       "name": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-2-b8ad23a7bcc1@gmail.com",
+       "version": 27
+      },
+      "series": "net: pcs: Introduce support for fwnode PCS",
+      "state": "new",
+      "subject": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
+      "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-2-b8ad23a7bcc1@gmail.com",
+      "version": 27,
+      "versions": [
+       27
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] net: phylink: keep and use MAC supported_interfaces in phylink struct"
+    },
+    {
+     "file": "patches.bpi/0005-net-phylink-introduce-internal-phylink-PCS-handling.patch",
+     "files": [
+      "drivers/net/phy/phylink.c",
+      "include/linux/phylink.h"
+     ],
+     "status": {
+      "date": "2026-12-22",
+      "latest": {
+       "date": "2026-12-22",
+       "id": 1251443,
+       "url": "https://patchwork.kernel.org/series/1251443/",
+       "version": 27
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-12-22",
+       "match": "same",
+       "name": "net: phylink: introduce internal phylink PCS handling",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-3-b8ad23a7bcc1@gmail.com",
+       "version": 27
+      },
+      "series": "net: pcs: Introduce support for fwnode PCS",
+      "state": "new",
+      "subject": "net: phylink: introduce internal phylink PCS handling",
+      "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-3-b8ad23a7bcc1@gmail.com",
+      "version": 27,
+      "versions": [
+       27
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] net: phylink: introduce internal phylink PCS handling"
+    },
+    {
+     "file": "patches.bpi/0006-net-phylink-add-phylink_release_pcs-to-externally-re.patch",
+     "files": [
+      "drivers/net/phy/phylink.c",
+      "include/linux/phylink.h"
+     ],
+     "status": {
+      "date": "2026-07-30",
+      "latest": {
+       "date": "2026-12-22",
+       "id": 1251443,
+       "url": "https://patchwork.kernel.org/series/1251443/",
+       "version": 27
+      },
+      "match": "subject",
+      "now": null,
+      "series": "net: pcs: Introduce support for fwnode PCS",
+      "state": "new",
+      "subject": "net: phylink: add phylink_release_pcs() to externally release a PCS",
+      "url": "https://lore.kernel.org/r/20260730102444.1967900-4-ansuelsmth@gmail.com",
+      "version": 10,
+      "versions": [
+       10
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] net: phylink: add phylink_release_pcs() to externally release a PCS"
+    },
+    {
+     "file": "patches.bpi/0007-net-pcs-implement-Firmware-node-support-for-PCS-driv.patch",
+     "files": [
+      "drivers/net/pcs/Kconfig",
+      "drivers/net/pcs/Makefile",
+      "drivers/net/pcs/pcs.c",
+      "include/linux/pcs/pcs-provider.h",
+      "include/linux/pcs/pcs.h"
+     ],
+     "new": [
+      "drivers/net/pcs/pcs.c",
+      "include/linux/pcs/pcs-provider.h",
+      "include/linux/pcs/pcs.h"
+     ],
+     "status": {
+      "date": "2026-12-22",
+      "latest": {
+       "date": "2026-12-22",
+       "id": 1251443,
+       "url": "https://patchwork.kernel.org/series/1251443/",
+       "version": 27
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-12-22",
+       "match": "same",
+       "name": "net: pcs: implement Firmware node support for PCS driver",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-4-b8ad23a7bcc1@gmail.com",
+       "version": 27
+      },
+      "series": "net: pcs: Introduce support for fwnode PCS",
+      "state": "new",
+      "subject": "net: pcs: implement Firmware node support for PCS driver",
+      "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-4-b8ad23a7bcc1@gmail.com",
+      "version": 27,
+      "versions": [
+       27
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] net: pcs: implement Firmware node support for PCS driver"
+    },
+    {
+     "file": "patches.bpi/0008-net-phylink-support-late-PCS-provider-attach.patch",
+     "files": [
+      "drivers/net/pcs/pcs.c",
+      "drivers/net/phy/phylink.c",
+      "include/linux/pcs/pcs.h"
+     ],
+     "status": {
+      "date": "2026-12-22",
+      "latest": {
+       "date": "2026-12-22",
+       "id": 1251443,
+       "url": "https://patchwork.kernel.org/series/1251443/",
+       "version": 27
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-12-22",
+       "match": "same",
+       "name": "net: phylink: support late PCS provider attach",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-9-b8ad23a7bcc1@gmail.com",
+       "version": 27
+      },
+      "series": "net: pcs: Introduce support for fwnode PCS",
+      "state": "new",
+      "subject": "net: phylink: support late PCS provider attach",
+      "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-9-b8ad23a7bcc1@gmail.com",
+      "version": 27,
+      "versions": [
+       27
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] net: phylink: support late PCS provider attach"
+    },
+    {
+     "file": "patches.bpi/0010-net-phylink-add-.pcs_link_down-PCS-OP.patch",
+     "files": [
+      "drivers/net/phy/phylink.c",
+      "include/linux/phylink.h"
+     ],
+     "status": {
+      "date": "2025-05-10",
+      "latest": {
+       "date": "2026-12-22",
+       "id": 1251443,
+       "url": "https://patchwork.kernel.org/series/1251443/",
+       "version": 27
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-22",
+       "match": "subject",
+       "name": "net: phylink: add .pcs_link_down PCS OP",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-12-b8ad23a7bcc1@gmail.com",
+       "version": 27
+      },
+      "series": "net: pcs: Introduce support for fwnode PCS",
+      "state": "new",
+      "subject": "net: phylink: add .pcs_link_down PCS OP",
+      "url": "https://lore.kernel.org/r/20250510102348.14134-9-ansuelsmth@gmail.com",
+      "version": 3,
+      "versions": [
+       3,
+       4,
+       5,
+       6
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] net: phylink: add .pcs_link_down PCS OP"
+    },
+    {
+     "file": "patches.bpi/0011-net-pcs-airoha-add-PCS-driver-for-Airoha-SoC.patch",
+     "files": [
+      "drivers/net/pcs/Kconfig",
+      "drivers/net/pcs/Makefile",
+      "drivers/net/pcs/pcs-airoha.c"
+     ],
+     "new": [
+      "drivers/net/pcs/pcs-airoha.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] net: pcs: airoha: add PCS driver for Airoha SoC"
+    },
+    {
+     "file": "patches.bpi/0013-net-pcs-pcs-mtk-lynxi-add-platform-driver-for-MT7988.patch",
+     "files": [
+      "drivers/net/pcs/pcs-mtk-lynxi.c"
+     ],
+     "status": {
+      "date": "2023-12-12",
+      "latest": {
+       "date": "2023-12-12",
+       "id": 809040,
+       "url": "https://patchwork.kernel.org/series/809040/",
+       "version": 3
+      },
+      "match": "subject",
+      "now": {
+       "date": "2023-12-12",
+       "match": "same",
+       "name": "net: pcs: pcs-mtk-lynxi: add platform driver for MT7988",
+       "state": "superseded",
+       "url": "https://lore.kernel.org/r/8aa905080bdb6760875d62cb3b2b41258837f80e.1702352117.git.daniel@makrotopia.org",
+       "version": 3
+      },
+      "series": "Add support for 10G Ethernet SerDes on MT7988",
+      "state": "superseded",
+      "subject": "net: pcs: pcs-mtk-lynxi: add platform driver for MT7988",
+      "url": "https://lore.kernel.org/r/8aa905080bdb6760875d62cb3b2b41258837f80e.1702352117.git.daniel@makrotopia.org",
+      "version": 3,
+      "versions": [
+       3
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] net: pcs: pcs-mtk-lynxi: add platform driver for MT7988"
+    },
+    {
+     "file": "patches.bpi/0015-net-pcs-add-driver-for-MediaTek-USXGMII-PCS.patch",
+     "files": [
+      "MAINTAINERS",
+      "drivers/net/pcs/Kconfig",
+      "drivers/net/pcs/Kconfig.orig",
+      "drivers/net/pcs/Makefile",
+      "drivers/net/pcs/pcs-mtk-usxgmii.c"
+     ],
+     "new": [
+      "drivers/net/pcs/Kconfig.orig",
+      "drivers/net/pcs/pcs-mtk-usxgmii.c"
+     ],
+     "status": {
+      "date": "2023-12-12",
+      "latest": {
+       "date": "2023-12-12",
+       "id": 809040,
+       "url": "https://patchwork.kernel.org/series/809040/",
+       "version": 3
+      },
+      "match": "subject",
+      "now": {
+       "date": "2023-12-12",
+       "match": "same",
+       "name": "net: pcs: add driver for MediaTek USXGMII PCS",
+       "state": "superseded",
+       "url": "https://lore.kernel.org/r/07845ec900ba41ff992875dce12c622277592c32.1702352117.git.daniel@makrotopia.org",
+       "version": 3
+      },
+      "series": "Add support for 10G Ethernet SerDes on MT7988",
+      "state": "superseded",
+      "subject": "net: pcs: add driver for MediaTek USXGMII PCS",
+      "url": "https://lore.kernel.org/r/07845ec900ba41ff992875dce12c622277592c32.1702352117.git.daniel@makrotopia.org",
+      "version": 3,
+      "versions": [
+       3
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] net: pcs: add driver for MediaTek USXGMII PCS"
+    },
+    {
+     "file": "patches.bpi/0016-net-ethernet-mtk_eth_soc-add-more-DMA-monitor-for-MT.patch",
+     "files": [
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] net: ethernet: mtk_eth_soc: add more DMA monitor for MT7988"
+    },
+    {
+     "file": "patches.bpi/0017-net-ethernet-mtk_eth_soc-add-paths-and-SerDes-modes-.patch",
+     "files": [
+      "drivers/net/ethernet/mediatek/mtk_eth_path.c",
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
+     ],
+     "status": {
+      "date": "2023-12-12",
+      "latest": {
+       "date": "2023-12-12",
+       "id": 809040,
+       "url": "https://patchwork.kernel.org/series/809040/",
+       "version": 3
+      },
+      "match": "subject",
+      "now": {
+       "date": "2023-12-12",
+       "match": "same",
+       "name": "net: ethernet: mtk_eth_soc: add paths and SerDes modes for MT7988",
+       "state": "superseded",
+       "url": "https://lore.kernel.org/r/f8a62fcccacfd1f94d4ef84a104095d352bf252c.1702352117.git.daniel@makrotopia.org",
+       "version": 3
+      },
+      "series": "Add support for 10G Ethernet SerDes on MT7988",
+      "state": "superseded",
+      "subject": "net: ethernet: mtk_eth_soc: add paths and SerDes modes for MT7988",
+      "url": "https://lore.kernel.org/r/f8a62fcccacfd1f94d4ef84a104095d352bf252c.1702352117.git.daniel@makrotopia.org",
+      "version": 3,
+      "versions": [
+       3
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH] net: ethernet: mtk_eth_soc: add paths and SerDes modes for MT7988"
+    },
+    {
+     "file": "patches.bpi/0018-net-ethernet-move-desc-assignment-below-check-for-it.patch",
+     "files": [
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] net: ethernet: move desc assignment below check for its txd3"
+    },
+    {
+     "file": "patches.bpi/0022-arm-dts-mt7623-swap-mmc-and-put-uart2-first.patch",
+     "files": [
+      "arch/arm/boot/dts/mediatek/mt7623.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm: dts: mt7623: swap mmc and put uart2 first"
+    },
+    {
+     "file": "patches.bpi/0025-net-ethernet-mtk_eth_soc-support-forced-reset-contro.patch",
+     "files": [
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] net: ethernet: mtk_eth_soc: support forced reset control"
+    },
+    {
+     "file": "patches.bpi/0026-net-mediatek-add-proprietary-debugfs.patch",
+     "files": [
+      "drivers/net/ethernet/mediatek/Makefile",
+      "drivers/net/ethernet/mediatek/mtk_eth_dbg.c",
+      "drivers/net/ethernet/mediatek/mtk_eth_dbg.h",
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
+     ],
+     "new": [
+      "drivers/net/ethernet/mediatek/mtk_eth_dbg.c",
+      "drivers/net/ethernet/mediatek/mtk_eth_dbg.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] net: mediatek: add proprietary debugfs"
+    },
+    {
+     "file": "patches.bpi/0027-mtk_eth_dbg-fix-some-sparse-errors.patch",
+     "files": [
+      "drivers/net/ethernet/mediatek/mtk_eth_dbg.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] mtk_eth_dbg: fix some sparse errors"
+    },
+    {
+     "file": "patches.bpi/0028-enable-debugfs.patch",
+     "files": [
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] enable debugfs"
+    },
+    {
+     "file": "patches.bpi/0029-net-mediatek-mtk_eth_soc-add-RSS-capabilty-for-mt798.patch",
+     "files": [
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] net: mediatek: mtk_eth_soc: add RSS capabilty for mt798[16]"
+    },
+    {
+     "file": "patches.bpi/0030-net-mediatek-change-mt7986-from-RSS-to-LRO-only-1-po.patch",
+     "files": [
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
+      "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] net: mediatek change mt7986 from RSS to LRO (only 1 possible) - untested"
+    },
+    {
+     "file": "patches.bpi/0032-net-pcs-drop-downstream-Kconfig-backup.patch",
+     "files": [
+      "drivers/net/pcs/Kconfig.orig"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] net: pcs: drop downstream Kconfig backup"
+    },
+    {
+     "file": "patches.bpi/0042-net-phy-ensure-inband-is-not-none-for-10GBASE-R.patch",
+     "files": [
+      "drivers/net/phy/phylink.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] net: phy: ensure inband is not none for 10GBASE-R"
+    },
+    {
+     "file": "patches.bpi/0043-net-pcs-mtk-usxgmii-fix-usxgmii-link-flapping-the-mt.patch",
+     "files": [
+      "drivers/net/pcs/pcs-mtk-usxgmii.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] net: pcs: mtk-usxgmii: fix usxgmii link flapping the mtk way"
+    },
+    {
+     "file": "patches.bpi/0052-net-sfp-Fixup-for-OEM-SFP-2.5G-T-R-RM-module.patch",
+     "files": [
+      "drivers/net/phy/sfp.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] net: sfp: Fixup for OEM SFP-2.5G-T(-R-RM) module"
+    },
+    {
+     "file": "patches.bpi/0054-wifi-mt76-mt7996-Use-tx_power-from-default-fw-if-EEP.patch",
+     "files": [
+      "drivers/net/wireless/mediatek/mt76/mt7996/eeprom.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] wifi: mt76: mt7996: Use tx_power from default fw if EEPROM contains 0s"
+    },
+    {
+     "file": "patches.bpi/0055-net-pcs-mtk-lynxi-fix-link-flapping.patch",
+     "files": [
+      "drivers/net/pcs/pcs-mtk-lynxi.c"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261229",
+      "where": "next"
+     },
+     "subject": "[PATCH] net: pcs: mtk-lynxi: fix link-flapping"
     }
    ],
    "vendor": "mediatek"
@@ -1705,7 +1880,7 @@
   },
   "archive/meson-s4t7-7.3": {
    "branches": [
-    "edge"
+    "current"
    ],
    "families": [
     "meson-s4t7"
@@ -3577,6 +3752,1819 @@
       "where": "next"
      },
      "subject": "[PATCH 130/135] clk: meson: t7: don't mark sys_ampipe_nand as critical"
+    },
+    {
+     "file": "0131-clk-meson-t7-keep-the-Ethernet-pipeline-clock-on.patch",
+     "files": [
+      "drivers/clk/meson/t7-peripherals.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 131/135] clk: meson: t7: keep the Ethernet pipeline clock on"
+    },
+    {
+     "file": "0132-clk-meson-t7-keep-the-MMC-APB-clock-on.patch",
+     "files": [
+      "drivers/clk/meson/t7-peripherals.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 132/135] clk: meson: t7: keep the MMC APB clock on"
+    },
+    {
+     "file": "0134-mmc-meson-gx-add-the-S4-interface-3-tuning.patch",
+     "files": [
+      "drivers/mmc/host/meson-gx-mmc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 134/135] mmc: meson-gx: add the S4 interface 3 tuning"
+    },
+    {
+     "file": "0135-mmc-meson-gx-use-the-interface-3-tuning-on-T7.patch",
+     "files": [
+      "drivers/mmc/host/meson-gx-mmc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 135/135] mmc: meson-gx: use the interface 3 tuning on T7"
+    },
+    {
+     "file": "0140-clk-meson-s4-pll-add-the-CPU-clocks.patch",
+     "files": [
+      "drivers/clk/meson/Kconfig",
+      "drivers/clk/meson/s4-pll.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 196/210] clk: meson: s4-pll: add the CPU clocks"
+    },
+    {
+     "file": "0145-media-amlogic-vdec-add-the-module-device-table.patch",
+     "files": [
+      "drivers/media/platform/amlogic/vdec/aml_vdec_drv.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] media: amlogic: vdec: add the module device table"
+    },
+    {
+     "file": "0146-pmdomain-amlogic-t7-keep-the-USB-SDIO-and-eMMC-domai.patch",
+     "files": [
+      "drivers/pmdomain/amlogic/meson-secure-pwrc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] pmdomain: amlogic: t7: keep the USB, SDIO and eMMC domains on"
+    },
+    {
+     "file": "0147-net-stmmac-meson8b-reset-the-MAC-after-a-WoL-resume.patch",
+     "files": [
+      "drivers/net/ethernet/stmicro/stmmac/dwmac-meson8b.c",
+      "drivers/net/ethernet/stmicro/stmmac/stmmac_main.c",
+      "include/linux/stmmac.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] net: stmmac: meson8b: reset the MAC after a WoL resume"
+    },
+    {
+     "file": "general-fortify-disable-colored-diagnostics-in-test_fortify.patch",
+     "files": [
+      "lib/test_fortify/test_fortify.sh"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "fortify: Disable colored diagnostics in test_fortify.sh"
+    }
+   ],
+   "vendor": "amlogic"
+  },
+  "archive/meson-s4t7-7.4": {
+   "branches": [
+    "edge"
+   ],
+   "families": [
+    "meson-s4t7"
+   ],
+   "kernel": "7.4",
+   "patches": [
+    {
+     "file": "0033-rtc-hym8563-try-multiple-times-to-init-device.patch",
+     "files": [
+      "drivers/rtc/rtc-hym8563.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 33/91] rtc: hym8563: try multiple times to init device"
+    },
+    {
+     "file": "0036-ASoC-meson-g12a-toacodec-Add-S4-tocodec-driver.patch",
+     "files": [
+      "sound/soc/meson/g12a-toacodec.c"
+     ],
+     "status": {
+      "date": "2026-01-26",
+      "latest": {
+       "date": "2026-11-10",
+       "id": 1206604,
+       "url": "https://patchwork.kernel.org/series/1206604/",
+       "version": 8
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-10",
+       "match": "subject",
+       "name": "ASoC: meson: g12a-toacodec: Add S4 tocodec driver",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261110-audio_drvier-v8-3-1489241e4c83@amlogic.com",
+       "version": 8
+      },
+      "series": "Add support for S4 audio",
+      "state": "new",
+      "subject": "ASoC: meson: g12a-toacodec: Add S4 tocodec driver",
+      "url": "https://lore.kernel.org/r/20260126-audio_drvier-v6-3-99e350855bc2@amlogic.com",
+      "version": 6,
+      "versions": [
+       6,
+       7
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 36/91] ASoC: meson: g12a-toacodec: Add S4 tocodec driver"
+    },
+    {
+     "file": "0037-clk-meson-axg_audio-add-S4-support.patch",
+     "files": [
+      "drivers/clk/meson/axg-audio.c"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261229",
+      "where": "next"
+     },
+     "subject": "[PATCH 37/91] clk: meson: axg_audio: add S4 support"
+    },
+    {
+     "file": "0039-ASoC-meson-add-s4-tohdmitx-control.patch",
+     "files": [
+      "sound/soc/meson/g12a-tohdmitx.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 39/91] ASoC: meson: add s4 tohdmitx control"
+    },
+    {
+     "file": "0040-amlogic-0013-FROMLIST-v1-drm-meson-add-support-for-higher-bandwid.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_vclk.c"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261229",
+      "where": "next"
+     },
+     "subject": "[PATCH 013/210] FROMLIST(v1): drm/meson: add support for higher bandwidth DMT modes"
+    },
+    {
+     "file": "0040-amlogic-0014-FROMLIST-v7-drm-bridge-dw_hdmi-Disable-scrambler-fea.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "date": "2026-05-04",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096786,
+       "url": "https://patchwork.kernel.org/series/1096786/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm: bridge: dw_hdmi: Disable scrambler feature when not supported",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518180206.2480119-2-jonas@kwiboo.se",
+       "version": 7
+      },
+      "series": "drm: bridge: dw_hdmi: Misc enable/disable, CEC and EDID cleanup",
+      "state": "superseded",
+      "subject": "drm: bridge: dw_hdmi: Disable scrambler feature when not supported",
+      "url": "https://lore.kernel.org/r/20260504191059.275928-2-jonas@kwiboo.se",
+      "version": 4,
+      "versions": [
+       4,
+       5,
+       6,
+       7
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 014/210] FROMLIST(v7): drm: bridge: dw_hdmi: Disable scrambler feature when not supported"
+    },
+    {
+     "file": "0040-amlogic-0015-FROMLIST-v7-drm-bridge-dw_hdmi-Only-notify-connected.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "date": "2026-05-04",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096786,
+       "url": "https://patchwork.kernel.org/series/1096786/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm: bridge: dw_hdmi: Only notify connected status on HPD interrupt",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518180206.2480119-3-jonas@kwiboo.se",
+       "version": 7
+      },
+      "series": "drm: bridge: dw_hdmi: Misc enable/disable, CEC and EDID cleanup",
+      "state": "superseded",
+      "subject": "drm: bridge: dw_hdmi: Only notify connected status on HPD interrupt",
+      "url": "https://lore.kernel.org/r/20260504191059.275928-3-jonas@kwiboo.se",
+      "version": 4,
+      "versions": [
+       4,
+       5,
+       6,
+       7
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 015/210] FROMLIST(v7): drm: bridge: dw_hdmi: Only notify connected status on HPD interrupt"
+    },
+    {
+     "file": "0040-amlogic-0016-FROMLIST-v7-drm-bridge-dw_hdmi-Free-IRQ-before-CEC-a.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi-cec.c"
+     ],
+     "status": {
+      "date": "2026-05-18",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096786,
+       "url": "https://patchwork.kernel.org/series/1096786/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm: bridge: dw_hdmi: Free IRQ before CEC adapter is unregistered",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518180206.2480119-4-jonas@kwiboo.se",
+       "version": 7
+      },
+      "series": "drm: bridge: dw_hdmi: Misc enable/disable, CEC and EDID cleanup",
+      "state": "new",
+      "subject": "drm: bridge: dw_hdmi: Free IRQ before CEC adapter is unregistered",
+      "url": "https://lore.kernel.org/r/20260518180206.2480119-4-jonas@kwiboo.se",
+      "version": 7,
+      "versions": [
+       7
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 016/210] FROMLIST(v7): drm: bridge: dw_hdmi: Free IRQ before CEC adapter is unregistered"
+    },
+    {
+     "file": "0040-amlogic-0017-FROMLIST-v7-drm-bridge-dw_hdmi-Hold-bridge-ref-until.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "date": "2026-05-10",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096786,
+       "url": "https://patchwork.kernel.org/series/1096786/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm: bridge: dw_hdmi: Hold bridge ref until connector cleanup",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518180206.2480119-5-jonas@kwiboo.se",
+       "version": 7
+      },
+      "series": "drm: bridge: dw_hdmi: Misc enable/disable, CEC and EDID cleanup",
+      "state": "superseded",
+      "subject": "drm: bridge: dw_hdmi: Hold bridge ref until connector cleanup",
+      "url": "https://lore.kernel.org/r/20260510124111.1226584-8-jonas@kwiboo.se",
+      "version": 5,
+      "versions": [
+       5,
+       6,
+       7
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 017/210] FROMLIST(v7): drm: bridge: dw_hdmi: Hold bridge ref until connector cleanup"
+    },
+    {
+     "file": "0040-amlogic-0018-FROMLIST-v7-drm-bridge-dw_hdmi-Call-poweron-poweroff.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "date": "2026-05-04",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096786,
+       "url": "https://patchwork.kernel.org/series/1096786/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm: bridge: dw_hdmi: Call poweron/poweroff from atomic enable/disable",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518180206.2480119-6-jonas@kwiboo.se",
+       "version": 7
+      },
+      "series": "drm: bridge: dw_hdmi: Misc enable/disable, CEC and EDID cleanup",
+      "state": "superseded",
+      "subject": "drm: bridge: dw_hdmi: Call poweron/poweroff from atomic enable/disable",
+      "url": "https://lore.kernel.org/r/20260504191059.275928-4-jonas@kwiboo.se",
+      "version": 4,
+      "versions": [
+       4,
+       5,
+       6,
+       7
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 018/210] FROMLIST(v7): drm: bridge: dw_hdmi: Call poweron/poweroff from atomic enable/disable"
+    },
+    {
+     "file": "0040-amlogic-0019-FROMLIST-v7-drm-bridge-dw_hdmi-Use-passed-mode-inste.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "date": "2026-05-04",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096786,
+       "url": "https://patchwork.kernel.org/series/1096786/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm: bridge: dw_hdmi: Use passed mode instead of stored previous_mode",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518180206.2480119-7-jonas@kwiboo.se",
+       "version": 7
+      },
+      "series": "drm: bridge: dw_hdmi: Misc enable/disable, CEC and EDID cleanup",
+      "state": "superseded",
+      "subject": "drm: bridge: dw_hdmi: Use passed mode instead of stored previous_mode",
+      "url": "https://lore.kernel.org/r/20260504191059.275928-5-jonas@kwiboo.se",
+      "version": 4,
+      "versions": [
+       4,
+       5,
+       6,
+       7
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 019/210] FROMLIST(v7): drm: bridge: dw_hdmi: Use passed mode instead of stored previous_mode"
+    },
+    {
+     "file": "0040-amlogic-0020-FROMLIST-v7-drm-bridge-dw_hdmi-Fold-poweron-and-setu.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "date": "2026-05-10",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096786,
+       "url": "https://patchwork.kernel.org/series/1096786/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm: bridge: dw_hdmi: Fold poweron and setup functions",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518180206.2480119-8-jonas@kwiboo.se",
+       "version": 7
+      },
+      "series": "drm: bridge: dw_hdmi: Misc enable/disable, CEC and EDID cleanup",
+      "state": "superseded",
+      "subject": "drm: bridge: dw_hdmi: Fold poweron and setup functions",
+      "url": "https://lore.kernel.org/r/20260510124111.1226584-6-jonas@kwiboo.se",
+      "version": 5,
+      "versions": [
+       5,
+       6,
+       7
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 020/210] FROMLIST(v7): drm: bridge: dw_hdmi: Fold poweron and setup functions"
+    },
+    {
+     "file": "0040-amlogic-0021-FROMLIST-v7-drm-bridge-dw_hdmi-Remove-previous_mode-.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "date": "2026-05-10",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096786,
+       "url": "https://patchwork.kernel.org/series/1096786/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm: bridge: dw_hdmi: Remove previous_mode and mode_set",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518180206.2480119-9-jonas@kwiboo.se",
+       "version": 7
+      },
+      "series": "drm: bridge: dw_hdmi: Misc enable/disable, CEC and EDID cleanup",
+      "state": "superseded",
+      "subject": "drm: bridge: dw_hdmi: Remove previous_mode and mode_set",
+      "url": "https://lore.kernel.org/r/20260510124111.1226584-7-jonas@kwiboo.se",
+      "version": 5,
+      "versions": [
+       5,
+       6,
+       7
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 021/210] FROMLIST(v7): drm: bridge: dw_hdmi: Remove previous_mode and mode_set"
+    },
+    {
+     "file": "0040-amlogic-0022-FROMLIST-v7-drm-bridge-dw_hdmi-Unregister-CEC-notifi.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 022/210] FROMLIST(v7): drm: bridge: dw_hdmi: Unregister CEC notifier during connector cleanup"
+    },
+    {
+     "file": "0040-amlogic-0023-FROMLIST-v7-drm-bridge-dw_hdmi-Invalidate-CEC-phys-a.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "date": "2026-05-04",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096786,
+       "url": "https://patchwork.kernel.org/series/1096786/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm: bridge: dw_hdmi: Invalidate CEC phys addr from connector detect",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518180206.2480119-11-jonas@kwiboo.se",
+       "version": 7
+      },
+      "series": "drm: bridge: dw_hdmi: Misc enable/disable, CEC and EDID cleanup",
+      "state": "superseded",
+      "subject": "drm: bridge: dw_hdmi: Invalidate CEC phys addr from connector detect",
+      "url": "https://lore.kernel.org/r/20260504191059.275928-8-jonas@kwiboo.se",
+      "version": 4,
+      "versions": [
+       4,
+       5,
+       6,
+       7
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 023/210] FROMLIST(v7): drm: bridge: dw_hdmi: Invalidate CEC phys addr from connector detect"
+    },
+    {
+     "file": "0040-amlogic-0024-FROMLIST-v7-drm-bridge-dw_hdmi-Remove-cec_notifier_m.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "date": "2026-05-10",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096786,
+       "url": "https://patchwork.kernel.org/series/1096786/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm: bridge: dw_hdmi: Remove cec_notifier_mutex",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518180206.2480119-12-jonas@kwiboo.se",
+       "version": 7
+      },
+      "series": "drm: bridge: dw_hdmi: Misc enable/disable, CEC and EDID cleanup",
+      "state": "superseded",
+      "subject": "drm: bridge: dw_hdmi: Remove cec_notifier_mutex",
+      "url": "https://lore.kernel.org/r/20260510124111.1226584-11-jonas@kwiboo.se",
+      "version": 5,
+      "versions": [
+       5,
+       6,
+       7
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 024/210] FROMLIST(v7): drm: bridge: dw_hdmi: Remove cec_notifier_mutex"
+    },
+    {
+     "file": "0040-amlogic-0025-FROMLIST-v7-drm-bridge-dw_hdmi-Extract-dw_hdmi_conne.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 025/210] FROMLIST(v7): drm: bridge: dw_hdmi: Extract dw_hdmi_connector_status_update()"
+    },
+    {
+     "file": "0040-amlogic-0026-FROMLIST-v7-drm-bridge-dw_hdmi-Use-dw_hdmi_connector.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "date": "2026-05-16",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096786,
+       "url": "https://patchwork.kernel.org/series/1096786/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm: bridge: dw_hdmi: Use dw_hdmi_connector_status_update()",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518180206.2480119-14-jonas@kwiboo.se",
+       "version": 7
+      },
+      "series": "drm: bridge: dw_hdmi: Misc enable/disable, CEC and EDID cleanup",
+      "state": "superseded",
+      "subject": "drm: bridge: dw_hdmi: Use dw_hdmi_connector_status_update()",
+      "url": "https://lore.kernel.org/r/20260516183838.2024991-13-jonas@kwiboo.se",
+      "version": 6,
+      "versions": [
+       6,
+       7
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 026/210] FROMLIST(v7): drm: bridge: dw_hdmi: Use dw_hdmi_connector_status_update()"
+    },
+    {
+     "file": "0040-amlogic-0027-FROMLIST-v7-drm-bridge-dw_hdmi-Use-display_info-is_h.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "date": "2026-05-04",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096786,
+       "url": "https://patchwork.kernel.org/series/1096786/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm: bridge: dw_hdmi: Use display_info is_hdmi and has_audio",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518180206.2480119-15-jonas@kwiboo.se",
+       "version": 7
+      },
+      "series": "drm: bridge: dw_hdmi: Misc enable/disable, CEC and EDID cleanup",
+      "state": "superseded",
+      "subject": "drm: bridge: dw_hdmi: Use display_info is_hdmi and has_audio",
+      "url": "https://lore.kernel.org/r/20260504191059.275928-12-jonas@kwiboo.se",
+      "version": 4,
+      "versions": [
+       4,
+       5,
+       6,
+       7
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 027/210] FROMLIST(v7): drm: bridge: dw_hdmi: Use display_info is_hdmi and has_audio"
+    },
+    {
+     "file": "0040-amlogic-0028-FROMLIST-v7-drm-bridge-dw_hdmi-Use-generic-CEC-notif.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/Kconfig",
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "date": "2026-05-10",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096786,
+       "url": "https://patchwork.kernel.org/series/1096786/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm: bridge: dw_hdmi: Use generic CEC notifier helpers",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518180206.2480119-16-jonas@kwiboo.se",
+       "version": 7
+      },
+      "series": "drm: bridge: dw_hdmi: Misc enable/disable, CEC and EDID cleanup",
+      "state": "superseded",
+      "subject": "drm: bridge: dw_hdmi: Use generic CEC notifier helpers",
+      "url": "https://lore.kernel.org/r/20260510124111.1226584-15-jonas@kwiboo.se",
+      "version": 5,
+      "versions": [
+       5,
+       6,
+       7
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 028/210] FROMLIST(v7): drm: bridge: dw_hdmi: Use generic CEC notifier helpers"
+    },
+    {
+     "file": "0040-amlogic-0029-FROMLIST-v7-drm-bridge-dw_hdmi-Update-EDID-and-CEC-p.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 029/210] FROMLIST(v7): drm: bridge: dw_hdmi: Update EDID and CEC phys addr in bridge detect()"
+    },
+    {
+     "file": "0040-amlogic-0030-FROMLIST-v7-drm-bridge-dw_hdmi-Declare-bridge-CEC-no.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "date": "2026-05-18",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096786,
+       "url": "https://patchwork.kernel.org/series/1096786/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm: bridge: dw_hdmi: Declare bridge CEC notifier support",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518180206.2480119-18-jonas@kwiboo.se",
+       "version": 7
+      },
+      "series": "drm: bridge: dw_hdmi: Misc enable/disable, CEC and EDID cleanup",
+      "state": "new",
+      "subject": "drm: bridge: dw_hdmi: Declare bridge CEC notifier support",
+      "url": "https://lore.kernel.org/r/20260518180206.2480119-18-jonas@kwiboo.se",
+      "version": 7,
+      "versions": [
+       7
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 030/210] FROMLIST(v7): drm: bridge: dw_hdmi: Declare bridge CEC notifier support"
+    },
+    {
+     "file": "0040-amlogic-0031-FROMLIST-v7-drm-bridge-dw_hdmi-Drop-call-to-drm_brid.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "date": "2026-05-16",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096786,
+       "url": "https://patchwork.kernel.org/series/1096786/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm: bridge: dw_hdmi: Drop call to drm_bridge_hpd_notify()",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518180206.2480119-19-jonas@kwiboo.se",
+       "version": 7
+      },
+      "series": "drm: bridge: dw_hdmi: Misc enable/disable, CEC and EDID cleanup",
+      "state": "superseded",
+      "subject": "drm: bridge: dw_hdmi: Drop call to drm_bridge_hpd_notify()",
+      "url": "https://lore.kernel.org/r/20260516183838.2024991-18-jonas@kwiboo.se",
+      "version": 6,
+      "versions": [
+       6,
+       7
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 031/210] FROMLIST(v7): drm: bridge: dw_hdmi: Drop call to drm_bridge_hpd_notify()"
+    },
+    {
+     "file": "0040-amlogic-0032-FROMLIST-v7-drm-bridge-dw_hdmi-Use-delayed_work-to-d.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 032/210] FROMLIST(v7): drm: bridge: dw_hdmi: Use delayed_work to debounce hotplug event"
+    },
+    {
+     "file": "0040-amlogic-0033-FROMLIST-v7-drm-bridge-dw_hdmi-Rework-HDP-and-RXSENS.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 033/210] FROMLIST(v7): drm: bridge: dw_hdmi: Rework HDP and RXSENSE interrupt handling"
+    },
+    {
+     "file": "0040-amlogic-0034-FROMLIST-v7-drm-bridge-dw_hdmi-Remove-the-empty-dw_h.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c",
+      "drivers/gpu/drm/meson/meson_dw_hdmi.c",
+      "include/drm/bridge/dw_hdmi.h"
+     ],
+     "status": {
+      "date": "2026-05-04",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096786,
+       "url": "https://patchwork.kernel.org/series/1096786/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm: bridge: dw_hdmi: Remove the empty dw_hdmi_setup_rx_sense()",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518180206.2480119-22-jonas@kwiboo.se",
+       "version": 7
+      },
+      "series": "drm: bridge: dw_hdmi: Misc enable/disable, CEC and EDID cleanup",
+      "state": "superseded",
+      "subject": "drm: bridge: dw_hdmi: Remove the empty dw_hdmi_setup_rx_sense()",
+      "url": "https://lore.kernel.org/r/20260504191059.275928-16-jonas@kwiboo.se",
+      "version": 4,
+      "versions": [
+       4,
+       6,
+       7
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 034/210] FROMLIST(v7): drm: bridge: dw_hdmi: Remove the empty dw_hdmi_setup_rx_sense()"
+    },
+    {
+     "file": "0040-amlogic-0035-FROMLIST-v7-drm-bridge-dw_hdmi-Remove-the-empty-dw_h.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/imx/imx8mp-hdmi-tx.c",
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c",
+      "drivers/gpu/drm/rockchip/dw_hdmi-rockchip.c",
+      "drivers/gpu/drm/sun4i/sun8i_hdmi_phy.c",
+      "include/drm/bridge/dw_hdmi.h"
+     ],
+     "status": {
+      "date": "2026-05-04",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096786,
+       "url": "https://patchwork.kernel.org/series/1096786/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm: bridge: dw_hdmi: Remove the empty dw_hdmi_phy_update_hpd()",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518180206.2480119-23-jonas@kwiboo.se",
+       "version": 7
+      },
+      "series": "drm: bridge: dw_hdmi: Misc enable/disable, CEC and EDID cleanup",
+      "state": "superseded",
+      "subject": "drm: bridge: dw_hdmi: Remove the empty dw_hdmi_phy_update_hpd()",
+      "url": "https://lore.kernel.org/r/20260504191059.275928-17-jonas@kwiboo.se",
+      "version": 4,
+      "versions": [
+       4,
+       5,
+       6,
+       7
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 035/210] FROMLIST(v7): drm: bridge: dw_hdmi: Remove the empty dw_hdmi_phy_update_hpd()"
+    },
+    {
+     "file": "0040-amlogic-0036-FROMLIST-v7-drm-bridge-dw_hdmi-Merge-top-and-bottom-.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 036/210] FROMLIST(v7): drm: bridge: dw_hdmi: Merge top and bottom half IRQ handlers"
+    },
+    {
+     "file": "0040-amlogic-0037-FROMLIST-v1-drm-meson-dw-hdmi-Report-connector-statu.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_dw_hdmi.c",
+      "drivers/gpu/drm/meson/meson_dw_hdmi.h"
+     ],
+     "status": {
+      "date": "2026-05-18",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096839,
+       "url": "https://patchwork.kernel.org/series/1096839/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm/meson: dw-hdmi: Report connector status based on HPD bit",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518194744.2483580-2-jonas@kwiboo.se",
+       "version": 1
+      },
+      "series": "drm/meson: dw-hdmi: Misc cleanup and use CEC notifier helpers",
+      "state": "new",
+      "subject": "drm/meson: dw-hdmi: Report connector status based on HPD bit",
+      "url": "https://lore.kernel.org/r/20260518194744.2483580-2-jonas@kwiboo.se",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 037/210] FROMLIST(v1): drm/meson: dw-hdmi: Report connector status based on HPD bit"
+    },
+    {
+     "file": "0040-amlogic-0038-FROMLIST-v1-drm-meson-dw-hdmi-Protect-from-possible-.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_dw_hdmi.c"
+     ],
+     "status": {
+      "date": "2026-05-18",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096839,
+       "url": "https://patchwork.kernel.org/series/1096839/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm/meson: dw-hdmi: Protect from possible NULL pointer dereference",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518194744.2483580-3-jonas@kwiboo.se",
+       "version": 1
+      },
+      "series": "drm/meson: dw-hdmi: Misc cleanup and use CEC notifier helpers",
+      "state": "new",
+      "subject": "drm/meson: dw-hdmi: Protect from possible NULL pointer dereference",
+      "url": "https://lore.kernel.org/r/20260518194744.2483580-3-jonas@kwiboo.se",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 038/210] FROMLIST(v1): drm/meson: dw-hdmi: Protect from possible NULL pointer dereference"
+    },
+    {
+     "file": "0040-amlogic-0039-FROMLIST-v1-drm-meson-dw-hdmi-Call-dw_hdmi_remove-co.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_dw_hdmi.c"
+     ],
+     "status": {
+      "date": "2026-05-18",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096839,
+       "url": "https://patchwork.kernel.org/series/1096839/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm/meson: dw-hdmi: Call dw_hdmi_remove() consistently",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518194744.2483580-4-jonas@kwiboo.se",
+       "version": 1
+      },
+      "series": "drm/meson: dw-hdmi: Misc cleanup and use CEC notifier helpers",
+      "state": "new",
+      "subject": "drm/meson: dw-hdmi: Call dw_hdmi_remove() consistently",
+      "url": "https://lore.kernel.org/r/20260518194744.2483580-4-jonas@kwiboo.se",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 039/210] FROMLIST(v1): drm/meson: dw-hdmi: Call dw_hdmi_remove() consistently"
+    },
+    {
+     "file": "0040-amlogic-0040-FROMLIST-v1-drm-meson-dw-hdmi-Drop-call-to-drm_bridg.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_dw_hdmi.c"
+     ],
+     "status": {
+      "date": "2026-05-18",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096839,
+       "url": "https://patchwork.kernel.org/series/1096839/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm/meson: dw-hdmi: Drop call to drm_bridge_hpd_notify()",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518194744.2483580-5-jonas@kwiboo.se",
+       "version": 1
+      },
+      "series": "drm/meson: dw-hdmi: Misc cleanup and use CEC notifier helpers",
+      "state": "new",
+      "subject": "drm/meson: dw-hdmi: Drop call to drm_bridge_hpd_notify()",
+      "url": "https://lore.kernel.org/r/20260518194744.2483580-5-jonas@kwiboo.se",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 040/210] FROMLIST(v1): drm/meson: dw-hdmi: Drop call to drm_bridge_hpd_notify()"
+    },
+    {
+     "file": "0040-amlogic-0041-FROMLIST-v1-drm-meson-encoder_hdmi-Use-CEC-phys-addr.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_encoder_hdmi.c"
+     ],
+     "status": {
+      "date": "2026-05-18",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096839,
+       "url": "https://patchwork.kernel.org/series/1096839/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm/meson: encoder_hdmi: Use CEC phys addr from display_info",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518194744.2483580-6-jonas@kwiboo.se",
+       "version": 1
+      },
+      "series": "drm/meson: dw-hdmi: Misc cleanup and use CEC notifier helpers",
+      "state": "new",
+      "subject": "drm/meson: encoder_hdmi: Use CEC phys addr from display_info",
+      "url": "https://lore.kernel.org/r/20260518194744.2483580-6-jonas@kwiboo.se",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 041/210] FROMLIST(v1): drm/meson: encoder_hdmi: Use CEC phys addr from display_info"
+    },
+    {
+     "file": "0040-amlogic-0042-FROMLIST-v1-drm-meson-encoder_hdmi-Use-bridge-connec.patch",
+     "files": [
+      "drivers/gpu/drm/meson/Kconfig",
+      "drivers/gpu/drm/meson/meson_encoder_hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 042/210] FROMLIST(v1): drm/meson: encoder_hdmi: Use bridge connector CEC notifier"
+    },
+    {
+     "file": "0040-amlogic-0043-FROMLIST-v1-drm-meson-encoder_hdmi-Report-ycbcr_420_.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_encoder_hdmi.c"
+     ],
+     "status": {
+      "date": "2026-05-18",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096839,
+       "url": "https://patchwork.kernel.org/series/1096839/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm/meson: encoder_hdmi: Report ycbcr_420_allowed from encoder",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518194744.2483580-8-jonas@kwiboo.se",
+       "version": 1
+      },
+      "series": "drm/meson: dw-hdmi: Misc cleanup and use CEC notifier helpers",
+      "state": "new",
+      "subject": "drm/meson: encoder_hdmi: Report ycbcr_420_allowed from encoder",
+      "url": "https://lore.kernel.org/r/20260518194744.2483580-8-jonas@kwiboo.se",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 043/210] FROMLIST(v1): drm/meson: encoder_hdmi: Report ycbcr_420_allowed from encoder"
+    },
+    {
+     "file": "0040-amlogic-0044-FROMLIST-v1-drm-meson-dw-hdmi-Use-local-dev-variable.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_dw_hdmi.c"
+     ],
+     "status": {
+      "date": "2026-05-18",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096839,
+       "url": "https://patchwork.kernel.org/series/1096839/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm/meson: dw-hdmi: Use local dev variable consistently in bind()",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518194744.2483580-9-jonas@kwiboo.se",
+       "version": 1
+      },
+      "series": "drm/meson: dw-hdmi: Misc cleanup and use CEC notifier helpers",
+      "state": "new",
+      "subject": "drm/meson: dw-hdmi: Use local dev variable consistently in bind()",
+      "url": "https://lore.kernel.org/r/20260518194744.2483580-9-jonas@kwiboo.se",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 044/210] FROMLIST(v1): drm/meson: dw-hdmi: Use local dev variable consistently in bind()"
+    },
+    {
+     "file": "0040-amlogic-0045-FROMLIST-v1-drm-meson-dw-hdmi-Use-devm_clk_get_enabl.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_dw_hdmi.c"
+     ],
+     "status": {
+      "date": "2026-05-18",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096839,
+       "url": "https://patchwork.kernel.org/series/1096839/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm/meson: dw-hdmi: Use devm_clk_get_enabled() helper",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518194744.2483580-10-jonas@kwiboo.se",
+       "version": 1
+      },
+      "series": "drm/meson: dw-hdmi: Misc cleanup and use CEC notifier helpers",
+      "state": "new",
+      "subject": "drm/meson: dw-hdmi: Use devm_clk_get_enabled() helper",
+      "url": "https://lore.kernel.org/r/20260518194744.2483580-10-jonas@kwiboo.se",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 045/210] FROMLIST(v1): drm/meson: dw-hdmi: Use devm_clk_get_enabled() helper"
+    },
+    {
+     "file": "0040-amlogic-0046-FROMLIST-v1-drm-meson-dw-hdmi-Use-dev_err_probe-to-r.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_dw_hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 046/210] FROMLIST(v1): drm/meson: dw-hdmi: Use dev_err_probe() to report errors"
+    },
+    {
+     "file": "0040-amlogic-0047-FROMLIST-v1-drm-bridge-dw-hdmi-Export-dw_hdmi_schedu.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c",
+      "include/drm/bridge/dw_hdmi.h"
+     ],
+     "status": {
+      "date": "2026-05-18",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096839,
+       "url": "https://patchwork.kernel.org/series/1096839/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm/bridge: dw-hdmi: Export dw_hdmi_schedule_hpd_work() helper",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518194744.2483580-12-jonas@kwiboo.se",
+       "version": 1
+      },
+      "series": "drm/meson: dw-hdmi: Misc cleanup and use CEC notifier helpers",
+      "state": "new",
+      "subject": "drm/bridge: dw-hdmi: Export dw_hdmi_schedule_hpd_work() helper",
+      "url": "https://lore.kernel.org/r/20260518194744.2483580-12-jonas@kwiboo.se",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 047/210] FROMLIST(v1): drm/bridge: dw-hdmi: Export dw_hdmi_schedule_hpd_work() helper"
+    },
+    {
+     "file": "0040-amlogic-0048-FROMLIST-v1-drm-meson-dw-hdmi-Use-dw_hdmi_schedule_h.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_dw_hdmi.c"
+     ],
+     "status": {
+      "date": "2026-05-18",
+      "latest": {
+       "date": "2026-05-18",
+       "id": 1096839,
+       "url": "https://patchwork.kernel.org/series/1096839/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-05-18",
+       "match": "same",
+       "name": "drm/meson: dw-hdmi: Use dw_hdmi_schedule_hpd_work() helper",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20260518194744.2483580-13-jonas@kwiboo.se",
+       "version": 1
+      },
+      "series": "drm/meson: dw-hdmi: Misc cleanup and use CEC notifier helpers",
+      "state": "new",
+      "subject": "drm/meson: dw-hdmi: Use dw_hdmi_schedule_hpd_work() helper",
+      "url": "https://lore.kernel.org/r/20260518194744.2483580-13-jonas@kwiboo.se",
+      "version": 1,
+      "versions": [
+       1
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 048/210] FROMLIST(v1): drm/meson: dw-hdmi: Use dw_hdmi_schedule_hpd_work() helper"
+    },
+    {
+     "file": "0040-amlogic-0049-FROMLIST-v1-drm-meson-dw-hdmi-Use-suspend_late-resum.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_dw_hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 049/210] FROMLIST(v1): drm/meson: dw-hdmi: Use suspend_late/resume_early/resume_noirq pm ops"
+    },
+    {
+     "file": "0040-amlogic-0050-fixup-drm-meson-encoder_hdmi-fix-undefined-err_put_n.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_encoder_hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 050/210] fixup! drm/meson: encoder_hdmi: fix undefined err_put_node label"
+    },
+    {
+     "file": "0040-amlogic-0094-drm-bridge-dw-hdmi-honour-the-connector-colorspace-i.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 094/210] drm/bridge: dw-hdmi: honour the connector colorspace in the AVI infoframe"
+    },
+    {
+     "file": "0040-amlogic-0095-drm-bridge-dw-hdmi-list-deep-color-output-formats-be.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 095/210] drm/bridge: dw-hdmi: list deep color output formats before RGB888"
+    },
+    {
+     "file": "0040-amlogic-0096-drm-bridge-dw-hdmi-add-dw_hdmi_get_tmds_clock.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c",
+      "include/drm/bridge/dw_hdmi.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 096/210] drm/bridge: dw-hdmi: add dw_hdmi_get_tmds_clock()"
+    },
+    {
+     "file": "0040-amlogic-0097-drm-meson-encoder_hdmi-attach-the-Colorspace-propert.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_encoder_hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 097/210] drm/meson: encoder_hdmi: attach the Colorspace property"
+    },
+    {
+     "file": "0040-amlogic-0098-drm-meson-venc-place-wide-DMT-modes-in-the-CEA-frame.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_venc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 098/210] drm/meson: venc: place wide DMT modes in the CEA frame phase"
+    },
+    {
+     "file": "0040-amlogic-0099-drm-meson-vclk-bound-the-G12A-HDMI-PLL-lock-retries.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_vclk.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 099/210] drm/meson: vclk: bound the G12A HDMI PLL lock retries"
+    },
+    {
+     "file": "0040-amlogic-0100-drm-meson-vclk-add-G12A-HDMI-PLL-settings-for-the-de.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_vclk.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 100/210] drm/meson: vclk: add G12A HDMI PLL settings for the deep color VCOs"
+    },
+    {
+     "file": "0040-amlogic-0101-drm-meson-vclk-add-GXL-GXM-HDMI-PLL-settings-for-the.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_vclk.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 101/210] drm/meson: vclk: add GXL/GXM HDMI PLL settings for the deep color VCOs"
+    },
+    {
+     "file": "0040-amlogic-0102-drm-meson-vclk-add-deep-color-clock-entries.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_vclk.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 102/210] drm/meson: vclk: add deep color clock entries"
+    },
+    {
+     "file": "0040-amlogic-0103-drm-meson-dw_hdmi-key-PHY-setup-on-the-TMDS-characte.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_dw_hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 103/210] drm/meson: dw_hdmi: key PHY setup on the TMDS character rate"
+    },
+    {
+     "file": "0040-amlogic-0104-drm-meson-encoder_hdmi-add-deep-color-output.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_encoder_hdmi.c",
+      "drivers/gpu/drm/meson/meson_registers.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 104/210] drm/meson: encoder_hdmi: add deep color output"
+    },
+    {
+     "file": "0040-amlogic-0105-drm-meson-encoder_hdmi-offer-10-bit-deep-color-on-GX.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_encoder_hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 105/210] drm/meson: encoder_hdmi: offer 10-bit deep color on GXM"
+    },
+    {
+     "file": "0040-amlogic-0106-drm-meson-vclk-do-not-truncate-the-G12A-HDMI-PLL-fra.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_vclk.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 106/210] drm/meson: vclk: do not truncate the G12A HDMI PLL fraction"
+    },
+    {
+     "file": "0040-amlogic-0107-drm-bridge-dw-hdmi-use-the-DDC-address-for-E-DDC-seg.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 107/210] drm/bridge: dw-hdmi: use the DDC address for E-DDC segment reads"
+    },
+    {
+     "file": "0040-amlogic-0108-drm-bridge-dw-hdmi-latch-the-bus-formats-at-enable.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 108/210] drm/bridge: dw-hdmi: latch the bus formats at enable"
+    },
+    {
+     "file": "0040-amlogic-0109-drm-bridge-dw-hdmi-scale-the-CSC-offsets-to-the-outp.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 109/210] drm/bridge: dw-hdmi: scale the CSC offsets to the output color depth"
+    },
+    {
+     "file": "0040-amlogic-0110-drm-bridge-dw-hdmi-signal-the-default-phase-only-whe.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 110/210] drm/bridge: dw-hdmi: signal the default phase only when it holds"
+    },
+    {
+     "file": "0040-amlogic-0111-drm-bridge-dw-hdmi-always-enable-the-HDCP-keep-out-w.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 111/210] drm/bridge: dw-hdmi: always enable the HDCP keep-out window"
+    },
+    {
+     "file": "0040-amlogic-0112-drm-bridge-dw-hdmi-implement-the-HDR-DRM-infoframe-c.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 112/210] drm/bridge: dw-hdmi: implement the HDR DRM infoframe callbacks"
+    },
+    {
+     "file": "0040-amlogic-0113-drm-meson-update-the-HDR-infoframe-without-a-modeset.patch",
+     "files": [
+      "drivers/gpu/drm/meson/Kconfig",
+      "drivers/gpu/drm/meson/meson_crtc.c",
+      "drivers/gpu/drm/meson/meson_encoder_hdmi.c",
+      "drivers/gpu/drm/meson/meson_encoder_hdmi.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 113/210] drm/meson: update the HDR infoframe without a modeset"
+    },
+    {
+     "file": "0040-amlogic-0114-drm-meson-overlay-fix-the-Amlogic-FBC-memory-saving-.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_overlay.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 114/210] drm/meson: overlay: fix the Amlogic FBC memory saving mode check"
+    },
+    {
+     "file": "0040-amlogic-0115-drm-meson-plane-expose-the-pixel-blend-mode.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_plane.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 115/210] drm/meson: plane: expose the pixel blend mode"
+    },
+    {
+     "file": "0040-amlogic-0141-drm-bridge-dw-hdmi-support-the-SPDIF-audio-input.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi-i2s-audio.c",
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 141/210] drm/bridge: dw-hdmi: support the SPDIF audio input"
+    },
+    {
+     "file": "0040-amlogic-0142-drm-bridge-dw-hdmi-support-HBR-on-the-SPDIF-audio-in.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi-i2s-audio.c",
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.c",
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi.h",
+      "include/drm/bridge/dw_hdmi.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 142/210] drm/bridge: dw-hdmi: support HBR on the SPDIF audio input"
+    },
+    {
+     "file": "0040-amlogic-0143-drm-bridge-dw-hdmi-program-the-audio-path-at-prepare.patch",
+     "files": [
+      "drivers/gpu/drm/bridge/synopsys/dw-hdmi-i2s-audio.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 143/210] drm/bridge: dw-hdmi: program the audio path at prepare"
+    },
+    {
+     "file": "0040-amlogic-0158-drm-meson-keep-the-VPU-interrupt-clock-running-when-.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_venc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 158/210] drm/meson: keep the VPU interrupt clock running when vsync is off"
+    },
+    {
+     "file": "0040-amlogic-0172-clk-meson-s4-peripherals-keep-the-video-clocks-runni.patch",
+     "files": [
+      "drivers/clk/meson/s4-peripherals.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 172/210] clk: meson: s4-peripherals: keep the video clocks running"
+    },
+    {
+     "file": "0040-amlogic-0173-clk-meson-s4-pll-make-the-HDMI-PLL-read-only.patch",
+     "files": [
+      "drivers/clk/meson/s4-pll.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 173/210] clk: meson: s4-pll: make the HDMI PLL read-only"
+    },
+    {
+     "file": "0040-amlogic-0175-drm-meson-add-DRM-support-for-S4-series-SoCs.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_crtc.c",
+      "drivers/gpu/drm/meson/meson_drv.c",
+      "drivers/gpu/drm/meson/meson_drv.h",
+      "drivers/gpu/drm/meson/meson_dw_hdmi.c",
+      "drivers/gpu/drm/meson/meson_dw_hdmi.h",
+      "drivers/gpu/drm/meson/meson_encoder_cvbs.c",
+      "drivers/gpu/drm/meson/meson_encoder_hdmi.c",
+      "drivers/gpu/drm/meson/meson_osd_afbcd.c",
+      "drivers/gpu/drm/meson/meson_osd_afbcd.h",
+      "drivers/gpu/drm/meson/meson_overlay.c",
+      "drivers/gpu/drm/meson/meson_plane.c",
+      "drivers/gpu/drm/meson/meson_rdma.c",
+      "drivers/gpu/drm/meson/meson_registers.h",
+      "drivers/gpu/drm/meson/meson_vclk.c",
+      "drivers/gpu/drm/meson/meson_venc.c",
+      "drivers/gpu/drm/meson/meson_venc.h",
+      "drivers/gpu/drm/meson/meson_viu.c",
+      "drivers/gpu/drm/meson/meson_vpp.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 175/210] drm/meson: add DRM support for S4 series SoCs"
+    },
+    {
+     "file": "0041-phy-amlogic-meson-g12a-usb2-add-support-for-Meson-S4.patch",
+     "files": [
+      "drivers/phy/amlogic/phy-meson-g12a-usb2.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 41/91] phy: amlogic: meson-g12a-usb2: add support for Meson S4"
+    },
+    {
+     "file": "0052-decoder-Add-V4L2-stateless-H.264-decoder-driver.patch",
+     "files": [
+      "MAINTAINERS",
+      "drivers/media/platform/amlogic/Kconfig",
+      "drivers/media/platform/amlogic/Makefile",
+      "drivers/media/platform/amlogic/vdec/Kconfig",
+      "drivers/media/platform/amlogic/vdec/Makefile",
+      "drivers/media/platform/amlogic/vdec/TODO",
+      "drivers/media/platform/amlogic/vdec/aml_vdec.c",
+      "drivers/media/platform/amlogic/vdec/aml_vdec.h",
+      "drivers/media/platform/amlogic/vdec/aml_vdec_drv.c",
+      "drivers/media/platform/amlogic/vdec/aml_vdec_drv.h",
+      "drivers/media/platform/amlogic/vdec/aml_vdec_hw.c",
+      "drivers/media/platform/amlogic/vdec/aml_vdec_hw.h",
+      "drivers/media/platform/amlogic/vdec/aml_vdec_platform.c",
+      "drivers/media/platform/amlogic/vdec/aml_vdec_platform.h",
+      "drivers/media/platform/amlogic/vdec/h264.c",
+      "drivers/media/platform/amlogic/vdec/h264.h",
+      "drivers/media/platform/amlogic/vdec/reg_defines.h"
+     ],
+     "new": [
+      "drivers/media/platform/amlogic/vdec/Kconfig",
+      "drivers/media/platform/amlogic/vdec/Makefile",
+      "drivers/media/platform/amlogic/vdec/TODO",
+      "drivers/media/platform/amlogic/vdec/aml_vdec.c",
+      "drivers/media/platform/amlogic/vdec/aml_vdec.h",
+      "drivers/media/platform/amlogic/vdec/aml_vdec_drv.c",
+      "drivers/media/platform/amlogic/vdec/aml_vdec_drv.h",
+      "drivers/media/platform/amlogic/vdec/aml_vdec_hw.c",
+      "drivers/media/platform/amlogic/vdec/aml_vdec_hw.h",
+      "drivers/media/platform/amlogic/vdec/aml_vdec_platform.c",
+      "drivers/media/platform/amlogic/vdec/aml_vdec_platform.h",
+      "drivers/media/platform/amlogic/vdec/h264.c",
+      "drivers/media/platform/amlogic/vdec/h264.h",
+      "drivers/media/platform/amlogic/vdec/reg_defines.h"
+     ],
+     "status": {
+      "date": "2026-02-13",
+      "latest": {
+       "date": "2026-10-22",
+       "id": 1191017,
+       "url": "https://patchwork.kernel.org/series/1191017/",
+       "version": 12
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-22",
+       "match": "subject",
+       "name": "decoder: Add V4L2 stateless H.264 decoder driver",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261022-b4-s4-vdec-upstream-v12-4-616240978792@amlogic.com",
+       "version": 12
+      },
+      "series": "Add Amlogic stateless H.264 video decoder for S4",
+      "state": "new",
+      "subject": "decoder: Add V4L2 stateless H.264 decoder driver",
+      "url": "https://lore.kernel.org/r/20260213-b4-s4-vdec-upstream-v4-2-c7112d00d662@amlogic.com",
+      "version": 4,
+      "versions": [
+       4
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 52/91] decoder: Add V4L2 stateless H.264 decoder driver"
+    },
+    {
+     "file": "0077-usb-host-xhci-plat-Add-support-for-Amlogic-T7-SoC.patch",
+     "files": [
+      "drivers/usb/host/xhci-plat.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 77/91] usb: host: xhci-plat: Add support for Amlogic T7 SoC"
+    },
+    {
+     "file": "0088-PCI-dwc-meson-Protect-PCIe-DMA-memory-on-T7.patch",
+     "files": [
+      "drivers/pci/controller/dwc/pci-meson.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 88/91] PCI: dwc: meson: Protect PCIe DMA memory on T7"
+    },
+    {
+     "file": "0102-clk-meson-t7-keep-the-HDMI-PLL-on.patch",
+     "files": [
+      "drivers/clk/meson/t7-pll.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 102/107] clk: meson: t7: keep the HDMI PLL on"
+    },
+    {
+     "file": "0103-pmdomain-amlogic-t7-keep-the-VPU-power-domains-on.patch",
+     "files": [
+      "drivers/pmdomain/amlogic/meson-secure-pwrc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 103/107] pmdomain: amlogic: t7: keep the VPU power domains on"
+    },
+    {
+     "file": "0105-drm-meson-add-T7-VPU-support.patch",
+     "files": [
+      "drivers/gpu/drm/meson/meson_crtc.c",
+      "drivers/gpu/drm/meson/meson_drv.c",
+      "drivers/gpu/drm/meson/meson_drv.h",
+      "drivers/gpu/drm/meson/meson_encoder_cvbs.c",
+      "drivers/gpu/drm/meson/meson_encoder_hdmi.c",
+      "drivers/gpu/drm/meson/meson_overlay.c",
+      "drivers/gpu/drm/meson/meson_plane.c",
+      "drivers/gpu/drm/meson/meson_rdma.c",
+      "drivers/gpu/drm/meson/meson_registers.h",
+      "drivers/gpu/drm/meson/meson_vclk.c",
+      "drivers/gpu/drm/meson/meson_venc.c",
+      "drivers/gpu/drm/meson/meson_viu.c",
+      "drivers/gpu/drm/meson/meson_vpp.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 105/107] drm/meson: add T7 VPU support"
+    },
+    {
+     "file": "0106-drm-meson-add-the-T7-HDMI-2.1-transmitter-bridge.patch",
+     "files": [
+      "drivers/gpu/drm/meson/Kconfig",
+      "drivers/gpu/drm/meson/Makefile",
+      "drivers/gpu/drm/meson/meson_hdmitx21.c"
+     ],
+     "new": [
+      "drivers/gpu/drm/meson/meson_hdmitx21.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 106/107] drm/meson: add the T7 HDMI 2.1 transmitter bridge"
+    },
+    {
+     "file": "0111-ASoC-meson-g12a-tohdmitx-add-T7-with-the-master-cloc.patch",
+     "files": [
+      "sound/soc/meson/g12a-tohdmitx.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] ASoC: meson: g12a-tohdmitx: add T7 with the master clock"
+    },
+    {
+     "file": "0113-FROMLIST-v4-pwm-meson-Add-optional-bus-clock-for-S4-.patch",
+     "files": [
+      "drivers/pwm/pwm-meson.c"
+     ],
+     "status": {
+      "date": "2026-10-01",
+      "latest": {
+       "date": "2026-12-15",
+       "id": 1244333,
+       "url": "https://patchwork.kernel.org/series/1244333/",
+       "version": 6
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-15",
+       "match": "files",
+       "name": "pwm: meson: Add optional bus clock for S4 PWM",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261215-add-t7-sys-pwm-clk-v6-2-1424cd414ba5@aliel.fr",
+       "version": 6
+      },
+      "series": "Add T7 PWM bus clock support",
+      "state": "new",
+      "subject": "pwm: meson: Add optional bus clock for S4 PWM",
+      "url": "https://lore.kernel.org/r/20261001-add-t7-sys-pwm-clk-v4-2-8ed2b1e0cdfe@aliel.fr",
+      "version": 4,
+      "versions": [
+       4
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 190/210] FROMLIST(v4): pwm: meson: Add optional bus clock for S4 PWM"
+    },
+    {
+     "file": "0118-firmware-meson_sm-add-the-S4-clock-and-DVFS-services.patch",
+     "files": [
+      "drivers/firmware/meson/meson_sm.c",
+      "include/linux/firmware/meson/meson_sm.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 194/210] firmware: meson_sm: add the S4 clock and DVFS services"
+    },
+    {
+     "file": "0120-cpufreq-add-a-driver-for-binned-Amlogic-CPUs.patch",
+     "files": [
+      "drivers/cpufreq/Kconfig.arm",
+      "drivers/cpufreq/Makefile",
+      "drivers/cpufreq/amlogic-cpufreq.c",
+      "drivers/cpufreq/cpufreq-dt-platdev.c"
+     ],
+     "new": [
+      "drivers/cpufreq/amlogic-cpufreq.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 198/210] cpufreq: add a driver for binned Amlogic CPUs"
+    },
+    {
+     "file": "0122-cpufreq-amlogic-add-T7-support.patch",
+     "files": [
+      "drivers/cpufreq/amlogic-cpufreq.c",
+      "drivers/cpufreq/cpufreq-dt-platdev.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] cpufreq: amlogic: add T7 support"
+    },
+    {
+     "file": "0124-clk-meson-add-the-T7-CPU-clock-controller.patch",
+     "files": [
+      "drivers/clk/meson/Kconfig",
+      "drivers/clk/meson/Makefile",
+      "drivers/clk/meson/t7-cpu-clkc.c"
+     ],
+     "new": [
+      "drivers/clk/meson/t7-cpu-clkc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] clk: meson: add the T7 CPU clock controller"
     },
     {
      "file": "0131-clk-meson-t7-keep-the-Ethernet-pipeline-clock-on.patch",

@@ -1,134 +1,11 @@
 {
- "armbian": "97f4686",
+ "armbian": "e736c6d",
  "dirs": {
-  "archive/filogic-6.18": {
+  "archive/filogic-7.3": {
    "branches": [
     "current"
    ],
-   "kernel": "6.18",
-   "patches": [
-    {
-     "file": "patches.armbian/0029-arm64-dts-mediatek-enable-BPI-R3-Mini-eMMC.patch",
-     "files": [
-      "mediatek/mt7986a-bananapi-bpi-r3-mini.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] arm64: dts: mediatek: enable BPI-R3 Mini eMMC"
-    },
-    {
-     "file": "patches.armbian/0030-arm64-dts-mediatek-mux-MDIO-pins-on-BPI-R3-Mini.patch",
-     "files": [
-      "mediatek/mt7986a-bananapi-bpi-r3-mini.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] arm64: dts: mediatek: mux MDIO pins on BPI-R3 Mini"
-    },
-    {
-     "file": "patches.armbian/0031-arm64-dts-mediatek-supply-BPI-R3-Mini-Wi-Fi-calibrat.patch",
-     "files": [
-      "mediatek/mt7986a-bananapi-bpi-r3-mini.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] arm64: dts: mediatek: supply BPI-R3 Mini Wi-Fi calibration"
-    },
-    {
-     "file": "patches.armbian/0032-arm64-dts-mediatek-mt7986-hand-pcie_phy_sel-to-the-P.patch",
-     "files": [
-      "mediatek/mt7986a.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] arm64: dts: mediatek: mt7986: hand pcie_phy_sel to the PCIe PHY"
-    },
-    {
-     "file": "patches.armbian/0034-arm64-dts-mediatek-mt7988-add-dtbs-with-applied-over.patch",
-     "files": [
-      "mediatek/Makefile"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] arm64: dts: mediatek: mt7988: add dtbs with applied overlays for bpi-r4"
-    },
-    {
-     "file": "patches.bpi/0001-arm64-dts-mediatek-mt7988-Disable-2.5G-phy-and-enabl.patch",
-     "files": [
-      "mediatek/mt7988a-bananapi-bpi-r4-2g5.dts",
-      "mediatek/mt7988a.dtsi"
-     ],
-     "status": {
-      "how": "same",
-      "tag": "next-20261229",
-      "where": "next"
-     },
-     "subject": "[PATCH] arm64: dts: mediatek: mt7988: Disable 2.5G phy and enable at board layer"
-    },
-    {
-     "file": "patches.bpi/0019-arm64-dts-mt7988-re-add-sgmiisys.patch",
-     "files": [
-      "mediatek/mt7988a.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] arm64: dts: mt7988: re-add sgmiisys"
-    },
-    {
-     "file": "patches.bpi/0020-arm64-dts-add-usxgmii-pcs-and-link-both-pcs.patch",
-     "files": [
-      "mediatek/mt7988a.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] arm64: dts: add usxgmii pcs and link both pcs"
-    },
-    {
-     "file": "patches.bpi/0021-arm64-dts-update-bpi-r4.dtsi-to-actual-state.patch",
-     "files": [
-      "mediatek/mt7988a-bananapi-bpi-r4.dts",
-      "mediatek/mt7988a-bananapi-bpi-r4.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] arm64: dts: update bpi-r4.dtsi to actual state"
-    },
-    {
-     "file": "patches.bpi/0022-arm64-dts-r4-add-ubi-partition-to-nand.patch",
-     "files": [
-      "mediatek/mt7988a-bananapi-bpi-r4.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] arm64: dts: r4: add ubi partition to nand"
-    },
-    {
-     "file": "patches.bpi/0023-arm64-dts-mediatek-mt7988a-bpi-r4-add-i2c1.patch",
-     "files": [
-      "mediatek/mt7988a-bananapi-bpi-r4.dtsi"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "[PATCH] arm64: dts: mediatek: mt7988a-bpi-r4: add i2c1"
-    }
-   ],
-   "vendor": "mediatek"
-  },
-  "archive/filogic-7.2": {
-   "branches": [
-    "edge"
-   ],
-   "kernel": "7.2",
+   "kernel": "7.3",
    "patches": [
     {
      "file": "patches.armbian/0033-arm64-dts-mediatek-add-glinet-gl-mt2500.patch",
@@ -167,6 +44,46 @@
       "where": "none"
      },
      "subject": "[PATCH] arm64: dts: mediatek: mt7981: add board support nodes"
+    },
+    {
+     "file": "patches.armbian/0044-arm64-dts-mediatek-enable-BPI-R3-Mini-eMMC.patch",
+     "files": [
+      "mediatek/mt7986a-bananapi-bpi-r3-mini.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: enable BPI-R3 Mini eMMC"
+    },
+    {
+     "file": "patches.armbian/0045-arm64-dts-mediatek-mux-MDIO-pins-on-BPI-R3-Mini.patch",
+     "files": [
+      "mediatek/mt7986a-bananapi-bpi-r3-mini.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mux MDIO pins on BPI-R3 Mini"
+    },
+    {
+     "file": "patches.armbian/0046-arm64-dts-mediatek-supply-BPI-R3-Mini-Wi-Fi-calibrat.patch",
+     "files": [
+      "mediatek/mt7986a-bananapi-bpi-r3-mini.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: supply BPI-R3 Mini Wi-Fi calibration"
+    },
+    {
+     "file": "patches.armbian/0047-arm64-dts-mediatek-mt7986-hand-pcie_phy_sel-to-the-P.patch",
+     "files": [
+      "mediatek/mt7986a.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7986: hand pcie_phy_sel to the PCIe PHY"
     },
     {
      "file": "patches.bpi/0019-arm64-dts-mt7988-re-add-sgmiisys.patch",
@@ -228,6 +145,174 @@
       "where": "none"
      },
      "subject": "[PATCH] arm64: dts: mt7988a-bpi-r4: add ubi partition"
+    },
+    {
+     "file": "patches.bpi/0053-arm64-dts-mediatek-mt7988a-bpi-r4-add-i2c1.patch",
+     "files": [
+      "mediatek/mt7988a-bananapi-bpi-r4.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7988a-bpi-r4: add i2c1"
+    }
+   ],
+   "vendor": "mediatek"
+  },
+  "archive/filogic-7.4": {
+   "branches": [
+    "edge"
+   ],
+   "kernel": "7.4",
+   "patches": [
+    {
+     "file": "patches.armbian/0033-arm64-dts-mediatek-add-glinet-gl-mt2500.patch",
+     "files": [
+      "mediatek/Makefile",
+      "mediatek/mt7981b-glinet-gl-mt2500-v1.dts",
+      "mediatek/mt7981b-glinet-gl-mt2500-v2.dts",
+      "mediatek/mt7981b-glinet-gl-mt2500.dtsi"
+     ],
+     "new": [
+      "mediatek/mt7981b-glinet-gl-mt2500-v1.dts",
+      "mediatek/mt7981b-glinet-gl-mt2500-v2.dts",
+      "mediatek/mt7981b-glinet-gl-mt2500.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: add GL.iNet GL-MT2500"
+    },
+    {
+     "file": "patches.armbian/0034-arm64-dts-mediatek-gl-mt2500-add-ramoops.patch",
+     "files": [
+      "mediatek/mt7981b-glinet-gl-mt2500.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: gl-mt2500: add ramoops"
+    },
+    {
+     "file": "patches.armbian/0035-arm64-dts-mediatek-mt7981-add-emmc.patch",
+     "files": [
+      "mediatek/mt7981b.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7981: add board support nodes"
+    },
+    {
+     "file": "patches.armbian/0044-arm64-dts-mediatek-enable-BPI-R3-Mini-eMMC.patch",
+     "files": [
+      "mediatek/mt7986a-bananapi-bpi-r3-mini.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: enable BPI-R3 Mini eMMC"
+    },
+    {
+     "file": "patches.armbian/0045-arm64-dts-mediatek-mux-MDIO-pins-on-BPI-R3-Mini.patch",
+     "files": [
+      "mediatek/mt7986a-bananapi-bpi-r3-mini.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mux MDIO pins on BPI-R3 Mini"
+    },
+    {
+     "file": "patches.armbian/0046-arm64-dts-mediatek-supply-BPI-R3-Mini-Wi-Fi-calibrat.patch",
+     "files": [
+      "mediatek/mt7986a-bananapi-bpi-r3-mini.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: supply BPI-R3 Mini Wi-Fi calibration"
+    },
+    {
+     "file": "patches.armbian/0047-arm64-dts-mediatek-mt7986-hand-pcie_phy_sel-to-the-P.patch",
+     "files": [
+      "mediatek/mt7986a.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7986: hand pcie_phy_sel to the PCIe PHY"
+    },
+    {
+     "file": "patches.bpi/0019-arm64-dts-mt7988-re-add-sgmiisys.patch",
+     "files": [
+      "mediatek/mt7988a.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mt7988: re-add sgmiisys"
+    },
+    {
+     "file": "patches.bpi/0020-arm64-dts-add-usxgmii-pcs-and-link-both-pcs.patch",
+     "files": [
+      "mediatek/mt7988a.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: add usxgmii pcs and link both pcs"
+    },
+    {
+     "file": "patches.bpi/0021-arm64-dts-mediatek-mt7988a-bpi-r4-enable-gmac1-2.patch",
+     "files": [
+      "mediatek/mt7988a-bananapi-bpi-r4.dts",
+      "mediatek/mt7988a-bananapi-bpi-r4.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7988a-bpi-r4: enable gmac1+2"
+    },
+    {
+     "file": "patches.bpi/0023-dts64-enable-sata-and-disable-pcie-slot-CN8-shared.patch",
+     "files": [
+      "mediatek/mt7622-bananapi-bpi-r64.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] dts64: enable sata and disable pcie-slot CN8 (shared)"
+    },
+    {
+     "file": "patches.bpi/0024-arm64-dts-mt7622-fix-sata.patch",
+     "files": [
+      "mediatek/mt7622.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mt7622: fix sata"
+    },
+    {
+     "file": "patches.bpi/0031-arm64-dts-mt7988a-bpi-r4-add-ubi-partition.patch",
+     "files": [
+      "mediatek/mt7988a-bananapi-bpi-r4.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mt7988a-bpi-r4: add ubi partition"
+    },
+    {
+     "file": "patches.bpi/0053-arm64-dts-mediatek-mt7988a-bpi-r4-add-i2c1.patch",
+     "files": [
+      "mediatek/mt7988a-bananapi-bpi-r4.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: mediatek: mt7988a-bpi-r4: add i2c1"
     }
    ],
    "vendor": "mediatek"
@@ -531,7 +616,7 @@
   },
   "archive/meson-s4t7-7.3": {
    "branches": [
-    "edge"
+    "current"
    ],
    "kernel": "7.3",
    "patches": [
@@ -1055,6 +1140,514 @@
       "where": "next"
      },
      "subject": "[PATCH 129/135] arm64: dts: amlogic: t7: add the pipeline clock to the MMC controllers"
+    },
+    {
+     "file": "0137-arm64-dts-amlogic-meson-s4-add-the-thermal-sensor.patch",
+     "files": [
+      "amlogic/meson-s4.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 186/210] arm64: dts: amlogic: meson-s4: add the thermal sensor"
+    },
+    {
+     "file": "0138-arm64-dts-amlogic-meson-s4-s905y4-khadas-vim1s-add-c.patch",
+     "files": [
+      "amlogic/meson-s4-s905y4-khadas-vim1s.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 188/210] arm64: dts: amlogic: meson-s4-s905y4-khadas-vim1s: add chosen node"
+    },
+    {
+     "file": "0141-arm64-dts-amlogic-meson-s4-add-CPU-frequency-scaling.patch",
+     "files": [
+      "amlogic/meson-s4-s805x2-aq222.dts",
+      "amlogic/meson-s4-s805x2.dtsi",
+      "amlogic/meson-s4-s905y4-khadas-vim1s.dts",
+      "amlogic/meson-s4-s905y4.dtsi",
+      "amlogic/meson-s4.dtsi"
+     ],
+     "new": [
+      "amlogic/meson-s4-s805x2.dtsi",
+      "amlogic/meson-s4-s905y4.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 199/210] arm64: dts: amlogic: meson-s4: add CPU frequency scaling"
+    },
+    {
+     "file": "0144-arm64-dts-amlogic-s4-khadas-vim1s-enable-HDMI-audio.patch",
+     "files": [
+      "amlogic/meson-s4-s905y4-khadas-vim1s.dts",
+      "amlogic/meson-s4.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: amlogic: s4: khadas-vim1s: enable HDMI audio"
+    }
+   ],
+   "vendor": "amlogic"
+  },
+  "archive/meson-s4t7-7.4": {
+   "branches": [
+    "edge"
+   ],
+   "kernel": "7.4",
+   "patches": [
+    {
+     "file": "0038-arm64-dts-amlogic-Add-Amlogic-S4-Audio.patch",
+     "files": [
+      "amlogic/meson-s4-s805x2-aq222.dts",
+      "amlogic/meson-s4.dtsi"
+     ],
+     "status": {
+      "date": "2026-01-26",
+      "latest": {
+       "date": "2026-11-10",
+       "id": 1206604,
+       "url": "https://patchwork.kernel.org/series/1206604/",
+       "version": 8
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-11-10",
+       "match": "subject",
+       "name": "arm64: dts: amlogic: Add Amlogic S4 Audio",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261110-audio_drvier-v8-5-1489241e4c83@amlogic.com",
+       "version": 8
+      },
+      "series": "Add support for S4 audio",
+      "state": "new",
+      "subject": "arm64: dts: amlogic: Add Amlogic S4 Audio",
+      "url": "https://lore.kernel.org/r/20260126-audio_drvier-v6-5-99e350855bc2@amlogic.com",
+      "version": 6,
+      "versions": [
+       6
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 38/91] arm64: dts: amlogic: Add Amlogic S4 Audio"
+    },
+    {
+     "file": "0043-arch-arm64-dts-meson-s4-Add-USB2-support.patch",
+     "files": [
+      "amlogic/meson-s4.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 43/91] arch: arm64: dts: meson-s4: Add USB2 support"
+    },
+    {
+     "file": "0044-arch-arm64-dts-meson-s4-s905y4-khadas-vim1s-enable-u.patch",
+     "files": [
+      "amlogic/meson-s4-s905y4-khadas-vim1s.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 44/91] arch: arm64: dts: meson-s4-s905y4-khadas-vim1s: enable usb host"
+    },
+    {
+     "file": "0045-ASoC-meson-add-s4-tohdmitx-control.patch",
+     "files": [
+      "amlogic/meson-s4.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 45/91] ASoC: meson: add s4 tohdmitx control"
+    },
+    {
+     "file": "0046-arm64-dts-amlogic-s4-add-DRM-support.patch",
+     "files": [
+      "amlogic/meson-s4.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 46/91] arm64: dts: amlogic: s4: add DRM support"
+    },
+    {
+     "file": "0047-arm64-amlogic-s4-add-gpu-support.patch",
+     "files": [
+      "amlogic/meson-s4.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 47/91] arm64: amlogic: s4: add gpu support"
+    },
+    {
+     "file": "0048-arm64-dts-meson-s4-s905y4-khadas-vim1s-add-DRM-suppo.patch",
+     "files": [
+      "amlogic/meson-s4-s905y4-khadas-vim1s.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 48/91] arm64: dts: meson-s4-s905y4-khadas-vim1s: add DRM support"
+    },
+    {
+     "file": "0049-arm64-dts-meson-s4-s905y4-khadas-vim1s-add-sound.patch",
+     "files": [
+      "amlogic/meson-s4-s905y4-khadas-vim1s.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 49/91] arm64: dts: meson-s4-s905y4-khadas-vim1s: add sound"
+    },
+    {
+     "file": "0050-enable-panfrost.patch",
+     "files": [
+      "amlogic/meson-s4-s905y4-khadas-vim1s.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 50/91] enable panfrost"
+    },
+    {
+     "file": "0053-arm64-dts-amlogic-Add-video-decoder-driver-support-f.patch",
+     "files": [
+      "amlogic/meson-s4.dtsi"
+     ],
+     "status": {
+      "date": "2026-10-22",
+      "latest": {
+       "date": "2026-10-22",
+       "id": 1191017,
+       "url": "https://patchwork.kernel.org/series/1191017/",
+       "version": 12
+      },
+      "match": "subject",
+      "now": {
+       "date": "2026-10-22",
+       "match": "same",
+       "name": "arm64: dts: amlogic: Add video decoder driver support for S4 SOCs",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261022-b4-s4-vdec-upstream-v12-5-616240978792@amlogic.com",
+       "version": 12
+      },
+      "series": "Add Amlogic stateless H.264 video decoder for S4",
+      "state": "new",
+      "subject": "arm64: dts: amlogic: Add video decoder driver support for S4 SOCs",
+      "url": "https://lore.kernel.org/r/20261022-b4-s4-vdec-upstream-v12-5-616240978792@amlogic.com",
+      "version": 12,
+      "versions": [
+       12
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 53/91] arm64: dts: amlogic: Add video decoder driver support for S4 SOCs"
+    },
+    {
+     "file": "0056-fix-build-errors.patch",
+     "files": [
+      "amlogic/meson-s4.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 56/91] fix build errors"
+    },
+    {
+     "file": "0069-arm64-dts-amlogic-t7-Add-cooling-cells-to-all-CPUs.patch",
+     "files": [
+      "amlogic/amlogic-t7.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261229",
+      "where": "next"
+     },
+     "subject": "[PATCH 69/91] arm64: dts: amlogic: t7: Add cooling cells to all CPUs"
+    },
+    {
+     "file": "0070-arm64-dts-amlogic-t7-Add-thermal-sensor-nodes.patch",
+     "files": [
+      "amlogic/amlogic-t7.dtsi"
+     ],
+     "status": {
+      "date": "2026-04-10",
+      "latest": {
+       "date": "2026-10-16",
+       "id": 1187553,
+       "url": "https://patchwork.kernel.org/series/1187553/",
+       "version": 7
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-10-16",
+       "match": "subject",
+       "name": "arm64: dts: amlogic: t7: Add thermal sensor nodes",
+       "state": "accepted",
+       "url": "https://lore.kernel.org/r/20261016-add-thermal-t7-vim4-v7-2-6eede5450fd4@aliel.fr",
+       "version": 7
+      },
+      "series": "arm64: amlogic: T7 thermal support",
+      "state": "superseded",
+      "subject": "arm64: dts: amlogic: t7: Add thermal sensor nodes",
+      "url": "https://lore.kernel.org/r/20260410-add-thermal-t7-vim4-v1-6-19f2b8da74d7@aliel.fr",
+      "version": 1,
+      "versions": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 70/91] arm64: dts: amlogic: t7: Add thermal sensor nodes"
+    },
+    {
+     "file": "0071-arm64-dts-amlogic-t7-Add-thermal-zones.patch",
+     "files": [
+      "amlogic/amlogic-t7.dtsi"
+     ],
+     "status": {
+      "how": "list",
+      "tag": "next-20261229",
+      "url": "https://lore.kernel.org/r/20261016-add-thermal-t7-vim4-v7-3-6eede5450fd4@aliel.fr",
+      "version": 7,
+      "where": "next"
+     },
+     "subject": "[PATCH 71/91] arm64: dts: amlogic: t7: Add thermal zones"
+    },
+    {
+     "file": "0072-arm64-dts-amlogic-t7-khadas-vim4-Add-fan-cooling-to-.patch",
+     "files": [
+      "amlogic/amlogic-t7-a311d2-khadas-vim4.dts"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261229",
+      "where": "next"
+     },
+     "subject": "[PATCH 72/91] arm64: dts: amlogic: t7: khadas-vim4: Add fan cooling to thermal zones"
+    },
+    {
+     "file": "0078-arm64-dts-amlogic-t7-Add-USB-PHY-nodes.patch",
+     "files": [
+      "amlogic/amlogic-t7.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 78/91] arm64: dts: amlogic: t7: Add USB PHY nodes"
+    },
+    {
+     "file": "0079-arm64-dts-amlogic-t7-Add-USB-controller-node.patch",
+     "files": [
+      "amlogic/amlogic-t7.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 79/91] arm64: dts: amlogic: t7: Add USB controller node"
+    },
+    {
+     "file": "0080-arm64-dts-amlogic-t7-khadas-vim4-Enable-USB.patch",
+     "files": [
+      "amlogic/amlogic-t7-a311d2-khadas-vim4.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 80/91] arm64: dts: amlogic: t7: khadas-vim4: Enable USB"
+    },
+    {
+     "file": "0081-arm64-dts-amlogic-t7-add-VIM4-ethernet-support.patch",
+     "files": [
+      "amlogic/amlogic-t7-a311d2-khadas-vim4.dts",
+      "amlogic/amlogic-t7.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 81/91] arm64: dts: amlogic: t7: add VIM4 ethernet support"
+    },
+    {
+     "file": "0082-arm64-dts-amlogic-t7-add-virtual-RTC-support.patch",
+     "files": [
+      "amlogic/amlogic-t7.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 82/91] arm64: dts: amlogic: t7: add virtual RTC support"
+    },
+    {
+     "file": "0083-arm64-dts-amlogic-t7-add-RTC-support.patch",
+     "files": [
+      "amlogic/amlogic-t7-a311d2-khadas-vim4.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 83/91] arm64: dts: amlogic: t7: add RTC support"
+    },
+    {
+     "file": "0084-arm64-dts-amlogic-t7-add-VIM4-CPU-operating-points.patch",
+     "files": [
+      "amlogic/amlogic-t7-a311d2-khadas-vim4.dts",
+      "amlogic/amlogic-t7.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 84/91] arm64: dts: amlogic: t7: add VIM4 CPU operating points"
+    },
+    {
+     "file": "0089-arm64-dts-amlogic-t7-Add-PCIE-PHY-node.patch",
+     "files": [
+      "amlogic/amlogic-t7.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 89/91] arm64: dts: amlogic: t7: Add PCIE PHY node"
+    },
+    {
+     "file": "0090-arm64-dts-amlogic-t7-Add-PCIE-controller-node.patch",
+     "files": [
+      "amlogic/amlogic-t7.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 90/91] arm64: dts: amlogic: t7: Add PCIE controller node"
+    },
+    {
+     "file": "0091-arm64-dts-amlogic-t7-khadas-vim4-Enable-PCIE.patch",
+     "files": [
+      "amlogic/amlogic-t7-a311d2-khadas-vim4.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 91/91] arm64: dts: amlogic: t7: khadas-vim4: Enable PCIE"
+    },
+    {
+     "file": "0093-arm64-dts-amlogic-t7-khadas-vim4-enable-Bluetooth-on-UART-C.patch",
+     "files": [
+      "amlogic/amlogic-t7-a311d2-khadas-vim4.dts",
+      "amlogic/amlogic-t7.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: amlogic: t7: khadas-vim4: enable Bluetooth on UART C"
+    },
+    {
+     "file": "0097-arm64-dts-amlogic-t7-add-Mali-GPU-node.patch",
+     "files": [
+      "amlogic/amlogic-t7-a311d2-khadas-vim4.dts",
+      "amlogic/amlogic-t7.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: amlogic: t7: add Mali GPU node"
+    },
+    {
+     "file": "0100-arm64-dts-amlogic-t7-add-audio-nodes.patch",
+     "files": [
+      "amlogic/amlogic-t7.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: amlogic: t7: add audio nodes"
+    },
+    {
+     "file": "0101-arm64-dts-amlogic-t7-khadas-vim4-add-sound-card.patch",
+     "files": [
+      "amlogic/amlogic-t7-a311d2-khadas-vim4.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: amlogic: t7: khadas-vim4: add sound card"
+    },
+    {
+     "file": "0107-arm64-dts-amlogic-t7-add-the-display-enable-HDMI-on-.patch",
+     "files": [
+      "amlogic/amlogic-t7-a311d2-khadas-vim4.dts",
+      "amlogic/amlogic-t7.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 107/107] arm64: dts: amlogic: t7: add the display, enable HDMI on VIM4"
+    },
+    {
+     "file": "0114-FROMLIST-v4-arm64-dts-amlogic-a1-c3-s4-t7-Add-bus-cl.patch",
+     "files": [
+      "amlogic/amlogic-c3.dtsi",
+      "amlogic/amlogic-t7.dtsi",
+      "amlogic/meson-a1.dtsi",
+      "amlogic/meson-s4.dtsi"
+     ],
+     "status": {
+      "date": "2026-10-01",
+      "latest": {
+       "date": "2026-12-15",
+       "id": 1244333,
+       "url": "https://patchwork.kernel.org/series/1244333/",
+       "version": 6
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-15",
+       "match": "same",
+       "name": "arm64: dts: amlogic: a1-c3-s4-t7: Add bus clock to PWM controller nodes",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261215-add-t7-sys-pwm-clk-v6-3-1424cd414ba5@aliel.fr",
+       "version": 6
+      },
+      "series": "Add T7 PWM bus clock support",
+      "state": "new",
+      "subject": "arm64: dts: amlogic: a1-c3-s4-t7: Add bus clock to PWM controller nodes",
+      "url": "https://lore.kernel.org/r/20261001-add-t7-sys-pwm-clk-v4-3-8ed2b1e0cdfe@aliel.fr",
+      "version": 4,
+      "versions": [
+       4,
+       5,
+       6
+      ],
+      "where": "list"
+     },
+     "subject": "[PATCH 191/210] FROMLIST(v4): arm64: dts: amlogic: a1-c3-s4-t7: Add bus clock to PWM controller nodes"
+    },
+    {
+     "file": "0117-arm64-dts-amlogic-t7-add-the-bus-clock-to-the-therma.patch",
+     "files": [
+      "amlogic/amlogic-t7.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH 117/117] arm64: dts: amlogic: t7: add the bus clock to the thermal sensors"
+    },
+    {
+     "file": "0125-arm64-dts-amlogic-t7-scale-the-CPU-up-to-2.208-GHz.patch",
+     "files": [
+      "amlogic/amlogic-t7-a311d2-khadas-vim4.dts",
+      "amlogic/amlogic-t7.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: amlogic: t7: scale the CPU up to 2.208 GHz"
     },
     {
      "file": "0137-arm64-dts-amlogic-meson-s4-add-the-thermal-sensor.patch",

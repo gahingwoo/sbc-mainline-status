@@ -4373,7 +4373,8 @@
   "meson-s4-s905y4-khadas-vim1s": [
    {
     "branches": [
-     "edge 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/meson-s4t7-7.3",
     "file": "0033-rtc-hym8563-try-multiple-times-to-init-device.patch",
@@ -4388,7 +4389,8 @@
    },
    {
     "branches": [
-     "edge 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/meson-s4t7-7.3",
     "file": "0040-amlogic-0172-clk-meson-s4-peripherals-keep-the-video-clocks-runni.patch",
@@ -4403,7 +4405,8 @@
    },
    {
     "branches": [
-     "edge 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/meson-s4t7-7.3",
     "file": "0040-amlogic-0173-clk-meson-s4-pll-make-the-HDMI-PLL-read-only.patch",
@@ -4418,7 +4421,8 @@
    },
    {
     "branches": [
-     "edge 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/meson-s4t7-7.3",
     "file": "0103-pmdomain-amlogic-t7-keep-the-VPU-power-domains-on.patch",
@@ -4433,7 +4437,8 @@
    },
    {
     "branches": [
-     "edge 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/meson-s4t7-7.3",
     "file": "0113-FROMLIST-v4-pwm-meson-Add-optional-bus-clock-for-S4-.patch",
@@ -4472,7 +4477,8 @@
    },
    {
     "branches": [
-     "edge 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/meson-s4t7-7.3",
     "file": "0118-firmware-meson_sm-add-the-S4-clock-and-DVFS-services.patch",
@@ -4488,7 +4494,7 @@
    },
    {
     "branches": [
-     "edge 7.3"
+     "current 7.3"
     ],
     "dir": "archive/meson-s4t7-7.3",
     "file": "0128-mmc-meson-gx-enable-the-bus-pipeline-clock-on-T7.patch",
@@ -4505,7 +4511,8 @@
    },
    {
     "branches": [
-     "edge 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/meson-s4t7-7.3",
     "file": "0134-mmc-meson-gx-add-the-S4-interface-3-tuning.patch",
@@ -4520,7 +4527,8 @@
    },
    {
     "branches": [
-     "edge 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/meson-s4t7-7.3",
     "file": "0135-mmc-meson-gx-use-the-interface-3-tuning-on-T7.patch",
@@ -4535,7 +4543,8 @@
    },
    {
     "branches": [
-     "edge 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/meson-s4t7-7.3",
     "file": "0140-clk-meson-s4-pll-add-the-CPU-clocks.patch",
@@ -4551,7 +4560,8 @@
    },
    {
     "branches": [
-     "edge 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/meson-s4t7-7.3",
     "file": "0146-pmdomain-amlogic-t7-keep-the-USB-SDIO-and-eMMC-domai.patch",
@@ -4566,7 +4576,8 @@
    },
    {
     "branches": [
-     "edge 7.3"
+     "current 7.3",
+     "edge 7.4"
     ],
     "dir": "archive/meson-s4t7-7.3",
     "file": "0147-net-stmmac-meson8b-reset-the-MAC-after-a-WoL-resume.patch",
@@ -6431,11 +6442,11 @@
   "mt7986a-bananapi-bpi-r3-mini": [
    {
     "branches": [
-     "current 6.18",
-     "edge 7.2"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-6.18",
-    "file": "patches.armbian/0033-usb-xhci-mtk-halt-xHCI-controller-on-shutdown.patch",
+    "dir": "archive/filogic-7.3",
+    "file": "patches.armbian/0041-usb-xhci-mtk-quiesce-controller-on-shutdown.patch",
     "files": [
      "drivers/usb/host/xhci-mtk.c"
     ],
@@ -6447,10 +6458,11 @@
    },
    {
     "branches": [
-     "current 6.18"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-6.18",
-    "file": "patches.armbian/0035-usb-xhci-mtk-resume-the-controller-before-shutdown.patch",
+    "dir": "archive/filogic-7.3",
+    "file": "patches.armbian/0048-usb-xhci-mtk-resume-the-controller-before-shutdown.patch",
     "files": [
      "drivers/usb/host/xhci-mtk.c"
     ],
@@ -6458,14 +6470,15 @@
     "status": {
      "where": "none"
     },
-    "subject": "[PATCH 35/41] usb: xhci-mtk: resume the controller before shutdown"
+    "subject": "[PATCH] usb: xhci-mtk: resume the controller before shutdown"
    },
    {
     "branches": [
-     "current 6.18"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-6.18",
-    "file": "patches.armbian/0036-net-ethernet-mtk_eth_soc-free-the-LRO-slot-of-a-repl.patch",
+    "dir": "archive/filogic-7.3",
+    "file": "patches.armbian/0049-net-ethernet-mtk_eth_soc-free-the-LRO-slot-of-a-repl.patch",
     "files": [
      "drivers/net/ethernet/mediatek/mtk_eth_soc.c"
     ],
@@ -6473,14 +6486,15 @@
     "status": {
      "where": "none"
     },
-    "subject": "[PATCH 36/41] net: ethernet: mtk_eth_soc: free the LRO slot of a replaced rule"
+    "subject": "[PATCH] net: ethernet: mtk_eth_soc: free the LRO slot of a replaced rule"
    },
    {
     "branches": [
-     "current 6.18"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-6.18",
-    "file": "patches.armbian/0041-net-ethernet-mtk_eth_soc-do-not-save-uninitialized-T.patch",
+    "dir": "archive/filogic-7.3",
+    "file": "patches.armbian/0050-net-ethernet-mtk_eth_soc-do-not-save-uninitialized-T.patch",
     "files": [
      "drivers/net/ethernet/mediatek/mtk_eth_soc.c"
     ],
@@ -6488,15 +6502,15 @@
     "status": {
      "where": "none"
     },
-    "subject": "[PATCH 41/41] net: ethernet: mtk_eth_soc: do not save uninitialized TDMA state"
+    "subject": "[PATCH] net: ethernet: mtk_eth_soc: do not save uninitialized TDMA state"
    },
    {
     "branches": [
-     "current 6.18",
-     "edge 7.2"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-6.18",
-    "file": "patches.bpi/0002-net-ethernet-mtk_eth_soc-Add-register-definitions-fo.patch",
+    "dir": "archive/filogic-7.3",
+    "file": "patches.bpi/0001-net-ethernet-mtk_eth_soc-Add-register-definitions-fo.patch",
     "files": [
      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
      "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
@@ -6540,11 +6554,11 @@
    },
    {
     "branches": [
-     "current 6.18",
-     "edge 7.2"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-6.18",
-    "file": "patches.bpi/0003-net-ethernet-mtk_eth_soc-Add-RSS-support.patch",
+    "dir": "archive/filogic-7.3",
+    "file": "patches.bpi/0002-net-ethernet-mtk_eth_soc-Add-RSS-support.patch",
     "files": [
      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
      "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
@@ -6581,26 +6595,11 @@
    },
    {
     "branches": [
-     "current 6.18"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-6.18",
-    "file": "patches.bpi/0004-net-ethernet-mtk_eth_soc-Fix-immutable-string-IRQ-se.patch",
-    "files": [
-     "drivers/net/ethernet/mediatek/mtk_eth_soc.c"
-    ],
-    "group": "drivers/net/ethernet/mediatek",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] net: ethernet: mtk_eth_soc: Fix immutable string IRQ setup"
-   },
-   {
-    "branches": [
-     "current 6.18",
-     "edge 7.2"
-    ],
-    "dir": "archive/filogic-6.18",
-    "file": "patches.bpi/0005-net-ethernet-mtk_eth_soc-Add-LRO-support.patch",
+    "dir": "archive/filogic-7.3",
+    "file": "patches.bpi/0003-net-ethernet-mtk_eth_soc-Add-LRO-support.patch",
     "files": [
      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
      "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
@@ -6637,11 +6636,28 @@
    },
    {
     "branches": [
-     "current 6.18",
-     "edge 7.2"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-6.18",
-    "file": "patches.bpi/0006-net-ethernet-mtk_eth_soc-add-paths-and-SerDes-modes-.patch",
+    "dir": "archive/filogic-7.3",
+    "file": "patches.bpi/0016-net-ethernet-mtk_eth_soc-add-more-DMA-monitor-for-MT.patch",
+    "files": [
+     "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
+     "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
+    ],
+    "group": "drivers/net/ethernet/mediatek",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] net: ethernet: mtk_eth_soc: add more DMA monitor for MT7988"
+   },
+   {
+    "branches": [
+     "current 7.3",
+     "edge 7.4"
+    ],
+    "dir": "archive/filogic-7.3",
+    "file": "patches.bpi/0017-net-ethernet-mtk_eth_soc-add-paths-and-SerDes-modes-.patch",
     "files": [
      "drivers/net/ethernet/mediatek/mtk_eth_path.c",
      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
@@ -6679,26 +6695,10 @@
    },
    {
     "branches": [
-     "current 6.18",
-     "edge 7.2"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-6.18",
-    "file": "patches.bpi/0015-net-ethernet-mtk_eth_soc-add-more-DMA-monitor-for-MT.patch",
-    "files": [
-     "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
-     "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
-    ],
-    "group": "drivers/net/ethernet/mediatek",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] net: ethernet: mtk_eth_soc: add more DMA monitor for MT7988"
-   },
-   {
-    "branches": [
-     "edge 7.2"
-    ],
-    "dir": "archive/filogic-7.2",
+    "dir": "archive/filogic-7.3",
     "file": "patches.bpi/0018-net-ethernet-move-desc-assignment-below-check-for-it.patch",
     "files": [
      "drivers/net/ethernet/mediatek/mtk_eth_soc.c"
@@ -6711,9 +6711,10 @@
    },
    {
     "branches": [
-     "edge 7.2"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-7.2",
+    "dir": "archive/filogic-7.3",
     "file": "patches.bpi/0025-net-ethernet-mtk_eth_soc-support-forced-reset-contro.patch",
     "files": [
      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
@@ -6727,9 +6728,10 @@
    },
    {
     "branches": [
-     "edge 7.2"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-7.2",
+    "dir": "archive/filogic-7.3",
     "file": "patches.bpi/0026-net-mediatek-add-proprietary-debugfs.patch",
     "files": [
      "drivers/net/ethernet/mediatek/Makefile",
@@ -6750,9 +6752,10 @@
    },
    {
     "branches": [
-     "edge 7.2"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-7.2",
+    "dir": "archive/filogic-7.3",
     "file": "patches.bpi/0028-enable-debugfs.patch",
     "files": [
      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
@@ -6766,9 +6769,10 @@
    },
    {
     "branches": [
-     "edge 7.2"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-7.2",
+    "dir": "archive/filogic-7.3",
     "file": "patches.bpi/0030-net-mediatek-change-mt7986-from-RSS-to-LRO-only-1-po.patch",
     "files": [
      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
@@ -6784,11 +6788,11 @@
   "mt7988a-bananapi-bpi-r4": [
    {
     "branches": [
-     "current 6.18",
-     "edge 7.2"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-6.18",
-    "file": "patches.armbian/0033-usb-xhci-mtk-halt-xHCI-controller-on-shutdown.patch",
+    "dir": "archive/filogic-7.3",
+    "file": "patches.armbian/0041-usb-xhci-mtk-quiesce-controller-on-shutdown.patch",
     "files": [
      "drivers/usb/host/xhci-mtk.c"
     ],
@@ -6800,10 +6804,11 @@
    },
    {
     "branches": [
-     "current 6.18"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-6.18",
-    "file": "patches.armbian/0035-usb-xhci-mtk-resume-the-controller-before-shutdown.patch",
+    "dir": "archive/filogic-7.3",
+    "file": "patches.armbian/0048-usb-xhci-mtk-resume-the-controller-before-shutdown.patch",
     "files": [
      "drivers/usb/host/xhci-mtk.c"
     ],
@@ -6811,14 +6816,15 @@
     "status": {
      "where": "none"
     },
-    "subject": "[PATCH 35/41] usb: xhci-mtk: resume the controller before shutdown"
+    "subject": "[PATCH] usb: xhci-mtk: resume the controller before shutdown"
    },
    {
     "branches": [
-     "current 6.18"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-6.18",
-    "file": "patches.armbian/0036-net-ethernet-mtk_eth_soc-free-the-LRO-slot-of-a-repl.patch",
+    "dir": "archive/filogic-7.3",
+    "file": "patches.armbian/0049-net-ethernet-mtk_eth_soc-free-the-LRO-slot-of-a-repl.patch",
     "files": [
      "drivers/net/ethernet/mediatek/mtk_eth_soc.c"
     ],
@@ -6826,14 +6832,15 @@
     "status": {
      "where": "none"
     },
-    "subject": "[PATCH 36/41] net: ethernet: mtk_eth_soc: free the LRO slot of a replaced rule"
+    "subject": "[PATCH] net: ethernet: mtk_eth_soc: free the LRO slot of a replaced rule"
    },
    {
     "branches": [
-     "current 6.18"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-6.18",
-    "file": "patches.armbian/0041-net-ethernet-mtk_eth_soc-do-not-save-uninitialized-T.patch",
+    "dir": "archive/filogic-7.3",
+    "file": "patches.armbian/0050-net-ethernet-mtk_eth_soc-do-not-save-uninitialized-T.patch",
     "files": [
      "drivers/net/ethernet/mediatek/mtk_eth_soc.c"
     ],
@@ -6841,15 +6848,15 @@
     "status": {
      "where": "none"
     },
-    "subject": "[PATCH 41/41] net: ethernet: mtk_eth_soc: do not save uninitialized TDMA state"
+    "subject": "[PATCH] net: ethernet: mtk_eth_soc: do not save uninitialized TDMA state"
    },
    {
     "branches": [
-     "current 6.18",
-     "edge 7.2"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-6.18",
-    "file": "patches.bpi/0002-net-ethernet-mtk_eth_soc-Add-register-definitions-fo.patch",
+    "dir": "archive/filogic-7.3",
+    "file": "patches.bpi/0001-net-ethernet-mtk_eth_soc-Add-register-definitions-fo.patch",
     "files": [
      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
      "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
@@ -6893,11 +6900,11 @@
    },
    {
     "branches": [
-     "current 6.18",
-     "edge 7.2"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-6.18",
-    "file": "patches.bpi/0003-net-ethernet-mtk_eth_soc-Add-RSS-support.patch",
+    "dir": "archive/filogic-7.3",
+    "file": "patches.bpi/0002-net-ethernet-mtk_eth_soc-Add-RSS-support.patch",
     "files": [
      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
      "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
@@ -6934,26 +6941,11 @@
    },
    {
     "branches": [
-     "current 6.18"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-6.18",
-    "file": "patches.bpi/0004-net-ethernet-mtk_eth_soc-Fix-immutable-string-IRQ-se.patch",
-    "files": [
-     "drivers/net/ethernet/mediatek/mtk_eth_soc.c"
-    ],
-    "group": "drivers/net/ethernet/mediatek",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] net: ethernet: mtk_eth_soc: Fix immutable string IRQ setup"
-   },
-   {
-    "branches": [
-     "current 6.18",
-     "edge 7.2"
-    ],
-    "dir": "archive/filogic-6.18",
-    "file": "patches.bpi/0005-net-ethernet-mtk_eth_soc-Add-LRO-support.patch",
+    "dir": "archive/filogic-7.3",
+    "file": "patches.bpi/0003-net-ethernet-mtk_eth_soc-Add-LRO-support.patch",
     "files": [
      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
      "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
@@ -6990,11 +6982,28 @@
    },
    {
     "branches": [
-     "current 6.18",
-     "edge 7.2"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-6.18",
-    "file": "patches.bpi/0006-net-ethernet-mtk_eth_soc-add-paths-and-SerDes-modes-.patch",
+    "dir": "archive/filogic-7.3",
+    "file": "patches.bpi/0016-net-ethernet-mtk_eth_soc-add-more-DMA-monitor-for-MT.patch",
+    "files": [
+     "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
+     "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
+    ],
+    "group": "drivers/net/ethernet/mediatek",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] net: ethernet: mtk_eth_soc: add more DMA monitor for MT7988"
+   },
+   {
+    "branches": [
+     "current 7.3",
+     "edge 7.4"
+    ],
+    "dir": "archive/filogic-7.3",
+    "file": "patches.bpi/0017-net-ethernet-mtk_eth_soc-add-paths-and-SerDes-modes-.patch",
     "files": [
      "drivers/net/ethernet/mediatek/mtk_eth_path.c",
      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
@@ -7032,41 +7041,10 @@
    },
    {
     "branches": [
-     "current 6.18",
-     "edge 7.2"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-6.18",
-    "file": "patches.bpi/0015-net-ethernet-mtk_eth_soc-add-more-DMA-monitor-for-MT.patch",
-    "files": [
-     "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
-     "drivers/net/ethernet/mediatek/mtk_eth_soc.h"
-    ],
-    "group": "drivers/net/ethernet/mediatek",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] net: ethernet: mtk_eth_soc: add more DMA monitor for MT7988"
-   },
-   {
-    "branches": [
-     "current 6.18"
-    ],
-    "dir": "archive/filogic-6.18",
-    "file": "patches.bpi/0017-net-sfp-Fixup-for-OEM-SFP-2.5G-T-R-RM-module.patch",
-    "files": [
-     "drivers/net/phy/sfp.c"
-    ],
-    "group": "drivers/net/phy",
-    "status": {
-     "where": "none"
-    },
-    "subject": "[PATCH] net: sfp: Fixup for OEM SFP-2.5G-T(-R-RM) module"
-   },
-   {
-    "branches": [
-     "edge 7.2"
-    ],
-    "dir": "archive/filogic-7.2",
+    "dir": "archive/filogic-7.3",
     "file": "patches.bpi/0018-net-ethernet-move-desc-assignment-below-check-for-it.patch",
     "files": [
      "drivers/net/ethernet/mediatek/mtk_eth_soc.c"
@@ -7079,9 +7057,10 @@
    },
    {
     "branches": [
-     "edge 7.2"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-7.2",
+    "dir": "archive/filogic-7.3",
     "file": "patches.bpi/0025-net-ethernet-mtk_eth_soc-support-forced-reset-contro.patch",
     "files": [
      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
@@ -7095,9 +7074,10 @@
    },
    {
     "branches": [
-     "edge 7.2"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-7.2",
+    "dir": "archive/filogic-7.3",
     "file": "patches.bpi/0026-net-mediatek-add-proprietary-debugfs.patch",
     "files": [
      "drivers/net/ethernet/mediatek/Makefile",
@@ -7118,9 +7098,10 @@
    },
    {
     "branches": [
-     "edge 7.2"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-7.2",
+    "dir": "archive/filogic-7.3",
     "file": "patches.bpi/0028-enable-debugfs.patch",
     "files": [
      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
@@ -7134,9 +7115,10 @@
    },
    {
     "branches": [
-     "edge 7.2"
+     "current 7.3",
+     "edge 7.4"
     ],
-    "dir": "archive/filogic-7.2",
+    "dir": "archive/filogic-7.3",
     "file": "patches.bpi/0030-net-mediatek-change-mt7986-from-RSS-to-LRO-only-1-po.patch",
     "files": [
      "drivers/net/ethernet/mediatek/mtk_eth_soc.c",
@@ -7147,6 +7129,22 @@
      "where": "none"
     },
     "subject": "[PATCH] net: mediatek change mt7986 from RSS to LRO (only 1 possible) - untested"
+   },
+   {
+    "branches": [
+     "current 7.3",
+     "edge 7.4"
+    ],
+    "dir": "archive/filogic-7.3",
+    "file": "patches.bpi/0052-net-sfp-Fixup-for-OEM-SFP-2.5G-T-R-RM-module.patch",
+    "files": [
+     "drivers/net/phy/sfp.c"
+    ],
+    "group": "drivers/net/phy",
+    "status": {
+     "where": "none"
+    },
+    "subject": "[PATCH] net: sfp: Fixup for OEM SFP-2.5G-T(-R-RM) module"
    }
   ],
   "mt8395-radxa-nio-12l": [
@@ -284568,7 +284566,7 @@
   ]
  },
  "meta": {
-  "armbian": "97f4686",
+  "armbian": "e736c6d",
   "next": "next-20261229",
   "openwrt": null,
   "release": "v7.4"

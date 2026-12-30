@@ -857,7 +857,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-29T17:09:49+00:00",
+ "generated": "2026-12-30T05:18:31+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -886,7 +886,7 @@
    "v7.4"
   ],
   "latest_tag": "v7.4",
-  "armbian_build": "97f4686 2026-12-29",
+  "armbian_build": "e736c6d 2026-12-30",
   "armbian_apt": "apt.armbian.com apt-noble-Packages.gz"
  },
  "levels": {
@@ -47527,14 +47527,14 @@
   ]
  },
  "patches_meta": {
-  "armbian": "97f4686",
+  "armbian": "e736c6d",
   "openwrt": null,
   "release": "v7.4",
   "next": "next-20261229"
  },
  "openwrt_patches_meta": {
   "armbian": null,
-  "openwrt": "365a1c4",
+  "openwrt": "218fac3",
   "release": "v7.4",
   "next": "next-20261229"
  },
@@ -53255,7 +53255,8 @@
       "where": "list"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-c3.dtsi",
@@ -53522,7 +53523,8 @@
       "where": "list"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-c3.dtsi",
@@ -64363,14 +64365,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-a64-pine64-plus",
     "boot": {
-     "PASS": 700,
+     "PASS": 689,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 96242,
-     "FAIL": 2266,
-     "INCONCLUSIVE": 56621
+     "PASS": 95159,
+     "FAIL": 2222,
+     "INCONCLUSIVE": 55795
     }
    }
   },
@@ -90380,14 +90382,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/bcm2711-rpi-4-b",
     "boot": {
-     "PASS": 2802,
+     "PASS": 2751,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 324976,
-     "FAIL": 10580,
-     "INCONCLUSIVE": 168590
+     "PASS": 323477,
+     "FAIL": 10472,
+     "INCONCLUSIVE": 165814
     }
    }
   },
@@ -93808,7 +93810,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/bcm2837-rpi-3-b-plus",
     "boot": {
-     "PASS": 10,
+     "PASS": 9,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -94587,7 +94589,8 @@
       "where": "list"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-c3.dtsi",
@@ -94780,7 +94783,8 @@
       "where": "list"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-c3.dtsi",
@@ -98765,14 +98769,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12b-a311d-khadas-vim3",
     "boot": {
-     "PASS": 704,
+     "PASS": 709,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 6295,
+     "PASS": 6050,
      "FAIL": 2,
-     "INCONCLUSIVE": 540
+     "INCONCLUSIVE": 519
     }
    }
   },
@@ -116200,14 +116204,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-gxl-s905x-libretech-cc",
     "boot": {
-     "PASS": 256,
+     "PASS": 257,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 32688,
-     "FAIL": 805,
-     "INCONCLUSIVE": 22173
+     "PASS": 33944,
+     "FAIL": 835,
+     "INCONCLUSIVE": 23083
     }
    }
   },
@@ -124916,14 +124920,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-h5-libretech-all-h3-cc",
     "boot": {
-     "PASS": 673,
+     "PASS": 659,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 40901,
-     "FAIL": 1368,
-     "INCONCLUSIVE": 57678
+     "PASS": 40200,
+     "FAIL": 1331,
+     "INCONCLUSIVE": 56438
     }
    }
   },
@@ -150193,7 +150197,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mm-innocomm-wb15-evk",
     "boot": {
-     "PASS": 622,
+     "PASS": 611,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -175051,14 +175055,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-evk",
     "boot": {
-     "PASS": 200,
+     "PASS": 203,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 77686,
-     "FAIL": 2974,
-     "INCONCLUSIVE": 33313
+     "PASS": 81510,
+     "FAIL": 3108,
+     "INCONCLUSIVE": 34856
     }
    }
   },
@@ -186186,7 +186190,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-tqma8mpql-mba8mpxl",
     "boot": {
-     "PASS": 664,
+     "PASS": 652,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -191691,14 +191695,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-verdin-nonwifi-dahlia",
     "boot": {
-     "PASS": 155,
+     "PASS": 158,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 25197,
-     "FAIL": 1330,
-     "INCONCLUSIVE": 19865
+     "PASS": 26118,
+     "FAIL": 1368,
+     "INCONCLUSIVE": 21110
     }
    }
   },
@@ -216001,7 +216005,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx93-11x11-frdm",
     "boot": {
-     "PASS": 537,
+     "PASS": 540,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -262978,12 +262982,13 @@
     {
      "subject": "[PATCH] dts64: enable sata and disable pcie-slot CN8 (shared)",
      "file": "patches.bpi/0023-dts64-enable-sata-and-disable-pcie-slot-CN8-shared.patch",
-     "dir": "archive/filogic-7.2",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "edge 7.2"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7622-bananapi-bpi-r64.dts"
@@ -262992,12 +262997,13 @@
     {
      "subject": "[PATCH] arm64: dts: mt7622: fix sata",
      "file": "patches.bpi/0024-arm64-dts-mt7622-fix-sata.patch",
-     "dir": "archive/filogic-7.2",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "edge 7.2"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7622.dtsi"
@@ -263582,12 +263588,13 @@
     {
      "subject": "[PATCH] arm64: dts: mt7622: fix sata",
      "file": "patches.bpi/0024-arm64-dts-mt7622-fix-sata.patch",
-     "dir": "archive/filogic-7.2",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "edge 7.2"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7622.dtsi"
@@ -264097,12 +264104,13 @@
     {
      "subject": "[PATCH] arm64: dts: mediatek: mt7981: add board support nodes",
      "file": "patches.armbian/0035-arm64-dts-mediatek-mt7981-add-emmc.patch",
-     "dir": "archive/filogic-7.2",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "edge 7.2"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7981b.dtsi"
@@ -264341,12 +264349,13 @@
     {
      "subject": "[PATCH] arm64: dts: mediatek: mt7981: add board support nodes",
      "file": "patches.armbian/0035-arm64-dts-mediatek-mt7981-add-emmc.patch",
-     "dir": "archive/filogic-7.2",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "edge 7.2"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7981b.dtsi"
@@ -264610,12 +264619,13 @@
     {
      "subject": "[PATCH] arm64: dts: mediatek: mt7981: add board support nodes",
      "file": "patches.armbian/0035-arm64-dts-mediatek-mt7981-add-emmc.patch",
-     "dir": "archive/filogic-7.2",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "edge 7.2"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7981b.dtsi"
@@ -264821,13 +264831,14 @@
    "patches": [
     {
      "subject": "[PATCH] arm64: dts: mediatek: mt7986: hand pcie_phy_sel to the PCIe PHY",
-     "file": "patches.armbian/0032-arm64-dts-mediatek-mt7986-hand-pcie_phy_sel-to-the-P.patch",
-     "dir": "archive/filogic-6.18",
+     "file": "patches.armbian/0047-arm64-dts-mediatek-mt7986-hand-pcie_phy_sel-to-the-P.patch",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "current 6.18"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7986a.dtsi"
@@ -265208,13 +265219,14 @@
    "patches": [
     {
      "subject": "[PATCH] arm64: dts: mediatek: mt7986: hand pcie_phy_sel to the PCIe PHY",
-     "file": "patches.armbian/0032-arm64-dts-mediatek-mt7986-hand-pcie_phy_sel-to-the-P.patch",
-     "dir": "archive/filogic-6.18",
+     "file": "patches.armbian/0047-arm64-dts-mediatek-mt7986-hand-pcie_phy_sel-to-the-P.patch",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "current 6.18"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7986a.dtsi"
@@ -265664,6 +265676,15 @@
      "page": "https://armbian.com/boards/bananapir3mini",
      "image": "https://cache.armbian.com/images/272/bananapir3mini.png",
      "branches": {
+      "oldlts": {
+       "package": "linux-image-oldlts-filogic",
+       "kernel": null,
+       "armbian_version": null,
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "note": "no package found in the Armbian apt index"
+      },
       "current": {
        "package": "linux-image-current-filogic",
        "kernel": "6.18.70",
@@ -265671,6 +265692,28 @@
        "kernel_major_minor": "6.18",
        "mainline_tag": "v6.18",
        "vendor_kernel": false,
+       "note": "armbian/build checkout says 7.3, apt has 6.18: checkout is stale",
+       "dtb": "mt7986a-bananapi-bpi-r3-mini.dtb",
+       "features": {
+        "ethernet": "described",
+        "pcie": "described",
+        "usb3": "described",
+        "spi_flash": "absent",
+        "usbc_pd": "absent",
+        "rtc": "absent",
+        "thermal": "described",
+        "adc": "disabled",
+        "rng": "described"
+       }
+      },
+      "edge": {
+       "package": "linux-image-edge-filogic",
+       "kernel": "7.2.3",
+       "armbian_version": "26.11.10",
+       "kernel_major_minor": "7.2",
+       "mainline_tag": "v7.2",
+       "vendor_kernel": false,
+       "note": "armbian/build checkout says 7.4, apt has 7.2: checkout is stale",
        "dtb": "mt7986a-bananapi-bpi-r3-mini.dtb",
        "features": {
         "ethernet": "described",
@@ -265696,7 +265739,8 @@
     "basis": "patches",
     "no_vendor": "none",
     "branches": [
-     "current"
+     "current",
+     "edge"
     ],
     "missing": []
    },
@@ -265712,13 +265756,14 @@
    "patches": [
     {
      "subject": "[PATCH] arm64: dts: mediatek: enable BPI-R3 Mini eMMC",
-     "file": "patches.armbian/0029-arm64-dts-mediatek-enable-BPI-R3-Mini-eMMC.patch",
-     "dir": "archive/filogic-6.18",
+     "file": "patches.armbian/0044-arm64-dts-mediatek-enable-BPI-R3-Mini-eMMC.patch",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "current 6.18"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7986a-bananapi-bpi-r3-mini.dts"
@@ -265726,13 +265771,14 @@
     },
     {
      "subject": "[PATCH] arm64: dts: mediatek: mux MDIO pins on BPI-R3 Mini",
-     "file": "patches.armbian/0030-arm64-dts-mediatek-mux-MDIO-pins-on-BPI-R3-Mini.patch",
-     "dir": "archive/filogic-6.18",
+     "file": "patches.armbian/0045-arm64-dts-mediatek-mux-MDIO-pins-on-BPI-R3-Mini.patch",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "current 6.18"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7986a-bananapi-bpi-r3-mini.dts"
@@ -265740,13 +265786,14 @@
     },
     {
      "subject": "[PATCH] arm64: dts: mediatek: supply BPI-R3 Mini Wi-Fi calibration",
-     "file": "patches.armbian/0031-arm64-dts-mediatek-supply-BPI-R3-Mini-Wi-Fi-calibrat.patch",
-     "dir": "archive/filogic-6.18",
+     "file": "patches.armbian/0046-arm64-dts-mediatek-supply-BPI-R3-Mini-Wi-Fi-calibrat.patch",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "current 6.18"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7986a-bananapi-bpi-r3-mini.dts"
@@ -265754,13 +265801,14 @@
     },
     {
      "subject": "[PATCH] arm64: dts: mediatek: mt7986: hand pcie_phy_sel to the PCIe PHY",
-     "file": "patches.armbian/0032-arm64-dts-mediatek-mt7986-hand-pcie_phy_sel-to-the-P.patch",
-     "dir": "archive/filogic-6.18",
+     "file": "patches.armbian/0047-arm64-dts-mediatek-mt7986-hand-pcie_phy_sel-to-the-P.patch",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "current 6.18"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7986a.dtsi"
@@ -266177,13 +266225,14 @@
    "patches": [
     {
      "subject": "[PATCH] arm64: dts: mediatek: mt7986: hand pcie_phy_sel to the PCIe PHY",
-     "file": "patches.armbian/0032-arm64-dts-mediatek-mt7986-hand-pcie_phy_sel-to-the-P.patch",
-     "dir": "archive/filogic-6.18",
+     "file": "patches.armbian/0047-arm64-dts-mediatek-mt7986-hand-pcie_phy_sel-to-the-P.patch",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "current 6.18"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7986a.dtsi"
@@ -266581,13 +266630,14 @@
    "patches": [
     {
      "subject": "[PATCH] arm64: dts: mediatek: mt7986: hand pcie_phy_sel to the PCIe PHY",
-     "file": "patches.armbian/0032-arm64-dts-mediatek-mt7986-hand-pcie_phy_sel-to-the-P.patch",
-     "dir": "archive/filogic-6.18",
+     "file": "patches.armbian/0047-arm64-dts-mediatek-mt7986-hand-pcie_phy_sel-to-the-P.patch",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "current 6.18"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7986a.dtsi"
@@ -267051,6 +267101,15 @@
      "page": "https://armbian.com/boards/bananapir4",
      "image": "https://cache.armbian.com/images/272/bananapir4.png",
      "branches": {
+      "oldlts": {
+       "package": "linux-image-oldlts-filogic",
+       "kernel": null,
+       "armbian_version": null,
+       "kernel_major_minor": "6.18",
+       "mainline_tag": "v6.18",
+       "vendor_kernel": false,
+       "note": "no package found in the Armbian apt index"
+      },
       "current": {
        "package": "linux-image-current-filogic",
        "kernel": "6.18.70",
@@ -267058,6 +267117,7 @@
        "kernel_major_minor": "6.18",
        "mainline_tag": "v6.18",
        "vendor_kernel": false,
+       "note": "armbian/build checkout says 7.3, apt has 6.18: checkout is stale",
        "dtb": "mt7988a-bananapi-bpi-r4-sd.dtb",
        "features": {
         "ethernet": "described",
@@ -267076,6 +267136,7 @@
        "kernel_major_minor": "7.2",
        "mainline_tag": "v7.2",
        "vendor_kernel": false,
+       "note": "armbian/build checkout says 7.4, apt has 7.2: checkout is stale",
        "dtb": "mt7988a-bananapi-bpi-r4-sd.dtb",
        "features": {
         "ethernet": "described",
@@ -267120,29 +267181,15 @@
    ],
    "patches": [
     {
-     "subject": "[PATCH] arm64: dts: update bpi-r4.dtsi to actual state",
-     "file": "patches.bpi/0021-arm64-dts-update-bpi-r4.dtsi-to-actual-state.patch",
-     "dir": "archive/filogic-6.18",
-     "status": {
-      "where": "none"
-     },
-     "branches": [
-      "current 6.18"
-     ],
-     "files": [
-      "mediatek/mt7988a-bananapi-bpi-r4.dts",
-      "mediatek/mt7988a-bananapi-bpi-r4.dtsi"
-     ]
-    },
-    {
      "subject": "[PATCH] arm64: dts: mediatek: mt7988a-bpi-r4: enable gmac1+2",
      "file": "patches.bpi/0021-arm64-dts-mediatek-mt7988a-bpi-r4-enable-gmac1-2.patch",
-     "dir": "archive/filogic-7.2",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "edge 7.2"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7988a-bananapi-bpi-r4.dts",
@@ -267150,14 +267197,15 @@
      ]
     },
     {
-     "subject": "[PATCH] arm64: dts: r4: add ubi partition to nand",
-     "file": "patches.bpi/0022-arm64-dts-r4-add-ubi-partition-to-nand.patch",
-     "dir": "archive/filogic-6.18",
+     "subject": "[PATCH] arm64: dts: mt7988a-bpi-r4: add ubi partition",
+     "file": "patches.bpi/0031-arm64-dts-mt7988a-bpi-r4-add-ubi-partition.patch",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "current 6.18"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7988a-bananapi-bpi-r4.dtsi"
@@ -267165,59 +267213,29 @@
     },
     {
      "subject": "[PATCH] arm64: dts: mediatek: mt7988a-bpi-r4: add i2c1",
-     "file": "patches.bpi/0023-arm64-dts-mediatek-mt7988a-bpi-r4-add-i2c1.patch",
-     "dir": "archive/filogic-6.18",
+     "file": "patches.bpi/0053-arm64-dts-mediatek-mt7988a-bpi-r4-add-i2c1.patch",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "current 6.18"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7988a-bananapi-bpi-r4.dtsi"
-     ]
-    },
-    {
-     "subject": "[PATCH] arm64: dts: mt7988a-bpi-r4: add ubi partition",
-     "file": "patches.bpi/0031-arm64-dts-mt7988a-bpi-r4-add-ubi-partition.patch",
-     "dir": "archive/filogic-7.2",
-     "status": {
-      "where": "none"
-     },
-     "branches": [
-      "edge 7.2"
-     ],
-     "files": [
-      "mediatek/mt7988a-bananapi-bpi-r4.dtsi"
-     ]
-    },
-    {
-     "subject": "[PATCH] arm64: dts: mediatek: mt7988: Disable 2.5G phy and enable at board layer",
-     "file": "patches.bpi/0001-arm64-dts-mediatek-mt7988-Disable-2.5G-phy-and-enabl.patch",
-     "dir": "archive/filogic-6.18",
-     "status": {
-      "how": "same",
-      "tag": "next-20261229",
-      "where": "next"
-     },
-     "branches": [
-      "current 6.18"
-     ],
-     "files": [
-      "mediatek/mt7988a-bananapi-bpi-r4-2g5.dts",
-      "mediatek/mt7988a.dtsi"
      ]
     },
     {
      "subject": "[PATCH] arm64: dts: mt7988: re-add sgmiisys",
      "file": "patches.bpi/0019-arm64-dts-mt7988-re-add-sgmiisys.patch",
-     "dir": "archive/filogic-6.18",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "current 6.18",
-      "edge 7.2"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7988a.dtsi"
@@ -267226,13 +267244,13 @@
     {
      "subject": "[PATCH] arm64: dts: add usxgmii pcs and link both pcs",
      "file": "patches.bpi/0020-arm64-dts-add-usxgmii-pcs-and-link-both-pcs.patch",
-     "dir": "archive/filogic-6.18",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "current 6.18",
-      "edge 7.2"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7988a.dtsi"
@@ -267721,74 +267739,15 @@
    ],
    "patches": [
     {
-     "subject": "[PATCH] arm64: dts: mediatek: mt7988: Disable 2.5G phy and enable at board layer",
-     "file": "patches.bpi/0001-arm64-dts-mediatek-mt7988-Disable-2.5G-phy-and-enabl.patch",
-     "dir": "archive/filogic-6.18",
-     "status": {
-      "how": "same",
-      "tag": "next-20261229",
-      "where": "next"
-     },
-     "branches": [
-      "current 6.18"
-     ],
-     "files": [
-      "mediatek/mt7988a-bananapi-bpi-r4-2g5.dts",
-      "mediatek/mt7988a.dtsi"
-     ]
-    },
-    {
-     "subject": "[PATCH] arm64: dts: update bpi-r4.dtsi to actual state",
-     "file": "patches.bpi/0021-arm64-dts-update-bpi-r4.dtsi-to-actual-state.patch",
-     "dir": "archive/filogic-6.18",
-     "status": {
-      "where": "none"
-     },
-     "branches": [
-      "current 6.18"
-     ],
-     "files": [
-      "mediatek/mt7988a-bananapi-bpi-r4.dts",
-      "mediatek/mt7988a-bananapi-bpi-r4.dtsi"
-     ]
-    },
-    {
-     "subject": "[PATCH] arm64: dts: r4: add ubi partition to nand",
-     "file": "patches.bpi/0022-arm64-dts-r4-add-ubi-partition-to-nand.patch",
-     "dir": "archive/filogic-6.18",
-     "status": {
-      "where": "none"
-     },
-     "branches": [
-      "current 6.18"
-     ],
-     "files": [
-      "mediatek/mt7988a-bananapi-bpi-r4.dtsi"
-     ]
-    },
-    {
-     "subject": "[PATCH] arm64: dts: mediatek: mt7988a-bpi-r4: add i2c1",
-     "file": "patches.bpi/0023-arm64-dts-mediatek-mt7988a-bpi-r4-add-i2c1.patch",
-     "dir": "archive/filogic-6.18",
-     "status": {
-      "where": "none"
-     },
-     "branches": [
-      "current 6.18"
-     ],
-     "files": [
-      "mediatek/mt7988a-bananapi-bpi-r4.dtsi"
-     ]
-    },
-    {
      "subject": "[PATCH] arm64: dts: mediatek: mt7988a-bpi-r4: enable gmac1+2",
      "file": "patches.bpi/0021-arm64-dts-mediatek-mt7988a-bpi-r4-enable-gmac1-2.patch",
-     "dir": "archive/filogic-7.2",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "edge 7.2"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7988a-bananapi-bpi-r4.dts",
@@ -267798,12 +267757,28 @@
     {
      "subject": "[PATCH] arm64: dts: mt7988a-bpi-r4: add ubi partition",
      "file": "patches.bpi/0031-arm64-dts-mt7988a-bpi-r4-add-ubi-partition.patch",
-     "dir": "archive/filogic-7.2",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "edge 7.2"
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "mediatek/mt7988a-bananapi-bpi-r4.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH] arm64: dts: mediatek: mt7988a-bpi-r4: add i2c1",
+     "file": "patches.bpi/0053-arm64-dts-mediatek-mt7988a-bpi-r4-add-i2c1.patch",
+     "dir": "archive/filogic-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7988a-bananapi-bpi-r4.dtsi"
@@ -267812,13 +267787,13 @@
     {
      "subject": "[PATCH] arm64: dts: mt7988: re-add sgmiisys",
      "file": "patches.bpi/0019-arm64-dts-mt7988-re-add-sgmiisys.patch",
-     "dir": "archive/filogic-6.18",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "current 6.18",
-      "edge 7.2"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7988a.dtsi"
@@ -267827,13 +267802,13 @@
     {
      "subject": "[PATCH] arm64: dts: add usxgmii pcs and link both pcs",
      "file": "patches.bpi/0020-arm64-dts-add-usxgmii-pcs-and-link-both-pcs.patch",
-     "dir": "archive/filogic-6.18",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "current 6.18",
-      "edge 7.2"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7988a.dtsi"
@@ -268328,32 +268303,15 @@
    ],
    "patches": [
     {
-     "subject": "[PATCH] arm64: dts: mediatek: mt7988: Disable 2.5G phy and enable at board layer",
-     "file": "patches.bpi/0001-arm64-dts-mediatek-mt7988-Disable-2.5G-phy-and-enabl.patch",
-     "dir": "archive/filogic-6.18",
-     "status": {
-      "how": "same",
-      "tag": "next-20261229",
-      "where": "next"
-     },
-     "branches": [
-      "current 6.18"
-     ],
-     "files": [
-      "mediatek/mt7988a-bananapi-bpi-r4-2g5.dts",
-      "mediatek/mt7988a.dtsi"
-     ]
-    },
-    {
      "subject": "[PATCH] arm64: dts: mt7988: re-add sgmiisys",
      "file": "patches.bpi/0019-arm64-dts-mt7988-re-add-sgmiisys.patch",
-     "dir": "archive/filogic-6.18",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "current 6.18",
-      "edge 7.2"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7988a.dtsi"
@@ -268362,13 +268320,13 @@
     {
      "subject": "[PATCH] arm64: dts: add usxgmii pcs and link both pcs",
      "file": "patches.bpi/0020-arm64-dts-add-usxgmii-pcs-and-link-both-pcs.patch",
-     "dir": "archive/filogic-6.18",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "current 6.18",
-      "edge 7.2"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7988a.dtsi"
@@ -268956,32 +268914,15 @@
    ],
    "patches": [
     {
-     "subject": "[PATCH] arm64: dts: mediatek: mt7988: Disable 2.5G phy and enable at board layer",
-     "file": "patches.bpi/0001-arm64-dts-mediatek-mt7988-Disable-2.5G-phy-and-enabl.patch",
-     "dir": "archive/filogic-6.18",
-     "status": {
-      "how": "same",
-      "tag": "next-20261229",
-      "where": "next"
-     },
-     "branches": [
-      "current 6.18"
-     ],
-     "files": [
-      "mediatek/mt7988a-bananapi-bpi-r4-2g5.dts",
-      "mediatek/mt7988a.dtsi"
-     ]
-    },
-    {
      "subject": "[PATCH] arm64: dts: mt7988: re-add sgmiisys",
      "file": "patches.bpi/0019-arm64-dts-mt7988-re-add-sgmiisys.patch",
-     "dir": "archive/filogic-6.18",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "current 6.18",
-      "edge 7.2"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7988a.dtsi"
@@ -268990,13 +268931,13 @@
     {
      "subject": "[PATCH] arm64: dts: add usxgmii pcs and link both pcs",
      "file": "patches.bpi/0020-arm64-dts-add-usxgmii-pcs-and-link-both-pcs.patch",
-     "dir": "archive/filogic-6.18",
+     "dir": "archive/filogic-7.3",
      "status": {
       "where": "none"
      },
      "branches": [
-      "current 6.18",
-      "edge 7.2"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "mediatek/mt7988a.dtsi"
@@ -273957,14 +273898,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8390-genio-700-evk",
     "boot": {
-     "PASS": 460,
+     "PASS": 468,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 33019,
-     "FAIL": 937,
-     "INCONCLUSIVE": 4809
+     "PASS": 32494,
+     "FAIL": 957,
+     "INCONCLUSIVE": 4827
     }
    }
   },
@@ -275287,14 +275228,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8395-genio-1200-evk",
     "boot": {
-     "PASS": 225,
+     "PASS": 229,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 33713,
-     "FAIL": 925,
-     "INCONCLUSIVE": 5109
+     "PASS": 33253,
+     "FAIL": 945,
+     "INCONCLUSIVE": 5139
     }
    }
   },
@@ -283714,14 +283655,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs6490-rb3gen2",
     "boot": {
-     "PASS": 213,
+     "PASS": 205,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 140713,
-     "FAIL": 12670,
-     "INCONCLUSIVE": 56319
+     "PASS": 136960,
+     "FAIL": 12195,
+     "INCONCLUSIVE": 54868
     }
    }
   },
@@ -287366,14 +287307,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs8300-ride",
     "boot": {
-     "PASS": 158,
+     "PASS": 156,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 54299,
-     "FAIL": 4190,
-     "INCONCLUSIVE": 26321
+     "PASS": 55531,
+     "FAIL": 4262,
+     "INCONCLUSIVE": 26853
     }
    }
   },
@@ -316586,14 +316527,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
     "boot": {
-     "PASS": 777,
+     "PASS": 781,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 23813,
+     "PASS": 22926,
      "FAIL": 10,
-     "INCONCLUSIVE": 1949
+     "INCONCLUSIVE": 1876
     }
    }
   },
@@ -322075,7 +322016,7 @@
      "family": "rk35xx",
      "overlays": [],
      "board_overlays": null,
-     "support": "community",
+     "support": "standard",
      "maintainers": [
       "amazingfate"
      ],
@@ -363922,7 +363863,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3568-rock3a",
     "boot": {
-     "PASS": 686,
+     "PASS": 672,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -367354,7 +367295,7 @@
      "family": "rk35xx",
      "overlays": [],
      "board_overlays": "armsom-cm5-io",
-     "support": "community",
+     "support": "standard",
      "maintainers": [
       "gahingwoo"
      ],
@@ -368300,8 +368241,10 @@
      "family": "rk35xx",
      "overlays": [],
      "board_overlays": "armsom-sige5",
-     "support": "community",
-     "maintainers": [],
+     "support": "standard",
+     "maintainers": [
+      "amazingfate"
+     ],
      "page": "https://armbian.com/boards/armsom-sige5",
      "image": "https://cache.armbian.com/images/272/armsom-sige5.png",
      "branches": {
@@ -375704,14 +375647,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1393,
+     "PASS": 1371,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 22934,
+     "PASS": 22151,
      "FAIL": 0,
-     "INCONCLUSIVE": 1525
+     "INCONCLUSIVE": 1473
     }
    }
   },
@@ -378602,8 +378545,10 @@
      "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": "armsom-sige7",
-     "support": "community",
-     "maintainers": [],
+     "support": "standard",
+     "maintainers": [
+      "amazingfate"
+     ],
      "page": "https://armbian.com/boards/armsom-sige7",
      "image": "https://cache.armbian.com/images/272/armsom-sige7.png",
      "branches": {
@@ -380080,8 +380025,10 @@
      "family": "rockchip-rk3588",
      "overlays": [],
      "board_overlays": "armsom-w3",
-     "support": "community",
-     "maintainers": [],
+     "support": "standard",
+     "maintainers": [
+      "amazingfate"
+     ],
      "page": "https://armbian.com/boards/armsom-w3",
      "image": "https://cache.armbian.com/images/272/armsom-w3.png",
      "branches": {
@@ -406623,14 +406570,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
     "boot": {
-     "PASS": 1609,
+     "PASS": 1583,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 25939,
+     "PASS": 25145,
      "FAIL": 0,
-     "INCONCLUSIVE": 1737
+     "INCONCLUSIVE": 1683
     }
    }
   },
@@ -440209,7 +440156,8 @@
       "where": "list"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4-s805x2-aq222.dts",
@@ -440224,7 +440172,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4-s805x2-aq222.dts",
@@ -440242,7 +440191,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4.dtsi"
@@ -440256,7 +440206,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4.dtsi"
@@ -440270,7 +440221,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4.dtsi"
@@ -440284,7 +440236,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4.dtsi"
@@ -440322,7 +440275,8 @@
       "where": "list"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4.dtsi"
@@ -440336,7 +440290,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4.dtsi"
@@ -440376,7 +440331,8 @@
       "where": "list"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-c3.dtsi",
@@ -440393,7 +440349,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4.dtsi"
@@ -440407,7 +440364,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4-s905y4-khadas-vim1s.dts",
@@ -440610,13 +440568,14 @@
      "page": "https://armbian.com/boards/khadas-vim1s",
      "image": "https://cache.armbian.com/images/272/khadas-vim1s.png",
      "branches": {
-      "legacy": {
-       "package": "linux-image-legacy-meson-s4t7",
-       "kernel": "5.15.137",
-       "armbian_version": "26.11.6",
-       "kernel_major_minor": "5.15",
-       "mainline_tag": null,
-       "vendor_kernel": true
+      "current": {
+       "package": "linux-image-current-meson-s4t7",
+       "kernel": null,
+       "armbian_version": null,
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "note": "no package found in the Armbian apt index"
       },
       "edge": {
        "package": "linux-image-edge-meson-s4t7",
@@ -440625,6 +440584,7 @@
        "kernel_major_minor": "7.3",
        "mainline_tag": "v7.3",
        "vendor_kernel": false,
+       "note": "armbian/build checkout says 7.4, apt has 7.3: checkout is stale",
        "dtb": "meson-s4-s905y4-khadas-vim1s.dtb",
        "features": {
         "ethernet": "described",
@@ -440672,7 +440632,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4-s905y4-khadas-vim1s.dts"
@@ -440686,7 +440647,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4-s905y4-khadas-vim1s.dts"
@@ -440700,7 +440662,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4-s905y4-khadas-vim1s.dts"
@@ -440714,7 +440677,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4-s905y4-khadas-vim1s.dts"
@@ -440728,7 +440692,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4-s905y4-khadas-vim1s.dts"
@@ -440742,7 +440707,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4-s805x2-aq222.dts",
@@ -440760,7 +440726,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4-s905y4-khadas-vim1s.dts",
@@ -440799,7 +440766,8 @@
       "where": "list"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4-s805x2-aq222.dts",
@@ -440814,7 +440782,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4.dtsi"
@@ -440828,7 +440797,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4.dtsi"
@@ -440842,7 +440812,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4.dtsi"
@@ -440856,7 +440827,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4.dtsi"
@@ -440894,7 +440866,8 @@
       "where": "list"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4.dtsi"
@@ -440908,7 +440881,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4.dtsi"
@@ -440948,7 +440922,8 @@
       "where": "list"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-c3.dtsi",
@@ -440965,7 +440940,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/meson-s4.dtsi"
@@ -442589,14 +442565,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/lemans-evk",
     "boot": {
-     "PASS": 247,
+     "PASS": 240,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 138725,
-     "FAIL": 14939,
-     "INCONCLUSIVE": 66438
+     "PASS": 135584,
+     "FAIL": 14414,
+     "INCONCLUSIVE": 65069
     }
    }
   },
@@ -442995,14 +442971,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs9100-ride",
     "boot": {
-     "PASS": 197,
+     "PASS": 189,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 115745,
-     "FAIL": 13450,
-     "INCONCLUSIVE": 51771
+     "PASS": 111054,
+     "FAIL": 12836,
+     "INCONCLUSIVE": 49894
     }
    }
   },
@@ -454061,14 +454037,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs615-ride",
     "boot": {
-     "PASS": 234,
+     "PASS": 229,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 148581,
-     "FAIL": 10567,
-     "INCONCLUSIVE": 68041
+     "PASS": 146338,
+     "FAIL": 10255,
+     "INCONCLUSIVE": 66414
     }
    }
   },
@@ -455961,7 +455937,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sm8350-hdk",
     "boot": {
-     "PASS": 1001,
+     "PASS": 988,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -460197,7 +460173,7 @@
       "where": "next"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -460213,7 +460189,8 @@
       "where": "next"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -460255,7 +460232,8 @@
       "where": "list"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -460273,7 +460251,8 @@
       "where": "next"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -460287,7 +460266,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -460301,7 +460281,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -460315,7 +460296,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7-a311d2-khadas-vim4.dts",
@@ -460330,7 +460312,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -460344,7 +460327,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7-a311d2-khadas-vim4.dts",
@@ -460359,7 +460343,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -460373,7 +460358,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -460387,7 +460373,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7-a311d2-khadas-vim4.dts",
@@ -460402,7 +460389,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7-a311d2-khadas-vim4.dts",
@@ -460417,7 +460405,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -460431,7 +460420,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7-a311d2-khadas-vim4.dts",
@@ -460472,7 +460462,8 @@
       "where": "list"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-c3.dtsi",
@@ -460489,7 +460480,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -460503,7 +460495,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7-a311d2-khadas-vim4.dts",
@@ -460520,7 +460513,7 @@
       "where": "next"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -460708,7 +460701,7 @@
       "where": "list"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3"
      ],
      "files": [
       "amlogic/amlogic-t7-a311d2-khadas-vim4.dts"
@@ -460726,7 +460719,7 @@
       "where": "next"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3"
      ],
      "files": [
       "amlogic/amlogic-t7-a311d2-khadas-vim4.dts"
@@ -460740,7 +460733,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7-a311d2-khadas-vim4.dts"
@@ -460754,7 +460748,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7-a311d2-khadas-vim4.dts",
@@ -460769,7 +460764,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7-a311d2-khadas-vim4.dts"
@@ -460783,7 +460779,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7-a311d2-khadas-vim4.dts",
@@ -460798,7 +460795,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7-a311d2-khadas-vim4.dts"
@@ -460812,7 +460810,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7-a311d2-khadas-vim4.dts",
@@ -460827,7 +460826,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7-a311d2-khadas-vim4.dts",
@@ -460842,7 +460842,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7-a311d2-khadas-vim4.dts"
@@ -460856,7 +460857,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7-a311d2-khadas-vim4.dts",
@@ -460871,11 +460873,28 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7-a311d2-khadas-vim4.dts",
       "amlogic/amlogic-t7.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH 72/91] arm64: dts: amlogic: t7: khadas-vim4: Add fan cooling to thermal zones",
+     "file": "0072-arm64-dts-amlogic-t7-khadas-vim4-Add-fan-cooling-to-.patch",
+     "dir": "archive/meson-s4t7-7.4",
+     "status": {
+      "how": "same",
+      "tag": "next-20261229",
+      "where": "next"
+     },
+     "branches": [
+      "edge 7.4"
+     ],
+     "files": [
+      "amlogic/amlogic-t7-a311d2-khadas-vim4.dts"
      ]
     },
     {
@@ -460888,7 +460907,7 @@
       "where": "next"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -460904,7 +460923,8 @@
       "where": "next"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -460946,7 +460966,8 @@
       "where": "list"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -460964,7 +460985,8 @@
       "where": "next"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -460978,7 +461000,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -460992,7 +461015,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -461006,7 +461030,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -461020,7 +461045,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -461034,7 +461060,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -461048,7 +461075,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -461088,7 +461116,8 @@
       "where": "list"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-c3.dtsi",
@@ -461105,7 +461134,8 @@
       "where": "none"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -461121,7 +461151,7 @@
       "where": "next"
      },
      "branches": [
-      "edge 7.3"
+      "current 7.3"
      ],
      "files": [
       "amlogic/amlogic-t7.dtsi"
@@ -469720,8 +469750,10 @@
    "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": null,
-   "support": "community",
-   "maintainers": [],
+   "support": "standard",
+   "maintainers": [
+    "amazingfate"
+   ],
    "page": "https://armbian.com/boards/armsom-aim7-io",
    "image": "https://cache.armbian.com/images/272/armsom-aim7-io.png",
    "branches": {
@@ -469835,8 +469867,10 @@
    "family": "rk35xx",
    "overlays": [],
    "board_overlays": "armsom-cm5-rpi",
-   "support": "community",
-   "maintainers": [],
+   "support": "standard",
+   "maintainers": [
+    "amazingfate"
+   ],
    "page": "https://armbian.com/boards/armsom-cm5-rpi-cm4-io",
    "image": "https://cache.armbian.com/images/272/armsom-cm5-rpi-cm4-io.png",
    "branches": {
@@ -469944,7 +469978,7 @@
    "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": null,
-   "support": "community",
+   "support": "standard",
    "maintainers": [
     "amazingfate"
    ],
@@ -470062,7 +470096,7 @@
    "family": "rk35xx",
    "overlays": [],
    "board_overlays": null,
-   "support": "community",
+   "support": "standard",
    "maintainers": [
     "amazingfate"
    ],
@@ -470172,7 +470206,7 @@
    "family": "sun60iw2",
    "overlays": [],
    "board_overlays": null,
-   "support": "community",
+   "support": "standard",
    "maintainers": [
     "amazingfate"
    ],
@@ -470213,8 +470247,10 @@
    "family": "rockchip-rk3588",
    "overlays": [],
    "board_overlays": null,
-   "support": "community",
-   "maintainers": [],
+   "support": "standard",
+   "maintainers": [
+    "amazingfate"
+   ],
    "page": "https://armbian.com/boards/armsom-sige7s",
    "image": "https://cache.armbian.com/images/272/armsom-sige7s.png",
    "branches": {
@@ -473397,6 +473433,15 @@
    "page": "https://armbian.com/boards/gl-mt2500",
    "image": "https://cache.armbian.com/images/272/gl-mt2500.png",
    "branches": {
+    "current": {
+     "package": "linux-image-current-filogic",
+     "kernel": "6.18.70",
+     "armbian_version": "26.11.10",
+     "kernel_major_minor": "6.18",
+     "mainline_tag": "v6.18",
+     "vendor_kernel": false,
+     "note": "armbian/build checkout says 7.3, apt has 6.18: checkout is stale"
+    },
     "edge": {
      "package": "linux-image-edge-filogic",
      "kernel": "7.2.3",
@@ -473404,6 +473449,7 @@
      "kernel_major_minor": "7.2",
      "mainline_tag": "v7.2",
      "vendor_kernel": false,
+     "note": "armbian/build checkout says 7.4, apt has 7.2: checkout is stale",
      "dtb": "mt7981b-glinet-gl-mt2500-v1.dtb"
     }
    },
@@ -473438,6 +473484,15 @@
    "page": "https://armbian.com/boards/gl-mt2500-v2",
    "image": "https://cache.armbian.com/images/272/gl-mt2500-v2.png",
    "branches": {
+    "current": {
+     "package": "linux-image-current-filogic",
+     "kernel": "6.18.70",
+     "armbian_version": "26.11.10",
+     "kernel_major_minor": "6.18",
+     "mainline_tag": "v6.18",
+     "vendor_kernel": false,
+     "note": "armbian/build checkout says 7.3, apt has 6.18: checkout is stale"
+    },
     "edge": {
      "package": "linux-image-edge-filogic",
      "kernel": "7.2.3",
@@ -473445,6 +473500,7 @@
      "kernel_major_minor": "7.2",
      "mainline_tag": "v7.2",
      "vendor_kernel": false,
+     "note": "armbian/build checkout says 7.4, apt has 7.2: checkout is stale",
      "dtb": "mt7981b-glinet-gl-mt2500-v2.dtb"
     }
    },
@@ -474524,13 +474580,14 @@
    "page": "https://armbian.com/boards/khadas-vim4",
    "image": "https://cache.armbian.com/images/272/khadas-vim4.png",
    "branches": {
-    "legacy": {
-     "package": "linux-image-legacy-meson-s4t7",
-     "kernel": "5.15.137",
-     "armbian_version": "26.11.6",
-     "kernel_major_minor": "5.15",
-     "mainline_tag": null,
-     "vendor_kernel": true
+    "current": {
+     "package": "linux-image-current-meson-s4t7",
+     "kernel": null,
+     "armbian_version": null,
+     "kernel_major_minor": "7.3",
+     "mainline_tag": "v7.3",
+     "vendor_kernel": false,
+     "note": "no package found in the Armbian apt index"
     },
     "edge": {
      "package": "linux-image-edge-meson-s4t7",
@@ -474538,7 +474595,8 @@
      "armbian_version": "26.11.10",
      "kernel_major_minor": "7.3",
      "mainline_tag": "v7.3",
-     "vendor_kernel": false
+     "vendor_kernel": false,
+     "note": "armbian/build checkout says 7.4, apt has 7.3: checkout is stale"
     }
    },
    "link": {
