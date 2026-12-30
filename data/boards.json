@@ -857,7 +857,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-30T05:18:31+00:00",
+ "generated": "2026-12-30T17:10:56+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -886,7 +886,7 @@
    "v7.4"
   ],
   "latest_tag": "v7.4",
-  "armbian_build": "e736c6d 2026-12-30",
+  "armbian_build": "7a8e2b9 2026-12-30",
   "armbian_apt": "apt.armbian.com apt-noble-Packages.gz"
  },
  "levels": {
@@ -25025,18 +25025,18 @@
   },
   {
    "branch": "6.12",
-   "version": "6.12.123",
-   "date": "2026-12-19"
+   "version": "6.12.124",
+   "date": "2026-12-30"
   },
   {
    "branch": "6.6",
-   "version": "6.6.166",
-   "date": "2026-12-19"
+   "version": "6.6.167",
+   "date": "2026-12-30"
   },
   {
    "branch": "6.1",
-   "version": "6.1.196",
-   "date": "2026-12-19"
+   "version": "6.1.197",
+   "date": "2026-12-30"
   }
  ],
  "accel": {
@@ -47527,14 +47527,14 @@
   ]
  },
  "patches_meta": {
-  "armbian": "e736c6d",
+  "armbian": "7a8e2b9",
   "openwrt": null,
   "release": "v7.4",
   "next": "next-20261229"
  },
  "openwrt_patches_meta": {
   "armbian": null,
-  "openwrt": "218fac3",
+  "openwrt": "ea2322e",
   "release": "v7.4",
   "next": "next-20261229"
  },
@@ -54983,8 +54983,7 @@
       "where": "none"
      },
      "branches": [
-      "current 7.3",
-      "edge 7.4"
+      "current 7.3"
      ],
      "files": [
       "allwinner/sun55i-a527-cubie-a5e.dts"
@@ -64365,14 +64364,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-a64-pine64-plus",
     "boot": {
-     "PASS": 689,
+     "PASS": 692,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 95159,
-     "FAIL": 2222,
-     "INCONCLUSIVE": 55795
+     "PASS": 96062,
+     "FAIL": 2244,
+     "INCONCLUSIVE": 55985
     }
    }
   },
@@ -73244,14 +73243,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/k3-am625-verdin-wifi-mallow",
     "boot": {
-     "PASS": 17,
+     "PASS": 18,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 4040,
-     "FAIL": 228,
-     "INCONCLUSIVE": 4764
+     "PASS": 4395,
+     "FAIL": 246,
+     "INCONCLUSIVE": 4948
     }
    }
   },
@@ -90382,14 +90381,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/bcm2711-rpi-4-b",
     "boot": {
-     "PASS": 2751,
+     "PASS": 2764,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 323477,
-     "FAIL": 10472,
-     "INCONCLUSIVE": 165814
+     "PASS": 330320,
+     "FAIL": 10630,
+     "INCONCLUSIVE": 168247
     }
    }
   },
@@ -98769,7 +98768,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12b-a311d-khadas-vim3",
     "boot": {
-     "PASS": 709,
+     "PASS": 717,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -116204,14 +116203,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-gxl-s905x-libretech-cc",
     "boot": {
-     "PASS": 257,
+     "PASS": 261,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 33944,
-     "FAIL": 835,
-     "INCONCLUSIVE": 23083
+     "PASS": 35186,
+     "FAIL": 871,
+     "INCONCLUSIVE": 23561
     }
    }
   },
@@ -124920,14 +124919,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-h5-libretech-all-h3-cc",
     "boot": {
-     "PASS": 659,
+     "PASS": 663,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 40200,
-     "FAIL": 1331,
-     "INCONCLUSIVE": 56438
+     "PASS": 40694,
+     "FAIL": 1368,
+     "INCONCLUSIVE": 56855
     }
    }
   },
@@ -150197,7 +150196,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mm-innocomm-wb15-evk",
     "boot": {
-     "PASS": 611,
+     "PASS": 614,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -175055,14 +175054,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-evk",
     "boot": {
-     "PASS": 203,
+     "PASS": 204,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 81510,
-     "FAIL": 3108,
-     "INCONCLUSIVE": 34856
+     "PASS": 81527,
+     "FAIL": 3112,
+     "INCONCLUSIVE": 34857
     }
    }
   },
@@ -186190,7 +186189,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-tqma8mpql-mba8mpxl",
     "boot": {
-     "PASS": 652,
+     "PASS": 656,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -191695,14 +191694,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-verdin-nonwifi-dahlia",
     "boot": {
-     "PASS": 158,
+     "PASS": 160,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 26118,
-     "FAIL": 1368,
-     "INCONCLUSIVE": 21110
+     "PASS": 26420,
+     "FAIL": 1373,
+     "INCONCLUSIVE": 21117
     }
    }
   },
@@ -216005,7 +216004,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx93-11x11-frdm",
     "boot": {
-     "PASS": 540,
+     "PASS": 541,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -273898,7 +273897,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8390-genio-700-evk",
     "boot": {
-     "PASS": 468,
+     "PASS": 470,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -275228,13 +275227,13 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8395-genio-1200-evk",
     "boot": {
-     "PASS": 229,
+     "PASS": 230,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 33253,
-     "FAIL": 945,
+     "PASS": 33254,
+     "FAIL": 955,
      "INCONCLUSIVE": 5139
     }
    }
@@ -283655,14 +283654,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs6490-rb3gen2",
     "boot": {
-     "PASS": 205,
+     "PASS": 206,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 136960,
-     "FAIL": 12195,
-     "INCONCLUSIVE": 54868
+     "PASS": 137550,
+     "FAIL": 12251,
+     "INCONCLUSIVE": 54939
     }
    }
   },
@@ -316527,7 +316526,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
     "boot": {
-     "PASS": 781,
+     "PASS": 789,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -363863,7 +363862,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3568-rock3a",
     "boot": {
-     "PASS": 672,
+     "PASS": 676,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -365958,6 +365957,21 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: rk3576: add the missing clock of the vdec IOMMU",
+     "file": "rk3576-0022-arm64-dts-rockchip-rk3576-vdec-iommu-clock.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk3576.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: rockchip: add NPU (RKNN) nodes to rk3576",
      "file": "rk3576-npu-v18.patch (7/7)",
      "dir": "archive/rockchip64-7.3",
@@ -366738,6 +366752,21 @@
      },
      "branches": [
       "current 7.3"
+     ],
+     "files": [
+      "rockchip/rk3576.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: rk3576: add the missing clock of the vdec IOMMU",
+     "file": "rk3576-0022-arm64-dts-rockchip-rk3576-vdec-iommu-clock.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "rockchip/rk3576.dtsi"
@@ -367582,6 +367611,21 @@
      },
      "branches": [
       "current 7.3"
+     ],
+     "files": [
+      "rockchip/rk3576.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: rk3576: add the missing clock of the vdec IOMMU",
+     "file": "rk3576-0022-arm64-dts-rockchip-rk3576-vdec-iommu-clock.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "rockchip/rk3576.dtsi"
@@ -368588,6 +368632,21 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: rk3576: add the missing clock of the vdec IOMMU",
+     "file": "rk3576-0022-arm64-dts-rockchip-rk3576-vdec-iommu-clock.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk3576.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: rockchip: add NPU (RKNN) nodes to rk3576",
      "file": "rk3576-npu-v18.patch (7/7)",
      "dir": "archive/rockchip64-7.3",
@@ -369293,6 +369352,21 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: rk3576: add the missing clock of the vdec IOMMU",
+     "file": "rk3576-0022-arm64-dts-rockchip-rk3576-vdec-iommu-clock.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk3576.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: rockchip: add NPU (RKNN) nodes to rk3576",
      "file": "rk3576-npu-v18.patch (7/7)",
      "dir": "archive/rockchip64-7.3",
@@ -369910,6 +369984,21 @@
      },
      "branches": [
       "current 7.3"
+     ],
+     "files": [
+      "rockchip/rk3576.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: rk3576: add the missing clock of the vdec IOMMU",
+     "file": "rk3576-0022-arm64-dts-rockchip-rk3576-vdec-iommu-clock.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "rockchip/rk3576.dtsi"
@@ -370564,6 +370653,21 @@
      },
      "branches": [
       "current 7.3"
+     ],
+     "files": [
+      "rockchip/rk3576.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: rk3576: add the missing clock of the vdec IOMMU",
+     "file": "rk3576-0022-arm64-dts-rockchip-rk3576-vdec-iommu-clock.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "rockchip/rk3576.dtsi"
@@ -371405,6 +371509,21 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: rk3576: add the missing clock of the vdec IOMMU",
+     "file": "rk3576-0022-arm64-dts-rockchip-rk3576-vdec-iommu-clock.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk3576.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: rockchip: add NPU (RKNN) nodes to rk3576",
      "file": "rk3576-npu-v18.patch (7/7)",
      "dir": "archive/rockchip64-7.3",
@@ -372011,6 +372130,21 @@
      },
      "branches": [
       "current 7.3"
+     ],
+     "files": [
+      "rockchip/rk3576.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: rk3576: add the missing clock of the vdec IOMMU",
+     "file": "rk3576-0022-arm64-dts-rockchip-rk3576-vdec-iommu-clock.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "rockchip/rk3576.dtsi"
@@ -372911,6 +373045,21 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: rk3576: add the missing clock of the vdec IOMMU",
+     "file": "rk3576-0022-arm64-dts-rockchip-rk3576-vdec-iommu-clock.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk3576.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: rockchip: add NPU (RKNN) nodes to rk3576",
      "file": "rk3576-npu-v18.patch (7/7)",
      "dir": "archive/rockchip64-7.3",
@@ -373755,6 +373904,21 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: rk3576: add the missing clock of the vdec IOMMU",
+     "file": "rk3576-0022-arm64-dts-rockchip-rk3576-vdec-iommu-clock.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk3576.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: rockchip: add NPU (RKNN) nodes to rk3576",
      "file": "rk3576-npu-v18.patch (7/7)",
      "dir": "archive/rockchip64-7.3",
@@ -374555,6 +374719,21 @@
      },
      "branches": [
       "current 7.3"
+     ],
+     "files": [
+      "rockchip/rk3576.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: rk3576: add the missing clock of the vdec IOMMU",
+     "file": "rk3576-0022-arm64-dts-rockchip-rk3576-vdec-iommu-clock.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
      ],
      "files": [
       "rockchip/rk3576.dtsi"
@@ -375404,6 +375583,21 @@
      ]
     },
     {
+     "subject": "arm64: dts: rockchip: rk3576: add the missing clock of the vdec IOMMU",
+     "file": "rk3576-0022-arm64-dts-rockchip-rk3576-vdec-iommu-clock.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk3576.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: rockchip: add NPU (RKNN) nodes to rk3576",
      "file": "rk3576-npu-v18.patch (7/7)",
      "dir": "archive/rockchip64-7.3",
@@ -375647,7 +375841,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1371,
+     "PASS": 1373,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -406570,7 +406764,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
     "boot": {
-     "PASS": 1583,
+     "PASS": 1588,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -455937,7 +456131,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sm8350-hdk",
     "boot": {
-     "PASS": 988,
+     "PASS": 990,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },

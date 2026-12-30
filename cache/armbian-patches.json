@@ -1,5 +1,5 @@
 {
- "armbian": "e736c6d",
+ "armbian": "7a8e2b9",
  "dirs": {
   "archive/filogic-7.3": {
    "branches": [
@@ -4815,6 +4815,16 @@
      "subject": "arm64: dts: rockchip: label the RK3576 GPU power domain"
     },
     {
+     "file": "rk3576-0022-arm64-dts-rockchip-rk3576-vdec-iommu-clock.patch",
+     "files": [
+      "rockchip/rk3576.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rk3576: add the missing clock of the vdec IOMMU"
+    },
+    {
      "file": "rk3576-npu-15-arm64-dts-rockchip-enable-the-NPU-on-rk3576-rock.patch",
      "files": [
       "rockchip/rk3576-rock-4d.dts"
@@ -7401,6 +7411,16 @@
       "where": "none"
      },
      "subject": "arm64: dts: rockchip: Add DP sound support to RK3576 device tree"
+    },
+    {
+     "file": "rk3576-0022-arm64-dts-rockchip-rk3576-vdec-iommu-clock.patch",
+     "files": [
+      "rockchip/rk3576.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rk3576: add the missing clock of the vdec IOMMU"
     },
     {
      "file": "rk3576-npu-nanopi-m5.patch",
@@ -12391,16 +12411,6 @@
       "where": "none"
      },
      "subject": "arm64: dts: allwinner: a523: add HDMI display pipeline and clocks"
-    },
-    {
-     "file": "patches.armbian/1106-arm64-dts-sun55i-a527-cubie-a5e-enable-e906-remoteproc.patch",
-     "files": [
-      "allwinner/sun55i-a527-cubie-a5e.dts"
-     ],
-     "status": {
-      "where": "none"
-     },
-     "subject": "arm64: dts: allwinner: cubie-a5e: enable the E906 remoteproc"
     },
     {
      "file": "patches.armbian/1107-arm64-dts-sun55i-a523-add-hdmi-audio.patch",

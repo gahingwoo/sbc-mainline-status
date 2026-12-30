@@ -1,5 +1,5 @@
 {
- "armbian": "e736c6d",
+ "armbian": "7a8e2b9",
  "dirs": {
   "archive/filogic-7.3": {
    "branches": [
@@ -19433,6 +19433,26 @@
      "subject": "usb: typec: fusb302: Don't stop toggling at a lone Ra"
     },
     {
+     "file": "rk35xx-1264-usb-typec-tcpm-source-with-floating-vbus.patch",
+     "files": [
+      "drivers/usb/typec/tcpm/tcpm.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "usb: typec: tcpm: become the source with a floating VBUS"
+    },
+    {
+     "file": "rk35xx-1265-usb-typec-displayport-look-for-sink-without-hpd.patch",
+     "files": [
+      "drivers/usb/typec/altmodes/displayport.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "usb: typec: displayport: look for the sink when a cable lost its HPD"
+    },
+    {
      "file": "rk35xx-drm-rockchip-only-expose-dirtyfb-with-self-refresh.patch",
      "files": [
       "drivers/gpu/drm/rockchip/rockchip_drm_fb.c"
@@ -27488,6 +27508,26 @@
      "subject": "media: cedrus: fix and complete the H.264 encoder"
     },
     {
+     "file": "patches.armbian/drv-staging-media-sunxi-cedrus-h264-enc-frame-level-rate-control-A10-A20.patch",
+     "files": [
+      "drivers/staging/media/sunxi/cedrus/Makefile",
+      "drivers/staging/media/sunxi/cedrus/cedrus_enc.h",
+      "drivers/staging/media/sunxi/cedrus/cedrus_enc_h264.c",
+      "drivers/staging/media/sunxi/cedrus/cedrus_enc_rc.c",
+      "drivers/staging/media/sunxi/cedrus/cedrus_enc_rc.h",
+      "drivers/staging/media/sunxi/cedrus/cedrus_enc_rc_num.h"
+     ],
+     "new": [
+      "drivers/staging/media/sunxi/cedrus/cedrus_enc_rc.c",
+      "drivers/staging/media/sunxi/cedrus/cedrus_enc_rc.h",
+      "drivers/staging/media/sunxi/cedrus/cedrus_enc_rc_num.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "media: cedrus: h264 enc: frame-level rate control for the A10/A20"
+    },
+    {
      "file": "patches.armbian/drv-staging-media-sunxi-cedrus-h264-enc-keep-reference-buffers-in-context.patch",
      "files": [
       "drivers/staging/media/sunxi/cedrus/cedrus.h",
@@ -35280,6 +35320,26 @@
       "where": "none"
      },
      "subject": "media: cedrus: fix and complete the H.264 encoder"
+    },
+    {
+     "file": "patches.armbian/drv-staging-media-sunxi-cedrus-h264-enc-frame-level-rate-control-A10-A20.patch",
+     "files": [
+      "drivers/staging/media/sunxi/cedrus/Makefile",
+      "drivers/staging/media/sunxi/cedrus/cedrus_enc.h",
+      "drivers/staging/media/sunxi/cedrus/cedrus_enc_h264.c",
+      "drivers/staging/media/sunxi/cedrus/cedrus_enc_rc.c",
+      "drivers/staging/media/sunxi/cedrus/cedrus_enc_rc.h",
+      "drivers/staging/media/sunxi/cedrus/cedrus_enc_rc_num.h"
+     ],
+     "new": [
+      "drivers/staging/media/sunxi/cedrus/cedrus_enc_rc.c",
+      "drivers/staging/media/sunxi/cedrus/cedrus_enc_rc.h",
+      "drivers/staging/media/sunxi/cedrus/cedrus_enc_rc_num.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "media: cedrus: h264 enc: frame-level rate control for the A10/A20"
     },
     {
      "file": "patches.armbian/drv-staging-media-sunxi-cedrus-h264-enc-keep-reference-buffers-in-context.patch",
