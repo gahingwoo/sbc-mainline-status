@@ -1,5 +1,5 @@
 {
- "armbian": "7a8e2b9",
+ "armbian": "5df4dfb",
  "dirs": {
   "archive/filogic-7.3": {
    "branches": [
@@ -8084,7 +8084,32 @@
       "drivers/media/platform/qcom/iris/iris_vpu_buffer.c"
      ],
      "status": {
-      "where": "none"
+      "date": "2026-12-27",
+      "latest": {
+       "date": "2026-12-27",
+       "id": 1254766,
+       "url": "https://patchwork.kernel.org/series/1254766/",
+       "version": 1
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-28",
+       "match": "same",
+       "name": "media: iris: only allocate the IBC buffer for AV1 decode",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20261228014323.3586628-1-zeknes@163.com",
+       "version": 2
+      },
+      "series": "media: iris: only allocate the IBC buffer for AV1 decode",
+      "state": "superseded",
+      "subject": "media: iris: only allocate the IBC buffer for AV1 decode",
+      "url": "https://lore.kernel.org/r/20261227151023.1259410-1-zeknes@163.com",
+      "version": 1,
+      "versions": [
+       1,
+       2
+      ],
+      "where": "list"
      },
      "subject": "media: qcom: iris: allocate partial decode buffer only for AV1"
     },
