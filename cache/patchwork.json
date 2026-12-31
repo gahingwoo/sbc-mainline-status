@@ -5699,6 +5699,11 @@
   "hash": "3dc1d88764b881688bb568caeb342453235ec6f5",
   "hit": null
  },
+ "131:arm64: dts: rockchip: rk3588-roc-rt: enable rocket npu": {
+  "asked": "2026-12-31",
+  "hash": "6d5c0ef869673d64120247d63c82895c68ad31c7",
+  "hit": null
+ },
  "131:arm64: dts: rockchip: rk3588: add an opp table for the npu": {
   "asked": "2026-12-31",
   "hash": "9522c61f7cf1ae8d152d5e6f9372f82a325c0136",
@@ -5948,7 +5953,7 @@
  },
  "131:arm64: dts: rockchip: update led properties for radxa": {
   "asked": "2026-12-31",
-  "hash": "eb230983d986dad8cbfbf9dfdb867e9802a146be",
+  "hash": "338cd3ceb383f6ffe43c5845b7e6486a9a9fe08d",
   "hit": null
  },
  "131:arm64: dts: rockchip: update led properties for radxa rock 5a": {
@@ -6938,6 +6943,38 @@
   "asked": "2026-12-31",
   "hash": "6cb44aca8a714673a6d246f0049b66c7afdb36b4",
   "hit": null
+ },
+ "131:drm/bridge: dw-hdmi-qp: serialize hdmi audio callbacks with phy enable/disable": {
+  "asked": "2026-12-31",
+  "hash": "b10e0feabbe72d564ea4969a4c2280db82759f9a",
+  "hit": {
+   "date": "2026-12-11",
+   "dts": null,
+   "latest": {
+    "date": "2026-12-11",
+    "id": 1239600,
+    "url": "https://patchwork.kernel.org/series/1239600/",
+    "version": 9
+   },
+   "match": "subject",
+   "now": {
+    "date": "2026-12-11",
+    "dts": null,
+    "match": "same",
+    "name": "drm/bridge: dw-hdmi-qp: serialize HDMI audio callbacks with PHY enable/disable",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20261211085751.123514-1-rmxpzlb@gmail.com",
+    "version": 9
+   },
+   "series": "[v9] drm/bridge: dw-hdmi-qp: serialize HDMI audio callbacks with PHY enable/disable",
+   "state": "new",
+   "subject": "drm/bridge: dw-hdmi-qp: serialize HDMI audio callbacks with PHY enable/disable",
+   "url": "https://lore.kernel.org/r/20261211085751.123514-1-rmxpzlb@gmail.com",
+   "version": 9,
+   "versions": [
+    9
+   ]
+  }
  },
  "131:drm/bridge: remove redundant error check in drm_bridge_helper_reset_crtc()": {
   "asked": "2026-12-25",
@@ -8821,7 +8858,7 @@
  },
  "131:fixed sound from rt5651 on orangepi 4 (#1870)": {
   "asked": "2026-12-31",
-  "hash": "1fe9643c51d5a8223d679c438904a8602f5a0e9b",
+  "hash": "7922f084eaf39f48542ecb1772de0763841e14d3",
   "hit": null
  },
  "131:fixing usb-a 3.0 on nanopc t6": {
@@ -8889,7 +8926,7 @@
  },
  "131:improve sd card compatibility on radxa e25 (#5165)": {
   "asked": "2026-12-31",
-  "hash": "05ebe9519100e6cf87dd5adc0d0ce74bddff9842",
+  "hash": "e2d570e7fc3bcd6867284afaa63de6276d95fe6f",
   "hit": null
  },
  "131:increase performance with rk3399-dev": {
@@ -11874,7 +11911,7 @@
  },
  "131:update rockchip64 edge to 5.19 (#4039)": {
   "asked": "2026-12-31",
-  "hash": "80b76ca0b7e62a006bc5afcff1772731a0902f51",
+  "hash": "fef007633100db52505bd6e2e208717d8d023de6",
   "hit": null
  },
  "131:usb3 reset properties": {
@@ -20730,7 +20767,7 @@
  },
  "221:net: ethernet: mtk_eth_soc: add rss support": {
   "asked": "2026-12-31",
-  "hash": "c2c7363e650b9bb4f2eae9f2c3dc01db5902acbe",
+  "hash": "c21b8e4b1d65769ecd991e8460fadd9cb079b467",
   "hit": {
    "date": "2026-05-09",
    "dts": null,
@@ -20802,7 +20839,7 @@
  },
  "221:net: pcs: add driver for mediatek usxgmii pcs": {
   "asked": "2026-12-31",
-  "hash": "c54c0eba00d0bf35c2165538972b3ecc21f08013",
+  "hash": "d63d16e739a32cf0cbcae9113cfb00b66a741931",
   "hit": {
    "date": "2023-12-12",
    "dts": null,
@@ -20834,7 +20871,7 @@
  },
  "221:net: pcs: airoha: add pcs driver for airoha soc": {
   "asked": "2026-12-31",
-  "hash": "10cb64499e9bdba0257a215272c915b8dac73ed7",
+  "hash": "cad7efaac34be8f2d5306a265e1729b25127de41",
   "hit": null
  },
  "221:net: pcs: drop downstream kconfig backup": {
@@ -20844,9 +20881,9 @@
  },
  "221:net: pcs: implement firmware node support for pcs driver": {
   "asked": "2026-12-31",
-  "hash": "bcef5e68617b1ebf2adaff1f44f7f6c6090b0bf8",
+  "hash": "bdf0939778a2850e953ff351af8d5831a636e6d2",
   "hit": {
-   "date": "2026-12-22",
+   "date": "2025-04-06",
    "dts": null,
    "latest": {
     "date": "2026-12-22",
@@ -20854,11 +20891,11 @@
     "url": "https://patchwork.kernel.org/series/1251443/",
     "version": 27
    },
-   "match": "subject",
+   "match": "content",
    "now": {
     "date": "2026-12-22",
     "dts": null,
-    "match": "same",
+    "match": "subject",
     "name": "net: pcs: implement Firmware node support for PCS driver",
     "state": "new",
     "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-4-b8ad23a7bcc1@gmail.com",
@@ -20867,10 +20904,10 @@
    "series": "net: pcs: Introduce support for fwnode PCS",
    "state": "new",
    "subject": "net: pcs: implement Firmware node support for PCS driver",
-   "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-4-b8ad23a7bcc1@gmail.com",
-   "version": 27,
+   "url": "https://lore.kernel.org/r/20250406221423.9723-7-ansuelsmth@gmail.com",
+   "version": 2,
    "versions": [
-    27
+    2
    ]
   }
  },
@@ -21007,7 +21044,7 @@
  },
  "221:net: phylink: introduce internal phylink pcs handling": {
   "asked": "2026-12-31",
-  "hash": "4915bfab2f409e895bbc69890a005987c9c6a9ea",
+  "hash": "c4fe7b6fc296b3766ea92d31fa01d319b2cf2987",
   "hit": {
    "date": "2026-12-22",
    "dts": null,
@@ -21039,9 +21076,9 @@
  },
  "221:net: phylink: keep and use mac supported_interfaces in phylink struct": {
   "asked": "2026-12-31",
-  "hash": "b6596767fade37630a6d02f01c3d6f3eda60fe8a",
+  "hash": "044f352d9a05c0d3ba5b16afdbf6aa776c4b609d",
   "hit": {
-   "date": "2026-12-22",
+   "date": "2026-07-17",
    "dts": null,
    "latest": {
     "date": "2026-12-22",
@@ -21049,11 +21086,11 @@
     "url": "https://patchwork.kernel.org/series/1251443/",
     "version": 27
    },
-   "match": "subject",
+   "match": "content",
    "now": {
     "date": "2026-12-22",
     "dts": null,
-    "match": "same",
+    "match": "subject",
     "name": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
     "state": "new",
     "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-2-b8ad23a7bcc1@gmail.com",
@@ -21062,16 +21099,17 @@
    "series": "net: pcs: Introduce support for fwnode PCS",
    "state": "new",
    "subject": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
-   "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-2-b8ad23a7bcc1@gmail.com",
-   "version": 27,
+   "url": "https://lore.kernel.org/r/20260717065448.1498335-2-ansuelsmth@gmail.com",
+   "version": 9,
    "versions": [
-    27
+    9,
+    10
    ]
   }
  },
  "221:net: phylink: support late pcs provider attach": {
   "asked": "2026-12-31",
-  "hash": "fde725fe6247dd5d96c603d28f01b3a2bef0f249",
+  "hash": "9c83434460b3e695798ff850bacf1fefddb8a146",
   "hit": {
    "date": "2026-12-22",
    "dts": null,
@@ -23241,7 +23279,7 @@
  },
  "337:drm/meson: add the t7 hdmi 2.1 transmitter bridge": {
   "asked": "2026-12-31",
-  "hash": "e6c23cea9eedebdc119085414e86cdf721a0e323",
+  "hash": "e31f384b788272a5e0807eb34b74cacebd29c4ea",
   "hit": null
  },
  "337:drm/meson: dw_hdmi: key phy setup on the tmds character rate": {
@@ -23281,7 +23319,7 @@
  },
  "337:drm/meson: update the hdr infoframe without a modeset": {
   "asked": "2026-12-31",
-  "hash": "8d769bb629f50d6437a5ccfc4a3bb5c2ab445b23",
+  "hash": "b2e910d3f71b0aa750992d8324b0c1911ac3602e",
   "hit": null
  },
  "337:drm/meson: vclk: add deep color clock entries": {
@@ -23402,7 +23440,7 @@
  },
  "337:fixup! drm/meson: encoder_hdmi: fix undefined err_put_node label": {
   "asked": "2026-12-31",
-  "hash": "fbdf875022178d33ed411696e5b28cd25ad5deaf",
+  "hash": "8f809fe2596f6716ba148ebcc71e130c70219da7",
   "hit": null
  },
  "337:fortify: disable colored diagnostics in test_fortify.sh": {
@@ -23604,8 +23642,35 @@
  },
  "337:fromlist(v1): drm/meson: dw-hdmi: use dev_err_probe() to report errors": {
   "asked": "2026-12-31",
-  "hash": "6ab09241660caef4d24bdf12a78597fbbd4e9456",
-  "hit": null
+  "hash": "75f93982a094f5d9440ddefc0681e39a88f2ac76",
+  "hit": {
+   "date": "2026-05-18",
+   "dts": null,
+   "latest": {
+    "date": "2026-05-18",
+    "id": 1096839,
+    "url": "https://patchwork.kernel.org/series/1096839/",
+    "version": 1
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-05-18",
+    "dts": null,
+    "match": "same",
+    "name": "drm/meson: dw-hdmi: Use dev_err_probe() to report errors",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20260518194744.2483580-11-jonas@kwiboo.se",
+    "version": 1
+   },
+   "series": "drm/meson: dw-hdmi: Misc cleanup and use CEC notifier helpers",
+   "state": "new",
+   "subject": "drm/meson: dw-hdmi: Use dev_err_probe() to report errors",
+   "url": "https://lore.kernel.org/r/20260518194744.2483580-11-jonas@kwiboo.se",
+   "version": 1,
+   "versions": [
+    1
+   ]
+  }
  },
  "337:fromlist(v1): drm/meson: dw-hdmi: use devm_clk_get_enabled() helper": {
   "asked": "2026-12-31",
@@ -24813,7 +24878,7 @@
  },
  "337:net: stmmac: meson8b: reset the mac after a wol resume": {
   "asked": "2026-12-31",
-  "hash": "945388d5888747b22e1eff681009d7e8f6f7166a",
+  "hash": "39437ca94c02f4089c26f06a55932547719abd4f",
   "hit": null
  },
  "337:odroid c2 enable spi": {
@@ -27611,7 +27676,7 @@
  },
  "421:arm64: dts: freescale: enable symbols in debix model a dtb": {
   "asked": "2026-12-31",
-  "hash": "b2daf5cd0f897893e7dc72eb8daf5c4ad99d6b98",
+  "hash": "1abf8bd757f6af1472b0a864613163b391a43c37",
   "hit": null
  },
  "421:arm64: dts: freescale: enable symbols in tq dtb's": {
@@ -27691,7 +27756,7 @@
  },
  "421:asoc: fsl-asoc-card: use physical width as sai slot width for tlv320aic32x4": {
   "asked": "2026-12-31",
-  "hash": "bafaa95103c4ae09b439031b89b15077403248af",
+  "hash": "bfc76afe0c0863d3a9dd06de4f24397bf0c22c14",
   "hit": null
  },
  "421:drm/bridge: dw-hdmi-cec: restart transmit after error_init": {
@@ -27721,7 +27786,7 @@
  },
  "421:phy: freescale: fsl-samsung-hdmi: keep runtime pm active": {
   "asked": "2026-12-31",
-  "hash": "233fb7b41ce18457eec0a4eeaa7f0f94042f55bf",
+  "hash": "9454368804db22c22247f36f856764f78b9fc756",
   "hit": null
  },
  "429:compile .scr and install overlays in right path": {
@@ -31556,7 +31621,7 @@
  },
  "62:": {
   "asked": "2026-12-31",
-  "hash": "7e870c0f7d89aa02fd78ac8e1f3712451ac6ad16",
+  "hash": "90481112c4a8ec352bdca650b3891cb4484749c3",
   "hit": null
  },
  "62:add bananapi bpi-m4-zero pinctrl": {
@@ -32662,7 +32727,7 @@
  },
  "62:arm64: dts: allwinner: bigtreetech cb1 emac1 ac300": {
   "asked": "2026-12-31",
-  "hash": "e1fcde8e7e3441ed7ca7352934d13c96272dd4cb",
+  "hash": "3d93acb9893d9d3f9d3a9460fc3464488b96d847",
   "hit": null
  },
  "62:arm64: dts: allwinner: cubie a5e: enable spi flash": {
@@ -32717,6 +32782,11 @@
  "62:arm64: dts: allwinner: cubie-a5e: disable the npu": {
   "asked": "2026-12-30",
   "hash": "a25358815f80aaabfdb14f8151fd8009498f815b",
+  "hit": null
+ },
+ "62:arm64: dts: allwinner: cubie-a5e: enable quad spi at 50 mhz": {
+  "asked": "2026-12-31",
+  "hash": "5f871e7859113eda69f4f5943688e07cd3aa9fcd",
   "hit": null
  },
  "62:arm64: dts: allwinner: cubie-a5e: enable the e906 remoteproc": {
@@ -32822,7 +32892,7 @@
  },
  "62:arm64: dts: allwinner: h616: add display pipeline": {
   "asked": "2026-12-31",
-  "hash": "ebbe001dc2c1463e084f8259abef5e5f91a4e24a",
+  "hash": "48fa08e78c80f9e75b32806b1a0c1aa3b6d8851f",
   "hit": {
    "date": "2026-11-26",
    "dts": {
@@ -33947,6 +34017,11 @@
   "hash": "ec5219852094aef4ee5d2eabe580b12b9e9755c1",
   "hit": null
  },
+ "62:arm64: dts: allwinner: t527: avaota-a1: enable cpu frequency scaling": {
+  "asked": "2026-12-31",
+  "hash": "9d56c90c6a7a5d92295c5a6ad9198751f584a843",
+  "hit": null
+ },
  "62:arm64: dts: allwinner: t527: avaota-a1: enable second ethernet port": {
   "asked": "2026-12-29",
   "hash": "91db098598c4b9a5452dbce0a6c6f1246012e4e7",
@@ -33976,6 +34051,11 @@
     7
    ]
   }
+ },
+ "62:arm64: dts: allwinner: t527: avaota-a1: enable usb3": {
+  "asked": "2026-12-31",
+  "hash": "5019764c62d19650982d07bb25443551c896843a",
+  "hit": null
  },
  "62:arm64: dts: allwinner: t527: avaota-a1: enable wifi and bluetooth": {
   "asked": "2026-12-29",
@@ -39310,7 +39390,7 @@
  },
  "62:feature/sunxi mainline stmmac ac300 (#9952)": {
   "asked": "2026-12-31",
-  "hash": "68f01ef5660b35de6de8f915de9aa5bf5fe11a71",
+  "hash": "ab93b0c5952740fef27704ff0541e7e3353c3878",
   "hit": null
  },
  "62:firmware: arm_scpi: support unidirectional mailbox channels": {
@@ -40188,6 +40268,11 @@
  "62:media: cedrus: h264 enc: keep the reference buffers in the context": {
   "asked": "2026-12-25",
   "hash": "d043b02c85bdde839bb2023de41c01eb0654dfd7",
+  "hit": null
+ },
+ "62:media: cedrus: h264 enc: rate control details from the vendor library": {
+  "asked": "2026-12-31",
+  "hash": "de711db13a0ea3e9372cacd709ea25c183b49ce2",
   "hit": null
  },
  "62:media: cedrus: h264 enc: refuse buffers outside the ve window": {
@@ -41471,7 +41556,7 @@
  },
  "62:mmc: sunxi: add a523 clock phases": {
   "asked": "2026-12-31",
-  "hash": "d561a17c95066cc68f7ca3a86890e85ae5df07d1",
+  "hash": "74d5336fbee49ea36b79781b35e12cf65c1bcf17",
   "hit": null
  },
  "62:mmc: sunxi: add a523 delay-chain tuning": {
@@ -42555,6 +42640,11 @@
  "62:phy: sun4i-usb: keep vbus off after unbind and fix otg role changes": {
   "asked": "2026-12-25",
   "hash": "acf741dd780559f06ca0b18661ac28b2bc896dde",
+  "hit": null
+ },
+ "62:phy: sun4i-usb: manage shared vbus for phy2 on dual-route socs": {
+  "asked": "2026-12-31",
+  "hash": "7d98e533a15c7f2b17abaef332fd08bcf27f58ca",
   "hit": null
  },
  "62:phy: sun4i-usb: request the phy resets shared": {
@@ -43737,12 +43827,12 @@
  },
  "62:sunxi-7.1: add e906 risc-v remoteproc support": {
   "asked": "2026-12-31",
-  "hash": "2d51984e90f073f4f09a5299bd17f79c060046ff",
+  "hash": "398068f5c921e6d952a702a20d968d22c6c0b426",
   "hit": null
  },
  "62:sunxi: pin mmc and i2c controllers to active to break circular pm deadlock (#10120)": {
   "asked": "2026-12-31",
-  "hash": "713d16673aecfc80643ad623fa9c13df4432409c",
+  "hash": "72b83bd804c95acbac6ede211efc96777ecff1ef",
   "hit": null
  },
  "62:sunxi: use dev_err_probe to handle eprobe_defer errors": {
@@ -44281,7 +44371,7 @@
  },
  "92:": {
   "asked": "2026-12-31",
-  "hash": "ffd4e003c2a0243fea64fd086bd5b18f0f291262",
+  "hash": "09473a0ff32d4d0660404e8d3ad6e8030cc16ff7",
   "hit": null
  },
  "92:add silergy sy7758 backlight driver": {
@@ -45505,7 +45595,7 @@
  },
  "92:arm64: dts: qcom: sm8550: describe gpu_cc power plumbing requirements": {
   "asked": "2026-12-31",
-  "hash": "a44b112522874e149d4e1397c0b95636325e5a18",
+  "hash": "5be7fc2181640fd7c25454cb8462ad4f7a1e9ca3",
   "hit": {
    "date": "2025-07-28",
    "dts": {
@@ -45521,7 +45611,7 @@
     "url": "https://patchwork.kernel.org/series/986477/",
     "version": 1
    },
-   "match": "subject",
+   "match": "content",
    "now": {
     "date": "2025-07-28",
     "dts": {
@@ -47069,7 +47159,7 @@
  },
  "92:drm: panel: add ddic ch13726a panel signed-off-by: teguh sobirin <teguh@sobir.in>": {
   "asked": "2026-12-31",
-  "hash": "682ee7874e98befbd2faac8e86e663d18851b533",
+  "hash": "d9809142ecdeab7b53d50b6abd0255dca6e6d1ed",
   "hit": null
  },
  "92:drm: panel: jd9365da-h3: add enable callback": {
@@ -48604,7 +48694,7 @@
  },
  "92:pwm: add si-en sn3112 pwm support": {
   "asked": "2026-12-31",
-  "hash": "f5ca4dbd6e30a75a53873e5de35400e9701bde93",
+  "hash": "0cf379058416216574d542b6cb93604d122dad94",
   "hit": {
    "date": "2024-04-24",
    "dts": null,
@@ -48671,12 +48761,12 @@
  },
  "92:revert \"misc: fastrpc: add support for multiple pd from one process\"": {
   "asked": "2026-12-31",
-  "hash": "b1c173d84854a7d35d17779c1714be67ab3d2e71",
+  "hash": "38a0420f78ef5cd72ac491bce26e35271cc8df6e",
   "hit": null
  },
  "92:revert \"misc: fastrpc: rename tgid and pid to client_id\"": {
   "asked": "2026-12-31",
-  "hash": "c30e6f4a1c86da9243736511e98cc344c4e45607",
+  "hash": "7679e912e64447b2310baa89399161ad7a688910",
   "hit": null
  },
  "92:rmi4: silence spam irq errors": {

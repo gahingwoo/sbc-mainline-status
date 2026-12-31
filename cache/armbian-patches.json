@@ -1,5 +1,5 @@
 {
- "armbian": "5df4dfb",
+ "armbian": "bebad4d",
  "dirs": {
   "archive/filogic-7.3": {
    "branches": [
@@ -5692,6 +5692,16 @@
       "where": "none"
      },
      "subject": "[ARCHEOLOGY] firefly-rk3399: move to rockchip64 family"
+    },
+    {
+     "file": "board-firefly-roc-rk3588-rt-enable-npu.patch",
+     "files": [
+      "rockchip/rk3588-roc-rt.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "[PATCH] arm64: dts: rockchip: rk3588-roc-rt: enable Rocket NPU"
     },
     {
      "file": "board-gameforce-ace-0002-dts.patch",
@@ -13384,6 +13394,16 @@
      "subject": "arm64: dts: allwinner: cubie-a5e: let the SPI NOR be probed by JEDEC ID"
     },
     {
+     "file": "patches.armbian/arm64-dts-sun55i-a527-cubie-a5e-spi-nor-wide-io.patch",
+     "files": [
+      "allwinner/sun55i-a527-cubie-a5e.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: cubie-a5e: enable quad SPI at 50 MHz"
+    },
+    {
      "file": "patches.armbian/arm64-dts-sun55i-a527-cubie-a5e-wifi-regulator-always-on.patch",
      "files": [
       "allwinner/sun55i-a527-cubie-a5e.dts"
@@ -13412,6 +13432,26 @@
       "where": "none"
      },
      "subject": "arm64: dts: allwinner: a523: add DWC3 USB3 node"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun55i-t527-avaota-a1-enable-cpu-frequency-scaling.patch",
+     "files": [
+      "allwinner/sun55i-t527-avaota-a1.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: t527: avaota-a1: Enable CPU frequency scaling"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun55i-t527-avaota-a1-enable-usb3.patch",
+     "files": [
+      "allwinner/sun55i-t527-avaota-a1.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: t527: avaota-a1: enable USB3"
     },
     {
      "file": "patches.armbian/arm64-dts-sun55i-t527-orangepi-4a-enable-pcie-combophy.patch",

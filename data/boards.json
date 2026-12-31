@@ -857,7 +857,7 @@
   ]
  },
  "schema": 1,
- "generated": "2026-12-31T05:12:06+00:00",
+ "generated": "2026-12-31T17:11:32+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -886,7 +886,7 @@
    "v7.4"
   ],
   "latest_tag": "v7.4",
-  "armbian_build": "5df4dfb 2026-12-30",
+  "armbian_build": "bebad4d 2026-12-31",
   "armbian_apt": "apt.armbian.com apt-noble-Packages.gz"
  },
  "levels": {
@@ -47527,14 +47527,14 @@
   ]
  },
  "patches_meta": {
-  "armbian": "5df4dfb",
+  "armbian": "bebad4d",
   "openwrt": null,
   "release": "v7.4",
   "next": "next-20261229"
  },
  "openwrt_patches_meta": {
   "armbian": null,
-  "openwrt": "396cb99",
+  "openwrt": "d05d710",
   "release": "v7.4",
   "next": "next-20261229"
  },
@@ -55217,6 +55217,20 @@
      "files": [
       "allwinner/sun55i-a527-cubie-a5e.dts"
      ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: cubie-a5e: enable quad SPI at 50 MHz",
+     "file": "patches.armbian/arm64-dts-sun55i-a527-cubie-a5e-spi-nor-wide-io.patch",
+     "dir": "archive/sunxi-7.4",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.4"
+     ],
+     "files": [
+      "allwinner/sun55i-a527-cubie-a5e.dts"
+     ]
     }
    ],
    "openwrt_patches": [
@@ -57113,6 +57127,34 @@
       "allwinner/sun55i-h728-x96qpro+.dts",
       "allwinner/sun55i-t527-avaota-a1.dts",
       "allwinner/sun55i-t527-orangepi-4a.dts"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: t527: avaota-a1: Enable CPU frequency scaling",
+     "file": "patches.armbian/arm64-dts-sun55i-t527-avaota-a1-enable-cpu-frequency-scaling.patch",
+     "dir": "archive/sunxi-7.4",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.4"
+     ],
+     "files": [
+      "allwinner/sun55i-t527-avaota-a1.dts"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: t527: avaota-a1: enable USB3",
+     "file": "patches.armbian/arm64-dts-sun55i-t527-avaota-a1-enable-usb3.patch",
+     "dir": "archive/sunxi-7.4",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.4"
+     ],
+     "files": [
+      "allwinner/sun55i-t527-avaota-a1.dts"
      ]
     }
    ],
@@ -64364,7 +64406,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-a64-pine64-plus",
     "boot": {
-     "PASS": 662,
+     "PASS": 664,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -90100,6 +90142,7 @@
      "board_overlays": null,
      "support": "standard",
      "maintainers": [
+      "fraz0815",
       "teknoid"
      ],
      "page": "https://armbian.com/boards/rpi4b",
@@ -90381,14 +90424,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/bcm2711-rpi-4-b",
     "boot": {
-     "PASS": 2642,
+     "PASS": 2651,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 327963,
-     "FAIL": 10629,
-     "INCONCLUSIVE": 166332
+     "PASS": 331268,
+     "FAIL": 10790,
+     "INCONCLUSIVE": 168033
     }
    }
   },
@@ -90610,6 +90653,7 @@
      "board_overlays": null,
      "support": "standard",
      "maintainers": [
+      "fraz0815",
       "teknoid"
      ],
      "page": "https://armbian.com/boards/rpi4b",
@@ -91124,6 +91168,7 @@
      "board_overlays": null,
      "support": "standard",
      "maintainers": [
+      "fraz0815",
       "teknoid"
      ],
      "page": "https://armbian.com/boards/rpi4b",
@@ -91654,6 +91699,7 @@
      "board_overlays": null,
      "support": "standard",
      "maintainers": [
+      "fraz0815",
       "teknoid"
      ],
      "page": "https://armbian.com/boards/rpi4b",
@@ -92222,6 +92268,7 @@
      "board_overlays": null,
      "support": "standard",
      "maintainers": [
+      "fraz0815",
       "teknoid"
      ],
      "page": "https://armbian.com/boards/rpi4b",
@@ -92707,6 +92754,7 @@
      "board_overlays": null,
      "support": "standard",
      "maintainers": [
+      "fraz0815",
       "teknoid"
      ],
      "page": "https://armbian.com/boards/rpi4b",
@@ -93020,6 +93068,7 @@
      "board_overlays": null,
      "support": "standard",
      "maintainers": [
+      "fraz0815",
       "teknoid"
      ],
      "page": "https://armbian.com/boards/rpi4b",
@@ -93337,6 +93386,7 @@
      "board_overlays": null,
      "support": "standard",
      "maintainers": [
+      "fraz0815",
       "teknoid"
      ],
      "page": "https://armbian.com/boards/rpi4b",
@@ -93664,6 +93714,7 @@
      "board_overlays": null,
      "support": "standard",
      "maintainers": [
+      "fraz0815",
       "teknoid"
      ],
      "page": "https://armbian.com/boards/rpi4b",
@@ -93980,6 +94031,7 @@
      "board_overlays": null,
      "support": "standard",
      "maintainers": [
+      "fraz0815",
       "teknoid"
      ],
      "page": "https://armbian.com/boards/rpi4b",
@@ -94284,6 +94336,7 @@
      "board_overlays": null,
      "support": "standard",
      "maintainers": [
+      "fraz0815",
       "teknoid"
      ],
      "page": "https://armbian.com/boards/rpi4b",
@@ -98768,14 +98821,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12b-a311d-khadas-vim3",
     "boot": {
-     "PASS": 709,
+     "PASS": 713,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 5910,
+     "PASS": 5945,
      "FAIL": 2,
-     "INCONCLUSIVE": 507
+     "INCONCLUSIVE": 510
     }
    }
   },
@@ -116203,7 +116256,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-gxl-s905x-libretech-cc",
     "boot": {
-     "PASS": 263,
+     "PASS": 265,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -124919,7 +124972,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-h5-libretech-all-h3-cc",
     "boot": {
-     "PASS": 631,
+     "PASS": 633,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -150196,7 +150249,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mm-innocomm-wb15-evk",
     "boot": {
-     "PASS": 584,
+     "PASS": 585,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -175054,7 +175107,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-evk",
     "boot": {
-     "PASS": 208,
+     "PASS": 210,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -186189,7 +186242,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-tqma8mpql-mba8mpxl",
     "boot": {
-     "PASS": 626,
+     "PASS": 627,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -191694,7 +191747,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-verdin-nonwifi-dahlia",
     "boot": {
-     "PASS": 164,
+     "PASS": 166,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -216004,7 +216057,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx93-11x11-frdm",
     "boot": {
-     "PASS": 543,
+     "PASS": 545,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -273897,14 +273950,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8390-genio-700-evk",
     "boot": {
-     "PASS": 474,
+     "PASS": 478,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 31838,
+     "PASS": 32002,
      "FAIL": 957,
-     "INCONCLUSIVE": 4783
+     "INCONCLUSIVE": 4794
     }
    }
   },
@@ -275227,14 +275280,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8395-genio-1200-evk",
     "boot": {
-     "PASS": 234,
+     "PASS": 238,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 32609,
+     "PASS": 32773,
      "FAIL": 955,
-     "INCONCLUSIVE": 5096
+     "INCONCLUSIVE": 5107
     }
    }
   },
@@ -316186,7 +316239,9 @@
      "overlays": [],
      "board_overlays": null,
      "support": "community",
-     "maintainers": [],
+     "maintainers": [
+      "fraz0815"
+     ],
      "page": "https://armbian.com/boards/rockpi-4b",
      "image": "https://cache.armbian.com/images/272/rockpi-4b.png",
      "branches": {
@@ -316526,14 +316581,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
     "boot": {
-     "PASS": 761,
+     "PASS": 765,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 22393,
+     "PASS": 22527,
      "FAIL": 10,
-     "INCONCLUSIVE": 1833
+     "INCONCLUSIVE": 1844
     }
    }
   },
@@ -329527,6 +329582,7 @@
      "board_overlays": "lckfb-tspi-1m",
      "support": "community",
      "maintainers": [
+      "JasonYANG170",
       "gahingwoo"
      ],
      "page": "https://armbian.com/boards/lckfb-taishanpi",
@@ -341361,6 +341417,14 @@
      "page": "https://armbian.com/boards/rock-3c",
      "image": "https://cache.armbian.com/images/272/rock-3c.png",
      "branches": {
+      "vendor": {
+       "package": "linux-image-vendor-rk35xx",
+       "kernel": "6.1.172",
+       "armbian_version": "26.11.6",
+       "kernel_major_minor": "6.1",
+       "mainline_tag": null,
+       "vendor_kernel": true
+      },
       "current": {
        "package": "linux-image-current-rockchip64",
        "kernel": "6.18.70",
@@ -363862,7 +363926,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3568-rock3a",
     "boot": {
-     "PASS": 671,
+     "PASS": 673,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -371261,6 +371325,7 @@
      "board_overlays": "lckfb-tspi-3m",
      "support": "community",
      "maintainers": [
+      "JasonYANG170",
       "gahingwoo"
      ],
      "page": "https://armbian.com/boards/lckfb-taishanpi-3m",
@@ -375841,14 +375906,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1305,
+     "PASS": 1309,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 21544,
+     "PASS": 21653,
      "FAIL": 0,
-     "INCONCLUSIVE": 1434
+     "INCONCLUSIVE": 1443
     }
    }
   },
@@ -401055,7 +401120,8 @@
      "board_overlays": null,
      "support": "standard",
      "maintainers": [
-      "KingFalse"
+      "KingFalse",
+      "khusika"
      ],
      "page": "https://armbian.com/boards/orangepi5-ultra",
      "image": "https://cache.armbian.com/images/272/orangepi5-ultra.png",
@@ -403354,9 +403420,73 @@
      "since": "v6.18"
     }
    ],
-   "armbian": [],
+   "armbian": [
+    {
+     "id": "firefly-roc-rk3588-rt",
+     "name": "ROC-RK3588-RT",
+     "vendor": "firefly",
+     "family": "rockchip-rk3588",
+     "overlays": [],
+     "board_overlays": null,
+     "support": "community",
+     "maintainers": [],
+     "page": "https://armbian.com/boards/firefly-roc-rk3588-rt",
+     "image": "https://cache.armbian.com/images/272/firefly-roc-rk3588-rt.png",
+     "branches": {
+      "edge": {
+       "package": "linux-image-edge-rockchip64",
+       "kernel": "7.3.10",
+       "armbian_version": "26.11.10",
+       "kernel_major_minor": "7.3",
+       "mainline_tag": "v7.3",
+       "vendor_kernel": false,
+       "note": "armbian/build checkout says 7.4, apt has 7.3: checkout is stale",
+       "dtb": "rk3588-roc-rt.dtb",
+       "features": {
+        "hdmi": "described",
+        "hdmi1": "described",
+        "hdmi_audio": "described",
+        "hdmi_rx": "disabled",
+        "dp": "disabled",
+        "edp": "disabled",
+        "dsi": "disabled",
+        "gpu": "described",
+        "vdec": "described",
+        "venc": "described",
+        "npu": "disabled",
+        "camera": "disabled",
+        "ethernet": "described",
+        "pcie3": "disabled",
+        "pcie2": "described",
+        "sata": "described",
+        "usb3": "described",
+        "usb2": "described",
+        "emmc": "described",
+        "sd": "described",
+        "sdio_wifi": "disabled",
+        "spi_flash": "disabled",
+        "usbc_pd": "described",
+        "rtc": "described",
+        "thermal": "described",
+        "adc": "described",
+        "rng": "described"
+       }
+      }
+     },
+     "link": {
+      "tier": "1",
+      "boot_fdt_file": "rockchip/rk3588-roc-rt.dtb"
+     }
+    }
+   ],
    "coverage": {
-    "state": "none"
+    "state": "covers",
+    "basis": "patches",
+    "no_vendor": "none",
+    "branches": [
+     "edge"
+    ],
+    "missing": []
    },
    "includes": [
     "rockchip/rk3588-roc-rt.dts",
@@ -403618,6 +403748,20 @@
      ],
      "files": [
       "rockchip/rk3588-opp.dtsi"
+     ]
+    },
+    {
+     "subject": "[PATCH] arm64: dts: rockchip: rk3588-roc-rt: enable Rocket NPU",
+     "file": "board-firefly-roc-rk3588-rt-enable-npu.patch",
+     "dir": "archive/rockchip64-7.4",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk3588-roc-rt.dts"
      ]
     }
    ],
@@ -405861,6 +406005,7 @@
      "support": "standard",
      "maintainers": [
       "amazingfate",
+      "fraz0815",
       "linhz0hz"
      ],
      "page": "https://armbian.com/boards/rock-5b",
@@ -406764,14 +406909,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
     "boot": {
-     "PASS": 1506,
+     "PASS": 1510,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 24489,
+     "PASS": 24653,
      "FAIL": 0,
-     "INCONCLUSIVE": 1639
+     "INCONCLUSIVE": 1650
     }
    }
   },
@@ -452154,14 +452299,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-sm1-s905d3-libretech-cc",
     "boot": {
-     "PASS": 26,
+     "PASS": 27,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 5770,
-     "FAIL": 60,
-     "INCONCLUSIVE": 2900
+     "PASS": 6166,
+     "FAIL": 76,
+     "INCONCLUSIVE": 3318
     }
    }
   },
@@ -456131,7 +456276,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sm8350-hdk",
     "boot": {
-     "PASS": 934,
+     "PASS": 936,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -475118,6 +475263,7 @@
    "board_overlays": "lckfb-tspi-4m",
    "support": "community",
    "maintainers": [
+    "JasonYANG170",
     "gahingwoo"
    ],
    "page": "https://armbian.com/boards/lckfb-taishanpi-4m",
@@ -479578,9 +479724,7 @@
    "overlays": [],
    "board_overlays": "rk3308",
    "support": "community",
-   "maintainers": [
-    "dkuku"
-   ],
+   "maintainers": [],
    "page": "https://armbian.com/boards/qidi-q2",
    "image": "https://cache.armbian.com/images/272/qidi-q2.png",
    "branches": {
@@ -480776,7 +480920,9 @@
    "overlays": [],
    "board_overlays": null,
    "support": "tv box",
-   "maintainers": [],
+   "maintainers": [
+    "filipebsantos"
+   ],
    "page": "https://armbian.com/boards/redone-max",
    "image": "https://cache.armbian.com/images/272/redone-max.png",
    "branches": {
