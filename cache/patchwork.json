@@ -1356,7 +1356,7 @@
   }
  },
  "131:accel/rocket: add rk3576 npu (rknn) support": {
-  "asked": "2026-12-31",
+  "asked": "2027-01-01",
   "hash": "8085d0e15a8ae25181df6fb3aa138a9ea63c6978",
   "hit": {
    "date": "2026-11-24",
@@ -1867,7 +1867,7 @@
   }
  },
  "131:accel: rocket: derive dma width and core count from match data": {
-  "asked": "2026-12-31",
+  "asked": "2027-01-01",
   "hash": "f9a3a149e79b1e0392b7364c276d79baadb899c8",
   "hit": {
    "date": "2026-12-22",
@@ -1963,7 +1963,7 @@
   }
  },
  "131:accel: rocket: keep gem buffer pages below 4 gib on 32-bit npu socs": {
-  "asked": "2026-12-31",
+  "asked": "2027-01-01",
   "hash": "0b52ca3e13b3d297779738d559aaf09fdc9e888f",
   "hit": {
    "date": "2026-12-22",
@@ -3418,6 +3418,11 @@
     3
    ]
   }
+ },
+ "131:arm64: dts: rockchip: add trng node for rk3528": {
+  "asked": "2027-01-01",
+  "hash": "2c1686d2661b914b5eadbfb21af985f19ef7756b",
+  "hit": null
  },
  "131:arm64: dts: rockchip: add tsadc controller for rk3528": {
   "asked": "2026-12-30",
@@ -5366,6 +5371,11 @@
   "hash": "f24b7a0dfd329b06d62184a33484bae3539607b5",
   "hit": null
  },
+ "131:arm64: dts: rockchip: rk3566-bigtreetech-cb2: enable sdr104 on the sd card": {
+  "asked": "2027-01-01",
+  "hash": "e45e35f96cbdd2eeed7d53ffd8e4eaf41a32962e",
+  "hit": null
+ },
  "131:arm64: dts: rockchip: rk3566-bigtreetech-cb2: enable the npu": {
   "asked": "2026-12-29",
   "hash": "1be600d8a69458c6c5206f8c08b602f1235697e9",
@@ -5973,7 +5983,7 @@
  },
  "131:arm64: dts: rockchip: update led properties for radxa": {
   "asked": "2027-01-01",
-  "hash": "eb230983d986dad8cbfbf9dfdb867e9802a146be",
+  "hash": "338cd3ceb383f6ffe43c5845b7e6486a9a9fe08d",
   "hit": null
  },
  "131:arm64: dts: rockchip: update led properties for radxa rock 5a": {
@@ -6689,7 +6699,7 @@
   }
  },
  "131:drm/bridge: add out-of-band hpd notify handler": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "3be3ae665fe3e5bdb97bd572b9d2e702b3dba36a",
   "hit": {
    "date": "2026-07-21",
@@ -6997,7 +7007,7 @@
   }
  },
  "131:drm/bridge: remove redundant error check in drm_bridge_helper_reset_crtc()": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "2bf4e9e0c93458cd456f31cc9609562770fd7d14",
   "hit": {
    "date": "2026-04-26",
@@ -7032,7 +7042,7 @@
   "hit": null
  },
  "131:drm/bridge: synopsys: dw-dp: add audio support": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "526e631e9e9c1ea8dc1461f1dee1604f33ef1d34",
   "hit": {
    "date": "2026-11-14",
@@ -7064,7 +7074,7 @@
   }
  },
  "131:drm/bridge: synopsys: dw-dp: add follow-up bridge support": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "ec140c8da11831afbf0e4ee60ec2c44f2ddb8931",
   "hit": {
    "date": "2026-11-14",
@@ -7096,7 +7106,7 @@
   }
  },
  "131:drm/bridge: synopsys: dw-dp: add missing mutex cleanups on module removal": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "7d17051efab1768232d850c898218724d29f5e56",
   "hit": {
    "date": "2026-07-23",
@@ -7132,7 +7142,7 @@
   }
  },
  "131:drm/bridge: synopsys: dw-dp: add runtime pm support": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "82efbaf5a69996ad5e017b8ea049d73ab18cd72b",
   "hit": {
    "date": "2026-11-14",
@@ -7164,7 +7174,7 @@
   }
  },
  "131:drm/bridge: synopsys: dw-dp: clear only enabled sdps on atomic disable": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "b3189f3455d6a2b2d2ab47fb7934889532b8377b",
   "hit": {
    "date": "2026-11-14",
@@ -7197,7 +7207,7 @@
   }
  },
  "131:drm/bridge: synopsys: dw-dp: document missing reset line deassert": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "9bf169bdd8cc36c408b724e11c843a8206dbeb35",
   "hit": {
    "date": "2026-07-31",
@@ -7234,7 +7244,7 @@
   }
  },
  "131:drm/bridge: synopsys: dw-dp: drop useless reservation of first slot": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "8a90b734c27d9e2cc441142a22b2d5130a352885",
   "hit": {
    "date": "2026-07-31",
@@ -7271,7 +7281,7 @@
   }
  },
  "131:drm/bridge: synopsys: dw-dp: fix aux transfer timeout race condition": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "f1065952818c280742c10fb92130bae8bd28920c",
   "hit": {
    "date": "2026-07-31",
@@ -7307,7 +7317,7 @@
   }
  },
  "131:drm/bridge: synopsys: dw-dp: fix error handling for dp link enablement": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "9edf2e2d9299ade6d75356d67fe94beb3ada89d1",
   "hit": {
    "date": "2026-11-14",
@@ -7340,7 +7350,7 @@
   }
  },
  "131:drm/bridge: synopsys: dw-dp: fix incorrect resource lifetimes in bind callback": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "54601ac547b6a7d700623da7a9cb22421a680166",
   "hit": {
    "date": "2026-11-14",
@@ -7372,7 +7382,7 @@
   }
  },
  "131:drm/bridge: synopsys: dw-dp: fix support for short i2c reads": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "23bfd74246d91302c25f13938e652ea0f326d847",
   "hit": {
    "date": "2026-08-03",
@@ -7408,7 +7418,7 @@
   }
  },
  "131:drm/bridge: synopsys: dw-dp: free output_fmts when none are valid": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "d3594d7be622c4b1db2b1c04fafe7b971b2d0373",
   "hit": {
    "date": "2026-07-24",
@@ -7447,7 +7457,7 @@
   }
  },
  "131:drm/bridge: synopsys: dw-dp: protect sdp_reg_bank from concurrent access": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "bbdb92c6239a454b9b88956bf28c734385746271",
   "hit": {
    "date": "2026-07-31",
@@ -7484,7 +7494,7 @@
   }
  },
  "131:drm/bridge: synopsys: dw-dp: register dp aux on bridge attach": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "4606cc865eb780729b5820d90c4dd1d134e8fc21",
   "hit": {
    "date": "2026-11-14",
@@ -7516,7 +7526,7 @@
   }
  },
  "131:drm/bridge: synopsys: dw-dp: retrain on hotplug with pre-enabled link": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "2cfc631735d031d8e9afadd499adcfed6ec26d0b",
   "hit": {
    "date": "2026-11-14",
@@ -7548,7 +7558,7 @@
   }
  },
  "131:drm/bridge: synopsys: dw-dp: support media_bus_fmt_fixed": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "226acb0440c78fdf1d07a4452133540fbfd3ea88",
   "hit": {
    "date": "2026-07-24",
@@ -7587,7 +7597,7 @@
   }
  },
  "131:drm/bridge: synopsys: dw-dp: support software triggered oob hpd": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "a63880506b76cc03fdcbf16712fd8babc25ff756",
   "hit": {
    "date": "2026-11-14",
@@ -7619,7 +7629,7 @@
   }
  },
  "131:drm/bridge: synopsys: dw-dp: use regmap_set_bits in dw_dp_send_sdp": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "8dbc362997873f39301728ff8aeca237d18f29d9",
   "hit": {
    "date": "2026-07-31",
@@ -7704,7 +7714,7 @@
   }
  },
  "131:drm/connector: cache out-of-band hotplug events": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "cff28000c951907ee289c9559cf54083018dfe59",
   "hit": {
    "date": "2026-08-21",
@@ -8214,7 +8224,7 @@
   "hit": null
  },
  "131:drm/rockchip: dw_dp: add runtime pm support": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "dc89016677af55cdfcbe503f3e814c5f935fd8c8",
   "hit": {
    "date": "2026-08-06",
@@ -8249,7 +8259,7 @@
   }
  },
  "131:drm/rockchip: dw_dp: add system pm support": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "2c7b165058b6eaf80fe75b66c0a11fa521553289",
   "hit": {
    "date": "2026-11-14",
@@ -8282,7 +8292,7 @@
   }
  },
  "131:drm/rockchip: dw_dp: implement out-of-band hpd handling": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "8259243c0231c2037ad517a1c1fb1a762c7e995e",
   "hit": {
    "date": "2026-11-14",
@@ -8666,7 +8676,7 @@
   }
  },
  "131:drm/rockchip: vop2: add clock rate mode check": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "956cde6dad337fc4289ce3ea9ae6604856c4e192",
   "hit": {
    "date": "2026-04-09",
@@ -8878,7 +8888,7 @@
  },
  "131:fixed sound from rt5651 on orangepi 4 (#1870)": {
   "asked": "2027-01-01",
-  "hash": "1fe9643c51d5a8223d679c438904a8602f5a0e9b",
+  "hash": "7922f084eaf39f48542ecb1772de0763841e14d3",
   "hit": null
  },
  "131:fixing usb-a 3.0 on nanopc t6": {
@@ -8944,9 +8954,19 @@
   "hash": "194aa57c4837eaaad84916307b94d995c47351b7",
   "hit": null
  },
+ "131:hwrng: rockchip - add support for rk3528's trng": {
+  "asked": "2027-01-01",
+  "hash": "3e6c11317191d06906afed5f15fd274dfe991561",
+  "hit": null
+ },
+ "131:hwrng: rockchip - read rkrng data with 32-bit accesses": {
+  "asked": "2027-01-01",
+  "hash": "dd66e6f7619a0fb336890aec8c0c1c08b2379e00",
+  "hit": null
+ },
  "131:improve sd card compatibility on radxa e25 (#5165)": {
   "asked": "2027-01-01",
-  "hash": "05ebe9519100e6cf87dd5adc0d0ce74bddff9842",
+  "hash": "e2d570e7fc3bcd6867284afaa63de6276d95fe6f",
   "hit": null
  },
  "131:increase performance with rk3399-dev": {
@@ -9015,7 +9035,7 @@
   "hit": null
  },
  "131:iommu/rockchip: disable paging on banks that still page before a force reset": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "ddc636ec9eaa7d8d33d29def8a70b088f7a07b6c",
   "hit": {
    "date": "2026-11-23",
@@ -10154,7 +10174,7 @@
   "hit": null
  },
  "131:net: dsa: realtek: add support for use of an optional mdio node": {
-  "asked": "2026-12-31",
+  "asked": "2027-01-01",
   "hash": "872cf167c52583da9df3601c1799ccea1efae429",
   "hit": {
    "date": "2025-07-27",
@@ -10248,7 +10268,7 @@
   "hit": null
  },
  "131:net: phy: realtek: reset after clock enable": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "cdc23f65c9f97ea6eaa4b807d83e46327e7880bc",
   "hit": null
  },
@@ -10278,7 +10298,7 @@
   "hit": null
  },
  "131:net: stmmac: dwmac-rk: keep the gmac powered when the phy wakes the system": {
-  "asked": "2026-12-31",
+  "asked": "2027-01-01",
   "hash": "82d9c9b4de2757888cfcc0820cfc7ac7f82a75e0",
   "hit": {
    "date": "2026-09-30",
@@ -10397,7 +10417,7 @@
   }
  },
  "131:pci: dw-rockchip: add helper function for dll interrupts": {
-  "asked": "2026-12-31",
+  "asked": "2027-01-01",
   "hash": "943002d199b3715cc779d06f4cd9376f73faf18f",
   "hit": {
    "date": "2026-11-05",
@@ -10495,7 +10515,7 @@
   }
  },
  "131:pci: dw-rockchip: add system pm support": {
-  "asked": "2026-12-31",
+  "asked": "2027-01-01",
   "hash": "8db3da5447e1baa8aa197d18f94db6e4b56d5491",
   "hit": {
    "date": "2026-11-05",
@@ -10664,7 +10684,7 @@
   }
  },
  "131:pci: dwc: add suspend_poweroff flag for platforms with rc power loss": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "c100d3872328ddb1705bd04965c8a845256eb58b",
   "hit": null
  },
@@ -10736,7 +10756,7 @@
   "hit": null
  },
  "131:phy: rockchip: inno-usb2: ignore regmap_write return codes": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "7ef50d9d4f3cc3b931c59b3429fced195e4cd570",
   "hit": {
    "date": "2026-11-10",
@@ -10768,7 +10788,7 @@
   }
  },
  "131:phy: rockchip: inno-usb2: ignore reset_control return codes": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "8942f70142726c9bad61276aeb38b2c0d5fa02ab",
   "hit": {
    "date": "2026-11-10",
@@ -10801,7 +10821,7 @@
   }
  },
  "131:phy: rockchip: inno-usb2: move suspend handling into new function": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "1325f3fb2c5631f62e7597117d6a4c5429b162bd",
   "hit": {
    "date": "2026-11-10",
@@ -10834,7 +10854,7 @@
   }
  },
  "131:phy: rockchip: inno-usb2: simplify and unify phy op debug messages": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "f27898aab294f30eb706bb2255d24e65df127dfc",
   "hit": {
    "date": "2026-10-01",
@@ -10869,7 +10889,7 @@
   }
  },
  "131:phy: rockchip: inno-usb2: use devm for 480m clock registration": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "8da08d8756e5d7fb17710ca84575465f1df42ef3",
   "hit": {
    "date": "2026-11-10",
@@ -10939,7 +10959,7 @@
   "hit": null
  },
  "131:phy: rockchip: usbdp: add dp lane setup to power state update": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "00eaef4a1aace1ce8ea60f9bfd933c61a536db72",
   "hit": {
    "date": "2026-11-14",
@@ -10972,7 +10992,7 @@
   }
  },
  "131:phy: rockchip: usbdp: add usb-c state without dp enabled": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "922b307f68729e07f8d27d353515cf93a595063b",
   "hit": {
    "date": "2026-11-19",
@@ -11009,7 +11029,7 @@
   "hit": null
  },
  "131:phy: rockchip: usbdp: disable usb3 port during normal power-on": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "316a9904b50335c4cd81aa7fcf8e96ace326857e",
   "hit": {
    "date": "2026-11-14",
@@ -11042,7 +11062,7 @@
   }
  },
  "131:phy: rockchip: usbdp: drop -eprobe_defer hack": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "f72a30ed41a5666658c4f4d006fe047d3a7c9056",
   "hit": {
    "date": "2026-07-03",
@@ -11082,7 +11102,7 @@
   }
  },
  "131:phy: rockchip: usbdp: fix power state handling": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "1b31216897f11ff57759100d57d6846ee9efe09b",
   "hit": {
    "date": "2026-11-19",
@@ -11114,7 +11134,7 @@
   }
  },
  "131:phy: rockchip: usbdp: re-init phy on mux change": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "d056dc1bedf90f7ba1d34cad73dd27aaae761e06",
   "hit": {
    "date": "2026-07-03",
@@ -11197,7 +11217,7 @@
   }
  },
  "131:phy: rockchip: usbdp: rename mode to hw_mode": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "10dbfdd3d6506fc7d2230b45398463a205a0ba26",
   "hit": {
    "date": "2026-11-14",
@@ -11867,6 +11887,16 @@
   "hash": "311254b5c9a19277c2196aadd5731c3243c04aa9",
   "hit": null
  },
+ "131:staging: rtl8723bs: fix null dereference of pforceddatarate": {
+  "asked": "2027-01-01",
+  "hash": "e5dc3c5bd52047baced5c2d60c03571d03668164",
+  "hit": null
+ },
+ "131:staging: rtl8723bs: report disconnect when a roam attempt fails": {
+  "asked": "2027-01-01",
+  "hash": "c4dd194d5608eac00da08338efcf1f26508f3798",
+  "hit": null
+ },
  "131:subject: phy: rockchip: naneng: add fallback for old dts": {
   "asked": "2026-12-31",
   "hash": "92947cb4fbd2f9976db732e6627326c844852b05",
@@ -11931,7 +11961,7 @@
  },
  "131:update rockchip64 edge to 5.19 (#4039)": {
   "asked": "2027-01-01",
-  "hash": "80b76ca0b7e62a006bc5afcff1772731a0902f51",
+  "hash": "fef007633100db52505bd6e2e208717d8d023de6",
   "hit": null
  },
  "131:usb3 reset properties": {
@@ -11940,7 +11970,7 @@
   "hit": null
  },
  "131:usb: dwc3: core: add post phy registration hook for platform glue": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "c52aefdac1dda720644c0756db04b88a8c48e140",
   "hit": {
    "date": "2026-09-15",
@@ -11997,12 +12027,12 @@
   "hit": null
  },
  "131:usb: typec: fusb302: don't stop toggling at a lone ra": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "c55bdaa6a75318b275ef503aee12638092f520a8",
   "hit": null
  },
  "131:usb: typec: fusb302: drain the rx fifo on each pd interrupt": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "6dafd8649d0604f91e2f22df78bfb19faa67a40a",
   "hit": {
    "date": "2026-11-27",
@@ -12034,37 +12064,37 @@
   }
  },
  "131:usb: typec: fusb302: drop custom gpio interrupt logic": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "9ac76220dd47dfdcdd9a2340df8dfb666cf15969",
   "hit": null
  },
  "131:usb: typec: fusb302: move gpio_int_n into function local scope": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "912a4a5db340da6b713a930ece117d076a8223bb",
   "hit": null
  },
  "131:usb: typec: fusb302: rename init_gpio into fusb302_init_irq": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "ce26b59996b5f1dd6d49e2180f092e5502843801",
   "hit": null
  },
  "131:usb: typec: fusb302: rework gpio_int_n_irq handling": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "60f47d0d114d96b4415353c76a467269d34047d4",
   "hit": null
  },
  "131:usb: typec: fusb302: send pd messages longer than one smbus block": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "f44168ed71fb9596765e592e3fdec9188efed69d",
   "hit": null
  },
  "131:usb: typec: fusb302: switch to device managed resources": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "8efa9d04b7bbd50404af011bd3e5c43992679d48",
   "hit": null
  },
  "131:usb: typec: fusb302: switch to devm_pm_set_wake_irq": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "2111fa2b5022e526b7b035593f89dd409161e3eb",
   "hit": null
  },
@@ -12084,17 +12114,17 @@
   "hit": null
  },
  "131:usb: typec: tcpci_rt1711h: enable sop' communication": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "0973e0141605082cb78b55df7a81e46f9087c03d",
   "hit": null
  },
  "131:usb: typec: tcpm: add device managed port registration": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "2d621910ec7e08d9d87335786d63ad21b2268b14",
   "hit": null
  },
  "131:usb: typec: tcpm: allocate pd_list entries non device managed": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "5ff39e7d551796204722d2b17c07470025494ebc",
   "hit": null
  },
@@ -20838,8 +20868,8 @@
   }
  },
  "221:net: ethernet: mtk_eth_soc: add rss support": {
-  "asked": "2026-12-31",
-  "hash": "c21b8e4b1d65769ecd991e8460fadd9cb079b467",
+  "asked": "2027-01-01",
+  "hash": "c2c7363e650b9bb4f2eae9f2c3dc01db5902acbe",
   "hit": {
    "date": "2026-05-09",
    "dts": null,
@@ -20910,8 +20940,8 @@
   "hit": null
  },
  "221:net: pcs: add driver for mediatek usxgmii pcs": {
-  "asked": "2026-12-31",
-  "hash": "d63d16e739a32cf0cbcae9113cfb00b66a741931",
+  "asked": "2027-01-01",
+  "hash": "c54c0eba00d0bf35c2165538972b3ecc21f08013",
   "hit": {
    "date": "2023-12-12",
    "dts": null,
@@ -20943,7 +20973,7 @@
  },
  "221:net: pcs: airoha: add pcs driver for airoha soc": {
   "asked": "2027-01-01",
-  "hash": "10cb64499e9bdba0257a215272c915b8dac73ed7",
+  "hash": "cad7efaac34be8f2d5306a265e1729b25127de41",
   "hit": null
  },
  "221:net: pcs: drop downstream kconfig backup": {
@@ -20952,10 +20982,10 @@
   "hit": null
  },
  "221:net: pcs: implement firmware node support for pcs driver": {
-  "asked": "2026-12-31",
-  "hash": "bdf0939778a2850e953ff351af8d5831a636e6d2",
+  "asked": "2027-01-01",
+  "hash": "bcef5e68617b1ebf2adaff1f44f7f6c6090b0bf8",
   "hit": {
-   "date": "2025-04-06",
+   "date": "2026-12-22",
    "dts": null,
    "latest": {
     "date": "2026-12-22",
@@ -20963,11 +20993,11 @@
     "url": "https://patchwork.kernel.org/series/1251443/",
     "version": 27
    },
-   "match": "content",
+   "match": "subject",
    "now": {
     "date": "2026-12-22",
     "dts": null,
-    "match": "subject",
+    "match": "same",
     "name": "net: pcs: implement Firmware node support for PCS driver",
     "state": "new",
     "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-4-b8ad23a7bcc1@gmail.com",
@@ -20976,10 +21006,10 @@
    "series": "net: pcs: Introduce support for fwnode PCS",
    "state": "new",
    "subject": "net: pcs: implement Firmware node support for PCS driver",
-   "url": "https://lore.kernel.org/r/20250406221423.9723-7-ansuelsmth@gmail.com",
-   "version": 2,
+   "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-4-b8ad23a7bcc1@gmail.com",
+   "version": 27,
    "versions": [
-    2
+    27
    ]
   }
  },
@@ -21115,8 +21145,8 @@
   }
  },
  "221:net: phylink: introduce internal phylink pcs handling": {
-  "asked": "2026-12-31",
-  "hash": "c4fe7b6fc296b3766ea92d31fa01d319b2cf2987",
+  "asked": "2027-01-01",
+  "hash": "4915bfab2f409e895bbc69890a005987c9c6a9ea",
   "hit": {
    "date": "2026-12-22",
    "dts": null,
@@ -21147,10 +21177,10 @@
   }
  },
  "221:net: phylink: keep and use mac supported_interfaces in phylink struct": {
-  "asked": "2026-12-31",
-  "hash": "044f352d9a05c0d3ba5b16afdbf6aa776c4b609d",
+  "asked": "2027-01-01",
+  "hash": "b6596767fade37630a6d02f01c3d6f3eda60fe8a",
   "hit": {
-   "date": "2026-07-17",
+   "date": "2026-12-22",
    "dts": null,
    "latest": {
     "date": "2026-12-22",
@@ -21158,11 +21188,11 @@
     "url": "https://patchwork.kernel.org/series/1251443/",
     "version": 27
    },
-   "match": "content",
+   "match": "subject",
    "now": {
     "date": "2026-12-22",
     "dts": null,
-    "match": "subject",
+    "match": "same",
     "name": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
     "state": "new",
     "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-2-b8ad23a7bcc1@gmail.com",
@@ -21171,17 +21201,16 @@
    "series": "net: pcs: Introduce support for fwnode PCS",
    "state": "new",
    "subject": "net: phylink: keep and use MAC supported_interfaces in phylink struct",
-   "url": "https://lore.kernel.org/r/20260717065448.1498335-2-ansuelsmth@gmail.com",
-   "version": 9,
+   "url": "https://lore.kernel.org/r/20261222-phylink-generic-pcs-v27-2-b8ad23a7bcc1@gmail.com",
+   "version": 27,
    "versions": [
-    9,
-    10
+    27
    ]
   }
  },
  "221:net: phylink: support late pcs provider attach": {
-  "asked": "2026-12-31",
-  "hash": "9c83434460b3e695798ff850bacf1fefddb8a146",
+  "asked": "2027-01-01",
+  "hash": "fde725fe6247dd5d96c603d28f01b3a2bef0f249",
   "hit": {
    "date": "2026-12-22",
    "dts": null,
@@ -22960,7 +22989,7 @@
   "hit": null
  },
  "337:asoc: meson: aiu: fix hdmi codec control selection": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "4c6564f12bcb8d1cbddeac0379d495e699931a0f",
   "hit": {
    "date": "2021-10-02",
@@ -23351,7 +23380,7 @@
  },
  "337:drm/meson: add the t7 hdmi 2.1 transmitter bridge": {
   "asked": "2027-01-01",
-  "hash": "e6c23cea9eedebdc119085414e86cdf721a0e323",
+  "hash": "e31f384b788272a5e0807eb34b74cacebd29c4ea",
   "hit": null
  },
  "337:drm/meson: dw_hdmi: key phy setup on the tmds character rate": {
@@ -23391,7 +23420,7 @@
  },
  "337:drm/meson: update the hdr infoframe without a modeset": {
   "asked": "2027-01-01",
-  "hash": "8d769bb629f50d6437a5ccfc4a3bb5c2ab445b23",
+  "hash": "b2e910d3f71b0aa750992d8324b0c1911ac3602e",
   "hit": null
  },
  "337:drm/meson: vclk: add deep color clock entries": {
@@ -23512,7 +23541,7 @@
  },
  "337:fixup! drm/meson: encoder_hdmi: fix undefined err_put_node label": {
   "asked": "2027-01-01",
-  "hash": "fbdf875022178d33ed411696e5b28cd25ad5deaf",
+  "hash": "8f809fe2596f6716ba148ebcc71e130c70219da7",
   "hit": null
  },
  "337:fortify: disable colored diagnostics in test_fortify.sh": {
@@ -23714,8 +23743,35 @@
  },
  "337:fromlist(v1): drm/meson: dw-hdmi: use dev_err_probe() to report errors": {
   "asked": "2027-01-01",
-  "hash": "6ab09241660caef4d24bdf12a78597fbbd4e9456",
-  "hit": null
+  "hash": "75f93982a094f5d9440ddefc0681e39a88f2ac76",
+  "hit": {
+   "date": "2026-05-18",
+   "dts": null,
+   "latest": {
+    "date": "2026-05-18",
+    "id": 1096839,
+    "url": "https://patchwork.kernel.org/series/1096839/",
+    "version": 1
+   },
+   "match": "content",
+   "now": {
+    "date": "2026-05-18",
+    "dts": null,
+    "match": "same",
+    "name": "drm/meson: dw-hdmi: Use dev_err_probe() to report errors",
+    "state": "new",
+    "url": "https://lore.kernel.org/r/20260518194744.2483580-11-jonas@kwiboo.se",
+    "version": 1
+   },
+   "series": "drm/meson: dw-hdmi: Misc cleanup and use CEC notifier helpers",
+   "state": "new",
+   "subject": "drm/meson: dw-hdmi: Use dev_err_probe() to report errors",
+   "url": "https://lore.kernel.org/r/20260518194744.2483580-11-jonas@kwiboo.se",
+   "version": 1,
+   "versions": [
+    1
+   ]
+  }
  },
  "337:fromlist(v1): drm/meson: dw-hdmi: use devm_clk_get_enabled() helper": {
   "asked": "2026-12-31",
@@ -24923,7 +24979,7 @@
  },
  "337:net: stmmac: meson8b: reset the mac after a wol resume": {
   "asked": "2027-01-01",
-  "hash": "945388d5888747b22e1eff681009d7e8f6f7166a",
+  "hash": "39437ca94c02f4089c26f06a55932547719abd4f",
   "hit": null
  },
  "337:odroid c2 enable spi": {
@@ -25209,7 +25265,7 @@
   }
  },
  "337:soc: amlogic: meson-gx-socinfo: move common code to header file": {
-  "asked": "2026-12-25",
+  "asked": "2027-01-01",
   "hash": "c71414cbf836c3894dd5fa035a98912ca52355b3",
   "hit": {
    "date": "2024-06-10",
@@ -27714,7 +27770,7 @@
  },
  "421:arm64: dts: freescale: enable symbols in debix model a dtb": {
   "asked": "2027-01-01",
-  "hash": "b2daf5cd0f897893e7dc72eb8daf5c4ad99d6b98",
+  "hash": "1abf8bd757f6af1472b0a864613163b391a43c37",
   "hit": null
  },
  "421:arm64: dts: freescale: enable symbols in tq dtb's": {
@@ -27794,7 +27850,7 @@
  },
  "421:asoc: fsl-asoc-card: use physical width as sai slot width for tlv320aic32x4": {
   "asked": "2027-01-01",
-  "hash": "bafaa95103c4ae09b439031b89b15077403248af",
+  "hash": "bfc76afe0c0863d3a9dd06de4f24397bf0c22c14",
   "hit": null
  },
  "421:drm/bridge: dw-hdmi-cec: restart transmit after error_init": {
@@ -31741,7 +31797,7 @@
  },
  "62:": {
   "asked": "2027-01-01",
-  "hash": "7e870c0f7d89aa02fd78ac8e1f3712451ac6ad16",
+  "hash": "90481112c4a8ec352bdca650b3891cb4484749c3",
   "hit": null
  },
  "62:add bananapi bpi-m4-zero pinctrl": {
@@ -33012,7 +33068,7 @@
  },
  "62:arm64: dts: allwinner: h616: add display pipeline": {
   "asked": "2027-01-01",
-  "hash": "ebbe001dc2c1463e084f8259abef5e5f91a4e24a",
+  "hash": "48fa08e78c80f9e75b32806b1a0c1aa3b6d8851f",
   "hit": {
    "date": "2026-11-26",
    "dts": {
@@ -37274,6 +37330,11 @@
   "hash": "2df4c7529227b8d601290f9a0d6353f6e36f548f",
   "hit": null
  },
+ "62:drm/sun4i: add a driver for the a20 mixer processor": {
+  "asked": "2027-01-01",
+  "hash": "ca062300a2802df100bad385dfe3de7b7abd155d",
+  "hit": null
+ },
  "62:drm/sun4i: add a523 de33 rcq display engine and hdmi phy": {
   "asked": "2027-01-01",
   "hash": "675545708806319d54e3597bf0da20c06d4a7b5d",
@@ -37337,7 +37398,7 @@
   "hit": null
  },
  "62:drm/sun4i: add h616 tcon tv support": {
-  "asked": "2026-12-31",
+  "asked": "2027-01-01",
   "hash": "0e178391bb1bb444299e54935c6db7c39099c273",
   "hit": {
    "date": "2026-11-26",
@@ -38489,7 +38550,7 @@
   "hit": null
  },
  "62:drm/sun4i: switch de33 to new bindings": {
-  "asked": "2026-12-31",
+  "asked": "2027-01-01",
   "hash": "e625374dc7d8c483d96f1d81ab0530c4517806dc",
   "hit": {
    "date": "2026-05-09",
@@ -39510,7 +39571,7 @@
  },
  "62:feature/sunxi mainline stmmac ac300 (#9952)": {
   "asked": "2027-01-01",
-  "hash": "68f01ef5660b35de6de8f915de9aa5bf5fe11a71",
+  "hash": "ab93b0c5952740fef27704ff0541e7e3353c3878",
   "hit": null
  },
  "62:firmware: arm_scpi: support unidirectional mailbox channels": {
@@ -39691,7 +39752,7 @@
   "hit": null
  },
  "62:iio: light: stk3310: implement vdd supply and power it off during suspend": {
-  "asked": "2026-12-31",
+  "asked": "2027-01-01",
   "hash": "ec02c895b536b879093540ddceea84a58583e5e9",
   "hit": {
    "date": "2024-04-23",
@@ -41676,7 +41737,7 @@
  },
  "62:mmc: sunxi: add a523 clock phases": {
   "asked": "2027-01-01",
-  "hash": "d561a17c95066cc68f7ca3a86890e85ae5df07d1",
+  "hash": "74d5336fbee49ea36b79781b35e12cf65c1bcf17",
   "hit": null
  },
  "62:mmc: sunxi: add a523 delay-chain tuning": {
@@ -43805,6 +43866,11 @@
   "hash": "f2390a2fdec745636aaa6ec85dd634ddf9015dd0",
   "hit": null
  },
+ "62:soc: sunxi: mbus: add the a20 mixer processor": {
+  "asked": "2027-01-01",
+  "hash": "d0d598febbce70c2b1a3059ccaf3f808ce50e5cb",
+  "hit": null
+ },
  "62:soc: sunxi: mbus: drop the a80 display engine": {
   "asked": "2026-12-31",
   "hash": "cba4d17e0fe8f928840c22ef0c7b15f797a89a1a",
@@ -43947,12 +44013,12 @@
  },
  "62:sunxi-7.1: add e906 risc-v remoteproc support": {
   "asked": "2027-01-01",
-  "hash": "2d51984e90f073f4f09a5299bd17f79c060046ff",
+  "hash": "398068f5c921e6d952a702a20d968d22c6c0b426",
   "hit": null
  },
  "62:sunxi: pin mmc and i2c controllers to active to break circular pm deadlock (#10120)": {
   "asked": "2027-01-01",
-  "hash": "713d16673aecfc80643ad623fa9c13df4432409c",
+  "hash": "72b83bd804c95acbac6ede211efc96777ecff1ef",
   "hit": null
  },
  "62:sunxi: use dev_err_probe to handle eprobe_defer errors": {
@@ -44310,7 +44376,7 @@
   "hit": null
  },
  "62:usb: typec: anx7688: add driver for anx7688 usb-c hdmi bridge": {
-  "asked": "2026-12-31",
+  "asked": "2027-01-01",
   "hash": "9a0ae0768b3bc1fcfd51593e408cceca175dd6c8",
   "hit": null
  },
@@ -45715,7 +45781,7 @@
  },
  "92:arm64: dts: qcom: sm8550: describe gpu_cc power plumbing requirements": {
   "asked": "2027-01-01",
-  "hash": "a44b112522874e149d4e1397c0b95636325e5a18",
+  "hash": "5be7fc2181640fd7c25454cb8462ad4f7a1e9ca3",
   "hit": {
    "date": "2025-07-28",
    "dts": {
@@ -45731,7 +45797,7 @@
     "url": "https://patchwork.kernel.org/series/986477/",
     "version": 1
    },
-   "match": "subject",
+   "match": "content",
    "now": {
     "date": "2025-07-28",
     "dts": {
@@ -46239,7 +46305,7 @@
   "hit": null
  },
  "92:crypto: qce - add runtime pm and interconnect bandwidth scaling support": {
-  "asked": "2026-12-31",
+  "asked": "2027-01-01",
   "hash": "a88ff6e67cc7950edff135122b21e3af26ca52c3",
   "hit": {
    "date": "2026-02-10",
@@ -47279,7 +47345,7 @@
  },
  "92:drm: panel: add ddic ch13726a panel signed-off-by: teguh sobirin <teguh@sobir.in>": {
   "asked": "2027-01-01",
-  "hash": "682ee7874e98befbd2faac8e86e663d18851b533",
+  "hash": "d9809142ecdeab7b53d50b6abd0255dca6e6d1ed",
   "hit": null
  },
  "92:drm: panel: jd9365da-h3: add enable callback": {
@@ -47578,7 +47644,7 @@
   "hit": null
  },
  "92:interconnect: qcom: sm8550: enable qos configuration": {
-  "asked": "2026-12-31",
+  "asked": "2027-01-01",
   "hash": "7c0d1c9fdd1f93ee6b4ecc4d72c07087fae285df",
   "hit": {
    "date": "2026-12-10",
@@ -48814,7 +48880,7 @@
  },
  "92:pwm: add si-en sn3112 pwm support": {
   "asked": "2027-01-01",
-  "hash": "f5ca4dbd6e30a75a53873e5de35400e9701bde93",
+  "hash": "0cf379058416216574d542b6cb93604d122dad94",
   "hit": {
    "date": "2024-04-24",
    "dts": null,
@@ -48881,12 +48947,12 @@
  },
  "92:revert \"misc: fastrpc: add support for multiple pd from one process\"": {
   "asked": "2027-01-01",
-  "hash": "b1c173d84854a7d35d17779c1714be67ab3d2e71",
+  "hash": "38a0420f78ef5cd72ac491bce26e35271cc8df6e",
   "hit": null
  },
  "92:revert \"misc: fastrpc: rename tgid and pid to client_id\"": {
   "asked": "2027-01-01",
-  "hash": "c30e6f4a1c86da9243736511e98cc344c4e45607",
+  "hash": "7679e912e64447b2310baa89399161ad7a688910",
   "hit": null
  },
  "92:rmi4: silence spam irq errors": {
