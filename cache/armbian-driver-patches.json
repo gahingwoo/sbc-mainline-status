@@ -1,5 +1,5 @@
 {
- "armbian": "e008948",
+ "armbian": "0b70e97",
  "dirs": {
   "archive/filogic-7.3": {
    "branches": [
@@ -17667,7 +17667,7 @@
      "status": {
       "where": "none"
      },
-     "subject": "[PATCH 1/2] mmc: sdhci-of-dwcmshc: Fix RK3588 HS400 TX DLL tap"
+     "subject": "mmc: sdhci-of-dwcmshc: Fix RK3588 HS400 TX DLL tap"
     },
     {
      "file": "rk3588-0020-mmc-dwcmshc-hs400-txtap.patch (2/2)",
@@ -17677,7 +17677,7 @@
      "status": {
       "where": "none"
      },
-     "subject": "[PATCH 2/2] mmc: sdhci-of-dwcmshc: Support clk-phase-mmc-hs400 on Rockchip"
+     "subject": "mmc: sdhci-of-dwcmshc: Support clk-phase-mmc-hs400 on Rockchip"
     },
     {
      "file": "rk3588-1041-board-khadas-edge2-mcu.patch (2/4)",
@@ -19732,7 +19732,7 @@
       ],
       "where": "list"
      },
-     "subject": "[PATCH] drm/rockchip: Only expose dirtyfb when self refresh is used"
+     "subject": "drm/rockchip: Only expose dirtyfb when self refresh is used"
     },
     {
      "file": "rk35xx-panthor-1GHz.patch (3/11)",
@@ -25828,6 +25828,17 @@
       "where": "none"
      },
      "subject": "arm:dts: sun8i-s3-pinecube enable sound codec"
+    },
+    {
+     "file": "patches.armbian/arm-dts-sun8i-v3s-add-video-engine.patch",
+     "files": [
+      "arch/arm/boot/dts/allwinner/sun8i-v3s.dtsi",
+      "drivers/clk/sunxi-ng/ccu-sun8i-v3s.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm:dts: sun8i-v3s add the video engine"
     },
     {
      "file": "patches.armbian/arm-dts-sun9i-a80-add-HDMI.patch",
@@ -33849,6 +33860,17 @@
      "subject": "arm:dts: sun8i-s3-pinecube enable sound codec"
     },
     {
+     "file": "patches.armbian/arm-dts-sun8i-v3s-add-video-engine.patch",
+     "files": [
+      "arch/arm/boot/dts/allwinner/sun8i-v3s.dtsi",
+      "drivers/clk/sunxi-ng/ccu-sun8i-v3s.h"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm:dts: sun8i-v3s add the video engine"
+    },
+    {
      "file": "patches.armbian/arm-dts-sun9i-a80-add-HDMI.patch",
      "files": [
       "arch/arm/boot/dts/allwinner/sun9i-a80.dtsi"
@@ -34425,6 +34447,16 @@
      "subject": "sound:soc:sunxi:sun4i-codec adcis select capture source"
     },
     {
+     "file": "patches.armbian/drv-asoc-sunxi-sun4i-i2s-use-maple-regcache-on-h6.patch",
+     "files": [
+      "sound/soc/sunxi/sun4i-i2s.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "ASoC: sunxi: sun4i-i2s: use REGCACHE_MAPLE for H6/R329 regmap"
+    },
+    {
      "file": "patches.armbian/drv-asoc-sunxi-sun8i-codec-analog-enable-sound.patch",
      "files": [
       "sound/soc/sunxi/sun8i-codec-analog.c"
@@ -34456,6 +34488,16 @@
       "where": "none"
      },
      "subject": "fix spreadtrum (sprd) bluetooth broken park link status"
+    },
+    {
+     "file": "patches.armbian/drv-bluetooth-hci-uart-report-tty-wakeup.patch",
+     "files": [
+      "drivers/bluetooth/hci_ldisc.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "Bluetooth: hci_uart: Report wakeup policy for TTY controllers"
     },
     {
      "file": "patches.armbian/drv-char-add-dump-reg-sysinfo-drivers.patch",
@@ -35226,6 +35268,16 @@
      "subject": "pinctrl: sunxi: add an lcd0 suspend state for the H616"
     },
     {
+     "file": "patches.armbian/drv-pinctrl-sunxi-use-pin-base-in-gpio-ops-and-dynamic-gpio-base.patch",
+     "files": [
+      "drivers/pinctrl/sunxi/pinctrl-sunxi.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "pinctrl: sunxi: use desc->pin_base in GPIO callbacks and switch to dynamic GPIO base"
+    },
+    {
      "file": "patches.armbian/drv-pwm-add-pwm_set_period.patch",
      "files": [
       "include/linux/pwm.h"
@@ -35949,6 +36001,18 @@
       "where": "none"
      },
      "subject": "drv:thermal:sun8i: guard against NULL caldata in calibrate functions"
+    },
+    {
+     "file": "patches.armbian/drv-usb-dwc3-retain-cubie-a5e-host-across-s2idle.patch",
+     "files": [
+      "drivers/phy/allwinner/sunxi-inno-combophy.c",
+      "drivers/pmdomain/sunxi/sun55i-pck600.c",
+      "drivers/usb/dwc3/core.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "usb: dwc3: Retain the Cubie A5E USB3 host across s2idle"
     },
     {
      "file": "patches.armbian/drv-usb-gadget-composite-rename-serial-manufacturer.patch",

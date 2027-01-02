@@ -1,5 +1,5 @@
 {
- "armbian": "e008948",
+ "armbian": "0b70e97",
  "dirs": {
   "archive/filogic-7.3": {
    "branches": [
@@ -5735,7 +5735,7 @@
      "status": {
       "where": "none"
      },
-     "subject": "[PATCH] arm64: dts: rockchip: armsom-sige7: eMMC HS400 with enhanced strobe"
+     "subject": "arm64: dts: rockchip: armsom-sige7: eMMC HS400 with enhanced strobe"
     },
     {
      "file": "board-bigtreetech-cb2-drop-unused-pwm-fan.patch",
@@ -5775,7 +5775,7 @@
      "status": {
       "where": "none"
      },
-     "subject": "[PATCH] arm64: dts: rockchip: rk3588-roc-rt: enable Rocket NPU"
+     "subject": "arm64: dts: rockchip: rk3588-roc-rt: enable Rocket NPU"
     },
     {
      "file": "board-gameforce-ace-0002-dts.patch",
@@ -6294,7 +6294,7 @@
      "status": {
       "where": "none"
      },
-     "subject": "[PATCH] arm64: dts: rockchip: nanopi-r6: eMMC HS400 with enhanced strobe"
+     "subject": "arm64: dts: rockchip: nanopi-r6: eMMC HS400 with enhanced strobe"
     },
     {
      "file": "board-nanopi-r76s-led-labels.patch",
@@ -6726,7 +6726,7 @@
      "status": {
       "where": "none"
      },
-     "subject": "[PATCH] arm64: dts: rockchip: rock-5-itx: eMMC HS400 at 200 MHz again"
+     "subject": "arm64: dts: rockchip: rock-5-itx: eMMC HS400 at 200 MHz again"
     },
     {
      "file": "board-rock3a-0001-emmc-sfc.patch",
@@ -7883,9 +7883,20 @@
      "subject": "arm64: dts: rockchip: describe PCIe RTL8125 Ethernet on ROCK 5 ITX"
     },
     {
-     "file": "rk3588-1222-arm64-dts-rockchip-orangepi-5-5b-usb-c-dp-altmode-v2.patch",
+     "file": "rk3588-1222-arm64-dts-rockchip-orangepi-5-5b-usb-c-dp-altmode-v2.patch (1/3)",
      "files": [
-      "rockchip/rk3588s-orangepi-5-5b.dtsi",
+      "rockchip/rk3588s-orangepi-5-5b.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261229",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: use rgmii-id for the Orange Pi 5/5B ethernet PHY"
+    },
+    {
+     "file": "rk3588-1222-arm64-dts-rockchip-orangepi-5-5b-usb-c-dp-altmode-v2.patch (2/3)",
+     "files": [
       "rockchip/rk3588s-orangepi-5.dtsi"
      ],
      "status": {
@@ -7893,7 +7904,19 @@
       "tag": "next-20261229",
       "where": "next"
      },
-     "subject": "[PATCH v2 1/3] arm64: dts: rockchip: use rgmii-id for the Orange Pi 5/5B ethernet PHY"
+     "subject": "arm64: dts: rockchip: add the SPI NOR flash supply on Orange Pi 5"
+    },
+    {
+     "file": "rk3588-1222-arm64-dts-rockchip-orangepi-5-5b-usb-c-dp-altmode-v2.patch (3/3)",
+     "files": [
+      "rockchip/rk3588s-orangepi-5-5b.dtsi"
+     ],
+     "status": {
+      "how": "same",
+      "tag": "next-20261229",
+      "where": "next"
+     },
+     "subject": "arm64: dts: rockchip: Add USB-C DP AltMode for Orange Pi 5/5B"
     },
     {
      "file": "rk3588-1233-arm64-dts-rockchip-describe-rk3588-pmu0-grf.patch",
