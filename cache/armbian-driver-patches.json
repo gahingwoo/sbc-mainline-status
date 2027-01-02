@@ -1,5 +1,5 @@
 {
- "armbian": "1683d47",
+ "armbian": "e008948",
  "dirs": {
   "archive/filogic-7.3": {
    "branches": [
@@ -11741,6 +11741,16 @@
      "subject": "media: rkvdec: Leave the clocks to runtime PM"
     },
     {
+     "file": "media-0012-media-i2c-ov5647-reset-hblank-on-mode-change.patch",
+     "files": [
+      "drivers/media/i2c/ov5647.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "media: i2c: ov5647: Reset hblank on mode change"
+    },
+    {
      "file": "mmc-sdio-skip-cmd11-voltage-switch-when-already-1v8.patch",
      "files": [
       "drivers/mmc/core/sdio.c"
@@ -14878,6 +14888,77 @@
      "subject": "[ARCHEOLOGY] workaround for rockchip gigabit ethernet not able to init dma"
     },
     {
+     "file": "vicap-rk356x-02-media-rockchip-rkcif-fix-the-MIPI-stop-path.patch",
+     "files": [
+      "drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c",
+      "drivers/media/platform/rockchip/rkcif/rkcif-common.h",
+      "drivers/media/platform/rockchip/rkcif/rkcif-stream.c"
+     ],
+     "status": {
+      "date": "2026-12-12",
+      "latest": {
+       "date": "2026-12-12",
+       "id": 1241256,
+       "url": "https://patchwork.kernel.org/series/1241256/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-12",
+       "match": "same",
+       "name": "media: rockchip: rkcif: fix the MIPI stop path",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/2592d999e336755972cb648231eb9b70a0f5bef9.1797085955.git.daniel@makrotopia.org",
+       "version": 2
+      },
+      "series": "media: rockchip: rkcif: recover from a lost MIPI line",
+      "state": "new",
+      "subject": "media: rockchip: rkcif: fix the MIPI stop path",
+      "url": "https://lore.kernel.org/r/2592d999e336755972cb648231eb9b70a0f5bef9.1797085955.git.daniel@makrotopia.org",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "media: rockchip: rkcif: fix the MIPI stop path"
+    },
+    {
+     "file": "vicap-rk356x-03-media-rockchip-rkcif-write-the-MIPI-interrupt-enable-mask.patch",
+     "files": [
+      "drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c",
+      "drivers/media/platform/rockchip/rkcif/rkcif-common.h"
+     ],
+     "status": {
+      "date": "2026-12-12",
+      "latest": {
+       "date": "2026-12-12",
+       "id": 1241256,
+       "url": "https://patchwork.kernel.org/series/1241256/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-12",
+       "match": "same",
+       "name": "media: rockchip: rkcif: write the MIPI interrupt enable mask",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/4dab5e29db1e91c4cbba988e373711ba943216e9.1797085955.git.daniel@makrotopia.org",
+       "version": 2
+      },
+      "series": "media: rockchip: rkcif: recover from a lost MIPI line",
+      "state": "new",
+      "subject": "media: rockchip: rkcif: write the MIPI interrupt enable mask",
+      "url": "https://lore.kernel.org/r/4dab5e29db1e91c4cbba988e373711ba943216e9.1797085955.git.daniel@makrotopia.org",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "media: rockchip: rkcif: write the MIPI interrupt enable mask"
+    },
+    {
      "file": "wifi-4003-add-bcm43342-chip.patch",
      "files": [
       "drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c",
@@ -16009,6 +16090,16 @@
       "where": "list"
      },
      "subject": "media: rkvdec: Leave the clocks to runtime PM"
+    },
+    {
+     "file": "media-0012-media-i2c-ov5647-reset-hblank-on-mode-change.patch",
+     "files": [
+      "drivers/media/i2c/ov5647.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "media: i2c: ov5647: Reset hblank on mode change"
     },
     {
      "file": "mmc-sdio-skip-cmd11-voltage-switch-when-already-1v8.patch",
@@ -20069,6 +20160,77 @@
       "where": "none"
      },
      "subject": "[ARCHEOLOGY] workaround for rockchip gigabit ethernet not able to init dma"
+    },
+    {
+     "file": "vicap-rk356x-02-media-rockchip-rkcif-fix-the-MIPI-stop-path.patch",
+     "files": [
+      "drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c",
+      "drivers/media/platform/rockchip/rkcif/rkcif-common.h",
+      "drivers/media/platform/rockchip/rkcif/rkcif-stream.c"
+     ],
+     "status": {
+      "date": "2026-12-12",
+      "latest": {
+       "date": "2026-12-12",
+       "id": 1241256,
+       "url": "https://patchwork.kernel.org/series/1241256/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-12",
+       "match": "same",
+       "name": "media: rockchip: rkcif: fix the MIPI stop path",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/2592d999e336755972cb648231eb9b70a0f5bef9.1797085955.git.daniel@makrotopia.org",
+       "version": 2
+      },
+      "series": "media: rockchip: rkcif: recover from a lost MIPI line",
+      "state": "new",
+      "subject": "media: rockchip: rkcif: fix the MIPI stop path",
+      "url": "https://lore.kernel.org/r/2592d999e336755972cb648231eb9b70a0f5bef9.1797085955.git.daniel@makrotopia.org",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "media: rockchip: rkcif: fix the MIPI stop path"
+    },
+    {
+     "file": "vicap-rk356x-03-media-rockchip-rkcif-write-the-MIPI-interrupt-enable-mask.patch",
+     "files": [
+      "drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c",
+      "drivers/media/platform/rockchip/rkcif/rkcif-common.h"
+     ],
+     "status": {
+      "date": "2026-12-12",
+      "latest": {
+       "date": "2026-12-12",
+       "id": 1241256,
+       "url": "https://patchwork.kernel.org/series/1241256/",
+       "version": 2
+      },
+      "match": "content",
+      "now": {
+       "date": "2026-12-12",
+       "match": "same",
+       "name": "media: rockchip: rkcif: write the MIPI interrupt enable mask",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/4dab5e29db1e91c4cbba988e373711ba943216e9.1797085955.git.daniel@makrotopia.org",
+       "version": 2
+      },
+      "series": "media: rockchip: rkcif: recover from a lost MIPI line",
+      "state": "new",
+      "subject": "media: rockchip: rkcif: write the MIPI interrupt enable mask",
+      "url": "https://lore.kernel.org/r/4dab5e29db1e91c4cbba988e373711ba943216e9.1797085955.git.daniel@makrotopia.org",
+      "version": 2,
+      "versions": [
+       2
+      ],
+      "where": "list"
+     },
+     "subject": "media: rockchip: rkcif: write the MIPI interrupt enable mask"
     },
     {
      "file": "wifi-4003-add-bcm43342-chip.patch",
@@ -27608,6 +27770,16 @@
       "where": "none"
      },
      "subject": "[PATCH 1/2] media: cedrus: enc: codec ops for the encoder"
+    },
+    {
+     "file": "patches.armbian/drv-staging-media-sunxi-cedrus-filter-enumerated-formats-by-depth-and-codec.patch",
+     "files": [
+      "drivers/staging/media/sunxi/cedrus/cedrus_video.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "media: cedrus: Filter enumerated formats by depth and codec"
     },
     {
      "file": "patches.armbian/drv-staging-media-sunxi-cedrus-h264-enc-add-the-A10-A20-variant.patch",
@@ -35483,6 +35655,16 @@
       "where": "none"
      },
      "subject": "media: cedrus: enc: codec ops for the encoder"
+    },
+    {
+     "file": "patches.armbian/drv-staging-media-sunxi-cedrus-filter-enumerated-formats-by-depth-and-codec.patch",
+     "files": [
+      "drivers/staging/media/sunxi/cedrus/cedrus_video.c"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "media: cedrus: Filter enumerated formats by depth and codec"
     },
     {
      "file": "patches.armbian/drv-staging-media-sunxi-cedrus-h264-enc-add-the-A10-A20-variant.patch",

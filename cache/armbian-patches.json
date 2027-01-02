@@ -1,5 +1,5 @@
 {
- "armbian": "1683d47",
+ "armbian": "e008948",
  "dirs": {
   "archive/filogic-7.3": {
    "branches": [
@@ -3143,6 +3143,16 @@
      "subject": "arm64: dts: rockchip: rk3576-armsom-sige5: enable the NPU"
     },
     {
+     "file": "board-bigtreetech-cb2-drop-unused-pwm-fan.patch",
+     "files": [
+      "rockchip/rk3566-bigtreetech-cb2.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rk3566-bigtreetech-cb2: Drop unused pwm-fan"
+    },
+    {
      "file": "board-bigtreetech-cb2-sd-uhs-sdr104.patch",
      "files": [
       "rockchip/rk3566-bigtreetech-cb2.dtsi"
@@ -5589,6 +5599,40 @@
       "where": "none"
      },
      "subject": "arm64: dts: rockchip: rk3566-bigtreetech-cb2: Enable the NPU"
+    },
+    {
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ],
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x"
     }
    ],
    "vendor": "rockchip"
@@ -5692,6 +5736,16 @@
       "where": "none"
      },
      "subject": "[PATCH] arm64: dts: rockchip: armsom-sige7: eMMC HS400 with enhanced strobe"
+    },
+    {
+     "file": "board-bigtreetech-cb2-drop-unused-pwm-fan.patch",
+     "files": [
+      "rockchip/rk3566-bigtreetech-cb2.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: rk3566-bigtreetech-cb2: Drop unused pwm-fan"
     },
     {
      "file": "board-bigtreetech-cb2-sd-uhs-sdr104.patch",
@@ -7920,6 +7974,16 @@
      "subject": "arm64: dts: rockchip: enable HDMI RX audio capture on Orange Pi 5 Plus"
     },
     {
+     "file": "rk3588-1236-arm64-dts-rockchip-enable-HDMI-RX-audio-on-ROCK-5B-plus.patch",
+     "files": [
+      "rockchip/rk3588-rock-5b-plus.dts"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: rockchip: enable HDMI RX audio capture on ROCK 5B+"
+    },
+    {
      "file": "rk3588-npu-dvfs-v2.patch (3/7)",
      "files": [
       "rockchip/rk3588-opp.dtsi"
@@ -8562,6 +8626,40 @@
       "where": "none"
      },
      "subject": "arm64: dts: rockchip: rk3566-bigtreetech-cb2: Enable the NPU"
+    },
+    {
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ],
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
+      ],
+      "where": "list"
+     },
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x"
     }
    ],
    "vendor": "rockchip"
@@ -11330,6 +11428,16 @@
      "subject": "arm64: dts: h616: add wifi support for orange pi zero 2 and zero3"
     },
     {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-thermal-cpu-throttle-floor.patch",
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: h616: Add a throttle floor to the CPU thermal zone"
+    },
+    {
      "file": "patches.armbian/arm64-dts-sun50i-h616-thermal-gpu-cooling.patch",
      "files": [
       "allwinner/sun50i-h616.dtsi"
@@ -13212,6 +13320,16 @@
       "where": "none"
      },
      "subject": "arm64: dts: h616: add wifi support for orange pi zero 2 and zero3"
+    },
+    {
+     "file": "patches.armbian/arm64-dts-sun50i-h616-thermal-cpu-throttle-floor.patch",
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ],
+     "status": {
+      "where": "none"
+     },
+     "subject": "arm64: dts: allwinner: h616: Add a throttle floor to the CPU thermal zone"
     },
     {
      "file": "patches.armbian/arm64-dts-sun50i-h616-thermal-gpu-cooling.patch",

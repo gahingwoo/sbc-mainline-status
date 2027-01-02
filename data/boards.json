@@ -857,7 +857,7 @@
   ]
  },
  "schema": 1,
- "generated": "2027-01-01T17:09:06+00:00",
+ "generated": "2027-01-02T05:04:09+00:00",
  "sources": {
   "kernel_tags": [
    "v6.1",
@@ -886,7 +886,7 @@
    "v7.4"
   ],
   "latest_tag": "v7.4",
-  "armbian_build": "1683d47 2027-01-01",
+  "armbian_build": "e008948 2027-01-02",
   "armbian_apt": "apt.armbian.com apt-noble-Packages.gz"
  },
  "levels": {
@@ -47527,14 +47527,14 @@
   ]
  },
  "patches_meta": {
-  "armbian": "1683d47",
+  "armbian": "e008948",
   "openwrt": null,
   "release": "v7.4",
   "next": "next-20261229"
  },
  "openwrt_patches_meta": {
   "armbian": null,
-  "openwrt": "063a442",
+  "openwrt": "80e89d3",
   "release": "v7.4",
   "next": "next-20261229"
  },
@@ -64392,14 +64392,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-a64-pine64-plus",
     "boot": {
-     "PASS": 636,
+     "PASS": 608,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 93388,
-     "FAIL": 2168,
-     "INCONCLUSIVE": 53923
+     "PASS": 89706,
+     "FAIL": 2089,
+     "INCONCLUSIVE": 51474
     }
    }
   },
@@ -90402,14 +90402,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/bcm2711-rpi-4-b",
     "boot": {
-     "PASS": 2536,
+     "PASS": 2423,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 332321,
-     "FAIL": 10673,
-     "INCONCLUSIVE": 166054
+     "PASS": 323745,
+     "FAIL": 10350,
+     "INCONCLUSIVE": 161313
     }
    }
   },
@@ -98764,14 +98764,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-g12b-a311d-khadas-vim3",
     "boot": {
-     "PASS": 722,
+     "PASS": 704,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 5981,
+     "PASS": 5796,
      "FAIL": 2,
-     "INCONCLUSIVE": 513
+     "INCONCLUSIVE": 497
     }
    }
   },
@@ -116179,7 +116179,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/meson-gxl-s905x-libretech-cc",
     "boot": {
-     "PASS": 271,
+     "PASS": 273,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -124887,14 +124887,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sun50i-h5-libretech-all-h3-cc",
     "boot": {
-     "PASS": 603,
+     "PASS": 577,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 39639,
-     "FAIL": 1273,
-     "INCONCLUSIVE": 54566
+     "PASS": 38451,
+     "FAIL": 1233,
+     "INCONCLUSIVE": 52523
     }
    }
   },
@@ -135047,6 +135047,21 @@
      ]
     },
     {
+     "subject": "arm64: dts: allwinner: h616: Add a throttle floor to the CPU thermal zone",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-thermal-cpu-throttle-floor.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: allwinner: h616: Make the GPU a cooling device and throttle it from the GPU thermal zone",
      "file": "patches.armbian/arm64-dts-sun50i-h616-thermal-gpu-cooling.patch",
      "dir": "archive/sunxi-7.3",
@@ -135643,6 +135658,21 @@
     {
      "subject": "arm64: dts: sun50i-h616.dtsi: reserved memory 512K for BL31",
      "file": "patches.armbian/arm64-dts-sun50i-h616-increase-bl31-reserved-memory.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: h616: Add a throttle floor to the CPU thermal zone",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-thermal-cpu-throttle-floor.patch",
      "dir": "archive/sunxi-7.3",
      "status": {
       "where": "none"
@@ -136319,6 +136349,21 @@
     {
      "subject": "arm64: dts: sun50i-h616.dtsi: reserved memory 512K for BL31",
      "file": "patches.armbian/arm64-dts-sun50i-h616-increase-bl31-reserved-memory.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: h616: Add a throttle floor to the CPU thermal zone",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-thermal-cpu-throttle-floor.patch",
      "dir": "archive/sunxi-7.3",
      "status": {
       "where": "none"
@@ -137075,6 +137120,21 @@
     {
      "subject": "arm64: dts: sun50i-h616.dtsi: reserved memory 512K for BL31",
      "file": "patches.armbian/arm64-dts-sun50i-h616-increase-bl31-reserved-memory.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: h616: Add a throttle floor to the CPU thermal zone",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-thermal-cpu-throttle-floor.patch",
      "dir": "archive/sunxi-7.3",
      "status": {
       "where": "none"
@@ -138155,6 +138215,21 @@
      ]
     },
     {
+     "subject": "arm64: dts: allwinner: h616: Add a throttle floor to the CPU thermal zone",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-thermal-cpu-throttle-floor.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: allwinner: h616: Make the GPU a cooling device and throttle it from the GPU thermal zone",
      "file": "patches.armbian/arm64-dts-sun50i-h616-thermal-gpu-cooling.patch",
      "dir": "archive/sunxi-7.3",
@@ -139044,6 +139119,21 @@
      ]
     },
     {
+     "subject": "arm64: dts: allwinner: h616: Add a throttle floor to the CPU thermal zone",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-thermal-cpu-throttle-floor.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: allwinner: h616: Make the GPU a cooling device and throttle it from the GPU thermal zone",
      "file": "patches.armbian/arm64-dts-sun50i-h616-thermal-gpu-cooling.patch",
      "dir": "archive/sunxi-7.3",
@@ -139749,6 +139839,21 @@
     {
      "subject": "arm64: dts: sun50i-h616.dtsi: reserved memory 512K for BL31",
      "file": "patches.armbian/arm64-dts-sun50i-h616-increase-bl31-reserved-memory.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: h616: Add a throttle floor to the CPU thermal zone",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-thermal-cpu-throttle-floor.patch",
      "dir": "archive/sunxi-7.3",
      "status": {
       "where": "none"
@@ -140491,6 +140596,21 @@
     {
      "subject": "arm64: dts: sun50i-h616.dtsi: reserved memory 512K for BL31",
      "file": "patches.armbian/arm64-dts-sun50i-h616-increase-bl31-reserved-memory.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: h616: Add a throttle floor to the CPU thermal zone",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-thermal-cpu-throttle-floor.patch",
      "dir": "archive/sunxi-7.3",
      "status": {
       "where": "none"
@@ -141486,6 +141606,21 @@
      ]
     },
     {
+     "subject": "arm64: dts: allwinner: h616: Add a throttle floor to the CPU thermal zone",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-thermal-cpu-throttle-floor.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: allwinner: h616: Make the GPU a cooling device and throttle it from the GPU thermal zone",
      "file": "patches.armbian/arm64-dts-sun50i-h616-thermal-gpu-cooling.patch",
      "dir": "archive/sunxi-7.3",
@@ -142199,6 +142334,21 @@
      ]
     },
     {
+     "subject": "arm64: dts: allwinner: h616: Add a throttle floor to the CPU thermal zone",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-thermal-cpu-throttle-floor.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: allwinner: h616: Make the GPU a cooling device and throttle it from the GPU thermal zone",
      "file": "patches.armbian/arm64-dts-sun50i-h616-thermal-gpu-cooling.patch",
      "dir": "archive/sunxi-7.3",
@@ -142889,6 +143039,21 @@
     {
      "subject": "arm64: dts: sun50i-h616.dtsi: reserved memory 512K for BL31",
      "file": "patches.armbian/arm64-dts-sun50i-h616-increase-bl31-reserved-memory.patch",
+     "dir": "archive/sunxi-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "allwinner/sun50i-h616.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: allwinner: h616: Add a throttle floor to the CPU thermal zone",
+     "file": "patches.armbian/arm64-dts-sun50i-h616-thermal-cpu-throttle-floor.patch",
      "dir": "archive/sunxi-7.3",
      "status": {
       "where": "none"
@@ -150126,7 +150291,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mm-innocomm-wb15-evk",
     "boot": {
-     "PASS": 557,
+     "PASS": 531,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -186119,7 +186284,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-tqma8mpql-mba8mpxl",
     "boot": {
-     "PASS": 601,
+     "PASS": 572,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -191624,7 +191789,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx8mp-verdin-nonwifi-dahlia",
     "boot": {
-     "PASS": 173,
+     "PASS": 174,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -215934,7 +216099,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/imx93-11x11-frdm",
     "boot": {
-     "PASS": 551,
+     "PASS": 553,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -273823,14 +273988,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/mt8390-genio-700-evk",
     "boot": {
-     "PASS": 488,
+     "PASS": 478,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 32366,
+     "PASS": 32046,
      "FAIL": 1017,
-     "INCONCLUSIVE": 4980
+     "INCONCLUSIVE": 4959
     }
    }
   },
@@ -275158,9 +275323,9 @@
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 33179,
+     "PASS": 32695,
      "FAIL": 1013,
-     "INCONCLUSIVE": 5315
+     "INCONCLUSIVE": 5283
     }
    }
   },
@@ -283580,14 +283745,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs6490-rb3gen2",
     "boot": {
-     "PASS": 199,
+     "PASS": 193,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 131633,
-     "FAIL": 11630,
-     "INCONCLUSIVE": 52195
+     "PASS": 128867,
+     "FAIL": 11359,
+     "INCONCLUSIVE": 50110
     }
    }
   },
@@ -287232,7 +287397,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs8300-ride",
     "boot": {
-     "PASS": 155,
+     "PASS": 151,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -316394,14 +316559,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3399-rock-pi-4b",
     "boot": {
-     "PASS": 763,
+     "PASS": 745,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 22679,
+     "PASS": 21883,
      "FAIL": 10,
-     "INCONCLUSIVE": 1856
+     "INCONCLUSIVE": 1791
     }
    }
   },
@@ -327095,6 +327260,21 @@
    ],
    "patches": [
     {
+     "subject": "arm64: dts: rockchip: rk3566-bigtreetech-cb2: Drop unused pwm-fan",
+     "file": "board-bigtreetech-cb2-drop-unused-pwm-fan.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk3566-bigtreetech-cb2.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: rockchip: rk3566-bigtreetech-cb2: Enable SDR104 on the SD card",
      "file": "board-bigtreetech-cb2-sd-uhs-sdr104.patch",
      "dir": "archive/rockchip64-7.3",
@@ -327264,6 +327444,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -327971,6 +328190,21 @@
    ],
    "patches": [
     {
+     "subject": "arm64: dts: rockchip: rk3566-bigtreetech-cb2: Drop unused pwm-fan",
+     "file": "board-bigtreetech-cb2-drop-unused-pwm-fan.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk3566-bigtreetech-cb2.dtsi"
+     ]
+    },
+    {
      "subject": "arm64: dts: rockchip: rk3566-bigtreetech-cb2: Enable SDR104 on the SD card",
      "file": "board-bigtreetech-cb2-sd-uhs-sdr104.patch",
      "dir": "archive/rockchip64-7.3",
@@ -328140,6 +328374,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -328973,6 +329246,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -329886,6 +330198,45 @@
      "files": [
       "rockchip/rk356x-base.dtsi"
      ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
     }
    ],
    "openwrt_patches": [
@@ -330580,6 +330931,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -331472,6 +331862,45 @@
      "files": [
       "rockchip/rk356x-base.dtsi"
      ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
     }
    ],
    "openwrt_patches": [
@@ -332323,6 +332752,45 @@
      "files": [
       "rockchip/rk356x-base.dtsi"
      ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
     }
    ],
    "openwrt_patches": [
@@ -333027,6 +333495,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -333936,6 +334443,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -334871,6 +335417,45 @@
      "files": [
       "rockchip/rk356x-base.dtsi"
      ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
     }
    ],
    "openwrt_patches": [
@@ -335634,6 +336219,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -336442,6 +337066,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -337267,6 +337930,45 @@
      "files": [
       "rockchip/rk356x-base.dtsi"
      ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
     }
    ],
    "openwrt_patches": [
@@ -337997,6 +338699,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -338957,6 +339698,45 @@
      "files": [
       "rockchip/rk356x-base.dtsi"
      ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
     }
    ],
    "openwrt_patches": [
@@ -339875,6 +340655,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -340832,6 +341651,45 @@
      "files": [
       "rockchip/rk356x-base.dtsi"
      ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
     }
    ],
    "openwrt_patches": [
@@ -341673,6 +342531,45 @@
      "files": [
       "rockchip/rk356x-base.dtsi"
      ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
     }
    ],
    "openwrt_patches": [
@@ -342470,6 +343367,45 @@
      "files": [
       "rockchip/rk356x-base.dtsi"
      ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
     }
    ],
    "openwrt_patches": [
@@ -343216,6 +344152,45 @@
      "files": [
       "rockchip/rk356x-base.dtsi"
      ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
     }
    ],
    "openwrt_patches": [
@@ -343936,6 +344911,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -344721,6 +345735,45 @@
      "files": [
       "rockchip/rk356x-base.dtsi"
      ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
     }
    ],
    "openwrt_patches": [
@@ -345474,6 +346527,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -346266,6 +347358,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -347161,6 +348292,45 @@
      "files": [
       "rockchip/rk356x-base.dtsi"
      ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
     }
    ],
    "openwrt_patches": [
@@ -347948,6 +349118,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -348814,6 +350023,45 @@
      "files": [
       "rockchip/rk356x-base.dtsi"
      ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
     }
    ],
    "openwrt_patches": [
@@ -349621,6 +350869,45 @@
      "files": [
       "rockchip/rk356x-base.dtsi"
      ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
     }
    ],
    "openwrt_patches": [
@@ -350334,6 +351621,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -351122,6 +352448,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -351960,6 +353325,45 @@
      "files": [
       "rockchip/rk356x-base.dtsi"
      ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
     }
    ],
    "openwrt_patches": [
@@ -352746,6 +354150,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -353623,6 +355066,45 @@
      "files": [
       "rockchip/rk356x-base.dtsi"
      ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
     }
    ],
    "openwrt_patches": [
@@ -354384,6 +355866,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -355164,6 +356685,45 @@
      "files": [
       "rockchip/rk356x-base.dtsi"
      ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
     }
    ],
    "openwrt_patches": [
@@ -355912,6 +357472,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -356736,6 +358335,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -357646,6 +359284,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -358616,6 +360293,45 @@
      "files": [
       "rockchip/rk356x-base.dtsi"
      ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
     }
    ],
    "openwrt_patches": [
@@ -359379,6 +361095,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -360170,6 +361925,45 @@
      "files": [
       "rockchip/rk356x-base.dtsi"
      ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
     }
    ],
    "openwrt_patches": [
@@ -360914,6 +362708,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -361829,6 +363662,45 @@
      "files": [
       "rockchip/rk356x-base.dtsi"
      ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
     }
    ],
    "openwrt_patches": [
@@ -362689,6 +364561,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -363637,6 +365548,45 @@
      "files": [
       "rockchip/rk356x-base.dtsi"
      ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
     }
    ],
    "openwrt_patches": [
@@ -363877,7 +365827,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3568-rock3a",
     "boot": {
-     "PASS": 652,
+     "PASS": 622,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
@@ -364479,6 +366429,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -365274,6 +367263,45 @@
       "versions": [
        1,
        8
+      ],
+      "where": "list"
+     },
+     "branches": [
+      "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk356x-base.dtsi"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+     "file": "vicap-rk356x-01-arm64-dts-rockchip-add-mipi-csi-2-receiver-node.patch",
+     "dir": "archive/rockchip64-7.3",
+     "status": {
+      "date": "2025-10-24",
+      "latest": {
+       "date": "2025-11-14",
+       "id": 1023610,
+       "url": "https://patchwork.kernel.org/series/1023610/",
+       "version": 15
+      },
+      "match": "subject",
+      "now": {
+       "date": "2025-11-14",
+       "match": "files",
+       "name": "arm64: dts: rockchip: add vicap node to rk356x",
+       "state": "new",
+       "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v15-13-8f4915ee365d@collabora.com",
+       "version": 15
+      },
+      "series": "media: rockchip: add a driver for the rockchip camera interface",
+      "state": "new",
+      "subject": "arm64: dts: rockchip: add mipi csi-2 receiver node to rk356x",
+      "url": "https://lore.kernel.org/r/20240220-rk3568-vicap-v14-16-b38b6da0fc80@collabora.com",
+      "version": 14,
+      "versions": [
+       14
       ],
       "where": "list"
      },
@@ -375869,14 +377897,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3576-rock-4d",
     "boot": {
-     "PASS": 1247,
+     "PASS": 1182,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 21491,
+     "PASS": 20587,
      "FAIL": 0,
-     "INCONCLUSIVE": 1432
+     "INCONCLUSIVE": 1373
     }
    }
   },
@@ -406836,14 +408864,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/rk3588-rock-5b",
     "boot": {
-     "PASS": 1436,
+     "PASS": 1361,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 24487,
+     "PASS": 23511,
      "FAIL": 0,
-     "INCONCLUSIVE": 1639
+     "INCONCLUSIVE": 1574
     }
    }
   },
@@ -407884,6 +409912,20 @@
      },
      "branches": [
       "current 7.3",
+      "edge 7.4"
+     ],
+     "files": [
+      "rockchip/rk3588-rock-5b-plus.dts"
+     ]
+    },
+    {
+     "subject": "arm64: dts: rockchip: enable HDMI RX audio capture on ROCK 5B+",
+     "file": "rk3588-1236-arm64-dts-rockchip-enable-HDMI-RX-audio-on-ROCK-5B-plus.patch",
+     "dir": "archive/rockchip64-7.4",
+     "status": {
+      "where": "none"
+     },
+     "branches": [
       "edge 7.4"
      ],
      "files": [
@@ -442797,14 +444839,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/lemans-evk",
     "boot": {
-     "PASS": 232,
+     "PASS": 225,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 131759,
-     "FAIL": 13791,
-     "INCONCLUSIVE": 63228
+     "PASS": 126645,
+     "FAIL": 13147,
+     "INCONCLUSIVE": 60890
     }
    }
   },
@@ -443203,14 +445245,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs9100-ride",
     "boot": {
-     "PASS": 180,
+     "PASS": 172,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 105232,
-     "FAIL": 12087,
-     "INCONCLUSIVE": 47191
+     "PASS": 100346,
+     "FAIL": 11465,
+     "INCONCLUSIVE": 44933
     }
    }
   },
@@ -454257,14 +456299,14 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/qcs615-ride",
     "boot": {
-     "PASS": 221,
+     "PASS": 212,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
     "tests": {
-     "PASS": 142920,
-     "FAIL": 9841,
-     "INCONCLUSIVE": 64358
+     "PASS": 137523,
+     "FAIL": 9398,
+     "INCONCLUSIVE": 61668
     }
    }
   },
@@ -456157,7 +458199,7 @@
     "days": 30,
     "url": "https://dashboard.kernelci.org/hardware/sm8350-hdk",
     "boot": {
-     "PASS": 890,
+     "PASS": 845,
      "FAIL": 0,
      "INCONCLUSIVE": 0
     },
